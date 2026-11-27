@@ -4,6 +4,10 @@ Delivered product remains **0.26.2**. This task changes plans and release policy
 installer hardware gates or CI execution. The older mandatory-signing rule is superseded:
 the first several public releases may be unsigned. Keep signing instructions/keys outside Git.
 
+ACTIVE owner sequence: SEC-01 report first → owner chooses risk acceptance/remediation → agreed
+fixes and PRIV-01 approval. REL-01/REL-02 stages4–5 WAIT until owner acceptance of1–3; no parallel
+attestation/distribution preparation. No vulnerability findings/report are published in TODO.
+
 Sequencing/responsibility proposal: [execution order](docs/EXECUTION_ORDER.md). It groups the
 first-release critical path, bounded post-release work, research and larger changes with agent/
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
@@ -28,9 +32,13 @@ feature priority or an instruction to start every optional item in numeric order
       Include the DEVELOPMENT VM: PAT versus Deploy Keys/SSH/App/OAuth/MCP per access channel,
       function/identity/scope/storage/revocation, sandbox/OS boundaries and compromise risks/tradeoffs.
       No secret values in evidence; distinguish VM-held and connector/service-held credentials.
+      Local EN review draft/evidence are ready2026-11-27; owner review, risk/fix decisions and
+      any agreed remediation/final review remain pending. Detailed findings stay outside Git.
 - [ ] **PRIV-01 — FIRST-RELEASE GATE:** Draft the factual policy from the inventory/review and obtain
       owner approval before release/publication. Publisher/contact approved in SECURITY_REVIEW_PLAN;
       actual processing/provider roles still need evidence. EN first, PL/public links after review.
+      An explicitly unapproved working appendix accompanies the local report; finalization follows
+      owner choices and agreed remediation, not automatic acceptance of draft wording.
 - [ ] **REL-01 — FIRST-RELEASE GATE:** Implement AND verify final-artifact attestations before first release.
       Attest actual final distributed bytes, verify repository/workflow/commit/digests, retain
       provenance bundles and verification instructions. No Authenticode/SmartScreen equivalence.
@@ -50,7 +58,8 @@ feature priority or an instruction to start every optional item in numeric order
 Confirmed first-release gates: verified attestations AND owner approval of the general report and
 privacy policy, alongside normal per-version release checks. Quick update is AFTER first release.
 Framework mapping follows the general report and is not an additional first-release gate.
-Next: SEC-01/PRIV-01 review and REL-01 implementation; no new owner policy decision is pending.
+Next: owner review of the local SEC-01 draft and report-based remediation/risk decisions, then
+agreed fixes/PRIV-01 approval. REL-01/REL-02 wait for owner acceptance of1–3. Prior six policy answers stand.
 
 ## Every subsequent release
 

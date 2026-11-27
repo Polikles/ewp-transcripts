@@ -36,3 +36,7 @@
     remain unqualified. No new paid campaign; cumulative spend USD0.0291461230985028369.
 
 Full historical policy and sequencing are preserved in archive/project-status/inventory.json.
+
+Latest owner sequencing overrides prior parallel-work suggestions: stages1–3 first, with report-
+based owner risk/remediation decisions. REL-01/REL-02 (stages4–5) must not start before acceptance
+of1–3. Reports/draft policy remain local EN outside Git pending approval; no speculative fixes.

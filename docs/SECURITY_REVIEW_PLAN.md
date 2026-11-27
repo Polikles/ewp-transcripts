@@ -2,7 +2,9 @@
 
 This is a TASK SPECIFICATION, not an audit report, security assurance or privacy policy.
 Owner instruction2026-11-27: general report first, EN, local outside Git; owner approval before
-publishing a reviewed version under docs/security/. No report has been produced by this plan revision.
+publishing a reviewed version under docs/security/. Review-delivery status is tracked in WORK_STATUS;
+the report/evidence/policy working text remain outside Git until owner approval. This specification
+does not accept findings, risk exceptions, policy wording or publication.
 
 ## Documentation check
 

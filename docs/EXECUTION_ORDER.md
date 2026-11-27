@@ -11,6 +11,11 @@ change can require serious privacy/audio verification. Analytical work may requi
 research while making no architectural changes. Do not conflate code completion with physical-GPU,
 Store certification, legal compliance or owner approval.
 
+OWNER UPDATE after this proposal: stages1–3 are now strictly first, with risk acceptance/fix scope
+chosen from the general report. Stage4/5 attestation and distribution work must wait for acceptance
+of1–3. No report findings are public here. A1's local EN review draft is ready for owner review;
+A2 decisions and A3 final policy approval remain pending.
+
 ## Responsibility rules
 
 - **Agent:** investigate, prepare concrete drafts/prototypes, implement reversible agreed changes,
@@ -30,10 +35,10 @@ Store certification, legal compliance or owner approval.
 | Order / task | Result / dependency | Agent can do | Owner decision / test |
 | --- | --- | --- | --- |
 | A1 — SEC-01 | General EN security/privacy report LOCAL OUTSIDE GIT; actual source/data flows, secrets, logs, media, native/browser/CLI, installer/CI and DEVELOPMENT VM authentication/permissions. | Code and non-secret configuration/metadata review, bounded checks, evidence/threats/tradeoffs, remediation proposals. Record inaccessible service-side facts honestly. | REQUIRED report review/approval before release or report publication; confirm inaccessible account facts if material. No recording benchmark required. |
-| A2 — findings, conditional | Triage A1; repair concrete issues before freezing the final review. Scope depends on findings, not a speculative feature list. | Routine reversible fixes and regressions; split high-impact changes into reviewable proposals. | Accept documented residual risks; approve material behavior changes or credential rotation/revocation/settings changes. Targeted tests only if affected behavior needs real Windows/audio. |
+| A2 — findings, conditional | Owner chooses fixes and risk exceptions from A1 before implementation; repair agreed issues before freezing the final review. | Prepare scope/options; implement the agreed reversible fixes and regressions. | Choose remediation/acceptance scope, including credential/access changes; targeted tests only if affected behavior needs real Windows/audio. |
 | A3 — PRIV-01 | Local EN policy grounded in A1/A2: what is stored/transferred, where/how long, controls/limitations, owner-approved publisher/contact. | Draft/reconcile with implementation, prepare PL/help links after EN approval. No invented processing roles or retention promises. | REQUIRED policy approval before first release; confirm factual roles/communications as needed. Reading/approval, not an extra user-test campaign. |
-| A4 — REL-01 + release enforcement | Production attestations and verifiable final bytes; machine-checkable gates and a deliberate publication path. Can be prepared while A1/A3 are reviewed. | Workflow changes within agreed standard public CI, least permissions, pinned Actions, digest/identity verification, retained provenance, failure-path tests; prepare unpublished release candidate. | Final release approval later; owner acts only for actual inaccessible repo/account settings or additional access not already authorized. No routine transcription retest for a CI-only change. |
-| A5 — REL-02 | Accepted storage implemented: actual Release assets plus versioned releases/ notes/hashes/links, retention2–3 versions and non-breaking archival policy. | Prepare index/schema/metadata, candidate asset set and bootstrap hashes/URLs; checks without uploading a public release. | Storage design already approved; only a concrete archive/deletion exception needs a new decision. No manual app test. |
+| A4 — REL-01 + release enforcement | AFTER owner acceptance of A1–A3: production attestations and verifiable final bytes; machine-checkable gates and deliberate publication. | Then workflow changes within agreed public CI, least permissions, pinned Actions, digest/identity verification, retained provenance and failure-path tests. | Final release approval later; owner acts for actual inaccessible account settings/additional access. No routine transcription retest for a CI-only change. |
+| A5 — REL-02 | AFTER acceptance of A1–A3: accepted storage implemented, Release assets plus releases/ notes/hashes/links, retention2–3 versions and non-breaking archival. | Then prepare index/schema/metadata, candidate asset set and bootstrap hashes/URLs without public upload. | Storage design already approved; only a concrete archive/deletion exception needs a new decision. No manual app test. |
 | A6 — REL-03 / candidate freeze | Unique version/source; changelog AND release description; matching README/EN/PL instructions/hardware/licenses/notices; clean build/manifests/hashes, regression results. Include final delta review of A1/A3 after actual CI/fixes. | All preparation/checks; profile-transfer and actual browser200% zoom scenarios to the extent available; record results/limits. Do not claim the old0.26.2 report covers later changed code/permissions automatically. | Focused profile transfer or actual Windows smoke test only for scope unavailable to agent/affected user workflow; accept documented test limitations. No new AMD/other-card campaign. |
 | A7 — final review | General report/policy approvals refer to final reviewed source/configuration; candidate includes successful attestations and actual known limits. | Provide a concise approval packet and fix review comments. | REQUIRED approval of general report AND privacy policy; explicit public-release decision on the concrete candidate. Prior planning approval does not itself publish/approve reports. |
 
@@ -108,7 +113,8 @@ not a rigid queue running every item in numeric order.
 
 ## Suggested selection for the next discussion
 
-1. A1/A3 security/privacy drafts; in preparation/parallel A4/A5, then A2 as actual findings warrant.
+1. A1 local report → owner selects A2 fixes/risk exceptions → agreed remediation and A3 policy approval.
+   Only after owner acceptance of A1–A3, start A4/A5. No speculative fixes or parallel release preparation.
 2. A6 final-source/delta/regression evidence → A7 owner approvals → deliberate release and actual
    download verification. No optional feature work added to the first-release critical path.
 3. B1 required Pages immediately after release, then suggested first bounded product batch B2+B3
@@ -120,5 +126,5 @@ not a rigid queue running every item in numeric order.
 
 Group approvals to reduce owner effort: general report/policy review, final release approval,
 one targeted installer batch review, then separate Store/audio design decisions only if selected.
-No account changes, publication, inference benchmark, paid service or implementation occurs in
-this planning task. Next sequencing selection is still the owner's decision.
+No account changes, publication, inference benchmark or release implementation follows merely from
+this plan. A1 draft delivery does not approve its findings, risks, policy or publication.

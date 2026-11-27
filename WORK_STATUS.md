@@ -1,13 +1,13 @@
-# Current status — release plan revised, 2026-11-27
+# Current status — local security review draft ready, 2026-11-27
 
-Active checkpoint: docs/checkpoints/2026-11-27-execution-order.md.
+Active checkpoint: docs/checkpoints/2026-11-27-security-review-local.md.
 The current product remains **0.26.2**, source040e0084fec778f4ee82dbff590b3a38d217fc5b,
 native run45970090999 PASS. Delivery: /home/linuch/project-ewp/deliveries/ewp-0.26.2-installers.
 Local1261 passed/20 Windows skips, native48 wizard groups/18 filesystem cases/6 desktop cycles,
 AMD DLL import,189 visual previews; all6 product hashes and92 previous products verified.
 See docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json. Owner accepts theme, Snap and size.
 
-This task revises plans/docs only. No app/installer code, pins, binaries, remote settings, CI
+This task produced a private local EN review draft and updated status/sequence docs. No app/installer code, pins, binaries, remote settings, CI
 permissions, signing services, certificate purchases, attestations or public releases were changed.
 No new physical GPU/model/provider tests; spend USD0.0291461230985028369 unchanged.
 
@@ -36,12 +36,18 @@ No new physical GPU/model/provider tests; spend USD0.0291461230985028369 unchang
   NVIDIA tests unavailable and not planned; corpus accuracy deferrals have no scheduled date.
 - Artist integration/test is the dependency only for complete illustrated docs, not release.
 
-Current task: propose grouping/order and per-task responsibility/test matrix, now written in
-docs/EXECUTION_ORDER.md and the local Polish Kolejnosc-dzialan-EwP-2026-11-27.txt. Owner will use
-it to select sequencing; no optional feature priority is silently accepted. Proposed next path:
-SEC-01/PRIV-01 drafts, REL-01/REL-02 preparation, actual findings remediation, final delta review/
-release checks, owner report/policy/publication approvals, release verification. Pages afterward,
-then suggested Quick update+hardware batch. Larger Store/audio tracks start with a design decision.
-All six prior policy questions remain settled. No report, policy approval, attestation, runtime/CI
-implementation or publication occurred in this planning task. Portable v3 and answered decisions
-remain current accepted scope records; the new local sequencing matrix is a proposal beside them.
+Current result: SEC-01 general English review draft, evidence and an unapproved policy appendix
+are ready outside Git in workspace-sibling private-reviews/. Detailed content remains private.
+Existing model-free suite rerun:1261 passed/20 skipped/2 warnings; bounded synthetic checks and
+non-secret VM/access metadata support the review, without actual recordings/provider/GPU operations.
+Owner reviews the report and chooses remediation/risk exceptions next. No acceptance is inferred.
+Then implement only agreed fixes and reconcile/approve PRIV-01. Only after acceptance of1–3,
+start REL-01/REL-02; later final-source delta review/release checks and explicit publication approval.
+The local portable plan and docs/EXECUTION_ORDER.md reflect this sequence. Post-release optional
+priorities remain proposals. All six prior policy answers remain settled.
+
+LATEST owner instruction: proceed with stages1–3 SEQUENTIALLY. General security report first,
+including dev VM; owner chooses risk acceptance/fixes from findings. No automatic remediation.
+Privacy draft remains unapproved until that process. Stages4–5 REL-01/REL-02 WAIT for acceptance
+of1–3; prior parallel suggestions are superseded. Current work is local EN review material only,
+outside Git. No detailed findings/report/policy content is to be published before owner approval.

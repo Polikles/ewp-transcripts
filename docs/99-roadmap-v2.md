@@ -107,9 +107,11 @@ Current CI remains its two standard public jobs; zero paid budgets and 7-day art
 6. Publisher/privacy/security contact: Damian Szczęch, szczech.dam+transcripts@gmail.com. Do not
    silently replace separate licensing contacts or infer legal data-processing roles from this label.
 
-Required Pages remains AFTER first release. No new policy answer is needed before starting
-SEC-01/PRIV-01 and REL-01. Those tasks are still pending; this revision does not implement or approve
-them, change current0.26.2 binaries/hardware gates, or publish a release/report/site.
+Required Pages remains AFTER first release. Latest owner sequence: SEC-01 local report → owner
+chooses risk exceptions/fixes → agreed remediation and PRIV-01 approval. Only after acceptance
+of1–3 may REL-01/REL-02 begin. General local EN draft/evidence are ready; owner review/decisions
+remain pending and detailed findings stay outside Git. No0.26.2 binaries/hardware/CI changes,
+report/policy approval or publication follow from draft delivery.
 
 ## Historical identifiers
 

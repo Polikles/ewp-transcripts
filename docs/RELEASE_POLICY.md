@@ -13,6 +13,9 @@ GitHub artifact attestations with successful final-artifact verification are REQ
 public release and subsequent releases. Owner decision2026-11-27 also requires approval of the
 general cybersecurity report AND privacy policy before the first release; framework mapping is
 a later stage, not an extra gate. Quick update is explicitly AFTER first release.
+Latest owner sequencing: complete/review the local general report, choose remediation/risk
+exceptions, implement agreed fixes and approve the privacy policy FIRST. Do not start attestation
+or distribution implementation (REL-01/REL-02) before owner acceptance of these stages1–3.
 An attestation links a digest to build identity; it is not Windows Authenticode, a malware verdict,
 or certification. Verification must check the expected repository/workflow/source, not just the
 existence of any attestation. Keep the artifact immutable after checksum/provenance generation.

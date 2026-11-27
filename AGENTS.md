@@ -7,7 +7,12 @@ before work. Product0.26.2 and prior owner UI/lifecycle acceptance remain qualif
 Owner plan revision2026-11-27 supersedes the mandatory-signing rule: early public releases MAY BE
 UNSIGNED. Actual signing procedure/private instructions/keys stay outside Git; later free OSS
 signing research may use owner-approved Actions, not a paid certificate commitment.
-NEXT: SEC-01/PRIV-01 general local EN report/policy and REL-01 attestations. Owner confirmed BOTH
+Latest owner sequencing: execute stages1–3 FIRST. General report → owner decisions on risks/fixes →
+agreed remediation/privacy-policy approval. DO NOT begin stages4–5 (REL-01 attestations or REL-02
+distribution preparation) until the owner accepts1–3. Do not implement fixes before report-based decisions.
+SEC-01 general local EN review draft/evidence and an unapproved policy appendix are READY outside
+Git; detailed findings remain private. NEXT: owner report-based risk/fix decisions, then agreed
+remediation and policy approval. Do not pre-accept risks or begin release work. Owner confirmed BOTH report/policy and attestations
 as first-release gates. All six policy answers settled: Release assets/index accepted; quick update
 AFTER first release; Store model-free/cloud-first; shared EXE/Store hardware tiers, including
 compatible6–8 GB/older NVIDIA experimental; publisher/contact approved in SECURITY_REVIEW_PLAN. General cybersecurity
