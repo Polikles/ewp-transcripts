@@ -1,0 +1,265 @@
+{
+  "review_version": 3,
+  "recorded_utc": "2026-11-28T14:42:33.174858+00:00",
+  "source_commit": "7b3fd6fcbcf3d6e7bfc835238c92ab9571cc148d",
+  "delivered_version_unchanged": "0.26.2",
+  "source_status": "Unreleased candidate; no new EXE",
+  "compatibility": {
+    "before_commit": "94c3c0c",
+    "before_graph_packages": 153,
+    "after_graph_packages": 155,
+    "changes": [
+      {
+        "name": "aiohttp",
+        "before": "3.14.3",
+        "after": "3.14.5",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "certifi",
+        "before": "2026.7.22",
+        "after": "2026.11.20",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "filelock",
+        "before": "3.32.2",
+        "after": "4.3.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "lightning",
+        "before": "2.6.5",
+        "after": "2.6.6",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "mako",
+        "before": "1.3.12",
+        "after": "1.4.3",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "multidict",
+        "before": "6.7.1",
+        "after": "6.9.1",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "nltk",
+        "before": "3.10.1",
+        "after": "3.10.4",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-api",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-http-transport",
+        "before": null,
+        "after": "0.66b2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-otlp",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-otlp-common",
+        "before": null,
+        "after": "0.66b2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-otlp-proto-common",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-otlp-proto-grpc",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-exporter-otlp-proto-http",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-proto",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-sdk",
+        "before": "1.44.0",
+        "after": "1.45.2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "opentelemetry-semantic-conventions",
+        "before": "0.65b0",
+        "after": "0.66b2",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "pillow",
+        "before": "12.3.0",
+        "after": "13.0.0",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "pytorch-lightning",
+        "before": "2.6.5",
+        "after": "2.6.6",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "setuptools",
+        "before": "83.0.0",
+        "after": "84.2.1",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "urllib3",
+        "before": "2.7.0",
+        "after": "2.8.0",
+        "windows_cp312_wheel_in_lock": true
+      },
+      {
+        "name": "yarl",
+        "before": "1.24.5",
+        "after": "1.25.1",
+        "windows_cp312_wheel_in_lock": true
+      }
+    ],
+    "preserved_family": {
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "torchcodec": "0.7.0",
+      "whisperx": "3.8.6",
+      "pyannote-audio": "4.0.7",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2"
+    },
+    "all_changed_windows_cp312_wheels_available": true,
+    "advisory_refresh": {
+      "service": "OSV querybatch",
+      "queried_versions": 154,
+      "raw_records": 20,
+      "affected_packages": [
+        {
+          "package": "torch",
+          "version": "2.8.0",
+          "records": [
+            "GHSA-63cw-57p8-fm3p",
+            "GHSA-qfhq-4f3w-5fph",
+            "GHSA-rrmf-rvhw-rf47",
+            "GHSA-vgrw-7cvw-pwgx",
+            "PYSEC-2025-203",
+            "PYSEC-2025-204",
+            "PYSEC-2025-206",
+            "PYSEC-2026-139",
+            "PYSEC-2026-2286"
+          ]
+        },
+        {
+          "package": "transformers",
+          "version": "4.57.6",
+          "records": [
+            "GHSA-29pf-2h5f-8g72",
+            "GHSA-69w3-r845-3855",
+            "GHSA-fgcw-684q-jj6r",
+            "GHSA-x9r9-c232-4q39",
+            "GHSA-xrqw-3rrv-vx5w",
+            "PYSEC-2025-217",
+            "PYSEC-2026-2288",
+            "PYSEC-2026-2289",
+            "PYSEC-2026-2290",
+            "PYSEC-2026-3929",
+            "PYSEC-2026-4174"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "quality_gate": {
+      "passed": 1315,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy": "PASS",
+      "mypy_files": 127
+    },
+    "integration": {
+      "passed": 18,
+      "deselected": 4
+    },
+    "uv_lock_check_offline": "PASS",
+    "installed_dependency_check": {
+      "status": "PASS",
+      "distributions": 152
+    },
+    "actual_offline_cpu_imports": "PASS (neutral and checkout CWD)",
+    "native_torchcodec_decode": "PASS; verified private FFmpeg7.1.5; exact PCM samples",
+    "language_preparation": "PASS; explicit setup; private temporary destination",
+    "prepared_data_recheck_network_denied": "PASS",
+    "gpu_available": false,
+    "model_snapshots_available": false,
+    "windows_native_run": false,
+    "powershell_parse_run": false,
+    "paid_provider_calls": 0,
+    "private_media_used": false,
+    "push_performed": false
+  },
+  "source_sha256": {
+    "installer/manager.py": "35002c7a838fd159857e198285c7158f307fcf996a83b789c712375d92b542a1",
+    "installer/windows/Wizard.cs": "62e3ee63a6e318616e96d5486bac4076f27b648718d53933105430c9a155e894",
+    "installer/windows/WizardProgress.cs": "0f101dc3c5e900ac297a4d96f9c017d91945239d31609878a140d4005a42001d",
+    "scripts/setup-models.py": "445b5a7d0dcd0355e6f70668ff83191d1c726982c3a9544549d17c3063e9c606",
+    "scripts/setup-models.sh": "04ac97b6923dc5bd0bde63a2d9681d9563d7360c9bb3720f275ef34316a4120e",
+    "scripts/setup-windows.ps1": "4dcf1fd36857ba77a34e853a365ec1f16c45e7bff82f9d93a81c6f1979ac8d42",
+    "src/ewp_transcripts/application.py": "8fb1eb59f43bbb35e16dc0ca14395dccca984e18a530e359d2d84d14d85acdf6",
+    "src/ewp_transcripts/cli.py": "db658dc7ce65bf405cba98040d572be340d5c4d589127ff97da8ea425bbac402",
+    "src/ewp_transcripts/doctor.py": "b2e301c6df4746bcf09cc3f293a036aaaf2ddb3fba72578de47e59c2b1b38248",
+    "src/ewp_transcripts/engines/amd.py": "8b823ba1180045401a0a7b3b444b964a00462849baf2a68cc363498e2f09139f",
+    "src/ewp_transcripts/engines/offline.py": "73a99d2aa51bffd79eca9102d67e163444c58ab1724fc9ec5f5cd695047bc120",
+    "src/ewp_transcripts/engines/pyannote.py": "52ced5d4bf5310cdf72a652e0377244d66052dd9b16056546ce0d33ff8e94c0e",
+    "src/ewp_transcripts/engines/whisperx.py": "1a7c64a3255dd660dc2a190489b3a27ede28d6a7952b24bcae13aa97c8115bb8",
+    "src/ewp_transcripts/local_workflow.py": "797feb6539a8ced3928a1590c7b417fdf9958b3fa143a80963f55a4b9bad1ad0",
+    "tests/integration/test_fresh_install_script.py": "107027af6854f9a64c324faa4a1ba3610f3af784ba49730731abeb2d15d6e257",
+    "tests/unit/test_distribution.py": "1a16b5b463e67becae8648e3e5f7cbc4bf4872c97298f254f3a6e9573accf5c1",
+    "tests/unit/test_local_workflow.py": "abf0e38fa11d53ca38ebe37152a50dbb90c43075aced7dfe253063fa770e66f6",
+    "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7"
+  },
+  "private_log_sha256": {
+    "verified.log": "de85fb649dd963a29e37dd5451b23485163115e5092b3bee8d54ba151933e8a0",
+    "integration-final.log": "0c3027e533c2e93920af14e1c7c7f8a63ccef1df22dcd7412b71936299f8704b",
+    "import-smoke.log": "189046831c45d382a0d614adddec778f753e10c4f881746d500b10690e3373bf",
+    "import-checkout.log": "189046831c45d382a0d614adddec778f753e10c4f881746d500b10690e3373bf",
+    "native-setup.log": "119d2298d67b580a5ed08a504da1c81a5c35fba48df9b69b14ebcea8b9c2592f",
+    "language-setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepared-data-probe.log": "54213c4c3a90a5cea2e2adf7bddc0a3591ada77f817806c9b3b6edacdeafd335"
+  },
+  "limitations": [
+    "No GPU/model execution on this VM",
+    "Synthetic silence cannot qualify speech decoder/embedding coverage or accuracy",
+    "No Windows/PowerShell/.NET/WebView/ACL/store qualification",
+    "Python network audit is not an OS/native firewall",
+    "Known ML checkpoint risks retained; no blanket acceptance",
+    "OSV raw records contain aliases and are not independent exploit counts",
+    "Native binary advisory coverage remains incomplete"
+  ]
+}
