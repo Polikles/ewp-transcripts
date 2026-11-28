@@ -129,19 +129,21 @@ Other exclusions remain in the roadmap. Artist work and unavailable hardware do 
 - [x] Retain policy TXT as a draft; preserve F01–F09 IDs for final comparison.
 - [ ] F01: officially supported default-off telemetry; Settings/CLI and queue/job checks, visible
       reactivation warning; real local inference/egress verification still needs available hardware.
-- [ ] F02/F04: no redirects, bounded provider/readiness responses, loopback proxy bypass; tests.
+- [x] F02/F04: Python provider/readiness redirects refused, reads bounded, loopback proxies bypassed;
+      real loopback tests pass. Native/strict-wall-clock coverage is explicit remaining review scope.
 - [ ] F03: literal candidate filename rendering; real browser/native confirmation remains pending.
 - [ ] F05: private atomic owned state, minimal default identifiers; prepare/run Windows ACL/credential
       and egress scenarios. Owner-selected shared output locations are not silently chmodded.
-- [ ] F06: document accepted trusted single-user machine boundary, per-OS-user credentials.
+- [x] F06: document owner-selected trusted single-user machine boundary/per-OS-user credentials.
 - [ ] F07: deny-only payloads and provenance, accepted variable-ASR routing warning, all-route
       conservative pricing. Explicit per-model text-provider selection is implemented; final runtime/UI qualification remains pending.
-- [ ] F08: report every unique advisory against actual APIs; separate conditional production loading/
+- [x] F08 initial assessment:145 rows in v2 relate every unique advisory to actual APIs; separate conditional production loading/
       download paths from features not reached and unresolved transitives. Propose compatible upgrades,
       with no blanket exception or unqualified ML stack change. Include native-inventory limitations.
-- [ ] F09: incorporate owner Hyper-V/SSH isolation facts without pretending account-side tool scopes
+- [x] F09: incorporate owner Hyper-V/SSH isolation facts without pretending account-side tool scopes
       were independently verified. No credential rotation/access mutation merely from this review.
 - [ ] New F10: stop observed WhisperX missing-tokenizer implicit download before local inference;
       test without models and qualify real inference when candidate is available.
-- [ ] Archive intermediate comparison report in a separate local commit, then owner decisions/tests;
+- [x] Prepare v2 intermediate comparison with145 advisory entries and a separate local report commit.
+- [ ] Owner chooses dependency update scope/native coverage, then candidate and workstation checks;
       final report EN+PL only after remediation, subsequent review and explicit risk/policy acceptance.

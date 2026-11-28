@@ -49,8 +49,9 @@ only deny (no mandatory ZDR), explicit downstream text-provider choice. Route ch
 consent and resume/provenance; model changes invalidate selections. No blanket dependency-risk
 acceptance. Advisory assessment addresses145 package/primary-ID entries, not165 proven exploits.
 
-Next: v2 intermediate comparison report, separately committed under docs/security/archive/; owner
-reviews dependency-update scope and prepared Windows/GPU/egress scenarios. No pins changed; current
+V2 intermediate comparison report is ready under docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md
+and receives its own local report commit. NEXT: owner reviews dependency-update scope and prepared
+Windows/GPU/egress scenarios. No pins changed; current
 WhisperX constraint prevents treating newer Torch as an isolated patch. Windows/PowerShell/GUI/native/
 real inference/network checks remain pending. Final EN+PL report must retain initial/new findings,
 before/after scope/actions/tests and explicit tradeoffs. NO PUSH until final report. Privacy TXT stays

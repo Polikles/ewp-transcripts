@@ -25,7 +25,8 @@
     "real_GPU_inference": "NOT RUN; unavailable on this VM",
     "Windows_ACL_CredentialManager_and_UI": "prepared scenarios, NOT RUN",
     "PowerShell_runtime": "unavailable; workstation parsing/execution pending",
-    "native_packaging_CI": "NOT RUN; no push or CI changes"
+    "native_packaging_CI": "NOT RUN; no push or CI changes",
+    "public_provider_metadata": "unauthenticated schema inspection and public docs, no audio/text/key"
   },
   "source_sha256": {
     "installer/manager.py": "079a7aed2ada486c04fef825bc75aba7b3d64626392619aad72ca72daca0cb8e",

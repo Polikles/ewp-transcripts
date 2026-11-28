@@ -30,10 +30,12 @@ blanket risk acceptance. Native binary advisory coverage remains incomplete.
 
 Windows scenarios/script prepared: ACL metadata, synthetic credential entry and bounded TCP sampling;
 no real key retrieval. PowerShell parsing/execution, real GUI/native controls and complete GPU/
-network inference remain pending on the owner's workstation. No new EXE/build/CI/provider operation.
+network inference remain pending on the owner's workstation. No new EXE/build/CI/paid inference;
+public provider metadata/documentation were inspected without a key or text.
 Original0.26.2 deliveries/pins/licenses/brand and spendUSD0.0291461230985028369 preserved.
 
-Next: archive v2 comparison in a separate local commit; owner selects dependency-update scope,
+V2 comparison ready at docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md, in a separate
+local report commit. NEXT: owner selects dependency-update scope,
 then qualify a concrete internal candidate on available Windows/GPU and incorporate results into
 subsequent review. Final report/policy approval and push remain pending. Do not turn pending checks
 or static advisory exclusions into a universal safety claim. Third-party code remains a boundary.
