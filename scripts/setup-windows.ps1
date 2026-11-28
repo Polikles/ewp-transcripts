@@ -1,6 +1,6 @@
 # Run from a source checkout in Windows PowerShell 5.1 or PowerShell 7.
 [CmdletBinding()]
-param([switch]$Install, [switch]$Repair, [switch]$SetupModels, [switch]$PublicOnly, [switch]$CloudOnly, [switch]$ProgressJson)
+param([switch]$Install, [switch]$Repair, [switch]$SetupModels, [switch]$PublicOnly, [switch]$CloudOnly, [switch]$ProgressJson, [switch]$DeferModelChecks)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 # Supported process-scoped telemetry opt-outs; inherited by setup/model/doctor workers.
@@ -92,7 +92,16 @@ try {
         & uv @modelArgs
         if ($LASTEXITCODE -ne 0) { throw 'Explicit model setup failed.' }
     }
-    $report = & uv run --locked --no-sync transcriber doctor --test-speech-runtime --json-output
+    $doctorArgs = @('run', '--locked', '--no-sync', 'transcriber', 'doctor', '--json-output')
+    # Managed setup prepares snapshots/language data next, then performs the full offline test.
+    if (!$CloudOnly -and !$DeferModelChecks) {
+        Write-SetupPhase 'models' 'Preparing sentence-tokenizer data for offline processing'
+        & uv run --locked --no-sync python -c "import runpy;runpy.run_path('scripts/setup-models.py')['prepare_language_data']()"
+        if ($LASTEXITCODE -ne 0) { throw 'Explicit language data preparation failed.' }
+        Write-SetupPhase 'local-workflow' 'Testing installed models offline on synthetic audio'
+        $doctorArgs += '--test-local-workflow'
+    }
+    $report = & uv @doctorArgs
     $doctorExit = $LASTEXITCODE
     if ($doctorExit -notin @(0, 3)) { throw 'Dependency diagnostics failed.' }
     $report | Write-Output

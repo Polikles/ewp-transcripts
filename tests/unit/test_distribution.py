@@ -36,6 +36,7 @@ exit 0
 from pathlib import Path
 if '--version' in sys.argv:print({actual or version!r})
 elif 'gui' in sys.argv:Path('launched').write_text('synthetic, no audio')
+elif 'doctor' in sys.argv:print('{{"checks": []}}')
 else:print('synthetic help')
 """
     files = {
@@ -1034,9 +1035,64 @@ def test_model_maintenance_runs_doctor_automatically_after_preparation(
     install(root, bundle(tmp_path, "1.0.0"))
     events = []
     monkeypatch.setattr(manager, "prepare_models", lambda *a, **kw: events.append("models"))
+    monkeypatch.setattr(
+        manager, "prepare_language_data", lambda *a, **kw: events.append("language")
+    )
     monkeypatch.setattr(manager, "diagnose_runtime", lambda *a, **kw: events.append("doctor"))
     assert manager.main(["models", "--root", str(root), "--model", "alignment_en"]) == 0
-    assert events == ["models", "doctor"]
+    assert events == ["models", "language", "doctor"]
+
+
+@pytest.mark.parametrize("local", [False, True])
+def test_automatic_workflow_diagnostics_only_execute_for_local_setup(tmp_path, monkeypatch, local):
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append((command, kwargs))
+        return json.dumps({"checks": [{"code": "local_workflow_asr_configured", "status": "pass"}]})
+
+    monkeypatch.setattr(manager, "run", run)
+    manager.diagnose_runtime(tmp_path, tmp_path / "release", local=local)
+    assert ("--test-local-workflow" in calls[0][0]) is local
+    assert (calls[0][1]["environment"].get("EWP_WORKFLOW_PROGRESS_JSON") == "1") is local
+
+
+def test_failed_offline_workflow_prevents_reporting_a_ready_local_install(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        manager,
+        "run",
+        lambda *a, **kw: json.dumps(
+            {"checks": [{"code": "local_workflow_alignment_pl", "status": "fail"}]}
+        ),
+    )
+    with pytest.raises(manager.InstallError, match="Offline model test failed"):
+        manager.diagnose_runtime(tmp_path, tmp_path / "release", local=True)
+
+
+@pytest.mark.parametrize("report", ["not json", "[]", '{"checks": [null]}', '{"checks": []}'])
+def test_invalid_or_absent_workflow_diagnostics_never_report_local_success(
+    tmp_path, monkeypatch, report
+):
+    monkeypatch.setattr(manager, "run", lambda *a, **kw: report)
+    with pytest.raises(manager.InstallError, match="invalid report|not performed"):
+        manager.diagnose_runtime(tmp_path, tmp_path / "release", local=True)
+
+
+def test_workflow_progress_is_forwarded_without_corrupting_captured_diagnostic_json(
+    tmp_path, capsys
+):
+    program = (
+        "import json;"
+        "print(json.dumps(dict(stage='local-workflow', message='alignment_pl', "
+        "item=2, total_items=4)));"
+        "print(json.dumps(dict(checks=[])))"
+    )
+    result = manager.run(
+        [sys.executable, "-c", program], cwd=tmp_path, environment=dict(os.environ), capture=True
+    )
+    assert json.loads(result) == {"checks": []}
+    event = json.loads(capsys.readouterr().out)
+    assert event["stage"] == "local-workflow" and event["item"] == 2
 
 
 def test_powershell_secret_channel_accepts_transport_bom_without_exposing_keys(

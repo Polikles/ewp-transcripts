@@ -30,6 +30,11 @@ alignment/diarization and no physical-card qualification.
 
 ## Install and launch
 
+Unreleased security work adds explicit model/language preparation followed by an offline synthetic
+readiness test; ordinary local processing must not fetch missing resources. See
+[local offline readiness and its limits](docs/security/LOCAL_OFFLINE_READINESS.md). This change is
+not included in the immutable 0.26.2 packages described below.
+
 Use the standalone Windows wizard `EwP-Setup-0.26.2.exe`, or the terminal packages below.
 Current acceptance builds are attached to [Installer build and Windows startup](https://github.com/Polikles/ewp-transcripts/actions/workflows/distribution.yml) (GitHub sign-in may be required), and supplied in the owner handoff. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
 

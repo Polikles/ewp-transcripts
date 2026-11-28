@@ -113,5 +113,5 @@ printf 'Pinned model preparation completed.\n'
 if [[ "$public_only" == "true" ]]; then
     printf 'Pyannote was skipped; doctor will report diarization as missing.\n'
 else
-    uv run --locked transcriber doctor
+    uv run --locked --no-sync transcriber doctor --test-local-workflow
 fi

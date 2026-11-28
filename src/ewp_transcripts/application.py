@@ -1553,11 +1553,18 @@ def application_version() -> str:
 
 
 def doctor(
-    *, config: ApplicationConfig | None = None, test_speech_runtime: bool = False
+    *,
+    config: ApplicationConfig | None = None,
+    test_speech_runtime: bool = False,
+    test_local_workflow: bool = False,
 ) -> DoctorResult:
     """Return sanitized diagnostics; native speech imports require an explicit test."""
 
-    return run_doctor(config=config, test_speech_runtime=test_speech_runtime)
+    return run_doctor(
+        config=config,
+        test_speech_runtime=test_speech_runtime,
+        test_local_workflow=test_local_workflow,
+    )
 
 
 def discover(

@@ -67,6 +67,9 @@ TorchLoader = Callable[[], _TorchModule]
 
 
 def _load_pyannote() -> _PyannoteModule:
+    from ewp_transcripts.engines.offline import enforce_local_offline
+
+    enforce_local_offline()
     prepare_speech_libraries()
     return cast(_PyannoteModule, importlib.import_module("pyannote.audio"))
 

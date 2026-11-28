@@ -32,7 +32,7 @@ verified-revision export through the same application services as the CLI.
 Checks the environment without running transcription.
 
 ```text
-transcriber doctor [--config PATH] [--json-output] [--test-speech-runtime]
+transcriber doctor [--config PATH] [--json-output] [--test-speech-runtime] [--test-local-workflow]
 ```
 
 Checks include:
@@ -53,6 +53,16 @@ downloads models or transcribes. For missing FFmpeg 4–7 libraries, stop the GU
 `bash scripts/repair-dependencies.sh` from the source checkout. The script restores the
 locked TorchCodec/pyannote packages and builds private compatible audio libraries only
 when a real WAV decode fails. See `WSL config/TROUBLESHOOTING.md` for repair details.
+
+`--test-local-workflow` additionally executes installed local ASR models, PL/EN alignment and
+diarization sequentially in isolated workers, on five seconds of synthetic silence and fixed
+alignment text. It includes the speech-library check. Workers use cache-only Hub/Transformers
+settings, disable known telemetry and reject Python socket connections/DNS/datagrams; they never
+download missing files or use user recordings/API keys. Each model has a 600-second worker limit.
+Missing models are explicitly untested (warnings); existing normal doctor requirements still apply.
+A failing executed stage makes doctor return exit code 3. Synthetic silence is a loading/readiness
+smoke test, not an ASR accuracy or complete GPU/network-egress qualification. See
+[offline readiness](security/LOCAL_OFFLINE_READINESS.md) for preparation, repair and boundaries.
 
 ## 3. `inspect`
 

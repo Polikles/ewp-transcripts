@@ -73,6 +73,19 @@ zero observations is **not** proof of no egress. Pair this with a controlled off
 
 ## 4. Stronger offline boundary check
 
+First install/repair a candidate containing the new offline readiness stage. Expect model/language
+preparation followed by a separate **Testing local models offline** stage and per-model item count.
+On a clean environment the preliminary Windows checks must not fail merely because Punkt data has
+not yet been prepared. Repeat update/model maintenance with preserved snapshots: no HF token or
+unnecessary model redownload should be required. Cloud-only installation must skip model execution.
+
+From the candidate's active application environment, run
+`python -m ewp_transcripts doctor --test-local-workflow --json-output` and retain the result privately.
+The test uses synthetic silence/fixed text, not the user's recordings. Confirm present selected
+models pass and absent unselected models are explicitly untested; a failed executed stage must stop
+local setup with repair guidance. Record durations and any 600-second worker limit on this hardware.
+Details/limitations: [local offline readiness](LOCAL_OFFLINE_READINESS.md).
+
 Use an isolated VM/checkpoint or temporarily disconnect the workstation's external network after
 models/data are prepared, retaining local loopback. Do not change project-wide firewall rules or
 disconnect a machine needed for remote access. Run the complete local test, including diarization,

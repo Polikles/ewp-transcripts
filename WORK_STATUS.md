@@ -8,8 +8,10 @@ AMD DLL import,189 visual previews; all6 product hashes and92 previous products 
 See docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json. Owner accepts theme, Snap and size.
 
 Source now contains an Unreleased security hardening batch; no new installer/package has been built.
-Delivered0.26.2 and pins remain unchanged. Full current quality gate:1298 passed/20 skipped/2 fork
-warnings; Ruff/format/mypy pass. No paid calls, private recordings, GPU qualification, native CI,
+Delivered0.26.2 remains unchanged. Unreleased source updates selected support-library pins while
+preserving the ML/model family; this is a candidate, not a newly qualified installer. Full current quality gate:1315 passed/20 skipped/2 existing fork
+warnings; Ruff/format/mypy pass (127 source files). Separate integration18 passed/4 deselected.
+Actual offline CPU imports and verified private FFmpeg/TorchCodec WAV decoding pass; CUDA is absent. No paid calls, private recordings, GPU qualification, native CI,
 attestation/distribution work or push. SpendUSD0.0291461230985028369 unchanged.
 
 ## Owner decisions now authoritative
@@ -50,9 +52,11 @@ consent and resume/provenance; model changes invalidate selections. No blanket d
 acceptance. Advisory assessment addresses145 package/primary-ID entries, not165 proven exploits.
 
 V2 intermediate comparison report is ready under docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md
-and receives its own local report commit. NEXT: owner reviews dependency-update scope and prepared
-Windows/GPU/egress scenarios. No pins changed; current
-WhisperX constraint prevents treating newer Torch as an isolated patch. Windows/PowerShell/GUI/native/
+in local commit94c3c0c. Owner then authorized safe defaults and whole-stack compatibility checks.
+V3 records selected security-library updates, cache-only local adapters, explicit tokenizer
+preparation and automatic/offline synthetic model checks after local installation/maintenance.
+NEXT: review V3 and execute the prepared Windows/GPU/egress scenarios on a candidate before
+final report/policy acceptance. The stable WhisperX constraint still prevents a Torch-only update. Windows/PowerShell/GUI/native/
 real inference/network checks remain pending. Final EN+PL report must retain initial/new findings,
 before/after scope/actions/tests and explicit tradeoffs. NO PUSH until final report. Privacy TXT stays
 DRAFT; stages4–5 REL-01/REL-02 and framework studies wait for acceptance of1–3.

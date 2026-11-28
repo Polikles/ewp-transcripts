@@ -4,7 +4,7 @@
    and dated checkpoints retain evidence; they do not reopen completed or cancelled work.
 2. Track every new user issue in TODO; each task gets a dated checkpoint and evidence/limitations.
    Immediate work belongs in TODO; selected scope/sequencing and backlog in docs/99-roadmap-v2.md.
-3. Preserve canonical schemas/lineage, model/runtime pins, approved copy/assets/licenses, private
+3. Preserve canonical schemas/lineage, approved ML/model family pins, copy/assets/licenses, private
    material and immutable deliveries. Product changes require meaningful checks and changelog/
    versioned handoff. Never claim GPU/provider qualification from model-free checks.
 4. Work autonomously within authorization; do not add broad benchmarks/manual gates merely after
@@ -37,9 +37,18 @@
 
 Full historical policy and sequencing are preserved in archive/project-status/inventory.json.
 
+Owner follow-up2026-11-28 authorizes safe defaults and whole-stack dependency compatibility work:
+supported telemetry remains off; explicit model/language preparation plus an offline synthetic
+workflow test occurs during local installation/maintenance, not on queue start. Selected support
+library security updates may be qualified as candidates while the stable ML/model family remains
+fixed. CPU/native import checks and graph resolution do not substitute for real Windows/GPU tests.
+Cancellation of older broad telemetry benchmarking never cancels current control regressions or
+bounded privacy/egress evidence. Final review/policy acceptance and NO PUSH remain binding.
+
 Latest owner sequencing overrides prior parallel-work suggestions: stages1–3 first, with report-
 based owner risk/remediation decisions. REL-01/REL-02 (stages4–5) must not start before acceptance
-of1–3. Reports/draft policy remain local EN outside Git pending approval; no speculative fixes.
+of1–3. Reports/draft policy remain local EN; approved archived drafts may have local commits,
+without push before the final report. No speculative fixes beyond authorized remediation.
 
 Owner update2026-11-28: F01–F09 hardening/research is authorized. V1 archived in its own local
 commit673dc25; each intermediate report gets a separate commit under docs/security/archive/.

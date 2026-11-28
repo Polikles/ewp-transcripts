@@ -651,7 +651,19 @@ def run(
                 if environment.get(name):
                     line = line.replace(environment[name], "[redacted]")
             if capture:
-                collected.append(line)
+                try:
+                    progress = json.loads(line)
+                except ValueError:
+                    progress = None
+                if isinstance(progress, dict) and progress.get("stage") == "local-workflow":
+                    emit(
+                        "local-workflow",
+                        str(progress.get("message", "Offline model test")),
+                        item=progress.get("item"),
+                        total_items=progress.get("total_items"),
+                    )
+                else:
+                    collected.append(line)
             else:
                 try:
                     event = json.loads(line)
@@ -1323,12 +1335,14 @@ def diagnose_runtime(
     emit("verify", "Running automatic runtime and model diagnostics")
     command = [str(app_python(release)), "-m", "ewp_transcripts", "doctor", "--json-output"]
     if local:
-        command.append("--test-speech-runtime")
+        emit("local-workflow", "Testing local models offline on synthetic audio; no user media")
+        command.append("--test-local-workflow")
     report = run(
         command,
         cwd=release / "app",
         environment={
             **app_env(root),
+            **({"EWP_WORKFLOW_PROGRESS_JSON": "1"} if local else {}),
             **({"EWP_LOCAL_ACCELERATOR": accelerator} if accelerator else {}),
         },
         capture=True,
@@ -1337,10 +1351,42 @@ def diagnose_runtime(
     try:
         result = json.loads(report)
     except ValueError:
-        # Tiny qualification fixtures do not implement the full doctor JSON contract.
-        emit("diagnostic", "Automatic diagnostics completed")
-        return
+        raise InstallError(
+            "Automatic diagnostics returned an invalid report; retry or repair"
+        ) from None
+    if (
+        not isinstance(result, dict)
+        or not isinstance(result.get("checks"), list)
+        or any(not isinstance(check, dict) for check in result["checks"])
+    ):
+        raise InstallError("Automatic diagnostics returned an invalid report; retry or repair")
+    if local and not any(
+        str(check.get("code", "")).startswith("local_workflow_") for check in result["checks"]
+    ):
+        raise InstallError("Offline model diagnostics were not performed; retry or repair")
     emit("diagnostic", "Automatic diagnostics completed", report=result)
+    if local and any(
+        check.get("code", "").startswith("local_workflow_") and check.get("status") == "fail"
+        for check in result.get("checks", [])
+    ):
+        raise InstallError(
+            "Offline model test failed. Repair local models/runtime while online and repeat "
+            "doctor --test-local-workflow before local processing; see the diagnostic report."
+        )
+
+
+def prepare_language_data(root: Path, release: Path) -> None:
+    """Explicit online setup step, including maintenance with preserved model snapshots."""
+    emit("models", "Preparing local sentence-tokenizer data for offline processing")
+    run(
+        [
+            str(app_python(release)),
+            "-c",
+            "import runpy;runpy.run_path('scripts/setup-models.py')['prepare_language_data']()",
+        ],
+        cwd=release / "app",
+        environment=app_env(root),
+    )
 
 
 def changed_model_codes(root: Path, bundle: Path) -> list[str]:
@@ -1643,6 +1689,7 @@ def install(
                         str(release / "app/scripts/setup-windows.ps1"),
                         "-Install",
                         "-ProgressJson",
+                        "-DeferModelChecks",
                         *([] if local else ["-CloudOnly"]),
                     ],
                     cwd=release / "app",
@@ -1665,33 +1712,7 @@ def install(
                     hf_checked=hf_checked,
                 )
             if local:
-                emit("models", "Checking local sentence-tokenizer data")
-                with tempfile.TemporaryDirectory(
-                    prefix="ewp-language-", dir=root / "cache"
-                ) as neutral:
-                    program = (
-                        "from nltk import data;"
-                        "data.find('tokenizers/punkt_tab/english/');"
-                        "data.find('tokenizers/punkt_tab/polish/')"
-                    )
-                    probe = subprocess.run(
-                        [str(python), "-I", "-c", program],
-                        cwd=neutral,
-                        env=env,
-                        capture_output=True,
-                    )
-                if probe.returncode:
-                    run(
-                        [
-                            str(python),
-                            "-c",
-                            "import runpy;"
-                            "runpy.run_path('scripts/setup-models.py')"
-                            "['prepare_language_data']()",
-                        ],
-                        cwd=release / "app",
-                        environment=env,
-                    )
+                prepare_language_data(root, release)
             emit("verify", "Checking installed version and runtime")
             actual = run(
                 [str(python), "-m", "ewp_transcripts", "--version"],
@@ -2393,6 +2414,7 @@ def main(argv: list[str] | None = None) -> int:
                     terms=args.accept_model_terms,
                     secrets=secrets,
                 )
+                prepare_language_data(root, release)
                 diagnose_runtime(root, release, local=True)
                 state["local_models"] = True
                 atomic_json(root / "installation.json", state)

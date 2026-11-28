@@ -295,6 +295,7 @@ sealed partial class Wizard : Window
             "python" => T("Preparing the Python runtime…", "Przygotowywanie środowiska Python…"),
             "media" => T("Downloading and installing FFmpeg…", "Pobieranie i instalowanie FFmpeg…"),
             "models" => T("Preparing local models…", "Przygotowanie modeli lokalnych…"),
+            "local-workflow" => T("Testing local models offline on synthetic audio…", "Testowanie modeli lokalnych offline na sygnale syntetycznym…"),
             "verify" => T("Checking installed program…", "Sprawdzanie zainstalowanego programu…"),
             "credentials" => T("Saving the optional key in the OS store…", "Zapisywanie opcjonalnego klucza w magazynie systemowym…"),
             "cancel" => T("Cancelling safely… Downloaded cache files will remain.", "Bezpieczne anulowanie… Pobrane pliki cache pozostaną."),

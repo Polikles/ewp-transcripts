@@ -4,6 +4,18 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Prepare sentence-tokenizer data during explicit installation/maintenance, then automatically
+  test installed local models offline on synthetic audio. Add `doctor --test-local-workflow`
+  and optional `scripts/setup-models.py --test-workflow`; report model-by-model progress and
+  failed tests instead of silently downloading dependencies during transcription. Defer managed
+  Windows model checks until after model/language preparation; preserve cloud-only installation.
+- Enforce Hub/Transformers cache-only controls when local engines load. Diagnostic workers also
+  reject Python socket traffic; this is not an OS firewall or a guarantee about arbitrary native code.
+- Resolve the whole Linux/Windows dependency graph and update selected advisory-affected support
+  libraries, including NLTK, CA/HTTP/cache helpers and Lightning/OpenTelemetry families. Preserve
+  the WhisperX/Torch/TorchAudio/TorchVision/TorchCodec/pyannote model family and model revisions;
+  newer incompatible ML families and real Windows/GPU qualification remain separate work.
+
 - Apply the owner-approved first security hardening batch: supported default-off dependency telemetry,
   Settings/CLI checks and queue/job rechecks with visible reactivation warnings; redirect refusal,
   bounded HTTP responses and proxy bypass for loopback APIs; literal candidate-filename rendering,

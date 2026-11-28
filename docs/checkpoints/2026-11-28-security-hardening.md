@@ -1,41 +1,69 @@
-# Security hardening and internal review — 2026-11-28
+# Security hardening and offline readiness — 2026-11-28
 
-Owner reviewed the v1 draft and supplied D1–D9 decisions; archived Markdown/policy TXT in local
-commit673dc25. Each report revision gets its own commit. NO PUSH until final report, with final
-EN and matching PL versions. Intermediate reports remain in docs/security/archive/. No framework
-mapping, attestation/distribution implementation or public release before acceptance of stages1–3.
+## Authority and frozen baselines
 
-This batch implements supported default-off dependency telemetry, Settings/CLI and queue/job
-checks with content-free repair warnings; bounded no-redirect provider/readiness HTTP including
-translation readiness, loopback proxy bypass; literal candidate labels; private atomic owned state
-and fewer default recording identifiers. New F10 guards the observed missing-NLTK inference download.
+Owner reviewed V1 and supplied D1–D9; V1 is archived in local commit673dc25. Source hardening is
+in a24505c; V2 comparison/advisory triage is in94c3c0c. Each report has its own LOCAL commit.
+NO PUSH until final EN report with corresponding PL. Intermediate reports stay in archive; policy
+TXT remains draft. No framework mapping, attestation/distribution, public release or stages4–5
+before acceptance of1–3. Delivered0.26.2/source040e008/native run45970090999 remain immutable.
 
-Owner cloud decisions: retain ASR with variable-provider disclosure; require data_collection=deny,
-not mandatory ZDR; explicit text-provider choice bound to model. Implement fixed only/order routing,
-no fallback, saved choice/provenance, route-bound consent/resume and no transfer without a choice.
-Public provider metadata lookup is explicit, unauthenticated and CSRF-guarded. Cost estimates cover
-all ASR catalog routes rather than a provider allowlist the endpoint does not enforce.
+Latest owner follow-up authorizes safe defaults without unnecessary workflow disruption, full
+library compatibility assessment and explicit preparation/testing of local models during setup.
+Supported telemetry remains off; no hidden downloads while processing. Earlier blanket pin-hold
+instructions now permit selected support-library security updates; stable ML/model family stays fixed.
 
-Current model-free quality gate PASS:1298 passed/20 skips/2 existing fork warnings; Ruff/format/
-mypy PASS (125 source files). Real loopback transport regression covers seven paths, without real
-keys/audio/paid providers. Separate initial-batch integration18 passed/4 deselected; final all-test
-gate reruns integration with the later routing changes. Evidence JSON links exact source hashes.
+## V1 to V2
 
-F08 assessment covers145 unique package/advisory-ID rows from165 original records/143 alias groups,
-with function/path-specific relevance, conditional production exposure and honest unknowns. No pins
-changed. Actual pyannote checkpoint path uses weights_only=False and Lightning loading. WhisperX3.8.6
-requires Torch~=2.8.0/TorchAudio~=2.8.0/TorchVision~=0.23.0 and codec<0.8: a Torch2.10+ fix cannot be
-treated as an isolated compatible patch. Propose a separately qualified dependency update, not a
-blanket risk acceptance. Native binary advisory coverage remains incomplete.
+Implemented known telemetry opt-outs/Settings/CLI/queue/job checks, repaired-control warnings,
+bounded no-redirect provider HTTP and loopback proxy bypass, literal candidate labels, private owned
+state and fewer default identifiers. Explicit per-model text-provider choice uses only/order,
+no fallback and route-bound consent/provenance/resume. Cloud ASR remains available with variable
+provider warning; require data_collection=deny, not mandatory ZDR. Missing tokenizer fallback F10
+is guarded. V2 gate1298 passed/20 skipped;145 initial package/advisory-ID rows retained separately.
 
-Windows scenarios/script prepared: ACL metadata, synthetic credential entry and bounded TCP sampling;
-no real key retrieval. PowerShell parsing/execution, real GUI/native controls and complete GPU/
-network inference remain pending on the owner's workstation. No new EXE/build/CI/paid inference;
-public provider metadata/documentation were inspected without a key or text.
-Original0.26.2 deliveries/pins/licenses/brand and spendUSD0.0291461230985028369 preserved.
+## V3 candidate changes
 
-V2 comparison ready at docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md, in a separate
-local report commit. NEXT: owner selects dependency-update scope,
-then qualify a concrete internal candidate on available Windows/GPU and incorporate results into
-subsequent review. Final report/policy approval and push remain pending. Do not turn pending checks
-or static advisory exclusions into a universal safety claim. Third-party code remains a boundary.
+Local backend imports enforce supported Hub/Transformers cache-only controls alongside telemetry.
+Managed install/update/repair/model maintenance prepares/checks PL/EN Punkt data explicitly before
+an automatic doctor --test-local-workflow. Windows preliminary checks defer model tests until after
+preparation. Installed ASR variants, PL/EN alignment and diarization run sequentially in isolated
+workers on synthetic silence/fixed alignment text, with a600-second model limit, no user media or
+credential-store access, sanitized statuses and optional per-model installer progress. Workers deny
+Python socket/DNS/datagram audit events; native/third-party/OS egress remains a boundary. Missing
+models are untested, failed execution or malformed/absent diagnostic reports cannot imply success.
+Cloud-only setup skips execution; there is no queue-time download fallback. Explicit CLI/helper
+repeat mode and Windows scenarios are documented in security/LOCAL_OFFLINE_READINESS.md.
+
+Whole graph resolved for configured Linux/Windows/Python3.12 environments:153 to155 lock entries;
+20 updates and2 coordinated OpenTelemetry additions. Matching Windows CPython3.12 wheels exist for
+all22 changes. Selected fixes include NLTK, HTTP/CA/cache helpers, Lightning, OpenTelemetry,
+setuptools, Pillow and Mako. Stable WhisperX3.8.6/Torch2.8/TorchAudio2.8/TorchVision0.23/codec0.7/
+pyannote4.0.7/Transformers4.57.6/Hub0.36.2 and immutable model revisions preserved. Latest stable
+WhisperX constrains the older ABI/Hub family; a Torch/Transformers latest-version jump is not an
+isolated compatible patch. Retain actual checkpoint-loading risk rather than blanket acceptance.
+
+Latest OSV query:154 named/versioned lock entries,20 raw records in Torch and Transformers. These
+are not20 independent exploitable bugs; aliases/source coverage differ from the initial165 raw
+scanner records. All145 original review rows/reachability and new Mako/Pillow findings remain in V3.
+Native-binary advisory coverage is still incomplete. New graph resolution is not GPU qualification.
+
+## Verification and remaining work
+
+Full final gate PASS:1315 passed/20 skipped/2 existing fork warnings; Ruff/format/mypy127 files PASS.
+Separate integration18 passed/4 deselected. uv lock --check --offline and uv pip check PASS
+(152 installed distributions). Actual offline imports of the speech family/CTC classes/native codec
+PASS, from neutral and checkout CWD. Private FFmpeg7.1.5 source SHA verified and TorchCodec decoded
+real synthetic PCM samples exactly. Explicit NLTK setup into a private temporary directory PASS;
+repeat preparation with Python socket events denied PASS without a download. Temporary shared-mode
+directory rejection was preserved, not bypassed; NLTK safe-import/path controls stay enabled.
+
+No GPU or model snapshots on this VM: complete synthetic model execution and authorized real-speech
+Windows/GPU/egress verification remain pending. PowerShell/C#/WebView/UI/OS-store/ACL scenarios are
+prepared, not run here; no PowerShell/.NET/native CI.20 existing skips remain explicit. No new EXE,
+public push, paid call, real recording or credential inspection; provider spendUSD0.0291461230985028369.
+
+V3 source/test hashes and content-free compatibility evidence are in the matching offline-readiness
+JSON checkpoint; private detailed logs/metadata are kept beside the repo in private-reviews/.
+NEXT: review V3, qualify a concrete Windows/GPU candidate and incorporate workstation results.
+Then finalize EN+PL report and policy for owner acceptance. Stages4–5 and framework mapping WAIT.

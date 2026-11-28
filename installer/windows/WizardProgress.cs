@@ -28,8 +28,8 @@ sealed partial class Wizard
         downloadAmount.Text = downloadRate.Text = downloadEta.Text = "";
         downloadsStarted.Clear(); downloadsFinished.Clear(); downloadBytes.Clear(); overallPhase = 0;
         operationPhases = operation is "install" or "update" or "repair" && !repairModels
-            ? ["extract", "python", "dependencies", "media", ..(LocalSelected ? new[] { "models" } : Array.Empty<string>()), "verify", ..(orValid && operation == "install" ? new[] { "credentials" } : Array.Empty<string>()), "register"]
-            : operation == "models" || repairModels ? ["models", "verify", "register"]
+            ? ["extract", "python", "dependencies", "media", ..(LocalSelected ? new[] { "models" } : Array.Empty<string>()), "verify", ..(LocalSelected ? new[] { "local-workflow" } : Array.Empty<string>()), ..(orValid && operation == "install" ? new[] { "credentials" } : Array.Empty<string>()), "register"]
+            : operation == "models" || repairModels ? ["models", "verify", "local-workflow", "register"]
             : operation == "uninstall" ? ["preview", "shutdown", "removal"] : ["verify", "register"];
         operationProgress.IsIndeterminate = true; operationProgress.Value = overallProgress.Value = 0;
         RefreshOverallProgress();
@@ -111,6 +111,14 @@ sealed partial class Wizard
         else if (stage == "model-item")
         {
             activityProgress.Text = text; operationProgress.IsIndeterminate = true;
+            downloadProgress.Text = downloadAmount.Text = downloadRate.Text = downloadEta.Text = "";
+        }
+        else if (stage == "local-workflow")
+        {
+            operationProgress.IsIndeterminate = true;
+            activityProgress.Text = item is JsonElement check && check.TryGetProperty("item", out var number) && number.ValueKind == JsonValueKind.Number && check.TryGetProperty("total_items", out var checks)
+                ? T("Offline test ", "Test offline ") + number.GetInt32() + " / " + checks.GetInt32() + " · " + text
+                : T("Testing local models offline", "Testowanie modeli lokalnych offline");
             downloadProgress.Text = downloadAmount.Text = downloadRate.Text = downloadEta.Text = "";
         }
         else if (stage.Length > 0)

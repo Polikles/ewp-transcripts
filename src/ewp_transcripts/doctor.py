@@ -349,6 +349,7 @@ def run_doctor(
     kernel_release: str = platform.release(),
     os_release: Mapping[str, str] | None = None,
     test_speech_runtime: bool = False,
+    test_local_workflow: bool = False,
     system: str = platform.system(),
 ) -> DoctorResult:
     """Run deterministic lightweight checks without importing ML backends."""
@@ -385,7 +386,7 @@ def run_doctor(
                     runner, environ, amd=effective_config.models.accelerator == "amd"
                 ),
             )
-            if test_speech_runtime
+            if test_speech_runtime or test_local_workflow
             else ()
         ),
         _model_check(
@@ -416,6 +417,10 @@ def run_doctor(
         ),
         _token_check(environ),
     )
+    if test_local_workflow:
+        from ewp_transcripts.local_workflow import test_local_workflow as run_workflow_test
+
+        checks += run_workflow_test(effective_config)
     return DoctorResult(
         application_version=__version__,
         ready=all(check.status is not DiagnosticStatus.FAIL for check in checks),

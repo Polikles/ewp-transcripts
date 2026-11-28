@@ -2097,12 +2097,23 @@ def doctor_command(
             help="Explicitly load native speech libraries in a child process; no model download.",
         ),
     ] = False,
+    test_local_workflow: Annotated[
+        bool,
+        typer.Option(
+            "--test-local-workflow",
+            help="Test installed local models offline on synthetic audio; no downloads.",
+        ),
+    ] = False,
 ) -> None:
-    """Check the local environment without loading transcription models."""
+    """Check the environment; model execution requires --test-local-workflow."""
 
     try:
         config = load_config(explicit_path=config_path)
-        result = doctor(config=config, test_speech_runtime=test_speech_runtime)
+        result = doctor(
+            config=config,
+            test_speech_runtime=test_speech_runtime,
+            **({"test_local_workflow": True} if test_local_workflow else {}),
+        )
     except ApplicationError as error:
         _expected_error(error)
     if json_output:

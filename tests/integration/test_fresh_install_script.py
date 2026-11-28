@@ -70,5 +70,5 @@ def test_model_setup_script_has_valid_syntax_and_explicit_security_boundary() ->
     assert "unset HF_TOKEN" in text
     assert "f0fe81560cb8b68660e564f55dd99207059c092e" in text
     assert "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee" in text
-    assert "uv run --locked transcriber doctor" in text
+    assert "uv run --locked --no-sync transcriber doctor --test-local-workflow" in text
     assert "git pull" not in text

@@ -64,9 +64,9 @@ class _TorchModule(Protocol):
 
 def _load_whisperx() -> _WhisperXModule:
     from ewp_transcripts.engines.ffmpeg_compat import prepare_speech_libraries
-    from ewp_transcripts.telemetry import enforce_telemetry_policy
+    from ewp_transcripts.engines.offline import enforce_local_offline
 
-    enforce_telemetry_policy()
+    enforce_local_offline()
     # The pinned WhisperX alignment retries missing punkt data with nltk.download.
     # Setup prepares both supported languages; normal inference must fail before that
     # implicit network path rather than silently repair dependencies while processing.

@@ -15,6 +15,12 @@ post-release priorities; the accepted scope and first-release gates below do not
 
 ## Delivered foundation
 
+Current authorized security work also covers safe telemetry-off defaults, whole-graph library
+compatibility, selected advisory fixes and explicit install-time preparation plus synthetic offline
+model tests. These are Unreleased source changes; stable ML/model pins and delivered0.26.2 remain
+separate. Real Windows/GPU/egress checks and final report/policy approval are still pending; this
+does not start attestations, publication or post-release features. See the active security checkpoint.
+
 <a id="13-gui"></a>
 
 Product **0.26.2** is internally delivered and qualified. Canonical JSON/immutable lineage,

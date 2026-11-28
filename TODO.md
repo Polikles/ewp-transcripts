@@ -1,7 +1,7 @@
 # Current TODO — owner plan revision, 2026-11-27
 
-Delivered product remains **0.26.2**. This task changes plans and release policy, not runtime,
-installer hardware gates or CI execution. The older mandatory-signing rule is superseded:
+Delivered product remains **0.26.2**. Unreleased security hardening now includes runtime/installer
+changes and selected support-library updates; delivered packages, hardware gates and CI are unchanged. The older mandatory-signing rule is superseded:
 the first several public releases may be unsigned. Keep signing instructions/keys outside Git.
 
 ACTIVE owner sequence2026-11-28: v1 reviewed and archived (673dc25), F01–F09 remediation/research
@@ -35,6 +35,13 @@ feature priority or an instruction to start every optional item in numeric order
       No secret values in evidence; distinguish VM-held and connector/service-held credentials.
       V1 reviewed/archived in local commit673dc25; authorized remediation is implemented in Unreleased
       source. Intermediate/final review and Windows/GPU/dependency qualification remain pending.
+      Latest owner direction: choose safe defaults; disable supported telemetry; assess the entire
+      dependency graph; explicitly prepare files during installation and test local workflow offline.
+      Implemented candidate: cache-only local engines, NLTK preparation before Windows model checks,
+      synthetic per-model offline diagnostics after local install/update/repair/model maintenance,
+      CLI repeat mode and selected advisory fixes. V3 archives the comparison; real Windows/GPU and
+      egress qualification remain pending. Do not convert a synthetic silence test into an accuracy
+      or complete decoder/embedding-path claim. No general acceptance of remaining ML risks.
 - [ ] **PRIV-01 — FIRST-RELEASE GATE:** Draft the factual policy from the inventory/review and obtain
       owner approval before release/publication. Publisher/contact approved in SECURITY_REVIEW_PLAN;
       actual processing/provider roles still need evidence. EN first, PL/public links after review.

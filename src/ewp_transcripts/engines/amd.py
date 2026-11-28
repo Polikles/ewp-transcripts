@@ -142,6 +142,13 @@ class AmdAsrEngine(_HipAsrEngine):
 def _worker() -> None:
     import contextlib
 
+    from ewp_transcripts.engines.offline import enforce_local_offline
+
+    enforce_local_offline()
+    if os.environ.get("EWP_OFFLINE_DIAGNOSTIC") == "1":
+        from ewp_transcripts.engines.offline import deny_worker_network
+
+        deny_worker_network()
     try:
         payload = json.load(sys.stdin)
         with contextlib.redirect_stdout(sys.stderr):

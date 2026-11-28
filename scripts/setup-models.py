@@ -28,8 +28,15 @@ def prepare_language_data() -> None:
             if path
         )
     script = (
-        "from nltk import download; "
-        "raise SystemExit(0 if download('punkt_tab', quiet=True, raise_on_error=True) else 1)"
+        "from nltk import data, download\n"
+        "try:\n"
+        "    for language in ('english', 'polish'):\n"
+        "        data.find(f'tokenizers/punkt_tab/{language}/')\n"
+        "except LookupError:\n"
+        "    if not download('punkt_tab', quiet=True, raise_on_error=True):\n"
+        "        raise SystemExit(1)\n"
+        "for language in ('english', 'polish'):\n"
+        "    data.find(f'tokenizers/punkt_tab/{language}/')\n"
     )
     with tempfile.TemporaryDirectory(prefix="ewp-nltk-setup-") as directory:
         result = subprocess.run(
@@ -53,6 +60,8 @@ def main() -> None:
     )
     parser.add_argument("--force-download", action="store_true")
     parser.add_argument("--progress-json", action="store_true")
+    parser.add_argument("--test-workflow", action="store_true",
+                        help="After downloads, test installed models offline on synthetic audio.")
     args = parser.parse_args()
     if not args.yes and input("Download pinned models/language data? [y/N] ").lower() != "y":
         raise SystemExit("Cancelled")
@@ -166,6 +175,13 @@ def main() -> None:
         if args.progress_json:
             print(json.dumps({"stage": "model-complete", "message": repository}), flush=True)
     print("Pinned model preparation complete.")
+    if args.test_workflow:
+        result = subprocess.run(
+            [sys.executable, "-m", "ewp_transcripts", "doctor", "--test-local-workflow"],
+            check=False,
+        )
+        if result.returncode:
+            raise SystemExit(result.returncode)
 
 
 if __name__ == "__main__":

@@ -21,8 +21,10 @@ project (owner-supplied, not independently verified service scopes). OpenRouter 
 KEEP cloud ASR with variable-provider warning; REQUIRE data_collection=deny, NOT mandatory ZDR.
 Owner chose explicit per-model text-provider selection; implement and validate model binding, fixed
 request routing, saved settings/provenance and no transfer without a selection. F08 requires specific
-advisory reachability and compatibility assessment, not raw counts or blind ML upgrades. Existing
-runtime/model pins and delivered0.26.2 remain immutable until a qualified update is agreed.
+advisory reachability and compatibility assessment, not raw counts or blind ML upgrades. Delivered0.26.2 remains immutable. Owner follow-up authorizes safe defaults, full dependency
+compatibility assessment and explicit install-time preparation/offline model checks. Keep the
+stable WhisperX/Torch/TorchAudio/TorchVision/TorchCodec/pyannote family/model revisions; selected
+support-library security updates are authorized candidates, with actual Windows/GPU limits recorded.
 Stage1 report reviewed as draft; remediation/final policy/report acceptance still outstanding.
 DO NOT begin REL-01/REL-02 (stages4–5), framework work or publication before acceptance of1–3.
 NEXT: complete authorized hardening/evidence, intermediate report and concrete remaining decisions.
