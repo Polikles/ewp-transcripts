@@ -66,3 +66,9 @@ NOW: finish native-component review and build a local Windows test package/instr
 owner downloads from this VM, runs tests, returns results. Then fixes and a new EN report; ONLY
 AFTER owner accepts that report prepare PL and updated EN/PL policy. Attestations/public release
 preparation come afterward. NO PUSH/Actions. Do not produce the next formal report before results.
+
+Completion2026-11-28: native review and local Windows packet0.26.3 are READY; see active checkpoint
+2026-11-28-native-security-test-candidate.md. Frozen binary source4815b6d; code8d1b17a; full
+checks1322 per interpreter,19 integration; actual Windows/GPU/egress tests await the owner. Do not
+rebuild/repeat completed work or start a new full report before results. Next: inspect incoming
+Windows reports, apply justified fixes, issue next EN review; PL/policy only after its acceptance.

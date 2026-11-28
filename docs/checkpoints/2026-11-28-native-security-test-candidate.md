@@ -1,6 +1,6 @@
 # Native security review and Windows test candidate — 2026-11-28
 
-Status: IN PROGRESS. Owner authorizes native-component review and a locally built Windows test
+Status: READY FOR OWNER WINDOWS TESTS. Owner authorizes native-component review and a locally built Windows test
 package, scripts and focused instructions. Owner will download it from this VM, run the tests and
 return results. No push/Actions/publication/attestation. ML residuals are part of the assessed
 third-party software trust boundary, not a separate requested risk gate. Preserve exact findings
@@ -49,3 +49,31 @@ Current vendor metadata/relevance/limits are in the separately committed archive
 NEXT: freeze source; build complete local installer; verify bundle/source/pins/licenses/digests and
 form one downloadable Windows test ZIP. Preserve immutable older deliveries, then hand off to owner.
 Record final hashes/build status and exact source below after packaging. Do not start attestations.
+
+## Final local delivery
+
+Frozen build source4815b6dc50525ce54b575a13c4b3b774f4789a88 (implementation8d1b17a;
+archived native working inventory4815b6d). Complete local self-contained Windows build PASS.
+NuGet installer audit initially lacked sandbox network access; all-mode network-enabled restore
+was rerun successfully without advisory warnings. Initial temporary quota failure was cleaned and
+the full build completed in a fresh directory; final EXE bytes match the first completed EXE.
+No prior delivery was modified; all6 accepted0.26.2 hashes reverified. V1/V2/V3 unchanged.
+
+One downloadable packet:
+/home/linuch/project-ewp/deliveries/ewp-0.26.3-windows-security-tests/EwP-Windows-security-tests-0.26.3.zip
+136160807 bytes; SHA25646d9a20a35f847ab618a7511246f6aca60015b5437741d55a958971f9f80f5d2.
+Contains EXE142220110 bytes, private test scripts/template, PL instructions, working native inventory,
+build-info and per-file hashes. EXE SHA256c0c54c90353dfb87cf2658ecd832c3ed1a299c85219ca92b614fd2cacea46702.
+Every bundle/packet digest and AMD64 Windows-GUI PE header checked; no models/private media in packet.
+Full6 build products retained separately in deliveries/ewp-0.26.3-installers. Not a public release.
+
+Content-free evidence:2026-11-28-native-security-test-candidate-evidence.json. Private reviewed
+logs/metadata0700/0600 in private-reviews/2026-11-28-native-components. Owned scratch is removed
+following evidence preservation. Working instructions/README are also beside the downloadable ZIP.
+
+NEXT: owner downloads/extracts packet; runs SetupOnly, update and focused installed/native/model/
+real-speech/offline/egress checks; returns newest result ZIP and setup report to
+/home/linuch/project-ewp/incoming/windows-0.26.3/ (or home VM). Review results/fix first; next full EN
+report only afterward. Owner acceptance precedes PL report and updated EN/PL policy. No push/Actions,
+attestations or public-release preparation until the agreed later stage. No new product decisions
+are required to run the prepared tests. Actual Windows/GPU/OS-store/ACL/egress remain unperformed here.

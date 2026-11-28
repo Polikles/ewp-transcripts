@@ -8,13 +8,18 @@ Local1261 passed/20 Windows skips, native48 wizard groups/18 filesystem cases/6 
 AMD DLL import,189 visual previews; all6 product hashes and92 previous products verified.
 See docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json. Owner accepts theme, Snap and size.
 
-Source now identifies internal candidate0.26.3; local packaging is in progress. No push or Actions.
-The following old1315-test evidence belongs to V3; current candidate verification is in the active checkpoint.
-Delivered0.26.2 remains unchanged. Unreleased source updates selected support-library pins while
-preserving the ML/model family; this is a candidate, not a newly qualified installer. Full current quality gate:1315 passed/20 skipped/2 existing fork
-warnings; Ruff/format/mypy pass (127 source files). Separate integration18 passed/4 deselected.
-Actual offline CPU imports and verified private FFmpeg/TorchCodec WAV decoding pass; CUDA is absent. No paid calls, private recordings, GPU qualification, native CI,
-attestation/distribution work or push. SpendUSD0.0291461230985028369 unchanged.
+Internal candidate **0.26.3 is READY FOR OWNER WINDOWS TESTS**, source4815b6dc50525ce54b575a13c4b3b774f4789a88.
+Packet: /home/linuch/project-ewp/deliveries/ewp-0.26.3-windows-security-tests/EwP-Windows-security-tests-0.26.3.zip
+136160807 bytes; SHA25646d9a20a35f847ab618a7511246f6aca60015b5437741d55a958971f9f80f5d2.
+Six local build products: deliveries/ewp-0.26.3-installers. Complete unsigned self-contained cross-build,
+source/bundle/native/packet digests PASS. No push/Actions/public release; prior0.26.2 hashes unchanged.
+
+Candidate gate1322 passed/20 skipped/2 existing fork warnings; Ruff/format/mypy127 source files PASS.
+Same full tests PASS on actual isolatedCPython3.12.16; separate integration19/4 deselected. Real CPU
+speech/CTC imports and TorchCodec/PyAV exact PCM decode with network audit denied PASS. PowerShell7.6.10
+grammar and V8 syntax PASS. No actual Windows/GPU/models/ACL/store/egress on this VM. Details/evidence
+in active checkpoint. SpendUSD0.0291461230985028369 unchanged. Next: owner Windows results, then
+fixes/new EN report; only after its acceptance PL report and updated EN/PL policy, then release stages.
 
 ## Owner decisions now authoritative
 

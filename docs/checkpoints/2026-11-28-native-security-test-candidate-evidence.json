@@ -1,0 +1,168 @@
+{
+  "recorded_utc": "2026-11-28T16:03:46.781781+00:00",
+  "candidate_version": "0.26.3",
+  "implementation_commit": "8d1b17a",
+  "source_commit": "4815b6dc50525ce54b575a13c4b3b774f4789a88",
+  "owner_decision": "Assessed ML residuals are part of general third-party software/vendor trust boundary; overall report/policy approval follows Windows tests.",
+  "sequence": [
+    "local native review/test package",
+    "owner Windows results",
+    "fixes and next full EN report",
+    "owner accepts report",
+    "PL report and updated EN/PL policy",
+    "attestations/public release preparation"
+  ],
+  "checks": {
+    "quality_gate": {
+      "passed": 1322,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy_files": 127,
+      "mypy": "PASS"
+    },
+    "python_3_12_16_full_tests": {
+      "passed": 1322,
+      "skipped": 20,
+      "warnings": 2
+    },
+    "integration": {
+      "passed": 19,
+      "deselected": 4
+    },
+    "native_cpu_imports_pcm": "PASS with Python socket audit denied",
+    "actual_gpu_model_execution": false,
+    "web_javascript_v8_syntax": "PASS; no DOM execution on Linux",
+    "powershell_grammar": {
+      "engine": "7.6.0.500",
+      "results": [
+        {
+          "file": "Invoke-EwPWindowsChecks.ps1",
+          "errors": []
+        },
+        {
+          "file": "Measure-EwPPrivacy.ps1",
+          "errors": []
+        },
+        {
+          "file": "setup-windows.ps1",
+          "errors": []
+        },
+        {
+          "file": "Install-EwP.ps1",
+          "errors": []
+        },
+        {
+          "file": "Remove-EwP.ps1",
+          "errors": []
+        }
+      ]
+    },
+    "powershell_package_version": "7.6.10",
+    "windows_script_execution": false,
+    "native_wpf_self_contained_compile": "PASS",
+    "nuget_audit": "network-enabled all-mode restore PASS, no advisory warnings; initial sandbox feed denial retried",
+    "pe_headers": [
+      {
+        "role": "installer",
+        "machine": "AMD64",
+        "subsystem": "Windows GUI",
+        "sha256": "c0c54c90353dfb87cf2658ecd832c3ed1a299c85219ca92b614fd2cacea46702"
+      },
+      {
+        "role": "desktop",
+        "machine": "AMD64",
+        "subsystem": "Windows GUI",
+        "sha256": "254f297f5861a61a4b3ba1fb082144be7f26d53e9615fd96cb82693cf3a22263"
+      }
+    ],
+    "previous_report_archives_unchanged": true,
+    "previous_0_26_2_product_hashes_unchanged": 6
+  },
+  "artifact_verification": {
+    "source_commit": "4815b6dc50525ce54b575a13c4b3b774f4789a88",
+    "package_version": "0.26.3",
+    "manifest_checks": "PASS",
+    "all_bundle_file_digests": "PASS",
+    "models_private_media_excluded": "PASS",
+    "pinned_native_files_verified": 11,
+    "exe_bytes": 142220110,
+    "exe_sha256": "c0c54c90353dfb87cf2658ecd832c3ed1a299c85219ca92b614fd2cacea46702",
+    "matches_first_crossbuild_exe": true
+  },
+  "packet": {
+    "packet": "/home/linuch/project-ewp/deliveries/ewp-0.26.3-windows-security-tests/EwP-Windows-security-tests-0.26.3.zip",
+    "sha256": "46d9a20a35f847ab618a7511246f6aca60015b5437741d55a958971f9f80f5d2",
+    "bytes": 136160807,
+    "source_commit": "4815b6dc50525ce54b575a13c4b3b774f4789a88",
+    "source_clean_at_build": true,
+    "zip_members": 10,
+    "checksums": "PASS",
+    "old_accepted_artifacts_preserved": 6
+  },
+  "source_sha256": {
+    "desktop/windows/DesktopTests.cs": "926466d6fca1761480a472c6bbeef62707cf6c517ec970ed6a313482cee01456",
+    "desktop/windows/DesktopWindow.cs": "cae5f61f75914121586ba65378ef7337326014540f80ef1fc4a4fa391b95d402",
+    "desktop/windows/EwP.Desktop.csproj": "803b23a4ecae6643ef48292b86b73d4e654effbb469df4276686bdb166492a44",
+    "desktop/windows/NativePrivacy.cs": "33b72728801dd6e580a2784e620260bd0024bba96a3d27ad0e8664e18a0f47b4",
+    "desktop/windows/packages.lock.json": "59870e8e9f36da07f817da9dd0693e66d8a6d13916b914f945425810f8440925",
+    "installer/manager.py": "7f7497c633e00aa096909a16065dd66a6eea2326bc7c4ed799c2f8033b3efca9",
+    "installer/toolchain.json": "8a4829f8a4f9d8d089ed4233169bffda09a746a60b6780acd2e344173a39f386",
+    "installer/windows/EwP.Setup.csproj": "0681706bebf713906c0037f585e708677f7d238cc7f125c3d3238b1cb2a2d932",
+    "scripts/setup-windows.ps1": "a77960b8a488086eb417e89e92362dd3f64b6d0bf7a4383ad300fedb6559799d",
+    "src/ewp_transcripts/_version.py": "bf342e106e60b70d24f1f9a7f91adc75fbda68654d3487ff48dfee5efeda574b",
+    "src/ewp_transcripts/media/ffmpeg.py": "ce2ee4a940c5a4d1f228a4a89eb7ef2f267098ea1f44f19371ded69aaeb716d9",
+    "src/ewp_transcripts/media/probe.py": "09d6e742825d8d1c2a3cb96449176fa80a124c5b6e75741fe5ddb99f612851dc",
+    "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea",
+    "src/ewp_transcripts/resources/python-runtime.json": "401688ebab2e60b3687257a0d8a14136202e19fed9b48753f78cd3e1e359729c",
+    "src/ewp_transcripts/resources/windows-media-runtime.json": "6a58eb2683265a3aae628f4f5f67685c8fefbc9ff3b69cc188233955deb97c26",
+    "tests/integration/test_native_protocol_boundary.py": "0f8b52b6da2752671d7c16767ab68fe44f44c7e2b0eaade373339cc98c8c6b13",
+    "tests/unit/test_distribution.py": "ffa23940e86bcf98fa65324cba35390e2a940b399f7083e92cabaebd57ba5537",
+    "tests/unit/test_windows_security_probe.py": "fc155108c224c931eadfeab38a90725ed662216f7b47650ea4e9feb23e1b6b81",
+    "tools/build_desktop.py": "1b25621979be08e43329b0292e4432d4269345f7e36fb0f9074390dfea0147c0",
+    "tools/security/Invoke-EwPWindowsChecks.ps1": "b964260715b2c5920e0a11957fa2010f6b87088bee64e39686556d3943caa6f7",
+    "tools/security/Measure-EwPPrivacy.ps1": "b97093b81ebb0024639d7846dd1d4b1f58e8922238e78868ba38a92ff7ea13e9",
+    "tools/security/windows_probe.py": "7d79735d06cdbba5a2131dec73d946cf1851d1fd078f2b20ca51234dd76d2d00",
+    "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7"
+  },
+  "private_evidence_sha256": {
+    "public-metadata.py": "2ab4cf0c5ea26a6af38e62dea2cc961d1042a9cf20963fc72a408b322ff7037f",
+    "dotnet.json": "e9fdb6af45f9181f2e8a5eb91a0a06fed1432b0726cacbd396682f8e57ce2407",
+    "gyan.json": "63d1338c746f937f3c3e395abdd6fb353a005b97317f4f08a5acfd4d2177cf9c",
+    "btbn.json": "2b8a4a6e14738532a4eb9e8d96bc7675701d0881db463f5d6492ce0ed100618a",
+    "webview-nuget.json": "bf0f8f8f9c8bcfbdcce594d7209ab39566c7e57a1d7ebdd0cbecca374cfd6558",
+    "cpython.json": "fd89ecbe59f1a1fc426743fcf7f3be069edc932fa13dc432fb33cee0f5977c65",
+    "ffmpeg-download.json": "585eb072bb17f77ad64b2abb2edbf3e14ebb56e572cfccaee6b6966e2b54f24a",
+    "python-candidates.json": "0974b5ab3706033b49cd0c11663ac05e00bb7559744c3cb79152cc3a8975cdcb",
+    "prepare-tools.log": "4bdaab7c3de1f1f61c10f0813e4e18c11e1e14f1a4ab1a87117ecba4f16da5c4",
+    "restore.log": "ac76ea77e39c1890d77a435a4496f8e98793c19489886eb723f52709351dcdd1",
+    "installer-audit.log": "e5169b19989d1a85686051df7f110031674813b0676e4bb17f4f577058f530db",
+    "desktop-build.log": "288daeeaae7f173c7ddf86f8e2b79d37ac4a166dce14120d2bc81939fc8b06b4",
+    "build-setup.log": "65f3aa42b0b5d1d3406d3f268a2bdd15ca43300e832bdae504ba49c5dc30117a",
+    "build-setup-verified.log": "5c1e57da7a8701b588b2f5ab5b9438670c18486e414f0e6a6f99230e79a63d27",
+    "full-check.log": "6c3ec94564e4b14f6a5046bdf041947244b679e36e286325f5ce2a04f076feb6",
+    "py316-tests.log": "5e0a5974439ac5211db4d96f7a27e66886260751d343998bc2af1401727d4e13",
+    "integration.log": "03ecc5cd7ce37f490b66ddc9251f84da672ba9a40d2260c060881b0fd3fbf483",
+    "powershell-parser.json": "803fcd6eca78bd3a1646a089febd90826f5aa1b80c4f3ed678af1e1eb8aa7a73",
+    "native-imports.log": "d082e27056d5d344296ad2ab6e419e381b72345decc97cc1f35d38dedadcfc3f",
+    "native-imports.py": "34312403f2aea9777ce18cc8705efdedb05ca6bd9ba44e312354494fd82e051b",
+    "native-linux.log": "56a0176226145b351f5868ae60c1f3a18379442d5aab83288e6a6d6665db964e",
+    "python-install.log": "b42a4811230b58feaf09221dc8f6ad60494d34056963021858c05d8f15d03bd7",
+    "artifact-verification.json": "b3fd79d70f41ccaad092722874efc3c31740e0ef585acb583be0f0228a612286",
+    "packet-verification.json": "496b6ca3e069f15228f0a44352b121b5c9707b18f44b465341f2b55f2f2ebe33",
+    "assemble-packet.py": "cf7530a5799cbcfe98d0808ce1f338012a14663be60b5c51aafc71a2b93c37a2"
+  },
+  "not_performed": [
+    "Windows installer/runtime execution",
+    "actual Credential Manager/ACL tests",
+    "real-speech GPU/model execution",
+    "workstation offline/egress observation"
+  ],
+  "actions_used": false,
+  "push_performed": false,
+  "attestations_started": false,
+  "public_release": false,
+  "paid_calls": 0,
+  "private_recordings_used": false
+}
