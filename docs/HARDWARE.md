@@ -78,3 +78,11 @@ Unsupported Maxwell/Pascal cannot be made experimental merely by having enough m
 libraries still need executable kernels. For AMD, capacity alone does not establish HIP support.
 Use the actual selected GPU, do not sum separate GPUs' memory. A memory warning/experimental
 choice cannot bypass model/driver/runtime checks. No new physical-card test campaign is planned.
+
+## Driver security maintenance
+
+The driver versions above are compatibility floors, not current security-patch recommendations.
+Keep the vendor-supported Windows GPU driver updated using NVIDIA/AMD guidance and Windows security
+updates. EwP does not install or patch the system GPU driver. The candidate's private test scripts
+record driver/runtime versions without serial numbers; results still need comparison with the
+vendor's applicable platform/product bulletins.

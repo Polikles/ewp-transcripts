@@ -11,6 +11,7 @@ import json
 import os
 import platform
 import queue
+import re
 import shutil
 import signal
 import subprocess
@@ -1670,10 +1671,18 @@ def install(
                 "Installing locked application dependencies; this can take several minutes",
             )
             emit("python", "Preparing the managed Python runtime")
-            run([str(uv), "python", "install", "3.12"], cwd=release, environment=env)
+            python_policy = release / "app/src/ewp_transcripts/resources/python-runtime.json"
+            python_version = json.loads(python_policy.read_text(encoding="utf-8"))["version"]
+            if not re.fullmatch(r"3\.12\.[0-9]+", python_version):
+                raise InstallError("Invalid managed Python runtime policy")
+            run(
+                [str(uv), "python", "install", python_version, "--no-bin", "--no-registry"],
+                cwd=release,
+                environment=env,
+            )
             emit("dependencies", "Installing locked application dependencies")
             run(
-                [str(uv), "sync", "--locked", "--no-dev", "--python", "3.12"],
+                [str(uv), "sync", "--locked", "--no-dev", "--python", python_version],
                 cwd=release / "app",
                 environment=env,
             )

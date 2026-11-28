@@ -2,6 +2,13 @@
 
 // This bridge exposes only save/readiness results; the native management secret never enters JS.
 if (window.chrome?.webview) {
+  const privacyRequests = new Map();
+  window.checkNativeRuntimePrivacy = () => new Promise((resolve, reject) => {
+    const id = crypto.randomUUID();
+    const timeout = setTimeout(() => { privacyRequests.delete(id); reject(new Error("Native privacy check timed out.")); }, 5000);
+    privacyRequests.set(id, result => { clearTimeout(timeout); resolve(result); });
+    window.chrome.webview.postMessage({type:"privacy-check", id});
+  });
   const editableFingerprint = fingerprint => {
     const value = JSON.parse(fingerprint || "{}");
     delete value.queue; // Live queue metrics are checkpointed by the backend on shutdown.
@@ -28,6 +35,9 @@ if (window.chrome?.webview) {
   });
   window.chrome.webview.addEventListener("message", async event => {
     const message = event.data;
+    if (message?.type === "privacy-result" && privacyRequests.has(message.id)) {
+      privacyRequests.get(message.id)(message); privacyRequests.delete(message.id); return;
+    }
     if (!message || !["status", "prepare-close"].includes(message.type) ||
         typeof message.id !== "string" || message.id.length > 100) return;
     let ok = true;

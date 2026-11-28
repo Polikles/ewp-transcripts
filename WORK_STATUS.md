@@ -1,13 +1,15 @@
-# Current status — authorized security hardening, 2026-11-28
+# Current status — local Windows security candidate0.26.3, 2026-11-28
 
-Active checkpoint: docs/checkpoints/2026-11-28-security-hardening.md.
+Active checkpoint: docs/checkpoints/2026-11-28-native-security-test-candidate.md.
+Previous evidence: docs/checkpoints/2026-11-28-security-hardening.md.
 The current product remains **0.26.2**, source040e0084fec778f4ee82dbff590b3a38d217fc5b,
 native run45970090999 PASS. Delivery: /home/linuch/project-ewp/deliveries/ewp-0.26.2-installers.
 Local1261 passed/20 Windows skips, native48 wizard groups/18 filesystem cases/6 desktop cycles,
 AMD DLL import,189 visual previews; all6 product hashes and92 previous products verified.
 See docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json. Owner accepts theme, Snap and size.
 
-Source now contains an Unreleased security hardening batch; no new installer/package has been built.
+Source now identifies internal candidate0.26.3; local packaging is in progress. No push or Actions.
+The following old1315-test evidence belongs to V3; current candidate verification is in the active checkpoint.
 Delivered0.26.2 remains unchanged. Unreleased source updates selected support-library pins while
 preserving the ML/model family; this is a candidate, not a newly qualified installer. Full current quality gate:1315 passed/20 skipped/2 existing fork
 warnings; Ruff/format/mypy pass (127 source files). Separate integration18 passed/4 deselected.
@@ -48,8 +50,8 @@ and the new F10 missing-tokenizer no-download guard. Current tests/evidence in t
 Owner accepts trusted single-user physical-machine scope/per-OS-user credentials; confirms owner-only
 project Hyper-V VM/SSH access. For OpenRouter: retain variable-provider ASR with warning, require
 only deny (no mandatory ZDR), explicit downstream text-provider choice. Route changes affect exact
-consent and resume/provenance; model changes invalidate selections. No blanket dependency-risk
-acceptance. Advisory assessment addresses145 package/primary-ID entries, not165 proven exploits.
+consent and resume/provenance; model changes invalidate selections. Owner places assessed ML residuals under the general third-party software/vendor trust boundary;
+no separate ML gate. Advisory assessment retains145 initial rows, not165 proven exploits.
 
 V2 intermediate comparison report is ready under docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md
 in local commit94c3c0c. Owner then authorized safe defaults and whole-stack compatibility checks.
@@ -60,3 +62,11 @@ final report/policy acceptance. The stable WhisperX constraint still prevents a 
 real inference/network checks remain pending. Final EN+PL report must retain initial/new findings,
 before/after scope/actions/tests and explicit tradeoffs. NO PUSH until final report. Privacy TXT stays
 DRAFT; stages4–5 REL-01/REL-02 and framework studies wait for acceptance of1–3.
+
+Owner sequencing2026-11-28 (latest): ML-family residuals are the same assessed third-party
+software/vendor trust boundary; no separate ML-risk acceptance gate is requested. Preserve known
+findings, hardening and honest limitations. Final report/privacy approval follows Windows tests.
+NOW: finish native-component review and build a local Windows test package/instructions/scripts;
+owner downloads from this VM, runs tests, returns results. Then fixes and a new EN report; ONLY
+AFTER owner accepts that report prepare PL and updated EN/PL policy. Attestations/public release
+preparation come afterward. NO PUSH/Actions. Do not produce the next formal report before results.

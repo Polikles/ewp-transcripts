@@ -1,0 +1,19 @@
+EwP 0.26.3 — wyniki ręczne (bez kluczy, nagrań i tekstów transkrypcji)
+Wpisz PASS / FAIL / NIE WYKONANO i krótki opis problemu.
+Nie wpisuj nazw nagrań, pełnych ścieżek, tokenów ani kluczy API.
+
+1. Aktualizacja istniejącej instalacji / świeża instalacja:
+2. Pobieranie FFmpeg 7.1.5 przy aktualizacji starej instalacji:
+3. Przygotowanie danych językowych, potem test modeli offline i widoczny postęp:
+4. Przycisk sprawdzenia telemetrii: moduły Python oraz informacja WebView2/Windows:
+5. Pełna lokalna transkrypcja krótkiego materiału, wyrównanie słów i mówcy:
+6. Pełna lokalna transkrypcja po odłączeniu zewnętrznej sieci (loopback działa):
+7. Obserwacja połączeń zewnętrznych podczas lokalnej transkrypcji:
+8. Restart, przywrócenie zapisanej pracy bez automatycznego uruchomienia kolejki:
+9. Zamknięcie aplikacji: zapis, brak pozostawionych procesów i blokad:
+10. Wybranie/chmura/korekta: wybór dostawcy, zmiana modelu resetuje dostawcę;
+    brak dostawcy blokuje wysłanie. Test bez płatnego wysyłania nagrania/tekstu:
+11. Naprawa/doinstalowanie: zachowanie modeli, brak niepotrzebnego tokenu HF:
+12. Tryb wyłącznie chmurowy (opcjonalna osobna instalacja): brak testu modeli lokalnych:
+
+Uwagi do błędów — numer kroku, widoczny kod błędu, czas wystąpienia:

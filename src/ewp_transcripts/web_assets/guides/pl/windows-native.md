@@ -39,7 +39,7 @@ Ta strona opisuje instalację i naprawę z repozytorium. Nowy kreator i paczki z
 3. Do lokalnego ASR po przyjęciu warunków modelu wykonaj `uv run --locked --no-sync python scripts/setup-models.py`.
 4. Wykonaj `uv run --locked transcriber doctor --test-speech-runtime`, a potem `uv run --locked transcriber gui`.
 
-Obejście polityki PowerShell działa tylko dla tego uruchomienia. Skrypt używa Python 3.12, przypiętych pakietów CUDA 12.8 i współdzielonych plików FFmpeg 7.1.1 sprawdzanych SHA-256. Nie zmienia globalnego PATH, nie instaluje sterownika i domyślnie nie pobiera modeli. `-SetupModels` uruchamia osobny etap modeli, a `-PublicOnly` pomija snapshot chroniony. Nie współdziel środowiska wirtualnego z WSL.
+Obejście polityki PowerShell działa tylko dla tego uruchomienia. Skrypt używa zarządzanego Pythona 3.12.16, przypiętych pakietów CUDA 12.8 i współdzielonych plików FFmpeg 7.1.5 sprawdzanych SHA-256. Nie zmienia globalnego PATH, nie instaluje sterownika i domyślnie nie pobiera modeli. `-SetupModels` uruchamia osobny etap modeli, a `-PublicOnly` pomija snapshot chroniony. Nie współdziel środowiska wirtualnego z WSL.
 
 Prywatny FFmpeg zwykle znajduje się w `%LOCALAPPDATA%\ewp-transcripts\ffmpeg-7`. Program przygotowuje wyszukiwanie DLL audio i Torch dla własnego procesu. Jawne `EWP_FFMPEG_PREFIX` może wskazywać inny zgodny katalog współdzielonej wersji z podkatalogiem `bin`. Sam systemowy FFmpeg lub kompilacja statyczna nie zapewniają DLL potrzebnych TorchCodec 0.7.
 

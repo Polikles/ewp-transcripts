@@ -38,7 +38,7 @@ This page covers source-checkout setup/repair. For the new managed wizard and te
 3. For local ASR, run `uv run --locked --no-sync python scripts/setup-models.py` after accepting the gated model terms.
 4. Run `uv run --locked transcriber doctor --test-speech-runtime`, then `uv run --locked transcriber gui`.
 
-The PowerShell execution-policy override applies only to that invocation. The script uses Python 3.12, locked CUDA 12.8 packages and SHA-256-pinned FFmpeg 7.1.1 shared files. It does not change global PATH, install a GPU driver or fetch models by default. `-SetupModels` requests the separate model stage; `-PublicOnly` skips its gated snapshot. Do not share WSL's virtual environment.
+The PowerShell execution-policy override applies only to that invocation. The script uses managed Python 3.12.16, locked CUDA 12.8 packages and SHA-256-pinned FFmpeg 7.1.5 shared files. It does not change global PATH, install a GPU driver or fetch models by default. `-SetupModels` requests the separate model stage; `-PublicOnly` skips its gated snapshot. Do not share WSL's virtual environment.
 
 Private FFmpeg is normally under `%LOCALAPPDATA%\ewp-transcripts\ffmpeg-7`. Launch prepares process-specific media/Torch DLL lookup. An explicit `EWP_FFMPEG_PREFIX` can point to another supported shared-build root containing `bin`. A system FFmpeg executable or static build alone does not provide the compatible DLLs required by TorchCodec 0.7.
 

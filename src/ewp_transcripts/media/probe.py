@@ -138,6 +138,8 @@ def probe_media(
         "json",
         "-show_format",
         "-show_streams",
+        "-protocol_whitelist",
+        "file,pipe",
         str(absolute_path),
     ]
     try:

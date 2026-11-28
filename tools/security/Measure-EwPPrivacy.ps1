@@ -30,13 +30,37 @@ foreach ($item in $locations) {
     $checks.Add(@{name=$item[0];exists=$true;broadAccountGrants=$broad;inheritanceProtected=$acl.AreAccessRulesProtected})
 }
 $connections = [Collections.Generic.List[object]]::new()
+$ownedBirth = @{}
+$tcpQueryIssues = 0
 $clock = [Diagnostics.Stopwatch]::StartNew()
 while ($ObserveSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -lt $ObserveSeconds) {
-    $processes = @(Get-CimInstance Win32_Process | Where-Object {
-        $_.ExecutablePath -and $_.ExecutablePath.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)
-    })
-    foreach ($process in $processes) {
-        foreach ($connection in @(Get-NetTCPConnection -OwningProcess $process.ProcessId -ErrorAction SilentlyContinue)) {
+    # Follow owned descendants too: the Evergreen WebView executable lives outside InstallRoot.
+    # Retrieve only attribution metadata, never command lines or environment/credential contents.
+    $all = @(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,ExecutablePath,Name,CreationDate)
+    $selected = @{}
+    foreach ($process in $all) {
+        $identity = [string]$process.CreationDate
+        if (($process.ExecutablePath -and $process.ExecutablePath.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) -or
+            ($ownedBirth.ContainsKey([int]$process.ProcessId) -and $ownedBirth[[int]$process.ProcessId] -eq $identity)) {
+            $selected[[int]$process.ProcessId] = $process
+        }
+    }
+    do {
+        $changed = $false
+        foreach ($process in $all) {
+            if ($selected.ContainsKey([int]$process.ProcessId)) { continue }
+            $parent = $selected[[int]$process.ParentProcessId]
+            if ($null -ne $parent -and $process.CreationDate -ge $parent.CreationDate) {
+                $selected[[int]$process.ProcessId] = $process; $changed = $true
+            }
+        }
+    } while ($changed)
+    foreach ($process in $selected.Values) {
+        $ownedBirth[[int]$process.ProcessId] = [string]$process.CreationDate
+        $tcpIssues = @()
+        $sample = @(Get-NetTCPConnection -OwningProcess $process.ProcessId -ErrorAction SilentlyContinue -ErrorVariable tcpIssues)
+        $tcpQueryIssues += @($tcpIssues).Count
+        foreach ($connection in $sample) {
             if ($connection.State -in @('Listen','Bound')) {continue}
             $connections.Add(@{time=(Get-Date).ToUniversalTime().ToString('o');pid=$process.ProcessId;
                 process=$process.Name;remoteAddress=$connection.RemoteAddress;remotePort=$connection.RemotePort;
@@ -70,9 +94,10 @@ finally:
 }
 $report = @{schema='ewp-private-workstation-check-v1';createdAt=(Get-Date).ToUniversalTime().ToString('o');
     checks=$checks.ToArray();credentialStore=$credential;observedSeconds=$ObserveSeconds;
+    processesSeen=$ownedBirth.Count;tcpQueriesWithNoMatchOrError=$tcpQueryIssues;
     connections=$connections.ToArray();limitations=@('TCP sampling can miss short connections and UDP.',
     'No packet payloads, real keys, file contents, SIDs, user names or command lines collected.',
-    'No firewall, ACL, credential or installer configuration changed.',
+    'No firewall, ACL, real provider credential or installer configuration changed.',
     'Zero observed connections is not proof of zero egress or safety of third-party code.')}
 New-Item -ItemType Directory -Path $ReportDirectory -Force | Out-Null
 $report | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $output -Encoding UTF8

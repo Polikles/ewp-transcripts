@@ -1,0 +1,5 @@
+{
+  "version": "3.12.16",
+  "family": "3.12",
+  "policy": "Explicit managed installation/maintenance only; no global bin or registry registration"
+}

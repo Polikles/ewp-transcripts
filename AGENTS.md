@@ -227,3 +227,11 @@ A change is complete only when:
 - CLI behavior is non-blocking in non-interactive mode;
 - public JSON and CLI contracts remain backward compatible or are explicitly versioned;
 - no unrelated v2 feature was added.
+
+Owner sequencing2026-11-28 (latest): ML-family residuals are the same assessed third-party
+software/vendor trust boundary; no separate ML-risk acceptance gate is requested. Preserve known
+findings, hardening and honest limitations. Final report/privacy approval follows Windows tests.
+NOW: finish native-component review and build a local Windows test package/instructions/scripts;
+owner downloads from this VM, runs tests, returns results. Then fixes and a new EN report; ONLY
+AFTER owner accepts that report prepare PL and updated EN/PL policy. Attestations/public release
+preparation come afterward. NO PUSH/Actions. Do not produce the next formal report before results.

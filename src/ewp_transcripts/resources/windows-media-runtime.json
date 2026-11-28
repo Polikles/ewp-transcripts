@@ -1,0 +1,23 @@
+{
+  "version": "7.1.5",
+  "upstream_commit": "7d0e842004",
+  "provider": "FFmpeg-Builds (formerly BtbN)",
+  "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-06-30-13-34/ffmpeg-n7.1.5-1-g7d0e842004-win64-lgpl-shared-7.1.zip",
+  "archive_sha256": "03a8003e245c08df4277d7b0adc50b93a97ddd4a3aaafea21943c4384df59895",
+  "folder": "ffmpeg-n7.1.5-1-g7d0e842004-win64-lgpl-shared-7.1",
+  "license": "LGPL-3.0-or-later",
+  "release_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-06-30-13-34",
+  "files": {
+    "bin/avdevice-61.dll": "0b6cc041313b109483fc1d915d89f049b835bf455136e19b669275c824e2d7ab",
+    "bin/avutil-59.dll": "5bd13558f9fa6811c51c386604c1e6098a5f583a8f23446be6149da99530941d",
+    "bin/ffprobe.exe": "303284effad1c33b94b4d5d10a8ecbcd54c3c04490c2fcb06c3e9c382e04d53a",
+    "bin/avcodec-61.dll": "0a5363a5b1188f2fb8ad76a8f58d9ac22fda7a9b2c9730cc38d0c62cce1fe91c",
+    "bin/ffmpeg.exe": "c59cab1cf686e953e3f2f55ad4d8165f7498d9f28434c0b90d52388b39e7c7a5",
+    "bin/avformat-61.dll": "0bac506f7c634d69b728f130b78070962d0ec3d7511700823c822fcfd4766600",
+    "bin/avfilter-10.dll": "d151783ff823801c55c7d821a937b0d0a259cfdcba4d49f6608638a3760f2519",
+    "bin/swresample-5.dll": "0d6795ec329683bf7513f903434c92432f923a143b99f731df1a670a6a1f2bc3",
+    "bin/swscale-8.dll": "bacccc4b71a79049d174704fe1e5a8abffc3a02cdce092f5a222212d45634fbd",
+    "LICENSE.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+    "bin/ffplay.exe": "58d21cc498a64a1354b70ad8782725b3bbbcd0dc250ccc5fb4e064a277af2358"
+  }
+}

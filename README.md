@@ -6,7 +6,7 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-Version 0.26.2 is an internal preview on `main`, with managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
+Version 0.26.3 is a local internal Windows security test candidate; Windows/GPU acceptance is pending. The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
 
 The workflow supports PL/EN/automatic source language, audio and video, synchronized speaker tracks, explicit cancellation/retry, work checkpoints, dictionaries and portable preferences. Recognition and translation quality still require human checking. Latest cloud qualification used short Polish samples; no representative English sample was supplied. Broad comparative research/benchmark programs are removed from the active plan; annotated-quality limits remain explicit. See the [scope and roadmap](docs/99-roadmap-v2.md).
 
@@ -30,26 +30,26 @@ alignment/diarization and no physical-card qualification.
 
 ## Install and launch
 
-Unreleased security work adds explicit model/language preparation followed by an offline synthetic
+The 0.26.3 test candidate adds explicit model/language preparation followed by an offline synthetic
 readiness test; ordinary local processing must not fetch missing resources. See
 [local offline readiness and its limits](docs/security/LOCAL_OFFLINE_READINESS.md). This change is
-not included in the immutable 0.26.2 packages described below.
+not included in the immutable 0.26.2 packages. The candidate is supplied privately for owner testing.
 
-Use the standalone Windows wizard `EwP-Setup-0.26.2.exe`, or the terminal packages below.
-Current acceptance builds are attached to [Installer build and Windows startup](https://github.com/Polikles/ewp-transcripts/actions/workflows/distribution.yml) (GitHub sign-in may be required), and supplied in the owner handoff. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
+Use the standalone Windows wizard `EwP-Setup-0.26.3.exe`, or the terminal packages below.
+The current candidate is built locally and supplied in the owner handoff; it has not been pushed or built with Actions. Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
 
-Windows PowerShell, after downloading `EwP-0.26.2-windows-x64.zip`:
+Windows PowerShell, after downloading `EwP-0.26.3-windows-x64.zip`:
 
 ```powershell
-Expand-Archive .\EwP-0.26.2-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.26.2-windows-x64.zip -Local -AcceptModelTerms
+Expand-Archive .\EwP-0.26.3-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.26.3-windows-x64.zip -Local -AcceptModelTerms
 ```
 
 Ubuntu 24.04/26.04, including WSL2, after downloading the corresponding tar.gz:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.26.2-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.26.3-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip" --local --accept-model-terms
 ```
 

@@ -42,6 +42,7 @@ else:print('synthetic help')
     files = {
         "tools/uv": uv.encode(),
         "app/ewp_transcripts/__init__.py": b"",
+        "app/src/ewp_transcripts/resources/python-runtime.json": b'{"version":"3.12.16"}',
         "app/ewp_transcripts/__main__.py": app.encode(),
         "app/scripts/repair-dependencies.sh": b"#!/bin/sh\nexit 0\n",
         "app/src/ewp_transcripts/resources/default-config.toml": b"[models]\n",

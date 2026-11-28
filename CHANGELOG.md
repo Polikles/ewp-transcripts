@@ -4,6 +4,19 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.3 — 2026-11-28 (internal Windows security test candidate)
+
+- Inventory native components and vendor trust boundaries; record the owner's assessed ML residuals
+  under the general third-party software boundary. Final report/policy approval follows Windows tests.
+- Update Windows FFmpeg to verified 7.1.5 shared files, reverify/reuse matching installed files and
+  replace older runtimes on update. Restrict media probe/preparation input protocols to local files/pipes.
+- Use current security-patched CPython 3.12.16 for managed setup, without global bin/registry registration.
+- Disable WebView2 automatic crash uploads and embedded-window reputation requests with supported APIs;
+  add a live Settings check and content-free native status. Windows-governed required diagnostics and
+  the independently updated Evergreen browser remain explicit boundaries.
+- Prepare a local unsigned Windows candidate and focused private test/report scripts, including owned
+  WebView2 descendants in TCP sampling. No push, Actions, attestation or public release is performed.
+
 - Prepare sentence-tokenizer data during explicit installation/maintenance, then automatically
   test installed local models offline on synthetic audio. Add `doctor --test-local-workflow`
   and optional `scripts/setup-models.py --test-workflow`; report model-by-model progress and

@@ -132,3 +132,18 @@ preferences/player pass62 checks; local1205 tests and17 integrations pass. Cente
 shutdown cards preserve safe-save and worker lifetime.105 native previews reviewed; see
 [evidence](checkpoints/2026-11-26-window-personalization-evidence.json). Owner focused review follows;
 AMD(experimental), remaining release work and first public release stay after interface closure.
+
+## Native privacy controls in the0.26.3 test candidate
+
+The embedded window creates WebView2 with supported custom crash reporting enabled, stopping default
+Microsoft crash uploads, and disables reputation requests for its loopback-only content. External
+links use the user's browser with that browser's own controls. Settings → telemetry check also reads/
+restores the embedded reputation setting and reports the configured crash behavior. A content-free
+`native-privacy.json` under the per-OS-user desktop state records version/time/controls, not browser
+profile or crash dump contents. Local dumps/profile state can still remain; no uploader is added.
+
+Windows controls required/optional runtime diagnostics; EwP cannot disable all required diagnostics.
+The app does not change global OS policy, firewalls, SmartScreen or Evergreen security updates.
+Page-resource filtering is not a firewall for native browser/update services. The private Windows
+test sampler now follows owned child processes outside the installation directory and still has
+sampling/UDP/service limitations. See the archived native inventory and prepared Windows test guide.

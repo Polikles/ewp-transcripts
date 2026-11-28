@@ -249,6 +249,19 @@ document.querySelector("#check-telemetry").addEventListener("click", async event
     status.textContent = result.warning_pending
       ? "WARNING: changed telemetry settings were disabled. The next processing report will record the warning. Earlier traffic cannot be ruled out."
       : "Known telemetry settings are disabled. This checks configuration, not network traffic or unknown third-party code.";
+    if (typeof window.checkNativeRuntimePrivacy === "function") {
+      const native = await window.checkNativeRuntimePrivacy();
+      const pl = document.documentElement.lang === "pl";
+      const nativeText = native.ok
+        ? (pl ? "WebView2: automatyczne wysyłanie raportów awarii i zapytania SmartScreen są wyłączone w oknie EwP. Diagnostyka Windows pozostaje pod kontrolą systemu; aplikacja nie może wyłączyć wszystkich wymaganych danych diagnostycznych."
+              : "WebView2: automatic crash uploads and SmartScreen requests are disabled in the EwP window. Windows controls its diagnostics; the app cannot disable all required diagnostic data.")
+        : (pl ? "Nie udało się potwierdzić ustawień prywatności WebView2."
+              : "WebView2 privacy settings could not be confirmed.");
+      status.append(document.createElement("br"), document.createTextNode(nativeText));
+      if (native.repaired) status.append(document.createElement("br"), document.createTextNode(pl
+        ? "OSTRZEŻENIE: aktywne zapytania reputacyjne WebView2 zostały wyłączone. Nie można wykluczyć wcześniejszego ruchu."
+        : "WARNING: active WebView2 reputation requests were disabled. Earlier traffic cannot be ruled out."));
+    }
   } catch (error) { status.textContent = error.message; }
   finally { button.disabled = false; }
 });

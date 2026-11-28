@@ -1,6 +1,7 @@
 # Local processing: explicit preparation and offline readiness
 
-Status: Unreleased source, 2026-11-28. This behavior is not in the immutable 0.26.2 installer.
+Status: internal test candidate0.26.3, 2026-11-28; Windows/GPU acceptance pending. This behavior
+is not in the immutable0.26.2 installer.
 
 Local transcription is intended to work without external connectivity once its selected models,
 language data and native dependencies have been prepared. A missing resource is an explicit repair

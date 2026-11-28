@@ -58,3 +58,11 @@ Single-user physical-machine boundary accepted; credential stores remain OS-user
 code is a boundary. OpenRouter: keep ASR with explicit variable-provider warning; require deny only,
 not mandatory ZDR. No blind pin upgrades; prepare Windows verification. REL-01/REL-02 still WAIT.
 The old removed hardware telemetry collectors do not cancel the newly authorized privacy checks.
+
+Owner sequencing2026-11-28 (latest): ML-family residuals are the same assessed third-party
+software/vendor trust boundary; no separate ML-risk acceptance gate is requested. Preserve known
+findings, hardening and honest limitations. Final report/privacy approval follows Windows tests.
+NOW: finish native-component review and build a local Windows test package/instructions/scripts;
+owner downloads from this VM, runs tests, returns results. Then fixes and a new EN report; ONLY
+AFTER owner accepts that report prepare PL and updated EN/PL policy. Attestations/public release
+preparation come afterward. NO PUSH/Actions. Do not produce the next formal report before results.

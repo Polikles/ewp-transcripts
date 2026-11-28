@@ -54,6 +54,8 @@ def prepare_working_audio(
         "-loglevel",
         "error",
         "-n",
+        "-protocol_whitelist",
+        "file,pipe",
         "-i",
         str(source.absolute()),
         "-map",
@@ -104,7 +106,7 @@ def mix_working_audio(
         raise AudioPreparationError("A new mix requires at least two prepared audio files")
     arguments = [executable, "-nostdin", "-hide_banner", "-loglevel", "error", "-n"]
     for source in sources:
-        arguments.extend(("-i", str(source.absolute())))
+        arguments.extend(("-protocol_whitelist", "file,pipe", "-i", str(source.absolute())))
     arguments.extend(
         (
             "-filter_complex",

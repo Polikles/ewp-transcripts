@@ -70,6 +70,13 @@ sealed partial class DesktopWindow
         var runtime = (await backend.Request())!.Value; testServerPid = runtime.GetProperty("pid").GetInt32();
         Check(Flag(runtime, "desktop") && !Flag(runtime, "busy"), "authenticated owned desktop backend ready");
         Check(GetConsoleWindow() == IntPtr.Zero, "native application has no console");
+        Check(browserPrivacy.IsCustomCrashReportingEnabled && !view.CoreWebView2.Settings.IsReputationCheckingRequired,
+            "embedded browser crash uploads and reputation requests are disabled");
+        view.CoreWebView2.Settings.IsReputationCheckingRequired = true;
+        await view.ExecuteScriptAsync("window.nativePrivacyPassed=false;window.checkNativeRuntimePrivacy().then(r=>window.nativePrivacyPassed=r.ok&&r.repaired&&r.crash_upload_disabled&&r.reputation_requests_disabled)");
+        await Until(() => ScriptFlag("window.nativePrivacyPassed===true"));
+        Check(!view.CoreWebView2.Settings.IsReputationCheckingRequired,
+            "Settings privacy bridge repairs embedded reputation checks without changing Windows diagnostics");
         Check(startupAppearance.Theme == (startupAppearance.ThemePreference == "system" ? TitleBar.SystemDark ? "dark" : "light" : startupAppearance.Theme),
             "first or system-preference startup follows Windows; explicit saved theme remains selected");
         Check(await ScriptFlag($"document.documentElement.dataset.theme==='{startupAppearance.Theme}'"),

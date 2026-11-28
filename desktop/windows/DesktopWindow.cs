@@ -22,6 +22,7 @@ sealed partial class DesktopWindow : Window
     readonly AppConfig config;
     readonly OwnedBackend backend = new();
     readonly WebView2 view = new() { Visibility = Visibility.Hidden };
+    readonly CoreWebView2EnvironmentOptions browserPrivacy = new() { IsCustomCrashReportingEnabled = true };
     readonly Grid shell = new();
     readonly StackPanel notice = new() { Margin = new Thickness(16, 10, 16, 10) };
     readonly TextBlock message = new() { TextWrapping = TextWrapping.Wrap, FontSize = 14 };
@@ -92,7 +93,7 @@ sealed partial class DesktopWindow : Window
             if (testReport != null) { await Task.Delay(120); CheckSurfaceTheme("startup-before-webview"); }
             // Check before starting Python, so a missing browser runtime leaves no server behind.
             CoreWebView2Environment.GetAvailableBrowserVersionString();
-            var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(config.StateDirectory, "WebView2"));
+            var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(config.StateDirectory, "WebView2"), browserPrivacy);
             if (closed) return;
             var options = environment.CreateCoreWebView2ControllerOptions();
             options.DefaultBackgroundColor = view.DefaultBackgroundColor;
@@ -138,6 +139,10 @@ sealed partial class DesktopWindow : Window
         core.Settings.AreHostObjectsAllowed = false; core.Settings.IsWebMessageEnabled = true;
         core.Settings.AreDevToolsEnabled = false; core.Settings.AreBrowserAcceleratorKeysEnabled = false;
         core.Settings.IsPasswordAutosaveEnabled = false; core.Settings.IsGeneralAutofillEnabled = false;
+        // Only loopback resources are allowed here; external links use the user's browser.
+        // This does not change Windows or the external browser's SmartScreen protection.
+        core.Settings.IsReputationCheckingRequired = false;
+        SaveNativePrivacy();
         core.NavigationStarting += (_, e) => { if (!AppConfig.IsDocument(e.Uri)) { e.Cancel = true; if (e.IsUserInitiated) OpenExternal(e.Uri); } };
         core.FrameNavigationStarting += (_, e) => { if (!AppConfig.IsLocal(e.Uri)) e.Cancel = true; };
         core.NewWindowRequested += (_, e) => { e.Handled = true; if (e.IsUserInitiated) OpenExternal(e.Uri); };
@@ -152,6 +157,23 @@ sealed partial class DesktopWindow : Window
             {
                 using var data = JsonDocument.Parse(e.WebMessageAsJson);
                 var value = data.RootElement;
+                if (value.GetProperty("type").GetString() == "privacy-check")
+                {
+                    string requestId = value.GetProperty("id").GetString() ?? "";
+                    if (requestId.Length > 100) return;
+                    bool repaired = core.Settings.IsReputationCheckingRequired;
+                    core.Settings.IsReputationCheckingRequired = false;
+                    SaveNativePrivacy(repaired);
+                    core.PostWebMessageAsJson(JsonSerializer.Serialize(new {
+                        type = "privacy-result", id = requestId,
+                        ok = browserPrivacy.IsCustomCrashReportingEnabled && !core.Settings.IsReputationCheckingRequired,
+                        repaired, crash_upload_disabled = browserPrivacy.IsCustomCrashReportingEnabled,
+                        reputation_requests_disabled = !core.Settings.IsReputationCheckingRequired,
+                        runtime_version = environment.BrowserVersionString,
+                        windows_diagnostics = "OS-controlled; required diagnostic data cannot be disabled by this app"
+                    }));
+                    return;
+                }
                 if (value.GetProperty("type").GetString() == "appearance") { ApplyAppearance(value); return; }
                 if (value.GetProperty("type").GetString() != "lifecycle-result") return;
                 string id = value.GetProperty("id").GetString()!;

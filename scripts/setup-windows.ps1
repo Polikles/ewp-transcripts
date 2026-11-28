@@ -29,10 +29,11 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
 }
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
-    Write-SetupPhase 'python' 'Preparing Python 3.12'
-    & uv python install 3.12
+    $pythonPolicy = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/ewp_transcripts/resources/python-runtime.json') -Raw | ConvertFrom-Json
+    Write-SetupPhase 'python' ('Preparing Python '+$pythonPolicy.version)
+    & uv python install $pythonPolicy.version --no-bin --no-registry
     if ($LASTEXITCODE -ne 0) { throw 'Python setup failed.' }
-    $syncArgs = @('sync', '--locked', '--python', '3.12', '--no-dev')
+    $syncArgs = @('sync', '--locked', '--python', $pythonPolicy.version, '--no-dev')
     Write-SetupPhase 'dependencies' 'Installing locked Python dependencies'
     if ($Repair) { $syncArgs += @('--reinstall-package', 'torchcodec', '--reinstall-package', 'pyannote-audio') }
     & uv @syncArgs
@@ -43,14 +44,22 @@ try {
         if($LASTEXITCODE -ne 0){throw 'Experimental AMD runtime installation failed.'}
     }
     $prefix = if ($env:EWP_FFMPEG_PREFIX) { $env:EWP_FFMPEG_PREFIX } else { Join-Path $env:LOCALAPPDATA 'ewp-transcripts\ffmpeg-7' }
-    $dll = Join-Path $prefix 'bin\avutil-59.dll'
-    if ($Repair -or -not (Test-Path $dll)) {
+    $mediaPins = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/ewp_transcripts/resources/windows-media-runtime.json') -Raw | ConvertFrom-Json
+    function Test-VerifiedMediaRuntime {
+        foreach ($entry in $mediaPins.files.PSObject.Properties) {
+            $file = Join-Path $prefix $entry.Name
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { return $false }
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) { return $false }
+        }
+        return $true
+    }
+    if ($Repair -or !(Test-VerifiedMediaRuntime)) {
         $tempRoot = Join-Path ([IO.Path]::GetTempPath()) ('ewp-windows-setup-' + [Guid]::NewGuid())
         New-Item -ItemType Directory -Path $tempRoot | Out-Null
         try {
             Write-SetupPhase 'media' 'Downloading verified FFmpeg runtime'
             $archive = Join-Path $tempRoot 'ffmpeg.zip'
-            $url = 'https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-full_build-shared.zip'
+            $url = $mediaPins.url
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             $request=[Net.HttpWebRequest]::Create($url)
             $request.Timeout=600000;$request.ReadWriteTimeout=600000
@@ -71,14 +80,15 @@ try {
                     }
                 } finally {$source.Dispose();$target.Dispose()}
             } finally {$response.Dispose()}
-            $expected = '9f28727e8b472a04c1d2e520aaa425dca82721b995139b35710091130ea6e699'
+            $expected = $mediaPins.archive_sha256
             if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant() -ne $expected) {
                 throw 'FFmpeg archive SHA-256 mismatch. Nothing will be installed.'
             }
             Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $tempRoot 'unpacked')
-            $build = Join-Path $tempRoot 'unpacked\ffmpeg-7.1.1-full_build-shared'
+            $build = Join-Path (Join-Path $tempRoot 'unpacked') $mediaPins.folder
             New-Item -ItemType Directory -Path $prefix -Force | Out-Null
             Copy-Item -Path (Join-Path $build '*') -Destination $prefix -Recurse -Force
+            if (!(Test-VerifiedMediaRuntime)) { throw 'Installed FFmpeg runtime did not match the pinned files.' }
         } finally {
             Remove-Item -LiteralPath $tempRoot -Recurse -Force
         }

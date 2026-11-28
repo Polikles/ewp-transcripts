@@ -41,7 +41,10 @@ feature priority or an instruction to start every optional item in numeric order
       synthetic per-model offline diagnostics after local install/update/repair/model maintenance,
       CLI repeat mode and selected advisory fixes. V3 archives the comparison; real Windows/GPU and
       egress qualification remain pending. Do not convert a synthetic silence test into an accuracy
-      or complete decoder/embedding-path claim. No general acceptance of remaining ML risks.
+      or complete decoder/embedding-path claim. ML residuals are now classified by the owner under the assessed third-party software boundary;
+      no separate ML-specific approval gate. Native review and local Windows test package are
+      authorized next. After returned Windows results: fixes/new EN report → owner acceptance →
+      PL report and updated EN/PL policy → attestations/release preparation. NO PUSH/Actions.
 - [ ] **PRIV-01 — FIRST-RELEASE GATE:** Draft the factual policy from the inventory/review and obtain
       owner approval before release/publication. Publisher/contact approved in SECURITY_REVIEW_PLAN;
       actual processing/provider roles still need evidence. EN first, PL/public links after review.
