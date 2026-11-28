@@ -1,0 +1,117 @@
+EwP Transcripts — privacy policy draft EN v1
+Archived text from the first internal review, 2026-11-27.
+Owner accepted the draft form on 2026-11-28; final approval follows remediation.
+
+NOT EFFECTIVE / NOT APPROVED / NOT FOR PUBLICATION
+Prepared from reviewed 0.26.2 implementation on 2026-11-27.
+
+Editorial prerequisites: resolve F01, choose F05–F07 boundaries and confirm any unknown
+support/development-account facts. Update wording to the actual fixed release before
+approval. This appendix deliberately describes known limits instead of asserting that
+unimplemented protections already exist. Legal roles/framework assessment follows later.
+
+A1. Who provides the application
+EwP Transcripts is provided by Damian Szczęch. Privacy/security questions can be sent to
+szczech.dam+transcripts@gmail.com. Using the app does not itself submit recordings to
+the developer. If you send a report, email, issue or sample, you independently disclose
+its contents through that communication service. Review attachments and avoid public
+issues for recordings, transcripts, keys or other confidential data. Support-message
+retention and formal legal-role wording require confirmation before publication.
+
+A2. Local processing and information written to your device
+Local transcription uses recordings and installed speech models on your computer.
+The app writes working audio, results, words/speakers/timings, revisions/translations,
+exports, dictionaries, response-resume files and saved-work references as needed.
+Results and saved work may identify original file paths, filenames, hashes and selected
+provider/model/settings. Audits and response caches can contain transcript text.
+Files are not encrypted by the application. Use a trusted OS account and appropriate
+directory access, disk encryption and backup settings where your recordings require it.
+OS credential protection for a saved key does not encrypt your recordings or results.
+
+A3. Locations and saved work
+The installed app normally saves recovery state in work-state and defaults results
+to outputs within its installation. Protected Windows installations use a per-user
+location under LocalAppData/ewp-transcripts/installations instead. Standalone browser
+GUI state normally uses the user's XDG state directory or ~/.local/state/ewp-transcripts.
+You can choose output/workspace directories. Browser selections may be copied to a
+temporary area and, when preserved, to .ewp-gui-sources beneath the output directory.
+Those preserved copies can contain actual recordings and remain after the session.
+Browser/WebView profiles retain preferences and path references; native appearance,
+window state and diagnostics also use per-user LocalAppData. Exported profiles and
+workspaces can disclose paths and project metadata even without embedded media.
+
+A4. Optional external processing
+If you explicitly choose cloud ASR and authorize the operation, prepared audio chunks
+and relevant parameters are sent to OpenRouter and the selected downstream provider.
+Cloud correction/translation sends transcript text/context and relevant dictionary or
+speaker information. A connection/key check contacts the provider with the key but
+does not send audio as part of that check. A saved key or loaded workspace does not
+replace upload consent. Normal network requests also expose connection/request metadata.
+External providers have their own retention, training, security and processing terms.
+The current app does not guarantee zero retention, no training or a particular region
+for every routed provider. Check your provider/account settings before sensitive use.
+
+A5. Local and remote compatible APIs
+A separate local model server receives the text you approve for it and can keep its
+own logs. A server on a LAN/VPN is a network transfer even when labelled a local API.
+Remote API use requires the relevant explicit opt-in. Plain HTTP does not itself encrypt
+traffic. The app cannot verify a private overlay or control the server's logs/deletion.
+The application offline option is not a system-wide network isolation mechanism.
+
+A6. Installation, downloads and dependency telemetry — UNRESOLVED DRAFT BLOCKER
+Installation/update/model setup downloads software and model/language files from their
+hosts/CDNs, which can observe connection and download metadata. Gated models require
+an explicitly supplied HF read token. In reviewed 0.26.2, pinned pyannote also enables
+dependency telemetry unless disabled externally: inspected attributes include pipeline/
+version/session metadata, recording duration and speaker-count parameters. This conflicts
+with the intended no-telemetry policy. No recording or transcript payload was established
+in that telemetry mechanism, and this review did not send a telemetry request.
+DO NOT publish a no-telemetry claim or delete this warning until the chosen remediation
+is implemented and verified. Final wording must describe the delivered version.
+
+A7. Tokens and API keys
+Tokens are handled as secrets. A Hugging Face token supplied for setup is used in worker
+memory/environment for the requested gated download; the app does not intentionally
+save it through a login/token-file feature. Existing HF tooling credentials are separate.
+An OpenRouter key can be used for the session or deliberately saved in Windows Credential
+Manager/Linux Secret Service. If the OS store is unavailable, there is no app plaintext
+credential-file fallback. Keys may also come from a configured inherited environment.
+You can remove the saved OS entry; other tools, environment/clipboard history and active
+memory copies are separate. A compromised account/admin can defeat these boundaries.
+The reviewed release has the conditional redirect issue F02; final key-transport wording
+must be reconciled with the selected fix before policy approval.
+
+A8. Retention and deletion
+Results, exports, dictionaries, saved work, durable source copies and operation state
+remain until you deliberately delete them; there is no universal automatic expiry.
+Default processing work is removed on success and retained after failure; settings and
+crashes can leave additional working/preview/selection copies. Cleanup tools target
+recognized app-owned work, not all copies everywhere. Ordinary uninstall preserves user
+work/publications/work-state. Model and saved-key removal are explicit options. Browser
+state clearing is not deletion of filesystem work or OS credentials. Deletion cannot
+recall exported files, remote-provider logs, cloud-sync copies or backups, and is not a
+secure-erasure guarantee. A verified step-by-step deletion guide should accompany policy.
+
+A9. Logs, diagnostics and sharing
+Operational logs/reporting are designed to avoid raw audio/full transcript and keys,
+but paths, versions, timings, model/device details and error context may be present.
+Some audit/resume artifacts intentionally contain text and are not ordinary diagnostic
+logs. Review every attachment before sharing. No project-operated automatic crash-report
+upload was found in the reviewed application; dependency and platform behavior is a
+separate limitation. Development tools/VM do not automatically receive normal users'
+recordings. Material deliberately supplied to development/support is a separate flow
+whose access and retention must be agreed and documented.
+
+A10. Security boundaries and choices
+The GUI server is intended for a trusted single-user computer on loopback, not an
+internet-facing/shared multi-user service. Keep your OS and dependencies supported;
+avoid untrusted models/documents and expose no local GUI port through a public proxy.
+Review generated text before publication. Choose local processing or suitable provider
+terms for sensitive material. You remain responsible for selecting material you have
+authority to process; the final policy must not invent legal roles or certifications.
+
+A11. Publication prerequisites
+Replace draft blockers with verified final behavior; add version/effective date and
+approved retention/contact/legal-role details; prepare reviewed EN/PL distribution links.
+This appendix has not been approved, published or made effective. It is the starting
+material for stage 3, after the owner's stage-2 remediation/acceptance decisions.
