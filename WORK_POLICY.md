@@ -40,3 +40,12 @@ Full historical policy and sequencing are preserved in archive/project-status/in
 Latest owner sequencing overrides prior parallel-work suggestions: stages1–3 first, with report-
 based owner risk/remediation decisions. REL-01/REL-02 (stages4–5) must not start before acceptance
 of1–3. Reports/draft policy remain local EN outside Git pending approval; no speculative fixes.
+
+Owner update2026-11-28: F01–F09 hardening/research is authorized. V1 archived in its own local
+commit673dc25; each intermediate report gets a separate commit under docs/security/archive/.
+NO PUSH until final EN report + corresponding PL version. Privacy TXT retained as draft. Preserve
+first findings and compare all subsequent review scope/actions/tests/new findings/residual risks.
+Single-user physical-machine boundary accepted; credential stores remain OS-user scoped. Third-party
+code is a boundary. OpenRouter: keep ASR with explicit variable-provider warning; require deny only,
+not mandatory ZDR. No blind pin upgrades; prepare Windows verification. REL-01/REL-02 still WAIT.
+The old removed hardware telemetry collectors do not cancel the newly authorized privacy checks.

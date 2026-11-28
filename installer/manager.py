@@ -81,12 +81,16 @@ def atomic_copy(source: Path, destination: Path) -> None:
 
 def atomic_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("w", encoding="utf-8") as stream:
-        json.dump(data, stream, ensure_ascii=False, indent=2)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    descriptor, name = tempfile.mkstemp(prefix=".ewp-state-", dir=path.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def default_root() -> Path:
@@ -1121,6 +1125,11 @@ def app_python(release: Path) -> Path:
 def app_env(root: Path) -> dict[str, str]:
     return {
         **os.environ,
+        "PYANNOTE_METRICS_ENABLED": "0",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "HF_XET_TELEMETRY_ENABLED": "0",
+        "DO_NOT_TRACK": "1",
+        "OTEL_SDK_DISABLED": "true",
         "EWP_FFMPEG_PREFIX": str(root / "runtime/ffmpeg-7"),
         "UV_PYTHON_INSTALL_DIR": str(root / "tools/python"),
         "UV_CACHE_DIR": str(root / "cache"),
@@ -1855,14 +1864,16 @@ def gui_state_directory(root: Path) -> Path:
             hasattr(directory, "is_junction") and directory.is_junction()
         ):
             raise InstallError("Work-state directory must not be linked")
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(mode=0o700, exist_ok=True)
         with tempfile.TemporaryFile(dir=directory):
             pass
     except PermissionError:
         base = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local/state"))
         identity = hashlib.sha256(str(root).encode()).hexdigest()[:24]
         directory = base / "ewp-transcripts/installations" / identity / "work-state"
-        directory.mkdir(parents=True, exist_ok=True)
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name != "nt":
+        directory.chmod(0o700)
     # Keep directory recall from pre-managed-state versions, without copying secrets or media.
     previous = (
         Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state")))
@@ -1888,12 +1899,12 @@ def default_output_directory(root: Path) -> Path:
             hasattr(directory, "is_junction") and directory.is_junction()
         ):
             raise InstallError("Output directory must not be linked")
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(mode=0o700, exist_ok=True)
         with tempfile.TemporaryFile(dir=directory):
             pass
     except PermissionError:
         directory = gui_state_directory(root).parent / "outputs"
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(mode=0o700, exist_ok=True)
     return directory
 
 

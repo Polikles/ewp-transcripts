@@ -17,6 +17,8 @@ from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.correction_dictionary import load_project_correction_dictionary
 from ewp_transcripts.correction_providers import create_correction_provider
 from ewp_transcripts.domain.errors import ApplicationError
+from ewp_transcripts.provider_http import open_provider, read_provider_response
+from ewp_transcripts.provider_routing import selected_route
 from ewp_transcripts.web_workflows import require_completed_canonical_result
 
 
@@ -60,6 +62,7 @@ class GuiCorrectionController:
         allow_remote_endpoint: bool,
         reasoning_max_tokens: int | None,
         api_key: str = "",
+        provider_route: str = "",
     ) -> dict[str, Any]:
         """Check the exact configured backend and model without sending transcript text."""
 
@@ -75,6 +78,9 @@ class GuiCorrectionController:
         if provider_name == "lm-studio":
             updates["endpoint"] = endpoint.strip()
         else:
+            updates["openrouter_routes"] = {
+                model.strip(): selected_route(model.strip(), provider_route)
+            }
             updates["openrouter_endpoint"] = endpoint.strip()
             updates["openrouter_reasoning_max_tokens"] = reasoning_max_tokens
         config = self._config.model_copy(
@@ -157,6 +163,7 @@ class GuiCorrectionController:
         project_id: str,
         confirmed: bool,
         api_key: str = "",
+        provider_route: str = "",
     ) -> dict[str, Any]:
         if not confirmed:
             raise GuiCorrectionError(
@@ -204,6 +211,9 @@ class GuiCorrectionController:
         if provider_name == "lm-studio":
             correction_updates["endpoint"] = endpoint.strip()
         else:
+            correction_updates["openrouter_routes"] = {
+                model.strip(): selected_route(model.strip(), provider_route)
+            }
             correction_updates["openrouter_endpoint"] = endpoint.strip()
             correction_updates["openrouter_reasoning_max_tokens"] = reasoning_max_tokens
         config = self._config.model_copy(
@@ -301,10 +311,8 @@ def _read_provider_document(url: str, headers: dict[str, str]) -> dict[str, Any]
 
     request = urllib.request.Request(url, headers=headers, method="GET")
     try:
-        with urllib.request.urlopen(request, timeout=3.0) as response:  # noqa: S310
-            payload = response.read(1_048_577)
-            if len(payload) > 1_048_576:
-                raise ValueError("Provider model response is too large")
+        with open_provider(request, timeout=3.0) as response:  # noqa: S310
+            payload = read_provider_response(response, limit=1_048_576)
             document = json.loads(payload)
     except urllib.error.HTTPError as error:
         if error.code in {401, 403}:

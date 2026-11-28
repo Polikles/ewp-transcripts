@@ -121,3 +121,13 @@ delivered, bilingual removed; R12 native delivered; R13 distribution delivered, 
 Store research added, Docker removed; R14 selected cleanup/aliases delivered, extra scheduling removed;
 R15 artist independent, GH Pages now required. E01/E02/E06/E09 delivered; E03/E04/E07 outside scope;
 E05 Ollama later; E08/E10 removed; E11 timing retained; E12 separate reader stage removed; E13 highlighting removed.
+
+## Owner security decisions2026-11-28
+
+V1 reviewed/archived in Markdown; sequential findings hardening and specific dependency triage
+are authorized. Reports are versioned in separate local commits, drafts/intermediates in archive;
+no push until final EN + matching PL report. Preserve first-review findings and before/after evidence.
+Owner accepts trusted single-user machine boundary, confirms owner-only project Hyper-V/SSH VM,
+chooses retained variable-provider cloud ASR and mandatory data_collection=deny without mandatory
+ZDR. Policy TXT is a draft. Code/evidence, hardware checks and any dependency/routing choices must
+be reconciled before final acceptance. Stages4–5 and framework studies still wait.

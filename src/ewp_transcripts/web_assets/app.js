@@ -118,7 +118,7 @@ function showSummary(kind, result, operation = {}) {
   appendSelectionFootnotes(summary);
 }
 
-async function queuePost(path, body, options = {}) { const feedback = options.feedback !== false; const trigger = options.trigger ?? lastClickedButton; let succeeded = false; if (feedback) setGuiWorking(true, trigger); try { const response = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json", "X-EWP-CSRF": csrfToken}, body: JSON.stringify(body)}); const payload = await response.json(); if (!response.ok) throw new Error(`${payload.error.code}: ${payload.error.message}`); succeeded = true; return payload; } finally { if (feedback) setGuiWorking(false, trigger, succeeded); } }
+async function queuePost(path, body, options = {}) { if (/^\/api\/v1\/(corrections|translations)\/(check|generate)$/.test(path) && body?.provider === "openrouter") { const prefix=path.includes("/corrections/") ? "correction" : "translation"; body={...body,provider_route:document.getElementById(`${prefix}-provider-route`)?.value || ""}; } const feedback = options.feedback !== false; const trigger = options.trigger ?? lastClickedButton; let succeeded = false; if (feedback) setGuiWorking(true, trigger); try { const response = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json", "X-EWP-CSRF": csrfToken}, body: JSON.stringify(body)}); const payload = await response.json(); if (!response.ok) throw new Error(`${payload.error.code}: ${payload.error.message}`); succeeded = true; return payload; } finally { if (feedback) setGuiWorking(false, trigger, succeeded); } }
 async function postSelectedFile(path, file, trigger, extraHeaders = {}) { let succeeded = false; setGuiWorking(true, trigger); try { const response = await fetch(path, {method: "POST", headers: {"Content-Type": "application/octet-stream", "Accept": "application/json", "X-EWP-CSRF": csrfToken, "X-EWP-Filename": encodeURIComponent(file.name), ...extraHeaders}, body: file}); const payload = await response.json(); if (!response.ok) throw new Error(`${payload.error.code}: ${payload.error.message}`); succeeded = true; return payload; } finally { setGuiWorking(false, trigger, succeeded); } }
 function diagnosticCode(error) { const message = String(error?.message || "GUI_WORKFLOW_OPERATION_FAILED"); return message.split(":", 1)[0] || "GUI_WORKFLOW_OPERATION_FAILED"; }
 async function reportWorkflowError(resultPath, stage, error) { if (!resultPath) return; try { await queuePost("/api/v1/transcriptions/workflow-error", {result_path: resultPath, stage, code: diagnosticCode(error)}, {feedback: false}); jobsSignature = ""; await refreshJobs(); } catch (_) { /* the operation's original error remains the primary status */ } }
@@ -165,7 +165,7 @@ removeCompletedQueueItems.addEventListener("click", async () => {
     jobsSignature = ""; await refreshJobs();
   } catch (error) { document.querySelector("#operation-status").textContent = error.message; }
 });
-function clearCorrectionForResult(resultPath, outputRoot, workflow = {}) { correctionCandidate = null; document.querySelector("#review-correction").disabled = true; document.querySelector("#correction-result").textContent = ""; document.querySelector("#correction-summary").replaceChildren(); correctionForm.elements.namedItem("result_path").value = resultPath; correctionForm.elements.namedItem("output_root").value = outputRoot; correctionForm.elements.namedItem("confirmed").checked = false; correctionForm.elements.namedItem("allow_remote_endpoint").checked = false; const candidatePath = workflow.correction?.path || ""; if (candidatePath) { correctionCandidate = {candidate_path: candidatePath, result_path: resultPath, output_root: outputRoot}; document.querySelector("#correction-status").textContent = "Existing non-final correction candidate found for this canonical result; manual review is still required."; const table = document.createElement("table"); table.className = "review-summary-table"; table.innerHTML = `<tbody><tr><th scope="row">Candidate</th><td>${shortName(candidatePath)}</td></tr><tr><th scope="row">Final</th><td>No — manual review required</td></tr></tbody>`; document.querySelector("#correction-summary").append(table); document.querySelector("#review-correction").disabled = false; return; } document.querySelector("#correction-status").textContent = "Completed canonical transcription loaded; configure optional correction before generating a candidate."; }
+function clearCorrectionForResult(resultPath, outputRoot, workflow = {}) { correctionCandidate = null; document.querySelector("#review-correction").disabled = true; document.querySelector("#correction-result").textContent = ""; document.querySelector("#correction-summary").replaceChildren(); correctionForm.elements.namedItem("result_path").value = resultPath; correctionForm.elements.namedItem("output_root").value = outputRoot; correctionForm.elements.namedItem("confirmed").checked = false; correctionForm.elements.namedItem("allow_remote_endpoint").checked = false; const candidatePath = workflow.correction?.path || ""; if (candidatePath) { correctionCandidate = {candidate_path: candidatePath, result_path: resultPath, output_root: outputRoot}; document.querySelector("#correction-status").textContent = "Existing non-final correction candidate found for this canonical result; manual review is still required."; const table = document.createElement("table"); table.className = "review-summary-table"; table.innerHTML = `<tbody><tr><th scope="row">Candidate</th><td></td></tr><tr><th scope="row">Final</th><td>No — manual review required</td></tr></tbody>`; table.querySelector("td").textContent = shortName(candidatePath); document.querySelector("#correction-summary").append(table); document.querySelector("#review-correction").disabled = false; return; } document.querySelector("#correction-status").textContent = "Completed canonical transcription loaded; configure optional correction before generating a candidate."; }
 function nextWorkflowStage(job) { if (job.status !== "completed" || !job.result_path) return "transcription"; const workflow = job.workflow || {}; if (["pending", "failed"].includes(workflow.correction?.state)) return "correction"; if (["pending", "failed"].includes(workflow.review?.state)) return "review"; if (["pending", "failed"].includes(workflow.original_export?.state)) return "original-export"; if (["pending", "failed"].includes(workflow.assisted_translation?.state)) return "translation"; if (["pending", "failed"].includes(workflow.translation?.state)) return workflow.assisted_translation?.candidate_path || workflow.assisted_translation?.state==="skipped" ? "semantic-review" : "translation"; if (["pending", "failed"].includes(workflow.translated_export?.state)) return "translated-export"; return "finished"; }
 function nextWorkflowLabel(stage) { return ({transcription: "Next step: transcription", correction: "Next step: correction", review: "Next step: manual review", "original-export": "Next step: export verified transcript", translation: "Next step: translation", "semantic-review": "Next step: translation review", "translated-export": "Next step: export verified translation", finished: "Completed"})[stage]; }
 function advanceQueueJob(job) {
@@ -234,6 +234,24 @@ transcriptionErrors.hidden = true;
 transcriptionErrors.setAttribute("role", "status");
 document.querySelector("#transcription-jobs").before(transcriptionErrors);
 const dependencyPanel = document.createElement("div");
+const telemetryPanel = document.createElement("div");
+telemetryPanel.id = "telemetry-panel";
+telemetryPanel.innerHTML = `<h3>Privacy and telemetry</h3><p>Known dependency telemetry is disabled by default for EwP. Settings are checked before processing.</p><button type="button" id="check-telemetry">Check telemetry settings</button><p id="telemetry-status" role="status"></p>`;
+document.querySelector("#workflow").after(telemetryPanel);
+const cloudPrivacyNotice = document.createElement("p");
+cloudPrivacyNotice.textContent = "OpenRouter requests require data_collection=deny. This relies on provider declarations. Cloud ASR routing can change providers; no fixed ASR provider or zero-retention guarantee is promised.";
+telemetryPanel.append(cloudPrivacyNotice);
+document.querySelector("#check-telemetry").addEventListener("click", async event => {
+  const button = event.currentTarget; button.disabled = true;
+  const status = document.querySelector("#telemetry-status");
+  try {
+    const result = await queuePost("/api/v1/privacy/telemetry", {});
+    status.textContent = result.warning_pending
+      ? "WARNING: changed telemetry settings were disabled. The next processing report will record the warning. Earlier traffic cannot be ruled out."
+      : "Known telemetry settings are disabled. This checks configuration, not network traffic or unknown third-party code.";
+  } catch (error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+});
 dependencyPanel.id = "dependency-panel";
 dependencyPanel.innerHTML = `<h3>Local dependencies</h3>
   <p>Test the environment to enable Doctor and dependency repair. These tools are optional maintenance actions.</p>
@@ -908,7 +926,43 @@ nativeMediaFeedback.append(nativeMediaButton, nativeMediaInput);
 workflowInput.after(nativeMediaFeedback);
 correctionForm.elements.namedItem("allow_remote_endpoint").id = "correction-allow-remote";
 translationForm.elements.namedItem("allow_remote_endpoint").id = "translation-allow-remote";
-const workspaceFieldIds = ["gui-translation-applied-path", "gui-translation-review-path", "gui-translation-result-path", "gui-translation-revision-path", "gui-translation-parent-path", "gui-translation-target", "gui-speaker-colors", "gui-palette-profile", "input-path", "output-path", "workflow-language", "workflow-speaker-count", "workflow-speaker-auto", "correction-result-path", "correction-output-root", "correction-provider", "correction-model", "correction-endpoint", "correction-reasoning", "correction-allow-remote", "correction-dictionary", "review-result-path", "review-project-path", "custom-review-paths", "review-output-path", "revision-output-path", "export-output-path", "translation-result-path", "translation-revision-path", "translation-output-root", "translation-target", "translation-model", "translation-endpoint", "translation-allow-remote", "translation-output-mode", "translation-dictionary", "dictionary-canonical-directory", "dictionary-revision-directory", "dictionary-output-root", "dictionary-project-id", "dictionary-minimum", "dictionary-previous"];
+const workspaceFieldIds = ["gui-translation-applied-path", "gui-translation-review-path", "gui-translation-result-path", "gui-translation-revision-path", "gui-translation-parent-path", "gui-translation-target", "gui-speaker-colors", "gui-palette-profile", "input-path", "output-path", "workflow-language", "workflow-speaker-count", "workflow-speaker-auto", "correction-result-path", "correction-output-root", "correction-provider", "correction-model", "correction-provider-route", "correction-endpoint", "correction-reasoning", "correction-allow-remote", "correction-dictionary", "review-result-path", "review-project-path", "custom-review-paths", "review-output-path", "revision-output-path", "export-output-path", "translation-result-path", "translation-revision-path", "translation-output-root", "translation-target", "translation-model", "translation-provider-route", "translation-endpoint", "translation-allow-remote", "translation-output-mode", "translation-dictionary", "dictionary-canonical-directory", "dictionary-revision-directory", "dictionary-output-root", "dictionary-project-id", "dictionary-minimum", "dictionary-previous"];
+
+function installTextProviderRoute(form, prefix) {
+  const model=form.elements.namedItem("model"), provider=form.elements.namedItem("provider");
+  const box=document.createElement("div"), label=document.createElement("label");
+  const title=document.createElement("span"); title.textContent="OpenRouter downstream provider";
+  const stored=document.createElement("input"); stored.type="hidden"; stored.id=`${prefix}-provider-route`;
+  const select=document.createElement("select"), refresh=document.createElement("button"); refresh.type="button";
+  refresh.textContent="Load providers for this model";
+  const status=document.createElement("p"); status.setAttribute("role","status");
+  function display() {
+    for(const option of [...select.options]) if(option.value && !option.value.startsWith(`${model.value}|`)) option.remove();
+    if (!stored.value.startsWith(`${model.value}|`)) stored.value="";
+    if (![...select.options].some(o=>o.value===stored.value) && stored.value) {
+      const option=document.createElement("option"); option.value=stored.value; option.textContent=stored.value.split("|")[1]; select.append(option);
+    }
+    select.value=stored.value; box.hidden=provider.value!=="openrouter";
+  }
+  const empty=document.createElement("option"); empty.value=""; empty.textContent="Choose a downstream provider"; select.append(empty);
+  select.addEventListener("change",()=>{form.elements.namedItem("confirmed").checked=false;stored.value=select.value;stored.dispatchEvent(new Event("input",{bubbles:true}));});
+  stored.addEventListener("change",display);
+  for(const field of [model,provider]) for(const event of ["input","change"]) field.addEventListener(event,display);
+  refresh.addEventListener("click",async()=>{
+    const requested=model.value; refresh.disabled=true;
+    try {
+      const payload=await queuePost("/api/v1/providers/routes",{model:requested});
+      if(model.value!==requested)return;
+      select.replaceChildren(empty.cloneNode(true));
+      for(const route of payload.routes){const option=document.createElement("option");option.value=route.selection;option.textContent=`${route.name} · ${route.route}`;select.append(option);}
+      display(); status.textContent="Select a provider explicitly. No text was sent. There is no provider fallback.";
+    } catch(error) {status.textContent=error.message;} finally {refresh.disabled=false;}
+  });
+  label.append(title,select); box.append(label,refresh,stored,status); model.closest("label").after(box); display();
+}
+installTextProviderRoute(correctionForm,"correction");
+installTextProviderRoute(translationForm,"translation");
+
 const workspaceSection = document.createElement("section");
 workspaceSection.setAttribute("aria-labelledby", "workspace-state-heading");
 workspaceSection.innerHTML = '<h2 id="workspace-state-heading">Saved work state</h2><p>Save or restore workflow fields and durable queue sources across browsers and program restarts. Saving current work state first saves dirty review drafts in the chosen output folder; the workspace JSON does not embed transcript text, API keys, or confirmations.</p><label for="workspace-name">Workspace name</label><input id="workspace-name" maxlength="100" autocomplete="off"><label for="workspace-list">Saved workspaces</label><select id="workspace-list"><option value="">Save as a new workspace</option></select><label class="workspace-autosave" for="workspace-autosave"><input id="workspace-autosave" type="checkbox" checked disabled><span>Automatically save changes and restore the last work state at startup.</span></label><p id="workspace-autosave-status" class="field-hint" role="status">Automatic recovery is preparing. Work is saved locally, including before choosing an output directory.</p><div class="actions"><button type="button" id="save-workspace" class="primary">Save current work state</button><button type="button" id="load-workspace">Load selected work state</button><button type="button" id="refresh-workspaces">Refresh list</button></div><p id="workspace-status" role="status">No workspace state loaded.</p>';

@@ -3,6 +3,12 @@
 param([switch]$Install, [switch]$Repair, [switch]$SetupModels, [switch]$PublicOnly, [switch]$CloudOnly, [switch]$ProgressJson)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+# Supported process-scoped telemetry opt-outs; inherited by setup/model/doctor workers.
+$env:PYANNOTE_METRICS_ENABLED = '0'
+$env:HF_HUB_DISABLE_TELEMETRY = '1'
+$env:HF_XET_TELEMETRY_ENABLED = '0'
+$env:DO_NOT_TRACK = '1'
+$env:OTEL_SDK_DISABLED = 'true'
 function Write-SetupPhase([string]$Stage,[string]$Message){
     if($ProgressJson){@{stage=$Stage;message=$Message}|ConvertTo-Json -Compress|Write-Output}
     else{Write-Host $Message}

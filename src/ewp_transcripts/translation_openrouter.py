@@ -24,6 +24,8 @@ from ewp_transcripts.domain.errors import (
     RetryableTranslationProviderError,
 )
 from ewp_transcripts.openrouter_adapter import _normalized_endpoint
+from ewp_transcripts.provider_http import open_provider, read_provider_response
+from ewp_transcripts.provider_routing import text_routing_policy
 from ewp_transcripts.translation_lm_studio import (
     LmStudioTranslationConfig,
     _chat_request,
@@ -45,6 +47,7 @@ class OpenRouterTranslationConfig:
     output_mode: Literal["json-schema", "json-text", "plain-text"] = "json-schema"
     temperature: float = 0.0
     reasoning_max_tokens: int | None = None
+    provider_route: str = ""
 
     def __post_init__(self) -> None:
         if not self.model_id.strip():
@@ -103,6 +106,8 @@ class OpenRouterTranslationProvider:
             "output_mode": self._config.output_mode,
             "require_parameters": True,
             "allow_fallbacks": False,
+            "data_collection": "deny",
+            "provider_route": self._config.provider_route,
             "reasoning_max_tokens": self._config.reasoning_max_tokens,
         }
 
@@ -142,7 +147,10 @@ class OpenRouterTranslationProvider:
             temperature=self._config.temperature,
         )
         payload = _chat_request(local, request)
-        payload["provider"] = {"require_parameters": True, "allow_fallbacks": False}
+        try:
+            payload["provider"] = text_routing_policy(self.model_id, self._config.provider_route)
+        except ValueError as error:
+            raise PermanentTranslationProviderError(str(error)) from None
         if self._config.reasoning_max_tokens is not None:
             payload["reasoning"] = {"max_tokens": self._config.reasoning_max_tokens}
         document = self._transport(
@@ -199,8 +207,8 @@ def _urllib_transport(
 ) -> JsonObject:
     request = urllib.request.Request(url, data=payload, headers=dict(headers), method="POST")
     try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310
-            document = json.loads(response.read().decode("utf-8"))
+        with open_provider(request, timeout=timeout_seconds) as response:  # noqa: S310
+            document = json.loads(read_provider_response(response).decode("utf-8"))
     except urllib.error.HTTPError as error:
         if error.code in {408, 409, 425, 429} or error.code >= 500:
             raise RetryableTranslationProviderError(
@@ -209,7 +217,7 @@ def _urllib_transport(
         raise PermanentTranslationHttpError(error.code) from None
     except (TimeoutError, urllib.error.URLError):
         raise RetryableTranslationProviderError("OpenRouter is temporarily unavailable") from None
-    except (UnicodeError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         raise InvalidTranslationResponseError(
             "OpenRouter returned an invalid translation response"
         ) from None

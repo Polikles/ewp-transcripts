@@ -41,6 +41,7 @@ class CorrectionConsentScope(ConsentModel):
     provider_id: str = Field(min_length=1)
     endpoint_kind: EndpointKind
     endpoint_identity: str = Field(min_length=1)
+    provider_route: str = Field(default="", max_length=2048)
     operation_class: Literal["transcript_correction"] = "transcript_correction"
     warning_policy_version: Literal["correction-api-v1"] = WARNING_POLICY_VERSION
 

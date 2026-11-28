@@ -92,6 +92,7 @@ from ewp_transcripts.domain.errors import (
 )
 from ewp_transcripts.domain.translation import TranscriptTranslation, TranslationStyle
 from ewp_transcripts.lm_studio_adapter import is_loopback_endpoint
+from ewp_transcripts.provider_routing import consent_route
 from ewp_transcripts.revision_editor import open_review_in_editor, require_review_change
 from ewp_transcripts.translation_benchmark import (
     evaluate_translation_benchmark,
@@ -1693,6 +1694,12 @@ def revise_correct_command(
             help="Disable strict-offline mode for this explicit cloud correction command.",
         ),
     ] = False,
+    openrouter_provider: Annotated[
+        str | None,
+        typer.Option(
+            "--openrouter-provider", help="Fixed downstream provider slug for this model."
+        ),
+    ] = None,
     api_key_env: Annotated[
         str | None,
         typer.Option(
@@ -1758,6 +1765,11 @@ def revise_correct_command(
             overrides["output_mode"] = output_mode
         if api_key_env is not None:
             overrides["openrouter_api_key_env"] = api_key_env
+        if openrouter_provider is not None:
+            route_model = model or load_config(explicit_path=config_path).correction.model
+            if not route_model:
+                raise InvalidConfigurationError("Select a model for the downstream provider.")
+            overrides["openrouter_routes"] = {route_model: openrouter_provider}
         if reasoning_max_tokens is not None:
             overrides["openrouter_reasoning_max_tokens"] = reasoning_max_tokens
         general_overrides: dict[str, object] = {}
@@ -1843,6 +1855,7 @@ def _correction_consent_choice(
         provider_id=provider.provider_id,
         endpoint_kind=provider.endpoint_kind,
         endpoint_identity=provider.endpoint_identity,
+        provider_route=consent_route(provider),
     )
     warning = correction_api_warning(scope.endpoint_kind)
     if warning is not None:
@@ -1877,6 +1890,7 @@ def _translation_consent_choice(
         provider_id=provider.provider_id,
         endpoint_kind=provider.endpoint_kind,
         endpoint_identity=provider.endpoint_identity,
+        provider_route=consent_route(provider),
     )
     if scope.endpoint_kind == "mock":
         return None
@@ -2047,6 +2061,23 @@ def revise_edit_command(
     if audit_path is not None:
         typer.echo(f"AUDIT {audit_path}")
     typer.echo(f"SUMMARY applied=1 revision_number={applied.revision.revision_number}")
+
+
+@app.command("telemetry")
+def telemetry_command(
+    json_output: Annotated[bool, typer.Option("--json-output")] = False,
+) -> None:
+    """Verify/restore supported telemetry opt-outs without importing ML or using the network."""
+    from ewp_transcripts.telemetry import enforce_telemetry_policy
+
+    report = enforce_telemetry_policy()
+    if json_output:
+        typer.echo(json.dumps(report))
+    else:
+        typer.echo("Known dependency telemetry settings are disabled for EwP.")
+        if report["warning_pending"]:
+            typer.echo("WARNING: changed settings were disabled; processing will record a warning.")
+        typer.echo("Configuration check only; no claim about unknown code or earlier traffic.")
 
 
 @app.command("doctor")

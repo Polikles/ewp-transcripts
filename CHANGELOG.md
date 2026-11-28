@@ -4,6 +4,19 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Apply the owner-approved first security hardening batch: supported default-off dependency telemetry,
+  Settings/CLI checks and queue/job rechecks with visible reactivation warnings; redirect refusal,
+  bounded HTTP responses and proxy bypass for loopback APIs; literal candidate-filename rendering,
+  private atomic installer state and reduced recording identifiers in default worker logs.
+- Require explicit model-bound downstream-provider selection for cloud correction/translation,
+  with fixed only/order routing, fresh route-scoped consent and route-bound resume/provenance.
+- Require OpenRouter data_collection=deny without a weaker-policy retry; preserve cloud ASR with an
+  explicit variable-provider warning and conservative all-route pricing. Reject missing local
+  tokenizer data before the pinned backend's implicit download fallback. Preserve model/runtime pins.
+- Archive versioned internal security review drafts in individual local commits, preserve the first
+  findings for before/after comparison, retain policy TXT as draft and prepare Windows validation.
+  No new installer build, CI permissions, attestations or publication are implied by these changes.
+
 - Propose a dependency-based before/after-release execution matrix, separating bounded work,
   research and larger changes, with agent autonomy, owner approvals and focused manual-test roles.
   This is planning only; accepted release gates and current binaries/workflow are unchanged.

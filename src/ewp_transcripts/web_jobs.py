@@ -27,6 +27,7 @@ from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import stream_choices
 from ewp_transcripts.progress import ProgressHistory, RuntimeProgress, runtime_profile
+from ewp_transcripts.telemetry import enforce_telemetry_policy
 
 WorkflowStageName = Literal[
     "correction",
@@ -317,6 +318,7 @@ class GuiTranscriptionQueue:
     ) -> int:
         """Queue every staged job in stable insertion order."""
 
+        enforce_telemetry_policy()
         pending: list[tuple[str, Path, Path, str, LanguageMode, Literal["auto"] | int]] = []
         with self._lock:
             self._preflight_models()
@@ -736,8 +738,7 @@ class GuiTranscriptionQueue:
                     tracker.finish(False)
                 detail = _backend_failure_detail(error)
                 logging.getLogger(__name__).error(
-                    "Transcription %s failed: %s\n%s",
-                    job.planned_job_id,
+                    "Transcription failed: %s\n%s",
                     error.code,
                     _unexpected_failure_detail(error.__cause__ or error)["traceback"],
                 )
@@ -767,9 +768,7 @@ class GuiTranscriptionQueue:
                 if tracker is not None:
                     tracker.finish(False)
                 detail = _unexpected_failure_detail(error)
-                logging.getLogger(__name__).error(
-                    "Transcription %s failed: %s", job.planned_job_id, detail["traceback"]
-                )
+                logging.getLogger(__name__).error("Transcription failed: %s", detail["traceback"])
                 self._replace(
                     job_id,
                     status="failed",

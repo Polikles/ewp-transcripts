@@ -54,7 +54,10 @@ def test_adapter_sends_bearer_request_and_parses_usage_cost() -> None:
         }
 
     provider = OpenRouterCorrectionProvider(
-        OpenRouterAdapterConfig(model_id="qwen/qwen-2.5-72b-instruct"),
+        OpenRouterAdapterConfig(
+            model_id="qwen/qwen-2.5-72b-instruct",
+            provider_route="qwen/qwen-2.5-72b-instruct" + "|test-provider",
+        ),
         transport=transport,
         environment={"OPENROUTER_API_KEY": "private-key"},
     )
@@ -65,6 +68,9 @@ def test_adapter_sends_bearer_request_and_parses_usage_cost() -> None:
     assert captured["payload"]["provider"] == {
         "require_parameters": True,
         "allow_fallbacks": False,
+        "data_collection": "deny",
+        "only": ["test-provider"],
+        "order": ["test-provider"],
     }
     assert captured["payload"]["response_format"]["type"] == "json_schema"
     assert response.corrected_text == "powstrzymać."
@@ -83,7 +89,7 @@ def test_missing_key_fails_without_calling_transport_or_exposing_a_secret() -> N
         return {}
 
     provider = OpenRouterCorrectionProvider(
-        OpenRouterAdapterConfig(model_id="model"),
+        OpenRouterAdapterConfig(model_id="model", provider_route="model" + "|test-provider"),
         transport=transport,
         environment={},
     )
@@ -104,11 +110,13 @@ def test_missing_key_fails_without_calling_transport_or_exposing_a_secret() -> N
 )
 def test_adapter_rejects_unsafe_endpoint(endpoint: str) -> None:
     with pytest.raises(ValueError, match="OpenRouter endpoint"):
-        OpenRouterAdapterConfig(model_id="model", endpoint=endpoint)
+        OpenRouterAdapterConfig(
+            model_id="model", provider_route="model" + "|test-provider", endpoint=endpoint
+        )
 
 
 def test_secret_does_not_affect_prompt_identity_or_provenance() -> None:
-    config = OpenRouterAdapterConfig(model_id="model")
+    config = OpenRouterAdapterConfig(model_id="model", provider_route="model" + "|test-provider")
     first = OpenRouterCorrectionProvider(config, environment={"OPENROUTER_API_KEY": "one"})
     second = OpenRouterCorrectionProvider(config, environment={"OPENROUTER_API_KEY": "two"})
 
@@ -132,12 +140,14 @@ def test_reasoning_budget_is_explicit_and_changes_resume_identity() -> None:
         return {"choices": [{"message": {"content": json.dumps(content)}}]}
 
     disabled = OpenRouterCorrectionProvider(
-        OpenRouterAdapterConfig(model_id="gemini", reasoning_max_tokens=0),
+        OpenRouterAdapterConfig(
+            model_id="gemini", provider_route="gemini" + "|test-provider", reasoning_max_tokens=0
+        ),
         transport=transport,
         environment={"OPENROUTER_API_KEY": "secret"},
     )
     default = OpenRouterCorrectionProvider(
-        OpenRouterAdapterConfig(model_id="gemini"),
+        OpenRouterAdapterConfig(model_id="gemini", provider_route="gemini" + "|test-provider"),
         environment={"OPENROUTER_API_KEY": "secret"},
     )
 
@@ -146,3 +156,18 @@ def test_reasoning_budget_is_explicit_and_changes_resume_identity() -> None:
     assert captured["payload"]["reasoning"] == {"max_tokens": 0}
     assert disabled.provenance_parameters["reasoning_max_tokens"] == 0
     assert disabled.prompt_sha256("prompt") != default.prompt_sha256("prompt")
+
+
+@pytest.mark.parametrize("choice", ["", "other-model|test-provider"])
+def test_no_text_request_without_an_exact_provider_binding(choice):
+    from unittest.mock import Mock
+
+    transport = Mock()
+    provider = OpenRouterCorrectionProvider(
+        OpenRouterAdapterConfig(model_id="model", provider_route=choice),
+        transport=transport,
+        environment={"OPENROUTER_API_KEY": "synthetic"},
+    )
+    with pytest.raises(PermanentCorrectionProviderError, match="exact model"):
+        provider.correct(_request(), timeout_seconds=2)
+    transport.assert_not_called()

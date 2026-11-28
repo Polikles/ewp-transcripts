@@ -52,7 +52,9 @@ def preserve_gui_selected_source(
     ):
         if parent.is_symlink():
             raise ValueError("A GUI source directory cannot be a symbolic link")
-    destination_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if os.name != "nt":
+            parent.chmod(0o700)
     destination = destination_directory / source.name
     if destination.exists():
         if destination.is_symlink() or sha256_file(destination) != digest:

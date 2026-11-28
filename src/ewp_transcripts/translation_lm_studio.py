@@ -25,6 +25,7 @@ from ewp_transcripts.domain.errors import (
     TranslationModelUnavailableError,
     TranslationProviderUnavailableError,
 )
+from ewp_transcripts.provider_http import open_provider, read_provider_response
 
 JsonObject = dict[str, Any]
 HttpTransport = Callable[[str, Mapping[str, str], bytes, float], JsonObject]
@@ -385,8 +386,8 @@ def _urllib_transport(
 ) -> JsonObject:
     request = urllib.request.Request(url, data=payload, headers=dict(headers), method="POST")
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
-            document = json.loads(response.read().decode("utf-8"))
+        with open_provider(request, timeout=timeout) as response:  # noqa: S310
+            document = json.loads(read_provider_response(response).decode("utf-8"))
     except urllib.error.HTTPError as error:
         if error.code == 429 or error.code >= 500:
             raise RetryableTranslationProviderError(
@@ -397,7 +398,7 @@ def _urllib_transport(
         raise RetryableTranslationProviderError(
             "LM Studio translation request failed temporarily"
         ) from None
-    except (UnicodeError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         raise InvalidTranslationResponseError(
             "LM Studio returned an invalid translation response"
         ) from None
@@ -409,11 +410,11 @@ def _urllib_transport(
 def _urllib_get_transport(url: str, timeout: float) -> JsonObject:
     request = urllib.request.Request(url, method="GET")
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
-            document = json.loads(response.read().decode("utf-8"))
+        with open_provider(request, timeout=timeout) as response:  # noqa: S310
+            document = json.loads(read_provider_response(response).decode("utf-8"))
     except (TimeoutError, urllib.error.URLError, urllib.error.HTTPError):
         raise TranslationProviderUnavailableError("LM Studio endpoint is unavailable") from None
-    except (UnicodeError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         raise TranslationProviderUnavailableError(
             "LM Studio availability response is invalid"
         ) from None

@@ -1857,3 +1857,56 @@ def test_explicit_key_check_loads_saved_key_only_when_needed_and_after_success(m
         store.perform.assert_called_once_with("use")
     if source == "stored":
         assert handler.server.gui_openrouter_api_key == "stored-fake-key"
+
+
+@pytest.mark.parametrize("token", ["expected", "wrong"])
+def test_telemetry_check_is_explicit_csrf_guarded_and_does_not_load_ml(monkeypatch, token):
+    from ewp_transcripts import telemetry
+
+    telemetry.processing_telemetry_warning()
+    monkeypatch.setenv("PYANNOTE_METRICS_ENABLED", "1")
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(server_port=8765, gui_csrf_token="expected")
+    handler.path = "/api/v1/privacy/telemetry"
+    handler.headers = Message()
+    for name, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": "2",
+        "X-EWP-CSRF": token,
+    }.items():
+        handler.headers[name] = value
+    handler.rfile = BytesIO(b"{}")
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == (200 if token == "expected" else 403)
+    if token == "expected":
+        report = json.loads(response.body)
+        assert report["network_verified"] is False
+        assert "PYANNOTE_METRICS_ENABLED" in report["repaired"]
+    telemetry.processing_telemetry_warning()
+
+
+@pytest.mark.parametrize("token", ["expected", "wrong"])
+def test_provider_catalog_requires_csrf_before_any_external_lookup(monkeypatch, token):
+    lookup = Mock(return_value={"model": "vendor/model", "routes": []})
+    monkeypatch.setattr("ewp_transcripts.web_server.available_text_routes", lookup)
+    body = b'{"model":"vendor/model"}'
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(server_port=8765, gui_csrf_token="expected")
+    handler.path = "/api/v1/providers/routes"
+    handler.headers = Message()
+    for name, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": str(len(body)),
+        "X-EWP-CSRF": token,
+    }.items():
+        handler.headers[name] = value
+    handler.rfile = BytesIO(body)
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == (200 if token == "expected" else 403)
+    assert lookup.call_count == (1 if token == "expected" else 0)

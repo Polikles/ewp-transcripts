@@ -25,6 +25,7 @@ from ewp_transcripts.domain.errors import (
     PermanentCorrectionProviderError,
     RetryableCorrectionProviderError,
 )
+from ewp_transcripts.provider_http import open_provider, read_provider_response
 
 JsonObject = dict[str, Any]
 HttpTransport = Callable[[str, Mapping[str, str], bytes, float], JsonObject]
@@ -448,8 +449,8 @@ def _urllib_transport(
 ) -> JsonObject:
     request = urllib.request.Request(url, data=payload, headers=dict(headers), method="POST")
     try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310
-            document = json.loads(response.read())
+        with open_provider(request, timeout=timeout_seconds) as response:  # noqa: S310
+            document = json.loads(read_provider_response(response))
     except urllib.error.HTTPError as error:
         if error.code in {408, 409, 425, 429} or error.code >= 500:
             raise RetryableCorrectionProviderError("LM Studio request failed") from None

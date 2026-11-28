@@ -23,6 +23,8 @@ from ewp_transcripts.domain.errors import (
     RetryableCorrectionProviderError,
 )
 from ewp_transcripts.lm_studio_adapter import _chat_request, _parse_chat_response
+from ewp_transcripts.provider_http import open_provider, read_provider_response
+from ewp_transcripts.provider_routing import text_routing_policy
 
 JsonObject = dict[str, Any]
 HttpTransport = Callable[[str, Mapping[str, str], bytes, float], JsonObject]
@@ -37,6 +39,7 @@ class OpenRouterAdapterConfig:
     output_mode: Literal["json-schema", "json-text"] = "json-schema"
     temperature: float = 0.0
     reasoning_max_tokens: int | None = None
+    provider_route: str = ""
 
     def __post_init__(self) -> None:
         if not self.model_id.strip():
@@ -95,6 +98,8 @@ class OpenRouterCorrectionProvider:
             "request_contract": _REQUEST_CONTRACT,
             "require_parameters": True,
             "allow_fallbacks": False,
+            "data_collection": "deny",
+            "provider_route": self._config.provider_route,
             "reasoning_max_tokens": self._config.reasoning_max_tokens,
         }
 
@@ -133,10 +138,12 @@ class OpenRouterCorrectionProvider:
                 f"OpenRouter API key is missing; set {self._config.api_key_env}"
             )
         payload_document = _chat_request(self._config, request)  # type: ignore[arg-type]
-        payload_document["provider"] = {
-            "require_parameters": True,
-            "allow_fallbacks": False,
-        }
+        try:
+            payload_document["provider"] = text_routing_policy(
+                self.model_id, self._config.provider_route
+            )
+        except ValueError as error:
+            raise PermanentCorrectionProviderError(str(error)) from None
         if self._config.reasoning_max_tokens is not None:
             payload_document["reasoning"] = {
                 "max_tokens": self._config.reasoning_max_tokens,
@@ -215,8 +222,8 @@ def _urllib_transport(
 ) -> JsonObject:
     request = urllib.request.Request(url, data=payload, headers=dict(headers), method="POST")
     try:
-        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310
-            document = json.loads(response.read())
+        with open_provider(request, timeout=timeout_seconds) as response:  # noqa: S310
+            document = json.loads(read_provider_response(response))
     except urllib.error.HTTPError as error:
         if error.code in {408, 409, 425, 429} or error.code >= 500:
             raise RetryableCorrectionProviderError("OpenRouter request failed") from None

@@ -36,7 +36,9 @@ from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.native_picker import select_native_file
 from ewp_transcripts.platform_runtime import background_creation_flags
+from ewp_transcripts.provider_routing import available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
+from ewp_transcripts.telemetry import enforce_telemetry_policy
 from ewp_transcripts.web_corrections import GuiCorrectionController, GuiCorrectionError
 from ewp_transcripts.web_desktop import DesktopLifecycle
 from ewp_transcripts.web_dictionaries import GuiDictionaryController
@@ -1022,6 +1024,37 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 )
             )
             return
+        if path in {"/api/v1/privacy/telemetry", "/api/v1/providers/routes"}:
+            if not secrets.compare_digest(
+                self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
+            ):
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.FORBIDDEN,
+                        {"error": {"code": "GUI_CSRF_REJECTED", "message": "Invalid session."}},
+                    )
+                )
+                return
+            if path.endswith("telemetry"):
+                privacy_document = enforce_telemetry_policy()
+            else:
+                try:
+                    privacy_document = available_text_routes(str(document.get("model", "")))
+                except (OSError, ValueError):
+                    self._write_response(
+                        _json_response(
+                            HTTPStatus.BAD_REQUEST,
+                            {
+                                "error": {
+                                    "code": "GUI_REQUEST_INVALID",
+                                    "message": "Provider list unavailable; no text was sent.",
+                                }
+                            },
+                        )
+                    )
+                    return
+            self._write_response(_json_response(HTTPStatus.OK, privacy_document))
+            return
         if path == "/api/v1/exports/list":
             if not secrets.compare_digest(
                 self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
@@ -1914,6 +1947,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         model=str(document.get("model", "")),
                         endpoint=str(document.get("endpoint", "")),
                         allow_remote_endpoint=document.get("allow_remote_endpoint") is True,
+                        provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
                         api_key=self.server.gui_openrouter_api_key,
                     )
@@ -1930,6 +1964,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         model=str(document.get("model", "")),
                         endpoint=str(document.get("endpoint", "")),
                         allow_remote_endpoint=document.get("allow_remote_endpoint") is True,
+                        provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
                         api_key=self.server.gui_openrouter_api_key,
                     )
@@ -2005,6 +2040,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         model=model,
                         endpoint=endpoint,
                         allow_remote_endpoint=allow_remote_endpoint,
+                        provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
                         api_key=api_key,
                     )
@@ -2020,6 +2056,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         endpoint=endpoint,
                         allow_remote_endpoint=allow_remote_endpoint,
                         allow_cloud=document.get("allow_cloud") is True,
+                        provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
                         output_mode=str(document.get("output_mode", "")),
                         dictionary_path=str(document.get("dictionary_path", "")),

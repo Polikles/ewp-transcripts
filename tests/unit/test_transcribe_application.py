@@ -354,3 +354,25 @@ def _matching_result(reservation):
             "episode": episode,
         }
     )
+
+
+def test_telemetry_reactivation_is_disabled_before_processing_and_reported(tmp_path, monkeypatch):
+    import os
+
+    from ewp_transcripts.telemetry import processing_telemetry_warning
+
+    processing_telemetry_warning()
+    monkeypatch.setenv("PYANNOTE_METRICS_ENABLED", "1")
+    inspection = _inspection(tmp_path)
+    monkeypatch.setattr(application, "inspect_input", lambda *args, **kwargs: inspection)
+
+    def pipeline(episode, reservation, workspace, **kwargs):
+        assert os.environ["PYANNOTE_METRICS_ENABLED"] == "0"
+        return _matching_result(reservation)
+
+    monkeypatch.setattr(application, "run_single_speaker_pipeline", pipeline)
+    result = transcribe_one(inspection.discovery.input_path, config=_config(tmp_path))
+    canonical = load_canonical_result(result.result_path)
+    warning = next(w for w in canonical.warnings if w.code == "TELEMETRY_REACTIVATED_DISABLED")
+    assert warning.severity == "warning"
+    assert warning.context["controls"] == ["PYANNOTE_METRICS_ENABLED"]

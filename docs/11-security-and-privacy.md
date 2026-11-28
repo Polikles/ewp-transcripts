@@ -108,3 +108,30 @@ optional external transfers/provider responsibility, installation traffic, conse
 controls and project contact. Do not invent encryption, deletion guarantees or third-party retention.
 SEC-01 verifies these mechanisms at code/process/OS/network/supply-chain levels and records threats,
 tradeoffs and residual risk. Reports remain LOCAL/EN until the owner approves publication.
+
+## 7. Internal review and current hardening
+
+Owner-reviewed baseline [v1](security/archive/2026-11-28-security-privacy-review-EN-v1.md) is archived. Intermediate reports each get a separate local commit; no push until the final report. Final EN and corresponding PL reports will retain the first findings and compare subsequent scope, fixes, tests, new findings and explicit residual-risk decisions. Framework studies follow closure of the general review. The [policy TXT](security/privacy-policy-draft-EN-v1.txt) remains a draft.
+
+Known dependency telemetry is disabled through supported process-scoped opt-outs at package startup and in installer/setup children. Settings/CLI can verify and restore controls without ML imports or network I/O; queue/job checks record unexpected reactivation as `TELEMETRY_REACTIVATED_DISABLED`. This validates known configuration, not all third-party behavior or prior packets. pyannote documents opting out explicitly, including in the [pinned 4.0.7 README](https://github.com/pyannote/pyannote-audio/blob/4.0.7/README.md#telemetry); [HF](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables) and [Xet](https://huggingface.co/docs/hub/main/en/xet/telemetry) support the corresponding opt-outs. No global OS preferences or other applications' telemetry settings are changed.
+
+Provider correction/translation/readiness transports reject redirects and cap actual response reads. Loopback text APIs bypass inherited proxies. Local is a trust boundary, not permission to disclose paths or text unnecessarily; dynamic filenames use text nodes, default worker logs avoid recording identifiers, and owned state uses private atomic files. [Windows scenarios](security/windows-validation-scenarios.md) cover remaining host/egress verification.
+
+Owner deployment scope is a trusted single-user physical machine; no app multi-account service or broader API-authentication feature is requested. OS credentials remain per OS user. Loopback is not per-user API authentication; do not expose the GUI publicly. This tradeoff preserves the desktop workflow and does not claim resistance to malware already executing on the trusted host.
+
+All OpenRouter payloads now request `data_collection=deny` with no weaker-policy fallback. Owner chose deny-only, not mandatory ZDR. The ASR endpoint does not support per-request provider pinning: variable routing remains explicitly accepted to preserve cloud ASR, with a warning. Costs are bounded against all catalog routes rather than a falsely assumed provider allowlist. Provider declarations/retention remain outside independently verifiable app control. Text correction/translation now require an explicit model-bound downstream provider selection. The request uses only/order with that slug, no provider fallback, and deny. Changing model invalidates the selection; route changes invalidate exact persisted consent and resume fingerprints. Provider lists are fetched only by an explicit unauthenticated metadata action. `allow_fallbacks=false` alone never constituted a provider selection.
+
+Third-party media/ML/network/native code is an explicit boundary. Our code/configuration/tests cannot establish its implementation quality or universal safety. Checkpoints are trusted-code inputs: inspected pyannote loading uses `weights_only=False` and Lightning loading. Dependency advisory relevance must name the actual function/path, not equate a scan count with confirmed exploits. Pins remain unchanged in this batch; compatible updates need separate runtime qualification.
+
+For CLI correction, choose `--openrouter-provider <slug>` with `--model <model>` or configure:
+
+```toml
+[correction.openrouter_routes]
+"google/gemini-2.5-flash" = "google-ai-studio"
+```
+
+The route is bound to that exact model. Old persisted consent without a matching route does not
+authorize the new scope; review and grant consent again. This consent format adds an optional
+route field while preserving readability of older records. A base provider slug can match several
+variants/regions of that provider; choose a full variant/region tag when that distinction matters.
+Neither selection nor deny independently verifies the provider's actual storage behavior.

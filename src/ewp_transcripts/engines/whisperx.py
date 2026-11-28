@@ -64,7 +64,21 @@ class _TorchModule(Protocol):
 
 def _load_whisperx() -> _WhisperXModule:
     from ewp_transcripts.engines.ffmpeg_compat import prepare_speech_libraries
+    from ewp_transcripts.telemetry import enforce_telemetry_policy
 
+    enforce_telemetry_policy()
+    # The pinned WhisperX alignment retries missing punkt data with nltk.download.
+    # Setup prepares both supported languages; normal inference must fail before that
+    # implicit network path rather than silently repair dependencies while processing.
+    try:
+        data = importlib.import_module("nltk.data")
+        for language in ("english", "polish"):
+            data.find(f"tokenizers/punkt_tab/{language}/")
+    except LookupError:
+        raise SpeechEngineError(
+            "Local sentence-tokenizer data is missing. Repair language data explicitly "
+            "before transcription; automatic downloads during processing are disabled."
+        ) from None
     prepare_speech_libraries()
     return cast(_WhisperXModule, importlib.import_module("whisperx"))
 

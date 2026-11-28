@@ -20,6 +20,7 @@ from ewp_transcripts.domain.errors import (
 
 _SAFE_PERMANENT_FAILURE = re.compile(
     r"OpenRouter request was rejected with HTTP status [1-5][0-9]{2}"
+    r"|Select an OpenRouter downstream provider for this exact model first\."
 )
 
 

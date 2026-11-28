@@ -4,9 +4,10 @@ Delivered product remains **0.26.2**. This task changes plans and release policy
 installer hardware gates or CI execution. The older mandatory-signing rule is superseded:
 the first several public releases may be unsigned. Keep signing instructions/keys outside Git.
 
-ACTIVE owner sequence: SEC-01 report first → owner chooses risk acceptance/remediation → agreed
-fixes and PRIV-01 approval. REL-01/REL-02 stages4–5 WAIT until owner acceptance of1–3; no parallel
-attestation/distribution preparation. No vulnerability findings/report are published in TODO.
+ACTIVE owner sequence2026-11-28: v1 reviewed and archived (673dc25), F01–F09 remediation/research
+AUTHORIZED. Preserve workflow; explicit tradeoffs; per-advisory F08 assessment and workstation
+scripts. Each report separate LOCAL commit, intermediate versions under docs/security/archive/;
+NO PUSH until final EN + corresponding PL report. Privacy TXT remains draft. REL-01/REL-02 WAIT.
 
 Sequencing/responsibility proposal: [execution order](docs/EXECUTION_ORDER.md). It groups the
 first-release critical path, bounded post-release work, research and larger changes with agent/
@@ -28,12 +29,12 @@ feature priority or an instruction to start every optional item in numeric order
       Map actual code/data flows, storage/retention/deletion, media/transcripts, temporary files,
       secrets in memory/OS stores/environment/IPC/network, consent, logs, reports, providers,
       native/browser/CLI, installer/downloads and CI. Findings, threats, tradeoffs and evidence.
-      Owner reviews/approves before any report is published under docs/security/.
+      Owner permits versioned archived drafts in local commits; no push until final EN+PL report.
       Include the DEVELOPMENT VM: PAT versus Deploy Keys/SSH/App/OAuth/MCP per access channel,
       function/identity/scope/storage/revocation, sandbox/OS boundaries and compromise risks/tradeoffs.
       No secret values in evidence; distinguish VM-held and connector/service-held credentials.
-      Local EN review draft/evidence are ready2026-11-27; owner review, risk/fix decisions and
-      any agreed remediation/final review remain pending. Detailed findings stay outside Git.
+      V1 reviewed/archived in local commit673dc25; authorized remediation is implemented in Unreleased
+      source. Intermediate/final review and Windows/GPU/dependency qualification remain pending.
 - [ ] **PRIV-01 — FIRST-RELEASE GATE:** Draft the factual policy from the inventory/review and obtain
       owner approval before release/publication. Publisher/contact approved in SECURITY_REVIEW_PLAN;
       actual processing/provider roles still need evidence. EN first, PL/public links after review.
@@ -121,3 +122,26 @@ comparative correction/review-time or human-vs-machine studies, PL↔EN quality 
 public-corpus/universal-dictionary research and model/quantization/hardware benchmark automation
 (old portable-plan 5.12–5.14); GTX1070/telemetry/legacy runtime; further EXE slimming; local Scribe/MAI.
 Other exclusions remain in the roadmap. Artist work and unavailable hardware do not block release.
+
+## Active security remediation — owner decisions2026-11-28
+
+- [x] Archive v1 as Markdown with readable diagram and owner decisions, separate commit673dc25.
+- [x] Retain policy TXT as a draft; preserve F01–F09 IDs for final comparison.
+- [ ] F01: officially supported default-off telemetry; Settings/CLI and queue/job checks, visible
+      reactivation warning; real local inference/egress verification still needs available hardware.
+- [ ] F02/F04: no redirects, bounded provider/readiness responses, loopback proxy bypass; tests.
+- [ ] F03: literal candidate filename rendering; real browser/native confirmation remains pending.
+- [ ] F05: private atomic owned state, minimal default identifiers; prepare/run Windows ACL/credential
+      and egress scenarios. Owner-selected shared output locations are not silently chmodded.
+- [ ] F06: document accepted trusted single-user machine boundary, per-OS-user credentials.
+- [ ] F07: deny-only payloads and provenance, accepted variable-ASR routing warning, all-route
+      conservative pricing. Explicit per-model text-provider selection is implemented; final runtime/UI qualification remains pending.
+- [ ] F08: report every unique advisory against actual APIs; separate conditional production loading/
+      download paths from features not reached and unresolved transitives. Propose compatible upgrades,
+      with no blanket exception or unqualified ML stack change. Include native-inventory limitations.
+- [ ] F09: incorporate owner Hyper-V/SSH isolation facts without pretending account-side tool scopes
+      were independently verified. No credential rotation/access mutation merely from this review.
+- [ ] New F10: stop observed WhisperX missing-tokenizer implicit download before local inference;
+      test without models and qualify real inference when candidate is available.
+- [ ] Archive intermediate comparison report in a separate local commit, then owner decisions/tests;
+      final report EN+PL only after remediation, subsequent review and explicit risk/policy acceptance.

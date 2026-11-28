@@ -29,6 +29,11 @@ for(const model of ["openai/whisper-large-v3","openai/whisper-large-v3-turbo","e
 const cloudConsent=document.createElement("label"); cloudConsent.id="cloud-asr-consent"; cloudConsent.className="confirmation";
 cloudConsent.innerHTML=`<input type="checkbox" id="cloud-asr-confirmed"> <span>I agree to upload the staged cloud audio to OpenRouter and its model provider, with paid API usage. This consent is not permanently saved.</span>`;
 document.querySelector("#start-queue").before(cloudConsent);
+const asrPrivacyNotice=document.createElement("p"); asrPrivacyNotice.className="field-hint";
+asrPrivacyNotice.textContent="Cloud ASR routing can change providers. Requests require data_collection=deny, based on provider declarations; zero retention is not guaranteed.";
+cloudConsent.after(asrPrivacyNotice);
+asrPrivacyNotice.hidden=cloudConsent.hidden;
+new MutationObserver(()=>{asrPrivacyNotice.hidden=cloudConsent.hidden;}).observe(cloudConsent,{attributes:true,attributeFilter:["hidden"]});
 let cloudConsentToken="",cloudConsentSnapshot="",cloudConsentPending=null,cloudConsentGeneration=0;
 function cloudQueueConsentSnapshot() {return JSON.stringify(guiQueueJobs.filter(job=>job.status==="staged").map(job=>[job.job_id,job.speech]).sort((a,b)=>a[0].localeCompare(b[0])));}
 function resetGuiCloudConsent() {cloudConsentGeneration+=1;cloudConsentToken="";cloudConsentSnapshot="";document.querySelector("#cloud-asr-confirmed").checked=false;}

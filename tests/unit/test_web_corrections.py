@@ -53,6 +53,7 @@ def test_gui_correction_publishes_explicit_non_final_candidate(tmp_path: Path) -
         resume_directory=str(tmp_path / "state"),
         provider_name="openrouter",
         model="google/gemini-2.5-flash",
+        provider_route="google/gemini-2.5-flash" + "|test-provider",
         endpoint="https://openrouter.ai/api/v1",
         allow_remote_endpoint=False,
         allow_cloud=True,
@@ -106,6 +107,7 @@ def test_gui_correction_rejects_audio_instead_of_a_canonical_result(tmp_path: Pa
             resume_directory=str(tmp_path / "state"),
             provider_name="openrouter",
             model="google/gemini-2.5-flash",
+            provider_route="google/gemini-2.5-flash" + "|test-provider",
             endpoint="https://openrouter.ai/api/v1",
             allow_remote_endpoint=False,
             allow_cloud=True,
@@ -137,6 +139,7 @@ def test_gui_correction_passes_session_key_only_to_provider_boundary(tmp_path: P
         resume_directory=str(tmp_path / "state"),
         provider_name="openrouter",
         model="google/gemini-2.5-flash",
+        provider_route="google/gemini-2.5-flash" + "|test-provider",
         endpoint="https://openrouter.ai/api/v1",
         allow_remote_endpoint=False,
         allow_cloud=True,
@@ -162,6 +165,7 @@ def test_gui_provider_check_sends_no_transcript_and_reports_exact_model(tmp_path
     result = service.check_provider(
         provider_name="openrouter",
         model="google/gemini-2.5-flash",
+        provider_route="google/gemini-2.5-flash" + "|test-provider",
         endpoint="https://openrouter.ai/api/v1",
         allow_remote_endpoint=False,
         reasoning_max_tokens=0,
@@ -250,7 +254,7 @@ def test_gui_correction_preflight_distinguishes_rejected_key(
     def reject(*args: object, **kwargs: object) -> None:
         raise rejected
 
-    monkeypatch.setattr("ewp_transcripts.web_corrections.urllib.request.urlopen", reject)
+    monkeypatch.setattr("ewp_transcripts.web_corrections.open_provider", reject)
 
     with pytest.raises(GuiCorrectionError) as error:
         _preflight_provider(provider, ApplicationConfig(), {"OPENROUTER_API_KEY": "bad"})
@@ -288,7 +292,7 @@ def test_gui_correction_preflight_validates_key_before_exact_model(
             return Response({"data": {"label": "configured"}})
         return Response({"data": [{"id": "google/gemini-2.5-flash"}]})
 
-    monkeypatch.setattr("ewp_transcripts.web_corrections.urllib.request.urlopen", respond)
+    monkeypatch.setattr("ewp_transcripts.web_corrections.open_provider", respond)
 
     _preflight_provider(provider, ApplicationConfig(), {"OPENROUTER_API_KEY": "valid"})
 
@@ -313,6 +317,7 @@ def test_gui_correction_derives_project_id_from_dictionary(tmp_path: Path) -> No
         resume_directory=str(tmp_path / "state"),
         provider_name="openrouter",
         model="google/gemini-2.5-flash",
+        provider_route="google/gemini-2.5-flash" + "|test-provider",
         endpoint="https://openrouter.ai/api/v1",
         allow_remote_endpoint=False,
         allow_cloud=True,

@@ -23,6 +23,7 @@ class TranslationConsentScope(ConsentModel):
     provider_id: str = Field(min_length=1)
     endpoint_kind: Literal["local", "cloud", "mock"]
     endpoint_identity: str = Field(min_length=1)
+    provider_route: str = Field(default="", max_length=2048)
     operation_class: Literal["transcript_translation"] = "transcript_translation"
     warning_policy_version: Literal["translation-api-v1"] = "translation-api-v1"
 

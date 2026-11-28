@@ -39,6 +39,9 @@ def create_correction_provider(
         try:
             openrouter_config = OpenRouterAdapterConfig(
                 model_id=correction.model,
+                provider_route=correction.model
+                + "|"
+                + correction.openrouter_routes.get(correction.model, ""),
                 endpoint=correction.openrouter_endpoint,
                 api_key_env=correction.openrouter_api_key_env,
                 reasoning_max_tokens=correction.openrouter_reasoning_max_tokens,

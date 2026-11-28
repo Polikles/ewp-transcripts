@@ -418,7 +418,7 @@ def test_empty_speech_without_word_array_is_not_a_capability_failure(words):
         )
 
 
-def test_whisper_routes_and_prices_only_word_timing_providers(tmp_path):
+def test_asr_prices_all_routes_and_enforces_data_policy_without_false_provider_pin(tmp_path):
     def prices(*args):
         return {
             "data": {
@@ -430,7 +430,7 @@ def test_whisper_routes_and_prices_only_word_timing_providers(tmp_path):
             }
         }
 
-    assert maximum_rate("openai/whisper-large-v3", prices) == Decimal("0.00002")
+    assert maximum_rate("openai/whisper-large-v3", prices) == Decimal("1")
     seen = []
 
     def transport(url, headers, body, timeout):
@@ -444,7 +444,7 @@ def test_whisper_routes_and_prices_only_word_timing_providers(tmp_path):
         rate=Decimal("0.00001"),
     )
     session.transcribe(audio(tmp_path / "audio.wav"), "pl", diarize=False)
-    assert seen[0]["provider"] == {"only": ["deepinfra", "groq"], "allow_fallbacks": False}
+    assert seen[0]["provider"] == {"data_collection": "deny"}
     assert seen[0]["response_format"] == "verbose_json"
     assert "word" in seen[0]["timestamp_granularities"]
 

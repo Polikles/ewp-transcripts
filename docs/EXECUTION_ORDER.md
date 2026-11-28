@@ -128,3 +128,10 @@ Group approvals to reduce owner effort: general report/policy review, final rele
 one targeted installer batch review, then separate Store/audio design decisions only if selected.
 No account changes, publication, inference benchmark or release implementation follows merely from
 this plan. A1 draft delivery does not approve its findings, risks, policy or publication.
+
+Owner update2026-11-28: v1 draft reviewed and archived in local commit673dc25; F01–F09 remediation/
+specific dependency triage and Windows scenarios authorized. Each report is a separate LOCAL commit;
+NO PUSH until the final EN+PL report. Drafts/intermediates remain in security/archive; final report/
+policy acceptance still pending. Single-user machine scope, variable ASR provider with deny-only
+policy and explicit per-model text-provider selection are settled. No new routing-policy question
+is pending. Dependency update/qualification and actual Windows/GPU/egress results remain open.

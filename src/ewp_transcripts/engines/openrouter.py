@@ -34,24 +34,6 @@ from ewp_transcripts.engines.protocols import (
 
 BASE = "https://openrouter.ai/api/v1"
 HttpCall = Callable[[str, Mapping[str, str], bytes | None, float], dict[str, Any]]
-WORD_TIMING_PROVIDERS = {
-    "openai/whisper-large-v3": ("deepinfra", "groq"),
-    "openai/whisper-large-v3-turbo": ("deepinfra", "groq"),
-}
-
-
-def timing_endpoints(model: str, endpoints: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Exclude routes known to drop requested word timing instead of inventing alignment."""
-    allowed = WORD_TIMING_PROVIDERS.get(model)
-    if allowed is None:
-        return endpoints
-    return [
-        endpoint
-        for endpoint in endpoints
-        if isinstance(endpoint, dict)
-        and str(endpoint.get("tag") or endpoint.get("provider_name") or "").lower().split("/")[0]
-        in allowed
-    ]
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -111,11 +93,7 @@ def maximum_rate(model: str, transport: HttpCall = request_json) -> Decimal:
     endpoints = data.get("endpoints") if isinstance(data, dict) else None
     if not isinstance(endpoints, list) or not endpoints:
         raise SpeechEngineError("OpenRouter ASR pricing is unavailable; no audio was sent")
-    endpoints = timing_endpoints(model, endpoints)
-    if not endpoints:
-        raise SpeechEngineError(
-            "No word-timing-capable OpenRouter endpoint is available for this model"
-        )
+    # The ASR endpoint does not support provider pinning: price every possible route.
     rates = []
     for endpoint in endpoints:
         pricing = endpoint.get("pricing") if isinstance(endpoint, dict) else None
@@ -261,6 +239,8 @@ class CloudSpeechSession:
             "model": self.config.model,
             "endpoint": f"{BASE}/audio/transcriptions",
             "consent": "explicit-authorization",
+            "data_collection": "deny",
+            "routing": "OpenRouter-managed; provider pinning unavailable for ASR",
             "timing": "provider-word-timestamps",
             "cost_mode": self.config.cost_mode,
             "budget_usd": str(self._limit) if self._limit is not None else self.config.max_cost_usd,
@@ -377,11 +357,6 @@ class CloudSpeechSession:
                 }
                 if language != "auto":
                     payload["language"] = language
-                if self.config.model in WORD_TIMING_PROVIDERS:
-                    payload["provider"] = {
-                        "only": list(WORD_TIMING_PROVIDERS[self.config.model]),
-                        "allow_fallbacks": False,
-                    }
                 if self.config.model == "elevenlabs/scribe-v2":
                     payload["provider"] = {
                         "options": {
@@ -401,6 +376,7 @@ class CloudSpeechSession:
                             }
                         }
                     }
+                payload.setdefault("provider", {})["data_collection"] = "deny"
                 record = {
                     "audio_sha256": hashlib.sha256(audio).hexdigest(),
                     "seconds": float(seconds),

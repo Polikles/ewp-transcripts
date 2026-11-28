@@ -16,6 +16,8 @@ from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.domain.automated_translation import AutomatedTranslationProvider
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.translation import Language, TranslationStyle
+from ewp_transcripts.provider_http import open_provider, read_provider_response
+from ewp_transcripts.provider_routing import selected_route
 from ewp_transcripts.translation_dictionary import load_project_translation_dictionary
 from ewp_transcripts.translation_lm_studio import (
     LmStudioTranslationConfig,
@@ -68,6 +70,7 @@ class GuiTranslationController:
         allow_remote_endpoint: bool,
         reasoning_max_tokens: int | None,
         api_key: str = "",
+        provider_route: str = "",
     ) -> dict[str, Any]:
         """Check one exact translation backend without transferring transcript text."""
 
@@ -79,6 +82,7 @@ class GuiTranslationController:
             reasoning_max_tokens=reasoning_max_tokens,
             output_mode="json-schema",
             api_key=api_key,
+            provider_route=provider_route,
         )
         self._preflight(provider, environment)
         return {
@@ -106,6 +110,7 @@ class GuiTranslationController:
         dictionary_path: str,
         confirmed: bool,
         api_key: str = "",
+        provider_route: str = "",
     ) -> dict[str, Any]:
         if not confirmed:
             raise GuiTranslationError(
@@ -147,6 +152,7 @@ class GuiTranslationController:
             reasoning_max_tokens=reasoning_max_tokens,
             output_mode=output_mode,
             api_key=api_key,
+            provider_route=provider_route,
         )
         self._preflight(provider, environment)
         execution_config = self._config.model_copy(
@@ -214,6 +220,7 @@ class GuiTranslationController:
         reasoning_max_tokens: int | None,
         output_mode: str,
         api_key: str,
+        provider_route: str = "",
     ) -> tuple[AutomatedTranslationProvider, Mapping[str, str] | None]:
         if provider_name not in {"lm-studio", "openrouter"}:
             raise GuiTranslationError(
@@ -242,11 +249,13 @@ class GuiTranslationController:
                 ),
                 None,
             )
+        selected_route(model.strip(), provider_route)
         environment = {"OPENROUTER_API_KEY": api_key} if api_key else None
         return (
             OpenRouterTranslationProvider(
                 OpenRouterTranslationConfig(
                     model_id=model.strip(),
+                    provider_route=provider_route,
                     endpoint=endpoint.strip(),
                     output_mode=normalized_mode,
                     temperature=0.0,
@@ -293,10 +302,8 @@ def _preflight_provider(provider: Any, environment: Mapping[str, str] | None = N
 def _read_provider_document(url: str, headers: dict[str, str]) -> dict[str, Any]:
     request = urllib.request.Request(url, headers=headers, method="GET")
     try:
-        with urllib.request.urlopen(request, timeout=3.0) as response:  # noqa: S310
-            payload = response.read(1_048_577)
-            if len(payload) > 1_048_576:
-                raise ValueError("Provider readiness response is too large")
+        with open_provider(request, timeout=3.0) as response:  # noqa: S310
+            payload = read_provider_response(response, limit=1_048_576)
             document = json.loads(payload)
     except urllib.error.HTTPError as error:
         if error.code in {401, 403}:

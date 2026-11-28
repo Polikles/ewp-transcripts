@@ -58,6 +58,7 @@ from ewp_transcripts.domain.automated_translation import AutomatedTranslationPro
 from ewp_transcripts.domain.canonical import (
     CanonicalEnvironment,
     CanonicalResult,
+    CanonicalWarning,
     load_canonical_result,
 )
 from ewp_transcripts.domain.correction import CorrectionProvider
@@ -92,6 +93,7 @@ from ewp_transcripts.pipeline import (
     run_source_speaker_pipeline,
 )
 from ewp_transcripts.progress import ProgressObserver, emit_progress
+from ewp_transcripts.provider_routing import consent_route
 from ewp_transcripts.review_discovery import discover_review_files, discover_review_results
 from ewp_transcripts.review_format import load_review
 from ewp_transcripts.review_service import prepare_review
@@ -105,6 +107,7 @@ from ewp_transcripts.storage import (
     plan_job_outputs,
     resolve_output_directory,
 )
+from ewp_transcripts.telemetry import processing_telemetry_warning
 from ewp_transcripts.translation_audit import (
     build_translation_audit,
     publish_translation_audit,
@@ -678,6 +681,7 @@ def _authorize_correction_provider(
         provider_id=provider.provider_id,
         endpoint_kind=provider.endpoint_kind,
         endpoint_identity=provider.endpoint_identity,
+        provider_route=consent_route(provider),
     )
     records = load_correction_consents(config.correction.consent_store)
     decision = authorize_correction_api(
@@ -1133,6 +1137,7 @@ def _authorize_translation_provider(
         provider_id=provider.provider_id,
         endpoint_kind=provider.endpoint_kind,
         endpoint_identity=provider.endpoint_identity,
+        provider_route=consent_route(provider),
     )
     store = config.correction.consent_store.with_name("translation-consent.json")
     decision = authorize_translation_api(
@@ -2006,6 +2011,7 @@ def _process_reservation(
     cancelled = False
     try:
         check_cancellation(cancellation)
+        repaired_telemetry = processing_telemetry_warning()
         workspace = allocate_work_directory(
             config.runtime.work_root,
             run_id=state.run_id,
@@ -2056,6 +2062,25 @@ def _process_reservation(
             )
         if cancellation is not None:
             cancellation.begin_publication()
+        if repaired_telemetry:
+            result = result.model_copy(
+                update={
+                    "warnings": (
+                        *result.warnings,
+                        CanonicalWarning(
+                            code="TELEMETRY_REACTIVATED_DISABLED",
+                            severity="warning",
+                            stage="privacy_preflight",
+                            message=(
+                                "WARNING: dependency telemetry settings were active or changed "
+                                "despite EwP's disabled policy. They were disabled before "
+                                "processing. Earlier network activity cannot be ruled out."
+                            ),
+                            context={"controls": list(repaired_telemetry)},
+                        ),
+                    )
+                }
+            )
         result = _record_peak_vram(result)
         emit_progress(progress, "publish", "started")
         publication_started = time.perf_counter()

@@ -107,6 +107,7 @@ def test_gui_translation_allows_explicit_cloud_candidate_with_session_key(tmp_pa
             **request(tmp_path, result),
             "provider_name": "openrouter",
             "model": "google/gemini-2.5-flash",
+            "provider_route": "google/gemini-2.5-flash|test-provider",
             "endpoint": "https://openrouter.ai/api/v1",
             "allow_cloud": True,
             "reasoning_max_tokens": 0,
@@ -131,6 +132,7 @@ def test_gui_translation_checks_exact_cloud_provider_without_source_text(tmp_pat
     outcome = service.check_provider(
         provider_name="openrouter",
         model="google/gemini-2.5-flash",
+        provider_route="google/gemini-2.5-flash" + "|test-provider",
         endpoint="https://openrouter.ai/api/v1",
         allow_remote_endpoint=False,
         reasoning_max_tokens=0,

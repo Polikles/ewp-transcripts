@@ -1,15 +1,16 @@
-# Current status — local security review draft ready, 2026-11-27
+# Current status — authorized security hardening, 2026-11-28
 
-Active checkpoint: docs/checkpoints/2026-11-27-security-review-local.md.
+Active checkpoint: docs/checkpoints/2026-11-28-security-hardening.md.
 The current product remains **0.26.2**, source040e0084fec778f4ee82dbff590b3a38d217fc5b,
 native run45970090999 PASS. Delivery: /home/linuch/project-ewp/deliveries/ewp-0.26.2-installers.
 Local1261 passed/20 Windows skips, native48 wizard groups/18 filesystem cases/6 desktop cycles,
 AMD DLL import,189 visual previews; all6 product hashes and92 previous products verified.
 See docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json. Owner accepts theme, Snap and size.
 
-This task produced a private local EN review draft and updated status/sequence docs. No app/installer code, pins, binaries, remote settings, CI
-permissions, signing services, certificate purchases, attestations or public releases were changed.
-No new physical GPU/model/provider tests; spend USD0.0291461230985028369 unchanged.
+Source now contains an Unreleased security hardening batch; no new installer/package has been built.
+Delivered0.26.2 and pins remain unchanged. Full current quality gate:1298 passed/20 skipped/2 fork
+warnings; Ruff/format/mypy pass. No paid calls, private recordings, GPU qualification, native CI,
+attestation/distribution work or push. SpendUSD0.0291461230985028369 unchanged.
 
 ## Owner decisions now authoritative
 
@@ -36,18 +37,21 @@ No new physical GPU/model/provider tests; spend USD0.0291461230985028369 unchang
   NVIDIA tests unavailable and not planned; corpus accuracy deferrals have no scheduled date.
 - Artist integration/test is the dependency only for complete illustrated docs, not release.
 
-Current result: SEC-01 general English review draft, evidence and an unapproved policy appendix
-are ready outside Git in workspace-sibling private-reviews/. Detailed content remains private.
-Existing model-free suite rerun:1261 passed/20 skipped/2 warnings; bounded synthetic checks and
-non-secret VM/access metadata support the review, without actual recordings/provider/GPU operations.
-Owner reviews the report and chooses remediation/risk exceptions next. No acceptance is inferred.
-Then implement only agreed fixes and reconcile/approve PRIV-01. Only after acceptance of1–3,
-start REL-01/REL-02; later final-source delta review/release checks and explicit publication approval.
-The local portable plan and docs/EXECUTION_ORDER.md reflect this sequence. Post-release optional
-priorities remain proposals. All six prior policy answers remain settled.
+Current result: v1 archived as Markdown in separate local commit673dc25, plus policy TXT draft.
+Owner authorized sequential F01–F09 hardening and Windows scenarios. Implemented default-off known
+telemetry/checks/warnings, bounded no-redirect HTTP and loopback proxy bypass, safe dynamic labels,
+private state/minimal identifiers, deny-only cloud policy, explicit model-bound text-provider routing
+and the new F10 missing-tokenizer no-download guard. Current tests/evidence in the active checkpoint.
 
-LATEST owner instruction: proceed with stages1–3 SEQUENTIALLY. General security report first,
-including dev VM; owner chooses risk acceptance/fixes from findings. No automatic remediation.
-Privacy draft remains unapproved until that process. Stages4–5 REL-01/REL-02 WAIT for acceptance
-of1–3; prior parallel suggestions are superseded. Current work is local EN review material only,
-outside Git. No detailed findings/report/policy content is to be published before owner approval.
+Owner accepts trusted single-user physical-machine scope/per-OS-user credentials; confirms owner-only
+project Hyper-V VM/SSH access. For OpenRouter: retain variable-provider ASR with warning, require
+only deny (no mandatory ZDR), explicit downstream text-provider choice. Route changes affect exact
+consent and resume/provenance; model changes invalidate selections. No blanket dependency-risk
+acceptance. Advisory assessment addresses145 package/primary-ID entries, not165 proven exploits.
+
+Next: v2 intermediate comparison report, separately committed under docs/security/archive/; owner
+reviews dependency-update scope and prepared Windows/GPU/egress scenarios. No pins changed; current
+WhisperX constraint prevents treating newer Torch as an isolated patch. Windows/PowerShell/GUI/native/
+real inference/network checks remain pending. Final EN+PL report must retain initial/new findings,
+before/after scope/actions/tests and explicit tradeoffs. NO PUSH until final report. Privacy TXT stays
+DRAFT; stages4–5 REL-01/REL-02 and framework studies wait for acceptance of1–3.

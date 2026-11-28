@@ -312,3 +312,25 @@ def test_alignment_backend_failure_is_sanitized(tmp_path: Path) -> None:
         engine.align(tmp_path / "audio.wav", draft, language="pl")
 
     assert "private alignment detail" not in str(raised.value)
+
+
+def test_missing_language_data_fails_before_backend_import_or_implicit_download(monkeypatch):
+    from types import SimpleNamespace
+
+    from ewp_transcripts.engines.whisperx import _load_whisperx
+
+    calls = []
+
+    def find(name):
+        raise LookupError("private resource path must not escape in the diagnostic")
+
+    def load(name):
+        calls.append(name)
+        assert name == "nltk.data"
+        return SimpleNamespace(find=find)
+
+    monkeypatch.setattr("ewp_transcripts.engines.whisperx.importlib.import_module", load)
+    with pytest.raises(SpeechEngineError, match="automatic downloads") as error:
+        _load_whisperx()
+    assert "private resource" not in str(error.value)
+    assert calls == ["nltk.data"]

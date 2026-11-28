@@ -1356,3 +1356,30 @@ def test_runtime_ping_tolerates_server_closing_between_identity_probe_and_respon
         urllib.request, "build_opener", lambda *handlers: SimpleNamespace(open=closed)
     )
     assert manager.runtime_request({"port": 8765, "token": "x" * 64, "pid": 123}, "ping") is None
+
+
+def test_private_state_does_not_follow_a_predictable_temporary_symlink(tmp_path, monkeypatch):
+    if os.name == "nt":
+        pytest.skip("POSIX mode and symlink regression; workstation ACL scenario is separate")
+    monkeypatch.setattr(manager.Path, "home", lambda: tmp_path / "home")
+    root = tmp_path / "install"
+    root.mkdir()
+    state = root / "work-state"
+    state.mkdir(mode=0o755)
+    outside = tmp_path / "unrelated.txt"
+    outside.write_text("untouched")
+    (state / "metadata.json.tmp").symlink_to(outside)
+    assert manager.gui_state_directory(root).stat().st_mode & 0o777 == 0o700
+    manager.atomic_json(state / "metadata.json", {"nonsecret": True})
+    assert outside.read_text() == "untouched"
+    assert (state / "metadata.json").stat().st_mode & 0o777 == 0o600
+    assert not list(state.glob(".ewp-state-*"))
+
+
+def test_installer_passes_the_same_telemetry_opt_outs_as_the_app(tmp_path, monkeypatch):
+    from ewp_transcripts.telemetry import TELEMETRY_ENVIRONMENT
+
+    monkeypatch.setattr(manager, "load_state", lambda root: None)
+    monkeypatch.setenv("PYANNOTE_METRICS_ENABLED", "1")
+    environment = manager.app_env(tmp_path)
+    assert all(environment[name] == value for name, value in TELEMETRY_ENVIRONMENT.items())

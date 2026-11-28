@@ -7,12 +7,26 @@ before work. Product0.26.2 and prior owner UI/lifecycle acceptance remain qualif
 Owner plan revision2026-11-27 supersedes the mandatory-signing rule: early public releases MAY BE
 UNSIGNED. Actual signing procedure/private instructions/keys stay outside Git; later free OSS
 signing research may use owner-approved Actions, not a paid certificate commitment.
-Latest owner sequencing: execute stages1–3 FIRST. General report → owner decisions on risks/fixes →
-agreed remediation/privacy-policy approval. DO NOT begin stages4–5 (REL-01 attestations or REL-02
-distribution preparation) until the owner accepts1–3. Do not implement fixes before report-based decisions.
-SEC-01 general local EN review draft/evidence and an unapproved policy appendix are READY outside
-Git; detailed findings remain private. NEXT: owner report-based risk/fix decisions, then agreed
-remediation and policy approval. Do not pre-accept risks or begin release work. Owner confirmed BOTH report/policy and attestations
+Owner decisions2026-11-28 authorize sequential F01–F09 hardening/investigation and workstation test
+scripts. V1 is archived in docs/security/archive/2026-11-28-security-privacy-review-EN-v1.md,
+local commit673dc25. EACH report gets its own commit; NO PUSH until the final report. Intermediate
+reports stay in archive; final EN and corresponding PL reports go in security and preserve before/
+after scope/findings/fixes/tests/new findings and explicit tradeoffs. Policy TXT is a draft.
+Default-off telemetry is preferred using officially supported opt-outs, with Settings/CLI and
+queue/job verification and warnings for unexpected reactivation. Preserve workflow and minimize
+unnecessary path/text disclosure. Third-party code is a boundary, not a safety guarantee.
+Owner accepts single-user physical-machine scope, OS-user credential stores; no multi-account auth
+feature. VM is owner-only Hyper-V on owner's workstation, SSH through Windows Terminal, one VM per
+project (owner-supplied, not independently verified service scopes). OpenRouter owner answers:
+KEEP cloud ASR with variable-provider warning; REQUIRE data_collection=deny, NOT mandatory ZDR.
+Owner chose explicit per-model text-provider selection; implement and validate model binding, fixed
+request routing, saved settings/provenance and no transfer without a selection. F08 requires specific
+advisory reachability and compatibility assessment, not raw counts or blind ML upgrades. Existing
+runtime/model pins and delivered0.26.2 remain immutable until a qualified update is agreed.
+Stage1 report reviewed as draft; remediation/final policy/report acceptance still outstanding.
+DO NOT begin REL-01/REL-02 (stages4–5), framework work or publication before acceptance of1–3.
+NEXT: complete authorized hardening/evidence, intermediate report and concrete remaining decisions.
+Owner confirmed BOTH final report/policy and attestations
 as first-release gates. All six policy answers settled: Release assets/index accepted; quick update
 AFTER first release; Store model-free/cloud-first; shared EXE/Store hardware tiers, including
 compatible6–8 GB/older NVIDIA experimental; publisher/contact approved in SECURITY_REVIEW_PLAN. General cybersecurity

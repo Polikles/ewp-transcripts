@@ -51,3 +51,11 @@ Odśwież spis, ustaw powód zachowania i minimalny wiek, zaznacz niechronione p
 ## 5. Sprawdź informacje o programie
 
 Informacje pokazują wersję programu i API, zakres przetwarzania, licencje i autorstwo grafiki. Lokalne GPU po przygotowaniu działa lokalnie; opcjonalni dostawcy mają własne zasady i opłaty. Kody błędów i JSON są pomocą diagnostyczną, nie zwykłymi krokami pracy. Przed zgłoszeniem przeczytaj [Rozwiązywanie problemów](troubleshooting.md). Nie dołączaj kluczy ani prywatnej treści transkrypcji i audio.
+
+## Prywatność i telemetria
+
+Telemetria znanych zależności (pyannote, Hugging Face/Transformers, hf_xet i OpenTelemetry) jest domyślnie wyłączona dla procesów EwP i ich procesów potomnych przez oficjalnie obsługiwane ustawienia. **Sprawdź ustawienia telemetrii** w Ustawieniach i informacjach sprawdza i przywraca te ustawienia bez ładowania modeli ani połączenia z usługą. Kontrola odbywa się też przed uruchomieniem kolejki i przed każdym przetwarzaniem. Nieoczekiwana zmiana powoduje ostrzeżenie `TELEMETRY_REACTIVATED_DISABLED` w raporcie przetwarzania oraz komunikat bez treści nagrania. Nie jest to dowód braku wcześniejszego ruchu ani przegląd nieznanego kodu zewnętrznego. Program nie zmienia globalnych ustawień innych aplikacji.
+
+Żądania OpenRouter wymagają `data_collection=deny`. Zgodnie z decyzją właściciela projektu zachowujemy chmurowe ASR mimo braku obsługi stałego dostawcy przez ten endpoint. Nie oznacza to ZDR ani niezależnie potwierdzonej retencji. Brak lokalnych danych tokenizera kończy się prośbą o jawną naprawę; program nie pobiera ich samoczynnie podczas przetwarzania.
+
+Korekta i tłumaczenie tekstu wymagają użycia **Wczytaj dostawców tego modelu**, jawnego wyboru dostawcy i potwierdzenia przekazania danych. Program nie wybiera dostawcy automatycznie. Zmiana modelu unieważnia wybór. Powiązanie modelu i trasy trafia do ustawień obszaru/profilu oraz provenance; klucze i zgody nadal są wykluczone z tych zapisów. Odświeżenie listy wysyła tylko ID modelu, bez klucza ani transkrypcji. Jeśli nie da się spełnić deny lub wybranej trasy, żądanie kończy się błędem zamiast osłabienia polityki.

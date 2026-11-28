@@ -241,3 +241,9 @@ error details/state when a failure persists despite readiness checks.
 Install the selected model with the matching installer, restart the program and try again.
 Planning/staging/start stop before media preparation or model loading. No automatic download or
 cloud fallback occurs. This check reads file presence/sizes; use Repair → Check models for hashes.
+
+## Dependency privacy preflight
+
+| Code | Meaning | Consequence | Action |
+| --- | --- | --- | --- |
+| `TELEMETRY_REACTIVATED_DISABLED` | Known dependency telemetry controls changed despite EwP's disabled policy. | Controls were restored before processing; the canonical processing report records a warning. Earlier activity cannot be ruled out. | Review inherited startup settings; use Settings & About → Check telemetry settings. This is a configuration check, not packet capture. |

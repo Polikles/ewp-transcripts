@@ -55,7 +55,9 @@ def test_cloud_correction_artifacts_do_not_leak_secret_or_public_payloads(
         return {"choices": [{"message": {"content": json.dumps(response)}}]}
 
     provider = OpenRouterCorrectionProvider(
-        OpenRouterAdapterConfig(model_id="privacy-test"),
+        OpenRouterAdapterConfig(
+            model_id="privacy-test", provider_route="privacy-test|test-provider"
+        ),
         transport=transport,
         environment={"OPENROUTER_API_KEY": secret},
     )

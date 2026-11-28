@@ -51,3 +51,11 @@ Refresh the inventory, filter retention reason/minimum age, select unprotected r
 ## 5. Check application information
 
 About shows application/API version, processing scope, licenses and artwork notices. Local GPU work stays local after setup; optional providers have their own policies and fees. Error codes and technical JSON are diagnostic references, not normal workflow steps. Read [Troubleshooting](troubleshooting.md) before sending a report; omit secrets and private transcript/audio content.
+
+## Privacy and telemetry
+
+Known dependency telemetry (pyannote, Hugging Face/Transformers, hf_xet and OpenTelemetry) is disabled by default for EwP processes and their children using supported opt-outs. **Check telemetry settings** in Settings & About verifies/restores those controls without loading models or contacting a service. Controls are checked at queue start and again before each processing job. Unexpected changes produce `TELEMETRY_REACTIVATED_DISABLED` in the processing report and a content-free warning. This cannot establish that no earlier traffic occurred or audit unknown third-party code. The app does not change other programs' global preferences.
+
+OpenRouter calls require `data_collection=deny`. The owner chose to retain cloud ASR despite its endpoint not supporting a fixed downstream provider. No ZDR or independently verified retention guarantee is implied. Missing local sentence-tokenizer data fails with an explicit repair message; it is not silently downloaded during processing.
+
+Text correction/translation requires **Load providers for this model**, then an explicit downstream-provider choice and fresh disclosure confirmation. No provider is automatically chosen. Changing model invalidates the selection. The chosen model/route is saved with workspace/profile settings and recorded in provenance; API keys/consent are still excluded. Provider catalog refresh sends only the model ID, without a key or transcript. If deny or the selected route cannot be satisfied, the request fails instead of silently relaxing the policy.

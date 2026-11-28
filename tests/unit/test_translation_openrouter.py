@@ -41,7 +41,11 @@ def test_adapter_sends_bearer_request_and_records_provider_parameters() -> None:
         }
 
     provider = OpenRouterTranslationProvider(
-        OpenRouterTranslationConfig(model_id="google/gemini-2.5-flash", reasoning_max_tokens=0),
+        OpenRouterTranslationConfig(
+            model_id="google/gemini-2.5-flash",
+            provider_route="google/gemini-2.5-flash" + "|test-provider",
+            reasoning_max_tokens=0,
+        ),
         transport=transport,
         environment={"OPENROUTER_API_KEY": "private-key"},
     )
@@ -53,6 +57,9 @@ def test_adapter_sends_bearer_request_and_records_provider_parameters() -> None:
     assert captured["payload"]["provider"] == {
         "require_parameters": True,
         "allow_fallbacks": False,
+        "data_collection": "deny",
+        "only": ["test-provider"],
+        "order": ["test-provider"],
     }
     assert captured["payload"]["reasoning"] == {"max_tokens": 0}
     assert response.target_text == "Witamy."
@@ -70,7 +77,9 @@ def test_missing_key_fails_without_provider_request() -> None:
         return {}
 
     provider = OpenRouterTranslationProvider(
-        OpenRouterTranslationConfig(model_id="model"), transport=transport, environment={}
+        OpenRouterTranslationConfig(model_id="model", provider_route="model" + "|test-provider"),
+        transport=transport,
+        environment={},
     )
 
     with pytest.raises(PermanentTranslationProviderError, match="OPENROUTER_API_KEY"):
@@ -80,4 +89,8 @@ def test_missing_key_fails_without_provider_request() -> None:
 
 def test_adapter_rejects_unsafe_endpoint() -> None:
     with pytest.raises(ValueError, match="OpenRouter endpoint"):
-        OpenRouterTranslationConfig(model_id="model", endpoint="http://openrouter.ai/api/v1")
+        OpenRouterTranslationConfig(
+            model_id="model",
+            provider_route="model" + "|test-provider",
+            endpoint="http://openrouter.ai/api/v1",
+        )

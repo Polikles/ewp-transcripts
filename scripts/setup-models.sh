@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Supported opt-outs apply only to this setup process and its children.
+export PYANNOTE_METRICS_ENABLED=0 HF_HUB_DISABLE_TELEMETRY=1 HF_XET_TELEMETRY_ENABLED=0
+export DO_NOT_TRACK=1 OTEL_SDK_DISABLED=true
+
 usage() {
     cat <<'EOF'
 Usage: ./scripts/setup-models.sh [--public-only] [--yes]

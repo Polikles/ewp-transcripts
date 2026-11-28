@@ -2,6 +2,18 @@
 const guiDiagnosticPattern = /^([A-Z][A-Z0-9]*_[A-Z0-9_]+):\s*([\s\S]*)$/;
 // Additional audited UI copy. Keys remain English; codes and user content are preserved.
 for (const [en, pl] of [
+  ["OpenRouter downstream provider", "Dostawca modelu przez OpenRouter"],
+  ["Load providers for this model", "Wczytaj dostawców tego modelu"],
+  ["Choose a downstream provider", "Wybierz dostawcę modelu"],
+  ["Select a provider explicitly. No text was sent. There is no provider fallback.", "Wybierz dostawcę samodzielnie. Nie wysłano tekstu. Nie ma zastępczego dostawcy."],
+  ["Select an OpenRouter downstream provider for this exact model first.", "Najpierw wybierz dostawcę OpenRouter dla tego konkretnego modelu."],
+  ["Cloud ASR routing can change providers. Requests require data_collection=deny, based on provider declarations; zero retention is not guaranteed.", "Routing chmurowego ASR może zmieniać dostawcę. Żądania wymagają data_collection=deny na podstawie deklaracji dostawców; zerowa retencja nie jest gwarantowana."],
+  ["OpenRouter requests require data_collection=deny. This relies on provider declarations. Cloud ASR routing can change providers; no fixed ASR provider or zero-retention guarantee is promised.", "Żądania OpenRouter wymagają data_collection=deny. Opiera się to na deklaracjach dostawców. Routing chmurowego ASR może zmieniać dostawcę; nie gwarantujemy stałego dostawcy ASR ani zerowej retencji."],
+  ["Privacy and telemetry", "Prywatność i telemetria"],
+  ["Known dependency telemetry is disabled by default for EwP. Settings are checked before processing.", "Telemetria znanych zależności jest domyślnie wyłączona dla EwP. Ustawienia są sprawdzane przed przetwarzaniem."],
+  ["Check telemetry settings", "Sprawdź ustawienia telemetrii"],
+  ["WARNING: changed telemetry settings were disabled. The next processing report will record the warning. Earlier traffic cannot be ruled out.", "OSTRZEŻENIE: zmienione ustawienia telemetrii zostały wyłączone. Ostrzeżenie trafi do raportu następnego przetwarzania. Nie można wykluczyć wcześniejszego ruchu sieciowego."],
+  ["Known telemetry settings are disabled. This checks configuration, not network traffic or unknown third-party code.", "Ustawienia znanych mechanizmów telemetrii są wyłączone. Ten test sprawdza konfigurację, a nie ruch sieciowy ani nieznany kod zewnętrzny."],
   ["Recommended for local ASR: a recent NVIDIA RTX with 12 GB VRAM or more, 32 GB RAM and an SSD. Tested reference: RTX 3090 with 24 GB VRAM. Smaller configurations may work, but have not been tested and are not guaranteed; cloud ASR is recommended.", "Zalecane do lokalnego ASR: nowsza karta NVIDIA RTX z co najmniej 12 GB VRAM, 32 GB RAM i dysk SSD. Konfiguracja odniesienia: RTX 3090 z 24 GB VRAM. Mniejsze konfiguracje mogą działać, ale nie były testowane i nie gwarantujemy działania; zalecamy ASR w chmurze."],
   ["GPU architecture and runtime compatibility also matter. Cloud ASR and existing-result review do not require a local NVIDIA GPU. Windows AMD support is experimental.", "Znaczenie ma również zgodność architektury GPU i bibliotek. ASR w chmurze i praca z gotowymi wynikami nie wymagają lokalnej karty NVIDIA. Obsługa AMD w Windows jest eksperymentalna."],
   ["Local GPU · AMD (experimental)", "Lokalna karta AMD (experimental)"],
