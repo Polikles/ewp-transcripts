@@ -1,0 +1,107 @@
+{
+  "recorded_utc": "2026-11-29T12:43:50.648001+00:00",
+  "candidate_tested_on_windows": "0.26.3",
+  "replacement_candidate": "0.26.4",
+  "incoming": {
+    "EwP-Windows-results-0.26.3-20261129-120359-697.zip": {
+      "sha256": "26169aa7f1abe8ce4ed009f9e9862bccfe1cf46ef04c2289fc0aba96339a245b",
+      "bytes": 1882
+    },
+    "EwP-Windows-results-0.26.3-20261129-123301-939.zip": {
+      "sha256": "a146c7a7d45da1ee6a54a00dcb2d2512324130e3f39ea92a1327c489481f5e0c",
+      "bytes": 4854
+    },
+    "EwP-native-check-20261129-123301-939.json": {
+      "sha256": "67b9e0738f0c7d6e3df044d65986a2d3a996c189b551e00590c3fb2e0d60079e",
+      "bytes": 5503
+    },
+    "EwP-privacy-check-20261129-123342-861.json": {
+      "sha256": "e05eb5691d1bb93ef897e90b7a0701d85c0f1518527e44c3d69ab3c3851810ee",
+      "bytes": 1928
+    },
+    "EwP-setup-report-20261129-121148-321-+0100.txt": {
+      "sha256": "1758670cdc358e26452e111f30c964e4e9a2003341e8709349831cfaceeb51d5",
+      "bytes": 13775
+    },
+    "EwP-setup-report-20261129-122244-341-+0100.txt": {
+      "sha256": "8f1b6c274f6f045450ddac2525e8acbaa514f7e4b1187045d46328ea9dc9291d",
+      "bytes": 2124
+    },
+    "EwP-setup-report-20261129-123043-832-+0100.txt": {
+      "sha256": "9f0576aed47d7aa0eeabb8df12ef5ed58e2303471f82b33fd2d89e1206b9e6c3",
+      "bytes": 32814
+    },
+    "EwP-setup-selftest-20261129-120359-697.json": {
+      "sha256": "28358d49b156e43ae0229199c037094ad21baefb6e74976faeb3d8e67fdb0e25",
+      "bytes": 347
+    },
+    "EwP-test-run-20261129-120359-697.json": {
+      "sha256": "3b009dee674a39f3fa2e591d49c8d4be4a813224b9c6e46cb45cd19bfbc9ebc9",
+      "bytes": 1151
+    },
+    "EwP-test-run-20261129-123301-939.json": {
+      "sha256": "e82b8239e10e247e73ea8b09e5d724404e525ffd0c299c8e1d7c7390d7ea416c",
+      "bytes": 3622
+    }
+  },
+  "owner_windows": {
+    "installer_self_test": "FAIL: host result permits next",
+    "update_and_clean_install": "completed; GUI initialization failed in both",
+    "native_probe": "PASS",
+    "python": "3.12.16",
+    "ffmpeg_all_11_pins_match": true,
+    "gpu": "RTX3090",
+    "local_workflow": "synthetic ASR/PL alignment/EN alignment/diarization PASS",
+    "credential_store": "synthetic roundtrip PASS",
+    "acl": "outputs/work-state protected inheritance and no broad grants observed",
+    "network_observation_seconds": 0,
+    "network_processes_seen": 0,
+    "real_speech_offline": "not performed because GUI failed"
+  },
+  "reproduction_before": {
+    "page_errors": [
+      "Cannot read properties of null (reading 'after')"
+    ],
+    "workflow_navigation": 0,
+    "footer_version": "Loading\u2026"
+  },
+  "local_after": {
+    "browser": {
+      "result": "PASS",
+      "cases": [
+        "full served script initializes navigation/version/autorecovery",
+        "en/light: workflow sections and sidebar",
+        "en/dark: workflow sections and sidebar",
+        "pl/light: workflow sections and sidebar",
+        "pl/dark: workflow sections and sidebar",
+        "correction: explicit route binding/model invalidation/provider visibility",
+        "translation: explicit route binding/model invalidation/provider visibility",
+        "F03: hostile candidate basename remains literal text",
+        "native JS bridge: save-before-close ready/clean",
+        "reload restores workspace without starting queue"
+      ],
+      "page_errors": [],
+      "external_browser_requests": [],
+      "provider_requests": "synthetic only",
+      "windows_native_execution": false,
+      "chromium": "159.0.8154.6"
+    },
+    "quality_gate": {
+      "passed": 1324,
+      "skipped": 20,
+      "existing_warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy_source_files": 127
+    },
+    "integration": {
+      "passed": 19,
+      "deselected": 4
+    }
+  },
+  "paid_calls": 0,
+  "push": false,
+  "actions": false,
+  "windows_0_26_4_execution": "PENDING owner retest",
+  "private_media_collected": false
+}

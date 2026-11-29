@@ -38,6 +38,9 @@ sealed partial class Wizard
     internal async Task SelfTest(string? previewDirectory)
     {
         testing = true;
+        // Self-tests must not discover the owner's real registered installation.
+        FindInstallation = (_, _) => null;
+        SelectOperation("install");
         var directory = Path.Combine(temporary, "test-target"); Directory.CreateDirectory(directory);
         root.Text = directory; DiskProbe = _ => (100_000_000_000L, "TEST-VOLUME");
         Show(); await Task.Delay(250); // Let location-change debounce settle, without invoking a worker.
@@ -333,7 +336,7 @@ sealed partial class Wizard
         UpdateOperationProgress("model-complete", "fixture", null);
         Assert(downloadsFinished.Contains("fixture:unknown.bin"), "repository completion closes unknown-total downloads");
         await Capture(previews, "pl-model-download-progress");
-        busy = false; FindInstallation = InstallationDiscovery.Find;
+        busy = false; FindInstallation = (_, _) => null;
     }
 
     async Task TestCredentialModals(string? previews)
@@ -417,7 +420,7 @@ sealed partial class Wizard
             "synthetic-hf-not-logged", "synthetic-or-not-logged", Environment.ProcessPath!, Environment.ProcessId, CancelFile);
         int result = await OperationRunner.Elevated(request, line => { output.Add(line); return Task.CompletedTask; }, test: true);
         Assert(result == 0 && output.Count > 0 && output.All(line => !line.Contains(request.HfToken) && !line.Contains(request.OpenRouterKey)), "authenticated broker never exposes secret frames");
-        FindInstallation = InstallationDiscovery.Find;
+        FindInstallation = (_, _) => null;
     }
 
     void SetFixtureHost()

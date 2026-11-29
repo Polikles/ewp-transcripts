@@ -72,3 +72,10 @@ Completion2026-11-28: native review and local Windows packet0.26.3 are READY; se
 checks1322 per interpreter,19 integration; actual Windows/GPU/egress tests await the owner. Do not
 rebuild/repeat completed work or start a new full report before results. Next: inspect incoming
 Windows reports, apply justified fixes, issue next EN review; PL/policy only after its acceptance.
+
+Returned Windows feedback2026-11-29:0.26.3 candidate NOT accepted (installer self-test FAIL,
+GUI startup FAIL after update/clean install), despite successful actual native/synthetic GPU/store
+checks.0-second sampler is NOT network qualification. Active checkpoint is now
+2026-11-29-windows-security-feedback.md. Authorized fixes/new local0.26.4 packet and next archived
+EN review; corrected Windows GUI/offline checks remain pending. Preserve archived reports/binaries,
+private raw incoming evidence, no push/Actions; PL/policy only after owner accepts the EN report.

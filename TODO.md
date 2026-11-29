@@ -14,6 +14,18 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Active Windows feedback — 2026-11-29
+
+- [x] Diagnose/fix0.26.3 GUI startup: long uninitialized page, Loading footer and failed safe-close.
+- [x] Isolate installer self-tests from real workstation installation discovery; print PASS/FAIL in terminal.
+- [x] Bound managed runtime retention and count hard-linked files once in Windows installed size;
+      preserve active/previous runtime, models and user-added files. Review repeated-update regression.
+- [x] Retain returned Windows evidence privately; distinguish synthetic GPU/media/store passes from
+      unperformed real-speech/offline/egress scenarios. Include installation language-preparation
+      duration versus offline-readiness tradeoff in the next EN review.
+- [ ] Deliver corrected local candidate and focused retest; next versioned EN report remains a draft
+      pending Windows GUI/offline results. No push/Actions/attestations/PL/policy finalization.
+
 ## Before and around the first public release
 
 - [x] Record owner acceptance of theme/Snap, compressed installer size and NVIDIA preflight/docs.

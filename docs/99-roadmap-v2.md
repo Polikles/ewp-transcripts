@@ -13,6 +13,11 @@ For the proposed order and per-task autonomy/owner-approval/manual-test split, s
 [execution order and responsibilities](EXECUTION_ORDER.md). That proposal helps the owner select
 post-release priorities; the accepted scope and first-release gates below do not change.
 
+Current first-release blocker2026-11-29: returned0.26.3 Windows checks exposed GUI initialization
+and installer self-test defects plus unbounded retained environments/overcounted disk size. Corrected
+local0.26.4 and focused retest are part of SEC-01; synthetic GPU/native/store PASS does not replace
+real GUI/speech/offline/egress results. No change to the accepted release sequence.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library

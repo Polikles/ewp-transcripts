@@ -960,7 +960,11 @@ function installTextProviderRoute(form, prefix) {
   const empty=document.createElement("option"); empty.value=""; empty.textContent="Choose a downstream provider"; select.append(empty);
   select.addEventListener("change",()=>{form.elements.namedItem("confirmed").checked=false;stored.value=select.value;stored.dispatchEvent(new Event("input",{bubbles:true}));});
   stored.addEventListener("change",display);
-  for(const field of [model,provider]) for(const event of ["input","change"]) field.addEventListener(event,display);
+  // Preset/provider controls can change the model programmatically before bubbling here.
+  for(const event of ["input","change"]) form.addEventListener(event,event => {
+    // A select emits input before change: don't overwrite it before its handler saves the value.
+    if (!box.contains(event.target)) display();
+  });
   refresh.addEventListener("click",async()=>{
     const requested=model.value; refresh.disabled=true;
     try {
@@ -971,10 +975,9 @@ function installTextProviderRoute(form, prefix) {
       display(); status.textContent="Select a provider explicitly. No text was sent. There is no provider fallback.";
     } catch(error) {status.textContent=error.message;} finally {refresh.disabled=false;}
   });
-  label.append(title,select); box.append(label,refresh,stored,status); model.closest("label").after(box); display();
+  label.append(title,select); box.append(label,refresh,stored,status); model.after(box); display();
 }
 installTextProviderRoute(correctionForm,"correction");
-installTextProviderRoute(translationForm,"translation");
 
 const workspaceSection = document.createElement("section");
 workspaceSection.setAttribute("aria-labelledby", "workspace-state-heading");

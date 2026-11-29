@@ -113,6 +113,8 @@ translationCheckButton.addEventListener("click", async () => {
   node.addEventListener("change", () => setTranslationCheckState("unknown", "Not checked"));
 });
 updateTranslationProviderControls();
+// The translation provider is created by this module, after the base application.
+installTextProviderRoute(translationForm,"translation");
 workspaceFieldIds.push("translation-provider", "translation-reasoning");
 
 translationForm.addEventListener("submit", async event => {

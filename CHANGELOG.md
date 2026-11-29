@@ -4,6 +4,21 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.4 — 2026-11-29 (internal Windows feedback corrections)
+
+- Fix full GUI initialization: insert provider routing beside the actual model input and create
+  translation routing only after its provider control exists. Reset routes on preset/model changes.
+  Restore workflow navigation, startup recovery and the native save-before-close bridge.
+- Isolate installer self-tests from existing workstation installations; print explicit PASS/FAIL
+  in the Windows test terminal. A native-model PASS is not a complete application/GUI test.
+- Retain the active runtime plus one genuine previous version, including across same-version repair;
+  prune obsolete owned application environments/wizards while preserving user-added files and models.
+  Count hard-linked package/model bytes once, exclude outputs/work-state, and refresh Windows' size
+  estimate after cleanup. The estimate includes rollback/cache; it is not allocated disk blocks.
+- Record returned Windows checks and their limits. Explicit language preparation/model smoke testing
+  lengthens setup in exchange for greater offline readiness; real speech/offline/egress retest remains.
+  No push, Actions, attestation or public release.
+
 ## 0.26.3 — 2026-11-28 (internal Windows security test candidate)
 
 - Inventory native components and vendor trust boundaries; record the owner's assessed ML residuals

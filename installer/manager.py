@@ -1155,8 +1155,13 @@ def app_env(root: Path) -> dict[str, str]:
 
 
 def installed_size(root: Path) -> int:
-    """Logical installed bytes, including reused models; never follow directory links."""
-    seen: set[str] = set()
+    """Unique file bytes, including models and rollback; exclude saved user work.
+
+    uv hard-links package files between cache and version environments. Count the
+    underlying file once, rather than summing every pathname. This is an estimate,
+    not an allocation/block-compression measurement.
+    """
+    seen: set[tuple[int, int] | str] = set()
     total = 0
     paths = [root, *(Path(p) for p in (load_owner(root) or {}).get("models", []))]
     for base in paths:
@@ -1164,7 +1169,8 @@ def installed_size(root: Path) -> int:
             dirs[:] = [
                 d
                 for d in dirs
-                if not (Path(directory) / d).is_symlink()
+                if not (Path(directory) == root and d in {"outputs", "work-state"})
+                and not (Path(directory) / d).is_symlink()
                 and not (
                     hasattr(Path(directory) / d, "is_junction")
                     and (Path(directory) / d).is_junction()
@@ -1173,11 +1179,40 @@ def installed_size(root: Path) -> int:
             for name in files:
                 path = Path(directory) / name
                 with contextlib.suppress(OSError):
-                    identity = str(path.resolve())
+                    # Snapshot links reference shared model blobs; stat deduplicates
+                    # these too. Other links under the program are not app bytes.
+                    if base == root and path.is_symlink():
+                        continue
+                    info = path.stat()
+                    identity = (info.st_dev, info.st_ino) if info.st_ino else str(path.resolve())
                     if identity not in seen:
-                        total += path.stat().st_size
+                        total += info.st_size
                         seen.add(identity)
     return total
+
+
+def refresh_registered_size(root: Path) -> None:
+    """Refresh Windows' estimate after publication and obsolete-runtime cleanup."""
+    if os.name != "nt":
+        return
+    import winreg
+
+    with winreg.OpenKey(
+        winreg.HKEY_CURRENT_USER,
+        r"Software\Microsoft\Windows\CurrentVersion\Uninstall\EwPTranscripts",
+        0,
+        winreg.KEY_QUERY_VALUE | winreg.KEY_SET_VALUE,
+    ) as key:
+        registered = Path(winreg.QueryValueEx(key, "InstallLocation")[0])
+        if registered.resolve() != root.resolve():
+            raise InstallError("Size refresh refused for another installation")
+        winreg.SetValueEx(
+            key,
+            "EstimatedSize",
+            0,
+            winreg.REG_DWORD,
+            min(0xFFFFFFFF, max(1, installed_size(root) // 1024)),
+        )
 
 
 def model_catalog(source: Path) -> list[dict[str, Any]]:
@@ -1804,8 +1839,14 @@ def install(
             register(root, state)
             atomic_json(root / "installation.json", state)
             published = True
-            with contextlib.suppress(OSError, InstallError):
+            try:
                 prune_releases(root, owner, {state["active"], state.get("previous")})
+            except (OSError, InstallError):
+                emit("warning", "Obsolete runtime cleanup was incomplete; user files preserved")
+            try:
+                refresh_registered_size(root)
+            except (OSError, InstallError):
+                emit("warning", "Windows installed-size estimate could not be refreshed")
             emit(
                 "complete",
                 "Installation ready; saved work and model caches were preserved",
@@ -2119,18 +2160,9 @@ def uninstall(
 
 
 def prune_releases(root: Path, owner: dict[str, Any], protected: set[str | None]) -> None:
-    # Retain one functioning runtime for each installed version. Same-version repair
-    # candidates must never evict the last genuine older version.
-    retained_versions: set[str] = set()
-    for value in reversed(owner["releases"]):
-        release = active_path(root, {"active": value})
-        try:
-            version = json.loads((release / "bundle.json").read_text(encoding="utf-8"))["version"]
-            if app_python(release).is_file() and version not in retained_versions:
-                protected.add(value)
-                retained_versions.add(version)
-        except (OSError, ValueError, KeyError):
-            pass
+    # Keep only the published active runtime and one genuine previous version.
+    # Same-version repair preserves that previous pointer instead of accumulating
+    # every historical dependency environment. Unknown user files stay protected.
     for value in owner["releases"]:
         if value in protected:
             continue
@@ -2143,6 +2175,15 @@ def prune_releases(root: Path, owner: dict[str, Any], protected: set[str | None]
                 shutil.rmtree(path)
             else:
                 path.unlink(missing_ok=True)
+        wizard_root = root / "wizards"
+        wizard = wizard_root / release.name
+        if all(
+            not path.is_symlink() and not (hasattr(path, "is_junction") and path.is_junction())
+            for path in (wizard_root, wizard)
+        ):
+            (wizard / "EwP-Setup.exe").unlink(missing_ok=True)
+            with contextlib.suppress(OSError):
+                wizard.rmdir()  # Preserve any additional user files.
         emit(
             "cleanup",
             "Removed obsolete application files; added user files preserved",

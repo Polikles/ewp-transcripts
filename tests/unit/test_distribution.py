@@ -401,6 +401,44 @@ def test_installed_size_counts_models_and_program_once(tmp_path):
     assert manager.installed_size(root) == 8 + (root / "owner.json").stat().st_size
 
 
+def test_installed_size_deduplicates_uv_hardlinks_and_model_snapshot_links(tmp_path):
+    root = tmp_path / "installation"
+    root.mkdir()
+    package = root / "cached.dll"
+    package.write_bytes(b"0123456789")
+    for name in ("old", "current"):
+        runtime = root / "versions" / name
+        runtime.mkdir(parents=True)
+        os.link(package, runtime / "package.dll")
+    snapshot = tmp_path / "snapshot"
+    snapshot.mkdir()
+    (snapshot / "weights.bin").symlink_to(package)
+    for name in ("outputs", "work-state"):
+        (root / name).mkdir()
+        (root / name / "user-data").write_bytes(b"private" * 100)
+    manager.atomic_json(
+        root / "owner.json",
+        {"kind": manager.MAGIC, "root": str(root), "models": [str(snapshot)]},
+    )
+    assert manager.installed_size(root) == 10 + (root / "owner.json").stat().st_size
+
+
+def test_size_refresh_happens_after_publication_and_pruning(tmp_path, lifecycle, monkeypatch):
+    root, _ = lifecycle
+    first = install(root, bundle(tmp_path, "1.0.0"))
+    install(root, bundle(tmp_path, "1.1.0"))
+    refreshed = []
+
+    def refresh(path):
+        assert path == root and manager.load_state(path)["version"] == "1.2.0"
+        assert not manager.app_python(path / first["active"]).exists()
+        refreshed.append(True)
+
+    monkeypatch.setattr(manager, "refresh_registered_size", refresh)
+    install(root, bundle(tmp_path, "1.2.0"))
+    assert refreshed == [True]
+
+
 def test_secret_input_and_child_logs_never_expose_keys(tmp_path, monkeypatch, capsys):
     secret = "not-a-real-token-123"
     env = {**os.environ, "HF_TOKEN": secret}
@@ -505,7 +543,7 @@ def test_dead_lock_is_recovered_and_unknown_or_live_owner_is_protected(tmp_path,
     assert lock.exists()
 
 
-def test_distinct_rollback_versions_and_added_project_files_remain(tmp_path, lifecycle):
+def test_obsolete_runtime_pruning_preserves_added_project_files(tmp_path, lifecycle):
     root, _ = lifecycle
     first = install(root, bundle(tmp_path, "1.0.0"))
     work = root / first["active"] / "app/my_publication.txt"
@@ -513,7 +551,7 @@ def test_distinct_rollback_versions_and_added_project_files_remain(tmp_path, lif
     install(root, bundle(tmp_path, "1.1.0"))
     install(root, bundle(tmp_path, "1.2.0"))
     assert work.read_text() == "keep"
-    assert manager.app_python(root / first["active"]).exists()
+    assert not manager.app_python(root / first["active"]).exists()
     preview = manager.removal_preview(root)
     assert any(work.is_relative_to(root / p) for p in preview["preserved_unknown"])
     manager.uninstall(root, confirmed=True)
@@ -1013,17 +1051,30 @@ def test_windows_lock_state_cannot_redirect_elevated_writes_via_directory_link(t
     assert not list(other.iterdir())
 
 
-def test_same_version_repair_retains_real_older_versions_and_selected_rollback(tmp_path, lifecycle):
+def test_updates_bound_runtime_retention_and_repair_keeps_genuine_rollback(tmp_path, lifecycle):
     root, _ = lifecycle
     first = install(root, bundle(tmp_path, "1.0.0"))
-    install(root, bundle(tmp_path, "1.1.0"))
+    user_file = root / first["active"] / "app/user-note.txt"
+    user_file.write_text("user-owned; never delete")
+    wizard = root / "wizards" / Path(first["active"]).name
+    wizard.mkdir(parents=True)
+    (wizard / "EwP-Setup.exe").write_bytes(b"obsolete synthetic wizard")
+    (wizard / "user-note.txt").write_text("preserve")
+    second = install(root, bundle(tmp_path, "1.1.0"))
     updated = install(root, bundle(tmp_path, "1.2.0"))
     repaired = install(root, bundle(tmp_path, "1.2.0"))
     assert repaired["previous"] == updated["previous"]
-    assert {c["version"] for c in manager.rollback_candidates(root)} == {"1.0.0", "1.1.0"}
+    assert {c["version"] for c in manager.rollback_candidates(root)} == {"1.1.0"}
+    assert not manager.app_python(root / first["active"]).exists()
+    assert user_file.read_text() == "user-owned; never delete"
+    assert not (wizard / "EwP-Setup.exe").exists()
+    assert (wizard / "user-note.txt").read_text() == "preserve"
+    assert not (root / updated["active"]).exists()
+    assert manager.app_python(root / second["active"]).exists()
+    assert manager.app_python(root / repaired["active"]).exists()
     with pytest.raises(manager.InstallError, match="No previous"):
         manager.rollback(root, repaired["active"])
-    assert manager.rollback(root, first["active"])["version"] == "1.0.0"
+    assert manager.rollback(root, second["active"])["version"] == "1.1.0"
     assert not manager.rollback_candidates(root)
     with pytest.raises(manager.InstallError, match="No previous"):
         manager.rollback(root)

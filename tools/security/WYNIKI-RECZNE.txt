@@ -1,4 +1,4 @@
-EwP 0.26.3 — wyniki ręczne (bez kluczy, nagrań i tekstów transkrypcji)
+EwP 0.26.4 — wyniki ręczne (bez kluczy, nagrań i tekstów transkrypcji)
 Wpisz PASS / FAIL / NIE WYKONANO i krótki opis problemu.
 Nie wpisuj nazw nagrań, pełnych ścieżek, tokenów ani kluczy API.
 

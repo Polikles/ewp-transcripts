@@ -1,6 +1,16 @@
-# Current status — local Windows security candidate0.26.3, 2026-11-28
+# Current status — Windows feedback fixes0.26.4, 2026-11-29
 
-Active checkpoint: docs/checkpoints/2026-11-28-native-security-test-candidate.md.
+Active checkpoint: docs/checkpoints/2026-11-29-windows-security-feedback.md.
+Owner returned0.26.3 Windows reports: installer self-test FAIL; synthetic RTX3090 model/native/
+credential checks PASS; GUI startup FAIL after update and clean install. No egress observation
+(0 seconds) or real-speech/offline acceptance. Raw incoming reports remain private.
+Corrected0.26.4 source: DOM/provider initialization, route event-order/reset, isolated installer
+fixtures, explicit terminal status, bounded active+previous runtime retention and hardlink-aware
+post-cleanup size estimate. Gate1324 PASS/20 skips/2 existing warnings; integration19 PASS;
+full Chromium regression10 cases PASS, including literal hostile label and JS save-before-close.
+Local rebuild/package and next archived EN report are in progress. No push/Actions/paid calls.
+Previous candidate evidence: docs/checkpoints/2026-11-28-native-security-test-candidate.md.
+All readiness statements for0.26.3 below are historical delivery facts, NOT owner acceptance.
 Previous evidence: docs/checkpoints/2026-11-28-security-hardening.md.
 The current product remains **0.26.2**, source040e0084fec778f4ee82dbff590b3a38d217fc5b,
 native run45970090999 PASS. Delivery: /home/linuch/project-ewp/deliveries/ewp-0.26.2-installers.

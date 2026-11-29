@@ -117,3 +117,12 @@ Sources: [WhisperX metadata](https://github.com/m-bain/whisperX/blob/v3.8.6/pypr
 [TorchCodec compatibility](https://github.com/meta-pytorch/torchcodec#installing-torchcodec),
 [supported Hub offline controls](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables),
 [NLTK data preparation](https://www.nltk.org/data.html).
+
+## Installation-time tradeoff
+
+Explicit language/tokenizer preparation and sequential synthetic model smoke tests lengthen local
+installation/maintenance, but increase the chance that normal processing works fully offline.
+This cost is accepted to move known downloads into explicit setup rather than queue execution.
+The smoke test does not exercise every speech-dependent/native branch or guarantee vendor behavior;
+actual offline speech processing remains a separate workstation test. Missing resources fail with
+repair guidance instead of silently granting download permission during transcription.

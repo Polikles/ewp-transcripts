@@ -1,12 +1,29 @@
-# Testy Windows — EwP 0.26.3
+# Testy Windows — EwP 0.26.4
 
 To lokalny, niepodpisany kandydat do sprawdzenia poprawek bezpieczeństwa i pracy offline.
 Nie jest wydaniem publicznym. Nie było push ani GitHub Actions. Raport i polityka pozostają
 niezatwierdzone; kolejny raport EN powstanie po wynikach tych testów. Modele/rodzina ML są te same.
 
+## Poprawki po Twoich wynikach 0.26.3
+
+Poprzedni test instalatora miał **FAIL**, a syntetyczny test modeli miał **PASS**. Wyniki dotyczą
+różnych warstw. Poprawiono inicjalizację GUI (backend odpowiadał, ale skrypt strony przerywał pracę),
+izolację testu instalatora od istniejącej instalacji, jawny wynik w terminalu oraz rozmiar/retencję.
+
+Zacznij od krótkiego testu instalatora. Jeśli jest PASS, **zaktualizuj istniejącą0.26.3 do0.26.4**;
+nie odinstalowuj i nie pobieraj modeli ponownie. Sprawdź przede wszystkim nawigację, wersję,
+ustawienia telemetrii i normalne zamknięcie. Dopiero gdy GUI działa, kontynuuj kroki4–6.
+Ciężkiego testu syntetycznego z kroku3 nie trzeba powtarzać: na Twojej RTX3090 przeszedł,
+a rodzina ML i zasoby są niezmienione. Wystarczy skrypt bez `-TestLocalWorkflow`.
+
+Aktualizacja zachowuje bieżące środowisko i jedną poprzednią wersję do rollbacku. Usuwa starsze
+zarządzane środowiska, zachowując dopisane pliki użytkownika. Modele i wyniki są odrębne.
+Szacowany rozmiar w Windows uwzględnia rollback/cache/modele, ale liczy hardlinki tylko raz;
+właściwości folderu mogą nadal sumować te same pliki przy każdej ich nazwie.
+
 ## Co pobrać
 
-Pobierz **EwP-Windows-security-tests-0.26.3.zip** i rozpakuj całość. W środku są instalator EXE,
+Pobierz **EwP-Windows-security-tests-0.26.4.zip** i rozpakuj całość. W środku są instalator EXE,
 folder `testy`, instrukcja, sumy SHA-256, dane kompilacji i techniczny materiał EN do raportu.
 Nie uruchamiaj skryptów wewnątrz podglądu ZIP. Nie potrzeba konta GitHub ani ręcznego pobierania kodu.
 Skrypt przed testem sprawdza pliki paczki według SHA256SUMS.txt; pozostaw je w oryginalnym układzie.
@@ -30,8 +47,8 @@ nie trzeba wtedy przeprowadzać pozostałych testów za wszelką cenę.
 
 ## 2. Aktualizacja lub instalacja
 
-Uruchom **EwP-Setup-0.26.3.exe**. Przy istniejącej instalacji wybierz **Aktualizuj** i tę samą lokalizację.
-Program powinien zachować pracę i istniejące modele. Nie odinstalowuj poprzedniej wersji tylko na
+Uruchom **EwP-Setup-0.26.4.exe**. Przy istniejącej instalacji wybierz **Aktualizuj** i tę samą lokalizację.
+Program powinien zachować pracę i istniejące modele. Po aktualizacji zachowuje jedną poprzednią wersję programu do przywrócenia. Nie odinstalowuj poprzedniej wersji tylko na
 potrzeby tego testu. Świeżą instalację sprawdź, jeśli akurat wykonujesz ją na osobnym środowisku.
 
 Sprawdź:
@@ -40,7 +57,9 @@ Sprawdź:
 - aktualizację starszego FFmpeg do 7.1.5 i przygotowanie Python3.12.16;
 - zachowanie kompletnych modeli, brak zbędnego HF tokenu/redownloadu;
 - przygotowanie danych językowych, a następnie osobny test modeli offline z postępem per model.
-  Ten etap może potrwać kilka minut. Używa ciszy syntetycznej, nie Twoich nagrań;
+  Ten etap może potrwać kilka minut. Używa ciszy syntetycznej, nie Twoich nagrań.
+  To świadomy kompromis: dłuższa instalacja zwiększa szansę pracy w pełni offline po jej zakończeniu;
+  nie gwarantuje wszystkich ścieżek bibliotek producentów;
 - możliwość zapisania raportu instalacji z datą w nazwie. Zachowaj go osobno.
 
 Błąd testowanego modelu powinien zatrzymać etap z instrukcją naprawy. Brak opcjonalnego modelu ma
@@ -50,7 +69,7 @@ Twojego działającego środowiska.
 
 ## 3. Program i dane kontrolne
 
-Uruchom program, sprawdź wersję **0.26.3** i użyj przycisku sprawdzenia telemetrii w ustawieniach.
+Uruchom program, sprawdź wersję **0.26.4** i użyj przycisku sprawdzenia telemetrii w ustawieniach.
 W natywnym oknie powinien pojawić się także wynik WebView2 oraz informacja, że część diagnostyki
 Windows zależy od systemu. Wyłączenie raportów awarii WebView2 nie oznacza wyłączenia całej diagnostyki
 Windows. Potem zamknij aplikację, aby nie uruchamiać dwóch prac GPU jednocześnie.
@@ -99,7 +118,7 @@ Przy ustawieniach chmurowej korekty/tłumaczenia sprawdź wymaganie wyboru dosta
 po zmianie modelu. Nie musisz wykonywać płatnej operacji ani wysyłać audio/tekstu w tym teście.
 Naprawę/doinstalowanie sprawdź z zachowaniem modeli, jeśli nie wystąpił wcześniejszy błąd.
 
-Na Pulpicie powstaje folder **EwP-Windows-tests-0.26.3**. Uzupełnij tam **WYNIKI-RECZNE.txt** wpisami
+Na Pulpicie powstaje folder **EwP-Windows-tests-0.26.4**. Uzupełnij tam **WYNIKI-RECZNE.txt** wpisami
 PASS / FAIL / NIE WYKONANO i krótkimi uwagami. Nie wpisuj kluczy, nazw nagrań ani tekstu transkrypcji.
 Po uzupełnieniu uruchom jeszcze raz skrypt bez ciężkich flag, aby spakował aktualne wyniki:
 
@@ -107,7 +126,7 @@ Po uzupełnieniu uruchom jeszcze raz skrypt bez ciężkich flag, aby spakował a
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Invoke-EwPWindowsChecks.ps1 -InstallRoot 'D:\TWOJA-INSTALACJA'
 ```
 
-Prześlij na VM **najnowszy EwP-Windows-results-0.26.3-DATA-CZAS.zip** oraz raport instalacji.
+Prześlij na VM **najnowszy EwP-Windows-results-0.26.4-DATA-CZAS.zip** oraz raport instalacji.
 ZIP zawiera tylko nazwane raporty testów i ręczną checklistę. Nie zawiera profilu przeglądarki,
 zrzutów pamięci, nagrań, transkrypcji ani work-state. Wyniki przejrzę lokalnie przed ewentualnym
 włączeniem do raportu. Nie publikuj ich automatycznie w repo.

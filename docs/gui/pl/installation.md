@@ -254,3 +254,9 @@ uv run --locked transcriber gui
 ```
 
 Nie instaluj wszystkiego i nie pobieraj modeli po każdej aktualizacji. [Naprawy Windows](windows-native.md) lub [naprawy po aktualizacji Ubuntu](ubuntu-upgrade.md) używaj po odpowiednim błędzie diagnostyki. GUI podaje lokalny adres, zwykle `http://127.0.0.1:8765/`. Dostępne są `gui --no-open-browser` i `gui --port 8766`. Zamknięcie przeglądarki nie zatrzymuje przetwarzania. Przed przenoszeniem lub usuwaniem projektu przeczytaj [zapis pracy](saved-work.md), [pliki i eksporty](outputs.md) oraz [rozwiązywanie problemów](troubleshooting.md).
+
+Wewnętrzna wersja0.26.4 zachowuje bieżące środowisko i jedną rzeczywistą poprzednią wersję
+do przywrócenia; naprawa tej samej wersji zachowuje ten wybór. Starsze zarządzane środowiska
+i instalatory są usuwane po pomyślnej aktywacji. Dopisane pliki użytkownika i modele pozostają.
+Rozmiar na liście programów liczy hardlinki jeden raz, pomija outputs/work-state i jest odświeżany
+po sprzątaniu. Uwzględnia rollback/cache/modele; nie jest pomiarem fizycznie zajętych bloków dysku.

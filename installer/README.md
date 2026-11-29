@@ -11,6 +11,11 @@ marker records this exact installation root, release directories and model snaps
 active pointer is changed only after runtime/version verification. Each candidate keeps its final
 venv path. Failed preparation preserves the prior active runtime; known-dead locks recover, live
 or unverifiable ownership remains blocked. User-added files are retained during prune/removal.
+After successful publication keep the active runtime and ONE genuine previous-version runtime.
+Same-version repair preserves that older rollback pointer. Obsolete owned environments/wizards
+are pruned; unknown user-added files and shared models are preserved. Windows EstimatedSize is
+refreshed after cleanup, counts shared hardlinks once and excludes outputs/work-state. It includes
+retained rollback/cache and model bytes and is an estimate, not physical allocated disk blocks.
 
 Build on Linux with network and enough temporary space (about3GiB for tools and intermediates):
 
