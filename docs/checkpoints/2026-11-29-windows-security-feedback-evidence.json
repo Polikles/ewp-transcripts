@@ -97,11 +97,57 @@
     "integration": {
       "passed": 19,
       "deselected": 4
+    },
+    "packaged_gui": {
+      "result": "PASS",
+      "cases": [
+        "full served script initializes navigation/version/autorecovery",
+        "en/light: workflow sections and sidebar",
+        "en/dark: workflow sections and sidebar",
+        "pl/light: workflow sections and sidebar",
+        "pl/dark: workflow sections and sidebar",
+        "correction: explicit route binding/model invalidation/provider visibility",
+        "translation: explicit route binding/model invalidation/provider visibility",
+        "F03: hostile candidate basename remains literal text",
+        "native JS bridge: save-before-close ready/clean",
+        "reload restores workspace without starting queue"
+      ],
+      "page_errors": [],
+      "external_browser_requests": [],
+      "provider_requests": "synthetic only",
+      "windows_native_execution": false,
+      "chromium": "159.0.8154.6"
     }
   },
   "paid_calls": 0,
   "push": false,
   "actions": false,
   "windows_0_26_4_execution": "PENDING owner retest",
-  "private_media_collected": false
+  "private_media_collected": false,
+  "delivery": {
+    "packet": "/home/linuch/project-ewp/deliveries/ewp-0.26.4-windows-security-tests/EwP-Windows-security-tests-0.26.4.zip",
+    "bytes": 136243132,
+    "sha256": "5ef96639e9fc655e1587c203bf9257524b81a94c24b24f80c36f80bce66363ed",
+    "members": 16,
+    "checksums": "PASS",
+    "source_commit": "008abd0d537e22aba4296bf04a607d0984eee491",
+    "report_commit": "500ca2cde5e6d8985b06e646f8006137706be3e0",
+    "previous_products_unchanged": {
+      "0.26.2": 6,
+      "0.26.3": 6
+    }
+  },
+  "artifact_verification": {
+    "source_commit": "008abd0d537e22aba4296bf04a607d0984eee491",
+    "version": "0.26.4",
+    "all_manifest_digests": "PASS",
+    "native_pe_amd64_gui": "PASS",
+    "exe_sha256": "126b9a0cb1f6ad8552d2f4e5158027d645e4fd8ef9e9dad28424400a9b02a9d4",
+    "exe_bytes": 142221134,
+    "desktop_sha256": "3623be39a306da7ef06d2d086ef3ea4550aa7f2baa08da88b11b5de295147402",
+    "bundled_fixes_match_committed_sources": true,
+    "windows_execution": false
+  },
+  "report_version": "EN v4 archived draft, separate local commit500ca2c",
+  "next": "Owner short self-test/update/native GUI then real speech/egress/offline; no repeated heavy model smoke required"
 }

@@ -8,7 +8,13 @@ Corrected0.26.4 source: DOM/provider initialization, route event-order/reset, is
 fixtures, explicit terminal status, bounded active+previous runtime retention and hardlink-aware
 post-cleanup size estimate. Gate1324 PASS/20 skips/2 existing warnings; integration19 PASS;
 full Chromium regression10 cases PASS, including literal hostile label and JS save-before-close.
-Local rebuild/package and next archived EN report are in progress. No push/Actions/paid calls.
+Corrected local packet0.26.4 READY; exact packaged browser regression also PASS.
+Download: deliveries/ewp-0.26.4-windows-security-tests/EwP-Windows-security-tests-0.26.4.zip
+136243132 bytes; SHA2565ef96639e9fc655e1587c203bf9257524b81a94c24b24f80c36f80bce66363ed.
+Source008abd0; report EN v4 archived in separate local commit500ca2c. Report remains a draft.
+Next: owner short installer self-test, update existing0.26.3, native GUI/close/Settings, then
+real-speech/egress/disconnected workflow. Heavy synthetic models need not repeat unchanged passes.
+Return results to incoming/windows-0.26.4. No push/Actions/paid calls; EN acceptance before PL/policy.
 Previous candidate evidence: docs/checkpoints/2026-11-28-native-security-test-candidate.md.
 All readiness statements for0.26.3 below are historical delivery facts, NOT owner acceptance.
 Previous evidence: docs/checkpoints/2026-11-28-security-hardening.md.

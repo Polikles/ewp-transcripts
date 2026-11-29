@@ -79,3 +79,10 @@ checks.0-second sampler is NOT network qualification. Active checkpoint is now
 2026-11-29-windows-security-feedback.md. Authorized fixes/new local0.26.4 packet and next archived
 EN review; corrected Windows GUI/offline checks remain pending. Preserve archived reports/binaries,
 private raw incoming evidence, no push/Actions; PL/policy only after owner accepts the EN report.
+
+Delivery2026-11-29: corrected packet0.26.4 READY (136243132B, SHA256
+5ef96639e9fc655e1587c203bf9257524b81a94c24b24f80c36f80bce66363ed), source008abd0.
+EN v4 archived alone in local commit500ca2c, still DRAFT. Exact packaged browser regression PASS,
+1324 local tests/19 integration PASS. Actual corrected Windows GUI/real speech/offline/egress
+await owner;0.26.3 synthetic GPU/store PASS need not repeat. incoming/windows-0.26.4 for returns.
+No more changes/rebuilds until new evidence unless delivery verification itself reveals a defect.

@@ -45,6 +45,16 @@ Upcoming implementation must enforce machine-checkable gates; this file is not a
       first-site deployment follows first release under the current owner sequence.
 - [ ] Required content-free evidence retained independently of7-day CI expiry; previous versions intact.
 
+## Complete renderer initialization regression
+
+- [ ] Execute the complete served app.js in a disposable real browser against exact final bundled
+      application files; syntax checks alone do not catch DOM/order failures. Optional tool:
+      `tools/check_gui_security_startup.py --url <loopback> --output <scratch> --confirm-disposable-service`.
+      Record navigation/version/autorecovery, EN/PL light/dark stages, provider route invalidation/
+      persistence, literal hostile labels and JS save-before-close. Synthetic provider replies only.
+- [ ] Verify the corresponding actual native Windows startup/close and required real workflow cases;
+      model/native probes and Linux browser checks do not substitute for WPF/workstation execution.
+
 ## Recorded limits
 
 - Physical AMD/other NVIDIA: unavailable; no tests currently planned. Do not silently add a gate.

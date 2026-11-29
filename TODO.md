@@ -23,8 +23,10 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Retain returned Windows evidence privately; distinguish synthetic GPU/media/store passes from
       unperformed real-speech/offline/egress scenarios. Include installation language-preparation
       duration versus offline-readiness tradeoff in the next EN review.
-- [ ] Deliver corrected local candidate and focused retest; next versioned EN report remains a draft
+- [x] Deliver corrected local candidate0.26.4 and focused retest instructions; EN v4 in separate local commit500ca2c remains a draft
       pending Windows GUI/offline results. No push/Actions/attestations/PL/policy finalization.
+- [ ] Receive0.26.4 owner short-selftest/native-GUI/real-speech/offline/egress results; fix as needed,
+      then obtain EN report approval before preparing PL and final EN/PL privacy policy.
 
 ## Before and around the first public release
 

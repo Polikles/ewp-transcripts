@@ -1,6 +1,6 @@
 # Windows security feedback — 2026-11-29
 
-Status: fixes tested; preparing corrected local0.26.4. Candidate0.26.3 is NOT accepted.
+Status: corrected local0.26.4 READY; report EN v4 archived draft. Candidate0.26.3 is NOT accepted.
 Previous checkpoint: 2026-11-28-native-security-test-candidate.md.
 Incoming raw reports remain private outside Git in incoming/windows-0.26.3.
 
@@ -45,3 +45,24 @@ cache is not pruned. Unknown old-version residues and shared caches can remain l
 
 Content-free evidence: 2026-11-29-windows-security-feedback-evidence.json. Raw inputs and curated
 checks remain private outside Git. Previous reports/deliveries unchanged.
+
+## Ready delivery
+
+Code/source008abd0d537e22aba4296bf04a607d0984eee491; separate EN v4 report commit500ca2c.
+Local self-contained Windows/Ubuntu cross-build completed without warnings. No Windows0.26.4
+execution claimed. Exact final bundled app files also passed the10-group Chromium regression.
+All ZIP member digests, clean source/version, AMD64 GUI PE headers and packet CRC/checksums PASS.
+
+Download: /home/linuch/project-ewp/deliveries/ewp-0.26.4-windows-security-tests/EwP-Windows-security-tests-0.26.4.zip
+Bytes136243132; SHA2565ef96639e9fc655e1587c203bf9257524b81a94c24b24f80c36f80bce66363ed.
+EXE142221134 bytes; SHA256126b9a0cb1f6ad8552d2f4e5158027d645e4fd8ef9e9dad28424400a9b02a9d4.
+Six standalone products in deliveries/ewp-0.26.4-installers. All6 prior0.26.2 and all6 prior0.26.3
+product hashes, previous0.26.3 packet and V1–V3/native-note bytes verified unchanged.
+Packet includes EXE, PL guide/readme, focused scripts/checklist, build identity, V1–V4/native
+archives and reviewed checkpoint evidence. Raw owner reports are NOT distributed/committed.
+
+Next owner steps: short self-test → update current0.26.3 without uninstall/model redownload →
+native workflow/sidebar/version/telemetry/save-close → real speech/TCP sampling/disconnected
+workflow if GUI works. No need to repeat already successful heavy synthetic model/store checks.
+Return ZIP plus setup report to incoming/windows-0.26.4; no keys/media/dumps. Owner EN acceptance
+is still pending, then PL/EN+PL policy; attestations/release stages later. NO PUSH/Actions.
