@@ -1,9 +1,12 @@
 # F11 remaining native connection: bounded measurement scenario
 
-Implemented diagnostic candidate, 2026-12-01; portable checks PASS, actual Windows ETW execution pending.
+Implemented diagnostic, 2026-12-01; portable checks PASS and owner Windows capture returned/reviewed.
+The success path now works on the reported workstation; failure/timeout/all-OS coverage remains unqualified.
 The existing raw NetLog already identifies a runtime component-update check but has no textual
 record of the second HTTPS destination owned by EwP's main WebView2 process. Another identical
 NetLog is not the next useful test. W02/W04 already pass; models and transcription need no repeat.
+The design and pre-delivery validation below remain as methodology; the returned outcome near
+the end supersedes statements that actual capture is pending. No repeat owner capture is needed.
 
 ## Question to resolve
 
@@ -128,6 +131,25 @@ raw-canary exclusion. These portable checks do not qualify Windows5.1 compiler/E
 real token/CIM/ACL/enable/cleanup/watchdog behavior or startup-gap coverage. Owner test remains
 needed; if unsupported, retain fixed failure stage/API code and decide the next bounded approach.
 No report v10 is written before actual evidence. V1–V9 archived drafts remain unchanged.
+
+## Returned Windows outcome — 2026-12-01
+
+See [native review](../checkpoints/2026-12-01-f11-native-review.md) and its paired aggregate JSON.
+Three metadata files/CRC pass; actual121.89s,267 retained owned events, normal stop confirmed,
+no loss/read/schema/socket errors or cap. Startupgap2.098s remains explicit.243 WinINet events
+identify https://substrate.office.com:443;24 WinHTTP records are queue/notification events,
+not additional attributed HTTP requests. All exported event/socket PIDs match the native browser;
+the one sampled public address matches the earlier unexplained main-browser endpoint. This
+qualifies the reported success path on this workstation, not every raw event, all source-scope/
+timeout/PID-reuse/ACL-failure branches or no egress. Separate SelfTest output was not supplied.
+
+The v1 reducer intentionally drops URL paths/query/userinfo, headers and response fields named
+ResponseCode/Status. Four Event104 GET records and four Event203 ContentLength0 responses do not
+prove no disclosure; header lengths are not upload lengths. Registered schemas include the missing
+URL/ObjectName, UserAgent, header and status fields. Ask only for existing PRIVATE-native.etl
+from this same run, privately, for filtered route/status/header-name/correlation review. Raw may
+contain account/authentication data; it stays outside Git and public services. No new capture,
+broader trace, decryption, app rebuild or implied risk acceptance. F11 remains OPEN.
 
 ## Primary references
 

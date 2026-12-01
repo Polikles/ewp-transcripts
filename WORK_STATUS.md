@@ -1,3 +1,26 @@
+# Current — F11 native connection identified; private ETL needed, 2026-12-01
+
+F11 native metadata returned/reviewed2026-12-01. Active checkpoint
+ docs/checkpoints/2026-12-01-f11-native-review.md + aggregate evidence.
+ZIP7908B SHA256b281ecc9b2221f9aad6a591270d33312568a6653818622d9dd0f508092e0dc01,
+CRC/exact3JSON, app0.26.5/runtime158.0.4370.45.121.89s/267owned events (243WinINet/24WinHTTP),
+normalStop,0loss/read/schema/socketerrors, startupgap2.098s. WinINet origin substrate.office.com
+identified; allHTTP/socketPIDs match browser, earlier unexplained main-browser address reproduced.
+67TCProunds/7empty/120Established rows/oneIPv4 endpoint443; repeated rows aren't uploads.
+4GET Event104 +4response203 +4summary1057 records;20GET labels across phases, not20requests.
+Response ContentLength0 is not upload size; header lengths1737/1651 aren't audio/body sizes.
+Exact URL/status/header values/caller unknown. Actual capture success qualified on ownerWindows;
+SelfTest output not separately supplied; forcedwatchdog/reuse/failure/allOS branches unqualified.
+Owner offers private: request ONLY existing PRIVATE-native.etl from SAME20261201-204703-513
+capture to private incoming/f11-native-v1, optionalZIP. It may contain auth/account data: filter
+programmatically BEFORE output (safe public route/status/headerNAMES, never secrets/queryvalues/
+cookies/body/loopback paths/commands). ETL NOT YET RECEIVED/READ. No new capture/test/build.
+ENv10 next ownLOCALcommit; priorV1–V9/145frozenadvisories/binaries unchanged. F11 partially
+attributed, OPEN; no mitigation/acceptance inferred. W02/W04 complete, offline deferred.
+Final ENapproval→PL+EN/PLpolicy→attestations/release. NO PUSH/Actions/paidcalls; spend unchanged.
+
+Earlier status below is historical; superseded NEXT instructions are not current.
+
 # Current — F11 native collector candidate ready for Windows, 2026-12-01
 
 F11 native-v1 delivery READY: deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip,

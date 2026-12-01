@@ -29,9 +29,10 @@ POST/200/declared JSON435-byte response and unexplained browser-main second TCP 
 EN v9 DRAFT/local72b133d now reviews existing raw: strongly attributed component-updater
 protocol endpoint,5592 outbound JSON body bytes, actual body fields absent; second browser-main
 destination absent textually from fullNetLog and still unexplained. Active checkpoint
-2026-12-01-f11-native-collector.md; bounded PID-scoped native HTTP ETW candidate is implemented,
-portable synthetic/compile/privacy/ZIP checks pass; actual Windows execution remains pending.
-Separate small native-v1 kit/instructions for existing app, private raw and minimized metadata.
+2026-12-01-f11-native-review.md; owner native capture now completed:121.89s,267 owned events,
+normal stop/no loss/errors; WinINet substrate.office.com identified and earlier main-browser
+TCP address reproduced. Exact request routes/status/headers/caller still unknown; ask only for
+existing PRIVATE-native.etl from SAME run, privately, to complete filtered review. No new test.
 No updater disabling/global trace/TLS fallback or app/model rebuild. No push/Actions.
 
 ## Delivered foundation

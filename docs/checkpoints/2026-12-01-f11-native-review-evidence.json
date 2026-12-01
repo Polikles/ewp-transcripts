@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-01",
+  "status": "F11 partially attributed, OPEN for exact native request routes/headers/content/caller",
+  "input": {
+    "file": "EwP-F11-native-metadata-20261201-204703-513.zip",
+    "bytes": 7908,
+    "sha256": "b281ecc9b2221f9aad6a591270d33312568a6653818622d9dd0f508092e0dc01",
+    "crc": "PASS",
+    "members": [
+      "F11-native-http.json",
+      "F11-native-session.json",
+      "F11-native-sockets.json"
+    ],
+    "rawIncluded": false
+  },
+  "collection": {
+    "applicationVersion": "0.26.5",
+    "runtimeVersion": "158.0.4370.45",
+    "status": "COLLECTED - interpretation pending",
+    "createdUtc": "2026-12-01T19:47:03.5926578Z",
+    "enabledUtc": "2026-12-01T19:47:26.9266284Z",
+    "startupGapSeconds": 2.098,
+    "stoppedUtc": "2026-12-01T19:49:29.7715172Z",
+    "finishedUtc": "2026-12-01T19:49:31.5696632Z",
+    "requestedSeconds": 120,
+    "observedSeconds": 121.89,
+    "stopConfirmed": true,
+    "eventsLost": 0,
+    "buffersLost": 0,
+    "buffersWritten": 10,
+    "circularOverwritePossible": false,
+    "decoderReadErrors": 0,
+    "schemaReadErrors": 0,
+    "eventExportCapped": false,
+    "watchdogMaximumSeconds": 240,
+    "launchesApplication": false,
+    "changesGlobalPolicies": false,
+    "scope": "existing main browser instance only",
+    "coverage": "PARTIAL - startup gap; IPv4 TCP sampler only; no broker/child/UDP coverage; vendor schemas may omit calls or fields",
+    "filter": "EnableTraceEx2 EVENT_FILTER_TYPE_PID"
+  },
+  "attribution": {
+    "all_http_exported_pid_matches_browser": true,
+    "all_socket_owner_pid_matches_browser": true,
+    "host_browser_birth_parent_sid_token_preconditions": "Capture completed; implemented checks passed on reported success path, not independently repeated",
+    "one_current_endpoint_address_matches_previous_main_browser": true,
+    "private_ip_pid_values_omitted_from_repository_evidence": true
+  },
+  "http": {
+    "seen": 268,
+    "excluded": 1,
+    "exported": 267,
+    "provider_event_counts": {
+      "Microsoft-Windows-WinINet": 243,
+      "Microsoft-Windows-WinHttp": 24
+    },
+    "provider_event_id_counts": [
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 101,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 103,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 104,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 105,
+        "count": 12
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 108,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 200,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 201,
+        "count": 8
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 203,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 206,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 207,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 209,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 210,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 211,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 301,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 303,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 304,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 305,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 701,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 702,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 705,
+        "count": 3
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 711,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 712,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1007,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1008,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1015,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1019,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1029,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1030,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1031,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1037,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1039,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1041,
+        "count": 8
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1045,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1046,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1047,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1048,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1051,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1052,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1057,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1059,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1060,
+        "count": 2
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1065,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1066,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1067,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1068,
+        "count": 10
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1069,
+        "count": 8
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1070,
+        "count": 8
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1111,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1112,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1117,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1118,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1125,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1126,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1129,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1130,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1133,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1134,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1179,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1180,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1187,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1188,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1217,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1218,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1231,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinINet",
+        "eventId": 1232,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 834,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 835,
+        "count": 1
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 59995,
+        "count": 6
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 59996,
+        "count": 8
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 59997,
+        "count": 4
+      },
+      {
+        "provider": "Microsoft-Windows-WinHttp",
+        "eventId": 59998,
+        "count": 4
+      }
+    ],
+    "public_origins": [
+      "https://substrate.office.com:443"
+    ],
+    "GET_labeled_records": 20,
+    "WinINet_event104_GET_records": 4,
+    "WinINet_event203_records": 4,
+    "WinINet_event1057_records": 4,
+    "response_declared_contentlength_counts": {
+      "0": 4
+    },
+    "request_header_declared_length_counts": {
+      "1737": 2,
+      "1651": 2
+    },
+    "response_header_declared_length_counts": {
+      "1393": 2,
+      "1429": 2
+    },
+    "header_length_is_not_body_or_audio_upload_size": true,
+    "hresult_zero_records": 14,
+    "HTTP_response_status_unknown": true,
+    "exported_fields": {
+      "serverport": 8,
+      "servername": 10,
+      "method": 20,
+      "hresult": 14,
+      "origin": 12,
+      "hostname": 26,
+      "size": 32,
+      "length": 8,
+      "contentlength": 4
+    },
+    "empty_reduced_fields": 149,
+    "observed_event_version_variants": 71,
+    "registered_schema_variants": 73,
+    "registered_schema_versions_not_all_observed": true,
+    "schemas_for_observed_ids_offer_fields": [
+      "ObjectName",
+      "URL",
+      "Headers",
+      "RequestHeaders",
+      "ResponseHeaders",
+      "UserAgent",
+      "ResponseCode",
+      "Status"
+    ],
+    "first_http_after_enable_seconds": 3.006954,
+    "first_http_after_browser_birth_seconds": 5.104844
+  },
+  "tcp": {
+    "rounds": 67,
+    "empty_rounds": 7,
+    "query_errors": 0,
+    "rows": 120,
+    "unique_endpoints": 1,
+    "all_states_established": true,
+    "all_ports443": true
+  },
+  "inference": "Edge lists host under Sign In; WebView2 report5760 describes startup traffic despite SSO-off, NetLog absence and fragile undocumented switch. Similarity supports identity/background hypothesis only, not exact caller or data confirmation in EwP.",
+  "primary_references": [
+    "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints",
+    "https://github.com/MicrosoftEdge/WebView2Feedback/issues/5760",
+    "https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2environmentoptions.allowsinglesignonusingosprimaryaccount?view=webview2-dotnet-1.0.3719.77"
+  ],
+  "next": "Existing PRIVATE-native.etl from same20261201-204703-513 capture only, privately incoming/f11-native-v1; programmatically filter public route/status/header NAMES, never token/cookie/auth/query/body values. No new capture/install/model test needed.",
+  "raw_etl_received_or_read": false,
+  "prod_changes_or_new_build": false,
+  "no_push_actions_or_paid_calls": true,
+  "spend_usd": "0.0291461230985028369"
+}

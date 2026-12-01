@@ -26,9 +26,12 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Prepare smallest PID-scoped native HTTP ETW candidate + Polish owner instructions;
       portable controller/filter/privacy/ZIP tests PASS. Separate small native-v1 diagnostic
       kit, no app rebuild. [Checkpoint](docs/checkpoints/2026-12-01-f11-native-collector.md).
-- [ ] Owner Windows run/qualification: ordinary collector self-test, then same-account elevated
-      collector with EwP launched ordinarily from desktop; return metadata ZIP only. No raw ETL,
-      system-wide fallback, interception CA, TLS-key capture, updater disabling or W02/W04 repeat.
+- [x] Owner native capture returned/reviewed:121.89s,267 owned events, normal stop/no loss/errors;
+      WinINet origin substrate.office.com identified, previous main-browser TCP address reproduced.
+      This qualifies the reported success path, not timeout/reuse/all-OS branches or zero egress.
+- [ ] Privately review existing PRIVATE-native.etl from the SAME20261201-204703-513 run for safe
+      public route/status/header NAMES and local handle correlation. Raw offered, not received yet.
+      No new capture/install/model/W02/W04 test, whole-machine fallback or TLS/update changes.
 - [ ] Review remaining native evidence/owner risk decision, then EN acceptance before PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 

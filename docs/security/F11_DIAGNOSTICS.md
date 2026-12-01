@@ -101,6 +101,13 @@ is now implemented and portable-tested, with [owner instructions](../../tools/se
 Actual Windows execution/coverage remains pending. Do not blindly disable runtime component updates.
 Raw stays private; no raw parameter/header/query/loopback work/body values enter the report.
 
+Update2026-12-01: the native candidate has now completed on owner Windows.267 owned events,
+121.89s, normal stop/no loss or read errors; WinINet identifies substrate.office.com and the
+earlier main-browser address recurs. See [native metadata review](../checkpoints/2026-12-01-f11-native-review.md).
+Exact route/status/header content is omitted from v1 export; request only existing PRIVATE-native.etl
+from that same run for private filtered review, not another capture. The pending-execution wording
+above describes the earlier handoff; current success-path evidence does not qualify every branch.
+
 ## Stage2 decision, after raw-record coverage review
 
 First check capture validity, native/browser attribution, domains, HTTP clues and whether sampled
