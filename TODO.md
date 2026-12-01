@@ -14,6 +14,21 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## F11 raw review — 2026-12-01
+
+- [x] Review existing raw privately: exact previous-summary match, Default10403events. Endpoint
+      /componentupdater/api/v1/update + CUP-like names strongly attribute updater-protocol traffic;
+      request5592JSON bytes, response435, graph11sources/203events. No application bodies logged.
+      Precise JSON/check-vs-status operation unverified; generic vendor source not binary proof.
+- [x] Check second destination in all parsed raw records: no textual hit; actual socket owner
+      corroborated, purpose unknown. Do not request more files from the same NetLog.
+- [x] Archive EN v9 alone/local72b133d and bounded native-trace scenario. No source/build change.
+- [ ] Prepare/qualify the smallest PID-scoped native HTTP ETW collector if continuing this
+      investigation; scenario is researched only, not a runnable/Windows-qualified test yet.
+      No system-wide fallback, interception CA, TLS-key capture or updater disabling.
+- [ ] Review remaining native evidence/owner risk decision, then EN acceptance before PL/policy.
+      W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
+
 ## F11 metadata review — 2026-12-01
 
 - [x] Actual Windows v1 trace reviewed: native normal-close exit0,3 metadata members/CRC,
@@ -22,10 +37,11 @@ feature priority or an instruction to start every optional item in numeric order
       by reduced NetLog. Sparse8rounds/135.28s, no zero-egress conclusion.
 - [x] Archive comparison EN v8 alone in local commit365f39e, preserving first findings,
       W04 owner confirmation, W02 PASS and frozen advisory history. No new code/build needed.
-- [ ] Receive ONLY existing raw NetLog from same run (owner offered), private incoming/f11-v1;
-      inspect filtered endpoint/HTTP metadata/event graph and second-destination presence.
-      No new capture/model/transcription; no raw parameters/secrets/loopback work paths in outputs.
-- [ ] After raw review update EN and obtain owner decisions; F11 OPEN, policy/PL/release wait.
+- [x] Receive/review existing raw in private incoming/f11-v1; updater endpoint/5592-byte
+      request metadata/source graph identified, second destination absent textually.
+      No raw parameters/secrets/loopback work paths in derived outputs.
+- [x] Raw review reflected in EN v9; F11 remains OPEN for exact contents/native second socket.
+- [ ] Owner decisions after remaining investigation; final EN/policy/PL/release still wait.
 
 ## F11 investigation / W04 confirmed — 2026-12-01
 
@@ -35,8 +51,8 @@ feature priority or an instruction to start every optional item in numeric order
       app; raw Default log private/local, only allowlisted metadata ZIP. No CA/global settings.
 - [x] Privacy16 regressions, full gate1344PASS and real PS parser/ZIP block canary exclusion PASS.
 - [x] Owner Windows startup-idle trace completed and reviewed; normal close exit0.
-- [ ] Existing raw trace review next; deeper synthetic payload capture not yet justified.
-      No production app update/model test or fresh capture requested.
+- [x] Existing raw reviewed; no application body buffers or second-destination textual hit.
+- [ ] Windows-native metadata scenario next; no new app/model build or broad payload capture.
 - [x] EN v8 compares actual trace evidence; still DRAFT, not owner approval.
 - [ ] Owner acceptance after remaining F11 analysis; PL/policy afterward, full offline deferred.
 

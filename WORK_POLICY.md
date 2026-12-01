@@ -188,3 +188,24 @@ Active checkpoint2026-12-01-f11-metadata-review.md + evidence. EN v8 DRAFT own L
 365f39e; V1–V7 immutable. W02/W04 closed; no repeats/build/model tests. Full offline deferred.
 No risk/final approval/push/Actions/PL/policy/attestations. Next raw review→EN acceptance→PL/
 EN+PLpolicy→attestations/release. Spend unchanged.
+
+Raw F11 log received2026-12-01 and privately filtered.1669141B SHA256
+05f4af016e55ba1cf7966bc2ccaf200a481f32008fdcf0bd1b75fafa25fbd307; actualDefault/10403events,
+reducer output EXACTLY matches priorZIP. Strong component-updater endpoint/protocol attribution:
+edge.microsoft.com/componentupdater/api/v1/update, query NAMES cup2key/cup2hreq only; POST JSON
+ContentLength5592 == uploadStream5592 == HTTP2SEND_DATA5592. Response200/JSON435, HTTP2recv435,
+filteredbytes1460.11source/203event dependency graph. Application body buffers NOT recorded;
+bytes fields only TLS handshake. Do not invent JSON field values or claim no media disclosure.
+Exact operation within updater (check vs status ping etc.) unverified without body; upstream
+Chromium protocol context isn't exact Microsoft binary proof; logged annotation not mapped.
+Second main-browser HTTPS destination has ZERO textual hits in full parsedNetLog, purpose
+UNKNOWN. Socket ownership corroborated earlier, not explained away by absentNetLog/Office.
+Active checkpoint2026-12-01-f11-raw-review.md + evidence; EN v9 DRAFT own LOCAL commit72b133d,
+priorV1–V8 frozen. W02/W04 closed; no repeats/build/model tests; full offline deferred.
+Next research/design docs/security/F11_NATIVE_TRACE_PLAN.md defines bounded PID-scoped
+WinHTTP/WinINet ETW metadata scenario, NOT a built/executed collector; no global trace/TLS
+fallback or disabling component updates. Actual Windows native evidence remains needed.
+No more file from sameNetLog requested. No raw params/headers/cookies/query values/loopback
+work/media URLs/command lines/body printed/committed. Raw private; no credential-store or
+recording/transcript file access, provider calls/push/Actions/PL/policy/attestations.
+EN acceptance→PL+EN/PLpolicy→attestations/release. Spend unchanged.

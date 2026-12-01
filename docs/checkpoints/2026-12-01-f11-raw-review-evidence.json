@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "owner_authorization": "Owner uploaded the existing raw NetLog after a specific request for endpoint/source-graph review; not blanket publication permission.",
+  "raw": {
+    "file": "PRIVATE-raw-netlog.json",
+    "bytes": 1669141,
+    "sha256": "05f4af016e55ba1cf7966bc2ccaf200a481f32008fdcf0bd1b75fafa25fbd307",
+    "storage": "Private incoming/f11-v1; never committed",
+    "parsed_source_summary_equals_prior_metadata": true,
+    "actual_capture_mode": "Default",
+    "event_count": 10403
+  },
+  "first_connection": {
+    "origin": "https://edge.microsoft.com",
+    "path": "/componentupdater/api/v1/update",
+    "query_parameter_names": [
+      "cup2key",
+      "cup2hreq"
+    ],
+    "query_values_exported": false,
+    "method": "POST",
+    "request_content_type": "application/json",
+    "declared_request_content_length": 5592,
+    "upload_stream_size": 5592,
+    "HTTP2_stream_data_sent": 5592,
+    "response_status": 200,
+    "response_content_type": "application/json",
+    "response_content_length": 435,
+    "HTTP2_stream_data_received": 435,
+    "filtered_response_bytes_read": 1460,
+    "linked_graph_sources": 11,
+    "linked_graph_events": 203,
+    "purpose_assessment": "Strong endpoint/protocol-based attribution to runtime component-update checking. Generic Chromium updater code supports this interpretation; exact Microsoft binary/payload field provenance not proved.",
+    "content_assessment": "No application payload byte fields found; only TLS handshake bytes are present. JSON field values cannot be reconstructed from this file. No audio/transcript-transfer or universal no-leak claim.",
+    "traffic_annotation": "Numeric tag was not independently mapped to the tested upstream update_client identity; no exact binary-level upstream proof claimed.",
+    "exact_operation_within_updater": "UNKNOWN without JSON body: do not claim check vs status ping distinction is proved"
+  },
+  "second_connection": {
+    "ownership": "Prior actual socket OwningProcess/browser status/tree/birth correlate with EwP main WebView2 process.",
+    "textual_address_matches_in_events": 0,
+    "textual_address_matches_entire_decoded_json": 0,
+    "purpose": "UNKNOWN; absent textual representation in this NetLog does not identify a native stack/caller.",
+    "coverage": "Could be outside recorded stack, logging window or suppressed representation; hypotheses only. Additional Windows-native tracing needed, not another identical NetLog."
+  },
+  "privacy": {
+    "raw_params_or_sensitive_values_printed": false,
+    "credentials_cookies_query_values_loopback_urls_command_lines_or_body_exported": false,
+    "credential_store_queried": false,
+    "recordings_or_transcript_files_opened": false,
+    "raw_sent_to_external_services_or_committed": false
+  },
+  "status": {
+    "W02": "Closed for owner-tested complete synthetic0.26.6 installer suite; true UAC not qualified",
+    "W04": "Closed, owner confirmed save-close after clearing output contents works",
+    "F11": "PARTIALLY ATTRIBUTED; component-update check identified, exact JSON and second connection unresolved",
+    "offline_full_app": "NOT PERFORMED/deferred"
+  },
+  "next": "Bounded Windows-native WinHTTP/WinINet ETW metadata scenario with process scope, private raw and minimized output; no system-wide fallback, new TLS capture, disabling component security updates or change of final-approval sequence. Scenario researched, collector not built/run in this review.",
+  "new_product_code_or_build": false,
+  "push": false,
+  "actions": false,
+  "paid_provider_calls": 0,
+  "report": {
+    "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v9.md",
+    "commit": "72b133d",
+    "status": "DRAFT; not final/owner-approved",
+    "first_findings_and_frozen_advisory_appendix_retained": true
+  }
+}

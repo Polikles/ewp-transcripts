@@ -78,7 +78,27 @@ opt-in transfers more sensitive fields to the owner's project VM than stage1 met
 keep raw outside Git and filter programmatically before printing any derived output. Omit
 credentials/cookies/query values/loopback media/work URLs/command lines/body bytes. Default may
 not include bodies or the second connection; raw sharing does not guarantee their recovery.
-No raw log is currently supplied/accessed. W02 and owner-confirmed W04 need no repeats.
+The owner subsequently supplied that raw log; the completed filtered review below replaces
+this pending state. W02 and owner-confirmed W04 need no repeats.
+
+## Actual existing-raw outcome
+
+Private raw1669141B, actualDefault10403events, recreates the earlier summary exactly.
+The full public endpoint is /componentupdater/api/v1/update with cup2key/cup2hreq query names
+(values withheld), POST/application-json/ContentLength5592. Upload-stream and linked HTTP2
+DATA frame each confirm5592 body bytes. Response200/application-json/ContentLength435;
+HTTP2recv435 and filtered/decoded-byte count1460.11source/203event graph correlates this flow.
+Endpoint/protocol strongly attribute the component updater; actual JSON fields and exact
+check/status operation remain unknown. Generic Chromium update protocol is supporting context,
+not exact vendor-binary evidence. Application body byte buffers are absent; only TLS handshake
+bytes are present. No audio-upload or no-sensitive-data guarantee follows.
+
+The browser-main destination occurs zero times as a textual address anywhere in the parsed
+file. That goes beyond the reduced summary but still does not identify a native caller/API.
+No further file from this same capture is needed. See EN v9 and
+[F11 native metadata scenario](F11_NATIVE_TRACE_PLAN.md); the latter is a researched design,
+not an implemented/Windows-qualified collector. Do not blindly disable runtime component updates.
+Raw stays private; no raw parameter/header/query/loopback work/body values enter the report.
 
 ## Stage2 decision, after raw-record coverage review
 
@@ -107,9 +127,9 @@ The first real Windows run now completed on the owner's workstation, as scoped a
 confirms the successful launcher/capture/normal-close/export path, not every failure/ACL/UAC
 branch or comprehensive network coverage. No new installer build or repeated ML qualification.
 
-EN v8 now retains V1–V7 findings and adds W04 confirmation plus the actual F11 metadata,
-coverage limits and need for raw review. Prior archived reports remain unchanged. After the
-raw review, update EN as warranted; no final report/risk acceptance inferred.
+EN v9 retains the first findings and records both the reduced metadata and private raw review.
+The updater flow is partly attributed, exact contents and second connection unresolved.
+Prior archived reports remain unchanged; no final report/risk acceptance inferred.
 EN acceptance precedes PL and updated EN/PL policy, followed by attestations/release.
 
 ## Primary references

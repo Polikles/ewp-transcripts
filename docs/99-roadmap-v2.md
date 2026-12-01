@@ -26,9 +26,11 @@ EN review/remaining risk/remediation decisions precede PL+EN/PL policy; attestat
 preparation still waits. Active checkpoint2026-12-01-f11-trace.md: optional diagnostic-only startup/idle NetLog + TCP
 kit now completed on owner Windows/normal exit0. Reduced metadata shows edge.microsoft.com
 POST/200/declared JSON435-byte response and unexplained browser-main second TCP destination.
-EN v8 DRAFT/local365f39e; existing raw log offered by owner now needed privately for endpoint/
-event-graph review. No fresh capture or deeper payload interception requested. Active checkpoint
-2026-12-01-f11-metadata-review.md. No app build/model repeats/push/Actions.
+EN v9 DRAFT/local72b133d now reviews existing raw: strongly attributed component-updater
+protocol endpoint,5592 outbound JSON body bytes, actual body fields absent; second browser-main
+destination absent textually from fullNetLog and still unexplained. Active checkpoint
+2026-12-01-f11-raw-review.md; bounded PID-scoped native HTTP ETW scenario researched, collector
+not built/executed. No updater disabling/global trace/TLS fallback or app/model rebuild. No push/Actions.
 
 ## Delivered foundation
 
