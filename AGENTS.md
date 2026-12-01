@@ -394,3 +394,13 @@ model update or repeat W02/W04; offline deferred. F11 remains OPEN; ENv9/local72
 immutable. No new formal report until returned native evidence. Final EN approval→PL+EN/PLpolicy→
 attestations/release. NO PUSH/Actions/provider calls; spend unchanged. New small standalone kit:
 deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip; see paired delivery receipt for digest.
+
+F11 native-v1 delivery READY: deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip,
+30977B SHA256aab3036a5f1f808153162c91c873648ec82b9ad70a65325d9d3155ad488f484e.
+Clean source9ecf06b10345a6086b6a53c92e57a171fbe3b2da,9 exact members/CRC/manifest verified;
+actual extracted kit SelfTest PASS in Europe/Warsaw; tamper/missing/duplicate/link/unsupportedOS
+rejection PASS. docs/checkpoints/2026-12-01-f11-native-delivery.json records receipt.
+Ordinary SelfTest then same-account admin collector/ordinary desktop EwP startup+idle120s,
+metadataZIP only to incoming/f11-native-v1; PRIVATE-native.etl stays local. No app update.
+Windows ETW actual execution/coverage still PENDING; F11 OPEN, no new formal report/approval.
+No W02/W04/model repeats, no push/Actions/policy/attestations. Prior stage1 ZIP digest unchanged.

@@ -69,3 +69,15 @@ Then next archived EN draft in its own local commit, retaining original findings
 before/after/limitations and145 frozen advisory rows. EN v9/local72b133d and all prior reports/
 installers/old diagnostic ZIPs remain immutable. No new formal report before Windows returns.
 Final owner EN approval → PL + EN/PL policy → attestations/release. NO PUSH/Actions now.
+
+## Delivery receipt
+
+F11 native-v1 delivery READY: deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip,
+30977B SHA256aab3036a5f1f808153162c91c873648ec82b9ad70a65325d9d3155ad488f484e.
+Clean source9ecf06b10345a6086b6a53c92e57a171fbe3b2da,9 exact members/CRC/manifest verified;
+actual extracted kit SelfTest PASS in Europe/Warsaw; tamper/missing/duplicate/link/unsupportedOS
+rejection PASS. docs/checkpoints/2026-12-01-f11-native-delivery.json records receipt.
+Ordinary SelfTest then same-account admin collector/ordinary desktop EwP startup+idle120s,
+metadataZIP only to incoming/f11-native-v1; PRIVATE-native.etl stays local. No app update.
+Windows ETW actual execution/coverage still PENDING; F11 OPEN, no new formal report/approval.
+No W02/W04/model repeats, no push/Actions/policy/attestations. Prior stage1 ZIP digest unchanged.

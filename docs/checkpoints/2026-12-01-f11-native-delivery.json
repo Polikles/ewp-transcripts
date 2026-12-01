@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "file": "deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip",
+  "bytes": 30977,
+  "sha256": "aab3036a5f1f808153162c91c873648ec82b9ad70a65325d9d3155ad488f484e",
+  "members": [
+    "CZYTAJ-NAJPIERW.txt",
+    "EwP.NativeEtw.Tests.cs",
+    "EwP.NativeEtw.cs",
+    "LICENSE.txt",
+    "SHA256SUMS.txt",
+    "Test-EwPNativeHttp.ps1",
+    "Trace-EwPNativeHttp.ps1",
+    "build-info.json",
+    "native_http_metadata.ps1"
+  ],
+  "crc": "PASS",
+  "all_source_members_equal_clean_commit": "9ecf06b10345a6086b6a53c92e57a171fbe3b2da",
+  "manifest_selftest": "PASS actual extracted delivery; Europe/Warsaw",
+  "windows_actual_etw": "NOT PERFORMED; owner test needed",
+  "no_installer_rebuild_no_push_no_actions": true,
+  "negative_cases": "PASS tamper/missing/duplicate/link/unsupported-OS on copies of actual extracted delivery"
+}
