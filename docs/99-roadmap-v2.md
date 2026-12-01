@@ -24,8 +24,11 @@ F11 OPEN. Owner now confirms deleted-output save-close works after update; W04 C
 Full disconnected workflow stays deferred. EN v7 DRAFT (local0c1dc8c) records the new result, not final owner approval.
 EN review/remaining risk/remediation decisions precede PL+EN/PL policy; attestations/release
 preparation still waits. Active checkpoint2026-12-01-f11-trace.md: optional diagnostic-only startup/idle NetLog + TCP
-kit; raw private/local, reduced export only. Actual Windows run pending; deeper synthetic
-payload tracing depends on its results. No app build/model repeats/push/Actions.
+kit now completed on owner Windows/normal exit0. Reduced metadata shows edge.microsoft.com
+POST/200/declared JSON435-byte response and unexplained browser-main second TCP destination.
+EN v8 DRAFT/local365f39e; existing raw log offered by owner now needed privately for endpoint/
+event-graph review. No fresh capture or deeper payload interception requested. Active checkpoint
+2026-12-01-f11-metadata-review.md. No app build/model repeats/push/Actions.
 
 ## Delivered foundation
 

@@ -14,6 +14,19 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## F11 metadata review — 2026-12-01
+
+- [x] Actual Windows v1 trace reviewed: native normal-close exit0,3 metadata members/CRC,
+      edge.microsoft.com POST/response200/declaredJSON435-byte response, no request body/path.
+      Actual PID agreement corroborates2public endpoints; browser-main destination unexplained
+      by reduced NetLog. Sparse8rounds/135.28s, no zero-egress conclusion.
+- [x] Archive comparison EN v8 alone in local commit365f39e, preserving first findings,
+      W04 owner confirmation, W02 PASS and frozen advisory history. No new code/build needed.
+- [ ] Receive ONLY existing raw NetLog from same run (owner offered), private incoming/f11-v1;
+      inspect filtered endpoint/HTTP metadata/event graph and second-destination presence.
+      No new capture/model/transcription; no raw parameters/secrets/loopback work paths in outputs.
+- [ ] After raw review update EN and obtain owner decisions; F11 OPEN, policy/PL/release wait.
+
 ## F11 investigation / W04 confirmed — 2026-12-01
 
 - [x] Record owner confirmation: automatic save-close after clearing output contents works
@@ -21,10 +34,11 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Research NetLog/CDP/TLS boundaries and prepare optional small diagnostic kit for installed
       app; raw Default log private/local, only allowlisted metadata ZIP. No CA/global settings.
 - [x] Privacy16 regressions, full gate1344PASS and real PS parser/ZIP block canary exclusion PASS.
-- [ ] Owner Windows startup-idle trace; inspect actual domains/HTTP/TCP coverage, then decide
-      whether scoped synthetic payload tracing is needed. No production app update/model test.
-- [ ] Next EN review from actual evidence, owner acceptance; PL/policy only afterward.
-      Full disconnected app remains deferred. No acceptance or zero-egress claim inferred.
+- [x] Owner Windows startup-idle trace completed and reviewed; normal close exit0.
+- [ ] Existing raw trace review next; deeper synthetic payload capture not yet justified.
+      No production app update/model test or fresh capture requested.
+- [x] EN v8 compares actual trace evidence; still DRAFT, not owner approval.
+- [ ] Owner acceptance after remaining F11 analysis; PL/policy afterward, full offline deferred.
 
 ## Windows installer self-test confirmed — 2026-12-01
 

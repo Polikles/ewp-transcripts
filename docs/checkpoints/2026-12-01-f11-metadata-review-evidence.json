@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-01",
+  "incoming": {
+    "file": "EwP-F11-metadata-20261201-182600-251.zip",
+    "bytes": 3285,
+    "sha256": "0afe017f4ace10236cbd8a7db897a6290d6bbe150039ffe8dd38b295d462d973",
+    "zip_crc": "PASS",
+    "members": {
+      "F11-summary.json": {
+        "bytes": 1966,
+        "sha256": "7c050a1d1cf88661eea6acd0a02808120c042d674c0d77265eae5933813d56ed"
+      },
+      "F11-session.json": {
+        "bytes": 788,
+        "sha256": "379825dbd60d7a7c6eddb36447f204dabdf8724cd4b62088e868389c40048337"
+      },
+      "EwP-privacy-check-20261201-182600-758.json": {
+        "bytes": 19506,
+        "sha256": "8ceb0e118fd0c3665693acbb1945a1978f89d4a4dabf08ff18112aebb13c7e47"
+      }
+    }
+  },
+  "actual_windows_trace": {
+    "kit_version": 1,
+    "application_version": "0.26.5",
+    "webview_runtime": "158.0.4370.45",
+    "session_status": "COLLECTED - interpretation pending",
+    "application_exit_code": 0,
+    "requested_seconds": 120,
+    "sampler_elapsed_seconds": 135.28,
+    "rounds": 8,
+    "processes_seen": 13,
+    "tcp_queries": 92,
+    "no_socket_responses": 70,
+    "read_errors": 0,
+    "rows": 26,
+    "loopback_rows": 13,
+    "public_rows": 13,
+    "native_host_browser_parent_and_birth": "Consistent; exact IDs/timestamps remain private",
+    "all_actual_socket_owner_ids_match_queried_pids": true,
+    "global_settings_changes_requested": false,
+    "raw_file_in_zip": false,
+    "new_model_transcription_or_cloud_operation_requested_by_script": false
+  },
+  "netlog_summary": {
+    "result": "SUMMARY_READY",
+    "event_count": 10403,
+    "limits_reached": false,
+    "source_groups": [
+      {
+        "origins": [
+          "https://edge.microsoft.com"
+        ],
+        "methods": [
+          "POST"
+        ],
+        "status_codes": [
+          200
+        ],
+        "content_types": [
+          "application/json"
+        ],
+        "declared_lengths": [
+          435
+        ]
+      }
+    ],
+    "dns_origins": [
+      "https://edge.microsoft.com"
+    ],
+    "public_addresses_in_summary_count": 1,
+    "full_request_path_and_body": "Not exported; unknown",
+    "response_length_semantics": "435 is declared RESPONSE Content-Length; not request/upload length or actual wire bytes",
+    "source_group_count_semantics": "One exported origin-bearing group, not proof only one public operation occurred"
+  },
+  "public_socket_coverage": {
+    "endpoint_count": 2,
+    "browser_main_endpoint_rows": 10,
+    "browser_child_endpoint_rows": 3,
+    "endpoints_absent_from_reduced_netlog": 1,
+    "absent_endpoint_interpretation": "Reduced NetLog does not explain browser-main socket; raw record omission/other logging path/native API all remain hypotheses",
+    "python_and_native_host": "Loopback only among samples",
+    "cadence_limit": "8 rounds in135.28s, roughly17s/round; short/UDP/native/service traffic not fully observed"
+  },
+  "findings": {
+    "W02": "Closed for owner-tested complete synthetic0.26.6 suite; no true UAC qualification",
+    "W04": "Owner explicitly confirmed save-close after clearing output contents works following update",
+    "F11": "OPEN; edge.microsoft.com POST/200/JSON response observed; endpoint path, request content and second browser-main connection still unknown"
+  },
+  "next_needed_artifact": "Existing PRIVATE-raw-netlog.json from this SAME capture, optionally ZIP-compressed, in private incoming/f11-v1. No fresh capture. Parse/filter on VM before any output; exclude credentials/cookies/query values/loopback content/command lines. First inspect public endpoint path, request-size/content-type metadata and whether second destination appears anywhere in raw event/source graph.",
+  "raw_netlog_uploaded_or_accessed": false,
+  "new_payload_or_tls_key_capture": false,
+  "offline_full_workflow": "NOT PERFORMED/deferred",
+  "no_new_code_or_binaries": true,
+  "push": false,
+  "actions": false,
+  "paid_provider_calls": 0,
+  "report": {
+    "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v8.md",
+    "commit": "365f39e",
+    "status": "DRAFT; not final/owner-approved",
+    "previous_reports_and_advisory_appendix_unchanged": true
+  }
+}

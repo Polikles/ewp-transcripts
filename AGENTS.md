@@ -340,3 +340,20 @@ ONLY metadataZIP to incoming/f11-v1, raw stays local. No payload export/CA/TLS b
 global policy or forced close; socket actualOwnerPid agreement added. W04 confirmed COMPLETE,
 W02 complete PASS; don't repeat. F11 purpose/content still unknown, no new formal report
 until trace results. Docs-only final bookkeeping; no push/Actions/PL/policy/attestations.
+
+Actual F11 metadata returned2026-12-01: installed0.26.5/runtime158.0.4370.45 startup-idle-
+normal-close completes/exit0; ZIP3 metadata members CRC good, no raw.10403 NetLog records,
+one exported group edge.microsoft.com POST/response200/declaredJSON/responseLength435. Path,
+request length/content UNKNOWN;435 is response header, not upload bytes. TCP120requested/
+135.28actual,8rounds/13processes/92queries/70no-socket/0errors,26rows13local13public at2endpoints;
+every socket actualOwnerPid matches queriedPID. Browser-main endpoint unexplained by REDUCED
+NetLog (not yet checked in raw); child address consistent with exportedNetLog address.
+F11 OPEN. Owner offers raw; now request EXISTING PRIVATE-raw-netlog.json from SAME run,
+optional ZIP, private incoming/f11-v1. No fresh capture. Raw NOT uploaded/accessed yet. On
+arrival parse/filter in code BEFORE output: public endpoint path, safe HTTP size/type fields,
+event/dependency graph/secondIP presence; omit credentials/cookies/query values/loopback
+work/media URLs/command lines/body bytes. No rootCA/TLS keys/IncludeSensitive/Everything.
+Active checkpoint2026-12-01-f11-metadata-review.md + evidence. EN v8 DRAFT own LOCAL commit
+365f39e; V1–V7 immutable. W02/W04 closed; no repeats/build/model tests. Full offline deferred.
+No risk/final approval/push/Actions/PL/policy/attestations. Next raw review→EN acceptance→PL/
+EN+PLpolicy→attestations/release. Spend unchanged.

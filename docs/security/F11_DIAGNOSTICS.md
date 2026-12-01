@@ -54,11 +54,33 @@ Source groups can contain redirects/retries; it does not guess cross-source requ
 
 Only THREE explicitly listed files enter the results ZIP: reduced NetLog summary, fixed session
 metadata and the content-free existing socket sampler report. The raw file is NEVER included.
-Do not send it, browser profiles, dump files, private recordings or credentials. Nothing is
-automatically uploaded. The raw log stays locally for possible later owner-assisted inspection;
+For stage1 send only the metadata ZIP, not the raw file, browser profiles, dump files, recordings
+or credentials. Nothing is automatically uploaded. Stage2 below now records the owner's offer
+and concrete need for a private review of the existing raw log; it is still never auto-packaged.
+The raw log stays locally until deliberately supplied for that review;
 its location is printed. Delete it manually after the investigation when no longer needed.
 
-## Stage2 decision, after actual stage1 results
+## Actual stage1 outcome and next private raw review
+
+The owner's returned kit-v1 ZIP has3 intended metadata members, valid CRC and normal native
+exit0 on installed0.26.5/runtime158.0.4370.45. NetLog has10403 event records, one exported
+origin-bearing source group: edge.microsoft.com POST/response200/declaredJSON435-byte response.
+That response length is not request/upload length. TCP covers135.28s/8rounds/13processes,
+26rows (13loopback,13publicWebView2),2endpoints; every actual socket owner agrees with queriedPID.
+Only browser-child endpoint address appears in reducedNetLog; browser-main socket remains
+unexplained by the summary. Do not call it absent from raw yet or guess a vendor purpose.
+
+The owner offered the existing raw NetLog. It is now specifically needed to inspect the public
+endpoint path, safe request type/length metadata and full source/dependency graph, checking
+whether the second destination exists anywhere in raw events. Request only the existing file
+from this same run, optional ZIP, private incoming/f11-v1; no new capture/transcription. This
+opt-in transfers more sensitive fields to the owner's project VM than stage1 metadata did;
+keep raw outside Git and filter programmatically before printing any derived output. Omit
+credentials/cookies/query values/loopback media/work URLs/command lines/body bytes. Default may
+not include bodies or the second connection; raw sharing does not guarantee their recovery.
+No raw log is currently supplied/accessed. W02 and owner-confirmed W04 need no repeats.
+
+## Stage2 decision, after raw-record coverage review
 
 First check capture validity, native/browser attribution, domains, HTTP clues and whether sampled
 public sockets have corresponding NetLog events. If useful URLs remain private, a subsequent
@@ -81,10 +103,13 @@ local URLs, unknown fields, redirects, malformed/oversized/link input and preexi
 Actual PowerShell7.6.10 parser checks both scripts; executing the actual ZIP creation block on
 Linux with a private raw canary confirms it packages only the three allowlisted files. This is
 not actual Windows execution of CIM, ACLs, native startup, normal close or WebView flag support.
-The first real Windows run remains pending. No new installer build or repeated ML qualification.
+The first real Windows run now completed on the owner's workstation, as scoped above. That
+confirms the successful launcher/capture/normal-close/export path, not every failure/ACL/UAC
+branch or comprehensive network coverage. No new installer build or repeated ML qualification.
 
-Next formal EN revision will retain V1–V7 findings, add the owner's W04 confirmation and actual
-F11 evidence/actions/coverage limits; preserve every historical report in archive unchanged.
+EN v8 now retains V1–V7 findings and adds W04 confirmation plus the actual F11 metadata,
+coverage limits and need for raw review. Prior archived reports remain unchanged. After the
+raw review, update EN as warranted; no final report/risk acceptance inferred.
 EN acceptance precedes PL and updated EN/PL policy, followed by attestations/release.
 
 ## Primary references
