@@ -62,7 +62,7 @@ static class Program
             catch (Exception error)
             {
                 if (test && report != null)
-                    File.WriteAllText(report, JsonSerializer.Serialize(new { result = "FAIL", type = error.GetType().FullName, message = error.Message, stack = error.StackTrace }));
+                    File.WriteAllText(report, JsonSerializer.Serialize(new { result = "FAIL", phase = Wizard.TestPhase, type = error.GetType().FullName, message = error.Message, stack = error.StackTrace }));
                 else MessageBox.Show("Cannot prepare EwP Setup. Download the complete installer again. / Nie można przygotować instalatora. Pobierz go ponownie.", "EwP Setup");
                 app.Shutdown(2);
             }

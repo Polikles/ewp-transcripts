@@ -120,3 +120,13 @@ browser cases PASS,1328 tests/19 integration PASS; all18 prior products unchange
 update/save-close in test output + attributed TCP sample, incoming/windows-0.26.5. Actual WPF
 self-test/native0.26.5 and full offline still not qualified. F11 public WebView purpose remains
 OPEN; do not treat MSFT address ownership as harmless/required traffic or zero leakage. NO PUSH.
+
+Latest2026-12-01 owner return0.26.5: update succeeded (setup report missing); native probe PASS.
+SetupOnly FAIL at same-user broker startup: non-elevated fixture tried admin-only extraction.
+Fix private user-temp extraction for test only, retain protected production extraction; new
+content-free stage/exit diagnostics and worker ACL assertion. Prepare0.26.6 packet for SetupOnly
+FIRST, no app update/model repeat needed. New180s metadata CONFIRMS EwP WebView2 browser/child
+public HTTPS; purpose/payload UNKNOWN, F11 OPEN. Slack/Office do not negate attribution.
+34 rounds/182.32s/444 queries/326 no-socket/0 errors,142 rows66local76public at2 endpoints.
+Full offline deferred; deleted-output close retest not explicitly confirmed. Active checkpoint
+2026-12-01-broker-selftest-attributed-webview.md. NO PUSH/Actions/PL/policy/attestations.

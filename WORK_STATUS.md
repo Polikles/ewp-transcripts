@@ -1,3 +1,17 @@
+# Current — broker fixture and confirmed native browser traffic, 2026-12-01
+
+Latest2026-12-01 owner return0.26.5: update succeeded (setup report missing); native probe PASS.
+SetupOnly FAIL at same-user broker startup: non-elevated fixture tried admin-only extraction.
+Fix private user-temp extraction for test only, retain protected production extraction; new
+content-free stage/exit diagnostics and worker ACL assertion. Prepare0.26.6 packet for SetupOnly
+FIRST, no app update/model repeat needed. New180s metadata CONFIRMS EwP WebView2 browser/child
+public HTTPS; purpose/payload UNKNOWN, F11 OPEN. Slack/Office do not negate attribution.
+34 rounds/182.32s/444 queries/326 no-socket/0 errors,142 rows66local76public at2 endpoints.
+Full offline deferred; deleted-output close retest not explicitly confirmed. Active checkpoint
+2026-12-01-broker-selftest-attributed-webview.md. NO PUSH/Actions/PL/policy/attestations.
+
+Previous status follows as history.
+
 # Current status — deleted-workspace fix and WebView2 attribution0.26.5, 2026-12-01
 
 Active checkpoint: docs/checkpoints/2026-12-01-save-close-network.md + evidence JSON.

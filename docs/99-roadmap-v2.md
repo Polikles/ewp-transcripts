@@ -23,6 +23,11 @@ WebView2 HTTPS samples; purpose/exact instance under review, not zero-egress acc
 save-close recovery after deleted outputs and preparing0.26.5 with browser/process attribution.
 Owner's full disconnected workflow remains deferred while the workstation is in use.
 
+Latest SEC-01 return0.26.5: public HTTPS is CONFIRMED from EwP's actual embedded-browser
+process tree; purpose/payload unknown, F11 OPEN. Same-user self-test fails before authentication
+because its synthetic extraction incorrectly requires admin rights. Correct fixture0.26.6 and
+run only SetupOnly first; no additional install/model/network repeat requested. Offline stays deferred.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library

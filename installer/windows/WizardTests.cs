@@ -13,6 +13,7 @@ namespace EwP.Setup;
 
 sealed partial class Wizard
 {
+    internal static string TestPhase { get; private set; } = "prepare wizard";
     internal static readonly string[] TestChecks =
     [
         "embedded bundle integrity", "framed SVG and executable icon", "operation-specific navigation",
@@ -33,11 +34,13 @@ sealed partial class Wizard
         "no installation/model/provider operation; broker transport probe only",
         "AMD display-adapter warning, acknowledgement and mixed-GPU host result",
         "NVIDIA architecture/driver and low-VRAM notices with cloud-safe/local-choice gates",
-        "deterministic missing/cached model fixtures independent of workstation snapshots"
+        "deterministic missing/cached model fixtures independent of workstation snapshots",
+        "unprivileged same-user broker with private extraction ACL; no UAC qualification"
     ];
 
     internal async Task SelfTest(string? previewDirectory)
     {
+        TestPhase = "navigation, models and credentials";
         testing = true;
         // Self-tests must not discover the owner's real registered installation.
         FindInstallation = (_, _) => null;
@@ -114,13 +117,21 @@ sealed partial class Wizard
         operation = "install"; page = ProgressPage; busy = true; progressStage = "models"; Render();
         await Capture(previewDirectory, "pl-install-progress");
         busy = false; finished = successful = true; Render(); await Capture(previewDirectory, "pl-complete");
+        TestPhase = "action reset and presentation";
         await TestActionResetAndPresentation(previewDirectory);
+        TestPhase = "model maintenance";
         await TestModelMaintenance(previewDirectory);
+        TestPhase = "automatic host checks";
         await TestAutomaticHostChecks(previewDirectory);
+        TestPhase = "reviewed copy";
         await TestReviewedCopy(previewDirectory);
+        TestPhase = "new install preflight";
         await TestNewInstallPreflight(previewDirectory);
+        TestPhase = "AMD warnings";
         await TestAmdWarning(previewDirectory);
+        TestPhase = "NVIDIA compatibility";
         await TestNvidiaCompatibility(previewDirectory);
+        TestPhase = "information focus and final presentation";
         var infoButton = Symbols.InfoButton("Token do pobrania pyannote. Kliknij, aby uzyskać pomoc.", () => { });
         var infoWindow = new Window { Owner = this, Content = infoButton, Width = 180, Height = 120 };
         infoWindow.Show(); infoWindow.Activate(); infoButton.Focus(); infoWindow.UpdateLayout();
@@ -427,8 +438,21 @@ sealed partial class Wizard
         var output = new List<string>();
         var request = new OperationRequest("broker-self-test", root.Text, false, false, false, false, false,
             "synthetic-hf-not-logged", "synthetic-or-not-logged", Environment.ProcessPath!, Environment.ProcessId, CancelFile);
+        TestPhase = "unprivileged same-user broker";
+        string productionBootstrap = OperationRunner.ElevationBootstrap("synthetic-pipe", Environment.ProcessId, test: false);
+        Assert(productionBootstrap.Contains("CommonProgramFiles") && productionBootstrap.Contains("S-1-5-32-544") &&
+            !productionBootstrap.Contains("GetTempPath") && !productionBootstrap.Contains("--broker-self-test"),
+            "production elevation keeps administrator-only extraction and excludes synthetic mode");
         int result = await OperationRunner.Elevated(request, line => { output.Add(line); return Task.CompletedTask; }, test: true);
         Assert(result == 0 && output.Count > 0 && output.All(line => !line.Contains(request.HfToken) && !line.Contains(request.OpenRouterKey)), "authenticated broker never exposes secret frames");
+        bool extractionVerified = false;
+        foreach (string line in output)
+        {
+            using var item = JsonDocument.Parse(line);
+            if (item.RootElement.TryGetProperty("private_extraction_acl_verified", out var value) && value.GetBoolean()) extractionVerified = true;
+        }
+        Assert(extractionVerified,
+            "same-user worker verifies private extraction ACL before reporting success");
         FindInstallation = (_, _) => null;
     }
 

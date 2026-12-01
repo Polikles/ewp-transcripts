@@ -14,6 +14,19 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Attributed WebView2 / broker fixture — 2026-12-01
+
+- [x] Review returned0.26.5: successful update (no setup report), native probe PASS; SetupOnly
+      FAIL at same-user broker startup. Trace non-elevated fixture using administrator-only path.
+- [x] Attribute public HTTPS to actual EwP WebView2 browser/child;34 rounds/0 query errors.
+      Purpose/payload unknown, F11 OPEN; Slack/Office cannot explain away the process evidence.
+- [ ] Fix unprivileged broker fixture and improve content-free failure diagnostics, test/build
+      new immutable candidate; owner runs SetupOnly before any further update/model operations.
+- [ ] Research supported browser traffic controls; keep global policy/firewall changes outside
+      automatic installer hardening. Record actual guarantees and tradeoffs in archived EN v6.
+- [ ] Owner Windows corrected self-test, deleted-output close confirmation and EN review;
+      disconnected full workflow deferred. No report/policy acceptance inferred.
+
 ## Deleted-workspace / observed browser traffic — 2026-12-01
 
 - [x] Review180s/15-process observation; Python/native host loopback only in samples, WebView2

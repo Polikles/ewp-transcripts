@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-01",
+  "candidate": "0.26.5",
+  "incoming": {
+    "EwP-Windows-results-0.26.5-20261201-133637-399.zip": {
+      "bytes": 2569,
+      "sha256": "30780d6499683f3b336c492f72723bbbc284d254bfd891c3ba448f6ac92c0d83"
+    },
+    "EwP-Windows-results-0.26.5-20261201-134047-792.zip": {
+      "bytes": 6564,
+      "sha256": "f6ada0cfd97f0e854abeefc60f471fc830e204331a7a94844a585ec75de04e63"
+    },
+    "EwP-native-check-20261201-134047-792.json": {
+      "bytes": 3113,
+      "sha256": "f99314edc9c3f8b2767f53403482b55df205560edd4bfe19c28ff877c27aec23"
+    },
+    "EwP-privacy-check-20261201-134048-980.json": {
+      "bytes": 62877,
+      "sha256": "71918130592dc1ceeefcff563daa25a29939427dda2700fc092b3a16faf074ad"
+    },
+    "EwP-setup-selftest-20261201-133637-399.json": {
+      "bytes": 456,
+      "sha256": "22ae10ee18740390abfe521480ab5787a3e1587b63ea578cebb5bed26eff6eed"
+    },
+    "EwP-test-run-20261201-133637-399.json": {
+      "bytes": 1151,
+      "sha256": "2abe96f4f8d041a19de56bf6ed31696796dfeda770790b3b9e7dfbef984eb0ea"
+    },
+    "EwP-test-run-20261201-134047-792.json": {
+      "bytes": 3622,
+      "sha256": "a3a09aa54b75a3a69ca4f8fead93878f2c16332acc050abd7154319b5a7881b3"
+    }
+  },
+  "owner_context": "Owner cannot confirm Outlook/Teams inactive; Slack opened with a notification during sample. No other-app blame; actual browser/parent metadata identify EwP. Update succeeded, setup report not saved; do not infer installer diagnostics from missing evidence.",
+  "network": {
+    "requested_seconds": 180,
+    "elapsed_seconds": 182.32,
+    "rounds": 34,
+    "processes": 15,
+    "tcp_queries": 444,
+    "query_errors": 0,
+    "no_connections": 326,
+    "rows": 142,
+    "loopback_rows": 66,
+    "public_rows": 76,
+    "unique_public_endpoints": 2,
+    "attribution": "Confirmed EwP native host -> its reported WebView2 browser -> browser/network-child sockets; PIDs/birth times only in private raw evidence",
+    "public_processes": {
+      "msedgewebview2.exe": 76
+    },
+    "python_native_host": "loopback only among samples",
+    "purpose_payload": "UNKNOWN; TCP metadata do not establish upload or lack of upload",
+    "offline_full_workflow": "NOT PERFORMED/deferred",
+    "windows_native_probe": "PASS"
+  },
+  "selftest": {
+    "result": "FAIL",
+    "message": "Elevated bootstrap exited before authentication",
+    "stage": "TestActionResetAndPresentation -> OperationRunner.Elevated(test:true)",
+    "root_cause": "Non-elevated synthetic broker used production CommonProgramFiles directory and Administrators/SYSTEM-only ACL; ordinary user cannot create/set owner. Bootstrap exit exception hid its own stage. Actual Windows token/precise bootstrap exception not collected; compatible explanation grounded in source."
+  },
+  "local_gate": {
+    "passed": 1328,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format": "PASS",
+    "mypy_source_files": 127,
+    "interpreter": "3.12.13",
+    "integration": {
+      "passed": 19,
+      "deselected": 4
+    },
+    "sandbox_attempt": "Initial blocked local sockets; editable package version still0.26.5. After offline uv sync and authorized loopback gate, full checks pass. No source test failures concealed."
+  },
+  "current_correction": {
+    "candidate": "0.26.6",
+    "synthetic_broker": "Private current-user temporary extraction, inherited ACL removed and allow current SID/SYSTEM only; verify inside authenticated worker",
+    "production_broker": "Still administrator/SYSTEM-only under CommonProgramFiles, same PID/SID peer authentication",
+    "diagnostics": "Fixed failed phase, bootstrap stage/type/exit; no arbitrary stderr/path/request secret logging",
+    "actual_windows": "PENDING; no UAC qualification claimed",
+    "browser_traffic_mitigation": "NONE new; same supported known opt-outs; no unsafe unsupported switches/global policy/firewall changes"
+  }
+}

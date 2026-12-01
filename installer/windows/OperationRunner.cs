@@ -132,7 +132,8 @@ static class OperationRunner
         using var pipe = NamedPipeServerStreamAcl.Create(name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
             PipeOptions.Asynchronous | PipeOptions.FirstPipeInstance, 4096, 4096, security);
         var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe"))
-        { UseShellExecute = !test, Verb = test ? "" : "runas", WindowStyle = ProcessWindowStyle.Hidden, CreateNoWindow = test };
+        { UseShellExecute = !test, Verb = test ? "" : "runas", WindowStyle = ProcessWindowStyle.Hidden, CreateNoWindow = test,
+            RedirectStandardError = test };
         foreach (string argument in new[] { "-NoProfile", "-NonInteractive", "-EncodedCommand", Convert.ToBase64String(Encoding.Unicode.GetBytes(ElevationBootstrap(name, Environment.ProcessId, test))) }) start.ArgumentList.Add(argument);
         Process? worker;
         try { worker = await Task.Run(() => Process.Start(start)); }
@@ -143,12 +144,18 @@ static class OperationRunner
         using (worker)
         {
             if (worker == null) throw new IOException("Cannot start elevated operation");
+            // Only synthetic bootstrap failures expose a fixed stage/type, never request data.
+            Task<string>? bootstrapError = test ? worker.StandardError.ReadToEndAsync() : null;
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(45));
             try
             {
                 var connection = pipe.WaitForConnectionAsync(timeout.Token);
                 var exit = worker.WaitForExitAsync(timeout.Token);
-                if (await Task.WhenAny(connection, exit) == exit && !pipe.IsConnected) throw new IOException("Elevated bootstrap exited before authentication");
+                if (await Task.WhenAny(connection, exit) == exit && !pipe.IsConnected)
+                {
+                    string detail = bootstrapError == null ? "" : BootstrapFailure(await bootstrapError);
+                    throw new IOException($"Elevated bootstrap exited before authentication (exit {worker.ExitCode}{detail})");
+                }
                 await connection;
             }
             catch (OperationCanceledException)
@@ -173,25 +180,41 @@ static class OperationRunner
         }
     }
 
-    static string ElevationBootstrap(string pipe, int parent, bool test)
+    static string BootstrapFailure(string error)
+    {
+        var marker = System.Text.RegularExpressions.Regex.Match(error,
+            @"EWP_BOOTSTRAP_ERROR:(extraction|worker):([A-Za-z0-9_.]+)");
+        return marker.Success ? "; " + marker.Value : "";
+    }
+
+    internal static string ElevationBootstrap(string pipe, int parent, bool test)
     {
         string exe = "'" + Environment.ProcessPath!.Replace("'", "''") + "'";
         string arguments = "--elevated-operation --pipe " + pipe + " --parent " + parent + (test ? " --broker-self-test" : "");
+        string baseDirectory = test ? "[IO.Path]::GetTempPath()" : "[Environment]::GetFolderPath('CommonProgramFiles')";
+        string owner = test ? "[Security.Principal.WindowsIdentity]::GetCurrent().User" : "[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')";
+        string prefix = test ? "EwP-broker-test-" : "EwP-elevated-";
         // Native single-file DLLs must also extract under an admin-only directory before CLR starts.
+        // The synthetic same-user transport probe never elevates or runs installation operations.
         return $$"""
         $ErrorActionPreference='Stop'
-        $dir=Join-Path ([Environment]::GetFolderPath('CommonProgramFiles')) ('EwP-elevated-'+[Guid]::NewGuid().ToString('N'))
-        $acl=[Security.AccessControl.DirectorySecurity]::new()
-        $acl.SetAccessRuleProtection($true,$false)
-        $admin=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
-        $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
-        $acl.SetOwner($admin)
-        foreach($sid in @($admin,$system)){
-          $rule=[Security.AccessControl.FileSystemAccessRule]::new($sid,[Security.AccessControl.FileSystemRights]::FullControl,[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit',[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow)
-          $acl.AddAccessRule($rule)
-        }
-        [IO.Directory]::CreateDirectory($dir,$acl)|Out-Null
+        $dir=$null
+        $created=$false
+        $stage='extraction'
         try {
+          $dir=Join-Path ({{baseDirectory}}) ('{{prefix}}'+[Guid]::NewGuid().ToString('N'))
+          $acl=[Security.AccessControl.DirectorySecurity]::new()
+          $acl.SetAccessRuleProtection($true,$false)
+          $owner={{owner}}
+          $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+          $acl.SetOwner($owner)
+          foreach($sid in @($owner,$system)){
+            $rule=[Security.AccessControl.FileSystemAccessRule]::new($sid,[Security.AccessControl.FileSystemRights]::FullControl,[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit',[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow)
+            $acl.AddAccessRule($rule)
+          }
+          [IO.Directory]::CreateDirectory($dir,$acl)|Out-Null
+          $created=$true
+          $stage='worker'
           $start=New-Object Diagnostics.ProcessStartInfo
           $start.FileName={{exe}}
           $start.Arguments='{{arguments}}'
@@ -200,7 +223,10 @@ static class OperationRunner
           $p=[Diagnostics.Process]::Start($start)
           $p.WaitForExit()
           $code=$p.ExitCode
-        } finally { [IO.Directory]::Delete($dir,$true) }
+        } catch {
+          [Console]::Error.WriteLine('EWP_BOOTSTRAP_ERROR:'+$stage+':'+$_.Exception.GetType().FullName)
+          $code=2
+        } finally { if($created){ [IO.Directory]::Delete($dir,$true) } }
         exit $code
         """;
     }
@@ -240,7 +266,16 @@ static class OperationRunner
             if (test)
             {
                 if (request.Operation != "broker-self-test") throw new InvalidDataException();
-                await writer.WriteLineAsync("{\"stage\":\"test\",\"message\":\"Authenticated same-user worker\"}");
+                string extraction = Environment.GetEnvironmentVariable("DOTNET_BUNDLE_EXTRACT_BASE_DIR") ?? throw new InvalidDataException();
+                string prefix = Path.Combine(Path.GetTempPath(), "EwP-broker-test-");
+                if (!Path.GetFullPath(extraction).StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException();
+                var testAcl = new DirectoryInfo(extraction).GetAccessControl();
+                var testOwner = WindowsIdentity.GetCurrent().User!;
+                var testSystem = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
+                if (!testAcl.AreAccessRulesProtected || !testOwner.Equals(testAcl.GetOwner(typeof(SecurityIdentifier)))) throw new UnauthorizedAccessException();
+                foreach (FileSystemAccessRule rule in testAcl.GetAccessRules(true, true, typeof(SecurityIdentifier)))
+                    if (rule.AccessControlType == AccessControlType.Allow && !testOwner.Equals(rule.IdentityReference) && !testSystem.Equals(rule.IdentityReference)) throw new UnauthorizedAccessException();
+                await writer.WriteLineAsync("{\"stage\":\"test\",\"message\":\"Authenticated same-user worker\",\"private_extraction_acl_verified\":true}");
                 await writer.WriteLineAsync("EWP_EXIT:0"); return 0;
             }
             if (!new[] { "install", "update", "repair", "models", "rollback", "uninstall" }.Contains(request.Operation) ||

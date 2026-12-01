@@ -4,6 +4,19 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.6 — 2026-12-01 (unprivileged installer self-test correction)
+
+- Run the synthetic same-user installer broker in a private current-user temporary extraction
+  directory instead of requiring administrator ownership under CommonProgramFiles without UAC.
+  Verify its protected ACL inside the authenticated worker. Real elevated operations retain
+  administrator/SYSTEM-only extraction under CommonProgramFiles and peer PID/SID checks.
+- Report the failed self-test phase and a fixed bootstrap stage/type/exit code, without logging
+  paths, credentials or arbitrary PowerShell error output. A same-user self-test is not UAC qualification.
+- Review0.26.5 Windows traffic: process-tree and native browser IDs confirm public HTTPS belongs
+  to EwP's embedded WebView2. Purpose and payload remain unknown; installed Office/Slack do not
+  explain away this attribution. Supported opt-outs remain set; no zero-egress claim, experimental
+  browser switches, global WebView2 policies or system firewall changes.
+
 ## 0.26.5 — 2026-12-01 (saved-work recovery and network attribution candidate)
 
 - Automatically recreate a deleted saved-work checkpoint in the selected output/save folder,
