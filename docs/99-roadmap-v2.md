@@ -20,10 +20,12 @@ and private extraction ACL assertions. True UAC transition is not qualified by t
 No repeat self-test, new package/update/model repeat or duplicate unchanged TCP sample needed.
 
 Public HTTPS is CONFIRMED from EwP's actual WebView2 process tree; purpose/payload unknown,
-F11 OPEN. Targeted deleted-output save-close confirmation remains outstanding; full disconnected
-workflow stays deferred. EN v7 DRAFT (local0c1dc8c) records the new result, not final owner approval.
+F11 OPEN. Owner now confirms deleted-output save-close works after update; W04 COMPLETE.
+Full disconnected workflow stays deferred. EN v7 DRAFT (local0c1dc8c) records the new result, not final owner approval.
 EN review/remaining risk/remediation decisions precede PL+EN/PL policy; attestations/release
-preparation still waits. Active checkpoint2026-12-01-windows-selftest-pass.md. No push/Actions.
+preparation still waits. Active checkpoint2026-12-01-f11-trace.md: optional diagnostic-only startup/idle NetLog + TCP
+kit; raw private/local, reduced export only. Actual Windows run pending; deeper synthetic
+payload tracing depends on its results. No app build/model repeats/push/Actions.
 
 ## Delivered foundation
 

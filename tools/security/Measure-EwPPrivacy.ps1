@@ -81,6 +81,7 @@ while ($ObserveSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -lt $ObserveSecond
         foreach ($connection in $sample) {
             if ($connection.State -in @('Listen','Bound')) {continue}
             $connections.Add(@{time=(Get-Date).ToUniversalTime().ToString('o');pid=$process.ProcessId;
+                socketOwnerPid=$connection.OwningProcess;ownerMatchesQuery=($connection.OwningProcess -eq $process.ProcessId);
                 process=$process.Name;remoteAddress=$connection.RemoteAddress;remotePort=$connection.RemotePort;
                 state=$connection.State.ToString()})
         }

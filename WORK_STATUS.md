@@ -1,3 +1,19 @@
+# Current — W04 confirmed; F11 diagnostic kit, 2026-12-01
+
+Owner confirmation2026-12-01: W04 automatic save-close after clearing outputs WORKS after
+update (last installed0.26.5); do not ask for it again. W02 Windows self-test0.26.6 PASS retained.
+Owner asks to investigate F11 connection purpose/content. Active checkpoint now
+2026-12-01-f11-trace.md + evidence; technical docs/security/F11_DIAGNOSTICS.md. Prepare small
+diagnostic-only kit for existing app: child-env Default NetLog, private raw remains local,
+only allowlisted summary/session/TCP metadata ZIP. No production flags/CA/TLS bypass/registry/
+firewall/proxy changes or app rebuild/model repeats. First Windows trace execution pending.
+Local1344PASS/20skips/2warnings,16new privacy tests, actual PS7.6.10 parser/packaging raw-canary
+exclusion PASS on Linux, not Windows trace qualification. F11 remains OPEN/unknown purpose;
+full disconnected app still deferred. No new formal report until returned trace; V1–V7 immutable.
+EN acceptance → PL+EN/PL policy → attestations/release. NO PUSH/Actions now.
+
+Earlier status below is historical; superseded NEXT instructions are not current.
+
 # Current — Windows installer self-test0.26.6 PASS, 2026-12-01
 
 Owner return2026-12-01: actual Windows0.26.6 installer SetupOnly PASS, exit0, packet digests

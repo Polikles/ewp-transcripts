@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "owner_confirmation": {
+    "W04": "Automatic save-close after clearing output contents works following update; explicitly confirmed in chat. Last reported installed app0.26.5.",
+    "W02": "Owner actual0.26.6 installer self-test PASS/exit0 retained; no repeat."
+  },
+  "F11": "OPEN; actual EwP WebView2 public HTTPS attributed. Purpose/payload UNKNOWN; owner requests deeper tracing.",
+  "implementation_scope": "Optional child-environment Default NetLog + existing TCP sampler + native PID attribution + allowlisted reducer. Startup/idle/normal close. No installed application code/version/model/runtime changes.",
+  "raw_data": "Private LOCALAPPDATA owner/SYSTEM directory; Default can retain sensitive URL/custom-header identifiers; raw never zipped or uploaded.",
+  "export": "Reduced origins/IPs/methods/status/MIME/declared lengths, fixed session metadata and existing content-free TCP report. Domains are identifying metadata, not necessarily public IP or proven service purpose.",
+  "validation": {
+    "new_privacy_tests": 16,
+    "full_gate_passed": 1344,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format": "PASS",
+    "mypy_source_files": 127,
+    "powershell_parser": "7.6.10 PASS for launcher/sampler",
+    "actual_packaging_block": "PASS on Linux; 3 explicit members, raw canary excluded",
+    "actual_Windows_trace_execution": "NOT PERFORMED; owner pending",
+    "runtime_for_parser": {
+      "version": "7.6.10",
+      "source": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/powershell-7.6.10-linux-x64.tar.gz",
+      "sha256": "e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d",
+      "verified_against_official_release_manifest": true
+    },
+    "limitations": "No Windows CIM/ACL/startup/close/WebView flags qualified from Linux parser/packaging tests.",
+    "isolated_stdlib_cli": "PASS on synthetic log; canary absent from exported JSON"
+  },
+  "no_tls_interception_or_session_secrets": true,
+  "no_registry_firewall_proxy_changes": true,
+  "production_flags_changed": false,
+  "new_report": "None yet; preserve V1\u2013V7 unchanged, next formal EN after actual F11 evidence. Technical procedure is not a report or acceptance.",
+  "offline_full_app": "NOT PERFORMED/deferred; no forced disconnection",
+  "push": false,
+  "actions": false,
+  "paid_provider_calls": 0,
+  "socket_metadata_addition": "Actual OwningProcess and ownerMatchesQuery added, no inference from query filter alone",
+  "prior_reports_and_product_source_unchanged": true
+}

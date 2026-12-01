@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add an optional diagnostic-only F11 startup/idle capture kit for the existing Windows app.
+  Child-scoped NetLog Default plus attributed TCP metadata; raw logs stay in private local state,
+  only an allowlisted metadata summary is packaged. No production flags, TLS trust changes,
+  forced termination, transcription/model downloads or installer rebuild. Windows execution pending.
+- Record owner confirmation that automatic save-close after clearing outputs now works.
+
 ## 0.26.6 — 2026-12-01 (unprivileged installer self-test correction)
 
 - Run the synthetic same-user installer broker in a private current-user temporary extraction

@@ -14,6 +14,18 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## F11 investigation / W04 confirmed — 2026-12-01
+
+- [x] Record owner confirmation: automatic save-close after clearing output contents works
+      following update. W04 Windows retest COMPLETE; no repeat requested.
+- [x] Research NetLog/CDP/TLS boundaries and prepare optional small diagnostic kit for installed
+      app; raw Default log private/local, only allowlisted metadata ZIP. No CA/global settings.
+- [x] Privacy16 regressions, full gate1344PASS and real PS parser/ZIP block canary exclusion PASS.
+- [ ] Owner Windows startup-idle trace; inspect actual domains/HTTP/TCP coverage, then decide
+      whether scoped synthetic payload tracing is needed. No production app update/model test.
+- [ ] Next EN review from actual evidence, owner acceptance; PL/policy only afterward.
+      Full disconnected app remains deferred. No acceptance or zero-egress claim inferred.
+
 ## Windows installer self-test confirmed — 2026-12-01
 
 - [x] Review returned0.26.6 SetupOnly ZIP: CRC/JSON consistency, PASS/exit0, packet digests,
@@ -21,8 +33,8 @@ feature priority or an instruction to start every optional item in numeric order
       Authenticated same-user worker/private extraction ACL assertions PASS; true UAC not qualified.
 - [x] Archive EN v7 in separate local commit0c1dc8c; preserve first findings, before/after,
       frozen advisory tables and validation limits. No new build/test/installation needed.
-- [ ] Owner EN review/remaining F11 risk/remediation decision; deleted-output save-close
-      confirmation if not done. Full offline app workflow remains deferred. No blanket acceptance.
+- [x] Owner deleted-output save-close confirmation received; W04 COMPLETE.
+- [ ] Owner EN review/remaining F11 investigation and decision; full offline app deferred.
 
 ## Attributed WebView2 / broker fixture — 2026-12-01
 
@@ -35,8 +47,8 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Research supported browser traffic controls; no global policy/firewall/unsupported flag
       changes. Archived EN v6 (own local commit08ed43d) records actual limits/tradeoffs, not approval.
 - [x] Owner Windows corrected0.26.6 self-test PASS; no repeat needed.
-- [ ] Deleted-output close confirmation and EN review; disconnected workflow deferred.
-      F11/report/policy acceptance not inferred from self-test PASS.
+- [x] Deleted-output close confirmation now received after update.
+- [ ] EN/F11 review; disconnected workflow deferred. No blanket report/policy acceptance.
 
 ## Deleted-workspace / observed browser traffic — 2026-12-01
 
@@ -53,8 +65,8 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Build/test immutable0.26.5 local packet;1328 tests/19 integration/17 packaged browser groups PASS.
       WPF fixture was then pending; corrected0.26.6 now Windows PASS. EN v5 remains archived/e652c81.
 - [x] Receive/review attribution-capable0.26.5 sample; confirms EwP browser/child ownership.
-- [ ] Owner auto-save/close special-case confirmation; full offline deferred and EN report/policy
-      acceptance outstanding. Current0.26.5 need not be updated for self-test-only correction.
+- [x] Owner auto-save/close special-case confirmation after update.
+- [ ] Full offline deferred and EN/F11/policy review outstanding; no app update needed for tracing.
 
 ## Confirmed workflow / remaining evidence — 2026-12-01
 
