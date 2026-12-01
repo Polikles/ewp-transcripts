@@ -1,3 +1,19 @@
+# Current — Windows installer self-test0.26.6 PASS, 2026-12-01
+
+Owner return2026-12-01: actual Windows0.26.6 installer SetupOnly PASS, exit0, packet digests
+verified; both scripts parse under PowerShell5.1.26100.9818. All50 named check groups match
+built source2c81089962425aff80dd06ae06ddcc8ea5e2f19d, including authenticated same-user worker
+and private extraction ACL assertion. W02 fixture correction Windows-confirmed; true UAC
+transition NOT qualified. Wrapper COMPLETED is collection status, not blanket privacy PASS.
+Active checkpoint2026-12-01-windows-selftest-pass.md + evidence. EN v7 DRAFT archived alone
+in local commit0c1dc8c. No new code/build/package or repeat test required; installed app remains
+last reported0.26.5. F11 purpose/payload OPEN despite confirmed EwP WebView sockets; targeted
+deleted-output close confirmation pending, full disconnected workflow deferred. Next owner
+EN review/remaining decisions → after acceptance PL+EN/PL policy → attestations/release.
+No push/Actions/PL/policy/publication. Preserve all earlier reports/binaries, provider spend.
+
+Earlier status below is historical; do not repeat its completed NEXT instructions.
+
 # Current delivery — broker self-test0.26.6 READY, 2026-12-01
 
 Delivery0.26.6 READY, source2c81089; EN v6 DRAFT own local commit08ed43d.

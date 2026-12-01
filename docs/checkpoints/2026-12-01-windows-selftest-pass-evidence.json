@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-01",
+  "owner_return": "0.26.6 SetupOnly",
+  "source_commit": "2c81089962425aff80dd06ae06ddcc8ea5e2f19d",
+  "incoming": {
+    "EwP-Windows-results-0.26.6-20261201-141640-120.zip": {
+      "bytes": 3517,
+      "sha256": "986e9fa8f8e14c1cea1d89e29c1c2dda3d6d981b3eb9e12b60b4891b70c23f17"
+    },
+    "EwP-setup-selftest-20261201-141640-120.json": {
+      "bytes": 2339,
+      "sha256": "813ee966e25f5a135ffb88cea63b6bdb70ed6001bc1a51d5cafae8f32c4cb64c"
+    },
+    "EwP-test-run-20261201-141640-120.json": {
+      "bytes": 1206,
+      "sha256": "c5e6fff7c9d935bd217352707485fde100279b6453ba08c5115a5546be4c24ab"
+    }
+  },
+  "windows_selftest": {
+    "result": "PASS",
+    "version": "0.26.6",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "named_check_groups": 50,
+    "reported_checks_match_built_source": true,
+    "exit_code": 0,
+    "packet_digests_verified": true,
+    "wrapper_recorded_utc": "2026-12-01T13:16:40.1290451Z",
+    "powerShellVersion": "5.1.26100.9818",
+    "parser_errors": 0,
+    "wrapper_result": "COMPLETED - inspect individual results and manual scenarios",
+    "scope": "Native WPF synthetic self-test, including named-pipe peer authentication and worker private extraction ACL assertion. Descriptive group list, not separately timed per-assertion records.",
+    "paid_calls": false,
+    "changes_windows_settings": false
+  },
+  "local_artifact_verification": {
+    "packet_sha256": "707ef8e7e97a2743939da9912554370eff06c6ae09c9896567eb31ace790d648",
+    "exe_sha256": "384858ff15b5abb3aef0ea6509a63d7fd8aacd3afd155c25fe8bd65e18ee8f2b",
+    "source_matches": "PASS"
+  },
+  "not_proven": [
+    "Genuine UAC/integrity-level transition or other-account elevation",
+    "Installed application updated to0.26.6",
+    "New model/runtime inference test or new network observation",
+    "Targeted deleted-output save-close Windows confirmation",
+    "Full disconnected application workflow",
+    "WebView2 traffic purpose/payload or zero egress",
+    "Final report/privacy-policy owner acceptance"
+  ],
+  "outstanding": {
+    "F11": "OPEN; actual EwP WebView2 public HTTPS attributed; purpose/payload UNKNOWN; no new observation/control here",
+    "save_close_special_case": "Owner explicit confirmation pending; prior7 browser regressions retained",
+    "offline_full_app": "NOT PERFORMED/deferred while connectivity required",
+    "next": "EN v7 draft for owner review/remaining decisions. After acceptance PL and updated EN/PL policy, then attestations/release. No additional self-test/build/reinstall/model/TCP repeat requested."
+  },
+  "actions": false,
+  "push": false,
+  "paid_provider_calls": 0,
+  "report": {
+    "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v7.md",
+    "commit": "0c1dc8c",
+    "status": "DRAFT; not final/owner-approved",
+    "previous_reports_immutable": true,
+    "frozen_advisory_appendix_unchanged": true
+  },
+  "no_new_source_or_binary_changes": true
+}

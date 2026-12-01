@@ -13,20 +13,17 @@ For the proposed order and per-task autonomy/owner-approval/manual-test split, s
 [execution order and responsibilities](EXECUTION_ORDER.md). That proposal helps the owner select
 post-release priorities; the accepted scope and first-release gates below do not change.
 
-Current first-release blocker2026-11-29: returned0.26.3 Windows checks exposed GUI initialization
-and installer self-test defects plus unbounded retained environments/overcounted disk size. Corrected
-local0.26.4 and focused retest are part of SEC-01; synthetic GPU/native/store PASS does not replace
-real GUI/speech/offline/egress results. No change to the accepted release sequence.
+Current SEC-01 evidence2026-12-01: earlier GUI/retention/self-test issues were corrected;
+owner0.26.4 real local large-v2/close-reopen and0.26.5 native probe pass. Returned0.26.6
+complete synthetic Windows installer self-test is now PASS/exit0, including same-user broker
+and private extraction ACL assertions. True UAC transition is not qualified by that test.
+No repeat self-test, new package/update/model repeat or duplicate unchanged TCP sample needed.
 
-Current SEC-01 follow-up2026-12-01: returned180-second Windows traffic report contains public
-WebView2 HTTPS samples; purpose/exact instance under review, not zero-egress acceptance. Fixing
-save-close recovery after deleted outputs and preparing0.26.5 with browser/process attribution.
-Owner's full disconnected workflow remains deferred while the workstation is in use.
-
-Latest SEC-01 return0.26.5: public HTTPS is CONFIRMED from EwP's actual embedded-browser
-process tree; purpose/payload unknown, F11 OPEN. Same-user self-test fails before authentication
-because its synthetic extraction incorrectly requires admin rights. Correct fixture0.26.6 and
-run only SetupOnly first; no additional install/model/network repeat requested. Offline stays deferred.
+Public HTTPS is CONFIRMED from EwP's actual WebView2 process tree; purpose/payload unknown,
+F11 OPEN. Targeted deleted-output save-close confirmation remains outstanding; full disconnected
+workflow stays deferred. EN v7 DRAFT (local0c1dc8c) records the new result, not final owner approval.
+EN review/remaining risk/remediation decisions precede PL+EN/PL policy; attestations/release
+preparation still waits. Active checkpoint2026-12-01-windows-selftest-pass.md. No push/Actions.
 
 ## Delivered foundation
 

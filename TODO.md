@@ -14,6 +14,16 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Windows installer self-test confirmed — 2026-12-01
+
+- [x] Review returned0.26.6 SetupOnly ZIP: CRC/JSON consistency, PASS/exit0, packet digests,
+      actual PowerShell5.1 parsing and all50 named check groups matching built source.
+      Authenticated same-user worker/private extraction ACL assertions PASS; true UAC not qualified.
+- [x] Archive EN v7 in separate local commit0c1dc8c; preserve first findings, before/after,
+      frozen advisory tables and validation limits. No new build/test/installation needed.
+- [ ] Owner EN review/remaining F11 risk/remediation decision; deleted-output save-close
+      confirmation if not done. Full offline app workflow remains deferred. No blanket acceptance.
+
 ## Attributed WebView2 / broker fixture — 2026-12-01
 
 - [x] Review returned0.26.5: successful update (no setup report), native probe PASS; SetupOnly
@@ -21,11 +31,12 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Attribute public HTTPS to actual EwP WebView2 browser/child;34 rounds/0 query errors.
       Purpose/payload unknown, F11 OPEN; Slack/Office cannot explain away the process evidence.
 - [x] Fix unprivileged broker fixture and improve content-free failure diagnostics; build0.26.6
-      immutable candidate. Cross-build/grammar checks pass; actual corrected Windows test pending.
+      immutable candidate. Cross-build/grammar checks pass; returned Windows0.26.6 self-test now PASS.
 - [x] Research supported browser traffic controls; no global policy/firewall/unsupported flag
       changes. Archived EN v6 (own local commit08ed43d) records actual limits/tradeoffs, not approval.
-- [ ] Owner Windows corrected self-test, deleted-output close confirmation and EN review;
-      disconnected full workflow deferred. No report/policy acceptance inferred.
+- [x] Owner Windows corrected0.26.6 self-test PASS; no repeat needed.
+- [ ] Deleted-output close confirmation and EN review; disconnected workflow deferred.
+      F11/report/policy acceptance not inferred from self-test PASS.
 
 ## Deleted-workspace / observed browser traffic — 2026-12-01
 
@@ -40,7 +51,7 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Add content-free native browser PID/process-tree/birth metadata and split network-query
       no-match from errors for follow-up attribution; no command lines/profile/media collection.
 - [x] Build/test immutable0.26.5 local packet;1328 tests/19 integration/17 packaged browser groups PASS.
-      Corrected WPF fixture actual execution still pending; EN v5 DRAFT separate local commit e652c81.
+      WPF fixture was then pending; corrected0.26.6 now Windows PASS. EN v5 remains archived/e652c81.
 - [x] Receive/review attribution-capable0.26.5 sample; confirms EwP browser/child ownership.
 - [ ] Owner auto-save/close special-case confirmation; full offline deferred and EN report/policy
       acceptance outstanding. Current0.26.5 need not be updated for self-test-only correction.
@@ -63,8 +74,8 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Inspect returned0.26.4 FAIL: `HF gate initially closed`. Test consulted real cached models;
       the production no-download/no-HF gate was correct. Isolate synthetic model availability
       throughout the self-test, explicitly cover missing/cached scenarios and restore fixtures.
-- [ ] Qualify the corrected self-test on Windows in the next requested native build; current
-      source-only test change is not Windows PASS. Do not rebuild immutable0.26.4 in place.
+- [x] Qualify corrected self-test on actual Windows:0.26.6 complete suite PASS, exit0,50 named
+      groups. Old0.26.4/0.26.5 failures retained; no immutable package was rebuilt in place.
 - Reviewed exception for this specific0.26.4 failure: owner may continue with Update, preserving
   the existing install/cache. No uninstall/reinstall/cache clearing required. No claim that all
   later self-test assertions or actual GUI/offline workflow have passed.

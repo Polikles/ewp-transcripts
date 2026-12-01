@@ -1,27 +1,22 @@
-# Testy Windows — EwP 0.26.6: poprawka self-testu instalatora
+# Testy Windows — EwP 0.26.6: self-test potwierdzony
 
-Lokalna, niepodpisana paczka. Bez push/Actions/public release. Nie trzeba teraz aktualizować
-działającego programu0.26.5 ani ponownie pobierać modeli. Następny krok to tylko punkt1.
+Wynik z Windows otrzymano i sprawdzono 2026-12-01: PASS, kod0, zweryfikowane sumy paczki,
+50 opisanych grup zgodnych z kodem buildu. Nie trzeba powtarzać self-testu ani aktualizować
+działającego programu0.26.5. Raport EN v7 pozostaje szkicem do przeglądu, bez push/Actions.
 
-## 1. Powtórz krótki self-test
+## 1. Wykonany self-test — odniesienie do procedury
 
-Rozpakuj cały nowy ZIP do osobnego katalogu; zachowaj SHA256SUMS.txt i podkatalog testy.
-Nie kopiuj pojedynczego skryptu do starszej paczki. W nowym katalogu uruchom:
+Polecenie użyte przez właściciela, zachowane jako dokumentacja wykonanej próby:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Invoke-EwPWindowsChecks.ps1 -SetupOnly
 ```
 
-Nie uruchamiaj go jako administrator. Test ma działać na zwykłych uprawnieniach i nie powinien
-wyświetlać UAC ani instalować/usuwać programu lub modeli. Tymczasowe okna kreatora są normalne.
-Prześlij wynikowy ZIP do incoming/windows-0.26.6 na VM, także przy FAIL. Nowy raport podaje etap
-self-testu; błędy startu brokera zawierają kod zakończenia i ograniczony kod diagnostyczny, bez sekretów.
-Nie odinstalowuj aplikacji ani nie czyść modeli z powodu FAIL.
-
-Przyczyna wcześniejszego błędu: syntetyczny test uruchamiał proces bez UAC, lecz przygotowywał
-katalog z uprawnieniami administratora. Test używa teraz prywatnego katalogu użytkownika i sprawdza
-jego ACL w uwierzytelnionym procesie. Rzeczywista operacja administratora nadal używa chronionego
-katalogu systemowego. Sam PASS tego testu nie potwierdza przejścia przez UAC.
+ZIP wyników trafił do incoming/windows-0.26.6; raport potwierdza pełny self-test natywnego
+kreatora, komunikację uwierzytelnionego procesu i sprawdzenie uprawnień katalogu testowego.
+Test używa syntetycznych scenariuszy i nie instaluje programu ani modeli. Nie potwierdza
+rzeczywistego przejścia przez UAC, pełnej pracy aplikacji offline ani braku ruchu WebView2.
+Brakujące potwierdzenie zapisu przy zamykaniu nie wynika z pustej checklisty — punkt3 poniżej.
 
 ## 2. Czego nie trzeba powtarzać
 
@@ -50,5 +45,5 @@ Nie trzeba instalować0.26.6 do sprawdzenia poprawki obecnej już w0.26.5.
 Wyniki są prywatne. Nie dołączaj nagrań, transkrypcji, sekretów, work-state, profili ani dumpów.
 Jeśli Pulpit jest synchronizowany z OneDrive, dodaj np. -ReportDirectory 'D:\EwP-prywatne-wyniki'.
 Pełna próba po odłączeniu sieci pozostaje NIE WYKONANA/odłożona podczas bieżącej pracy.
-Nie odłączaj komputera potrzebnego do pracy. Raport EN v6 pozostaje szkicem: akceptacja EN
+Nie odłączaj komputera potrzebnego do pracy. Raport EN v7 pozostaje szkicem: akceptacja EN
 poprzedza PL i politykę EN/PL, a dopiero później attestations/przygotowanie publikacji.
