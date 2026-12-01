@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "kind": "isolated diagnostic delivery, not installed-app update",
+  "source_commit": "4d8c004eee971843e6937f7ac4e063f07b2d0e94",
+  "source_clean_at_build": true,
+  "zip": "deliveries/ewp-f11-hardening-probe-v1/EwP-F11-hardening-probe-v1.zip",
+  "bytes": 324080,
+  "sha256": "8eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59",
+  "members": 19,
+  "sdk": "1.0.4370.26",
+  "validation": {
+    "extracted_selftest_UTC": "Probe self-test: PASS. Synthetic PID+event-ID filter, decision and privacy checks only; Windows execution pending.",
+    "extracted_selftest_Europe/Warsaw": "Probe self-test: PASS. Synthetic PID+event-ID filter, decision and privacy checks only; Windows execution pending.",
+    "reject_tamper": "PASS",
+    "reject_missing": "PASS",
+    "reject_duplicate": "PASS",
+    "reject_linked": "PASS",
+    "reject_oversized": "PASS",
+    "reject_unsupported_os": "PASS",
+    "manifest_exact_all_members": "PASS",
+    "zip_crc_19_members_no_raw_profile": "PASS"
+  },
+  "actual_windows_probe": "PENDING",
+  "production_feature_parity": "NOT QUALIFIED",
+  "installed_app_changed": false,
+  "raw_or_browser_profile_included": false,
+  "owner_return": "incoming/f11-hardening-v1, only metadata/failure ZIP",
+  "new_report_created": false,
+  "prior_EN_v11_unchanged": true,
+  "push_actions_or_paid_calls": false
+}

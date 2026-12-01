@@ -61,3 +61,13 @@ push/Actions/publication/vendor message or paid request. Spend USD0.029146123098
 ENv11/c3be29c and145 frozen advisory rows unchanged; next formal EN after meaningful evidence,
 with original findings/remediation/tradeoffs/tests retained. Owner EN acceptance precedes PL/
 EN+PL policy, then attestations/release. W02/W04 complete; full disconnected workflow deferred.
+
+F11 hardening diagnostic v1 delivery READY2026-12-01: clean source4d8c004eee971843e6937f7ac4e063f07b2d0e94.
+ZIP324080B SHA2568eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59,
+19 exact members/CRC/manifest/source match PASS. Actual extracted kit SelfTest PASS in UTC and
+Europe/Warsaw; tamper/missing/duplicate/link/oversize/unsupportedOS fail-closed checks PASS.
+Receipt docs/checkpoints/2026-12-01-f11-hardening-delivery.json. Ordinary SelfTest then automatic
+four-window probe with collector-only same-account UAC; ONLY printed metadata/failure ZIP to
+incoming/f11-hardening-v1. Windows effects/UAC/WPF/filter support remain PENDING, no production
+InPrivate switch or feature-parity claim. Source/method evidence retained content-free privately;
+owned temporary tooling/reference packages removed after validation. Formal ENv11 unchanged.

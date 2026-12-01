@@ -41,7 +41,7 @@ feature priority or an instruction to start every optional item in numeric order
       [checkpoint](docs/checkpoints/2026-12-01-f11-hardening-probe.md). Installed app unchanged.
 - [ ] If evidence supports it, prepare and qualify a persistence-compatible real-app candidate;
       plain InPrivate is not a production fix. No blind default/global policy/firewall changes.
-- [ ] Review remaining native evidence/owner risk decision, then EN acceptance before PL/policy.
+- [ ] Review new hardening Windows evidence/owner risk decision, then EN acceptance before PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 
 ## F11 metadata review — 2026-12-01
