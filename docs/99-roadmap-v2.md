@@ -18,6 +18,11 @@ and installer self-test defects plus unbounded retained environments/overcounted
 local0.26.4 and focused retest are part of SEC-01; synthetic GPU/native/store PASS does not replace
 real GUI/speech/offline/egress results. No change to the accepted release sequence.
 
+Current SEC-01 follow-up2026-12-01: returned180-second Windows traffic report contains public
+WebView2 HTTPS samples; purpose/exact instance under review, not zero-egress acceptance. Fixing
+save-close recovery after deleted outputs and preparing0.26.5 with browser/process attribution.
+Owner's full disconnected workflow remains deferred while the workstation is in use.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library

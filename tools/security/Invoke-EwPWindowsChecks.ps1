@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory=$true,ParameterSetName='Installed')][string]$InstallRoot,
     [Parameter(Mandatory=$true,ParameterSetName='SetupOnly')][switch]$SetupOnly,
-    [string]$ReportDirectory = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'EwP-Windows-tests-0.26.4'),
+    [string]$ReportDirectory = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'EwP-Windows-tests-0.26.5'),
     [ValidateRange(0,1800)][int]$ObserveSeconds = 0,
     [switch]$TestLocalWorkflow,
     [switch]$TestCredentialStore
@@ -16,7 +16,7 @@ $reportRoot=(Resolve-Path -LiteralPath $ReportDirectory).Path
 $template=Join-Path $PSScriptRoot 'WYNIKI-RECZNE.txt'
 $manual=Join-Path $reportRoot 'WYNIKI-RECZNE.txt'
 if (!(Test-Path -LiteralPath $manual) -and (Test-Path -LiteralPath $template)) {Copy-Item -LiteralPath $template -Destination $manual}
-$summary=@{version='0.26.4';recordedUtc=(Get-Date).ToUniversalTime().ToString('o');privateReports=$true;changesWindowsSettings=$false;paidCalls=$false}
+$summary=@{version='0.26.5';recordedUtc=(Get-Date).ToUniversalTime().ToString('o');privateReports=$true;changesWindowsSettings=$false;paidCalls=$false}
 $failed=$false
 try {
     $packetRoot=Split-Path -Parent $PSScriptRoot
@@ -44,7 +44,7 @@ try {
     $summary.windowsVersion=[Environment]::OSVersion.Version.ToString()
     $summary.graphics=@(Get-CimInstance Win32_VideoController -Property Name,DriverVersion | ForEach-Object {@{name=$_.Name;driverVersion=$_.DriverVersion}})
     if ($SetupOnly) {
-        $installer=Join-Path (Split-Path -Parent $PSScriptRoot) 'EwP-Setup-0.26.4.exe'
+        $installer=Join-Path (Split-Path -Parent $PSScriptRoot) 'EwP-Setup-0.26.5.exe'
         if (!(Test-Path -LiteralPath $installer -PathType Leaf)) {throw 'Extract the complete test package before this check.'}
         $report=Join-Path $reportRoot ('EwP-setup-selftest-'+$stamp+'.json')
         $start=[Diagnostics.ProcessStartInfo]::new()
@@ -92,7 +92,7 @@ try {
         foreach ($name in $environment.Keys) {$previous[$name]=[Environment]::GetEnvironmentVariable($name,'Process');[Environment]::SetEnvironmentVariable($name,$environment[$name],'Process')}
         try {
             $report=Join-Path $reportRoot ('EwP-native-check-'+$stamp+'.json')
-            $probeArgs=@('-I',(Join-Path $PSScriptRoot 'windows_probe.py'),'--root',$root,'--report',$report,'--expected-version','0.26.4')
+            $probeArgs=@('-I',(Join-Path $PSScriptRoot 'windows_probe.py'),'--root',$root,'--report',$report,'--expected-version','0.26.5')
             if ($TestLocalWorkflow) {$probeArgs+='--test-local-workflow'}
             Write-Host 'Collecting candidate/native metadata and checking synthetic local media.'
             & $python @probeArgs
@@ -118,7 +118,7 @@ try {
         !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
         ($_.Name -match '^EwP-(native-check|privacy-check|setup-selftest|test-run)-[0-9-]+\.json$' -or $_.Name -eq 'WYNIKI-RECZNE.txt')
     })
-    $archive=Join-Path (Split-Path -Parent $reportRoot) ('EwP-Windows-results-0.26.4-'+$stamp+'.zip')
+    $archive=Join-Path (Split-Path -Parent $reportRoot) ('EwP-Windows-results-0.26.5-'+$stamp+'.zip')
     Compress-Archive -LiteralPath $files.FullName -DestinationPath $archive
     Write-Host ('Overall result: '+$summary.result)
     Write-Host ('Private results: '+$archive)

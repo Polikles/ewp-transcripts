@@ -2,7 +2,7 @@
 
 let automaticRecoveryReady = false;
 let automaticRecoveryTimer = null;
-let automaticRecoveryDatecode = new Date().toISOString().slice(0, 19).replaceAll(":", "-");
+let automaticRecoveryDatecode = new Date().toISOString().slice(0, 23).replaceAll(":", "-");
 function defaultWorkspaceName() {
   return `${document.documentElement.lang === "pl" ? "zadanie" : "task"} ${automaticRecoveryDatecode}`;
 }
@@ -37,7 +37,18 @@ async function initializeAutomaticRecovery() {
     const key = workspaceKey(reference.workspace_id, reference.storage_directory);
     const option = choices.find(item => item.value === key);
     if (!option || option.dataset.available !== "true") {
-      workspaceAutosaveStatus.textContent = "The last work state is unavailable. Its recovery file was preserved; restore missing paths or load another workspace.";
+      // Deleting outputs must not permanently disable autosave or native save-close.
+      // Only a confirmed missing file may reuse its identity. An existing unavailable
+      // or damaged checkpoint stays intact while current work gets a new identity.
+      const missing = payload.reference_file_exists === false;
+      activeWorkspaceId = missing ? reference.workspace_id : "";
+      activeWorkspaceStorageDirectory = reference.storage_directory || workspaceStorageDirectory();
+      automaticRecoveryReady = true;
+      workspaceAutosave.checked = true;
+      workspaceAutosave.disabled = false;
+      if (await saveAutomaticWorkspace(true)) workspaceAutosaveStatus.textContent = missing
+        ? "The previous saved-work file was missing. Current work was saved automatically."
+        : "Previous work could not be restored. Its saved file was preserved; current work was saved as a new workspace.";
       return;
     }
     workspaceList.value = key;
@@ -67,13 +78,21 @@ async function saveAutomaticWorkspace(force = false, closing = false) {
     const storage = activeWorkspaceStorageDirectory || workspaceStorageDirectory();
     const name = workspaceName.value.trim() || defaultWorkspaceName();
     const media = collectPendingGuiMedia();
+    const fields = collectWorkspaceFields();
     const payload = await workspacePost("/api/v1/workspaces/save", {
       workspace_id:activeWorkspaceId, name, current_step:lastWorkspaceStep,
-      fields:collectWorkspaceFields(), pending_media:media, autosave:autosaveEnabled,
+      fields, pending_media:media, autosave:autosaveEnabled,
     }, {feedback:false, storageDirectory:storage});
     const saved = payload.workspace;
     const unchanged = fingerprint === workspaceFingerprint();
     adoptSavedGuiMedia(saved.pending_media || [], media);
+    // Match explicit Save when deleted outputs made old file references unavailable.
+    // Never clear a value the user changed while this request was in flight.
+    for (const [id, value] of Object.entries(saved.fields)) {
+      const element = document.getElementById(id);
+      if (value === "" && element && element.type !== "checkbox" && element.value === fields[id])
+        element.value = "";
+    }
     if (unchanged) displayWorkspaceName(saved.name);
     activateWorkspace(saved, storage);
     lastWorkspaceFingerprint = unchanged ? workspaceFingerprint() : fingerprint;

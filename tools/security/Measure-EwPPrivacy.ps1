@@ -31,9 +31,15 @@ foreach ($item in $locations) {
 }
 $connections = [Collections.Generic.List[object]]::new()
 $ownedBirth = @{}
+$processEvidence = @{}
 $tcpQueryIssues = 0
+$tcpNoMatches = 0
+$tcpErrors = 0
+$tcpQueries = 0
+$sampleRounds = 0
 $clock = [Diagnostics.Stopwatch]::StartNew()
 while ($ObserveSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -lt $ObserveSeconds) {
+    $sampleRounds++
     # Follow owned descendants too: the Evergreen WebView executable lives outside InstallRoot.
     # Retrieve only attribution metadata, never command lines or environment/credential contents.
     $all = @(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,ExecutablePath,Name,CreationDate)
@@ -57,9 +63,21 @@ while ($ObserveSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -lt $ObserveSecond
     } while ($changed)
     foreach ($process in $selected.Values) {
         $ownedBirth[[int]$process.ProcessId] = [string]$process.CreationDate
+        $identityKey=[string]$process.ProcessId+'|'+[string]$process.CreationDate
+        if (!$processEvidence.ContainsKey($identityKey)) {
+            $birth=if($process.CreationDate){$process.CreationDate.ToUniversalTime().ToString('o')}else{$null}
+            $processEvidence[$identityKey]=@{pid=$process.ProcessId;process=$process.Name;createdUtc=$birth;
+                parentPid=if($selected.ContainsKey([int]$process.ParentProcessId)){$process.ParentProcessId}else{$null};
+                insideInstallRoot=[bool]($process.ExecutablePath -and $process.ExecutablePath.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase))}
+        }
         $tcpIssues = @()
+        $tcpQueries++
         $sample = @(Get-NetTCPConnection -OwningProcess $process.ProcessId -ErrorAction SilentlyContinue -ErrorVariable tcpIssues)
         $tcpQueryIssues += @($tcpIssues).Count
+        foreach ($issue in $tcpIssues) {
+            if ($issue.CategoryInfo.Category -eq [System.Management.Automation.ErrorCategory]::ObjectNotFound) {$tcpNoMatches++}
+            else {$tcpErrors++}
+        }
         foreach ($connection in $sample) {
             if ($connection.State -in @('Listen','Bound')) {continue}
             $connections.Add(@{time=(Get-Date).ToUniversalTime().ToString('o');pid=$process.ProcessId;
@@ -69,6 +87,7 @@ while ($ObserveSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -lt $ObserveSecond
     }
     Start-Sleep -Milliseconds 250
 }
+$clock.Stop()
 $credential = @{requested=[bool]$TestCredentialStore;tested=$false}
 if ($TestCredentialStore) {
     # Uses the active managed app interpreter. Resolving owner metadata is local only.
@@ -95,6 +114,9 @@ finally:
 $report = @{schema='ewp-private-workstation-check-v1';createdAt=(Get-Date).ToUniversalTime().ToString('o');
     checks=$checks.ToArray();credentialStore=$credential;observedSeconds=$ObserveSeconds;
     processesSeen=$ownedBirth.Count;tcpQueriesWithNoMatchOrError=$tcpQueryIssues;
+    processes=@($processEvidence.Values);sampleRounds=$sampleRounds;tcpQueries=$tcpQueries;
+    tcpQueriesWithoutConnections=$tcpNoMatches;tcpQueryErrors=$tcpErrors;
+    elapsedObservationSeconds=[Math]::Round($clock.Elapsed.TotalSeconds,2);
     connections=$connections.ToArray();limitations=@('TCP sampling can miss short connections and UDP.',
     'No packet payloads, real keys, file contents, SIDs, user names or command lines collected.',
     'No firewall, ACL, real provider credential or installer configuration changed.',

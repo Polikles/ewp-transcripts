@@ -272,3 +272,13 @@ ObserveSeconds180 during short local transcription, keep internet on; agent inte
 addresses. Full disconnected workflow NOT PERFORMED/deferred due ongoing workstation use, not
 passed/cancelled. Requested redundant UI clause removed EN/PL in Unreleased; no native rebuild.
 Preserve0.26.4 packets/V1–V4; no final-policy/report acceptance or push/Actions/attestations inferred.
+
+Latest2026-12-01: returned180s/15-process observation has2 public HTTPS endpoints attributed to
+WebView2, registered to MSFT. Purpose/payload/exact instance unknown; owner cannot recall other
+apps/links. Python/native host loopback only in samples; no zero-egress conclusion. Reproduced
+auto-recovery disabled after deleted saved JSON;0.26.5 fixes recreate missing file or save new
+identity while preserving existing bad/unavailable records. Seven Chromium regressions PASS.
+New private browser/host PID and process ancestry/query-coverage metadata for follow-up; no command
+lines/keys/media. Active checkpoint2026-12-01-save-close-network.md. Build local immutable0.26.5,
+then owner save-close/network attribution retest. Offline full run still deferred. NO PUSH/Actions;
+EN approval before PL/policy and attestations. No separate ML gate or new hardware campaign.

@@ -33,6 +33,15 @@ do stanu oczekującego i wymagają jawnego uruchomienia. Zamknięcie karty nadal
 włączony; po zakończeniu pracy zatrzymaj go przez Ctrl+C. Zarządzana instalacja Windows ma własne okno: zamknięcie zapisuje stan i szkice oraz zatrzymuje
 własny serwer. Aktywna praca pozwala wybrać czekanie lub zatrzymanie; błąd zapisu pozostawia okno otwarte.
 
+
+Jeśli w wybranym folderze brakuje pliku stanu pracy, automatyczne odzyskiwanie tworzy zapis
+bieżącej pracy, także przy zamykaniu natywnego okna. Nie trzeba wcześniej klikać ręcznego zapisu.
+Istniejący uszkodzony lub niedostępny zapis pozostaje nietknięty, a bieżąca praca dostaje osobny
+identyfikator. Nie odtwarza to skasowanych nagrań ani wyników. Autozapis pomija nieaktualne odwołania
+odrzucone przez backend, ale nie czyści pola zmienionego w czasie żądania zapisu. Błędy uprawnień,
+niedozwolonych ścieżek i zapisu nadal pozostawiają okno otwarte. Domyślne datecode zadania zawiera
+milisekundy, aby odróżniać szybkie ponowne uruchomienia.
+
 ## 3. Wczytaj zapisaną pracę
 
 Wybierz obszar z listy i wczytaj stan albo otwórz jego plik manifestu. Okno postępu pokazuje liczbę wczytanych i wszystkich zadań podczas sprawdzania ścieżek, źródeł i edytorów. Poczekaj do końca. Przywracane są zadania ukończone, nieudane i anulowane oraz oczekujące z indywidualnymi opcjami. Przerwane przetwarzanie nigdy nie wznawia się samo. Ponowienie jest jawne i rozpoczyna pracę od początku.

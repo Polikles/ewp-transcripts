@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-01",
+  "owner_candidate": "0.26.4",
+  "replacement": "0.26.5",
+  "incoming": {
+    "EwP-Windows-results-0.26.4-20261201-095430-445.zip": {
+      "bytes": 1884,
+      "sha256": "8b5ae78b22ebe714f963c697f18047e358ec26c92a213652c17af0cab0c99fb4"
+    },
+    "EwP-Windows-results-0.26.4-20261201-102252-082.zip": {
+      "bytes": 5375,
+      "sha256": "77862dac7ab9802cb709fb1b01fcc66e4236fe5c659da04608975343af3f954b"
+    },
+    "EwP-native-check-20261201-102252-082.json": {
+      "bytes": 3048,
+      "sha256": "80aff9db44dc966cfabd7a4caf0c50a15d6fc6bd4f994d914727b905df20f823"
+    },
+    "EwP-privacy-check-20261201-102253-257.json": {
+      "bytes": 57196,
+      "sha256": "9507683cea428b4bb94aa60cb9106f8c96664e71bc5fca8bf2eeb975c914aab6"
+    },
+    "EwP-setup-report-20261201-100536-580-+0100.txt": {
+      "bytes": 13519,
+      "sha256": "903ec7610473b300b27ae436f52d135113065566b8ea703a418bc12360579c83"
+    },
+    "EwP-setup-selftest-20261201-095430-445.json": {
+      "bytes": 347,
+      "sha256": "4995bd93a0762ea44c61ee6ec4a523373440887fca237fb22bf8b1297f354fd6"
+    },
+    "EwP-test-run-20261201-095430-445.json": {
+      "bytes": 1151,
+      "sha256": "10cd184156a53c44d3ddbec9517ea3f2f4e3c05218823bb79c928899b190fc2c"
+    },
+    "EwP-test-run-20261201-102252-082.json": {
+      "bytes": 3622,
+      "sha256": "8effb12705d5009df7aa05ce14ab282c05784065842df31d73676c78d6379924"
+    }
+  },
+  "tcp_sample": {
+    "requested_seconds": 180,
+    "processes_seen": 15,
+    "rows": 140,
+    "loopback_rows": 53,
+    "public_rows": 87,
+    "unique_public_endpoints": 2,
+    "public_process_name": "msedgewebview2.exe",
+    "public_endpoint_registration": "ARIN MSFT for both destinations; exact addresses stay in private evidence",
+    "python_and_native_host": "only loopback addresses among sampled rows",
+    "combined_no_match_or_error_counter": 304,
+    "old_report_has_process_ancestry_or_actual_browser_pid": false,
+    "payload_purpose_and_exact_instance": "UNKNOWN; no packet payloads captured",
+    "owner_other_apps_answer": "No / cannot remember; do not infer other-app responsibility"
+  },
+  "workflow_reproduction_before": {
+    "ready": false,
+    "autosaveDisabled": true,
+    "status": "The last work state is unavailable. Its recovery file was preserved; restore missing paths or load another workspace.",
+    "page_errors": []
+  },
+  "browser_regressions_after": {
+    "result": "PASS",
+    "cases": [
+      "deleted-file-live: automatic durable close; no manual Save",
+      "empty-output-live: automatic durable close; no manual Save",
+      "empty-output-restart: automatic durable close; no manual Save",
+      "custom-folder-restart: automatic durable close; no manual Save",
+      "unavailable-record: automatic durable close; no manual Save",
+      "damaged-record: automatic durable close; no manual Save",
+      "save error still refuses close"
+    ],
+    "page_errors": [],
+    "external_requests": [],
+    "provider_calls": 0,
+    "private_media_used": false,
+    "actual_Windows_WPF_execution": false
+  },
+  "general_browser_after": {
+    "result": "PASS",
+    "cases": [
+      "full served script initializes navigation/version/autorecovery",
+      "en/light: workflow sections and sidebar",
+      "en/dark: workflow sections and sidebar",
+      "pl/light: workflow sections and sidebar",
+      "pl/dark: workflow sections and sidebar",
+      "correction: explicit route binding/model invalidation/provider visibility",
+      "translation: explicit route binding/model invalidation/provider visibility",
+      "F03: hostile candidate basename remains literal text",
+      "native JS bridge: save-before-close ready/clean",
+      "reload restores workspace without starting queue"
+    ],
+    "page_errors": [],
+    "external_browser_requests": [],
+    "provider_requests": "synthetic only",
+    "windows_native_execution": false,
+    "chromium": "159.0.8154.6"
+  },
+  "parser": "PowerShell7.6.10 grammar PASS for2 changed wrapper/sampler scripts; Windows5.1 execution pending",
+  "integration": {
+    "passed": 19,
+    "deselected": 4
+  },
+  "offline_full_workflow": "NOT PERFORMED; owner deferred while workstation connectivity needed",
+  "actions": false,
+  "push": false,
+  "paid_calls": 0,
+  "private_audio_or_actual_api_keys_accessed": false,
+  "new_native_Windows_execution": false,
+  "quality_gate": {
+    "passed": 1328,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff": "PASS",
+    "format": "PASS",
+    "mypy_source_files": 127
+  }
+}

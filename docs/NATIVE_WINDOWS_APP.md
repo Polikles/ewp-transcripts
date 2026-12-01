@@ -147,3 +147,8 @@ The app does not change global OS policy, firewalls, SmartScreen or Evergreen se
 Page-resource filtering is not a firewall for native browser/update services. The private Windows
 test sampler now follows owned child processes outside the installation directory and still has
 sampling/UDP/service limitations. See the archived native inventory and prepared Windows test guide.
+
+The0.26.5 private native status also records the owning host PID and WebView2 BrowserProcessId,
+so a sampled process tree can be correlated with the actual embedded browser. This is diagnostic
+attribution metadata, not network filtering or evidence of packet contents. WebView2-originated
+HTTPS was observed on the owner's0.26.4 machine; purpose/instance attribution remains under review.

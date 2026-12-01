@@ -74,3 +74,45 @@ def test_unavailable_recovery_is_not_overwritten_with_empty_work(tmp_path):
 def test_managed_workspace_directory_uses_launch_selected_state(tmp_path, monkeypatch):
     monkeypatch.setenv("EWP_GUI_STATE_DIR", str(tmp_path / "work-state"))
     assert default_workspace_directory() == tmp_path / "work-state/gui-workspaces"
+
+
+@pytest.mark.parametrize("state", ["deleted", "damaged", "unavailable"])
+def test_recovery_distinguishes_deleted_file_from_existing_unrestorable_work(tmp_path, state):
+    recovery = GuiStartupRecovery(tmp_path / "startup.json")
+    controller = GuiWorkspaceController(
+        state_directory=tmp_path / "output",
+        resolve_path=GuiWorkflowController().resolve_allowed_path,
+    )
+    assert recovery.reference_file_exists(lambda _: controller) is None
+    source = tmp_path / "source.wav"
+    source.write_bytes(b"synthetic")
+    saved = controller.save(name="Keep me", current_step="", fields={"input-path": str(source)})
+    recovery.remember(saved.workspace_id, str(controller.state_directory))
+    path = controller.document_path(saved.workspace_id)
+    if state == "deleted":
+        path.unlink()
+    elif state == "damaged":
+        path.write_text("damaged checkpoint; preserve bytes")
+    else:
+        source.unlink()
+    original = path.read_bytes() if path.exists() else None
+    assert recovery.reference_file_exists(lambda _: controller) is (state != "deleted")
+    assert (path.read_bytes() if path.exists() else None) == original
+
+
+def test_recovery_presence_check_rejects_linked_workspace(tmp_path):
+    recovery = GuiStartupRecovery(tmp_path / "startup.json")
+    controller = GuiWorkspaceController(
+        state_directory=tmp_path / "state",
+        resolve_path=GuiWorkflowController().resolve_allowed_path,
+    )
+    saved = controller.save(name="Saved", current_step="", fields={})
+    recovery.remember(saved.workspace_id, "")
+    path = controller.document_path(saved.workspace_id)
+    path.unlink()
+    other = tmp_path / "other.json"
+    other.write_text("do not follow")
+    path.symlink_to(other)
+    with pytest.raises(ValueError, match="symbolic link"):
+        recovery.reference_file_exists(lambda _: controller)
+    assert other.read_text() == "do not follow"

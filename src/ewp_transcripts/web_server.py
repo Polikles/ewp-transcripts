@@ -1394,6 +1394,9 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         recovery_api.armed = document["enabled"] is True
                     payload: dict[str, object] = {
                         "reference": recovery_api.reference(),
+                        "reference_file_exists": recovery_api.reference_file_exists(
+                            self.server.workspace_controller
+                        ),
                         "default_directory": str(self.server.gui_workspaces.state_directory),
                     }
                 elif path == "/api/v1/workspaces/locations":

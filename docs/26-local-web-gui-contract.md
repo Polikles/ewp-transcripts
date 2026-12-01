@@ -736,3 +736,14 @@ diagnostics and quick guides. Preserve its hidden originals and protected placeh
 Owner edits may change either language; applying/committing the approved catalog precedes the
 English documentation review, full Polish user documentation and a NEW updated artist package.
 The original artist archive stays unchanged. No full-documentation rewrite occurs before approval.
+
+
+### Missing recovery files (internal0.26.5)
+
+`POST /api/v1/workspaces/recovery` adds `reference_file_exists` (boolean, or null without a
+reference). It checks the referenced catalog through the normal path/link boundary; an absent
+list option alone cannot authorize overwriting an existing damaged/unavailable/older record.
+Missing checkpoint files are recreated automatically. Existing unavailable files are preserved
+and current work is saved under a new identity; current fields/queue do not auto-start processing.
+Native save-before-close forces a durable checkpoint even if a previous file was externally
+removed. Actual write/permission/path failures still prevent successful close.

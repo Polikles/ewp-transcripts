@@ -1,6 +1,15 @@
-# Current status — Windows0.26.4 works, traffic evidence pending, 2026-12-01
+# Current status — deleted-workspace fix and WebView2 attribution0.26.5, 2026-12-01
 
-Active checkpoint: docs/checkpoints/2026-12-01-windows-workflow-confirmation.md.
+Active checkpoint: docs/checkpoints/2026-12-01-save-close-network.md + evidence JSON.
+Returned180s/15-process sample: Python/native host loopback only among samples; WebView2 public
+HTTPS2 endpoints/MSFT registration. Purpose/payload/exact instance UNKNOWN; old304 query-issue
+counter combines no-match/read failure. Owner cannot recall other WebView2 apps/links. No zero-egress claim.
+Reproduced deleted checkpoint after restart leaving auto-recovery disabled; fixed automatic
+missing-file recreation and separate save preserving existing bad/unavailable records. Seven
+Chromium cases PASS; general10 groups PASS. Add private host/browser PID/process ancestry/query
+coverage, without command lines/profile/media. Preparing local0.26.5 candidate, not native-qualified.
+Full disconnected workflow still deferred; no final report/policy acceptance/push/Actions.
+Previous checkpoint: docs/checkpoints/2026-12-01-windows-workflow-confirmation.md.
 Owner confirms update0.26.4, disabled telemetry/embedded-browser controls, actual local large-v2
 transcription and close/reopen PASS. Latest install report confirms language preparation and
 synthetic ASR/PL+EN alignment/diarization diagnostics. No repeated install/heavy model tests needed.

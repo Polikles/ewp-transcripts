@@ -14,6 +14,22 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Deleted-workspace / observed browser traffic — 2026-12-01
+
+- [x] Review180s/15-process observation; Python/native host loopback only in samples, WebView2
+      public HTTPS at two Microsoft-registered destinations. Purpose/payload/exact instance unknown;
+      owner cannot confirm whether Outlook/Teams/external links were in use. No zero-egress claim.
+- [x] Reproduce deleted checkpoint after restart: recoveryReady false/autosave disabled despite
+      usable GUI. Fix automatic missing-file recovery and separate new save for existing bad records;
+      retain path/link and actual save-error boundaries. Seven real Chromium scenarios pass.
+- [x] Add explicit presence-check safety regressions, stale-field normalization and millisecond
+      automatic names. Preserve old damaged/unavailable bytes and refuse close on real save failure.
+- [x] Add content-free native browser PID/process-tree/birth metadata and split network-query
+      no-match from errors for follow-up attribution; no command lines/profile/media collection.
+- [ ] Build/test immutable0.26.5 local packet; corrected WPF fixture actual execution still pending.
+- [ ] Owner Windows auto-save/close retest and attribution-capable network sample after update.
+      Full offline disconnect remains deferred; EN report/policy acceptance remains outstanding.
+
 ## Confirmed workflow / remaining evidence — 2026-12-01
 
 - [x] Review latest installation report: update0.26.4, language preparation and sequential

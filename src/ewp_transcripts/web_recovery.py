@@ -45,6 +45,22 @@ class GuiStartupRecovery:
             self.armed = enabled
             self.queue_signature = ""
 
+    def reference_file_exists(
+        self, controller: Callable[[str], GuiWorkspaceController]
+    ) -> bool | None:
+        """Distinguish a deleted checkpoint from an existing but unrestorable one.
+
+        Listing can omit an existing record (invalid contents, unavailable sources
+        or catalog limits). That must never grant permission to overwrite it.
+        The supplied controller still enforces the normal path/link boundaries.
+        """
+        with self.lock:
+            reference = self.reference()
+            if reference is None:
+                return None
+            catalog = controller(reference["storage_directory"])
+            return catalog.document_path(reference["workspace_id"]).is_file()
+
     def forget(self) -> None:
         with self.lock:
             self.armed = False

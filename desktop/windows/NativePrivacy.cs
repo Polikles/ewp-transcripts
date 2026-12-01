@@ -15,6 +15,8 @@ sealed partial class DesktopWindow
                 recorded_utc = DateTimeOffset.UtcNow,
                 application_version = typeof(DesktopWindow).Assembly.GetName().Version?.ToString(3),
                 runtime_version = view.CoreWebView2.Environment.BrowserVersionString,
+                host_process_id = Environment.ProcessId,
+                browser_process_id = view.CoreWebView2.BrowserProcessId,
                 crash_upload_disabled = browserPrivacy.IsCustomCrashReportingEnabled,
                 reputation_requests_disabled = !view.CoreWebView2.Settings.IsReputationCheckingRequired,
                 settings_repaired = repaired,

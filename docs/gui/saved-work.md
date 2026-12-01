@@ -33,6 +33,15 @@ as staged jobs and requires a new explicit start. Closing a browser tab still le
 server running; stop it with Ctrl+C after work finishes. Managed Windows uses the delivered native window: closing flushes saved work/review drafts and
 stops its owned backend; active work offers wait/stop. A save failure keeps the window open.
 
+
+When the selected folder no longer contains its saved-work file, automatic recovery creates a
+checkpoint of current work, including during native close; manual Save is not required first.
+An existing damaged/unavailable checkpoint is preserved and current work gets a separate identity.
+Deleted recordings/results cannot be reconstructed by this step. Automatic saving drops stale file
+references the backend could not retain, without clearing a value edited during that save request.
+Actual permission/unsafe-path/save errors still keep the native window open. Default task datecodes
+include milliseconds to distinguish rapid restarts.
+
 ## 3. Load saved work
 
 Select a listed workspace and Load selected work state, or open its manifest file. The progress overlay reports loaded/total jobs while checking paths, sources and editors. Wait for completion. Completed, failed and cancelled jobs are restored, along with staged jobs and their per-file options. Interrupted work is never silently resumed. Retry is explicit and starts from the beginning.

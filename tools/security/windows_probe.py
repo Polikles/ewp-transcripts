@@ -192,6 +192,8 @@ def collect(root: Path, *, test_workflow: bool, expected: str) -> dict:
             "recorded_utc",
             "application_version",
             "runtime_version",
+            "host_process_id",
+            "browser_process_id",
             "crash_upload_disabled",
             "reputation_requests_disabled",
             "settings_repaired",

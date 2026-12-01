@@ -4,6 +4,21 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.5 — 2026-12-01 (saved-work recovery and network attribution candidate)
+
+- Automatically recreate a deleted saved-work checkpoint in the selected output/save folder,
+  including after restart, instead of leaving recovery/autosave disabled and refusing normal close.
+  Preserve existing unavailable/damaged checkpoints and save current work separately. A backend
+  presence check distinguishes a deleted file from a record omitted from the visible catalog.
+- Apply backend omission of stale file fields during autosave without overwriting newer user edits;
+  use millisecond default task datecodes to avoid collisions between rapid recovery restarts.
+- Record native host/browser PIDs and content-free sampled process ancestry/birth metadata so the
+  next private TCP observation can distinguish the embedded browser. Separate no-connection query
+  results from read errors and record sample coverage. No command lines or media are collected.
+- Review returned0.26.4 observation:180 seconds/15 processes; public HTTPS endpoints were sampled
+  for WebView2, not Python/native host. Microsoft registry ownership does not establish traffic
+  purpose, payload or exact instance; no zero-egress conclusion or blanket privacy acceptance.
+
 - Shorten the EN/PL telemetry check message by removing the redundant final Windows-diagnostics
   clause; keep the OS-control notice and documented security boundaries. Clarify which Windows
   checks are automatic and how to observe local-transcription traffic without disconnecting the PC.
