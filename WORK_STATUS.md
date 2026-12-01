@@ -1,3 +1,15 @@
+# Current delivery — F11 trace kit v1 READY, 2026-12-01
+
+F11 diagnostic kit v1 READY: deliveries/ewp-f11-diagnostics-v1/EwP-F11-diagnostics-v1.zip
+28861B SHA256dd37a70dc004fb1a5907ca8b5844684335026574b70d0f7951b371a6813d2e46;source859ef40,8 verified members.
+No app installer rebuild/update. Owner first Windows idle trace for existing0.26.5/0.26.6;
+ONLY metadataZIP to incoming/f11-v1, raw stays local. No payload export/CA/TLS bypass/
+global policy or forced close; socket actualOwnerPid agreement added. W04 confirmed COMPLETE,
+W02 complete PASS; don't repeat. F11 purpose/content still unknown, no new formal report
+until trace results. Docs-only final bookkeeping; no push/Actions/PL/policy/attestations.
+
+Earlier status below is historical.
+
 # Current — W04 confirmed; F11 diagnostic kit, 2026-12-01
 
 Owner confirmation2026-12-01: W04 automatic save-close after clearing outputs WORKS after

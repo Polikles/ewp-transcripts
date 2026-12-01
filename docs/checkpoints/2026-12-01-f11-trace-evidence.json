@@ -36,5 +36,32 @@
   "actions": false,
   "paid_provider_calls": 0,
   "socket_metadata_addition": "Actual OwningProcess and ownerMatchesQuery added, no inference from query filter alone",
-  "prior_reports_and_product_source_unchanged": true
+  "prior_reports_and_product_source_unchanged": true,
+  "delivery": {
+    "packet": "/home/linuch/project-ewp/deliveries/ewp-f11-diagnostics-v1/EwP-F11-diagnostics-v1.zip",
+    "bytes": 28861,
+    "sha256": "dd37a70dc004fb1a5907ca8b5844684335026574b70d0f7951b371a6813d2e46",
+    "members": 8,
+    "CRC_SHA_all_members": "PASS",
+    "info": {
+      "kit_version": 1,
+      "source_commit": "859ef40cd2e07afdbb56df42a10b43c1b3bd3911",
+      "source_clean": true,
+      "supported_installed_versions": [
+        "0.26.5",
+        "0.26.6"
+      ],
+      "installed_app_or_installer_rebuild": false,
+      "first_actual_Windows_capture": "PENDING",
+      "raw_netlog_in_results_zip": false,
+      "requested_capture": "Default NetLog startup/idle/normal close; no transcription",
+      "privacy_tests_passed": 16,
+      "full_gate_passed": 1344,
+      "parser_and_raw_exclusion": "PASS on Linux PowerShell7.6.10, not Windows execution",
+      "actual_socket_owner_fields_added": true,
+      "push": false,
+      "actions": false,
+      "paid_provider_calls": 0
+    }
+  }
 }

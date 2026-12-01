@@ -332,3 +332,11 @@ Local1344PASS/20skips/2warnings,16new privacy tests, actual PS7.6.10 parser/pack
 exclusion PASS on Linux, not Windows trace qualification. F11 remains OPEN/unknown purpose;
 full disconnected app still deferred. No new formal report until returned trace; V1–V7 immutable.
 EN acceptance → PL+EN/PL policy → attestations/release. NO PUSH/Actions now.
+
+F11 diagnostic kit v1 READY: deliveries/ewp-f11-diagnostics-v1/EwP-F11-diagnostics-v1.zip
+28861B SHA256dd37a70dc004fb1a5907ca8b5844684335026574b70d0f7951b371a6813d2e46;source859ef40,8 verified members.
+No app installer rebuild/update. Owner first Windows idle trace for existing0.26.5/0.26.6;
+ONLY metadataZIP to incoming/f11-v1, raw stays local. No payload export/CA/TLS bypass/
+global policy or forced close; socket actualOwnerPid agreement added. W04 confirmed COMPLETE,
+W02 complete PASS; don't repeat. F11 purpose/content still unknown, no new formal report
+until trace results. Docs-only final bookkeeping; no push/Actions/PL/policy/attestations.
