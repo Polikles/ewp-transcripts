@@ -1,5 +1,10 @@
 # Current — F11 native connection identified; private ETL needed, 2026-12-01
 
+EN v10 DRAFT archived alone in local commitf42bb75; V1–V9 and frozen145 advisory rows unchanged.
+Native success path reviewed, WinINet/Substrate host identified; F11 OPEN for exact route/status/
+header content/caller. Await ONLY existing PRIVATE-native.etl from SAME20261201-204703-513 run,
+private incoming/f11-native-v1; not yet received/read. No new test/build/push/Actions/PL/policy.
+
 F11 native metadata returned/reviewed2026-12-01. Active checkpoint
  docs/checkpoints/2026-12-01-f11-native-review.md + aggregate evidence.
 ZIP7908B SHA256b281ecc9b2221f9aad6a591270d33312568a6653818622d9dd0f508092e0dc01,

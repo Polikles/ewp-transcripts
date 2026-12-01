@@ -254,3 +254,8 @@ cookies/body/loopback paths/commands). ETL NOT YET RECEIVED/READ. No new capture
 ENv10 next ownLOCALcommit; priorV1–V9/145frozenadvisories/binaries unchanged. F11 partially
 attributed, OPEN; no mitigation/acceptance inferred. W02/W04 complete, offline deferred.
 Final ENapproval→PL+EN/PLpolicy→attestations/release. NO PUSH/Actions/paidcalls; spend unchanged.
+
+EN v10 DRAFT archived alone in local commitf42bb75; V1–V9 and frozen145 advisory rows unchanged.
+Native success path reviewed, WinINet/Substrate host identified; F11 OPEN for exact route/status/
+header content/caller. Await ONLY existing PRIVATE-native.etl from SAME20261201-204703-513 run,
+private incoming/f11-native-v1; not yet received/read. No new test/build/push/Actions/PL/policy.

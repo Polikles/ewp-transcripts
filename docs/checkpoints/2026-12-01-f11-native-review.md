@@ -80,3 +80,8 @@ partly attributed to native WinINet/Substrate, still OPEN for exact purpose/cont
 W02/W04 remain COMPLETE; full disconnected app remains deferred. No acceptance, PL/policy,
 attestations, push/Actions, paid provider calls or publication. After raw review update EN,
 then owner acceptance → PL + EN/PL policy → attestations/release. Spend unchanged.
+
+EN v10 DRAFT archived alone in local commitf42bb75; V1–V9 and frozen145 advisory rows unchanged.
+Native success path reviewed, WinINet/Substrate host identified; F11 OPEN for exact route/status/
+header content/caller. Await ONLY existing PRIVATE-native.etl from SAME20261201-204703-513 run,
+private incoming/f11-native-v1; not yet received/read. No new test/build/push/Actions/PL/policy.
