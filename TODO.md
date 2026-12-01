@@ -23,9 +23,12 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Check second destination in all parsed raw records: no textual hit; actual socket owner
       corroborated, purpose unknown. Do not request more files from the same NetLog.
 - [x] Archive EN v9 alone/local72b133d and bounded native-trace scenario. No source/build change.
-- [ ] Prepare/qualify the smallest PID-scoped native HTTP ETW collector if continuing this
-      investigation; scenario is researched only, not a runnable/Windows-qualified test yet.
-      No system-wide fallback, interception CA, TLS-key capture or updater disabling.
+- [x] Prepare smallest PID-scoped native HTTP ETW candidate + Polish owner instructions;
+      portable controller/filter/privacy/ZIP tests PASS. Separate small native-v1 diagnostic
+      kit, no app rebuild. [Checkpoint](docs/checkpoints/2026-12-01-f11-native-collector.md).
+- [ ] Owner Windows run/qualification: ordinary collector self-test, then same-account elevated
+      collector with EwP launched ordinarily from desktop; return metadata ZIP only. No raw ETL,
+      system-wide fallback, interception CA, TLS-key capture, updater disabling or W02/W04 repeat.
 - [ ] Review remaining native evidence/owner risk decision, then EN acceptance before PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 

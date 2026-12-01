@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-01",
+  "scope": "Standalone F11 native HTTP ETW diagnostic candidate; no production app or installer build",
+  "owner_authorization": "Continue review and prepare needed Windows scripts/instructions",
+  "source_files": {
+    "Trace-EwPNativeHttp.ps1": {
+      "bytes": 20194,
+      "sha256": "39cb898174b37110f711ea0f384a3d44cf80c57153323721d6943135f25fe346"
+    },
+    "EwP.NativeEtw.cs": {
+      "bytes": 8266,
+      "sha256": "47da162e046ffaedda126b80c5ae4c68b3ed913124e7074ecb4693c3ab7b3675"
+    },
+    "native_http_metadata.ps1": {
+      "bytes": 5944,
+      "sha256": "ded2cee7435272cabb77ab5750daebbd10011655c1b83c72d72e2fab8233ee11"
+    },
+    "Test-EwPNativeHttp.ps1": {
+      "bytes": 4729,
+      "sha256": "9765d7aef1e65740a473062ac72c106bb5cb1f8fbb275c0531df6886cdaa113a"
+    },
+    "EwP.NativeEtw.Tests.cs": {
+      "bytes": 4112,
+      "sha256": "ea35539d491de207df898dfd264d848f3aea88e8f40f1f2db5857095110f4d18"
+    },
+    "CZYTAJ-F11-NATIVE.txt": {
+      "bytes": 5723,
+      "sha256": "6b40b1e190eab22da2a0e41ac3af2e60eabcfc3d5f747465973e9e12c1272fd9"
+    }
+  },
+  "controller": {
+    "pid_filter": "EVENT_FILTER_TYPE_PID 0x80000004; one DWORD PID; Version2/FilterDescCount1",
+    "unfiltered_fallback": false,
+    "raw_cap_mib": 64,
+    "watchdog_default_max_seconds": 240,
+    "app_launched_or_elevated": false,
+    "scope": "Live owned main browser only; no children/brokers/other apps"
+  },
+  "portable_runtime": {
+    "version": "PowerShell7.6.10 Linux x64",
+    "official_tar_sha256": "e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d",
+    "isolated_xdg_and_telemetry_optout": true
+  },
+  "checks": {
+    "powershell_three_scripts_and_substituted_watchdog_ast": "PASS",
+    "csharp_language_version_5_compile": "PASS",
+    "interop_sizes_bytes": [
+      120,
+      16,
+      48
+    ],
+    "fake_api_descriptor_scope_no_fallback_collision_stop_failure_invalid_pid_idempotence": "PASS",
+    "xml_pid_provider_time_dtd_credentials_paths_query_headers_body_userdata_local_reserved_hosts": "PASS",
+    "registered_schema_minimization": "PASS",
+    "actual_compress_archive_three_metadata_files_raw_canary_excluded": "PASS",
+    "kit_negative_cases": [
+      {
+        "case": "valid",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "case": "tampered-source",
+        "exitCode": 2,
+        "result": "PASS"
+      },
+      {
+        "case": "missing-required-manifest-entry",
+        "exitCode": 2,
+        "result": "PASS"
+      },
+      {
+        "case": "duplicate-manifest-entry",
+        "exitCode": 2,
+        "result": "PASS"
+      },
+      {
+        "case": "linked-source",
+        "exitCode": 2,
+        "result": "PASS"
+      },
+      {
+        "case": "unsupported-os",
+        "exitCode": 2,
+        "result": "PASS"
+      }
+    ],
+    "repository_gate": {
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy": "PASS",
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2
+    },
+    "dedicated_integration": {
+      "initial_sandbox": {
+        "passed": 18,
+        "failed": 1,
+        "cause": "Sandbox denied local loopback socket creation"
+      },
+      "approved_unrestricted_rerun": {
+        "passed": 19,
+        "deselected": 4
+      }
+    },
+    "selftest_timezones": [
+      "UTC PASS",
+      "Europe/Warsaw PASS"
+    ]
+  },
+  "not_qualified": [
+    "Actual Windows5.1 compiler/runtime",
+    "Real ETW provider availability/scope/enable and decoding",
+    "Windows token/CIM/ACL/independent watchdog/cleanup",
+    "Coverage of the previously unexplained endpoint or first startup calls",
+    "Exact native caller/request bodies/vendor retention",
+    "Full disconnected application workflow (previously deferred)"
+  ],
+  "next": "Owner ordinary SelfTest then same-account admin capture; start ordinary EwP from desktop at prompt, idle120s; send metadata ZIP only to incoming/f11-native-v1",
+  "report_state": "F11 OPEN; EN v9 draft72b133d and all prior reports immutable; no v10 before Windows evidence",
+  "no_push_actions_publication_or_paid_calls": true,
+  "spend_usd": "0.0291461230985028369"
+}

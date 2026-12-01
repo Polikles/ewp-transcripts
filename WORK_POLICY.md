@@ -209,3 +209,19 @@ No more file from sameNetLog requested. No raw params/headers/cookies/query valu
 work/media URLs/command lines/body printed/committed. Raw private; no credential-store or
 recording/transcript file access, provider calls/push/Actions/PL/policy/attestations.
 EN acceptance→PL+EN/PLpolicy→attestations/release. Spend unchanged.
+
+F11 native diagnostic candidate implemented2026-12-01. Owner authorizes continued review and
+Windows scripts. Active checkpoint docs/checkpoints/2026-12-01-f11-native-collector.md + evidence.
+One live main-browser PID via EnableTraceEx2 filter from first enable; dynamic WinHTTP/WinINet
+providers; same-account elevated collector NEVER launches/elevates app. Protected64MiB rawETL,
+independent timed own-session watchdog/finally cleanup, exactly3 metadataJSON files in ZIP.
+No whole-machine fallback, TLS/CA/FW/proxy/registry/update changes. Ordinary synthetic SelfTest,
+then admin capture with ordinary EwP launched from desktop; startupgap and no child/broker/UDP
+coverage explicit, no zero-egress claim. Raw stays local; ONLY metadataZIP to incoming/f11-native-v1.
+Portable PS7.6.10/C#5 compile+filter/failure/privacy/actualZIP checks PASS; fullgate1344PASS/
+20skips/2warnings; dedicated integration19PASS (initialsandbox loopback restriction rerun approved).
+Actual Windows5.1 ETW/CIM/token/ACL/watchdog/coverage NOT QUALIFIED, awaits owner. No app/installer/
+model update or repeat W02/W04; offline deferred. F11 remains OPEN; ENv9/local72b133d and V1–V8
+immutable. No new formal report until returned native evidence. Final EN approval→PL+EN/PLpolicy→
+attestations/release. NO PUSH/Actions/provider calls; spend unchanged. New small standalone kit:
+deliveries/ewp-f11-native-tests-v1/EwP-F11-native-tests-v1.zip; see paired delivery receipt for digest.

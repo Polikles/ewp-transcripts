@@ -1,0 +1,95 @@
+EwP — F11: połączenie głównego procesu WebView2, paczka diagnostyczna native v1
+2026-12-01
+
+CEL
+Rozpoznać drugie połączenie HTTPS, którego nie było w poprzednim NetLogu.
+Nie aktualizujesz ani nie instalujesz ponownie programu. Nie powtarzasz testu
+instalatora, modeli ani zapisu przy zamykaniu. Zachowaj obecną wersję EwP.
+Próba nie wymaga odłączania internetu ani uruchamiania transkrypcji.
+
+Paczka zawiera otwarte źródła PS/C#, bez dodatkowych programów do instalacji.
+Kod kompiluje w pamięci wbudowany Add-Type. Nie pobiera modułów, nie korzysta
+z kluczy API, nie wysyła raportu automatycznie. Kontrola sum służy wykrywaniu
+uszkodzeń paczki; nie jest podpisem cyfrowym ani niezależnym dowodem pochodzenia.
+
+1. ROZPAKUJ I SPRAWDŹ PACZKĘ
+Rozpakuj ZIP do zwykłego lokalnego folderu, np. Pobrane. Zostaw wszystkie pliki.
+W zwykłym PowerShell, po przejściu do rozpakowanego folderu, uruchom:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Trace-EwPNativeHttp.ps1 -SelfTest
+
+Oczekiwany wynik: "Collector self-test: PASS". To NOWY krótki test kolektora,
+filtrów prywatności i pakowania; nie powtarza self-testu instalatora.
+Nie uruchamia ETW ani EwP. Przy FAIL zatrzymaj się i przekaż komunikat z terminala.
+
+2. URUCHOM KOLEKTOR
+Zamknij EwP normalnie. Otwórz PowerShell JAKO ADMINISTRATOR, ale w TYM SAMYM
+koncie Windows, z którego używasz EwP. Jeżeli UAC wymaga zalogowania innym kontem,
+nie wykonuj tej próby: zgłoś to. Przejdź do rozpakowanego folderu i uruchom:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Trace-EwPNativeHttp.ps1 -InstallRoot 'D:\tranzkribtz'
+
+Zmień ścieżkę tylko wtedy, gdy program jest obecnie zainstalowany gdzie indziej.
+Wymagany jest Windows x64, lokalny dysk i co najmniej 320 MiB wolnego miejsca
+w profilu użytkownika. Kolektor potrzebuje administratora do sterowania sesją
+ETW. Sam program EwP MUSI pozostać uruchomiony bez podwyższonych uprawnień.
+
+3. OTWÓRZ EWP Z PULPITU
+Dopiero po komunikacie "NOW start EwP normally from its desktop shortcut"
+otwórz EwP zwykłą ikoną na pulpicie. NIE uruchamiaj go z terminala administratora.
+Masz na to 90 sekund. Zostaw program otwarty i bezczynny przez około 2 minuty.
+Nie dodawaj nagrań, nie otwieraj linków, nie podawaj kluczy i nie używaj chmury.
+Nie musisz wyłączać Office/Slack ani przerywać pracy sieciowej w innych aplikacjach.
+Kolektor wybiera wyłącznie faktyczny główny proces przeglądarki tej instancji EwP.
+Przy braku obsługi filtra kończy próbę; nie przełącza się na cały komputer.
+
+4. PRZEKAŻ WYNIK
+Po pomiarze zobaczysz status i pełną ścieżkę do:
+EwP-F11-native-metadata-DATA-GODZINA.zip
+
+Przekaż TYLKO ten ZIP do incoming/f11-native-v1 na VM. Zawiera dokładnie trzy
+pliki JSON: parametry/ograniczenia sesji, wybrane metadane HTTP i próbki TCP.
+Adresy serwerów, PID-y i czasy nadal są metadanymi identyfikującymi tę próbę.
+Status COLLECTED oznacza, że dane zebrano, a nie że prywatność dostała PASS.
+NO_MATCHING_HTTP_EVENTS / NO_PUBLIC_SOCKET_SAMPLED są nierozstrzygające.
+INCOMPLETE oznacza błędy odczytu, utratę zdarzeń albo osiągnięcie limitu.
+
+Przy FAILED przekaż wskazany F11-native-session.json i komunikat etapu/kodu API.
+Przy błędzie przed utworzeniem tego pliku wystarczy tekst z terminala.
+Nie próbuj samodzielnie poszerzać zakresu do wszystkich procesów.
+
+Plik PRIVATE-native.etl pozostaje lokalnie w:
+%LOCALAPPDATA%\EwPTranscriptsState\F11-native-DATA-GODZINA-identyfikator
+NIE PRZESYŁAJ ETL. Zależnie od dostawcy zdarzeń może zawierać pełne URL-e,
+nagłówki lub dane żądań. Nie jest automatycznie dodawany do ZIP-a.
+Folder ma wyłączone dziedziczenie uprawnień: dostęp Twojego konta i SYSTEM.
+Po zakończeniu analizy możesz ręcznie usunąć cały folder tej próby.
+
+ZAKRES I OGRANICZENIA
+WinHTTP/WinINet są hipotezą do sprawdzenia; sam adres IP nie dowodzi ich użycia.
+Rejestrowanie rozpoczyna się po odczytaniu PID-u istniejącej przeglądarki:
+pierwsze operacje startowe mogą pozostać poza pomiarem. Skrypt zapisuje tę lukę.
+Nie obejmuje innych procesów, brokerów, UDP ani wszystkich API. Próbki socketów
+obejmują publiczne IPv4 TCP i mogą ominąć krótkie połączenia. Nie przechwytujemy
+kluczy TLS, nie odszyfrowujemy HTTPS i nie gwarantujemy odzyskania treści żądań.
+Nie zmieniamy zapory, proxy, certyfikatów, rejestru ani aktualizacji komponentów.
+EwP pozostaje otwarty po próbie; zamknij go normalnie w dogodnym momencie.
+
+SPRZĄTANIE PO PRZERWANIU
+Sesja jest ograniczona do 64 MiB i domyślnie najwyżej około 4 minut od startu
+watchdoga (90 s oczekiwania + 120 s pomiaru + 30 s zapasu). Osobny ukryty proces
+PowerShell zatrzymuje wyłącznie tę sesję po tym czasie, nawet jeśli kolektor
+zostanie zamknięty. Na normalnym końcu sesja jest zatrzymywana od razu.
+Zabicie również watchdoga lub awaria systemu mogą przerwać ten mechanizm.
+Jeśli skrypt zgłosi problem ze sprzątaniem, wypisze dokładne polecenie:
+logman.exe stop EwP-F11-Native-KONKRETNY_IDENTYFIKATOR -ets
+Uruchom TYLKO wypisane polecenie w terminalu administratora; nie zatrzymuj innych
+sesji. Nazwa własnej sesji jest też w F11-native-session.json. W razie wątpliwości
+przekaż komunikat. Nie kasuj ani nie zatrzymuj procesów aplikacji siłą.
+
+KWALIFIKACJA
+Na VM przeszły: kompilacja C#, sprawdzenie struktur/filtra API na atrapach,
+testy wykluczania danych poufnych i rzeczywistego ZIP-a w PowerShell 7.6.10 Linux.
+To nie kwalifikuje działania ETW, CIM, tokenów i ACL na Windows. Ta krótka próba
+jest pierwszą walidacją nowego kolektora na Twoim systemie; negatywnego wyniku
+nie uznajemy za dowód braku połączeń ani za błąd samej aplikacji EwP.

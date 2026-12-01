@@ -1,6 +1,6 @@
 # F11 remaining native connection: bounded measurement scenario
 
-Research/design, 2026-12-01; no collector built or executed, no guarantee of Windows coverage.
+Implemented diagnostic candidate, 2026-12-01; portable checks PASS, actual Windows ETW execution pending.
 The existing raw NetLog already identifies a runtime component-update check but has no textual
 record of the second HTTPS destination owned by EwP's main WebView2 process. Another identical
 NetLog is not the next useful test. W02/W04 already pass; models and transcription need no repeat.
@@ -12,7 +12,7 @@ with actual owned process instances and determine what safe metadata can be obse
 try to prove absence of all outbound traffic, inspect unrelated applications, disable vendor
 security updates or start a general packet-capture/security-tool project.
 
-## Proposed first native measurement
+## First native measurement
 
 1. Discover the installed Windows WinHTTP/WinINet ETW provider GUIDs and event schemas locally;
    do not assume event layouts or that every provider is available. Query whether the controller
@@ -20,7 +20,7 @@ security updates or start a general packet-capture/security-tool project.
 2. Use a uniquely named, private, time/size-bounded ETW session, roughly90–120s/max64MiB.
    Scope providers to the actual live EwP WebView browser PID using supported EnableTraceEx2
    PID filters; follow instance creation/birth metadata and reject ambiguous/reused IDs.
-   Optionally add existing known children only if required and within the supported PID limit.
+   This candidate includes ONE existing main-browser process, no children or brokers.
    Never silently substitute every msedgewebview2.exe on the machine.
 3. Poll actual socket ownership concurrently so a negative ETW result is not called PASS unless
    the unresolved connection was reproduced and tracing coverage was demonstrated. If capture
@@ -56,7 +56,78 @@ Implement the smallest collector only after checking the relevant API/provider s
 permissions, then test source-side filtering, private output, PID reuse/timeout/cleanup and
 canary exclusion on available platforms. A Linux parser or compile does not qualify ETW on
 Windows; owner execution remains necessary. Record failure/unsupported branches honestly.
-This scenario is a concrete next step, not an implemented test or an added release gate.
+The candidate below implements this measurement; actual Windows support/coverage is unqualified.
+It is a targeted F11 follow-up, not a new independent release gate or an assurance of zero egress.
+
+## Candidate implementation and owner handoff
+
+Source: [entry point](../../tools/security/Trace-EwPNativeHttp.ps1),
+[interop controller](../../tools/security/EwP.NativeEtw.cs),
+[allowlist reducer](../../tools/security/native_http_metadata.ps1),
+[Polish instructions](../../tools/security/CZYTAJ-F11-NATIVE.txt).
+The standalone native-v1 ZIP works with the existing installed native app, without an installer,
+model preparation, API keys, app/library changes or third-party collector dependencies. Windows
+PowerShell5.1 x64 compiles the bundled C#5-compatible source using Add-Type. Manifest checks
+detect incomplete/modified kit members; these checksums are not a digital signature.
+
+The user first runs `-SelfTest` ordinarily. Actual capture uses `-InstallRoot` in same-account
+administrator PowerShell. The collector DOES NOT launch the app: after its prompt, the owner
+opens EwP normally from Explorer. Fresh native-privacy PID metadata is checked against managed
+root/active executable paths, live browser parent/birth, current owner SID and non-elevated
+process tokens. Polling before/after enabling and sampling rejects process exit/reuse. A fresh
+PID filter is passed on EVERY provider enable; errors stop the attempt with no filterless retry.
+Provider names/GUIDs are discovered from registered Microsoft-Windows-WinHttp/WinINet metadata;
+no WinINet-Capture, kernel packet provider or broad InternetClient scenario is used.
+
+The controller starts a unique `EwP-F11-Native-<random GUID>` OS-managed ETW session, circular
+64MiB, 64KiB buffers, bounded buffer pool. It is not a private user-mode logger (which would
+not provide the required PID scope). No provider is enabled before attribution and watchdog.
+Raw ETL is under LOCALAPPDATA in a fresh local fixed-disk owner/SYSTEM-only protected directory.
+Level5/all-keyword events from the two scoped providers can contain sensitive data; this is
+why the raw file remains local. The owner uses idle EwP without files/cloud/keys, minimizing
+the observation's content. No CA/TLS keys, decrypted packets or raw upload are involved.
+
+Startup wait90s, observation120s default (configurable60–180), independent watchdog timeout
+wait+observation+30s. A separate hidden built-in PowerShell waits on a unique named cancellation
+event and otherwise invokes built-in logman to stop ONLY that exact session. Normal/failure
+finally uses ControlTrace STOP on the owned handle/name; cancel the watchdog only after confirmed
+stop. If both processes are killed, cleanup cannot be guaranteed; the exact session stop command
+is printed on cleanup failure and the session name is in failure metadata. No scheduled tasks,
+registry/environment changes or app killing. Require320MiB free (includes ETW system-drive reserve).
+
+The built-in Get-WinEvent decoder reads the stopped ETL only. Process/time/provider checks
+precede EventData reduction, XML prohibits DTD/resolvers, each XML event is bounded, no
+EventRecord.Message rendering. Only fixed numeric system fields, public-looking HTTP origin
+(scheme/host/port, no path/query/userinfo), hostname/IP, known HTTP method and allowlisted numeric
+status/error/size fields are exported. UserData, arbitrary strings, headers, body/buffer values,
+credentials, stack/memory addresses and command lines are omitted. Hostnames/IPs remain identifying
+metadata; syntactic hostname classification does not establish public DNS reachability.
+Registered OS manifest field names/types for observed event IDs are separately reduced to help
+interpret unsupported schemas; captured arbitrary EventData field names/values are not dumped.
+IPv6/local-looking addresses are conservatively omitted. No exact native caller or payload is
+inferred from a provider label alone. Provider schemas may differ and omit all useful fields.
+
+Only THREE fixed JSON member names enter the ZIP: F11-native-session, F11-native-http and
+F11-native-sockets. Never recurse over raw storage. Event export is bounded to5000 retained/
+100000 inspected events; the64MiB ETL also bounds input size. Loss counters, buffer count,
+possible circular overwrite, read/socket errors and limit flags are recorded. Possible loss
+or errors mark INCOMPLETE; no events or no sampled public socket mark inconclusive. COLLECTED
+means collected for interpretation, never privacy PASS. TCP sampling covers main-browser public
+IPv4 only, queries only that one PID, checks actual socket ownership and records empty/error
+rounds. It does not establish that the specific old second destination recurred; review addresses
+and times after return. Startup gap is explicit, and no child/broker/UDP/all-API claim is made.
+
+## Source-side validation, not Windows qualification
+
+PowerShell7.6.10 Linux AST parser and real Add-Type compile; actual unmanaged layouts120/16/48B;
+fake API examines PID descriptor pointer/type/size/array; unsupported enable has no unfiltered
+retry; collision never stops foreign session; stop failure does not mark success. Synthetic XML
+canaries exclude credentials/query/path/header/body/UserData/local origins, reject DTD and
+foreign provider/PID/time. Real Compress-Archive produces exactly three metadata members with
+raw-canary exclusion. These portable checks do not qualify Windows5.1 compiler/ETW providers,
+real token/CIM/ACL/enable/cleanup/watchdog behavior or startup-gap coverage. Owner test remains
+needed; if unsupported, retain fixed failure stage/API code and decide the next bounded approach.
+No report v10 is written before actual evidence. V1–V9 archived drafts remain unchanged.
 
 ## Primary references
 

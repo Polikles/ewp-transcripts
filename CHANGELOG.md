@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add a separate optional F11 native WinHTTP/WinINet diagnostic kit: process-filtered ETW for
+  one live EwP browser instance, bounded private raw ETL and a three-file metadata-only ZIP.
+  Same-account elevated collector leaves the app ordinary-user; no app update, system policy
+  change or unfiltered capture fallback. Portable synthetic checks pass; Windows validation pending.
 - Add an optional diagnostic-only F11 startup/idle capture kit for the existing Windows app.
   Child-scoped NetLog Default plus attributed TCP metadata; raw logs stay in private local state,
   only an allowlisted metadata summary is packaged. No production flags, TLS trust changes,

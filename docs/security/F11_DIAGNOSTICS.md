@@ -96,8 +96,9 @@ bytes are present. No audio-upload or no-sensitive-data guarantee follows.
 The browser-main destination occurs zero times as a textual address anywhere in the parsed
 file. That goes beyond the reduced summary but still does not identify a native caller/API.
 No further file from this same capture is needed. See EN v9 and
-[F11 native metadata scenario](F11_NATIVE_TRACE_PLAN.md); the latter is a researched design,
-not an implemented/Windows-qualified collector. Do not blindly disable runtime component updates.
+[F11 native metadata scenario](F11_NATIVE_TRACE_PLAN.md); a standalone PID-scoped ETW candidate
+is now implemented and portable-tested, with [owner instructions](../../tools/security/CZYTAJ-F11-NATIVE.txt).
+Actual Windows execution/coverage remains pending. Do not blindly disable runtime component updates.
 Raw stays private; no raw parameter/header/query/loopback work/body values enter the report.
 
 ## Stage2 decision, after raw-record coverage review

@@ -52,6 +52,9 @@ Older milestone procedures and checkpoints retain evidence, not competing curren
 - [Proposed execution order and responsibility matrix](EXECUTION_ORDER.md): before/after release,
   bounded work versus larger changes, agent autonomy and owner decisions/tests.
 - [Security/privacy review plan](SECURITY_REVIEW_PLAN.md): local EN report and owner approval first, then framework applicability/mapping; privacy policy gap.
+- [F11 native connection diagnostic](security/F11_NATIVE_TRACE_PLAN.md): optional bounded,
+  PID-scoped Windows ETW candidate and [owner instructions](../tools/security/CZYTAJ-F11-NATIVE.txt);
+  portable checks pass, actual Windows execution remains pending.
 - [Independent MSIX/Store research plan](MSIX_STORE_PLAN.md) and [versioned release index](../releases/README.md).
 - [Version and delivery policy](VERSIONING.md), [distribution plan](DISTRIBUTION_PLAN.md)
   and [GitHub Actions usage/costs](GITHUB_ACTIONS.md).

@@ -29,8 +29,10 @@ POST/200/declared JSON435-byte response and unexplained browser-main second TCP 
 EN v9 DRAFT/local72b133d now reviews existing raw: strongly attributed component-updater
 protocol endpoint,5592 outbound JSON body bytes, actual body fields absent; second browser-main
 destination absent textually from fullNetLog and still unexplained. Active checkpoint
-2026-12-01-f11-raw-review.md; bounded PID-scoped native HTTP ETW scenario researched, collector
-not built/executed. No updater disabling/global trace/TLS fallback or app/model rebuild. No push/Actions.
+2026-12-01-f11-native-collector.md; bounded PID-scoped native HTTP ETW candidate is implemented,
+portable synthetic/compile/privacy/ZIP checks pass; actual Windows execution remains pending.
+Separate small native-v1 kit/instructions for existing app, private raw and minimized metadata.
+No updater disabling/global trace/TLS fallback or app/model rebuild. No push/Actions.
 
 ## Delivered foundation
 
