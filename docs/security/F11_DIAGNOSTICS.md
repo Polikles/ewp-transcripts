@@ -1,6 +1,10 @@
 # F11: staged investigation of embedded-browser traffic
 
 Technical measurement procedure, 2026-12-01; not a new audit/report or owner risk acceptance.
+Latest outcome: [private native ETL reviewed](../checkpoints/2026-12-01-f11-etl-review.md).
+Four OneAuth-labelled WinINet profile/image requests contain Bearer/CID headers and receive401.
+Values/raw stay private; older pending-upload/capture instructions below are historical.
+No further unchanged trace is requested; F11 residual/mitigation decision is still open.
 The owner now confirms W04: automatic save-close after clearing the output folder works following
 the update. W02 Windows installer self-test0.26.6 is also PASS. Neither requires another run.
 F11 stays OPEN:0.26.5 process/birth/native-browser metadata attribute public HTTPS to EwP's

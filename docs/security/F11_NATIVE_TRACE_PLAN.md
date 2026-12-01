@@ -7,6 +7,9 @@ record of the second HTTPS destination owned by EwP's main WebView2 process. Ano
 NetLog is not the next useful test. W02/W04 already pass; models and transcription need no repeat.
 The design and pre-delivery validation below remain as methodology; the returned outcome near
 the end supersedes statements that actual capture is pending. No repeat owner capture is needed.
+Latest: [private ETL review](../checkpoints/2026-12-01-f11-etl-review.md) now identifies four
+OneAuth-labelled profile/image GETs with populated Bearer/CID headers and401 responses.
+The pending-private-file statements below are historical. No raw/secret values are published.
 
 ## Question to resolve
 

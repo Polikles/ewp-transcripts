@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-01",
+  "status": "F11 automatic native account-data requests confirmed; owner mitigation/risk decision OPEN",
+  "raw": {
+    "file": "PRIVATE-native.etl",
+    "bytes": 655360,
+    "sha256": "09bac0c1762bacb07d3ed3d436f8d56b9ba589251e41eb7aa91819ba6b48153a",
+    "storage": "Private incoming/f11-native-v1, mode0600; relocated from delivery folder, bytes unchanged",
+    "not_in_any_delivery_or_git": true
+  },
+  "reference_metadata_zip_sha256": "b281ecc9b2221f9aad6a591270d33312568a6653818622d9dd0f508092e0dc01",
+  "method": {
+    "temporary_parser_versions": {
+      "dissect.cstruct": "4.7",
+      "dissect.etl": "3.14",
+      "dissect.util": "3.24",
+      "defusedxml": "0.7.1"
+    },
+    "no_application_dependency_change": true,
+    "python_socket_disabled_before_reader_import": true,
+    "default_sandbox_no_network_for_raw_parsing": true,
+    "memory_bound_mib": 512,
+    "cpu_bound_seconds": 20,
+    "raw_file_bound_mib": 66,
+    "not_using_builtin_manifest_payload_printer": true,
+    "full_manifest_sha256": "d62889612efe8e03f82c9c91d58e448a45c7dead891b17103932386b32e1df29",
+    "full_manifest_projects_exactly_to_returned_windows_fields_for_13_selected_event_ids": true,
+    "length_fields_preserved": "Leading underscore length fields and length references are restored from full matching XML; counts can be UInt16 or UInt32; no null-termination guessing or ignored trailing bytes",
+    "script_sha256": "154196c617e211aa501bdd0447f7980c5e93922f0ae1a37653507e5fdbdd9eb0",
+    "canary_script_sha256": "3cbf805fb9015fc4f66d798c96976d4497bf21151176da313bb6a0933e5edfe7"
+  },
+  "validation": {
+    "manifest_event_provider_pid_version_counts_match_windows_for_all267": true,
+    "max_timestamp_delta_seconds": 2e-06,
+    "selected_full_payload_records_decoded_and_cross_checked": 48,
+    "selected_event_ids": [
+      101,
+      103,
+      104,
+      108,
+      201,
+      203,
+      210,
+      211,
+      301,
+      304,
+      305,
+      1008,
+      1057
+    ],
+    "each_selected_payload_fully_consumed": true,
+    "canary_counted_strings_malformed_bounds_secrets_paths_query_cookie_auth_cid_ua_localhost": "PASS",
+    "two_etl_system_infrastructure_records_ignored": [
+      {
+        "type": "SystemHeader",
+        "provider": "68fdd900-4a3e-11d1-84f4-0000f80464e3",
+        "opcode": 0,
+        "bytes": 666
+      },
+      {
+        "type": "SystemHeader",
+        "provider": "68fdd900-4a3e-11d1-84f4-0000f80464e3",
+        "opcode": 80,
+        "bytes": 80
+      }
+    ],
+    "no_other_manifest_provider_or_pid": true,
+    "actual_bearer_and_cid_values_excluded_from_all_changed_new_docs_report_and_handoff": "PASS; values never printed"
+  },
+  "requests": [
+    {
+      "route": "/imageb2/v1.0/me/image/$value",
+      "parent_chain_to_oneauth_labeled_root": true,
+      "wire_header_records": 1,
+      "bearer_present": true,
+      "anchor_kinds": [
+        "cid"
+      ],
+      "responses": [
+        {
+          "status": 401,
+          "declared_response_length": "0"
+        }
+      ]
+    },
+    {
+      "route": "/profileb2/v2.0/me/v1profile",
+      "parent_chain_to_oneauth_labeled_root": true,
+      "wire_header_records": 1,
+      "bearer_present": true,
+      "anchor_kinds": [
+        "cid"
+      ],
+      "responses": [
+        {
+          "status": 401,
+          "declared_response_length": "0"
+        }
+      ]
+    },
+    {
+      "route": "/imageb2/v1.0/me/image/$value",
+      "parent_chain_to_oneauth_labeled_root": true,
+      "wire_header_records": 1,
+      "bearer_present": true,
+      "anchor_kinds": [
+        "cid"
+      ],
+      "responses": [
+        {
+          "status": 401,
+          "declared_response_length": "0"
+        }
+      ]
+    },
+    {
+      "route": "/profileb2/v2.0/me/v1profile",
+      "parent_chain_to_oneauth_labeled_root": true,
+      "wire_header_records": 1,
+      "bearer_present": true,
+      "anchor_kinds": [
+        "cid"
+      ],
+      "responses": [
+        {
+          "status": 401,
+          "declared_response_length": "0"
+        }
+      ]
+    }
+  ],
+  "public_paths": [
+    "/imageB2/v1.0/me/image/$value",
+    "/profileb2/v2.0/me/V1Profile"
+  ],
+  "headers": {
+    "all_four_wire_header_records_contain_populated_bearer_and_cid_anchor": true,
+    "distinct_anchor_values": 1,
+    "distinct_bearer_values": 1,
+    "request_header_names": [
+      "authorization",
+      "host",
+      "if-none-match",
+      "user-agent",
+      "x-anchormailbox",
+      "x-clientrequestid"
+    ],
+    "authorization_values_exported_or_used": false,
+    "token_signature_scope_expiry_identity_or_validity_checked": false,
+    "account_identifier_values_exported": false,
+    "bearer_opaque_not_assumed_JWT": true,
+    "usage_log_request_headers_omit_authorization_in_all_four_summaries": true
+  },
+  "association": {
+    "four_distinct_request_handles_link_to_connection_and_OneAuth_labeled_root": true,
+    "each_request_has_one_wire_header_and_one_401_response": true,
+    "dns_record_request_handle_and_sampled_ipv4_match": true,
+    "source_library_call_stack_not_available": true,
+    "user_agent_self_identification_not_exact_vendor_binary_proof": true
+  },
+  "limits": [
+    "Observed startup/idle capture only, no whole-runtime zero-egress guarantee",
+    "HTTP401 does not erase request/account/authentication metadata already sent",
+    "Exact account origin/token semantics/internal trigger and vendor retention unknown",
+    "No media/transcript upload evidence from these four GET request routes; not a comprehensive absence proof",
+    "No application body buffers or updater JSON recovered",
+    "No forced-watchdog/PID-reuse/other-OS claim"
+  ],
+  "next": "Owner review EN v11; choose explicit residual acceptance versus bounded supported hardening study before production change. No further unchanged capture/reinstall/model test requested.",
+  "no_push_actions_cloud_calls_or_public_raw_upload": true,
+  "spend_usd": "0.0291461230985028369"
+}

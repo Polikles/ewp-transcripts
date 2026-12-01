@@ -428,3 +428,24 @@ EN v10 DRAFT archived alone in local commitf42bb75; V1–V9 and frozen145 adviso
 Native success path reviewed, WinINet/Substrate host identified; F11 OPEN for exact route/status/
 header content/caller. Await ONLY existing PRIVATE-native.etl from SAME20261201-204703-513 run,
 private incoming/f11-native-v1; not yet received/read. No new test/build/push/Actions/PL/policy.
+
+F11 private ETL reviewed2026-12-01. Active checkpoint
+ docs/checkpoints/2026-12-01-f11-etl-review.md + aggregate evidence. Raw655360B SHA256
+09bac0c1762bacb07d3ed3d436f8d56b9ba589251e41eb7aa91819ba6b48153a, moved unchanged from
+native delivery folder to private incoming/f11-native-v1/PRIVATE-native.etl, mode0600.
+All267 target provider/PID/event/version counts and timestamps match returned Windows within2us;
+48 selected payloads fully consumed/validated from full length-bearing matching schemas.
+Four distinct request handles chain to OneAuth-labelled roots:2GET/imageB2/v1.0/me/image/$value,
+2GET/profileb2/v2.0/me/V1Profile; each wire header has populated opaque Bearer+CID anchor,
+all401/declaredresponse0. One distinct Bearer/CID value, NEVER printed/published/actively used;
+no OS key store/token validity/account-origin check. UsageLog omits Authorization despite
+wire-header records containing it. DNS/request handle links corroborate earlier public address.
+Known observed identity/profile/image behavior, not audio leak/zero-egress/vendor retention proof.
+F11 CONFIRMED automatic account-data exchange; residual/mitigation OPEN. No further unchanged
+trace/reinstall/model/W02/W04 test/private-file request needed. Supported InPrivate is only a
+possible experiment, not a proven network block; localStorage prefs/recovery impact needs review.
+No blind default/WAM flag/global policy/shared runtime firewall/update freeze. No app/code/build.
+Isolated Dissect3.14 reader+helpers used only locally with sockets denied/bounds/canaries; no
+production dependency changes. Raw and method snapshots private; no auth/CID/query/body values
+in repo. ENv11 next ownLOCALcommit; priorV1–V10/145frozenrows and binaries unchanged.
+Owner EN review/decision→PL+EN/PLpolicy→attestations/release. NO PUSH/Actions/paidcalls; spend unchanged.
