@@ -60,3 +60,24 @@ Windows evidence then feeds next EN review; owner approval precedes PL/policy/at
 Final prebuild gate1328 PASS/20 skipped/2 existing fork warnings; Ruff/format/mypy127 files PASS.
 New optional browser tool lint/format PASS. Exact compiled native build and packet verification
 remain next; actual Windows execution remains owner pending.
+
+## Ready delivery
+
+Local0.26.5 packet READY; sourceb1c33fd46eabf2dd4441a4ba0f97d85c5574581e.
+EN v5 archived DRAFT in its own local commite652c81; no owner approval inferred.
+Download: deliveries/ewp-0.26.5-windows-security-tests/EwP-Windows-security-tests-0.26.5.zip
+136260252B; SHA256f034a907fe6e986387e9435df4e242d03dfa4dfa6ee917464353ab86f386e5ad.
+EXE142223694B; SHA256b6db5a53d52e412422618c9e2db6f913b280c27b80b5bc03cd3934db0a1ad043.
+All file manifests/clean source/CRC/PE checks PASS. Exact final packaged files passed7 recovery
+and10 general browser groups. PowerShell parser PASS; actual Windows0.26.5 remains pending.
+Six standalone artifacts also in deliveries/ewp-0.26.5-installers. All18 prior0.26.2/3/4 product
+hashes and previous0.26.4 packet verified unchanged; all prior reports preserved.
+First build exhausted task temp quota copying the already compiled EXE; cleaned verified SDK/
+parser/failed-output files only and rebuilt to a NEW directory. Final EXE matches first compiled
+EXE digest. Final artifacts and curated evidence retained outside temp; no prior delivery changed.
+
+Next owner: update existing0.26.4, no uninstall/redownload; test save-close in a separate empty
+output folder, keep real work; repeat TCP observation with new native IDs/process ancestry.
+Return ZIP/setup report to incoming/windows-0.26.5. No extra heavy model repeat; no forced
+disconnect while workstation needed. Public browser purpose/instance remains OPEN/F11 until
+follow-up. Report EN acceptance then PL/policy/attestations; no push/Actions now.

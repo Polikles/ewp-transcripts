@@ -112,5 +112,70 @@
     "ruff": "PASS",
     "format": "PASS",
     "mypy_source_files": 127
-  }
+  },
+  "delivery": {
+    "packet": "/home/linuch/project-ewp/deliveries/ewp-0.26.5-windows-security-tests/EwP-Windows-security-tests-0.26.5.zip",
+    "bytes": 136260252,
+    "sha256": "f034a907fe6e986387e9435df4e242d03dfa4dfa6ee917464353ab86f386e5ad",
+    "members": 17,
+    "source_commit": "b1c33fd46eabf2dd4441a4ba0f97d85c5574581e",
+    "report_commit": "e652c8123c9dca7a1c6508bcb456332d469971b1",
+    "checksums": "PASS",
+    "previous_products_unchanged": {
+      "0.26.2": 6,
+      "0.26.3": 6,
+      "0.26.4": 6
+    }
+  },
+  "artifact_verification": {
+    "version": "0.26.5",
+    "source_commit": "b1c33fd46eabf2dd4441a4ba0f97d85c5574581e",
+    "source_clean": true,
+    "all_bundle_member_digests": "PASS",
+    "exe_sha256": "b6db5a53d52e412422618c9e2db6f913b280c27b80b5bc03cd3934db0a1ad043",
+    "exe_bytes": 142223694,
+    "desktop_sha256": "aac480ab2f136ba9d81a610323c06c9e6ff301cc0e5b77e2bdfba95332a7ffcf",
+    "AMD64_Windows_GUI_PE_headers": "PASS",
+    "matches_first_compiled_exe": true,
+    "actual_Windows_execution": false
+  },
+  "packaged_recovery_browser": {
+    "result": "PASS",
+    "cases": [
+      "deleted-file-live: automatic durable close; no manual Save",
+      "empty-output-live: automatic durable close; no manual Save",
+      "empty-output-restart: automatic durable close; no manual Save",
+      "custom-folder-restart: automatic durable close; no manual Save",
+      "unavailable-record: automatic durable close; no manual Save",
+      "damaged-record: automatic durable close; no manual Save",
+      "save error still refuses close"
+    ],
+    "page_errors": [],
+    "external_requests": [],
+    "provider_calls": 0,
+    "private_media_used": false,
+    "actual_Windows_WPF_execution": false
+  },
+  "packaged_general_browser": {
+    "result": "PASS",
+    "cases": [
+      "full served script initializes navigation/version/autorecovery",
+      "en/light: workflow sections and sidebar",
+      "en/dark: workflow sections and sidebar",
+      "pl/light: workflow sections and sidebar",
+      "pl/dark: workflow sections and sidebar",
+      "correction: explicit route binding/model invalidation/provider visibility",
+      "translation: explicit route binding/model invalidation/provider visibility",
+      "F03: hostile candidate basename remains literal text",
+      "native JS bridge: save-before-close ready/clean",
+      "reload restores workspace without starting queue"
+    ],
+    "page_errors": [],
+    "external_browser_requests": [],
+    "provider_requests": "synthetic only",
+    "windows_native_execution": false,
+    "chromium": "159.0.8154.6"
+  },
+  "report": "Archived EN v5 DRAFT, separate local commit e652c81; owner approval pending",
+  "build_quota": "First compiled EXE complete but output copy failed due task temp quota; removed only verified disposable task files; new output complete and EXE digest identical."
 }

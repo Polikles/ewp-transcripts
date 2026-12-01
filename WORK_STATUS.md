@@ -7,7 +7,12 @@ counter combines no-match/read failure. Owner cannot recall other WebView2 apps/
 Reproduced deleted checkpoint after restart leaving auto-recovery disabled; fixed automatic
 missing-file recreation and separate save preserving existing bad/unavailable records. Seven
 Chromium cases PASS; general10 groups PASS. Add private host/browser PID/process ancestry/query
-coverage, without command lines/profile/media. Preparing local0.26.5 candidate, not native-qualified.
+coverage, without command lines/profile/media. Local0.26.5 packet READY, not native-qualified:
+deliveries/ewp-0.26.5-windows-security-tests/EwP-Windows-security-tests-0.26.5.zip
+136260252B; SHA256f034a907fe6e986387e9435df4e242d03dfa4dfa6ee917464353ab86f386e5ad.
+Sourceb1c33fd, EN v5 DRAFT archived separatelye652c81.1328 tests/19 integration,17 browser case
+ groups both source and final package PASS; parser/cross-build/hashes PASS. Next owner update/
+save-close/network-attribution check, return incoming/windows-0.26.5. No repeated heavy models.
 Full disconnected workflow still deferred; no final report/policy acceptance/push/Actions.
 Previous checkpoint: docs/checkpoints/2026-12-01-windows-workflow-confirmation.md.
 Owner confirms update0.26.4, disabled telemetry/embedded-browser controls, actual local large-v2

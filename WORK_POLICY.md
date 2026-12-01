@@ -113,3 +113,10 @@ New private browser/host PID and process ancestry/query-coverage metadata for fo
 lines/keys/media. Active checkpoint2026-12-01-save-close-network.md. Build local immutable0.26.5,
 then owner save-close/network attribution retest. Offline full run still deferred. NO PUSH/Actions;
 EN approval before PL/policy and attestations. No separate ML gate or new hardware campaign.
+
+Delivery0.26.5 READY: packet136260252B SHA256f034a907fe6e986387e9435df4e242d03dfa4dfa6ee917464353ab86f386e5ad;
+sourceb1c33fd; EN v5 archived alonee652c81, still DRAFT. Exact packaged7 recovery+10 general
+browser cases PASS,1328 tests/19 integration PASS; all18 prior products unchanged. Next owner
+update/save-close in test output + attributed TCP sample, incoming/windows-0.26.5. Actual WPF
+self-test/native0.26.5 and full offline still not qualified. F11 public WebView purpose remains
+OPEN; do not treat MSFT address ownership as harmless/required traffic or zero leakage. NO PUSH.

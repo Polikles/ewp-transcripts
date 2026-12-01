@@ -26,7 +26,8 @@ feature priority or an instruction to start every optional item in numeric order
       automatic names. Preserve old damaged/unavailable bytes and refuse close on real save failure.
 - [x] Add content-free native browser PID/process-tree/birth metadata and split network-query
       no-match from errors for follow-up attribution; no command lines/profile/media collection.
-- [ ] Build/test immutable0.26.5 local packet; corrected WPF fixture actual execution still pending.
+- [x] Build/test immutable0.26.5 local packet;1328 tests/19 integration/17 packaged browser groups PASS.
+      Corrected WPF fixture actual execution still pending; EN v5 DRAFT separate local commit e652c81.
 - [ ] Owner Windows auto-save/close retest and attribution-capable network sample after update.
       Full offline disconnect remains deferred; EN report/policy acceptance remains outstanding.
 
