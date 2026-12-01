@@ -4,6 +4,38 @@ To lokalny, niepodpisany kandydat do sprawdzenia poprawek bezpieczeństwa i prac
 Nie jest wydaniem publicznym. Nie było push ani GitHub Actions. Raport i polityka pozostają
 niezatwierdzone; kolejny raport EN powstanie po wynikach tych testów. Modele/rodzina ML są te same.
 
+## Po potwierdzonym działaniu 0.26.4 — 2026-12-01
+
+Aktualizacja, przycisk telemetrii, rzeczywista transkrypcja lokalna large-v2 i zamknięcie/ponowne
+otwarcie zostały potwierdzone przez właściciela. Raport instalacji potwierdza przygotowanie danych
+językowych i wykonanie syntetycznych testów ASR, wyrównania PL/EN i diarizacji. Powtórzenie
+`-SetupOnly` nie jest potrzebne do kontynuacji tych sprawdzeń.
+
+| Punkt w WYNIKI-RECZNE.txt | Jak sprawdzamy / co pozostało |
+|---|---|
+| 2 — FFmpeg | Automatycznie: poprzedni raport potwierdził wszystkie11 sum plików7.1.5. Raport aktualizacji0.26.4 nie pokazuje nowego pobierania; gotowe środowisko zostało zachowane. Podstawowy probe może ponownie sprawdzić aktualne sumy. Nie wymuszamy pobierania przez kasowanie plików. |
+| 3 — dane językowe / modele | Automatycznie w instalatorze; najnowszy raport potwierdza przygotowanie i zakończenie testów po etapach ASR, alignment_pl, alignment_en, diarization. Nie trzeba powtarzać ciężkiego testu ani ręcznie interpretować jego logu. Ocena wyglądu wskaźnika postępu jest osobną obserwacją GUI. |
+| 7 — połączenia | Skrypt z `-ObserveSeconds 180` + jedna uruchomiona przez Ciebie lokalna transkrypcja. Internet pozostaje włączony. Prześlij ZIP, a adresy/procesy przeanalizujemy na VM. |
+| 6 — odłączona sieć | NIE WYKONANO; odłożone, ponieważ odłączenie koliduje z bieżącą pracą. Syntetyczny test modeli nie zastępuje pełnej pracy aplikacji po odłączeniu internetu. |
+
+Dla punktu7 otwórz EwP i przygotuj krótki materiał z lokalnym ASR (bez chmurowej korekty/tłumaczenia).
+W PowerShell w folderze rozpakowanej paczki0.26.4 uruchom — zmień ścieżkę, jeśli jest inna:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Invoke-EwPWindowsChecks.ps1 -InstallRoot 'D:\tranzkribtz' -ObserveSeconds 180
+```
+
+Po komunikacie `Now start the local transcription` kliknij Uruchom kolejkę. Skrypt najpierw
+wykona lekki probe plików, potem obserwuje TCP przez3 minuty i zapisze ZIP wyników. Nie uruchamia
+instalatora, nie zmienia zapory/sieci i bez `-TestLocalWorkflow` nie powtarza ciężkiego testu modeli.
+Nie musisz sam klasyfikować adresów; zapisz tylko, czy transkrypcja trwała podczas obserwacji.
+Raport z zerem widzianych procesów nie będzie uznany za pomyślną obserwację. Próbkowanie ma
+ograniczenia dotyczące krótkich połączeń, UDP i niezależnych usług systemowych.
+
+Użyj istniejących niezmienionych skryptów z paczki; nie podmieniaj plików wewnątrz niej, bo kontrola
+sum to wykryje. Ta aktualizacja instrukcji i skrócenie komunikatu UI są w kodzie na następną paczkę;
+już zainstalowana0.26.4 zachowuje dotychczasowe brzmienie komunikatu.
+
 ## Wyjaśniony wyjątek self-testu 0.26.4 — 2026-12-01
 
 Przesłany wynik `HF gate initially closed` został przeanalizowany: test zakładał brak modelu,

@@ -3,12 +3,24 @@ Wpisz PASS / FAIL / NIE WYKONANO i krótki opis problemu.
 Nie wpisuj nazw nagrań, pełnych ścieżek, tokenów ani kluczy API.
 
 1. Aktualizacja istniejącej instalacji / świeża instalacja:
-2. Pobieranie FFmpeg 7.1.5 przy aktualizacji starej instalacji:
-3. Przygotowanie danych językowych, potem test modeli offline i widoczny postęp:
+2. AUTOMATYCZNE — FFmpeg 7.1.5: sumy plików sprawdza windows_probe.py, a pobranie/reużycie
+   potwierdza raport instalacji. Nie usuwaj FFmpeg w celu wymuszenia ponownego pobrania.
+   Wynik uzupełnia przegląd raportu na VM, nie musisz sprawdzać tego ręcznie.
+3. AUTOMATYCZNE — dane językowe i syntetyczne testy modeli uruchamia instalator.
+   Wystarczy przesłać raport instalacji; wynik i etapy sprawdzimy na VM. Nie uruchamiaj testu
+   ponownie tylko po to, aby przepisać PASS do checklisty.
 4. Przycisk sprawdzenia telemetrii: moduły Python oraz informacja WebView2/Windows:
 5. Pełna lokalna transkrypcja krótkiego materiału, wyrównanie słów i mówcy:
-6. Pełna lokalna transkrypcja po odłączeniu zewnętrznej sieci (loopback działa):
-7. Obserwacja połączeń zewnętrznych podczas lokalnej transkrypcji:
+6. RĘCZNE — pełna lokalna transkrypcja po odłączeniu zewnętrznej sieci (loopback działa).
+   Jeśli odłączenie przeszkadza w bieżącej pracy, wpisz NIE WYKONANO. Skrypt nie odłączy sieci:
+7. SKRYPT + URUCHOMIENIE KOLEJKI — pozostaw internet włączony. W rozpakowanej paczce uruchom:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Invoke-EwPWindowsChecks.ps1 -InstallRoot 'D:\TWOJA-INSTALACJA' -ObserveSeconds 180
+   Podstaw prawdziwy folder instalacji. Otwórz wcześniej EwP, wybierz lokalny ASR i przygotuj
+   krótki materiał. Po komunikacie "Now start the local transcription" uruchom kolejkę.
+   Wyłącz chmurowe korekty/tłumaczenia dla tej próby. Prześlij wynikowy ZIP; adresy połączeń
+   przeanalizujemy na VM. Nie używaj -SetupOnly ani -TestLocalWorkflow w tej próbie.
+   Zapisz tylko, czy transkrypcja przebiegała podczas obserwacji. Brak połączeń nie dowodzi
+   braku wszystkich prób wysyłania; próbkowanie może pominąć krótkie połączenia i UDP:
 8. Restart, przywrócenie zapisanej pracy bez automatycznego uruchomienia kolejki:
 9. Zamknięcie aplikacji: zapis, brak pozostawionych procesów i blokad:
 10. Wybranie/chmura/korekta: wybór dostawcy, zmiana modelu resetuje dostawcę;

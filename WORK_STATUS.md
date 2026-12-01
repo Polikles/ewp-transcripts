@@ -1,6 +1,16 @@
-# Current status — reviewed HF self-test failure0.26.4, 2026-12-01
+# Current status — Windows0.26.4 works, traffic evidence pending, 2026-12-01
 
-Active checkpoint: docs/checkpoints/2026-12-01-installer-selftest-model-cache.md.
+Active checkpoint: docs/checkpoints/2026-12-01-windows-workflow-confirmation.md.
+Owner confirms update0.26.4, disabled telemetry/embedded-browser controls, actual local large-v2
+transcription and close/reopen PASS. Latest install report confirms language preparation and
+synthetic ASR/PL+EN alignment/diarization diagnostics. No repeated install/heavy model tests needed.
+Checklist2/3 are automatic and reviewed on VM. Next owner action: existing wrapper with
+-InstallRoot and -ObserveSeconds180 while starting a short local-only transcription; keep internet
+connected, return ZIP for agent interpretation. No SetupOnly/TestLocalWorkflow required.
+Full disconnected workflow NOT PERFORMED/deferred due ongoing workstation use; no inferred egress
+or offline guarantee. Remove redundant EN/PL UI clause in Unreleased; installed0.26.4 unchanged.
+Gate1324 PASS; no rebuild/push/Actions/new report/policy/attestation. Prior checkpoint:
+docs/checkpoints/2026-12-01-installer-selftest-model-cache.md.
 Owner0.26.4 short test failed later at `HF gate initially closed`: real cached-model availability
 contaminated a synthetic missing-model assertion. This is a fixture error; actual no-download/
 no-HF behavior is correct. Source fixture isolated and covers missing/cached cases (Unreleased,

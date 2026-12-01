@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "application_version": "0.26.4",
+  "installation_report": {
+    "name": "EwP-setup-report-20261201-100536-580-+0100.txt",
+    "sha256": "903ec7610473b300b27ae436f52d135113065566b8ea703a418bc12360579c83",
+    "bytes": 13519,
+    "markers_confirmed": [
+      "Preparing local sentence-tokenizer data for offline processing",
+      "Testing local models offline on synthetic audio; no user media",
+      "asr_configured",
+      "alignment_pl",
+      "alignment_en",
+      "diarization",
+      "Automatic diagnostics completed",
+      "Installation ready; saved work and model caches were preserved"
+    ]
+  },
+  "owner_reported": {
+    "update": "PASS",
+    "telemetry_settings_and_native_status": "disabled as expected",
+    "real_local_transcription": "PASS, large-v2; audio not requested or collected",
+    "close_and_reopen": "PASS",
+    "full_disconnected_workflow": "NOT PERFORMED; owner needs workstation connectivity for ongoing work",
+    "tcp_observation": "PENDING explicit ObserveSeconds run"
+  },
+  "checklist_status": {
+    "2": "Prior0.26.3 probe verified all11 files at7.1.5; latest update reuses runtime. Basic installed probe may reverify current files. No forced download/reinstallation needed.",
+    "3": "Latest installer ran language preparation and synthetic ASR/PL alignment/EN alignment/diarization stages and completed. No heavy repetition needed; visual progress UI not independently qualified by logs.",
+    "7": "Owner starts one local transcription while existing packet script samples TCP for180s. No disconnect, no installer self-test, no heavy model test flag."
+  },
+  "selftest_failure": "Known synthetic fixture defect, source fix pending next native build; does not invalidate completed production runtime/model checks.",
+  "ui_change": "Remove redundant final Windows-diagnostics clause in EN/PL; shortened copy takes effect in next app build, not immutable installed0.26.4. Technical/archive boundary docs preserved.",
+  "new_native_build": false,
+  "new_report_version": false,
+  "push": false,
+  "actions": false,
+  "paid_calls": 0,
+  "quality_gate": {
+    "passed": 1324,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff": "PASS",
+    "format": "PASS",
+    "mypy_source_files": 127,
+    "elapsed_seconds": 8.63
+  },
+  "current_ffmpeg_reuse": "Latest setup reaches installed-runtime checks without download; bundled setup verifies every pinned FFmpeg file before reuse. Earlier0.26.3 probe independently matched all11 pinned files."
+}

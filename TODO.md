@@ -14,6 +14,19 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Confirmed workflow / remaining evidence — 2026-12-01
+
+- [x] Review latest installation report: update0.26.4, language preparation and sequential
+      synthetic ASR/PL alignment/EN alignment/diarization complete. Owner confirms real large-v2,
+      telemetry Settings and native close/reopen work.
+- [x] Shorten redundant EN/PL Windows-diagnostics UI clause; source-only until next build.
+- [x] Clarify checklist2/3 as automatic report review and7 as script plus queue start; no repeat
+      installation/heavy model tests/SetupOnly required for this already reviewed fixture failure.
+- [ ] Receive TCP observation ZIP from existing packet wrapper with ObserveSeconds180; owner
+      starts one short local-only job, internet remains connected. Agent reviews destinations.
+- [ ] Full disconnected workflow: NOT PERFORMED/deferred while owner needs connectivity for work.
+      No deadline/cancellation/PASS inferred. Keep limitation in next EN review.
+
 ## Self-test follow-up — 2026-12-01
 
 - [x] Inspect returned0.26.4 FAIL: `HF gate initially closed`. Test consulted real cached models;
@@ -36,7 +49,7 @@ feature priority or an instruction to start every optional item in numeric order
       duration versus offline-readiness tradeoff in the next EN review.
 - [x] Deliver corrected local candidate0.26.4 and focused retest instructions; EN v4 in separate local commit500ca2c remains a draft
       pending Windows GUI/offline results. No push/Actions/attestations/PL/policy finalization.
-- [ ] Receive0.26.4 owner short-selftest/native-GUI/real-speech/offline/egress results; fix as needed,
+- [ ] Complete remaining0.26.4 offline/egress evidence after confirmed native GUI/local speech/close; fix as needed,
       then obtain EN report approval before preparing PL and final EN/PL privacy policy.
 
 ## Before and around the first public release

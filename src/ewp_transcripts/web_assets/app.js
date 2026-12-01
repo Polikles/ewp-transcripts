@@ -253,8 +253,8 @@ document.querySelector("#check-telemetry").addEventListener("click", async event
       const native = await window.checkNativeRuntimePrivacy();
       const pl = document.documentElement.lang === "pl";
       const nativeText = native.ok
-        ? (pl ? "WebView2: automatyczne wysyłanie raportów awarii i zapytania SmartScreen są wyłączone w oknie EwP. Diagnostyka Windows pozostaje pod kontrolą systemu; aplikacja nie może wyłączyć wszystkich wymaganych danych diagnostycznych."
-              : "WebView2: automatic crash uploads and SmartScreen requests are disabled in the EwP window. Windows controls its diagnostics; the app cannot disable all required diagnostic data.")
+        ? (pl ? "WebView2: automatyczne wysyłanie raportów awarii i zapytania SmartScreen są wyłączone w oknie EwP. Diagnostyka Windows pozostaje pod kontrolą systemu."
+              : "WebView2: automatic crash uploads and SmartScreen requests are disabled in the EwP window. Windows controls its diagnostics.")
         : (pl ? "Nie udało się potwierdzić ustawień prywatności WebView2."
               : "WebView2 privacy settings could not be confirmed.");
       status.append(document.createElement("br"), document.createTextNode(nativeText));

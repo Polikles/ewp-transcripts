@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Shorten the EN/PL telemetry check message by removing the redundant final Windows-diagnostics
+  clause; keep the OS-control notice and documented security boundaries. Clarify which Windows
+  checks are automatic and how to observe local-transcription traffic without disconnecting the PC.
+
 - Synchronize the bundled EN/PL installation help with the existing maintenance/retention docs.
 
 - Make wizard self-test model availability synthetic throughout: a populated workstation cache

@@ -94,3 +94,12 @@ Active checkpoint2026-12-01-installer-selftest-model-cache.md. Specific reviewed
 owner to Update current0.26.4 without uninstall/model clearing; other FAILs require inspection.
 Corrected fixture's actual Windows test awaits next native build. Await owner GUI/offline/egress;
 archive/report acceptance sequence, immutable deliveries and no push/Actions remain unchanged.
+
+Owner confirmation2026-12-01: updated0.26.4 works, telemetry Settings flags disabled, real local
+large-v2 and close/reopen PASS. Latest install report confirms language preparation and synthetic
+ASR/PL+EN alignment/diarization complete. Active checkpoint now2026-12-01-windows-workflow-confirmation.md.
+Checklist2/3 are automatic report review, no heavy repetition. Next owner run: existing wrapper
+ObserveSeconds180 during short local transcription, keep internet on; agent interprets returned
+addresses. Full disconnected workflow NOT PERFORMED/deferred due ongoing workstation use, not
+passed/cancelled. Requested redundant UI clause removed EN/PL in Unreleased; no native rebuild.
+Preserve0.26.4 packets/V1–V4; no final-policy/report acceptance or push/Actions/attestations inferred.
