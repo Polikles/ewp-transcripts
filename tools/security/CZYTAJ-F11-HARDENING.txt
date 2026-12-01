@@ -1,0 +1,99 @@
+EwP F11 — osobny test hardeningu WebView2, probe v1, 2026-12-01
+
+Cel: sprawdzić, czy udokumentowany tryb InPrivate ogranicza zaobserwowane żądania
+profilu/zdjęcia konta Microsoft i jak wpływa na zapamiętywanie danych przeglądarki.
+Nie jest to aktualizacja EwP ani gotowa poprawka do wdrożenia w aplikacji.
+
+Paczka nie uruchamia zainstalowanego EwP, Pythona, modeli ani chmurowego ASR.
+Nie odczytuje katalogów pracy, profilu przeglądarki EwP ani magazynu kluczy.
+Korzysta z zainstalowanego WebView2 Runtime oraz tego samego SDK 1.0.4370.26.
+Próbne okna WPF działają na systemowym .NET Framework; właściwy EwP używa .NET10.
+Wynik jest wskazówką do hardeningu, nie kwalifikacją pełnej funkcjonalności EwP.
+
+1. Rozpakuj ZIP do zwykłego lokalnego folderu, np. Pobrane. Zostaw wszystkie pliki.
+   W zwykłym PowerShell, po przejściu do rozpakowanego folderu, uruchom:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPHardeningProbe.ps1 -SelfTest
+
+   Oczekiwane: Probe self-test: PASS. To nowy krótki test kolektora/filtrów;
+   nie powtarza self-testu instalatora i nie uruchamia okien ani sesji ETW.
+   Przy FAIL prześlij tekst konsoli i zatrzymaj próbę.
+
+2. Zamknij EwP normalnie. Z tego SAMEGO, ZWYKŁEGO terminala uruchom:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPHardeningProbe.ps1
+
+   Nie uruchamiaj tego polecenia jako administrator. Skrypt sam otworzy osobny
+   kolektor i poprosi przez UAC o uprawnienia do ETW. Potwierdź wyłącznie w tym
+   samym koncie Windows; jeśli UAC wymaga innego konta, anuluj i zgłoś to.
+   Okna WPF pozostają zwykłymi procesami użytkownika, bez praw administratora.
+
+3. Przez około 3–4 minuty niczego nie wpisuj i nie zamykaj okien testowych.
+   Automatycznie pojawią się cztery okna z syntetyczną stroną:
+   A1 zwykły profil → B1 InPrivate → B2 ponownie InPrivate → A2 zwykły profil.
+   Każdy pomiar trwa około 35 sekund. Może być też widoczne okno kolektora.
+   Program sam zamyka swoje próbne okna; nie zabija procesów EwP ani innych aplikacji.
+   Internet pozostaje włączony. Nie trzeba uruchamiać transkrypcji ani testować modeli.
+   Potrzebny jest Windows x64, WebView2 i około 1 GiB wolnego miejsca w profilu.
+
+4. Po zakończeniu prześlij TYLKO wypisany ZIP:
+   EwP-F11-hardening-metadata-DATA-GODZINA.zip
+   do incoming/f11-hardening-v1 na VM.
+
+   Przy błędzie skrypt przygotuje zamiast tego:
+   EwP-F11-hardening-failure-DATA-GODZINA.zip
+   Prześlij ten ZIP i komunikat etapu z terminala. Jeżeli ZIP nie powstał,
+   wystarczą wskazane launcher-failure.json/worker-failure.json i tekst konsoli.
+
+CO ZNACZY WYNIK
+
+INPRIVATE_STILL_MAKES_IDENTITY_REQUESTS — zaobserwowano badane żądania również
+w InPrivate. W tej konfiguracji sam ten przełącznik nie rozwiązuje problemu.
+
+OBSERVED_REDUCTION_CANDIDATE — oba zwykłe przebiegi odtworzyły badane żądania,
+a oba InPrivate ich nie zarejestrowały w dostatecznie wczesnym oknie pomiaru.
+To kandydat do dalszego sprawdzenia, nie gwarancja braku ruchu ani gotowa poprawka.
+
+INCONCLUSIVE — np. zwykłe przebiegi nie odtworzyły żądań, zmienił się runtime,
+spóźnił się filtr albo pomiar był niepełny. Nie uznajemy tego za PASS prywatności.
+
+Osobno zapisujemy wynik znacznika localStorage: czy A2 pamięta zapis z A1
+i czy B2 pamięta zapis z B1. Utrata zapisu po restarcie InPrivate jest ważnym
+ograniczeniem: obecne preferencje i część odzyskiwania edycji EwP korzystają
+z takiego magazynu. Nie przełączamy właściwej aplikacji na ten tryb bez
+zachowania tych funkcji i sprawdzenia zmodyfikowanej aplikacji na Windows.
+
+PRYWATNOŚĆ I ZAKRES
+
+Próba może odtworzyć opisane automatyczne kontakty runtime'u z Microsoftem.
+Nie loguje się aktywnie, nie weryfikuje tokenów i nie wysyła nagrań.
+ETW jest ograniczone do istniejącego PID-u głównej przeglądarki testowej oraz
+pięciu identyfikatorów zdarzeń metadanych. Nie żądamy zdarzeń pełnych nagłówków
+ani UsageLog, które wcześniej zawierały Bearer/CID. Przy braku obsługi filtrów
+kończymy próbę, bez przełączania na cały komputer lub pełne nagłówki.
+
+Surowe pliki PRIVATE-metadata.etl i folder synthetic-browser-profile zostają
+LOKALNIE w nowym folderze:
+%LOCALAPPDATA%\EwPTranscriptsState\F11-hardening-DATA-GODZINA-identyfikator
+NIE PRZESYŁAJ ich ani całego folderu. Mogą zawierać metadane/kopie danych runtime'u.
+Folder jest ograniczony do Twojego konta i SYSTEM; ZIP zawiera tylko jawnie
+wybrane JSON-y z wynikami, bez profilu przeglądarki, surowych ETL i SID-u konta.
+Po zakończeniu analizy możesz ręcznie usunąć cały folder tej próby.
+
+Skrypt nie zmienia rejestru, zapory, proxy, certyfikatów, globalnych zasad,
+ustawień aktualizacji ani profilu/instalacji EwP. Nie używa ukrytych flag WAM.
+Każda sesja ma limit 64 MiB i oddzielny watchdog, który zatrzymuje wyłącznie
+jej losowo nazwany ślad po czasie pomiaru + 30 s. Normalnie ślad zatrzymuje się
+wcześniej. Zabicie także watchdoga może przerwać sprzątanie; w pliku błędu
+kolektora znajduje się wtedy nazwa własnej sesji i dokładne polecenie stop.
+Nie zatrzymuj innych sesji/procesów. W razie błędu zachowaj ZIP wynikowy.
+
+Pomiar zaczyna się po poznaniu PID-u: początek startu może być poza śladem.
+Próbki obejmują główny proces, WinINet i publiczne IPv4 TCP, nie wszystkie API,
+procesy, UDP i IPv6. Nie odszyfrowujemy TLS. Sprawdzamy konkretną hipotezę.
+
+Lokalnie przeszły kompilacja C#5 względem bibliotek .NET Framework4.8 i
+przypiętego SDK, parsery PowerShell, testy atrap filtrów PID+ID, klasyfikacji,
+wykluczania danych poufnych i syntetycznego serwera. Faktyczne WPF/.NET Framework,
+UAC, ETW i zachowanie InPrivate na Twoim Windows wymagają tej próby.
+Sumy plików wykrywają uszkodzenia paczki, nie zastępują podpisu cyfrowego.

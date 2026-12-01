@@ -54,7 +54,10 @@ Older milestone procedures and checkpoints retain evidence, not competing curren
 - [Security/privacy review plan](SECURITY_REVIEW_PLAN.md): local EN report and owner approval first, then framework applicability/mapping; privacy policy gap.
 - [F11 native connection diagnostic](security/F11_NATIVE_TRACE_PLAN.md): optional bounded,
   PID-scoped Windows ETW candidate and [owner instructions](../tools/security/CZYTAJ-F11-NATIVE.txt);
-  portable checks pass, actual Windows execution remains pending.
+  actual returned Windows success path and private review are recorded in the active checkpoint.
+- [F11 supported-hardening study](security/F11_HARDENING.md): isolated regular/InPrivate WPF
+  experiment, persistence impact and [Polish instructions](../tools/security/CZYTAJ-F11-HARDENING.txt);
+  source checks pass, actual hardening-probe Windows measurement pending.
 - [Independent MSIX/Store research plan](MSIX_STORE_PLAN.md) and [versioned release index](../releases/README.md).
 - [Version and delivery policy](VERSIONING.md), [distribution plan](DISTRIBUTION_PLAN.md)
   and [GitHub Actions usage/costs](GITHUB_ACTIONS.md).

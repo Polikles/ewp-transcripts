@@ -1,3 +1,28 @@
+# Current — F11 supported-hardening study, 2026-12-01
+
+Owner chooses hardening research FIRST, preserving workflow/functionality; no residual-risk
+acceptance is inferred. Active checkpoint docs/checkpoints/2026-12-01-f11-hardening-probe.md
+and paired evidence JSON. Source/documentation review found no guaranteed supported native
+identity-request block. OS SSO is already default-off; page controls do not cover all native
+calls. InPrivate is a supported experiment, but localStorage preferences/layout/recovery need
+preservation before any production switch. No undocumented WAM flags or global network changes.
+
+Small standalone synthetic WPF diagnostic compares A1 regular → B1 private → B2 private →
+A2 regular, same pinned SDK/runtime and loopback origin, fresh protected diagnostic profile.
+Ordinary hosts, same-account elevated PID+event-ID-filtered collector; metadata ZIP only.
+No app installation/profile/model/credential-store changes. WPF/.NET Framework differs from
+actual .NET10 app: Windows measurement and later real-app parity remain unqualified.
+Local compile/filter/decoder/export-canary checks pass; actual Windows probe PENDING.
+Delivery: deliveries/ewp-f11-hardening-probe-v1/EwP-F11-hardening-probe-v1.zip;
+see delivery receipt for final hash and source commit. Owner runs new synthetic SelfTest then
+probe, returns ONLY metadata/failure ZIP to incoming/f11-hardening-v1. No repeated W02/W04/
+ASR/reinstall/full-offline tests. EN v11/c3be29c and frozen145 advisory rows unchanged.
+Next: interpret A/B evidence; only if reduction demonstrated consider persistence-compatible
+real-app candidate. F11 remains OPEN; EN acceptance → PL/policy → attestations/release.
+NO PUSH/Actions/publication/paid calls; cumulative spend USD0.0291461230985028369 unchanged.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 # AGENTS.md
 
 ## Current work and authority — 2026-11-27

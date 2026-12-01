@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add an isolated optional F11 hardening probe comparing regular/InPrivate WebView2 sessions,
+  startup identity-request metadata and synthetic browser-storage retention. Ordinary WPF windows,
+  same-account elevated PID+event-ID-scoped collector, no app/profile/model changes or header capture
+  requested. Research candidate only; actual Windows results and full functionality qualification pending.
 - Add a separate optional F11 native WinHTTP/WinINet diagnostic kit: process-filtered ETW for
   one live EwP browser instance, bounded private raw ETL and a three-file metadata-only ZIP.
   Same-account elevated collector leaves the app ordinary-user; no app update, system policy

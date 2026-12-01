@@ -57,12 +57,26 @@ function ConvertTo-EwPHttpMetadata {
             if ($public) {$result.fields[$name]=$public}
         } elseif ($name -in @('method','verb','requestverb') -and $value -cmatch '^(GET|HEAD|POST|PUT|DELETE|OPTIONS|PATCH|CONNECT)$') {
             $result.fields['method']=$value
-        } elseif ($name -in @('port','serverport','remoteport','statuscode','httpstatuscode','errorcode','hresult','length','size','bytes','bytesread','byteswritten','bytesreceived','bytessent','contentlength') -and $value -match '^\d{1,12}$') {
+        } elseif ($name -in @('port','serverport','remoteport','statuscode','responsecode','httpstatuscode','errorcode','hresult','length','size','bytes','bytesread','byteswritten','bytesreceived','bytessent','contentlength') -and $value -match '^\d{1,12}$') {
             $result.fields[$name]=[long]$value
         } else {$result.omittedFields++}
     }
     # UserData, buffers, headers, cookies, credentials, query/path values and stack addresses omitted.
     return [pscustomobject]$result
+}
+
+function Get-EwPFixedIdentityRoute([string]$ObjectName) {
+    # Never export arbitrary path/query/userinfo. Only two independently identified static routes.
+    $uri=$null
+    if ($ObjectName.StartsWith('/')) {
+        $uri=[Uri]::new('https://substrate.office.com'+$ObjectName)
+    } elseif (![Uri]::TryCreate($ObjectName,[UriKind]::Absolute,[ref]$uri)) {return $null}
+    if ($uri.Scheme -notin @('http','https') -or $uri.Host -ne 'substrate.office.com' -or $uri.UserInfo) {return $null}
+    switch ($uri.AbsolutePath.ToLowerInvariant()) {
+        '/imageb2/v1.0/me/image/$value' {return 'microsoft-account-image'}
+        '/profileb2/v2.0/me/v1profile' {return 'microsoft-account-profile'}
+    }
+    return $null
 }
 
 function Write-EwPMetadataZip([string]$Directory,[string]$Destination) {

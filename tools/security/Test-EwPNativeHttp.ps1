@@ -8,7 +8,7 @@ function Invoke-EwPNativeSelfTest {
 <Provider Name="Synthetic" Guid="{11111111-2222-3333-4444-555555555555}"/><EventID>17</EventID><Version>1</Version><Task>3</Task><Opcode>2</Opcode>
 <TimeCreated SystemTime="2026-12-01T10:00:00Z"/><Execution ProcessID="4321"/></System><EventData>
 <Data Name="RequestURL">https://user:CANARYPASSWORD@edge.microsoft.com/componentupdater/private-file?token=CANARYQUERY</Data>
-<Data Name="Verb">POST</Data><Data Name="StatusCode">200</Data><Data Name="ContentLength">5592</Data>
+<Data Name="Verb">POST</Data><Data Name="StatusCode">200</Data><Data Name="ResponseCode">401</Data><Data Name="ContentLength">5592</Data>
 <Data Name="Headers">Authorization: Bearer CANARYAUTH</Data><Data Name="Body">CANARYTRANSCRIPT</Data>
 <Data Name="Cookie">CANARYCOOKIE</Data><Data Name="Unknown">CANARYUNKNOWN</Data>
 <Data Name="ErrorCode">CANARYERROR</Data><Data Name="HostName">localhost</Data>
@@ -17,7 +17,7 @@ function Invoke-EwPNativeSelfTest {
     $arguments=@{Xml=$xml;ExpectedPid=4321;ProviderIds=@($provider);FromUtc=[datetime]'2026-12-01T09:59:00Z';ToUtc=[datetime]'2026-12-01T10:01:00Z'}
     $reduced=ConvertTo-EwPHttpMetadata @arguments
     $json=$reduced | ConvertTo-Json -Depth 6
-    if ($json -match 'CANARY|private-file|token=|Authorization|localhost' -or $reduced.fields.origin -ne 'https://edge.microsoft.com:443' -or $reduced.fields.contentlength -ne 5592) {throw 'Allowlist privacy failure'}
+    if ($json -match 'CANARY|private-file|token=|Authorization|localhost' -or $reduced.fields.origin -ne 'https://edge.microsoft.com:443' -or $reduced.fields.contentlength -ne 5592 -or $reduced.fields.responsecode -ne 401) {throw 'Allowlist privacy/status failure'}
     foreach ($change in @(@{ExpectedPid=9999},@{ProviderIds=@('00000000-0000-0000-0000-000000000000')},@{FromUtc=[datetime]'2026-12-01T10:00:01Z'},@{ToUtc=[datetime]'2026-12-01T09:59:59Z'})) {
         $args2=$arguments.Clone();foreach ($key in $change.Keys) {$args2[$key]=$change[$key]}
         if ($null -ne (ConvertTo-EwPHttpMetadata @args2)) {throw 'PID/provider/time filter failure'}

@@ -33,9 +33,14 @@ feature priority or an instruction to start every optional item in numeric order
       validated. Four OneAuth-labelled WinINet GETs to Microsoft profile/image routes, all401,
       populated Bearer + CID routing headers. Values stay private; no OS key store/active probe.
       [Checkpoint](docs/checkpoints/2026-12-01-f11-etl-review.md); no further unchanged trace needed.
-- [ ] Owner F11 decision: documented native-runtime identity-data residual versus bounded
-      supported-hardening study. InPrivate is a candidate, not a demonstrated network boundary;
-      preferences/recovery use localStorage. No blind default switch/global policy/firewall.
+- [x] Owner chooses bounded supported-hardening study FIRST, preserving workflow/functionality.
+- [x] Review supported APIs and storage use; prepare isolated synthetic A1/B1/B2/A2 WPF probe,
+      scoped metadata-only ETW filters, persistence canary and PL instructions. Local checks PASS.
+- [ ] Owner executes new standalone probe on Windows, metadata/failure ZIP only; interpret actual
+      reduction versus inconclusive/still-active result. [Study](docs/security/F11_HARDENING.md),
+      [checkpoint](docs/checkpoints/2026-12-01-f11-hardening-probe.md). Installed app unchanged.
+- [ ] If evidence supports it, prepare and qualify a persistence-compatible real-app candidate;
+      plain InPrivate is not a production fix. No blind default/global policy/firewall changes.
 - [ ] Review remaining native evidence/owner risk decision, then EN acceptance before PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 

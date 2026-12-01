@@ -6,6 +6,7 @@ namespace EwP.F11
         public int Starts, Enables, Stops;
         public uint StartResult, EnableResult, StopResult;
         public bool BadFilter;
+        public bool ExpectMetadataFilter;
         string ownedName;
         public uint Start(out ulong handle, string name, System.IntPtr properties)
         {
@@ -18,13 +19,23 @@ namespace EwP.F11
         public uint Enable(ulong handle, ref System.Guid provider, ref EnableParameters parameters)
         {
             Enables++;
-            if (handle != 123 || parameters.Version != 2 || parameters.FilterDescCount != 1 || parameters.EnableFilterDesc == System.IntPtr.Zero)
+            if (handle != 123 || parameters.Version != 2 || parameters.FilterDescCount != (ExpectMetadataFilter ? 2 : 1) || parameters.EnableFilterDesc == System.IntPtr.Zero)
                 BadFilter = true;
             else
             {
                 Filter f = (Filter)System.Runtime.InteropServices.Marshal.PtrToStructure(parameters.EnableFilterDesc, typeof(Filter));
                 if (f.Type != 0x80000004 || f.Size != 4 || f.Ptr == 0 ||
                     System.Runtime.InteropServices.Marshal.ReadInt32(new System.IntPtr((long)f.Ptr)) != 4321) BadFilter = true;
+                if (ExpectMetadataFilter)
+                {
+                    Filter e = (Filter)System.Runtime.InteropServices.Marshal.PtrToStructure(System.IntPtr.Add(parameters.EnableFilterDesc, 16), typeof(Filter));
+                    System.IntPtr data = new System.IntPtr((long)e.Ptr);
+                    ushort[] expected = { 101, 103, 104, 203, 305 };
+                    if (e.Type != 0x80000200 || e.Size != 14 || System.Runtime.InteropServices.Marshal.ReadByte(data, 0) != 1 ||
+                        System.Runtime.InteropServices.Marshal.ReadByte(data, 1) != 0 || System.Runtime.InteropServices.Marshal.ReadInt16(data, 2) != 5) BadFilter = true;
+                    for (int i = 0; i < expected.Length; ++i)
+                        if (System.Runtime.InteropServices.Marshal.ReadInt16(data, 4 + 2 * i) != expected[i]) BadFilter = true;
+                }
             }
             return EnableResult;
         }
@@ -62,6 +73,13 @@ namespace EwP.F11
             FakeApi invalid = new FakeApi(); c = New(invalid); c.Start(); failed = false;
             try { c.Enable(System.Guid.NewGuid(), 0); } catch (System.ArgumentException) { failed = true; }
             Check(failed && invalid.Enables == 0); Check(c.Stop()); c.Dispose();
+            FakeApi metadata = new FakeApi(); metadata.ExpectMetadataFilter = true;
+            c = New(metadata); c.Start(); c.EnableMetadataOnly(System.Guid.NewGuid(), 4321);
+            Check(!metadata.BadFilter && metadata.Enables == 1); Check(c.Stop()); c.Dispose();
+            metadata = new FakeApi(); metadata.ExpectMetadataFilter = true; metadata.EnableResult = 87;
+            c = New(metadata); c.Start(); failed = false;
+            try { c.EnableMetadataOnly(System.Guid.NewGuid(), 4321); } catch (System.InvalidOperationException) { failed = true; }
+            Check(failed && !metadata.BadFilter && metadata.Enables == 1); Check(c.Stop()); c.Dispose();
         }
     }
 }

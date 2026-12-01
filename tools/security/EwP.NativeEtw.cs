@@ -126,10 +126,19 @@ namespace EwP.F11
             running = true;
         }
         public void Enable(Guid provider, int processId)
+        { EnableFiltered(provider, processId, null); }
+        public void EnableMetadataOnly(Guid provider, int processId)
+        {
+            // Deliberately excludes request/response-header and UsageLog events (210/211/1057).
+            EnableFiltered(provider, processId, new ushort[] { 101, 103, 104, 203, 305 });
+        }
+        void EnableFiltered(Guid provider, int processId, ushort[] eventIds)
         {
             if (!running || provider == Guid.Empty || processId <= 0) throw new ArgumentException("Invalid PID scope");
             IntPtr pid = Marshal.AllocHGlobal(4);
-            IntPtr descriptor = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(Filter)));
+            int filterSize = Marshal.SizeOf(typeof(Filter));
+            IntPtr descriptor = Marshal.AllocHGlobal(filterSize * (eventIds == null ? 1 : 2));
+            IntPtr events = IntPtr.Zero;
             try
             {
                 Marshal.WriteInt32(pid, processId);
@@ -138,10 +147,22 @@ namespace EwP.F11
                 Marshal.StructureToPtr(f, descriptor, false);
                 EnableParameters p = new EnableParameters();
                 p.Version = 2; p.EnableFilterDesc = descriptor; p.FilterDescCount = 1;
+                if (eventIds != null)
+                {
+                    int size = 4 + 2 * eventIds.Length;
+                    events = Marshal.AllocHGlobal(size);
+                    Marshal.WriteByte(events, 0, 1); // FilterIn, not an exclusion list.
+                    Marshal.WriteByte(events, 1, 0);
+                    Marshal.WriteInt16(events, 2, (short)eventIds.Length);
+                    for (int i = 0; i < eventIds.Length; ++i) Marshal.WriteInt16(events, 4 + 2 * i, (short)eventIds[i]);
+                    Filter ef = new Filter(); ef.Ptr = (ulong)events.ToInt64(); ef.Size = (uint)size; ef.Type = 0x80000200;
+                    Marshal.StructureToPtr(ef, IntPtr.Add(descriptor, filterSize), false);
+                    p.FilterDescCount = 2;
+                }
                 LastCode = api.Enable(handle, ref provider, ref p);
                 if (LastCode != 0) throw new InvalidOperationException("PID-filtered ETW enable failed; no fallback");
             }
-            finally { Marshal.FreeHGlobal(descriptor); Marshal.FreeHGlobal(pid); }
+            finally { if (events != IntPtr.Zero) Marshal.FreeHGlobal(events); Marshal.FreeHGlobal(descriptor); Marshal.FreeHGlobal(pid); }
         }
         public bool Stop()
         {

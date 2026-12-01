@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "owner_authorization": "Investigate supported hardening first without losing or restricting functionality",
+  "status": "Standalone synthetic A/B probe ready for Windows measurement; production unchanged",
+  "sdk": "1.0.4370.26",
+  "product_changed": false,
+  "probe_host_framework": "NET Framework 4.8; production uses NET10",
+  "case_order": [
+    "A1 regular",
+    "B1 InPrivate",
+    "B2 InPrivate",
+    "A2 regular"
+  ],
+  "seconds_per_case": 35,
+  "source_filters": {
+    "pid": true,
+    "wininet_event_ids": [
+      101,
+      103,
+      104,
+      203,
+      305
+    ],
+    "request_header_events_requested": false,
+    "fallback_to_unfiltered": false
+  },
+  "probe_success_archive_members": 9,
+  "source_validation": {
+    "python_pass": 1344,
+    "python_skip": 20,
+    "python_existing_warnings": 2,
+    "integration_pass": 19,
+    "integration_deselected": 4,
+    "csharp5_net48_compile": [
+      "host",
+      "page",
+      "controller"
+    ],
+    "powershell_asts": 5,
+    "watchdog_ast": true,
+    "synthetic_loopback_http_csp_markers": true,
+    "filter_classifier_route_and_real_archive_canaries": true,
+    "old_decoder_and_zip_regression": true,
+    "nuget_canonical_content_hash_matches_existing_lock": true,
+    "nuget_integrity_and_crypto_signature": true,
+    "independent_certificate_chain_audit": false
+  },
+  "actual_windows_probe": "PENDING",
+  "production_feature_parity": "NOT QUALIFIED",
+  "formal_report_unchanged": "EN v11 local c3be29c",
+  "w02": "COMPLETE",
+  "w04": "COMPLETE",
+  "disconnected_app_test": "DEFERRED",
+  "paid_provider_spend_usd": "0.0291461230985028369",
+  "push_actions_policy_attestations": false
+}

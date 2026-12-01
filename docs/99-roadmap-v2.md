@@ -36,6 +36,14 @@ identity-data behavior is confirmed; owner residual/mitigation decision remains 
 unchanged trace/reinstall/model test or blind InPrivate/default/network policy change.
 No updater disabling/global trace/TLS fallback or app/model rebuild. No push/Actions.
 
+Owner follow-up: supported-hardening research FIRST, no risk acceptance. Active checkpoint
+[isolated hardening probe](checkpoints/2026-12-01-f11-hardening-probe.md) supersedes the pending
+owner choice above. [API/source study](security/F11_HARDENING.md): no guaranteed native block;
+InPrivate may reduce requests but affects browser persistence. Small standalone A1/B1/B2/A2
+synthetic probe prepared; source checks pass, actual Windows measurement PENDING. No production
+profile/default/dependency/model change. Real-app persistence parity would be a later candidate
+only if this experiment supports it. W02/W04 stay complete, offline deferred, ENv11 unchanged.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library
