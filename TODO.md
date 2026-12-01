@@ -14,6 +14,17 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## Self-test follow-up — 2026-12-01
+
+- [x] Inspect returned0.26.4 FAIL: `HF gate initially closed`. Test consulted real cached models;
+      the production no-download/no-HF gate was correct. Isolate synthetic model availability
+      throughout the self-test, explicitly cover missing/cached scenarios and restore fixtures.
+- [ ] Qualify the corrected self-test on Windows in the next requested native build; current
+      source-only test change is not Windows PASS. Do not rebuild immutable0.26.4 in place.
+- Reviewed exception for this specific0.26.4 failure: owner may continue with Update, preserving
+  the existing install/cache. No uninstall/reinstall/cache clearing required. No claim that all
+  later self-test assertions or actual GUI/offline workflow have passed.
+
 ## Active Windows feedback — 2026-11-29
 
 - [x] Diagnose/fix0.26.3 GUI startup: long uninitialized page, Loading footer and failed safe-close.

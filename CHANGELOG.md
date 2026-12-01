@@ -4,6 +4,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Synchronize the bundled EN/PL installation help with the existing maintenance/retention docs.
+
+- Make wizard self-test model availability synthetic throughout: a populated workstation cache
+  must not invalidate the missing-model/HF-token scenario. Exercise both cached/no-token and
+  missing/required-token cases, and restore the prior fixture after model-maintenance checks.
+  This is a self-test correction; existing0.26.4 product behavior and immutable binaries are unchanged.
+
 ## 0.26.4 — 2026-11-29 (internal Windows feedback corrections)
 
 - Fix full GUI initialization: insert provider routing beside the actual model input and create

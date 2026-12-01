@@ -32,7 +32,8 @@ sealed partial class Wizard
         "Install detects other roots before checks/downloads", "existing older/same/newer installation guidance", "late appearing installation blocks before operation", "consistent fresh-install 25 GB labels",
         "no installation/model/provider operation; broker transport probe only",
         "AMD display-adapter warning, acknowledgement and mixed-GPU host result",
-        "NVIDIA architecture/driver and low-VRAM notices with cloud-safe/local-choice gates"
+        "NVIDIA architecture/driver and low-VRAM notices with cloud-safe/local-choice gates",
+        "deterministic missing/cached model fixtures independent of workstation snapshots"
     ];
 
     internal async Task SelfTest(string? previewDirectory)
@@ -40,6 +41,8 @@ sealed partial class Wizard
         testing = true;
         // Self-tests must not discover the owner's real registered installation.
         FindInstallation = (_, _) => null;
+        // Model availability is a fixture too: a workstation can already cache pyannote.
+        ModelMissingBytes = model => model.Bytes;
         SelectOperation("install");
         var directory = Path.Combine(temporary, "test-target"); Directory.CreateDirectory(directory);
         root.Text = directory; DiskProbe = _ => (100_000_000_000L, "TEST-VOLUME");
@@ -68,7 +71,12 @@ sealed partial class Wizard
         var cpu = HostStrings(); Assert(cpu.Contains("64-bit processor: Test CPU"), "host structured model");
         language.SelectedIndex = 1; Assert(HostStrings().Contains("Procesor 64-bit") && !HostStrings().Contains("GB free"), "cached host PL");
         language.SelectedIndex = 0; Assert(HostStrings().Contains("GB free") && HostStrings().Contains("25 GB required") && !HostStrings().Contains("20 GB required") && !HostStrings().Contains("wolne"), "cached host EN has full 25GB requirement");
-        await Next(); Assert(page == 2 && !CanAdvance && !terms.IsEnabled, "HF gate initially closed");
+        await Next(); Assert(page == 2, "model page follows host checks");
+        ModelMissingBytes = _ => 0; ResetModelState(); Render();
+        Assert(CanAdvance && !NeedsHf && !hfValid && terms.IsChecked != true,
+            "cached gated models need neither an HF token nor download acknowledgement");
+        ModelMissingBytes = model => model.Bytes; ResetModelState(); Render();
+        Assert(!CanAdvance && NeedsHf && !terms.IsEnabled, "HF gate initially closed");
         language.SelectedIndex = 1; await Capture(previewDirectory, "pl-models-before-token"); language.SelectedIndex = 0;
         local.IsChecked = false; Assert(CanAdvance, "cloud/review install needs no credential");
         local.IsChecked = true; hfSecret = "synthetic-hf-never-sent"; hfValid = true; Render();
@@ -256,6 +264,7 @@ sealed partial class Wizard
 
     async Task TestModelMaintenance(string? previews)
     {
+        var priorMissing = ModelMissingBytes;
         busy = finished = successful = false; language.SelectedIndex = 1;
         string existing = Path.Combine(temporary, "test-model-maintenance"); Directory.CreateDirectory(existing);
         File.WriteAllText(Path.Combine(existing, "owner.json"), JsonSerializer.Serialize(new { kind = "ewp-transcripts-managed-v1", root = existing }));
@@ -286,7 +295,7 @@ sealed partial class Wizard
         reinstallModels = true; selectedModels.Add("diarization"); Render(); UpdateLayout();
         Assert(NeedsHf && DownloadModels.Single().Code == "diarization", "explicit reinstall unlocks selected gated download");
         await Capture(previews, "pl-models-explicit-reinstall");
-        ModelMissingBytes = model => model.MissingBytes();
+        ModelMissingBytes = priorMissing;
         SelectOperation("repair"); page = ProgressPage; busy = true; Render(); UpdateLayout();
         var details = FindVisual<Expander>(body).Single(); details.IsExpanded = true;
         progressStage = "dependencies"; Render(); UpdateLayout();

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "tested_candidate": "0.26.4",
+  "returned_selftest_error": "HF gate initially closed",
+  "installer_selftest_exit_code": 2,
+  "packet_digests_verified": true,
+  "actual_powershell_script_parsing_errors": 0,
+  "cause": "Synthetic missing-model/HF test used the real workstation snapshot availability probe; complete cached gated model makes no-token continuation correct. No model-file inventory requested/read.",
+  "scope": "Self-test fixture correction only; next native build must execute it on Windows. Existing0.26.4 binaries unchanged.",
+  "guidance": "For this specific reviewed assertion, continue Update0.26.4 without uninstall/cache clearing; no blanket exception for other failures.",
+  "incoming_files": {
+    "EwP-Windows-results-0.26.4-20261201-095430-445.zip": {
+      "sha256": "8b5ae78b22ebe714f963c697f18047e358ec26c92a213652c17af0cab0c99fb4",
+      "bytes": 1884
+    },
+    "EwP-setup-selftest-20261201-095430-445.json": {
+      "sha256": "4995bd93a0762ea44c61ee6ec4a523373440887fca237fb22bf8b1297f354fd6",
+      "bytes": 347
+    },
+    "EwP-test-run-20261201-095430-445.json": {
+      "sha256": "10cd184156a53c44d3ddbec9517ea3f2f4e3c05218823bb79c928899b190fc2c",
+      "bytes": 1151
+    }
+  },
+  "new_native_build": false,
+  "native_windows_test_of_fix": false,
+  "paid_calls": 0,
+  "actions": false,
+  "push": false,
+  "private_audio_or_actual_api_keys_accessed": false,
+  "additional_doc_drift": "Old final gate preceded last EN/PL installation-doc append; help mirrors synchronized in Unreleased; retain limitation for next report.",
+  "quality_gate": {
+    "passed": 1324,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff": "PASS",
+    "format": "PASS",
+    "mypy_source_files": 127,
+    "native_WPF_selftest": "not executed on Linux"
+  },
+  "old_packet_sha256": "5ef96639e9fc655e1587c203bf9257524b81a94c24b24f80c36f80bce66363ed"
+}

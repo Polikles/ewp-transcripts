@@ -1,6 +1,13 @@
-# Current status — Windows feedback fixes0.26.4, 2026-11-29
+# Current status — reviewed HF self-test failure0.26.4, 2026-12-01
 
-Active checkpoint: docs/checkpoints/2026-11-29-windows-security-feedback.md.
+Active checkpoint: docs/checkpoints/2026-12-01-installer-selftest-model-cache.md.
+Owner0.26.4 short test failed later at `HF gate initially closed`: real cached-model availability
+contaminated a synthetic missing-model assertion. This is a fixture error; actual no-download/
+no-HF behavior is correct. Source fixture isolated and covers missing/cached cases (Unreleased,
+not rebuilt/native-qualified). User may continue current0.26.4 Update for this specific reviewed
+failure; no reinstall/model deletion or new packet required. Other FAILs still require review.
+Next: owner update/native GUI/closing and remaining offline/egress results. No push/Actions.
+Previous checkpoint: docs/checkpoints/2026-11-29-windows-security-feedback.md.
 Owner returned0.26.3 Windows reports: installer self-test FAIL; synthetic RTX3090 model/native/
 credential checks PASS; GUI startup FAIL after update and clean install. No egress observation
 (0 seconds) or real-speech/offline acceptance. Raw incoming reports remain private.

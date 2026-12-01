@@ -239,3 +239,9 @@ uv run --locked transcriber gui
 ```
 
 Do not reinstall everything or redownload models on every update. Use [Windows repair](windows-native.md) or [Ubuntu upgrade recovery](ubuntu-upgrade.md) after relevant diagnostics. Launch prints the local URL, normally `http://127.0.0.1:8765/`; `gui --no-open-browser` and `gui --port 8766` are available. Closing the browser does not stop processing. See [Saved work](saved-work.md), [Files/exports](outputs.md) and [Troubleshooting](troubleshooting.md) before moving or deleting project files.
+
+Internal0.26.4 maintenance retains the active runtime and one genuine previous version for rollback.
+Same-version repair keeps that older version. Older owned application environments/wizards are
+removed after successful activation; user-added files and models stay. The Windows size estimate
+counts hardlinked files once, excludes outputs/work-state and is refreshed after cleanup; it
+includes retained rollback/cache/models and is not a physical-allocation measurement.

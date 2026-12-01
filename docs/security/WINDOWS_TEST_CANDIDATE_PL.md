@@ -4,6 +4,16 @@ To lokalny, niepodpisany kandydat do sprawdzenia poprawek bezpieczeństwa i prac
 Nie jest wydaniem publicznym. Nie było push ani GitHub Actions. Raport i polityka pozostają
 niezatwierdzone; kolejny raport EN powstanie po wynikach tych testów. Modele/rodzina ML są te same.
 
+## Wyjaśniony wyjątek self-testu 0.26.4 — 2026-12-01
+
+Przesłany wynik `HF gate initially closed` został przeanalizowany: test zakładał brak modelu,
+ale korzystał z rzeczywistego cache komputera. Przy kompletnym pobranym pyannote poprawnie nie
+potrzeba tokenu, co przeczyło założeniu testu. To **ten konkretny wyjaśniony błąd testu**:
+można kontynuować przez **Aktualizuj0.26.4**, zachowując istniejącą instalację i modele. Nie
+instaluj od zera ani nie czyść cache w celu naprawienia tego testu. Inne wyniki FAIL nadal
+wymagają przeglądu. Poprawka izolacji testu jest w kodzie Unreleased, nie w starej paczce;
+nie należy oczekiwać PASS po ponownym uruchomieniu tego samego EXE z tym samym cache.
+
 ## Poprawki po Twoich wynikach 0.26.3
 
 Poprzedni test instalatora miał **FAIL**, a syntetyczny test modeli miał **PASS**. Wyniki dotyczą

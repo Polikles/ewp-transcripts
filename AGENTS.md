@@ -255,3 +255,11 @@ EN v4 archived alone in local commit500ca2c, still DRAFT. Exact packaged browser
 1324 local tests/19 integration PASS. Actual corrected Windows GUI/real speech/offline/egress
 await owner;0.26.3 synthetic GPU/store PASS need not repeat. incoming/windows-0.26.4 for returns.
 No more changes/rebuilds until new evidence unless delivery verification itself reveals a defect.
+
+Owner return2026-12-01:0.26.4 self-test failed at HF gate initially closed, after the prior
+host gate passed. Synthetic test still used real cached model availability. Source-only fixture
+fix plus cached/missing scenarios and bundled help/doc resync; NO new binary/build/version here.
+Active checkpoint2026-12-01-installer-selftest-model-cache.md. Specific reviewed exception allows
+owner to Update current0.26.4 without uninstall/model clearing; other FAILs require inspection.
+Corrected fixture's actual Windows test awaits next native build. Await owner GUI/offline/egress;
+archive/report acceptance sequence, immutable deliveries and no push/Actions remain unchanged.
