@@ -79,5 +79,54 @@
     "diagnostics": "Fixed failed phase, bootstrap stage/type/exit; no arbitrary stderr/path/request secret logging",
     "actual_windows": "PENDING; no UAC qualification claimed",
     "browser_traffic_mitigation": "NONE new; same supported known opt-outs; no unsafe unsupported switches/global policy/firewall changes"
-  }
+  },
+  "artifact_verification": {
+    "version": "0.26.6",
+    "source_commit": "2c81089962425aff80dd06ae06ddcc8ea5e2f19d",
+    "source_clean": true,
+    "all_bundle_member_digests": "PASS",
+    "exe_sha256": "384858ff15b5abb3aef0ea6509a63d7fd8aacd3afd155c25fe8bd65e18ee8f2b",
+    "exe_bytes": 142227790,
+    "desktop_sha256": "49530fef3c9f0ec6efd35357da3da9673fa5e4abb39da99062f8dc2c8c70f765",
+    "AMD64_Windows_GUI_PE_headers": "PASS",
+    "previous_products_unchanged": {
+      "0.26.2": 6,
+      "0.26.3": 6,
+      "0.26.4": 6,
+      "0.26.5": 6
+    },
+    "previous_packets_unchanged": [
+      "0.26.3",
+      "0.26.4",
+      "0.26.5"
+    ],
+    "cross_build": "PASS",
+    "actual_Windows_execution": false
+  },
+  "parser": {
+    "result": "PASS",
+    "package": "System.Management.Automation7.6.10",
+    "checks": [
+      "wrapper",
+      "sampler",
+      "rendered actual C# production bootstrap",
+      "rendered actual C# synthetic bootstrap"
+    ],
+    "actual_Windows_execution": false
+  },
+  "delivery": {
+    "packet": "/home/linuch/project-ewp/deliveries/ewp-0.26.6-windows-security-tests/EwP-Windows-security-tests-0.26.6.zip",
+    "bytes": 136269292,
+    "sha256": "707ef8e7e97a2743939da9912554370eff06c6ae09c9896567eb31ace790d648",
+    "members": 16,
+    "CRC_SHA_and_all_member_digests": "PASS"
+  },
+  "source_commit": "2c81089962425aff80dd06ae06ddcc8ea5e2f19d",
+  "report_commit": "08ed43d3b908f0d3e8c865e9a323af572f8c4a70",
+  "report_status": "EN v6 DRAFT; separate local commit08ed43d; not owner-approved",
+  "next_owner": "Run ONLY SetupOnly from complete0.26.6 packet as ordinary user; keep installed0.26.5/models. Return ZIP. Targeted save-close0.26.5 confirmation if not done; offline deferred. No duplicate TCP/model campaign.",
+  "no_new_webview_network_controls": true,
+  "push": false,
+  "actions": false,
+  "paid_provider_calls": 0
 }

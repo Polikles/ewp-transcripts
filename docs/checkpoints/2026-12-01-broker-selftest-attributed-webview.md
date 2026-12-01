@@ -24,3 +24,26 @@ Local gate1328 PASS/20 skips/2 existing fork warnings; Ruff/format/mypy127files 
 Integration19 PASS/4deselected. Initial sandbox local-socket denials and stale editable-version
 metadata were resolved with offline uv sync and authorized loopback execution; no source
 regression inferred. WPF cross-build and actual Windows self-test remain pending.
+
+## Delivery READY
+
+Candidate0.26.6 source2c81089962425aff80dd06ae06ddcc8ea5e2f19d; EN v6 DRAFT in its own local
+commit08ed43d, not owner-approved. Locked self-contained cross-build/AMD64GUIPE/source-clean/
+every bundle-member digest PASS. Parser NuGet7.6.10: wrapper/sampler and actual rendered
+production/synthetic bootstrap syntax PASS, not Windows5.1 execution. Production protected
+extraction retained; synthetic private extraction ACL/authentication still Windows pending.
+
+Packet: /home/linuch/project-ewp/deliveries/ewp-0.26.6-windows-security-tests/EwP-Windows-security-tests-0.26.6.zip
+136269292 bytes; SHA256 707ef8e7e97a2743939da9912554370eff06c6ae09c9896567eb31ace790d648.
+16 members, CRC/manifest/every member SHA PASS; six standalone products in
+deliveries/ewp-0.26.6-installers. All24 previous0.26.2–0.26.5 products plus three previous packets
+verify unchanged. Prior reports V1–V5 remain unmodified. Curated private build/parser/quality/
+verification evidence outside Git; no recordings/keys/provider calls.
+
+Next owner: ordinary-user SetupOnly from new full packet FIRST; no update/uninstall/model repeat
+or duplicate network sample requested. Keep0.26.5 installed. Optional outstanding0.26.5
+deleted-workspace save-close confirmation uses isolated test data, not real outputs. F11 public
+WebView2 purpose/payload OPEN despite confirmed EwP instance; supported API limits documented.
+No unsafe flags/global policy/firewall changes. Full disconnected workflow stays deferred.
+After results: next EN review/acceptance → PL and EN/PL policy → attestations/release.
+No push/Actions/final approval inferred.

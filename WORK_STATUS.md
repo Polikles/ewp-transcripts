@@ -1,3 +1,16 @@
+# Current delivery — broker self-test0.26.6 READY, 2026-12-01
+
+Delivery0.26.6 READY, source2c81089; EN v6 DRAFT own local commit08ed43d.
+Packet 136269292B SHA256707ef8e7e97a2743939da9912554370eff06c6ae09c9896567eb31ace790d648;16 member CRC/SHA PASS.
+Cross-build/PE/digests and4 PS grammar checks PASS;1328 tests/19 integration. Actual corrected
+Windows self-test NOT EXECUTED here. Keep0.26.5 installed; owner runs ONLY ordinary-user
+SetupOnly first from complete0.26.6 packet, returns incoming/windows-0.26.6. No duplicate model/
+network test or reinstall. Native0.26.5 probe PASS; F11 confirmed EwP WebView HTTPS remains OPEN
+for purpose/payload. Offline deferred, targeted deleted-output close not explicitly confirmed.
+All24 previous products/3 packets unchanged. No push/Actions/PL/policy/attestations.
+
+Earlier status follows as history.
+
 # Current — broker fixture and confirmed native browser traffic, 2026-12-01
 
 Latest2026-12-01 owner return0.26.5: update succeeded (setup report missing); native probe PASS.

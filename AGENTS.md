@@ -299,3 +299,12 @@ public HTTPS; purpose/payload UNKNOWN, F11 OPEN. Slack/Office do not negate attr
 34 rounds/182.32s/444 queries/326 no-socket/0 errors,142 rows66local76public at2 endpoints.
 Full offline deferred; deleted-output close retest not explicitly confirmed. Active checkpoint
 2026-12-01-broker-selftest-attributed-webview.md. NO PUSH/Actions/PL/policy/attestations.
+
+Delivery0.26.6 READY, source2c81089; EN v6 DRAFT own local commit08ed43d.
+Packet 136269292B SHA256707ef8e7e97a2743939da9912554370eff06c6ae09c9896567eb31ace790d648;16 member CRC/SHA PASS.
+Cross-build/PE/digests and4 PS grammar checks PASS;1328 tests/19 integration. Actual corrected
+Windows self-test NOT EXECUTED here. Keep0.26.5 installed; owner runs ONLY ordinary-user
+SetupOnly first from complete0.26.6 packet, returns incoming/windows-0.26.6. No duplicate model/
+network test or reinstall. Native0.26.5 probe PASS; F11 confirmed EwP WebView HTTPS remains OPEN
+for purpose/payload. Offline deferred, targeted deleted-output close not explicitly confirmed.
+All24 previous products/3 packets unchanged. No push/Actions/PL/policy/attestations.

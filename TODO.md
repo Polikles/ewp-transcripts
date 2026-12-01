@@ -20,10 +20,10 @@ feature priority or an instruction to start every optional item in numeric order
       FAIL at same-user broker startup. Trace non-elevated fixture using administrator-only path.
 - [x] Attribute public HTTPS to actual EwP WebView2 browser/child;34 rounds/0 query errors.
       Purpose/payload unknown, F11 OPEN; Slack/Office cannot explain away the process evidence.
-- [ ] Fix unprivileged broker fixture and improve content-free failure diagnostics, test/build
-      new immutable candidate; owner runs SetupOnly before any further update/model operations.
-- [ ] Research supported browser traffic controls; keep global policy/firewall changes outside
-      automatic installer hardening. Record actual guarantees and tradeoffs in archived EN v6.
+- [x] Fix unprivileged broker fixture and improve content-free failure diagnostics; build0.26.6
+      immutable candidate. Cross-build/grammar checks pass; actual corrected Windows test pending.
+- [x] Research supported browser traffic controls; no global policy/firewall/unsupported flag
+      changes. Archived EN v6 (own local commit08ed43d) records actual limits/tradeoffs, not approval.
 - [ ] Owner Windows corrected self-test, deleted-output close confirmation and EN review;
       disconnected full workflow deferred. No report/policy acceptance inferred.
 
@@ -41,8 +41,9 @@ feature priority or an instruction to start every optional item in numeric order
       no-match from errors for follow-up attribution; no command lines/profile/media collection.
 - [x] Build/test immutable0.26.5 local packet;1328 tests/19 integration/17 packaged browser groups PASS.
       Corrected WPF fixture actual execution still pending; EN v5 DRAFT separate local commit e652c81.
-- [ ] Owner Windows auto-save/close retest and attribution-capable network sample after update.
-      Full offline disconnect remains deferred; EN report/policy acceptance remains outstanding.
+- [x] Receive/review attribution-capable0.26.5 sample; confirms EwP browser/child ownership.
+- [ ] Owner auto-save/close special-case confirmation; full offline deferred and EN report/policy
+      acceptance outstanding. Current0.26.5 need not be updated for self-test-only correction.
 
 ## Confirmed workflow / remaining evidence — 2026-12-01
 
@@ -52,8 +53,8 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Shorten redundant EN/PL Windows-diagnostics UI clause; source-only until next build.
 - [x] Clarify checklist2/3 as automatic report review and7 as script plus queue start; no repeat
       installation/heavy model tests/SetupOnly required for this already reviewed fixture failure.
-- [ ] Receive TCP observation ZIP from existing packet wrapper with ObserveSeconds180; owner
-      starts one short local-only job, internet remains connected. Agent reviews destinations.
+- [x] Receive/review0.26.4 and attributed0.26.5 TCP observations; EwP WebView2 public HTTPS
+      confirmed; purpose/payload unknown, F11 OPEN. No duplicate unchanged sample requested.
 - [ ] Full disconnected workflow: NOT PERFORMED/deferred while owner needs connectivity for work.
       No deadline/cancellation/PASS inferred. Keep limitation in next EN review.
 
