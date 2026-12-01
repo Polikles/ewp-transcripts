@@ -1,5 +1,11 @@
 # Current — F11 native identity-data requests confirmed, 2026-12-01
 
+EN v11 DRAFT archived alone in local commitc3be29c; priorV1–V10/145 frozen rows unchanged.
+Private ETL review is complete for the four observed OneAuth/profile/image exchanges. No
+further unchanged trace/file/reinstall/model test is needed. Owner F11 residual-versus-bounded-
+hardening decision and EN review remain next; no production InPrivate/network-policy change,
+PL/finalpolicy/attestations/push/Actions. Secret-bearing ETL stays private; real-value exclusion PASS.
+
 F11 private ETL reviewed2026-12-01. Active checkpoint
  docs/checkpoints/2026-12-01-f11-etl-review.md + aggregate evidence. Raw655360B SHA256
 09bac0c1762bacb07d3ed3d436f8d56b9ba589251e41eb7aa91819ba6b48153a, moved unchanged from

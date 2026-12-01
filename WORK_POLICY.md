@@ -280,3 +280,9 @@ Isolated Dissect3.14 reader+helpers used only locally with sockets denied/bounds
 production dependency changes. Raw and method snapshots private; no auth/CID/query/body values
 in repo. ENv11 next ownLOCALcommit; priorV1–V10/145frozenrows and binaries unchanged.
 Owner EN review/decision→PL+EN/PLpolicy→attestations/release. NO PUSH/Actions/paidcalls; spend unchanged.
+
+EN v11 DRAFT archived alone in local commitc3be29c; priorV1–V10/145 frozen rows unchanged.
+Private ETL review is complete for the four observed OneAuth/profile/image exchanges. No
+further unchanged trace/file/reinstall/model test is needed. Owner F11 residual-versus-bounded-
+hardening decision and EN review remain next; no production InPrivate/network-policy change,
+PL/finalpolicy/attestations/push/Actions. Secret-bearing ETL stays private; real-value exclusion PASS.
