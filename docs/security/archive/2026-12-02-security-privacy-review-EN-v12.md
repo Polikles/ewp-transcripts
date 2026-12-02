@@ -1,0 +1,813 @@
+# Internal cybersecurity and privacy review — EN v12
+
+**Date:** 2026-12-02 UTC. **Status:** intermediate maintainer review; NOT final or owner-approved.
+This is our own project review, not an independent auditor's assessment. Applicable-framework
+mapping follows separately. Owner acceptance of EN still precedes corresponding PL and updated
+EN/PL privacy policy; attestations/release preparation follow afterward. No push/Actions/publication.
+Each report has its own local commit. The privacy policy remains a draft.
+
+**Reviewed implementation:** product `2c81089962425aff80dd06ae06ddcc8ea5e2f19d` (0.26.6 installer-test correction); NetLog kit source `859ef40cd2e07afdbb56df42a10b43c1b3bd3911`; native ETW kit source `9ecf06b10345a6086b6a53c92e57a171fbe3b2da`. Hardening-probe source `4d8c004eee971843e6937f7ac4e063f07b2d0e94` adds a separate synthetic WPF comparison. Actual owner
+Windows evidence includes0.26.3/0.26.4/0.26.5 plus the corrected0.26.6 installer self-test, now PASS.
+The installed application is still last reported as0.26.5; this follow-up changes documentation only.
+All prior packages and [V1](2026-11-28-security-privacy-review-EN-v1.md),
+[V2](2026-11-28-security-privacy-review-EN-v2.md), [V3](2026-11-28-security-privacy-review-EN-v3.md),
+[native inventory](2026-11-28-native-component-inventory-EN.md),
+[V4](2026-11-29-security-privacy-review-EN-v4.md) and
+[V5](2026-12-01-security-privacy-review-EN-v5.md) and
+[V6](2026-12-01-security-privacy-review-EN-v6.md) and
+[V7](2026-12-01-security-privacy-review-EN-v7.md) and
+[V8](2026-12-01-security-privacy-review-EN-v8.md) and
+[V9](2026-12-01-security-privacy-review-EN-v9.md) and
+[V10](2026-12-01-security-privacy-review-EN-v10.md) and
+[V11](2026-12-01-security-privacy-review-EN-v11.md) remain immutable.
+
+## 1. Outcome and new evidence
+
+**New result:** owner-authorized supported-hardening research tested ordinary versus InPrivate
+WebView2 profiles on the owner's Windows machine. **InPrivate did not prevent the identified
+Microsoft account profile/image requests and did not retain the synthetic browser-storage
+marker after restart.** It is rejected as a mitigation meeting the owner's requirement to
+preserve functionality. No production profile/default or app change is made from this result.
+
+The returned metadata ZIP has nine expected JSON members, valid CRC,8217 bytes, SHA256
+`d4a66c844ad700aa93739fb7ccd730e2c05bbfd9ebe1eeb89e0b4a55f581ca10`.
+The independently verified sequence is A1 regular, B1 InPrivate, B2 InPrivate, A2 regular:
+
+| Run | Effective InPrivate | Observation seconds | Profile/image request events |401 response events | Storage marker before → after |
+|---|---|---|---|---|---|
+| A1 | false |35.08 |0 |0 | absent → regular-marker |
+| B1 | true |35.39 |4: two image, two profile |4 | absent → private-marker |
+| B2 | true |35.07 |4: two image, two profile |4 | absent → private-marker |
+| A2 | false |35.41 |4: two image, two profile |4 | regular-marker → regular-marker |
+
+All four use the same reported runtime158.0.4370.45, explicit SSO-off, ready synthetic pages,
+working storage within each session, source PID+event-ID filters, normal trace STOP and zero
+reported scope/read/socket/loss counters. Retained provider/PID/time/ID and exported
+counts agree.51 metadata events total; startup gaps0.6531–0.6887s. Network presence in BOTH
+InPrivate runs defeats a guarantee of suppression. A1 is empty, so this is **not** a controlled
+estimate of rate reduction, proof that regular mode is silent, or evidence that InPrivate
+causes more traffic. Startup gaps and finite samples still limit negative observations.
+
+Both private runs lack the preceding marker; A2 retains A1's regular marker. Current app
+preferences/layouts and part of edit recovery use browser storage. There is no reason to build
+a persistence adapter for this failed network candidate. A later materially different, effective
+candidate could reopen that design only with relevant real-app validation.
+
+Earlier V11 remains evidence of four native profile/image GETs with populated opaque Bearer
+and CID routing headers, all401, locally correlated to OneAuth-labelled roots. New probe
+intentionally requests no header/UsageLog events and provides NO new evidence about header
+values, credentials/account origin or exact vendor caller. These captures do not establish
+an audio/transcript upload, retention behavior or comprehensive absence of egress. The prior
+5592-byte updater JSON is a separate flow; its unlogged body remains unknown.
+
+**F11 remains CONFIRMED native account-data exchange; a no-impact blocking mitigation has not
+been demonstrated and residual acceptance remains OPEN.** Supported InPrivate has now been
+measured and rejected, rather than left as a theoretical next step. No repeat of this probe,
+raw upload, reinstall/model/disconnection test is requested. Further isolation/interface or
+vendor-remedy research would be a different scope, not an already qualified simple fix.
+
+W02's complete0.26.6 Windows synthetic self-test and W04's owner-confirmed save-close after
+clearing outputs remain complete. No new application/model/runtime change or repeated test is
+needed. No final owner approval, privacy-policy finalization, PL, attestations or publication.
+
+The owner reports a successful update to0.26.5, but did not save its setup report. This does
+not warrant reinstalling or redownloading models. It also supplies no new independent evidence
+for the update's language/model diagnostic stages. The installed native probe returns PASS.
+The owner subsequently explicitly confirmed the deleted-output save-close scenario after update;
+this closes W04 for the reported Windows case, retaining its earlier failed state and corrections.
+
+The0.26.5 wizard self-test advanced past the previous cached-model assertion and failed in the
+synthetic same-user broker startup: `Elevated bootstrap exited before authentication`. Source
+inspection found that test mode launches without UAC but creates an administrator-owned
+CommonProgramFiles extraction directory with an Administrators/SYSTEM-only ACL. That fixture
+requires rights it intentionally does not request. The old report contains no actual token/
+bootstrap error, so the precise underlying OS exception was not captured. The corrected0.26.6
+fixture uses private current-user temporary extraction, checks its ACL inside the authenticated
+worker and reports bounded failure-stage/type/exit metadata. Production elevated extraction and
+kernel peer-PID/SID authentication remain protected. The returned0.26.6 native self-test now
+passes on Windows, including actual worker authentication and private extraction ACL assertions.
+The same-user test path does not request or qualify a genuine UAC transition.
+
+The previous180-second observation **CONFIRMS public HTTPS belongs to EwP's embedded WebView2**.
+The native host reports the browser PID; the sampled process tree links that browser to EwP and
+its network child to that browser. Birth times precede the observation. Installed Office, uncertain
+Outlook/Teams activity and a Slack notification do not explain away this process attribution.
+At that earlier review, purpose and payload were UNKNOWN. The new raw evidence below
+identifies the API/host, profile/image routes,401 status and account-header presence; exact
+vendor caller, credential origin/validity and retention remain unknown. Neither
+run proves transcript/audio transmission or no disclosure. F11 remains OPEN. Known telemetry settings being disabled does not provide
+a runtime-wide network boundary. No new traffic-blocking mitigation or owner acceptance is claimed.
+
+## 2. Scope and review history
+
+| Review / state | Scope, findings and action |
+|---|---|
+| V1 /673dc25 | First code-grounded F01–F09 inventory: media/state/secrets/logs, HTTP/cloud, dependencies and VM credentials. Own review, not external assurance. |
+| V2 /94c3c0c | Default-off supported telemetry, bounded/no-redirect HTTP, literal dynamic UI labels, private state, explicit cloud data/provider policy;145 per-ID applicability rows. |
+| V3 /bd7e7d0 | Coordinated support-library updates, stable ML/model constraints, cache-only adapters, F10 language-data guard and explicit preparation/synthetic offline orchestration;1315 tests. Frozen per-ID comparison in Appendix A. |
+| Native annex /4815b6d | Native/runtime relevance and opt-outs;0.26.3 packet,1322 tests per Python3.12.13/3.12.16 and19 integration. Cross-build was not Windows execution. |
+| V4 /500ca2c | Actual0.26.3 native/synthetic GPU/store passes, GUI/self-test failures;0.26.4 W01–W03 corrections and1324 local tests/19 integration/browser checks. |
+| V5 /e652c81 | Actual0.26.4 update/Settings/real large-v2/close-reopen; cached-model fixture error; old180s WebView2 sockets without exported instance attribution; W04 deleted-state fix;0.26.5 packet,1328 tests/19 integration/17 packaged browser groups. |
+| V6 | Owner0.26.5 update and native probe PASS; new180s process-attributed public WebView2 traffic; later self-test failure before broker authentication;0.26.6 unprivileged fixture/diagnostics correction. Windows corrected self-test remains pending. |
+| V7 | Owner returned0.26.6 SetupOnly: complete native WPF synthetic self-test PASS, exit0,50 named groups; actual same-user broker/private extraction ACL assertions pass. No code/build/model/network change; previous limits retained. |
+| V8 | Owner confirms W04 save-close after clearing outputs; diagnostic kit source859ef40,1344 tests/16 new privacy cases, parser/actual ZIP-block raw exclusion PASS; actual Windows startup-idle-close trace collected. NetLog edge.microsoft.com POST/200/declared JSON435-byte response; second browser-main TCP endpoint unresolved. Existing raw log requested privately, not read yet. |
+| V9 | Existing raw Default NetLog received privately; exact prior-summary match; endpoint/CUP-like query names and11-source/203-event dependency graph strongly attribute a component-update check.5592 outbound JSON body bytes, no recorded application body buffers. Second browser-main destination absent textually from full parsed log; native scoped tracing scenario documented, not implemented/run. |
+
+| V10 | Native kit9ecf06b portable scope/privacy/compile checks and returned Windows capture success;121.89s,267 owned events, WinINet/Substrate identified and prior main-browser address reproduced. No lost events/read errors, normal stop. Precise native route/status/headers/caller unknown; existing private ETL requested, not yet supplied/read. |
+
+| V11 | Owner supplies existing private ETL.267 target events/time/PID match;48 full payload records cross-checked. Four OneAuth-labelled profile/image GETs have populated Bearer/CID headers, all401. Local handle/DNS correlation strengthens attribution. No credentials/CID values disclosed or actively tested. F11 automatic identity-data exchange confirmed, residual acceptance/hardening still undecided. |
+
+| V12 | Owner selected hardening study first; standalone source4d8c004, pinned SDK1.0.4370.26. Actual four-run Windows probe completes:0/4/4/4 identified request events, private mode read-back true, all same runtime, no reported loss/errors; private marker absent after restart, regular marker retained. InPrivate rejected as blocker/persistence-preserving fix. No production change, new header capture, risk acceptance or repeated test. |
+
+No new vulnerability-database scan, broad binary audit, paid provider call or private recording
+inspection was performed here. Raw reports remain private outside Git; checkpoint hashes/aggregates
+retain reviewed evidence. Earlier applicability dates, known conditional vendor risks and validation
+limits carry forward. No finding disappears merely because another candidate exists.
+
+## 3. Architecture and retained trust boundaries
+
+```mermaid
+flowchart TD
+    U[Trusted single user / physical Windows machine] --> I[Explicit online setup and language/model preparation]
+    I --> S[Synthetic isolated offline model checks]
+    U --> N[Native host / dedicated WebView2 environment]
+    U --> B[Browser / CLI]
+    N --> A[Loopback shared application core]
+    B --> A
+    A --> L[Cache-only local speech adapters]
+    A --> C[Explicitly consented cloud adapters]
+    C --> O[OpenRouter / selected text provider]
+    A --> W[Local work / checkpoint catalogs / OS-user key store]
+    N --> R[Vendor-controlled runtime and diagnostic/update behavior]
+    L --> T[Third-party Python / native libraries / models / drivers]
+```
+
+Assessed ML-family residuals remain under the same general third-party software/vendor boundary,
+as the owner decided. Reasonable source/version/configuration/regression checks cannot guarantee
+vendor behavior; there is no separate ML-specific acceptance gate. The loopback service retains
+CSRF/origin controls but is not an untrusted multi-user authenticated service. Per-OS-user key
+stores do not turn plaintext results/reviews/recovery files into an encrypted vault. Existing
+owner-only Hyper-V/SSH VM and credential-channel observations keep their original qualified scope;
+no credentials/service grants were inspected or changed in this follow-up.
+
+## 4. Every initial finding carried forward
+
+| ID | First finding / action | V12 state and explicit limit |
+|---|---|---|
+| F01 — privacy | Known pyannote telemetry on by default → supported opt-outs before imports/setup, Settings/CLI and queue/job repair/rechecks. | Owner Settings results confirm known controls and WebView2 flags disabled. New F11 shows this is not a zero-egress claim. Unknown/native/OS behavior and prior traffic remain outside configuration proof. |
+| F02 — security/privacy | urllib redirect/Authorization risk → reject redirects, bypass inherited loopback proxies, preserve explicit calls. | Synthetic and real loopback regressions pass. No production-provider credential probe or claim about unrelated native clients. |
+| F03 — security/UI | Dynamic basename in innerHTML → static structure and textContent. | Actual hostile-label browser check passes again; restrictive CSP retained. Specific path coverage, not an exhaustive DOM audit. |
+| F04 — availability/security | Unbounded provider reads →16MiB text and1MiB readiness/catalog caps. | Exact-limit/oversize/normal-response regressions retained. Ordinary socket timeouts are not strict total deadlines for every slow peer. |
+| F05 — privacy/storage | Broad defaults/log IDs/retained copies → private state/atomic writes and reduced recording identifiers. | Prior Windows ACL/store evidence retained. W04 fixes current checkpoint creation without dropping data-path safeguards. Plaintext local copies/dumps/failure retention/user sharing remain explicit tradeoffs. |
+| F06 — deployment | Loopback API lacks per-OS-user authentication. | Accepted trusted single-user physical-machine scope retained. No port exposure/forwarding or new account product. OS compromise/resident malware are outside this app's assurance. |
+| F07 — provider behavior | Missing explicit data/routing policy → deny-only; variable-provider ASR warning; explicit model-bound text provider/no fallback, consent/provenance binding. | Backend and full browser routing/persistence/reset regressions pass. Provider declarations do not prove actual retention/use. No paid production probe; ASR provider can vary; ZDR is not mandatory. |
+| F08 — third-party/supply chain | Raw counts lacked relevance →145 per-ID applicability rows, coordinated compatibility/update work, native annex. | Appendix retained. Stable ML/model family unchanged; selected actual Windows execution improves compatibility evidence, not universal code safety. No blind latest-family migration or fresh scan claimed. |
+| F09 — VM/development operations | Distinct Git/connector/VM identities and credential/permission risks. | Prior Deploy Key observations and owner one-project Hyper-V/SSH statements retained. No independent proof of all service-side PAT/App/connector grants/backups; no secret inspection/rotation/permission expansion. |
+| F10 — offline/privacy | Missing language data could trigger nltk.download → guard before backend, explicit setup preparation and synthetic offline workers. | Owner installation/synthetic checks and real online local large-v2 pass. Full disconnected application run remains NOT PERFORMED. Workers' Python socket denial is not an OS/native firewall. |
+| F11 — new privacy/attribution | Public WebView2 HTTPS samples despite disabled known configuration controls. | CONFIRMED native account-data exchange; residual/remediation OPEN. Earlier updater5592 JSON bytes and V11 profile/image/Bearer/CID/401 evidence retained. Actual supported InPrivate experiment now records four profile/image request events in each private run while losing its storage marker; reject this candidate. No new header values captured/reviewed. A1 empty prevents a rate-reduction comparison, not the observed failure to block. Exact vendor caller/account origin/retention and comprehensive egress remain unproven; owner has not accepted this tradeoff. |
+
+## 5. Native ETW, prior raw NetLog and retained Windows evidence
+
+
+### New supported-hardening experiment (V12)
+
+Owner instruction: investigate reducing these requests **without losing or restricting
+functionality**, before deciding risk acceptance. Source/API review and the new diagnostic
+kit are documented in [F11 hardening study](../F11_HARDENING.md) and
+[checkpoint](../../checkpoints/2026-12-02-f11-hardening-review.md). Existing native/product kits
+and reports remain byte-for-byte unchanged. No paid provider, real recording or new installer.
+
+The separate host uses WPF/.NET Framework4.8, the SAME pinned WebView2 SDK1.0.4370.26 and
+installed Evergreen runtime, unlike the real app's .NET10 host. It creates a fresh protected
+synthetic data directory and one loopback origin for all four runs. Ordinary-user windows;
+explicit same-account elevated collector only. Existing EwP/browser profiles, user work,
+credential stores and models are not used. Parent/host/browser identity/birth/token checks
+and distinct browser instances are reported; the returned metadata confirms four distinct
+host/browser PIDs without publishing those identifiers.
+
+Owner console reports new synthetic SelfTest PASS, all four automatic runs and
+`INPRIVATE_STILL_MAKES_IDENTITY_REQUESTS`. ZIP integrity/member/bounded JSON checks pass on the
+VM, and the classifier is independently reproduced from actual counts/mode/coverage rather
+than trusting the console string. No failure artifact is present. Ten mutated-copy rejection
+checks cover PID/provider/forbidden-header-event/count/mode/unexpected-field/summary/missing-case/
+loss/startup-gap failures; sensitive-value canary is omitted by the actual aggregate projection.
+This is consistency checking of supplied metadata, not independent raw-ETL or OS attestation.
+
+Detailed results:
+
+- Nonempty B1/B2/A2 each retain17 WinINet events:101×4,103×4,104×4,203×4,305×1. Event104 has
+  two fixed image and two profile categories, associated locally with substrate.office.com.
+  GET appears in more than one event phase: count four request events per run, not eight
+  requests from eight method labels. Each run also has four401 response events with declared
+  response ContentLength0. Exported reduction does not preserve request/response handles, so
+  this follow-up does not independently re-pair each response to a request or examine headers.
+- Total12 identified request events across the three nonempty cases. B1 events occur2.8187–
+  3.0063s after enable; B2 at2.2552–2.4325s; A2 at2.2280–2.4079s. These are captured well
+  inside the observation window, not merely inferred from sockets. A1's zero events/public
+  samples do not prove zero network activity before capture or outside the measured APIs.
+- All retained events match the reported browser PID, provider, event allowlist and enabled
+  UTC interval. Normal STOP each run;0 source scope errors, unresolved target handles,
+  event/buffer losses, read errors and socket errors. Five event IDs were requested, excluding
+  header/UsageLog210/211/1057. There are no such event IDs or arbitrary header/body fields in
+  this ZIP; raw ETL/profile were not supplied or requested for this follow-up.
+- Observation140.95s total,230 socket query rounds,322 public IPv4 sample rows, one distinct
+  endpoint443 overall, all exported owner-match flags true. Repeated socket rows are not
+  request counts or upload volumes. Coverage still excludes children/brokers/other native
+  APIs/UDP/IPv6; startup PID-filter gap is reported. Forced cleanup/failure paths are not
+  qualified by this successful four-run sequence.
+- Storage works during every run, private getter agrees with requested mode, and SSO request
+  stays false. Before markers: A1 absent, B1 absent, B2 absent, A2 regular-marker. B2's lost
+  private marker and A2's retained regular marker demonstrate the persistence tradeoff on
+  this configuration. No real edit/recovery state was exposed or tested, and no production
+  feature parity is claimed from the synthetic host.
+
+Conclusion: **reject plain InPrivate for the current requirement**. Positive native request
+presence in both private sessions is sufficient, despite A1 failing to reproduce; it does not
+quantify relative rate or establish causality. Do not prepare a persistence migration solely
+for this unsuccessful network experiment. No production hardening benefit is claimed from it.
+Other remedies are not disproved; supported API/vendor fixes or genuinely app-scoped containment
+need their own evidence. No global firewall, undocumented flag, security-update freeze, TLS
+interception or replacement renderer was installed/tested.
+
+### Earlier private ETL review (V11)
+
+Owner supplied the existing `PRIVATE-native.etl`,655360 bytes, SHA256
+`09bac0c1762bacb07d3ed3d436f8d56b9ba589251e41eb7aa91819ba6b48153a`.
+It was found beside the native diagnostic delivery and relocated unchanged to owner-private
+incoming/f11-native-v1, mode0600, preventing accidental packaging with future public assets.
+No evidence of prior public access is asserted. The diagnostic ZIP's digest remains unchanged.
+Raw is secret-bearing diagnostic data and remains outside Git/public services.
+
+| Observation / cross-check | Result and limit |
+|---|---|
+|267 target manifested event headers: provider/PID/ID/version counts equal Windows; paired timestamps differ by at most2microseconds | Confirms the same capture. Two additional local-reader system infrastructure records are not HTTP events; Windows and the reader enumerate infrastructure differently. No other manifested provider/PID was found in the raw. |
+|48 selected payload records: full template consumed exactly, matching Windows field projection and exported safe values; no guessed trailing bytes | Supports the decoded route/header/status fields. Selected13 event IDs, not every vendor payload/body path or universal parser qualification. |
+|Four distinct request handles linked through connection→root handles labelled OneAuth/Windows | Client-family self-identification and request relationships, not exact binary/call-stack proof. No other application's process is substituted for the owned browser. |
+|2 GETs `/imageB2/v1.0/me/image/$value`;2 GETs `/profileb2/v2.0/me/V1Profile` at substrate.office.com | Static public image/profile routes, no query fields/userinfo/account identifiers in these observed paths. Route names strongly support retrieval attempts, not successful delivery of profile/image data. |
+|Each handle has one actual Event210 request-header record with Authorization schemeBearer and CID-formatted X-AnchorMailbox | One distinct populated opaque Bearer value and one CID routing value. Actual values omitted; token validity/signature/expiry/scope/account source were not checked. No Windows credential-store inspection or active login request. |
+|Each request has one Event203 response401/ContentLength0, agreeing with response-header status and usage summary | Server rejected these requests. Account/auth metadata is still in the requests;401 is not proof of no disclosure or that the opaque value is safe/invalid for every other use. |
+|All4 usage-log RequestHeaders omit Authorization; all4 actual request-header events contain it | A sanitized/incomplete log view cannot establish which secrets were absent on the request. Native header records add evidence that the earlier metadata deliberately omitted. |
+|DNS result request handle belongs to a target request; its address list contains the sampled/earlier main-browser IPv4 address | Strengthens API/hostname/socket association beyond timing alone. Actual PIDs/IPs/handles stay private; only correlations/counts are exported. |
+
+Request header NAMES observed: Authorization, Host, If-None-Match, User-Agent,
+X-AnchorMailbox, X-ClientRequestId. Their values, including account/credential/correlation/cache
+identifiers, are not reproduced. The opaque Bearer value is not assumed to be a JWT and is not
+decoded or used. No account identity, token validity or origin is independently established.
+The metadata/head-of-request paths describe attempts to fetch Microsoft identity profile/image
+information. They are not blanket evidence about all WebView2 behavior, vendor retention or
+absence of audio/transcript disclosure in other states. No application body capture or updater
+JSON recovery is claimed. Preserve the earlier unknowns where the file cannot answer them.
+
+```mermaid
+flowchart LR
+    E[EwP native host] --> W[Owned WebView2 main browser]
+    W --> H[WinINet request handles; root User-Agent labels OneAuth]
+    H --> S[Microsoft Substrate image and profile GETs; Bearer plus CID headers]
+    S --> R[Four HTTP401 responses; declared response length zero]
+```
+
+Method: a temporary isolated dissect.etl3.14 reader with dissect.cstruct4.7, dissect.util3.24
+and defusedxml0.7.1, not application dependencies. Raw parsing stayed in the restricted local
+sandbox, with Python socket creation disabled before reader import,512MiB memory/20s CPU bound
+and66MiB file bound. Public dependency download required approved network access; raw data was
+never submitted to that network command or any online parser. Use buffer/header reading rather
+than an automatic old-manifest payload printer. Match canonical provider/ID/version against
+registered Windows schema metadata, then preserve underscore length fields/length references
+from a full matching packaged template. Length fields can be UInt16 or UInt32; incomplete
+projections were rejected, not silently padded. The [Microsoft Tx generated WinINet schema](https://github.com/microsoft/Tx/blob/master/Generated/Microsoft_Windows_WinINet.cs)
+independently describes explicit counted fields. Full payload consumption, metadata comparison
+and redundant status/header relationships check this trace without claiming universal parser
+safety. Synthetic counted-string/malformed-bound and auth/CID/cookie/UA/query/path/loopback
+canary tests pass. Curated methodology and content-free evidence are recorded in the checkpoint;
+raw tokens, CID values, arbitrary bodies, local paths and command lines never enter the report.
+
+### Earlier native metadata-only review (V10)
+
+The following records what the minimized export alone established; V11 raw findings above
+supersede its missing-route/status/header observations and pending-file request.
+
+
+Input: `EwP-F11-native-metadata-20261201-204703-513.zip`,7908 bytes,
+SHA256`b281ecc9b2221f9aad6a591270d33312568a6653818622d9dd0f508092e0dc01`.
+CRC succeeds, exactly the intended three metadata JSON members, no ETL. Owner says the task is
+done and offers the private file if needed. No separate self-test console result was supplied;
+a successful capture must not be presented as a separately observed SelfTest PASS.
+
+| Observation | Supported interpretation / limit |
+|---|---|
+| Requested120s/actual121.89s; normal STOP confirmed;0 events/buffers lost,10 buffers written; no overwrite/read/schema/socket error or export cap | Reported capture success on this workstation. Does not independently qualify every raw record or forced watchdog/ACL-failure/reuse/other-OS branch. |
+| PID-filter EnableTraceEx2 path; fresh managed-root/native metadata, process owner/token/parent/birth preconditions passed | All267 exported event PIDs and every sampled actual/query socket owner agree with the reported browser. Raw source-scope and rejected-record contents are not independently reviewed yet. |
+| Startup gap2.098s; first retained API event3.006954s after enable/5.104844s after browser birth | This burst occurred after enable. Earlier calls, other native APIs/brokers/children/UDP/IPv6 remain outside coverage. |
+|268 ETL records seen,1 excluded,267 retained:243WinINet/24WinHTTP | WinINet URL/host fields identify substrate.office.com. WinHTTP records are queue/notification IDs, not evidence of additional WinHTTP requests. |
+|67 TCP rounds,7 empty,0 errors;120 Established rows at one public IPv4 endpoint443 | Address matches earlier main-browser destination, checked privately. Rows repeat sockets, not120 uploads. Timing overlaps HTTP, but exported handles/DNS lists do not provide exact per-request-to-socket joins. |
+|4 WinINet Event104 GET-labelled records,4 Event203 response records,4 Event1057 summary records |20 GET labels across phases are not20 distinct requests. Handle/retry/redirect correlation requires raw review. |
+|4 response ContentLength fields0; request-header lengths1737/1651 each twice; response-header lengths1393/1429 each twice | Response length is not upload length; header length is not body/audio size. GET/empty response do not exclude account identifiers, auth headers or query data. |
+|14 HRESULT0 values; ResponseCode/Status omitted by reducer | Successful individual API operations are not proof of HTTP200. Actual response status is UNKNOWN in this export. |
+|71 observed provider/event/version variants;73 registered schema variants;149 events with no exported payload fields | The extra manifest versions are schema possibilities, not observed records. Unknown/omitted fields stay unknown rather than being called empty. |
+
+Public origin/GET metadata comes from the owned browser's WinINet records, not DNS speculation
+about an address or an unrelated Office process. The precise function/call stack/runtime feature
+and request contents still cannot be inferred. At V10, no account type, signed-in identity, token or payload presence was read or verified.
+V11 confirms header presence above, without checking credential validity or account source. Hostnames/IPs/times remain identifying metadata; exact
+addresses and PIDs are retained privately rather than unnecessarily reproduced here.
+
+The registered schemas for observed IDs include ObjectName/URL, UserAgent, Headers,
+RequestHeaders/ResponseHeaders and ResponseCode/Status. Their actual values were omitted from
+the ZIP, not shown to be absent in raw. Existing `PRIVATE-native.etl` from this same run is
+therefore useful to review the public route, status, header names/presence and local opaque-
+handle correlations. It may contain authentication/account information, and values/body
+coverage are not guaranteed. Request only that existing file, optional ZIP, to the private
+project VM; no new capture/profile dump/model test. Filter before any output: never publish
+query values, credentials, authorization/cookie/header values, arbitrary body/buffers, private
+work paths or command lines. Raw ETL had NOT yet been supplied/read in V10; the V11 section above now records its private review.
+
+### Earlier raw NetLog review retained
+
+The owner deliberately supplied the existing raw file after a specific request, not a new
+capture or blanket permission to publish its contents. SHA256:
+`05f4af016e55ba1cf7966bc2ccaf200a481f32008fdcf0bd1b75fafa25fbd307` (1669141 bytes).
+The original reducer reproduces the previous summary exactly; this binds the raw/metadata
+review to the same10403-event Default capture. Raw bytes remain outside Git. Only allowlisted
+derived facts were printed: no full parameter dictionaries, cookies/credentials/query values,
+loopback work/media URLs, command lines or application bodies. No credential-store entries,
+recordings or transcript files were opened. Parsing authorized raw is broader than reading the
+reduced ZIP; its potential sensitive fields are not declared absent merely because the owner
+was idle. No raw file was submitted to external documentation/search services.
+
+| New raw-derived evidence | Interpretation / practical limit |
+|---|---|
+| edge.microsoft.com/componentupdater/api/v1/update, query names cup2key/cup2hreq | Strong endpoint/protocol-based attribution to runtime component-update checking. Query values/challenges/hashes are withheld. Not an independently audited Microsoft binary or exact vendor data-field proof. |
+| POST request Content-Type application/json, Content-Length5592 | Actual request-header metadata now known, unlike V8's response-only length. JSON field values are not recorded or reconstructed. |
+| Upload stream total5592 and linked HTTP/2 SEND_DATA5592 | Corroborates outbound body size for this request, not total encrypted wire bytes or content classification. |
+| Response200, JSON Content-Length435; HTTP/2 RECV_DATA435; filtered body byte count1460 | The435-byte response length is separate from the5592-byte request. Count1460 is a decoded/filtered byte-count observation, not decoded body contents. |
+|11 linked sources/203 event records connect the request/controller/jobs/socket/HTTP2 stream | Consistent dependency-graph correlation. TLS handshake byte buffers are present; application payload byte fields are absent. No request/response JSON inspection was possible. |
+| Second browser-main destination: zero textual occurrences in events or entire decoded JSON | This NetLog does not expose that destination. Prior actual owning PID/tree/birth evidence remains valid. The absence does not prove WinHTTP/WinINet, an early logging gap or any other specific cause. |
+
+Chromium's [update-client network implementation](https://chromium.googlesource.com/chromium/src/+/HEAD/components/update_client/net/network_impl.cc)
+and [client documentation](https://chromium.googlesource.com/chromium/src/+/main/components/update_client/)
+describe component/extension update checks using OS/browser/component-version and identifier
+metadata. These are **expected generic protocol characteristics**, not field values observed
+in this Microsoft runtime request. The endpoint and query pattern support the attribution;
+we do not claim the installed binary equals upstream Chrome. The logged numeric traffic
+annotation was not matched to the tested upstream update_client identity, and is not used as
+an exact binary/source proof. No specific component inventory, account identifiers or transcript
+fields can be asserted from this file. No audio-upload or no-sensitive-data guarantee follows.
+
+Treat this first flow as runtime maintenance with a privacy-relevant metadata exchange, not
+a newly proved ASR telemetry channel. Do not blanket-disable component updates, browser/runtime
+security updates or shared Windows services to make the trace quiet. Existing supported known
+telemetry opt-outs remain; exact content/need of this vendor flow is bounded by the third-party
+software boundary. Its acceptance is not silently inferred, and the second flow is still open.
+
+### Earlier reduced diagnostic evidence, now supplemented by the raw review
+
+The owner supplied the three-file reduced metadata ZIP and offered the existing raw NetLog.
+The ZIP CRC is valid and it includes no raw log/profile/payload. Session metadata reports installed
+app0.26.5, WebView2 runtime158.0.4370.45, startup-idle-normal-close, native host/browser identity
+and exit0. The host/browser tree, creation times and every actual socket OwningProcess agree
+with the queried PID. This corroborates attribution rather than relying solely on a filter.
+The owner reports nothing important was occurring; that is context, not proof that raw logs
+lack earlier saved-work references. The script did not request transcription/cloud operations.
+
+| Observation | Supported interpretation / remaining limit |
+|---|---|
+|10403 NetLog event records; reducer limits_reached=false | Real log captured/parsed on Windows. Event counts are not request/upload counts; reducer only exports selected fields and source groups. |
+| One exported origin-bearing group: edge.microsoft.com, POST | A public service origin is known; full endpoint path, request headers/body/length and purpose were not exported. One group does not prove only one operation occurred. |
+| Response200; declared Content-Type application/json; Content-Length435 | Response-header evidence.435 is not measured uploaded/request bytes, actual decoded response body or encrypted wire size. |
+| Public address in reduced NetLog matches browser-child sampled destination | Consistent address-level correlation. Full source/dependency graph was not exported; do not infer every request/socket association. |
+| Second public HTTPS destination belongs to the reported browser main process | Confirmed actual socket owner/parent/birth metadata. This destination has no explanation in the reduced NetLog; its presence in raw events has not been checked. Native API/other runtime logging paths or redaction remain hypotheses. |
+| Requested120s, sampled135.28s,8 rounds,13 processes,92 queries,70 no-socket responses,0 read errors | Coarse roughly17s/round, with bounded-loop overshoot. Short TCP, UDP and separate services can escape sampling. No implication of improved privacy from fewer samples than previous runs. |
+|26 rows:13loopback Python/native,13public WebView2 (10browser-main,3child),2 endpoints | Repeated socket rows, not13 separate uploads. No sampled public socket for Python/native host; no universal egress guarantee. |
+| Native exit0; rawFileIncludedInZip=false | Normal close and reduced ZIP delivery succeed on this Windows run. Not exhaustive failure/ACL/UAC/hardware coverage or global traffic containment. |
+
+Microsoft's [Edge endpoint documentation](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints)
+uses the same general hostname for multiple services. That supports the need for endpoint-path
+analysis; it does not identify which browser service, if any, this WebView2 request implements.
+No updater/configuration/sync/diagnostics label is assigned to the observed request yet. The
+request could be legitimate vendor support traffic; its necessity/content are unproven here.
+
+V8 requested the existing Default raw log because endpoint and source relationships had been
+removed from the metadata ZIP. That step is now complete. The raw-derived results above resolve
+the updater endpoint and outbound size but not its JSON contents or the second connection.
+No fresh/repeated NetLog, IncludeSensitive/Everything, key export or TLS interception occurred.
+
+### Earlier Windows self-test and app evidence retained
+
+The new result ZIP passes CRC validation; its two JSON members exactly match the separately
+uploaded JSON files. The self-test reports version0.26.6 and Windows10.0.26300.0; wrapper
+recorded start13:16:40.1290451UTC, actual Windows PowerShell5.1.26100.9818, exit0 and
+packetDigestsVerified=true. Its `COMPLETED - inspect individual results and manual scenarios`
+status is a collection summary; the actual installer report independently says PASS.
+
+All50 reported check-group descriptions match source
+`2c81089962425aff80dd06ae06ddcc8ea5e2f19d` exactly. This list describes suite coverage; it is
+not50 independently timed records. The corresponding source only reports PASS after SelfTest
+returns successfully. Actual assertions include kernel peer-PID/SID authentication, synthetic
+secret redaction, worker verification of the private extraction ACL, and a structural guard
+that real elevated extraction retains administrator-only CommonProgramFiles. It does not execute
+a real UAC change, actual install/registry/model/provider operation, GPU architecture case or
+native application update. Synthetic host/model scenarios do not qualify physical AMD or a new
+GPU. Wrapper says no Windows settings changes or paid calls. The manual checklist is blank and
+adds no save-close/offline acceptance. No private media or real provider secret was requested.
+
+The local immutable packet and installer hashes were reverified against the known source,
+without rebuilding or modifying them. Results remain private; the content-free checkpoint
+retains filenames, hashes and aggregate findings. Prior reports keep their original pending
+statements as historical facts; V7 records the completed Windows test instead of rewriting V6.
+
+The returned wrapper verifies packet digests and parses both PowerShell scripts under actual
+Windows PowerShell5.1.26100.9818 without syntax errors. The installed native probe reports0.26.5
+with sourceb1c33fd, CPython3.12.16/OpenSSL3.5.9, the expected library versions and all11 pinned
+FFmpeg7.1.5 file hashes matching. The private native status reports WebView2 runtime158.0.4370.45
+with automatic crash uploads and embedded-window reputation requests disabled. Synthetic local
+media decoding and nested HTTP protocol rejection pass. No fresh local-model/store test was
+requested in this invocation; previous actual Windows synthetic/GPU/store evidence is retained
+within its original scope. Probe PASS is not a blanket privacy/egress PASS.
+
+| New TCP observation | Evidence and limit |
+|---|---|
+| Requested180s, elapsed182.32s,34 rounds,15 processes | Real bounded sampling, not continuous packet/UDP capture or complete job timing. |
+|444 process queries;326 no-socket responses;0 read errors | Ordinary socketless processes are distinct from failed reads. Old combined304 counter from0.26.4 is not retroactively reclassified. |
+|142 socket rows:66 loopback,76 public HTTPS,2 public endpoints | Repeated socket observations, not142 unique connections or76 uploads. Exact source ports were not collected, so distinct connection counts are unknown. |
+| Public rows belong to reported native browser and its child | Parent relationships and creation times correlate with native host/browser IDs: CONFIRMED EwP WebView2 attribution. No need to blame other applications. |
+| Python/native host loopback only among samples | No sampled public socket for those processes; short TCP, UDP, separate native paths/services can evade sampling. |
+| Native privacy flags disabled | Supported configuration confirmed, not proof that all runtime/OS behavior is disabled or that these sockets carry diagnostic data. |
+
+Public destinations fit the previously verified ARIN MSFT registrations:
+[40.74.0.0–40.125.127.255](https://rdap.arin.net/registry/ip/40.74.0.0) and
+[150.171.0.0/16](https://rdap.arin.net/registry/ip/150.171.0.0). Exact addresses/PIDs/birth times
+remain in private reports. Registration is not DNS/SNI, service attribution or content inspection.
+No request URLs, headers, payloads, audio, transcript contents, command lines or browser profiles
+were captured. We cannot conclude what caused the sockets, what bytes were transferred, or whether
+any sensitive information crossed them. No claims of malware, known harmless traffic or complete
+absence of audio disclosure follow from this report.
+
+The owner mentioned a Slack notification during the sample and Office installed, with no visible
+Teams/Outlook tray icon. These contextual observations are retained without overriding the
+process evidence. Missing installation logs and missing save-close confirmation are recorded as
+missing evidence, not automatically failed installation or successful recovery tests.
+
+## 6. Functional and validation defects compared
+
+| ID | Before / diagnosis | Fix, evidence and remaining limit |
+|---|---|---|
+| W01 — GUI availability |0.26.3 DOM/provider initialization stopped workflow/version/recovery. |0.26.4 corrected order, label ancestry and route/model reset. Owner real large-v2/close-reopen and actual browser checks pass; no new GUI behavior change in0.26.6. |
+| W02 — validation reliability | Self-test first consulted real installation discovery, then cached model availability. After isolating both it reached a synthetic broker that launched without UAC but required admin-only extraction. |0.26.6 confines synthetic extraction to user-temp/current SID+SYSTEM, verifies actual protected owner/allow ACL in the authenticated worker, and adds fixed phase/bootstrap diagnostics. Production uses CommonProgramFiles/admin+SYSTEM and peer PID/SID checks. Full corrected Windows self-test now PASS with all50 named groups reported and exit0. Same-user probe does not qualify UAC crossing or other-account elevation. |
+| W03 — resource/reporting | Seven retained runtimes and hardlink-name overcount; size registered before cleanup. |0.26.4 retains active+one genuine previous runtime, protects user files/models, deduplicates file IDs/excludes work-state/outputs and refreshes size after cleanup. Synthetic transaction tests retained; no forensic unique-block measurement claimed. |
+| W04 — save-close | Missing checkpoint left recoveryReady=false/autosave disabled; close could not force a save, manual Save unblocked. |0.26.5 recreates a confirmed missing checkpoint, saves separately while preserving existing unavailable/damaged records, normalizes unchanged stale fields and uses millisecond names. Seven actual-browser cases and ten GUI groups passed both source and exact packaged app. Owner explicitly confirms special deleted-output save-close works after update; W04 COMPLETE for the reported Windows case. |
+
+Actual permission/unsafe-path/write failures still protect the native window. No blanket close
+success fallback was added, and deleted recording/result bytes cannot be reconstructed. V4's
+documentation-mirror timing limitation and its later source/bundled-help resynchronization remain
+in V5 and current evidence; old reports/binaries were not rewritten.
+
+## 7. Current implementation checks
+
+This V12 follow-up verifies the returned diagnostic ZIP, exact nine-file allowlist/CRC/bounds,
+synthetic profile/mode/storage metadata, provider/PID/time/event scope, response/request counts,
+independent result classification and ten deliberately corrupted-copy rejection cases. These
+checks pass. No production source/dependency/model change, broad gate rerun/new app binary,
+provider call, raw header review or fresh vulnerability scan is claimed for this metadata-only
+review. Owner SelfTest PASS and the successful actual Windows four-run source-filtered WPF/
+collector path are now recorded; failure/timeout/all-OS paths remain unqualified.
+
+Probe source4d8c004 previously passed C#5/NET48 reference compilation for host/page/controller,
+five PowerShell ASTs, instantiated watchdog AST, actual loopback/CSP/marker/404 checks, unmanaged
+PID+event-ID/no-fallback mocks, old decoder/status privacy regression and real success/failure
+archive canaries. Full gate1344PASS/20skips/2warnings and integration19PASS/4deselected were run
+for that source; the initial sandbox loopback restriction was rerun with approval. Extracted
+kit passed UTC/Warsaw SelfTests, exact source/manifest/CRC and tamper/missing/duplicate/link/
+oversize/unsupportedOS rejection. Those local checks preceded, and did not substitute for,
+the returned Windows evidence. NuGet canonical contentHash, signature integrity and crypto
+signature were checked against existing pin; no independent chain audit or dependency change.
+
+Earlier V11 forensic checks remain:267 raw event counts/times match the owner Windows export;
+48 selected payloads consume the full data and match retained fields, with response-code/header
+agreement. Known parser limits and rejected incomplete-schema projections are explicit above.
+
+The native kit9ecf06b separately passed PowerShell7.6.10 Linux parsing, C#5 compilation,
+actual120/16/48-byte struct checks, fake-API descriptor/no-fallback/collision/stop-failure tests,
+XML canary exclusions, actual three-member ZIP/raw exclusion and UTC/Europe-Warsaw self-tests.
+Full local gate1344PASS/20skips/2warnings and dedicated integration19PASS/4deselected were run
+when building it; initial integration loopback permission denial was rerun with approval.
+The extracted delivered kit also passed source/manifest/tamper/link/incomplete checks. These
+portable checks did not qualify Windows. The returned Windows trace now qualifies its reported
+compile/preflight/PID-enable/observe/normal-stop/decode/export success path, not every failure
+branch or every raw source-scope detail. No fresh broad test/build was run for this metadata-only
+follow-up; ZIP/JSON/time/count/ownership consistency and prior-address match were checked.
+
+Earlier NetLog kit qualification follows, separately from the native collector:
+
+For the diagnostic-only kit, the full gate passed **1344 tests,20 skipped,2 existing warnings**;
+Ruff/format and mypy127 files passed.16 new privacy/failure cases use synthetic secret/path
+canaries. Actual PowerShell7.6.10 parser checks plus execution of the real ZIP construction block
+on Linux confirm three explicit members and private raw-canary exclusion. A stdlib-only `-I -S`
+CLI check preserves useful metadata and omits the canary. These were local kit checks, not then
+Windows qualification. The new returned Windows capture now confirms its actual successful
+startup/observation/normal-close/summary/three-file export path; other platform/failure cases
+remain unperformed. Initial sandbox socket/cache denials and a UTF16 upstream checksum-manifest
+decode issue were resolved, not hidden product regressions. No model/library/native-app update.
+
+Earlier unchanged product checks retained below; no repeat test/build was run for this new
+metadata review. Only ZIP/JSON consistency, source/owner relationships, existing artifact/report
+immutability and documentation were verified on the VM.
+
+Full local gate: **1328 passed,20 skipped,2 existing fork warnings**; Ruff/format and mypy127 files
+PASS. Separate integration: **19 passed,4 deselected**. Initial sandbox attempts denied loopback
+sockets; an offline editable-version sync plus authorized local-socket execution produced the
+reported passing gate. This is not a production code failure concealed by a rerun.
+
+Locked toolchain self-contained native cross-build and every bundle member/source manifest,
+AMD64 Windows GUI PE headers and artifact digests PASS. Installer SHA256:
+`384858ff15b5abb3aef0ea6509a63d7fd8aacd3afd155c25fe8bd65e18ee8f2b` (142227790 bytes).
+All24 prior0.26.2–0.26.5 standalone products and three previous test packets verify unchanged.
+Actual PowerShell parser from NuGet7.6.10 reports no syntax errors for both test scripts and
+both production/test bootstrap scripts rendered from the actual C# method. Grammar checks do
+not execute Windows5.1 ACL/pipe operations. Native cross-build and manifest checks do not execute
+Windows/WPF, ACL creation or kernel named-pipe authentication by themselves. The new owner
+Windows self-test independently confirms the synthetic suite, same-user authentication and
+private extraction ACL assertion PASS; genuine UAC transition remains unqualified. No new
+GPU/model family qualification or browser/network mitigation
+is claimed. Stable model/library pins are unchanged.0.26.5 browser regressions remain prior
+qualified evidence because the application scripts did not change in this installer-test fix.
+
+Full disconnected application workflow remains **NOT PERFORMED/deferred**, because the owner
+needs connectivity for work. No deadline, cancellation, PASS or owner risk acceptance is inferred.
+No extra heavy model repeat or disconnection is required merely to correct the synthetic test.
+
+## 8. Supported WebView2 controls and explicit tradeoffs
+
+Microsoft's [WebView2 privacy documentation](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy)
+describes Windows-governed diagnostic collection and APIs to control SmartScreen/crash uploads.
+EwP already uses those opt-outs, disables password/autofill features and filters page navigation/
+resource requests to its local origin. These page/resource controls are not an OS firewall for
+every browser-process background connection. No identified public socket is labelled as required
+diagnostics solely because Microsoft's generic documentation mentions diagnostics.
+
+The documented [ExperimentationAndConfigurationServiceControl](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies#experimentationandconfigurationservicecontrol)
+policy can restrict that service, but is a shared WebView2 policy under the current listed policy
+path, not an EwP-only control, and does not establish a general egress guarantee. It is not
+automatically changed: doing so can affect unrelated software and vendor compatibility settings.
+Microsoft warns against using [browser feature flags in production](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/webview-features-flags),
+because they can change or disappear. We do not add unqualified background-networking/proxy flags
+merely to improve this one test result, disable Evergreen security updates, or install a shared
+WebView executable firewall rule that could break other applications.
+
+New primary-reference context, with explicit inference limits:
+
+- Microsoft's [Edge endpoint list](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints)
+  includes substrate.office.com for profile sign-in; the same document describes another route
+  on that host for Copilot suggestions. A shared hostname cannot identify this request's purpose.
+  This is Edge documentation, not proof of a particular WebView2 caller or transmitted fields.
+- A first-hand [WebView2 report5760](https://github.com/MicrosoftEdge/WebView2Feedback/issues/5760)
+  describes startup traffic to that host despite SSO-off, absent from NetLog. Its author reports
+  an undocumented feature flag affecting runtime155; a later commenter reports it ineffective
+  on157. These are other users' observations, not a Microsoft resolution or an EwP reproduction
+  of that switch. Similarity supports an identity/background hypothesis, not a confirmed cause.
+- EwP's source does not enable OS-account SSO; it leaves the
+  [documented false default](https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2environmentoptions.allowsinglesignonusingosprimaryaccount?view=webview2-dotnet-1.0.3719.77).
+  The API describes enabling website SSO, not a guarantee of no native identity networking.
+  Effective SSO/account state was not exported by this capture. No unsupported WAM switch,
+  global Edge/WebView policy or runtime downgrade is adopted as a security boundary.
+
+The raw findings now go beyond the shared hostname: actual profile/image route strings,
+OneAuth-labelled handle roots, populated opaque authorization and CID routing headers, and401
+responses. These are native runtime identity exchanges despite no account feature in EwP's
+reviewed application design. They are not explained by turning pyannote telemetry off. The
+precise internal trigger/token source/retention is still vendor-controlled and unverified.
+
+Supported InPrivate experiment is now **completed and rejected** for the measured configuration.
+WebView2's [profile options](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/multi-profile-support)
+are a supported way to create off-record sessions, not a documented network block. Both actual
+private sessions made the target requests and did not retain the synthetic storage marker after
+restart. Existing GUI preferences/layouts and translation recovery depend on browser storage.
+Neither the network nor persistence part of the owner's requirement is satisfied by this simple
+switch. No production default migration or persistence adapter is justified by this result.
+
+Primary references rechecked2026-12-02 still caution against production browser flags. Microsoft's
+[security-tools guidance](https://learn.microsoft.com/en-us/deployedge/webview2-security-tools)
+warns that disrupting child processes/folder access can break initialization and recommends
+preserving Evergreen updates. These vendor documents are context, not independent proof that
+EwP requires the observed account requests. Application-scoped containment or a different
+renderer remain architectural research possibilities, not tested no-impact fixes. Global rules
+for the shared runtime, DLL injection or blocking its security updates are not adopted.
+
+Tradeoff: supported app-level opt-outs and local-page restrictions preserve the existing workflow
+and updated vendor runtime, but do not guarantee silent/offline browser internals. F11 remains
+OPEN and requires an explicit owner risk/remediation decision during EN review; no acceptance is
+inferred from the general third-party software boundary. Stronger application-scoped containment
+or narrower content-free tracing would need separately defined coverage and Windows validation.
+No such containment or packet/TLS-key capture was implemented. The owner supplied existing potentially sensitive Default NetLog and native ETL for private
+filtered review. NetLog body bytes were not recorded; ETL contains secret-bearing request
+headers and stays private. No successful authentication or token-validity probe was attempted. Privacy-minimized output trades immediate diagnostic precision for controlled disclosure.
+
+Other retained tradeoffs: explicit online language/model preparation and sequential synthetic
+checks lengthen installation in exchange for greater offline readiness; cache-only adapters guard
+known missing resources, without proving every vendor/native branch. Active+one previous runtime
+bounds disk growth while retaining useful rollback. Private state/PID metadata improve recovery/
+attribution without encrypting plaintext results or guaranteeing immunity from resident malware.
+The stable compatible ML family retains assessed conditional third-party risks; vendor promises
+are not a safety guarantee. Cloud ASR keeps variable-provider routing with deny-only policy; text
+routing is explicit/model-bound. Provider declarations cannot prove actual retention or use.
+
+## 9. Next steps and owner decisions
+
+W02 and W04 remain complete; no repeats. The hardening probe's supported InPrivate hypothesis
+has been tested and rejected: the requested network restriction was not achieved and its
+private browser storage did not persist across restart. No repeat unchanged capture, private
+ETL/profile upload, app reinstall, model test or network disconnection is requested. Existing
+secret-bearing ETL stays private; this new return contains minimized JSON metadata only.
+
+Recommendation: keep production behavior while presenting the measured F11 residual explicitly.
+A persistence adapter for plain InPrivate would add work with no demonstrated blocking benefit.
+Do not imply that this experiment exhausts every vendor/OS/renderer remedy. The remaining
+owner choice is between documenting and explicitly accepting the current automatic identity-data
+exchange for the initial release, and expanding research to a materially different candidate.
+Such a candidate must isolate only EwP's runtime instances, preserve loopback/audio playback,
+state/recovery/preferences/closing and intended cloud operations, avoid affecting other WebView
+apps, and retain a security-update path. App-scoped containment or renderer replacement is
+larger work, with efficacy/functionality unqualified; it is not silently required by this report.
+No global networking change, unsupported flag, active token test or vendor contact is authorized
+by receiving these results. Any vendor message/attachment still requires explicit instruction.
+
+This owner has authorized investigation first, **not acceptance of the residual**. The report
+records the failed mitigation honestly as well as successful implementation checks. If existing
+runtime behavior is accepted, the later EN/PL policy must explain automatic account/authentication
+metadata and distinguish known telemetry opt-outs from runtime-wide network silence. Policy
+finalization still waits for owner's report/risk decision and acceptance. A separate raw updater
+body experiment is not required by the current result; it would need its own justified scope,
+privacy/complexity decision and synthetic material. Full disconnected app workflow remains
+deferred while the owner needs connectivity.
+
+After owner EN acceptance prepare matching PL and updated EN/PL policy, then attestations/release.
+Framework mapping is separate. No final approval, risk acceptance, push/Actions/signing/publication
+or new paid call is inferred from this report. Prior versions and145 frozen advisory rows remain.
+
+
+## Appendix A. Preserved per-advisory comparison from V3
+
+Appendix-local F11/F12 refer to V3 dependency findings, not the current report's network F11.
+The original wording below is frozen; current Windows findings/limits are in sections4–7.
+
+
+The following original per-ID tables are retained verbatim as a frozen comparison, not a new scan.
+Their references to pending hardware apply to V3's date; sections4–5 above add the narrower actual
+Windows synthetic evidence and its limits. Conditional vendor/model risks stay under the general
+third-party boundary. No original finding is removed because a new report/version exists.
+
+
+All **145** original package/advisory-ID rows are retained below. Original detailed feature/path
+reasoning, evidence and aliases remain in [V2 sections 8 and 13](2026-11-28-security-privacy-review-EN-v2.md)
+and are not erased by an upgraded version. **130 rows in 11 packages** now meet the first scan's
+reported fixed-version thresholds and have no entries for those packages in the refreshed OSV
+response. This is version remediation evidence, not 130 proven exploits removed or complete runtime
+qualification. **15 original Torch/Transformers rows** retain their first reachability classification
+and have no claimed version remediation. New F11/F12 are described separately above.
+
+| Package / original ID | Original feature and assessment | V3 version / action |
+|---|---|---|
+| aiohttp / [PYSEC-2026-4366](https://github.com/advisories/GHSA-5wr8-gcqf-gqf3) | Server initial keepalive timeout. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4365](https://github.com/advisories/GHSA-494j-54xm-rwp3) | Client Secure-cookie transport scope. **Conditional / transitive HTTP client use unproven.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4368](https://github.com/advisories/GHSA-9xw5-w5jj-pvcg) | Server multipart descriptor exhaustion. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4369](https://github.com/advisories/GHSA-f9xw-jh8m-3mwq) | Server request-target scheme trust. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4370](https://github.com/advisories/GHSA-gx76-c99x-2c96) | Client parent-domain cookie scope. **Conditional / transitive HTTP client use unproven.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4367](https://github.com/advisories/GHSA-6cjc-53gc-5rqm) | HTTP Max-Age connection closure. **Conditional / transitive HTTP client use unproven.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4371](https://github.com/advisories/GHSA-pqxq-w44r-73xw) | Pure-Python server framing. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4389](https://github.com/advisories/GHSA-2g87-pp6c-29x5) | WebSocket incomplete-frame buffering. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4394](https://github.com/advisories/GHSA-24c4-3p7v-29cm) | Multipart base64 chunk scanning. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4393](https://github.com/advisories/GHSA-xgw8-8ccx-rmqh) | Server URL-encoded form processing. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4391](https://github.com/advisories/GHSA-jm3w-gw2p-xjfj) | Server add_domain wildcard matching. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4395](https://github.com/advisories/GHSA-3rp8-rxj8-mvjw) | Native WebSocket frame-length arithmetic. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4392](https://github.com/advisories/GHSA-5pv8-vvhc-h7jv) | Client Set-Cookie jar growth. **Conditional / transitive HTTP client use unproven.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4398](https://github.com/advisories/GHSA-28qf-cpwq-vmc2) | Pipelined server queue duplication. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4400](https://github.com/advisories/GHSA-5rmc-48h2-hvcm) | WebSocket queue backpressure. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4397](https://github.com/advisories/GHSA-pw86-h8fm-j323) | Server upgrade buffering. **Not reached by inspected workflow.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| aiohttp / [PYSEC-2026-4399](https://github.com/advisories/GHSA-h4cc-hm5h-fmm9) | HTTP decompression member buffering. **Conditional / transitive HTTP client use unproven.** | 3.14.5. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| certifi / [PYSEC-2026-4320](https://github.com/advisories/GHSA-6q48-6c7w-9gw2) | CA bundle / compromised intermediate chain trust. **Conditional production download/TLS exposure.** | 2026.11.20. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112940](https://github.com/advisories/GHSA-v4x8-3wr5-3wq8) | SQLite reader-writer lock journal paths (POSIX). **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112913](https://github.com/advisories/GHSA-9vhv-jxww-xfm5) | SQLite reader-writer lock sidecars (Windows). **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112907](https://github.com/advisories/GHSA-567q-5qvw-pf92) | Windows soft-lock oplock races. **Conditional cache/filesystem exposure.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112938](https://github.com/advisories/GHSA-m462-7rxw-wvpg) | StrictSoftFileLock directory path race. **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112936](https://github.com/advisories/GHSA-j8f7-rjxc-mr56) | SQLite reader-writer lock symlinks. **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112910](https://github.com/advisories/GHSA-8mx5-7m5m-r77g) | Windows lock ACL inheritance. **Conditional cache/filesystem exposure.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112909](https://github.com/advisories/GHSA-69hj-f68j-2879) | UnixFileLock existing-file truncation. **Conditional cache/filesystem exposure.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112911](https://github.com/advisories/GHSA-9c4x-gm8v-wgc4) | Soft lock ownership-tree adoption. **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112939](https://github.com/advisories/GHSA-rfpc-qcw5-3pc4) | Soft-lock stale-owner marker forgery. **Conditional cache/filesystem exposure.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112915](https://github.com/advisories/GHSA-cwqr-hh33-gh44) | SQLite reader-writer schema loading. **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112935](https://github.com/advisories/GHSA-fq56-3cx3-fjxp) | Soft-lock stale-inode/mtime identity. **Conditional cache/filesystem exposure.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| filelock / [CVE-2026-112908](https://github.com/advisories/GHSA-6627-m3xw-93mp) | StrictSoftFileLock claim-directory permissions. **Not reached by inspected downloader lock choice.** | 4.3.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| lightning / [PYSEC-2026-3624](https://github.com/advisories/GHSA-qqmf-gpg7-g8gw) | Checkpoint _load_state / _instantiator execution. **Conditional production model-loading path VERIFIED.** | 2.6.6. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| multidict / [PYSEC-2026-4244](https://github.com/advisories/GHSA-54p9-h82j-f925) | items-view reflected union/subtraction reference leak. **Not reached by inspected workflow.** | 6.9.1. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3726](https://github.com/advisories/GHSA-3hhw-38pf-pxj6) | IPIPAN corpus reader. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3736](https://github.com/advisories/GHSA-3gq4-3j92-5w49) | Corpus-reader constructors / SQLite roots. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3739](https://github.com/advisories/GHSA-cw6x-m8jw-qmrh) | FeatStructReader recursive grammar. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3738](https://github.com/advisories/GHSA-ww6m-cw3f-q94g) | PorterStemmer long-token processing. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3735](https://github.com/advisories/GHSA-x99w-6fgc-pmfw) | AllowlistUnpickler namespace resolution. **Path-specific / unsafe loader not reached in inspected Punkt branch.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3737](https://github.com/advisories/GHSA-p4rw-rvv2-7xwr) | Corpus-reader symlink paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3741](https://github.com/advisories/GHSA-f794-5jv7-7672) | Downloader extraction into existing hardlinks. **Conditional setup/download exposure.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3740](https://github.com/advisories/GHSA-8mgp-746c-j5xp) | Model artifact path APIs. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3733](https://github.com/advisories/GHSA-6ww7-3frv-cqxh) | Proxied pathsec HTTP requests. **Conditional setup/download exposure.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3749](https://github.com/advisories/GHSA-m4rf-3fr8-xwx3) | Java per-call JVM options. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3748](https://github.com/advisories/GHSA-97qj-x29f-37w7) | XML internal entity parsing. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3751](https://github.com/advisories/GHSA-w3v8-gmh9-3wv7) | tgrep caller regex. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3752](https://github.com/advisories/GHSA-8mpw-7fpc-4gqj) | Pl196x TEI regex parsing. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3790](https://github.com/advisories/GHSA-cv22-g7mw-8v73) | Crubadan language-table paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3789](https://github.com/advisories/GHSA-f833-7jw8-xwrv) | Framenet frame path traversal. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3868](https://github.com/advisories/GHSA-6hwm-xvph-95vm) | Graphviz dot program lookup. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3871](https://github.com/advisories/GHSA-vp2x-qp44-57v7) | XMLCorpusView fragment scanning. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3867](https://github.com/advisories/GHSA-5gh2-94qg-qppq) | AllowlistUnpickler dotted global traversal. **Path-specific / unsafe loader not reached in inspected Punkt branch.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [PYSEC-2026-3869](https://github.com/advisories/GHSA-ff5c-cp5c-9wjf) | RecursiveDescentParser search. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126303](https://github.com/advisories/GHSA-8fx7-8jr8-84rv) | SteppingRecursiveDescentParser search. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126304](https://github.com/advisories/GHSA-qg35-44qx-7vrr) | YCOECorpusReader nested roots. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126300](https://github.com/advisories/GHSA-ffr9-mgrr-wcvr) | TreebankWordTokenizer span quote restoration. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126301](https://github.com/advisories/GHSA-gpwc-27cw-rh9r) | LegalitySyllableTokenizer vowels. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126295](https://github.com/advisories/GHSA-fg9w-wfp5-j933) | BllipParser native model paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126298](https://github.com/advisories/GHSA-r53h-rw34-8h97) | Tree.chomsky_normal_form wide nodes. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126299](https://github.com/advisories/GHSA-89p3-fcch-88ph) | CCG lexicon width parsing. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126297](https://github.com/advisories/GHSA-v8f3-6phw-6mh9) | CoNLL SRL column scanning. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126302](https://github.com/advisories/GHSA-xmfg-f9cm-w86q) | chat80 SQLite query path. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-126296](https://github.com/advisories/GHSA-59f9-gqg8-mqpj) | MaxEnt parameter load/save paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128134](https://github.com/advisories/GHSA-7mxv-7h3q-9324) | DependencyGraph Graphviz program lookup. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129231](https://github.com/advisories/GHSA-q4c8-9gwf-255x) | SeekableUnicodeStreamReader long lines. **Uncertain transitive data-reader reachability.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129222](https://github.com/advisories/GHSA-rh8m-wqhc-qmrf) | DependencyGraph tree/triples recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128140](https://github.com/advisories/GHSA-pcm8-fqjx-rvx8) | Downloader package-index parsing. **Conditional setup/download exposure.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129227](https://github.com/advisories/GHSA-63wh-5r5m-wxr7) | Tree.fromlist recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129230](https://github.com/advisories/GHSA-53pg-5qp8-mhvr) | WordNet hypernym walks. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129221](https://github.com/advisories/GHSA-9ffx-rrgx-mhgx) | Weka ARFF label encoding. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129232](https://github.com/advisories/GHSA-cj8f-5fp3-6m88) | XMLCorpusView nested contexts. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128139](https://github.com/advisories/GHSA-j8g8-j4j7-8j54) | XMLCorpusView entity expansion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129224](https://github.com/advisories/GHSA-3h95-x772-4765) | CCG bracket recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129234](https://github.com/advisories/GHSA-cc5r-64rf-75hg) | Prover9/Mace program paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129223](https://github.com/advisories/GHSA-8846-p9w9-5frf) | WordNet Synset tree traversal. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129226](https://github.com/advisories/GHSA-w3pv-xfw4-ghr7) | Semantic-logic type recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129225](https://github.com/advisories/GHSA-xfcv-m889-fmqg) | DependencyGraph recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129229](https://github.com/advisories/GHSA-32p6-cwhc-8r78) | TokenSearcher caller regex. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129228](https://github.com/advisories/GHSA-f2h2-f4fc-p978) | Toolbox settings-tree recursion. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-129233](https://github.com/advisories/GHSA-w674-vqhw-g3pg) | Corpus view metadata path checks. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128136](https://github.com/advisories/GHSA-c59x-vh6j-3w8v) | AllowlistUnpickler NumPy global resolution. **Path-specific / unsafe loader not reached in inspected Punkt branch.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128137](https://github.com/advisories/GHSA-g58v-j9g9-5gfg) | CorpusReader absolute paths. **Not reached by inspected workflow.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| nltk / [CVE-2026-128135](https://github.com/advisories/GHSA-wr3g-j6qj-xpgh) | Downloader ZIP extraction boundary. **Conditional setup/download exposure.** | 3.10.4. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| opentelemetry-api / [CVE-2026-114603](https://github.com/advisories/GHSA-xcq7-p3pf-p88h) | TraceState.from_header. **Not reached by inspected inbound HTTP path.** | 1.45.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| opentelemetry-api / [CVE-2026-126360](https://github.com/advisories/GHSA-mf5v-w3w3-f6cg) | TraceContextTextMapPropagator.extract. **Not reached by inspected inbound HTTP path.** | 1.45.2. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4327](https://github.com/advisories/GHSA-4558-3h8r-v8xp) | Raw P;2L/P;4L unpacker bounds. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4328](https://github.com/advisories/GHSA-4rr5-89j8-mwwm) | TIFF error-path use-after-free. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4326](https://github.com/advisories/GHSA-27h8-gf7j-v5hc) | Empty-image rank filter storage. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4339](https://github.com/advisories/GHSA-v9pv-5gc8-w2m6) | Multi-frame storage mode changes. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4340](https://github.com/advisories/GHSA-4rm8-3hmm-39fg) | PILfont signed text-width arithmetic. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4343](https://github.com/advisories/GHSA-9v9v-9qvf-h2hj) | WMF/EMF native dimensions. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4334](https://github.com/advisories/GHSA-pchr-8j38-3x4p) | TIFF palette encoder bounds. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4337](https://github.com/advisories/GHSA-p8hx-v2p6-rp84) | MPO/DCX frame-size checks. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4341](https://github.com/advisories/GHSA-3j72-p6qg-6xp7) | TarIO negative archive sizes. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4330](https://github.com/advisories/GHSA-5x8w-8jj5-q52h) | FlashPix JPEG tile output bounds. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4338](https://github.com/advisories/GHSA-g842-9rc4-69pw) | SPIDER frame-size checks. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4335](https://github.com/advisories/GHSA-xgh8-jp6q-p5x8) | XBM header regex. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4336](https://github.com/advisories/GHSA-654x-cwwv-5j9c) | Arrow image-row alignment. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4331](https://github.com/advisories/GHSA-7mwm-ghpf-9vrm) | Affine-scaling allocation cleanup. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4332](https://github.com/advisories/GHSA-8g5g-8vmr-9782) | JPEG draft decode width. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4329](https://github.com/advisories/GHSA-58r4-6rv3-gfh8) | ImageMorph empty-width input. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4333](https://github.com/advisories/GHSA-cp9v-662q-vvx9) | Image.merge first-band validation. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4342](https://github.com/advisories/GHSA-g4qv-2jxx-769h) | Nested EXIF header copying. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [PYSEC-2026-4363](https://github.com/advisories/GHSA-xvh5-g6gv-559v) | TIFF encoder tag argument types. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112895](https://github.com/advisories/GHSA-p4wg-p73j-c528) | PDF append page-tree recursion. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112400](https://github.com/advisories/GHSA-65qm-jvmh-6pqg) | GIF rejected frame-size reuse. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112897](https://github.com/advisories/GHSA-q45j-58j2-45rg) | TIFF truncated-strip memory disclosure. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112395](https://github.com/advisories/GHSA-462x-pgg6-55fp) | Tiled TIFF decode rows. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112404](https://github.com/advisories/GHSA-c6hw-5grf-ff96) | TIFF tile/RGBA output bounds. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112899](https://github.com/advisories/GHSA-vx6w-vv9f-6gvg) | EPS Ghostscript render size. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112900](https://github.com/advisories/GHSA-w889-685w-c8fh) | EPS Ghostscript filename options. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112893](https://github.com/advisories/GHSA-j4m9-6w36-pw47) | FreeType stroke cleanup. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112891](https://github.com/advisories/GHSA-fc9g-5qg7-mf45) | GIF save comment concatenation. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112390](https://github.com/advisories/GHSA-22hg-r758-rrw9) | MIC frame-count cycles. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112401](https://github.com/advisories/GHSA-74r2-7ff9-mjj2) | GIF read comment concatenation. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112391](https://github.com/advisories/GHSA-254f-3936-288h) | PDF append object recursion. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112894](https://github.com/advisories/GHSA-jg86-v3jv-hrpm) | PDF save_all object ID complexity. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112406](https://github.com/advisories/GHSA-f2g6-542v-9j58) | PDF page-parent cycles. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112399](https://github.com/advisories/GHSA-5xm2-6676-qcp9) | APNG disposal allocation. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112892](https://github.com/advisories/GHSA-gg2r-wvfm-q9rx) | MSP RLE expansion. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-112393](https://github.com/advisories/GHSA-332p-7hrc-92wf) | TIFF in-memory encoder buffer. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-96638](https://github.com/advisories/GHSA-24rc-8hj2-v98c) | BMP RLE expansion. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-96640](https://github.com/advisories/GHSA-mrfp-p49p-3hf2) | PDF append page-tree complexity. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-96778](https://github.com/advisories/GHSA-g7cr-3p24-7wf7) | JPEG comment output bounds. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [GHSA-78g4-xqwv-q3g8](https://github.com/advisories/GHSA-78g4-xqwv-q3g8) | Bundled OpenJPEG heap write. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-128067](https://github.com/advisories/GHSA-xcvg-w56q-r89m) | TIFF encoder dimension-tag mismatch. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pillow / [CVE-2026-128066](https://github.com/advisories/GHSA-wqgw-9xfh-qf2g) | TIFF/EXIF overlapping-tag memory use. **Not reached by inspected workflow.** | 13.0.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| pytorch-lightning / [PYSEC-2026-3967](https://github.com/advisories/GHSA-qqmf-gpg7-g8gw) | Checkpoint _load_state / _instantiator execution. **Conditional production model-loading path VERIFIED.** | 2.6.6. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| setuptools / [GHSA-xmj3-9gf7-h52w](https://github.com/advisories/GHSA-xmj3-9gf7-h52w) | Legacy wheel namespace_packages.txt path handling. **Not reached by inspected installation mechanism.** | 84.2.1. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| torch / [PYSEC-2025-206](https://www.cve.org/CVERecord?id=CVE-2025-55554) | nan_to_num integer conversion. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2025-204](https://www.cve.org/CVERecord?id=CVE-2025-55552) | rot90 / randn_like interaction. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2026-139](https://www.cve.org/CVERecord?id=CVE-2026-4538) | PT2 archive loading. **Not reached / affected-version ambiguity.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2025-203](https://www.cve.org/CVERecord?id=CVE-2025-55551) | linalg.lu slicing. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2025-193](https://github.com/advisories/GHSA-vgrw-7cvw-pwgx) | unpack_sequence. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2025-194](https://github.com/advisories/GHSA-rrmf-rvhw-rf47) | jit.script. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2025-195](https://github.com/advisories/GHSA-qfhq-4f3w-5fph) | lstm_cell. **Not directly exposed; transitive tensor use uncertain.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2026-2286](https://github.com/advisories/GHSA-63cw-57p8-fm3p) | weights_only unpickler memory corruption. **Conditional checkpoint exposure; exact variant needs confirmation.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| torch / [PYSEC-2026-1856](https://github.com/advisories/GHSA-63cw-57p8-fm3p) | weights_only unpickler opcode/storage checks. **Conditional checkpoint exposure; exact variant needs confirmation.** | 2.8.0+cu128. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2025-217](https://www.cve.org/CVERecord?id=CVE-2025-14929) | X-CLIP checkpoint conversion. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2026-2288](https://github.com/advisories/GHSA-69w3-r845-3855) | Trainer RNG checkpoint restore. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2026-2289](https://github.com/advisories/GHSA-29pf-2h5f-8g72) | AutoModelForCausalLM attention implementation. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2026-2290](https://github.com/advisories/GHSA-fgcw-684q-jj6r) | LightGlue trust_remote_code. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2026-3929](https://github.com/advisories/GHSA-xrqw-3rrv-vx5w) | Tokenizer/processor save_pretrained chat_template paths. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| transformers / [PYSEC-2026-4174](https://github.com/advisories/GHSA-x9r9-c232-4q39) | load_custom_generate pre-consent download. **Not reached by inspected alignment workflow.** | 4.57.6. Unchanged; original reachability/risk retained; no version remediation claimed. |
+| urllib3 / [PYSEC-2026-4177](https://github.com/advisories/GHSA-vxq7-64xx-v4gw) | Chunked-response size-line buffering. **Conditional setup/download HTTP exposure.** | 2.8.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| urllib3 / [PYSEC-2026-4176](https://github.com/advisories/GHSA-gh4c-6fx4-qh6g) | Compressed chunk streaming loop. **Conditional setup/download HTTP exposure.** | 2.8.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
+| urllib3 / [PYSEC-2026-4175](https://github.com/advisories/GHSA-8988-9cw3-xx77) | HTTPS proxy versus origin TLS settings. **Conditional setup/download HTTP exposure.** | 2.8.0. Reported fixed-version threshold met; no package entry in refreshed OSV; hardware qualification pending. |
