@@ -97,3 +97,12 @@ owned-only firewall call sites and both instantiated watchdog scripts parse. The
 not qualify Windows CIM enum/filter normalization, kernel matching, UAC, actual enforcement,
 trace/firewall/watchdog lifecycle or GUI/player compatibility. Delivery receipt records final
 source/ZIP/extracted checks. No change to prior formal findings or frozen advisory appendix.
+
+## Delivery
+
+[Delivery receipt](2026-12-02-f11-main-filter-delivery.json), source `31b0320e30d2f8fc11a92bf63e0ce70033829904`;
+ZIP373655 bytes/SHA256 `326bf3e85d1412e528a3c3581eeab578572f231007962b35660a111b2709c152`. All18 exact members/CRC/source
+blobs/manifest, extracted MainFilter SelfTest UTC/Warsaw, legacy SelfTest, six fail-closed
+cases and original private-identity/path exclusion pass. Integration19passed/4deselected;
+initial sandbox-only local socket PermissionError resolved by approved unrestricted rerun.
+Owner Windows main-filter test remains pending; no software reinstall or raw-file request.

@@ -1,3 +1,19 @@
+F11 narrow main-filter v1 delivery READY2026-12-02. Source31b0320e30d2f8fc11a92bf63e0ce70033829904,
+ZIP373655B SHA256326bf3e85d1412e528a3c3581eeab578572f231007962b35660a111b2709c152.
+18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,
+legacy tag-only SelfTest, six fail-closed cases and private-identity exclusion PASS.
+Full gate1344PASS/20skips/2warnings; integration19PASS/4deselected (sandbox loopback restriction
+rerun outside sandbox passed). Receipt docs/checkpoints/2026-12-02-f11-main-filter-delivery.json.
+New optional test TEMPORARILY CREATES OWN FIREWALL RULE + tag policy, ordinary launcher /
+same-account UAC helper; scoped main browser only, native loopback excluded, children untagged.
+Windows rule matching/filter normalization, ETW orchestration and GUI/player compatibility
+PENDING; no isolation PASS. New SelfTest -MainFilter then existing-install -MainFilter trial;
+launch desktop EwP ONLY when prompted, GUI/player only/no queue/keys/cloud, ONLY metadataZIP to
+incoming/f11-main-filter-v1 plus manual GUI/player outcome. Keep files until rule/policy/trace
+cleanup confirmed. No installer/model/tag-only/offline repeats. ENv13/a60eb1a remains DRAFT;
+prior reports/145rows/deliveries immutable. NO PUSH/Actions/paid calls. Temporary extracted
+tooling removed after verification; checked official archive cache retained for reuse.
+
 # Current — measured partial AppId scope; narrow main-filter candidate, 2026-12-02
 
 Returned v4: all12 marker reads succeed. EwP main tagged/flags0x41; five children untagged;
