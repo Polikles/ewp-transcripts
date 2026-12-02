@@ -1,0 +1,70 @@
+EwP — F11 AppId, próba samych tagów v1 (2026-12-02)
+
+Nie instaluj ponownie EwP i nie powtarzaj poprzednich testów modeli/readiness.
+Ta paczka sprawdza, czy Windows odróżnia procesy WebView2 EwP od osobnego okna
+kontrolnego. Jeszcze NIE blokuje sieci ani nie potwierdza izolacji.
+
+WAŻNA ZMIANA WZGLĘDEM POPRZEDNIEJ PACZKI
+Próba tymczasowo AKTYWUJE systemową politykę AppId typu TAGGING, następnie
+usuwa tylko własną politykę. Nie tworzy reguł zapory, nie zmienia istniejących
+polityk i nie jest polityką blokowania uruchamiania programów.
+UAC dotyczy pomocnika zarządzającego tą polityką. Zatwierdź go na TYM SAMYM
+koncie Windows. EwP i okno kontrolne pozostają bez uprawnień administratora.
+Nie uruchamiaj na zarządzanym przez pracodawcę komputerze bez jego zgody.
+
+1. Rozpakuj całą paczkę do nowego folderu. Otwórz w nim ZWYKŁY terminal.
+   Uruchom test syntetyczny (bez UAC i bez zmiany polityk):
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPAppIdTagTrial.ps1 -SelfTest
+
+   Jeśli nie ma PASS, zatrzymaj się i przekaż komunikat. PASS dotyczy tylko
+   testów syntetycznych, a nie działania Windows AppId.
+
+2. Zamknij EwP normalnie, pozwalając zapisać pracę. Nie zamykaj innych aplikacji.
+   Uruchom w tym samym zwykłym terminalu (popraw ścieżkę, jeśli jest inna):
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPAppIdTagTrial.ps1 -InstallRoot 'D:\tranzkribtz'
+
+   Zatwierdź UAC pomocnika. Poczekaj na komunikat:
+   NOW launch EwP normally from its desktop icon...
+   DOPIERO WTEDY uruchom EwP normalnie ikoną na pulpicie. Nie uruchamiaj kolejki,
+   nie dodawaj nagrań ani kluczy. Poczekaj na wynik w terminalu. Otworzy się
+   także jedno syntetyczne okno kontrolne, które skrypt sam zamknie.
+
+3. Przekaż WYŁĄCZNIE ZIP wypisany po "Send ONLY this metadata ZIP" do folderu
+   incoming/f11-appid-tags-v1 na VM. Nie dołączaj prywatnych plików XML/CIP,
+   journal.json, trial.json, profilu przeglądarki ani całego katalogu próby.
+   Sprawdź komunikat "Own policy removal confirmed: True". Potem zamknij EwP
+   normalnie. Tagi już działających procesów mogą trwać do ich zakończenia.
+
+ODZYSKIWANIE PO PRZERWANIU / BRAKU POTWIERDZENIA SPRZĄTANIA
+Nie usuwaj paczki ani katalogu próby, dopóki usunięcie polityki nie jest
+potwierdzone. Skrypt wypisuje pełną ścieżkę katalogu i polecenie Recovery.
+Zwykły finally próbuje sprzątnąć od razu; osobny pomocnik ponawia to po ok.
+5 minutach. Zamknięcie wszystkich pomocników lub wyłączenie komputera może
+pozostawić politykę. Nie restartuj komputera w trakcie tej krótkiej próby.
+
+Jeśli sprzątanie jest niepotwierdzone: poczekaj 5 minut, otwórz PowerShell
+JAKO ADMINISTRATOR na tym samym koncie i w folderze rozpakowanej paczki wykonaj:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Undo-EwPAppIdTagTrial.ps1 -RunDirectory 'TU_WSTAW_DOKLADNY_KATALOG_Z_RECOVERY'
+
+Ten skrypt dopuszcza tylko GUID własnej próby, sprawdza dziennik i hash CIP,
+odmawia usuwania polityk systemowych/nieznanego pochodzenia. Wypisze nowe
+potwierdzenie i nowy ZIP do przekazania. Jeśli nadal brak potwierdzenia, prześlij
+komunikat; nie usuwaj ręcznie innych polityk ani nie używaj zbiorczych poleceń.
+
+OGRANICZENIA I PRYWATNOŚĆ
+Reguła wiąże podpisany WebView2 z nazwą wewnętrzną EwP.Transcripts.dll,
+a nie z PID lub jednym folderem instalacji. Może objąć inne instalacje EwP.
+Nie stanowi ochrony przed podszyciem się przez malware na tej samej maszynie.
+Pomiar czyta tylko własny znacznik POLICYAPPID; nie eksportuje innych wartości
+tokenu zabezpieczeń Windows, sekretów, PID, SID, ścieżek ani listy polityk.
+Ta diagnostyka używa interfejsu TokenSecurityAttributes oznaczonego przez MS
+jako zastrzeżony. Błąd/nieobsługiwany format daje wynik niekonkluzywny.
+Badamy jeden moment i główną przeglądarkę oraz jej bezpośrednie dzieci.
+Pozytywny wynik nie gwarantuje zakresu wszystkich procesów ani blokady sieci.
+EwP nadal używa normalnego profilu i może wykonywać swoje zwykłe żądania sieciowe.
+Nie ma przechwytywania ETW/NetLog, treści ruchu ani dostępu do magazynu kluczy.
+Okno kontrolne korzysta z istniejącego Evergreen i uprzednio przetestowanego
+SDK 1.0.4370.26. Paczka nie pobiera ani nie instaluje osobnego runtime.

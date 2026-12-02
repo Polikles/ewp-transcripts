@@ -25,11 +25,15 @@ feature priority or an instruction to start every optional item in numeric order
       rule lead/limits, stage plan and mandatory cost/update-review policy documented.
 - [x] Prepare small draft-only AppId readiness kit + PL instructions and local privacy tests;
       no deployment/firewall/app launch/runtime download. [Plan](docs/security/F11_APPID_PLAN.md).
-- [ ] Owner runs readiness SelfTest + same-account admin draft-only check; review actual
-      capability/structure metadata before any tag activation. Runtime candidate isn't proven
-      effective selection. No token dumps or broad policy export. incoming/f11-appid-v1.
-- [ ] If viable, prepare narrowly scoped tag-only proof + owned rollback; verify exclusivity
-      on actual browser/descendants/unrelated control before any network-denial pilot.
+- [x] Owner readiness SelfTest/draft generation returned; capabilities and private XML reviewed.
+      AppIDs is PE OriginalFilename EwP.Transcripts.dll; v1 projection limitation corrected.
+      No prior activation; original private values excluded from public sources.
+- [x] Prepare tag-only trial + finally/watchdog/guarded undo, unrelated ordinary control and
+      metadata-only export. [Review/instructions](docs/checkpoints/2026-12-02-f11-appid-tags.md).
+- [ ] Owner runs NEW tag-trial SelfTest then existing-install trial, starts EwP normally only
+      when prompted, returns ONLY metadata ZIP to incoming/f11-appid-tags-v1. No network block.
+- [ ] Review actual exclusive tags/direct-child coverage/control and cleanup before preparing
+      any bounded network-denial pilot; positive marker snapshot alone is not isolation PASS.
 - [ ] If AppId/filtering fails, prepare bounded dedicated-runtime fallback and document actual
       footprint, update/servicing cost and compatibility tradeoff. No separate runtime shipped yet.
 - [ ] EACH future feature batch/delivery: review component updates/advisories/compatibility,

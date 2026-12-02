@@ -56,17 +56,27 @@ A structurally plausible draft is not proof of effective tagging/filtering; all 
 return DRAFT_REVIEW_REQUIRED, never an isolation PASS. Unsupported commands/failures are reported
 with bounded phase/type/code metadata for review. Do not manually deploy the generated XML.
 
-## Stage B — tagging proof, only after returned draft/capability review
+## Stage B — tag-only trial after returned draft review
 
-Prepare a concrete tag-only candidate and owned rollback before requesting activation. Define
-exact target parent/runtime/network-child identities and a separate unrelated WebView control.
-Prefer unique synthetic host paths over PowerShell.exe as a parent selector. Verify effective
-tags on live instances, including descendants/restarts and no tags on unrelated controls.
-Do not export broad token dumps or credentials. Existing processes may need restart; any OS
-reboot requirement must be explicit and scheduled, never silently forced by a test script.
-Official [tag debugging guidance](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appidtagging/debugging-operational-guide-appid-tagging-policies)
-requires checking real process tags after deployment. No activation/rollback kit is claimed
-ready in Stage A; no broad Base Policy or existing-policy removal is authorized by the draft.
+Stage A returned successfully on owner Windows. The private XML confirms
+AppIDs=EwP.Transcripts.dll (PE OriginalFilename), not an absolute host path; the v1 projection
+omitted this recognized value. Read [review and trial checkpoint](../checkpoints/2026-12-02-f11-appid-tags.md).
+Original XML/identity/path values stay private. Updated projector handles the observed shape;
+immutable readiness-v1 is not rebuilt or repeated.
+
+Concrete candidate: same-account UAC helper temporarily deploys ONLY a fresh tag policy,
+owner launches actual EwP normally when prompted, ordinary unrelated WPF control uses the
+same runtime. Inspect only our marker on live browsers/direct children; no broad token export.
+Finally + independent watchdog + guarded manual undo remove only the provenance/hash-bound
+own GUID and refuse Windows-managed/unknown policies. No firewall rules or forced reboot.
+Keep files until cleanup confirmed; power loss/forced helper exit can leave a tag policy.
+
+Scope is an application OriginalFilename, possibly other EwP copies/users, not one PID/path
+or a defence against local identity spoofing. Diagnostic TokenSecurityAttributes ABI is marked
+reserved by Microsoft; read/layout errors are inconclusive, never an isolation PASS. One snapshot
+and depth1 do not qualify all startup/descendant coverage. Positive/negative actual Windows
+marker, policy lifecycle and no unrelated-control tag remain PENDING. No production integration.
+[PL test and recovery instructions](../../tools/security/CZYTAJ-F11-TAGI.txt).
 
 ## Stage C — bounded enforcement and workflow proof
 

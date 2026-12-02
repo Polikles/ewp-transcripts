@@ -36,7 +36,11 @@ Do not freeze it silently, disable the shared Evergreen updater or modify other 
 Checking this copy for updates is REQUIRED during EACH feature batch and release preparation;
 urgent patch review must not wait indefinitely for the next feature. A later automatic updater
 would need its own approved design and user-facing online/offline behavior; none exists yet.
-Microsoft explains the [Fixed Version servicing tradeoff](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/evergreen-vs-fixed-version).
+Microsoft explains the [Fixed Version servicing tradeoff](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/evergreen-vs-fixed-version). Dated review2026-12-02 also notes
+[159 preview's ACL requirement](https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/runtime/159)
+for unpackaged app-managed Fixed Version runtimes. If that fallback is adopted, installation,
+runtime updates and repair must preserve required ACLs and qualify sandbox compatibility.
+This requirement is recorded before adoption; no separate runtime is shipped by the tag trial.
 
 ## Cost must be explicit if a mitigation is retained
 

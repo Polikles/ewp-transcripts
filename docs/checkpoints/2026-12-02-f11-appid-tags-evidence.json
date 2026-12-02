@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-02",
+  "stage": "returned draft reviewed; tag-only Windows trial candidate",
+  "owner_order": "AppId/finer filtering first, dedicated runtime fallback",
+  "readiness_return": {
+    "zip_bytes": 1702,
+    "zip_sha256": "9dba42e738a4ec7c5913ae731c854204eaff154ee1301724fda8b9d480b134b0",
+    "private_xml_bytes": 1738,
+    "private_xml_sha256": "433f50a59afa8b0f2b4341198b53fbdca0286b7d121c6b54ce2e41315c7f319a",
+    "crc_exact_two_json": "PASS",
+    "windows": "10.0.26300.0",
+    "powershell": "5.1.26100.9818",
+    "required_capabilities": true,
+    "candidate_runtime": "158.0.4370.45",
+    "candidate_is_effective_runtime_proof": false,
+    "activation_performed": false
+  },
+  "private_review": {
+    "bounded_dtd_disabled": true,
+    "policy_type": "AppID Tagging Policy",
+    "file_selector": "msedgewebview2.exe",
+    "parent_appids": "EwP.Transcripts.dll",
+    "minimum_runtime": "158.0.4370.45",
+    "signer": "Microsoft Corporation",
+    "original_guid_paths_exported": false,
+    "scope": "PE OriginalFilename, not per-PID/path/installation/user; not anti-spoofing",
+    "mixed_namespace_preserved": true,
+    "old_projection_zero_was_limitation": true,
+    "updated_projection_binding_count": 1
+  },
+  "candidate": {
+    "activates_temporary_tag_only_policy": true,
+    "network_rules_changed": false,
+    "no_forced_reboot": true,
+    "ordinary_actual_app_and_control": true,
+    "control_immutable_zip_sha256": "8eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59",
+    "fixed_metadata_members": [
+      "trial-result.json",
+      "launcher-result.json",
+      "cleanup.json"
+    ],
+    "source_xml_cip_journal_profile_exported": false,
+    "token_reader": "own marker only; reserved information class39/NT layout diagnostic",
+    "max_descendant_depth": 1,
+    "capture": "single live marker snapshot",
+    "cleanup": "own GUID/provenance/hash/system-policy guard + finally + independent300s watchdog + guarded manual undo",
+    "crash_reboot_cleanup_guaranteed": false,
+    "windows_activation_cleanup_abi_scope": "PENDING",
+    "network_isolation": "NOT QUALIFIED"
+  },
+  "local_validation": {
+    "eight_powershell_asts": "PASS",
+    "csharp5_buffer_bounds_version_tests": "PASS",
+    "pure_scope_ownership_classification_and_archive_tests": "PASS",
+    "actual_private_projection_and_value_exclusion": "PASS",
+    "instantiated_watchdog_apostrophe_ast": "PASS",
+    "final_extracted_kit": "PENDING",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "existing_warnings": 2,
+      "ruff_format_mypy": "PASS",
+      "loopback_permission": "approved unrestricted run"
+    }
+  },
+  "component_review": {
+    "date": "2026-12-02",
+    "stable_sdk": "1.0.4370.26 remains official listed stable; reuse immutable control",
+    "runtime": "Evergreen158 candidate; vendor updates not disabled; actual version measured in trial",
+    "security_index": "Nov25 Chromium rollup reviewed; no complete CVE or WebView patch equivalence claim",
+    "future_fixed159": "ACL setup requirement during install/update/repair recorded; no runtime shipped",
+    "product_dependency_changes": false,
+    "whole_stack_advisory_reaudit": false,
+    "frozen_advisory_rows": 145
+  },
+  "formal_report": "ENv12/51f8a21 unchanged",
+  "f11": "OPEN",
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_publication_paid_calls": false
+}

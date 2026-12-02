@@ -1,0 +1,24 @@
+function Invoke-EwPAppIdTrialPureTests([string]$Kit) {
+    $rows=@(@{role='target-browser';status='READ';present=$true;valueMatches=$true;disabled=$false},@{role='control-browser';status='READ';present=$false;valueMatches=$false;disabled=$false})
+    if ((Get-TagTrialResult $rows) -ne 'TAGS_SCOPED_IN_MEASURED_PROCESSES') {throw 'Positive marker classification'}
+    $rows[1].present=$true;if ((Get-TagTrialResult $rows) -ne 'SCOPE_REJECTED_CONTROL_TAGGED') {throw 'Control tag ignored'};$rows[1].present=$false
+    $rows[0].present=$false;if ((Get-TagTrialResult $rows) -ne 'TARGET_TAG_NOT_OBSERVED') {throw 'Missing target ignored'};$rows[0].present=$true
+    $rows+=@{role='target-child';status='READ';present=$false;valueMatches=$false;disabled=$false}
+    if ((Get-TagTrialResult $rows) -ne 'PARTIAL_TARGET_TAG_COVERAGE') {throw 'Child coverage ignored'}
+    $rows[2].status='ERROR';if ((Get-TagTrialResult $rows) -ne 'INCONCLUSIVE_READ_ERROR') {throw 'Read failure accepted'}
+    $id=[guid]'00000000-0000-0000-0000-000000000001'
+    $inventory=[pscustomobject]@{Policies=@([pscustomobject]@{PolicyID=$id.ToString();IsSystemPolicy=$false})}
+    if (!(Resolve-OwnedTagPolicy $inventory $id).present) {throw 'Owned policy resolution'}
+    foreach ($bad in @([pscustomobject]@{Policies=@([pscustomobject]@{PolicyID=$id.ToString();IsSystemPolicy=$true})},[pscustomobject]@{Policies=@([pscustomobject]@{PolicyID=$id.ToString()})},[pscustomobject]@{Policies=$null})) {
+        $blocked=$false;try {Resolve-OwnedTagPolicy $bad $id | Out-Null} catch {$blocked=$true};if (!$blocked) {throw 'Unknown/system policy ownership accepted'}
+    }
+    $scratch=Join-Path ([IO.Path]::GetTempPath()) ('ewp-tag-policy-test-'+[guid]::NewGuid().ToString('N'));New-Item -ItemType Directory -Path $scratch | Out-Null
+    try {
+        $original=[IO.File]::ReadAllText((Join-Path $Kit 'AppId-tag-template.xml'));$path=Join-Path $scratch 'candidate.xml'
+        foreach ($bad in @($original.Replace('AppID Tagging Policy','Base Policy'),$original.Replace('msedgewebview2.exe','*'),$original.Replace('EwP.Transcripts.dll','powershell.exe'),$original.Replace('158.0.4370.45','0.0.0.0'),$original.Replace('Microsoft Corporation','Other publisher'),$original.Replace('Enabled:UMCI','Unexpected option'),$original.Replace('Enabled:UMCI','Enabled:Unsigned System Integrity Policy'),$original.Replace('<SiPolicy','<!DOCTYPE x [<!ENTITY x SYSTEM "file:///PRIVATE-CANARY">]><SiPolicy'))) {
+            [IO.File]::WriteAllText($path,$bad);$blocked=$false
+            try {Read-TagPolicy $path ([guid]::Empty) 'EwP-F11-Trial-TEMPLATE' | Out-Null} catch {$blocked=$true}
+            if (!$blocked) {throw 'Unsafe tag candidate accepted'}
+        }
+    } finally {Remove-Item -LiteralPath $scratch -Recurse -Force}
+}

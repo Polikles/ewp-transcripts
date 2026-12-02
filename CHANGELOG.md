@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Review returned Windows AppId draft and add a separate tag-only diagnostic trial with an
+  ordinary unrelated WebView control, own-marker-only output, guarded cleanup and watchdog.
+  Temporary tag-policy activation requires same-account UAC; no firewall rules or isolation claim.
+  Correct metadata projection for the .NET host's PE OriginalFilename; earlier delivery unchanged.
+
 - Add an optional draft-only AppId readiness kit: inspect built-in Windows capabilities and
   generate a local per-app tag-policy candidate, exporting minimized metadata only. No policy/
   firewall activation, app launch or runtime download; Windows generation remains unqualified.

@@ -1,5 +1,5 @@
 # Pure, bounded draft projection. No policy activation, process tokens or network APIs.
-function ConvertTo-EwPAppIdDraftMetadata([string]$Xml,[string]$HostExe,[string]$RuntimeExe) {
+function ConvertTo-EwPAppIdDraftMetadata([string]$Xml,[string]$HostExe,[string]$RuntimeExe,[string]$HostOriginalFilename='') {
     if (!$Xml -or $Xml.Length -gt 1MB) {throw 'Draft size limit'}
     $settings=[Xml.XmlReaderSettings]::new();$settings.DtdProcessing=[Xml.DtdProcessing]::Prohibit
     $settings.XmlResolver=$null;$settings.MaxCharactersInDocument=1MB
@@ -8,8 +8,8 @@ function ConvertTo-EwPAppIdDraftMetadata([string]$Xml,[string]$HostExe,[string]$
     try {$doc.Load($reader)} finally {$reader.Dispose()}
     if ($doc.DocumentElement.LocalName -ne 'SiPolicy' -or $doc.DocumentElement.NamespaceURI -ne 'urn:schemas-microsoft-com:sipolicy') {throw 'Unexpected policy schema'}
     $nodes=@($doc.SelectNodes('//*'));if ($nodes.Count -gt 5000) {throw 'Draft node limit'}
-    $elements=@('SiPolicy','VersionEx','PolicyID','BasePolicyID','PlatformID','Rules','Rule','Option','EKUs','EKU','FileRules','FileAttrib','Allow','Deny','Signers','Signer','CertRoot','CertPublisher','CertIssuer','CertEKU','FileAttribRef','SigningScenarios','SigningScenario','ProductSigners','AllowedSigners','AllowedSigner','FileRulesRef','FileRuleRef','UpdatePolicySigners','Settings','Setting','Value','String','UInt32','Boolean','HvciOptions','CiSigners','CiSigner','SupplementalPolicySigners')
-    $attributes=@('ID','FriendlyName','Name','FileName','FilePath','AppIDs','AppID','AppIDRef','Value','PolicyType','IDRef','RuleID','SignerId','Provider','Key','ValueName','Version','Hash','MinimumFileVersion','MaximumFileVersion','PackageFamilyName','PackageVersion','FileDescription','ProductName','InternalName','OriginalFileName')
+    $elements=@('SiPolicy','VersionEx','PolicyID','BasePolicyID','PlatformID','Rules','Rule','Option','EKUs','EKU','FileRules','FileAttrib','FileRule','AppIDTags','AppIDTag','Allow','Deny','Signers','Signer','CertRoot','CertPublisher','CertIssuer','CertEKU','FileAttribRef','SigningScenarios','SigningScenario','ProductSigners','AllowedSigners','AllowedSigner','FileRulesRef','FileRuleRef','UpdatePolicySigners','Settings','Setting','Value','String','UInt32','Boolean','HvciOptions','CiSigners','CiSigner','SupplementalPolicySigners')
+    $attributes=@('ID','FriendlyName','Name','FileName','FilePath','AppIDs','AppID','AppIDRef','Value','Type','PolicyType','IDRef','RuleID','SignerId','Provider','Key','ValueName','Version','Hash','MinimumFileVersion','MaximumFileVersion','PackageFamilyName','PackageVersion','FileDescription','ProductName','InternalName','OriginalFileName')
     $references=@('ID','IDRef','RuleID','SignerId','AppIDRef')
     $aliases=@{};$records=@();$hostBindings=0;$index=0
     # Handle Windows paths as strings even during portable synthetic tests.
@@ -24,10 +24,11 @@ function ConvertTo-EwPAppIdDraftMetadata([string]$Xml,[string]$HostExe,[string]$
                 $kind='reference';$alias=$aliases[$value]
             } elseif ($value -ieq $HostExe) {$kind='host-path'}
             elseif ($value -ieq $hostName) {$kind='host-filename'}
+            elseif ($HostOriginalFilename -and $value -ceq $HostOriginalFilename) {$kind='host-original-filename'}
             elseif ($value -ieq $RuntimeExe) {$kind='runtime-path'}
             elseif ($value -ieq $runtimeName) {$kind='runtime-filename'}
             elseif ($value -ceq 'EwP-F11-Draft' -or $value -ceq 'BrowserOnly') {$kind='owned-test-marker'}
-            if ($attribute.LocalName -in @('AppID','AppIDs') -and $kind -in @('host-path','host-filename')) {$hostBindings++}
+            if ($attribute.LocalName -in @('AppID','AppIDs') -and $kind -in @('host-path','host-filename','host-original-filename')) {$hostBindings++}
             $field=@{name=$name;valueClass=$kind};if ($alias) {$field.reference=$alias};$fields+=$field
         }
         $name=$node.LocalName;if ($name -notin $elements) {$name='other'}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SiPolicy xmlns="urn:schemas-microsoft-com:sipolicy" PolicyType="AppID Tagging Policy">
+  <VersionEx>10.0.0.0</VersionEx>
+  <PlatformID>{2E07F7E4-194C-4D20-B7C9-6F44A6C5A234}</PlatformID>
+  <Rules>
+    <Rule>
+      <Option>Enabled:Unsigned System Integrity Policy</Option>
+    </Rule>
+  <Rule><Option>Enabled:UMCI</Option></Rule><Rule><Option>Enabled:Update Policy No Reboot</Option></Rule></Rules>
+  
+  <EKUs />
+  
+  <FileRules>
+    <FileRule Type="Attribute" ID="ID_FILEATTRIB_F_1" FileName="msedgewebview2.exe" MinimumFileVersion="158.0.4370.45" AppIDs="EwP.Transcripts.dll" />
+  </FileRules>
+  
+  <Signers>
+    <Signer ID="ID_SIGNER_F_1">
+      <CertRoot Type="TBS" Value="B52C1E712CF71D080614DDF95F8258BE0738C0722BD8A55F0AF4361BACEE35B6D73DCACB1B9DE10B5FD28508A3A50EAE" />
+      <CertPublisher Value="Microsoft Corporation" />
+      <FileAttribRef RuleID="ID_FILEATTRIB_F_1" />
+    </Signer>
+  </Signers>
+  
+  <SigningScenarios>
+    <SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_WINDOWS">
+      <ProductSigners>
+        <AllowedSigners>
+          <AllowedSigner SignerId="ID_SIGNER_F_1" />
+        </AllowedSigners>
+      </ProductSigners>
+      <AppIDTags>
+        <AppIDTag Key="EwP-F11-Trial-TEMPLATE" Value="BrowserOnly" />
+      </AppIDTags>
+    </SigningScenario>
+  </SigningScenarios>
+  <UpdatePolicySigners />
+  <Settings />
+  <BasePolicyID>{00000000-0000-0000-0000-000000000000}</BasePolicyID>
+  <PolicyID>{00000000-0000-0000-0000-000000000000}</PolicyID>
+</SiPolicy>

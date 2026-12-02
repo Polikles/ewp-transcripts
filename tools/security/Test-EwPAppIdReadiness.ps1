@@ -121,7 +121,8 @@ try {
         }
         $phase='project-local-draft';Assert-AppIdPlainPath $draft
         if ((Get-Item -LiteralPath $draft).Length -gt 1MB) {throw 'Draft size limit'}
-        $projection=ConvertTo-EwPAppIdDraftMetadata ([IO.File]::ReadAllText($draft)) $hostExe $runtimeExe
+        $original=[Diagnostics.FileVersionInfo]::GetVersionInfo($hostExe).OriginalFilename
+        $projection=ConvertTo-EwPAppIdDraftMetadata ([IO.File]::ReadAllText($draft)) $hostExe $runtimeExe $original
         Write-AppIdJson (Join-Path $directory 'policy-structure.json') $projection
         $report.status='DRAFT_REVIEW_REQUIRED';$report.draftPolicyType=$projection.policyType;$report.directHostAppIdAttributes=$projection.directHostAppIdAttributes
     }

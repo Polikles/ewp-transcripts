@@ -15,6 +15,9 @@ function Invoke-EwPAppIdMetadataSelfTest {
     if ($ids.Count -ne 3 -or $ids[0].reference -ne $ids[2].reference -or $ids[0].reference -eq $ids[1].reference) {throw 'Reference projection failure'}
     $value=ConvertTo-EwPAppIdDraftMetadata ($xml.Replace('AppID Tagging Policy','Base Policy').Replace('AppIDs=','FriendlyName=').Replace(' FriendlyName="CANARYNAME"','')) $hostExe $runtimeExe
     if ($value.policyType -ne 'base' -or $value.directHostAppIdAttributes -ne 0) {throw 'Base/unbound draft incorrectly accepted'}
+    $modern=$xml.Replace('FileAttrib ID=','FileRule Type="Attribute" ID=').Replace('C:\Users\CANARYUSER\EwP\EwP.Transcripts.exe','EwP.Transcripts.dll')
+    $value=ConvertTo-EwPAppIdDraftMetadata $modern $hostExe $runtimeExe 'EwP.Transcripts.dll'
+    if ($value.directHostAppIdAttributes -ne 1 -or @($value.records | Where-Object {$_.element -eq 'FileRule'}).Count -ne 1 -or ($value | ConvertTo-Json -Depth 10) -match 'CANARY') {throw 'Observed FileRule/original-filename format not handled safely'}
     foreach ($bad in @('<!DOCTYPE SiPolicy [<!ENTITY leak SYSTEM "file:///CANARY">]>'+$xml,'<Other/>',('x'*(1MB+1)))) {
         $blocked=$false;try {ConvertTo-EwPAppIdDraftMetadata $bad $hostExe $runtimeExe | Out-Null} catch {$blocked=$true}
         if (!$blocked) {throw 'Unsafe draft accepted'}

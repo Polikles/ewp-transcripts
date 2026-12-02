@@ -1,3 +1,19 @@
+# Current — AppId draft reviewed; tag-only trial next, 2026-12-02
+
+Owner Windows readiness and private XML reviewed. AppIDs=EwP.Transcripts.dll, PE OriginalFilename,
+not PID/path/per-install scope. Prior zero binding was projection limitation, now corrected.
+Active checkpoint docs/checkpoints/2026-12-02-f11-appid-tags.md; concrete Stage B candidate has
+same-account UAC tag-only helper, ordinary actual EwP + unrelated same-runtime WPF control,
+own-marker snapshot/direct children, guarded own-GUID finally/watchdog/undo. No firewall block.
+Windows activation/token ABI/inheritance/control/cleanup PENDING; class39 is reserved diagnostic,
+not production boundary. New kit SelfTest then trial, launch EwP only when prompted, metadataZIP
+ONLY to incoming/f11-appid-tags-v1. Keep files until cleanup confirmed; crash/reboot caveat explicit.
+No repeat readiness/model/reinstall/offline tests. AppId-first/runtime fallback and mandatory
+component-update/cost policy remain. ENv12/51f8a21 and145 advisory rows unchanged; F11 OPEN.
+NO PUSH/Actions/paid calls/PL/policy/attestations; next formal EN after meaningful returned evidence.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 AppId readiness-v1 delivery READY2026-12-02. Source085ffb7959c0d880852a15674d682d80349bf785,
 ZIP22315B SHA256fbddbae3ab0549ecd2e9539d020b3ac89a3f67ba87c5d419ce1337e8d4fd04d6.
 Seven exact members/manifest/source/CRC PASS. Extracted SelfTest UTC/Warsaw PASS; tamper,
