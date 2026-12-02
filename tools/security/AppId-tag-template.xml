@@ -7,13 +7,13 @@
       <Option>Enabled:Unsigned System Integrity Policy</Option>
     </Rule>
   <Rule><Option>Enabled:UMCI</Option></Rule><Rule><Option>Enabled:Update Policy No Reboot</Option></Rule></Rules>
-  
+
   <EKUs />
-  
+
   <FileRules>
     <FileRule Type="Attribute" ID="ID_FILEATTRIB_F_1" FileName="msedgewebview2.exe" MinimumFileVersion="158.0.4370.45" AppIDs="EwP.Transcripts.dll" />
   </FileRules>
-  
+
   <Signers>
     <Signer ID="ID_SIGNER_F_1">
       <CertRoot Type="TBS" Value="B52C1E712CF71D080614DDF95F8258BE0738C0722BD8A55F0AF4361BACEE35B6D73DCACB1B9DE10B5FD28508A3A50EAE" />
@@ -21,7 +21,7 @@
       <FileAttribRef RuleID="ID_FILEATTRIB_F_1" />
     </Signer>
   </Signers>
-  
+
   <SigningScenarios>
     <SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_WINDOWS">
       <ProductSigners>
