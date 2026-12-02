@@ -1,3 +1,15 @@
+AppId tag-trial v2 delivery READY2026-12-02. Sourcebc1afa73c67b765880241c950aade29c62262f6a,
+ZIP355184B SHA25691d13b7cb46aea6f65d70bb06e64d6cabae1c2f562ad2dfdaa3d41355d02640f.
+13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw + six fail-closed
+cases PASS. Full gate1344PASS/20skips/2warnings. Actual returned bad XML regression PASS.
+Receipt docs/checkpoints/2026-12-02-f11-appid-tags-v2-delivery.json. v1 compiler failure was
+pre-activation; no observed policy removal or tag measurement. Fixed required Signer.Name;
+v2 adds installed Windows XSD validation and explicit activation/cleanup phases. Owner new
+v2 SelfTest then short existing-install trial, same-account helper UAC; ordinary desktop EwP
+ONLY when prompted. ONLY metadataZIP to incoming/f11-appid-tags-v2. Keep files until cleanup
+confirmed; watchdog/guarded undo and crash limits unchanged. No firewall block, effective
+isolation NOT QUALIFIED; F11 OPEN. Prior reports/deliveries unchanged, no push/Actions/paid calls.
+
 # Current — AppId v1 failed before activation; corrected v2 trial, 2026-12-02
 
 Returned v1 SelfTest PASS but native XML compilation failed before activation (CIPolicyException).

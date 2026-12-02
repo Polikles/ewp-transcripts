@@ -27,7 +27,14 @@
     "cleanup_true_meaning": "NOT_ACTIVATED branch, not removal proof",
     "roles": [],
     "network_rules_changed": false,
-    "tagging_effectiveness": "UNMEASURED"
+    "tagging_effectiveness": "UNMEASURED",
+    "prior_success_path_from_source_order": [
+      "ordinary launcher preflight and managed host checks",
+      "same-account elevated helper and protected trial directory checks",
+      "C# inspector load and ordinary-parent elevation query, not class39 marker read",
+      "built-in ConfigCI import and command/module verification",
+      "candidate preparation/scope checks"
+    ]
   },
   "confirmed_defect": "sanitizer stripped required Signer.Name; generic exception is not exclusive root-cause proof",
   "v2_changes": [
@@ -49,7 +56,18 @@
       "existing_warnings": 2,
       "ruff_format_mypy": "PASS"
     },
-    "extracted_delivery": "PENDING"
+    "extracted_delivery": {
+      "crc_exact_members_source_blob_manifest": "PASS",
+      "extracted_selftest_UTC": "PASS",
+      "extracted_selftest_Europe_Warsaw": "PASS",
+      "reject_tamper": "PASS",
+      "reject_missing": "PASS",
+      "reject_duplicate": "PASS",
+      "reject_linked": "PASS",
+      "reject_oversized": "PASS",
+      "reject_unsupported_os": "PASS",
+      "private_original_identity_full_paths_excluded": "PASS"
+    }
   },
   "windows_v2": "PENDING",
   "network_isolation": "NOT QUALIFIED",

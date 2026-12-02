@@ -11,7 +11,10 @@ CRC passes, exactly trial-result.json, no extra members. Phase prepare-tag-polic
 Microsoft.SecureBoot.UserConfig.CIPolicyException, HResult -2146233088, status FAILED,
 roles empty, no policyAcceptedByTool. Source ordering locates that exception at
 ConvertFrom-CIPolicy: prior checks succeeded, compilation did not complete, activation code
-was not reached. No target/control tag observation occurred.
+was not reached. No target/control tag observation occurred. Source ordering does support the earlier success
+path: managed-host/preflight, protected directory and same-account elevated-helper/parent checks,
+C# inspector load/elevation query and built-in ConfigCI import passed. That is not a class39
+marker read, policy deployment/removal or qualification of all UAC/failure/watchdog branches.
 
 Private XML1616 bytes, SHA256
 `3a1323e6b73a60cbf7b376418746907dba4a9b18555dc820a4f1f81c46ad81e5`.
@@ -77,3 +80,8 @@ No owner risk acceptance, new formal report, PL/policy/attestations, push or Act
 
 Carry the failed v1 trial, its limited scope, v2 correction and later Windows outcomes into the
 next formal EN comparison; a package fix does not close F11 or prove effective isolation.
+
+Final v2 delivery:355184 bytes,13 exact members, sourcebc1afa73c67b765880241c950aade29c62262f6a.
+[Receipt](2026-12-02-f11-appid-tags-v2-delivery.json) records digest and member hashes. Extracted
+SelfTest passes UTC/Warsaw; tamper/missing/duplicate/link/oversize/unsupported-OS rejection passes.
+Windows installed-schema/compiler and effective marker/filtering behavior remain pending.
