@@ -60,3 +60,9 @@ cost policy remain; dedicated runtime stays fallback. No isolated-network PASS/r
 PL/policy/attestations, push/Actions/paid calls. ENv12 and145 frozen advisory rows unchanged.
 Next formal comparison must retain these failed trials, causes, coverage gaps, fixes and actual
 Windows outcomes instead of treating synthetic SelfTest success as end-to-end qualification.
+
+Final v4 delivery:357480 bytes,13 exact members, sourcea1aee553c952dde0f65af9aee530eb51dab94665.
+[Receipt](2026-12-02-f11-appid-tags-v4-delivery.json) records digest/member hashes. Extracted
+SelfTest passes UTC/Warsaw; tamper/missing/duplicate/link/oversize/unsupported-OS rejection passes.
+Windows v4 actual marker/control results remain pending. Verified public PowerShell archive
+remains in /tmp/ewp-security-tooling-cache; extracted temporary tooling is removed after checks.

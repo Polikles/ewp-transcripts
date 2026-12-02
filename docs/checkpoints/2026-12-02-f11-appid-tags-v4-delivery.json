@@ -1,0 +1,60 @@
+{
+  "kind": "F11 tag-only trial v4",
+  "source_commit": "a1aee553c952dde0f65af9aee530eb51dab94665",
+  "source_clean_at_build": true,
+  "built_utc": "2026-12-02",
+  "stage": "temporary AppID tagging policy, no network enforcement",
+  "windows_execution": "PENDING",
+  "runtime": "existing Evergreen, none shipped",
+  "control_sdk": "1.0.4370.26, immutable previous control/third-party notices included in Control.zip",
+  "network_rules_changed": false,
+  "recovery": "same-account admin Undo-EwPAppIdTagTrial.ps1 -RunDirectory <printed owned trial directory>",
+  "zip": "deliveries/ewp-f11-appid-tags-v4/EwP-F11-AppId-tags-v4.zip",
+  "bytes": 357480,
+  "sha256": "e839105dc4821ab15ca9959a6ff6f1d0484befd0a23640962d2735bf7238f08d",
+  "exact_members": 13,
+  "member_sha256": {
+    "AppId-tag-template.xml": "35bc34290589833d45244e72eb9b110f1229cef42b8ec4cf6d191e62aa2f0387",
+    "CZYTAJ-F11-TAGI.txt": "e9a8606e2eb54790dcd721d88c05cc9a0f3aa7aa141d775405a7abfc45f6f924",
+    "Control.zip": "8eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59",
+    "EwP.AppIdToken.Tests.cs": "d7aa109879d753a1809e7ba30b2f3775fb7519fbdec76f3bbff841d6a7d09eba",
+    "EwP.AppIdToken.cs": "d474804e3c40dd17db619da2425808084a159ee112757ec378ff5a433ddc235c",
+    "F11.TagTrial.Common.ps1": "89ce5960398aed907b6e5ffdbedde12239585a9c1a4d6812b98c950fec01667d",
+    "Invoke-EwPAppIdTagTrial.ps1": "4ffa4bf8da9f85ebbf4d939851cfb9751cb4b6df0234ba786c73cbca4890bc63",
+    "LICENSE-project.txt": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+    "SHA256SUMS.txt": "315a74f009a1f66f56af890ff6aee4b4049d928188c4cef32076d9958229a7a2",
+    "Test-EwPAppIdTrial.ps1": "2184cd096c20696e343e7ec30f31d27a7872f574ba8da7db05f6c2543f72aea3",
+    "Undo-EwPAppIdTagTrial.ps1": "341a0ec6d60a46f726afcee3570bcedacb03eb57dffe941285ec6a0ff573e598",
+    "Use-EwPAppIdTagTrial.ps1": "288d970e82876b5de9d8a345c527969f64506268d5ddc5dba5af2d431704fe30",
+    "build-info.json": "d3b8ff61b60fa6279b61cbf0a7ab17815cc845976fba76bf4c10a60261b31814"
+  },
+  "validation": {
+    "crc_exact_members_source_blob_manifest": "PASS",
+    "extracted_selftest_UTC": "PASS",
+    "extracted_selftest_Europe_Warsaw": "PASS",
+    "reject_tamper": "PASS",
+    "reject_missing": "PASS",
+    "reject_duplicate": "PASS",
+    "reject_linked": "PASS",
+    "reject_oversized": "PASS",
+    "reject_unsupported_os": "PASS",
+    "private_original_identity_full_paths_excluded": "PASS"
+  },
+  "actual_windows": "PENDING",
+  "network_isolation": "NOT QUALIFIED",
+  "repository_gate": {
+    "passed": 1344,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format_mypy": "PASS"
+  },
+  "windows_limits": [
+    "Installed Windows XSD and ConfigCI compilation/activation/removal pending",
+    "UAC/ACL/token ABI/control inheritance pending",
+    "forced-exit/watchdog/power-loss cleanup not qualified",
+    "single snapshot/direct children only",
+    "no firewall rules/effective network denial qualification"
+  ],
+  "formal_EN_v12_unchanged": true,
+  "push_actions_paid_calls": false
+}

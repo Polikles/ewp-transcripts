@@ -1,3 +1,14 @@
+AppId tag-trial v4 delivery READY2026-12-02. Sourcea1aee553c952dde0f65af9aee530eb51dab94665,
+ZIP357480B SHA256e839105dc4821ab15ca9959a6ff6f1d0484befd0a23640962d2735bf7238f08d.
+13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw + six fail-closed
+cases PASS; full gate1344PASS/20skips/2warnings. Actual immutable v3 null-process exception
+reproduced; v4 real-snapshot delayed/no-host/no-browser/ambiguity/stale/query-failure tests PASS.
+Receipt docs/checkpoints/2026-12-02-f11-appid-tags-v4-delivery.json. Ordinary new v4 SelfTest
+then short existing-install trial, same-account helper UAC; ordinary desktop EwP ONLY when
+prompted. ONLY metadataZIP to incoming/f11-appid-tags-v4. Keep files until cleanup confirmed.
+No network block/production changes/isolation PASS; F11 OPEN. Prior reports/deliveries immutable.
+NO PUSH/Actions/paid calls. Public verified PS archive cache retained; extracted tooling removed.
+
 # Current — AppId v3 empty-poll defect; v4 broader startup tests, 2026-12-02
 
 Owner v3 SelfTest/schema/compile/update/list/normal guarded removal PASS; wait-target failed
