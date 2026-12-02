@@ -170,6 +170,7 @@ try {
         try {$stopped=Stop-OwnMainTrace $mainTrace;if ($report) {$report.traceCleanupConfirmed=$stopped};if ($stopped) {$mainTrace.controller.Dispose()};$mainTrace.watch.cancel.Dispose();$mainTrace.watch.process.Dispose()} catch {if ($report) {$report.traceCleanupConfirmed=$false}}
     }
     if ($valid) {
+        if ($filterMode -and (Get-Variable -Name MainFilterEvidence -Scope Script -ErrorAction SilentlyContinue)) {$report.mainFilterPreparation=($script:MainFilterEvidence | ConvertTo-Json -Depth 10 | ConvertFrom-Json)}
         $report.activationAttempted=$intent
         if ($intent) {
             $report.cleanupMode='OWNED_POLICY_REMOVAL'

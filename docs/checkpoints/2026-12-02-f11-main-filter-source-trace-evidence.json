@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-02",
+  "input": {
+    "bytes": 930,
+    "sha256": "f1f4ecfa0e2cc739c3b870c82a81ae796c110cd55f5e2c5346ab55b775b8a4dc",
+    "crc_exact_three_json": "PASS"
+  },
+  "owner_selftest": {
+    "Windows_locked_target_preservation": "PASS",
+    "real_journal_create_update_failure_cleanup": "PASS",
+    "synthetic_scope_native_mocks": "PASS",
+    "installed_schema": "PASS"
+  },
+  "actual_v2": {
+    "phase": "activate-owned-main-filter",
+    "error_type": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087,
+    "error_location": {
+      "line": 0,
+      "file": "other"
+    },
+    "journal_update_committed": true,
+    "compiled_policy_hash_matches_ledger": true,
+    "own_rule_absent_at_end": true,
+    "own_policy_absent_at_end": true,
+    "whether_rule_created_or_enabled": "NOT RECORDED; absence is not a full rule lifecycle proof",
+    "app_launch_requested": false,
+    "marker_http_trace_observation": false,
+    "exact_failed_condition": "UNKNOWN; v2 lost granular dynamic-script location/reason"
+  },
+  "v3_changes": {
+    "documented_API_contract": "ActiveStore source query includes TracePolicyStore; Local source guard retained",
+    "exact_v2_cause_proven": false,
+    "diagnostics": "bounded fixed stages/booleans/known source-category only; snapshot before cleanup",
+    "rule_scope": "unchanged; no unknown-source acceptance or broad fallback",
+    "Windows_execution": "PENDING"
+  },
+  "F11": "OPEN; no risk acceptance or isolation claim",
+  "formal_report": "ENv13/a60eb1a remains DRAFT; preserve failed attempts/fixes in later comparison",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false,
+  "local_checks": {
+    "actual_query_body_mocked_OS_boundary": "PASS: traced ActiveStore, untraced PersistentStore, notfound vs error, ambiguous refusal",
+    "immutable_v2_query_contract_regression": "PASS: v2 query fails documented contract fixture; not proof of actual Windows failure",
+    "actual_rule_guard_projection": "PASS: None refused, canary strings omitted, snapshots bounded",
+    "actual_console_block": "PASS: only known stages/codes/failed-boolean names printed",
+    "CSharp5_native_and_marker_old_regressions_AST_watchdogs": "PASS",
+    "real_journal_IO_regression": "PASS; owner Windows lock branch already PASS in v2",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "integration": "unchanged application area: prior v2 19PASS/4deselected, not rerun for this query/metadata-only change",
+    "actual_Windows_v3": "PENDING"
+  }
+}

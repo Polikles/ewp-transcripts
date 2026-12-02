@@ -1,8 +1,12 @@
-EwP F11 — wąski filtr procesu głównego v2 — 2026-12-02
+EwP F11 — wąski filtr procesu głównego v3 — 2026-12-02
 
 Wersja v2 naprawia zapis dziennika przed utworzeniem reguły. SelfTest wykonuje
 teraz prawdziwe utworzenie i kilkukrotną podmianę pliku oraz test sprzątania
 po nieudanym zapisie. Zakres filtra i wymagania bezpieczeństwa pozostają te same.
+Wersja v3 dodaje wymagane śledzenie źródła reguły przy odczycie ActiveStore
+oraz dokładny etap i warunki walidacji w metadanych. Raport v2 nie zawierał
+informacji pozwalającej ustalić, który warunek zawiódł; ta zmiana nie jest
+potwierdzeniem przyczyny v2 ani skuteczności blokady. Nie osłabiamy walidacji.
 
 Cel: sprawdzić ograniczenie wcześniej wykrytych żądań profilu/zdjęcia Microsoft
 z głównego procesu WebView2 EwP. Pomocnicze procesy WebView2 NIE są objęte tym
@@ -42,7 +46,7 @@ W zwykłym (NIE administrator) terminalu w NOWYM rozpakowanym folderze:
    Jeśli odtwarzacza nie ma, pomiń tę część i zgłoś, że nie była sprawdzana.
    Nie zamykaj EwP przed wynikiem pomiaru.
 
-4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v2
+4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v3
    na VM. Napisz także, czy GUI i odtwarzacz działały. Jeśli coś się zepsuło,
    opisz objaw. MAIN_FILTER_OBSERVED_REVIEW_REQUIRED jest prawidłowym zakończeniem
    pomiaru, a nie deklaracją skuteczności filtra. Wyniki musi przejrzeć agent.
@@ -75,6 +79,11 @@ ETL, trial.json, journal.json, XML/CIP ani całego katalogu. Eksport to wyłącz
 metadane tagów, sprzątania, liczniki znanych tras/odpowiedzi/błędów oraz próbek
 połączeń. Nie eksportuje adresów IP, PID/SID, ścieżek, innych atrybutów tokenu,
 treści nagrań, transkrypcji ani kluczy.
+Kontrola reguły eksportuje wyłącznie nazwy stałych etapów, wartości logiczne
+poszczególnych warunków oraz kategorię źródła (np. Local/None/other). Nie podaje
+surowych pól reguły, jej tagu ani dowolnego tekstu wyjątku. Wklej także nowe
+wiersze "Rule preparation stage", "Rule verification code" i ewentualne
+"Rule checks not satisfied", jeśli próba zostanie zatrzymana.
 
 Brak zaobserwowanego połączenia/odpowiedzi nie dowodzi blokady na poziomie pakietów.
 Pomiar ma lukę od startu procesu do włączenia filtra ETW; DNS/brokery Windows,

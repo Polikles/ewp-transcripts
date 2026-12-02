@@ -123,6 +123,15 @@ try {
     }
     if (!$result) {throw 'Trial timeout; keep files and use owned recovery if cleanup is unconfirmed'}
     Write-Host ('Result: '+$result.status+'; network isolation is NOT qualified.')
+    if ($MainFilter -and $result.PSObject.Properties['mainFilterPreparation']) {
+        $preparation=$result.mainFilterPreparation
+        if ($preparation.stage -cin @('not-started','preflight','profiles','fresh-identity','commit-ledger','create-disabled-rule','read-disabled-rule','verify-disabled-rule','enable-owned-rule','verify-persistent-rule','verify-active-rule','rule-verified')) {Write-Host ('Rule preparation stage: '+$preparation.stage)}
+        if ($preparation.failureCode -cin @('none','OWNERSHIP_MISMATCH','RULE_FIELDS_MISMATCH','FILTER_FIELDS_MISMATCH')) {Write-Host ('Rule verification code: '+$preparation.failureCode)}
+        foreach ($inspection in @($preparation.checks)) {
+            $failed=@($inspection.fields.PSObject.Properties | Where-Object {$_.Value -is [bool] -and !$_.Value -and $_.Name -cmatch '^(name|group|sourceLocal|enabled|outbound|block|allProfiles|tag|oneApplicationFilter|oneAddressFilter|onePortFilter|programAny|packageAny|protocolAny|localPortAny|remotePortAny|localAddressAny|remoteRangesExact)$'} | ForEach-Object {$_.Name})
+            if ($failed.Count) {Write-Host ('Rule checks not satisfied: '+($failed -join ', '))}
+        }
+    }
     if ($result.cleanupMode -eq 'NOT_ACTIVATED') {Write-Host 'Policy activation was not attempted; no trial policy was installed.'}
     else {Write-Host ('Own policy removal confirmed: '+$result.cleanupConfirmed)}
     if ($MainFilter -and $result.PSObject.Properties['traceCleanupConfirmed']) {

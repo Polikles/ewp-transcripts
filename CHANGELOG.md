@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Correct F11 diagnostic ActiveStore source queries to request TracePolicyStore. Add bounded
+  per-stage/per-condition metadata and console failure codes without raw rule fields or
+  exception text; retained Local ownership and exact filter checks still fail closed.
+  Returned v2 confirms journal/lock tests and normal rule/policy absence, but does not locate
+  its precise failed condition or qualify filtering. New Windows behavior remains pending.
+
 - Fix the optional F11 filter diagnostic's pre-rule journal update: pass a true null backup
   path to File.Replace, retain atomic replacement and clean only uncommitted temp files.
   Add actual create/repeated-update/failed-commit tests to SelfTest; prior lifecycle mocks

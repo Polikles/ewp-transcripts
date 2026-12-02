@@ -1,3 +1,25 @@
+# Current — main-filter v2 writer PASS; preparation reason unknown, v3 tracing/visibility, 2026-12-02
+
+Owner actual journal/locked-target/schema SelfTest PASS. Live v2 RuntimeException -2146233087,
+activate-owned-main-filter, dynamic location other/0. No app launch/marker/HTTP measurement.
+Own rule and tag-policy absent at end, but creation/enabled history not recorded. Exact failed
+condition UNKNOWN. Checkpoint docs/checkpoints/2026-12-02-f11-main-filter-source-trace.md + evidence.
+V3 corrects documented ActiveStore source query with TracePolicyStore, keeps Local ownership;
+not a proven v2 cause. Adds fixed sub-stages and bounded per-field boolean/source-category
+snapshots, deep-copied before cleanup, safe console stage/code/failed names. No raw rule/address/
+path/key/PID/SID/error text. Scope/range/disabled-first validation/ownership/watchdogs unchanged;
+no unknown-source or broad fallback. New query/guard/privacy regressions, existing real IO tests.
+Next NEW v3 SelfTest then existing-install MainFilter trial, ordinary launcher/same-account UAC;
+desktop EwP ONLY when prompted, GUI/player only/no queue/keys/cloud. ONLY metadataZIP to
+incoming/f11-main-filter-v3 + terminal stage/code and UI/player if reached. Keep files until
+cleanup confirmed. No reinstall/model/offline/tag-only/unchanged writer repeats. Windows new
+query/guard/enforcement/ETW/UI PENDING; F11 OPEN. ENv13 DRAFT/a60eb1a/145rows/prior deliveries
+immutable; preserve failed trials/test gaps/fixes in next formal comparison. No app/runtime/model
+change; mandatory component update/cost review retained. NO PUSH/Actions/paid calls/PL/policy/
+attestations, no risk acceptance; EN acceptance still precedes later release stages.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 F11 main-filter v2 delivery READY2026-12-02. Source1c3abbfc7c8eae39b3b72c974de76adc2f9369e4,
 ZIP374630B SHA2568f1037e8c4ea4829e64be736dd0178f4f3681b9a799b73326cadc74f06e69d13.
 18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,

@@ -1,3 +1,12 @@
+# Current diagnostic source tracing/visibility — 2026-12-02
+
+V2 owner journal/locked-target/schema tests pass. Live rule preparation fails with generic
+RuntimeException; exact condition unknown. End checks confirm rule and policy absent, not a
+full rule lifecycle or network effect. [Review and v3 candidate](../checkpoints/2026-12-02-f11-main-filter-source-trace.md).
+V3 requests documented ActiveStore source tracing and adds bounded fixed-stage/per-condition
+metadata without accepting unknown/GPO sources or widening filters. Windows outcome pending.
+This is not a claim that source tracing caused v2 failure. ENv13 remains latest DRAFT.
+
 # Current diagnostic correction — 2026-12-02
 
 Main-filter v1 owner SelfTest/schema pass; live trial fails BEFORE rule creation on ledger

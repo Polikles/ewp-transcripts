@@ -19,12 +19,48 @@ function Invoke-MainFilterSelfTests([string]$Kit) {
     if (!$blocked) {throw 'Loopback-overlapping block accepted'}
     # IPv4 ranges exclude all127/8; IPv6 range starts after ::1. No overlapping allow rule.
     if ($spec.ranges[0] -cne '0.0.0.0-126.255.255.255' -or $spec.ranges[1] -cne '128.0.0.0-255.255.255.255' -or $spec.ranges[2] -cne '::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff') {throw 'Loopback exclusion changed'}
+    $filters.addresses[0].RemoteAddress=$spec.ranges
+    $script:MainFilterEvidence.checks=@();$rule.PolicyStoreSourceType='None';$blocked=$false
+    try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}
+    if (!$blocked -or $script:MainFilterEvidence.checks[0].fields.sourceLocal -or $script:MainFilterEvidence.checks[0].sourceCategory -ne 'None') {throw 'Untraced/unknown source accepted or diagnostic missing'}
+    $script:MainFilterEvidence.checks=@();$rule.PolicyStoreSourceType='CANARY-PRIVATE';$rule.PolicyAppId='CANARY-PRIVATE';$blocked=$false
+    try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}
+    $projection=$script:MainFilterEvidence | ConvertTo-Json -Depth 10
+    if (!$blocked -or $projection -match 'CANARY|POLICYAPPID|00000000000000000000000000000001' -or $script:MainFilterEvidence.checks[0].sourceCategory -ne 'other') {throw 'Rule projection leaks identity or relaxes ownership'}
+    $rule.PolicyStoreSourceType='Local';$rule.PolicyAppId=$spec.key;$script:MainFilterEvidence.checks=@()
+    for ($i=0;$i -lt 5;$i++) {Assert-MainRuleShape $rule $spec 'True' $reader}
+    if ($script:MainFilterEvidence.checks.Count -ne 3) {throw 'Rule projection bound'}
     # Execute the actual mutation/cleanup function bodies with every OS boundary replaced
     # by local mocks. No NetSecurity import, policy operation or real rule is possible.
     $module=[IO.File]::ReadAllText((Join-Path $Kit 'F11.MainFilter.Common.ps1'))
     $tokens=$null;$parseErrors=$null
     $ast=[Management.Automation.Language.Parser]::ParseInput($module,[ref]$tokens,[ref]$parseErrors)
     if ($parseErrors.Count) {throw 'Main-filter parser failure'}
+    $queryBody=@($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-OwnMainRule'},$true))
+    if ($queryBody.Count -ne 1) {throw 'Missing rule query'}
+    . ([scriptblock]::Create($queryBody[0].Extent.Text.Replace('Get-OwnMainRule','TestMainMock-ReadOwnRule').Replace('NetSecurity\Get-NetFirewallRule','TestMainMock-QueryRule')))
+    $queryState=@{calls=0;mode='normal'}
+    function TestMainMock-QueryRule {
+        [CmdletBinding()]param($PolicyStore,$Name,[switch]$TracePolicyStore)
+        $queryState.calls++
+        if ($Name -cne $spec.name -or ($PolicyStore -eq 'ActiveStore') -ne $PSBoundParameters.ContainsKey('TracePolicyStore')) {throw 'Wrong query identity or missing ActiveStore source trace'}
+        if ($queryState.mode -eq 'notfound') {Write-Error 'CANARY-PRIVATE' -ErrorId CmdletizationQuery_NotFound;return}
+        if ($queryState.mode -eq 'error') {Write-Error 'CANARY-PRIVATE' -ErrorId SyntheticReadFailure;return}
+        $result=[pscustomobject]@{Name=$Name;PolicyStoreSourceType='Local'}
+        if ($PolicyStore -eq 'ActiveStore' -and !$TracePolicyStore) {$result.PolicyStoreSourceType='None'}
+        if ($queryState.mode -eq 'ambiguous') {return @($result,$result)}
+        return $result
+    }
+    foreach ($store in @('PersistentStore','ActiveStore')) {
+        $queryState.mode='normal';$found=@(TestMainMock-ReadOwnRule $spec.name $store)
+        if ($found.Count -ne 1 -or $found[0].PolicyStoreSourceType -ne 'Local') {throw 'Source trace query contract'}
+        $queryState.mode='notfound';if (@(TestMainMock-ReadOwnRule $spec.name $store).Count) {throw 'Absent rule not empty'}
+        foreach ($mode in @('error','ambiguous')) {
+            $queryState.mode=$mode;$blocked=$false
+            try {TestMainMock-ReadOwnRule $spec.name $store | Out-Null} catch {$blocked=$true}
+            if (!$blocked) {throw 'Unavailable/ambiguous inventory accepted'}
+        }
+    }
     foreach ($name in @('Add-OwnedMainFilter','Remove-OwnedMainFilter')) {
         $body=@($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true))
         if ($body.Count -ne 1) {throw 'Missing lifecycle function'}
