@@ -1,27 +1,24 @@
-# Current — native filter0.26.7 packet READY, 2026-12-02
+# Current —0.26.7 Windows feedback reviewed; bounded read diagnosis READY,2026-12-02
 
-Owner-approved native-only Settings toggle; first packet MANUAL enablement/default OFF.
-Clean source b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb. Workspace delivery:
-deliveries/ewp-native-filter-0.26.7/EwP-Windows-native-filter-0.26.7.zip,
-136248484B SHA2566fa59c2ad8ddbc10279c6624e624ee19807850baed22e7c91c58f2c1c068052b.
-Checkpoint docs/checkpoints/2026-12-02-f11-filter-integration.md + evidence + delivery receipt.
-4 exact packet members/CRC/manifest/source match, extracted wrapper SelfTest PASS. Both source
-bundles/all hashes and AMD64 GUI/version/original native filename verified. Full gate1348PASS/
-20skips/2warnings, integration19PASS/4deselected,9 Chromium cases, actual C# protocol/rendered
-PS tests PASS. These do NOT qualify Windows UAC/ACL/CI/FW/ordinary reads/persistence/lifecycle.
-Next OWNER: ZIP instructions, update/no model download, initial off+embedded SelfTest, cancel
-UAC, enable/same-account UAC/save/restart, short existing local workflow/player, enabled status,
-live disable/disabled status/restart. Return only3 metadataZIPs+update report+observations to
-incoming/f11-native-filter-0.26.7. No SetupOnly/W02, outputs/W04, model/offline/raw trace repeats.
-Protected machine ledger/files, exact main-only tag/rule, disabled-first, emergency CLI disable,
-cleanup-before-files/old rollback; children/OS/Python remain outside scope. UV0.13.10 patch +
-verified hashes/same licences;155-package offline lock validation. Other dependency/model pins
-unchanged. Installer142329166B, +101376B vs0.26.6; no own browser runtime. NuGet sandbox audit
-warning resolved by approved force-restore; not a fresh universal vendor-code audit. Windows
-repair/update/uninstall/rollback follow-up remains pending after first feedback. Temporary SDK/
-NuGet/browser/PS tooling and fixtures removed; reviewed content-free methods/evidence private. ENv15/0a5ef85 remains latest
-DRAFT; V1–V15/145 rows/prior packets frozen. F11 OPEN, no final risk acceptance/PL/policy/
-attestations/push/Actions/paid calls. Earlier status below retains history.
+Actual owner update/known-controls/UAC-cancel/elevated-enable/player/local-ASR/live-disable/OFF-
+restart results reviewed. Three metadataZIPs+setup report verified. Elevated action configured;
+ordinary enabled read fails status-read/-2146233087 with desired=true. Exact cause UNKNOWN;
+no inference of filter loss, CiTool permission cause or network enforcement. F11 OPEN.
+Checkpoint docs/checkpoints/2026-12-02-f11-native-filter-feedback.md + evidence + read receipt.
+ENv16 DRAFT archived ALONE/local800b4f5; V1–V15/145 dated rows/prior packets remain frozen.
+Next OWNER: deliveries/ewp-f11-native-filter-read-v1/EwP-F11-native-filter-read-v1.zip,
+13926B SHA256c6719c7bf64a73ce76239fee6c03e1b2fe5975023f0ff1f49f1f5c066ff7cced.
+Ordinary same-account terminal, filter OFF: new SelfTest then read script with no parameters.
+Only emitted metadataZIP to incoming/f11-native-filter-read-v1; no UAC/reinstall/restart/ASR/
+new trace/raw-file request. Retained inert tag/CIP allow read diagnosis; absent rule shape is
+not reverified. Actual Windows diagnostic readers PENDING. Source7339f21:15 pinned read-only
+functions, stage/error-code projection, fixed read-only CiTool; extracted/negative/ZIP/AST PASS.
+Themed pre-UAC confirmation cross-build PASS, not delivered/Windows-visual-qualified. Gate1348/
+20skips/2warnings, integration19/4deselected after approved sandbox retry. No new installer/
+pin/default change; fix actual reader cause before next installer. Maintenance paths still
+pending relevant Windows checks. W02/W04 complete; offline deferred. No risk/final EN/policy/
+PL/attestations/release/push/Actions/paid calls. Temporary methods/evidence retained privately;
+disposable tools removed after checks. Earlier NEXT blocks below are historical.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 

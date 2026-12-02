@@ -1,0 +1,202 @@
+{
+  "schema": "ewp-native-filter-owner-review-v1",
+  "sourceVersion": "0.26.7",
+  "inputs": [
+    {
+      "file": "EwP-native-filter-disabled-20261202-175042-036.zip",
+      "bytes": 505,
+      "sha256": "cbd65611e060c8fc88a3f17fb94938b840ca05c5607ea46dc3ff254d909620e7",
+      "metadata": {
+        "expected": "disabled",
+        "version": "0.26.7",
+        "configuration": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": true,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "result": "PASS_CONFIGURATION_ONLY",
+        "newCapture": false,
+        "lastGuiAction": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "action": "disable"
+        },
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": null,
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T16:50:36.0708338Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    },
+    {
+      "file": "EwP-native-filter-enabled-20261202-174755-416.zip",
+      "bytes": 536,
+      "sha256": "332fda0d2205a1dc0bc4a9fd5ac48317692332bb399eae7bf44fea16aa03ff5c",
+      "metadata": {
+        "expected": "enabled",
+        "version": "0.26.7",
+        "configuration": {
+          "metadata": {
+            "code": -2146233087,
+            "stage": "status-read",
+            "managed": false,
+            "desired": true,
+            "configured": false,
+            "status": "unavailable"
+          },
+          "exitCode": 2
+        },
+        "result": "UNCONFIRMED_CONFIGURATION",
+        "newCapture": false,
+        "lastGuiAction": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": true,
+            "configured": true,
+            "status": "configured"
+          },
+          "action": "enable"
+        },
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": null,
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T16:47:53.2049237Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    },
+    {
+      "file": "EwP-native-filter-initial-20261202-173959-477.zip",
+      "bytes": 529,
+      "sha256": "c6868581650c314b27af9fd80cb5aa10ea19a1548405a31f3a1c3de30f34bfb6",
+      "metadata": {
+        "expected": "initial",
+        "version": "0.26.7",
+        "configuration": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "result": "PASS_CONFIGURATION_ONLY",
+        "newCapture": false,
+        "lastGuiAction": null,
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": {
+          "metadata": {
+            "code": 0,
+            "stage": "synthetic-self-test",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T16:39:56.7947506Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    }
+  ],
+  "setup": {
+    "bytes": 13521,
+    "sha256": "8d42330f8eceac208b095a1f8c704f7b34babd7de2a3320c64c27432096b36bc",
+    "lineCount": 258,
+    "markerCounts": {
+      "Automatic diagnostics completed": 1,
+      "Pinned local models preserved": 1,
+      "0.26.7": 6,
+      "Setup complete": 0,
+      "Setup finished": 1,
+      "ERROR": 0,
+      "Traceback": 0
+    }
+  },
+  "ownerObservations": {
+    "update": "PASS",
+    "knownTelemetryControlsDisabled": true,
+    "cancelledUacPreservesPreference": true,
+    "elevatedEnableConfigured": true,
+    "ordinaryEnabledRead": "UNCONFIRMED",
+    "existingPlayback": "PASS",
+    "newLocalTranscription": "PASS",
+    "liveDisable": "PASS",
+    "disabledRestartPersistence": "PASS",
+    "themedPreUacDialogRequested": true
+  },
+  "conclusions": {
+    "enabledReadCause": "UNKNOWN",
+    "filterLostOrInactiveProven": false,
+    "nativeEnforcementProven": false,
+    "wholeApplicationIsolation": false,
+    "riskAccepted": false,
+    "f11": "OPEN"
+  },
+  "localVerification": {
+    "gate": {
+      "passed": 1348,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypyFiles": 127
+    },
+    "integration": {
+      "passed": 19,
+      "deselected": 4,
+      "initialSandboxFailure": "loopback socket denied",
+      "approvedRerun": "PASS"
+    },
+    "nativeConfirmationCrossBuild": {
+      "sdk": "10.0.404",
+      "lockedRestore": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "windowsVisualTest": "PENDING"
+    },
+    "readDiagnostic": {
+      "sourceSelfTest": "PASS",
+      "extractedSelfTest": "PASS",
+      "astReadFunctions": 15,
+      "astMutationEntryPoints": 0,
+      "modifiedReferenceRejected": true,
+      "actualWindowsReads": "PENDING"
+    },
+    "sourceCommit": "7339f215f9163c0a75995d2c306048cc0b3efa57",
+    "newInstallerBuilt": false,
+    "newDependencyPin": false
+  },
+  "standalone": {
+    "matches": "initial",
+    "bytes": 1504,
+    "sha256": "ee494c98754e9f0bbef2d06f04d804c9701466b172deeaf88c1ddeeffceb7269"
+  }
+}

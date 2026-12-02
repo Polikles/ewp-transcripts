@@ -1,0 +1,32 @@
+{
+  "schema": "ewp-native-filter-read-delivery-v1",
+  "sourceCommit": "7339f215f9163c0a75995d2c306048cc0b3efa57",
+  "referenceCommit": "b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb",
+  "referenceNormalizedSha256": "f75d12c281f58e199239ddd707e00a502bbd74271e85f00bedc5d9336e6ac248",
+  "zip": {
+    "file": "EwP-F11-native-filter-read-v1.zip",
+    "bytes": 13926,
+    "sha256": "c6719c7bf64a73ce76239fee6c03e1b2fe5975023f0ff1f49f1f5c066ff7cced",
+    "members": 4,
+    "crcPassed": true
+  },
+  "memberHashes": {
+    "SHA256SUMS.txt": "76eabd1a010202d96a75f798663641c8749662f78b339a81648cad67e90d46a2",
+    "CZYTAJ.txt": "0603ba81a778d543452ba97a2393df7b6b2f0c64d9ca2b902dea8e2eb087dc69",
+    "Reference-NativeFilter-0.26.7.ps1": "f75d12c281f58e199239ddd707e00a502bbd74271e85f00bedc5d9336e6ac248",
+    "Read-EwPNativeFilter.ps1": "c3529fcdd94735c9aa4d6af7e91bdbd98403f6002e0a89fa02915b21bfed1842"
+  },
+  "policyChanged": false,
+  "nativeEnforcementProven": false,
+  "rawIncluded": false,
+  "verification": {
+    "exactMembersCrcSourceManifest": true,
+    "extractedSelfTest": "PASS",
+    "astReadFunctions": 15,
+    "astMutationEntryPoints": 0,
+    "windowsReaders": "PENDING",
+    "networkEnforcement": "NOT_TESTED",
+    "ordinaryFilterMustStayOff": true,
+    "modifiedReferenceRejected": true
+  }
+}

@@ -1,5 +1,14 @@
 # Experimental native main-browser filter: integration contract
 
+Current Windows feedback2026-12-02: owner completes the0.26.7 update/manual toggle trial.
+Elevated enable succeeds; ordinary enabled read after restart is UNCONFIRMED/status-read.
+Player/local ASR/live disable/OFF restart work; cancellation preserves preference. Cause is
+unknown, no enforcement verdict. [Checkpoint](../checkpoints/2026-12-02-f11-native-filter-feedback.md)
+and ENv16 retain this gap. Next bounded ordinary read while OFF; no repeated activation/trace.
+Themed EwP confirmation is source-compiled only, awaiting the next corrected installer.
+The contract below remains the target; ordinary enabled status is not yet qualified.
+
+
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
 chooses MANUAL enablement in the first test package. This is a candidate for Windows tests,
 not acceptance of F11 residual risk or qualification of all application egress.

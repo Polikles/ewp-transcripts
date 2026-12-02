@@ -1,15 +1,24 @@
-# Current — native filter0.26.7 candidate READY, 2026-12-02
+# Current —0.26.7 Windows feedback reviewed; bounded read diagnosis READY,2026-12-02
 
-Owner approves toggle and MANUAL enablement/default OFF in the first test packet.
-[Implementation/cost/coverage contract](F11_FILTER_INTEGRATION.md),
-[checkpoint and immutable delivery](../checkpoints/2026-12-02-f11-filter-integration.md).
-Source b2325dc, packet136248484B; no own browser runtime. Native fixed-action/same-account UAC,
-protected machine ledger/files, exact tested selector/ranges, emergency CLI disable and owned
-cleanup before removal/old rollback.1348 local tests +19 integration +9 Chromium cases/protocol/
-PS checks PASS; actual Windows UAC/ACL/CI/FW/persistence/lifecycle pending. Owner follows short
-initial/enabled/disabled series; subsequent maintenance checks after feedback. No broad audit/
-new trace or repeated SetupOnly/model/offline tests. No full-group/default-on/risk/final-policy
-acceptance. ENv15/145 rows/prior kits remain immutable. Historical plans below are dated.
+Actual owner update/known-controls/UAC-cancel/elevated-enable/player/local-ASR/live-disable/OFF-
+restart results reviewed. Three metadataZIPs+setup report verified. Elevated action configured;
+ordinary enabled read fails status-read/-2146233087 with desired=true. Exact cause UNKNOWN;
+no inference of filter loss, CiTool permission cause or network enforcement. F11 OPEN.
+Checkpoint docs/checkpoints/2026-12-02-f11-native-filter-feedback.md + evidence + read receipt.
+ENv16 DRAFT archived ALONE/local800b4f5; V1–V15/145 dated rows/prior packets remain frozen.
+Next OWNER: deliveries/ewp-f11-native-filter-read-v1/EwP-F11-native-filter-read-v1.zip,
+13926B SHA256c6719c7bf64a73ce76239fee6c03e1b2fe5975023f0ff1f49f1f5c066ff7cced.
+Ordinary same-account terminal, filter OFF: new SelfTest then read script with no parameters.
+Only emitted metadataZIP to incoming/f11-native-filter-read-v1; no UAC/reinstall/restart/ASR/
+new trace/raw-file request. Retained inert tag/CIP allow read diagnosis; absent rule shape is
+not reverified. Actual Windows diagnostic readers PENDING. Source7339f21:15 pinned read-only
+functions, stage/error-code projection, fixed read-only CiTool; extracted/negative/ZIP/AST PASS.
+Themed pre-UAC confirmation cross-build PASS, not delivered/Windows-visual-qualified. Gate1348/
+20skips/2warnings, integration19/4deselected after approved sandbox retry. No new installer/
+pin/default change; fix actual reader cause before next installer. Maintenance paths still
+pending relevant Windows checks. W02/W04 complete; offline deferred. No risk/final EN/policy/
+PL/attestations/release/push/Actions/paid calls. Temporary methods/evidence retained privately;
+disposable tools removed after checks. Earlier NEXT blocks below are historical.
 
 # Current existing-log result — 2026-12-02
 
