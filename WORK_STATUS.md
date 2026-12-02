@@ -1,3 +1,8 @@
+WFP existing-log owner follow-up2026-12-02: SelfTest PASS; actual preflight stop explained
+by owner-confirmed NON-ADMIN terminal. Owner will rerun SAME v1 read-only command as same-account
+ADMIN, original v4 RunDirectory. No new kit/activation/selftest/model/offline repeat; no log
+result yet. Await metadataZIP/status, F11 OPEN, ENv14 unchanged.
+
 F11 existing-log WFP check v1 delivery READY2026-12-02. Sourcee6fb40fe0b0fc1fd8831d583135671338b5bcdb8,
 ZIP21848B SHA256ef0f1f8b89ad177c3b240ee9476e3eb90bda7ac1a6e6b33e5ed46059c35ca40e.
 7 exact members/CRC/manifest/Git source match; extracted SelfTest UTC/Warsaw, six fail-closed

@@ -83,3 +83,15 @@ extracted SelfTest UTC/Warsaw, six fail-closed cases and original private-identi
 Full gate1344passed/20skipped/2existing warnings after pending doc link creation and approved
 unrestricted rerun of sandbox-blocked socket tests. No application/integration-area change.
 Actual Windows read-only check remains pending; no fresh activation or raw upload needed.
+
+## Owner read-only preflight follow-up — 2026-12-02
+
+Owner existing-log SelfTest PASS. Actual call stopped at preflight/RuntimeException
+-2146233087. Owner explicitly confirms it was NOT run elevated and will rerun as same-account
+administrator. Source checks this role before trial-directory/log access; this explains the
+stop without asserting any result about logs or filtering. No new kit, activation, self-test
+repeat or raw upload needed. Reuse unchanged WFP-log-v1 actual command with original v4
+RunDirectory in same-account admin PowerShell. Await only metadataZIP/terminal result.
+Generic preflight message is an observability limitation; improve fixed reason codes if a
+future helper revision is needed, without printing paths/SIDs or bypassing the admin gate.
+ENv14 and prior findings/deliveries unchanged; F11 OPEN, no risk acceptance/push/Actions.
