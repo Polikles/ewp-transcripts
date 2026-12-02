@@ -74,12 +74,16 @@ and release. Own-runtime fallback keeps its separately documented servicing/size
 
 Local validation must execute actual state transitions with mock OS boundaries, real atomic IO,
 negative ownership/shape/scope cases, source/bridge/locale tests and locked native cross-build.
-These do not qualify Windows AppControl/firewall/elevation. Owner test package must cover initial
-off, cancelled UAC, enable/save+restart, refresh, local workflow/player/state, disable with open
-window, re-enable, update/repair persistence and uninstall cleanup, plus unrelated WebView control.
+These do not qualify Windows AppControl/firewall/elevation. Basic toggle/configuration and
+progress UI have owner Windows passes through0.26.9. Current owner-authorized follow-up is ONLY
+repair and confirmed uninstall with filter ON, preserved selected work/models and exact-owned
+cleanup verification. No current update/rollback/legacy-version trial; future transition tests
+use the FIRST PUBLIC RELEASE as their reference. Existing code/negative cleanup tests remain,
+but these excluded Windows branches are not claimed qualified or made a pre-release test gate.
 Cloud stays Python-owned; use synthetic/no-spend transport checks. Direct own-rule denial proof
 remains absent; no global audit/logging change is part of this integration. Do not repeat W02/W04,
-model installation or full offline campaign merely to test the toggle.
+model installation or a full offline campaign merely to test maintenance. See
+[the scoped maintenance kit](../checkpoints/2026-12-02-f11-repair-uninstall-kit.md).
 
 Primary references rechecked2026-12-02:
 

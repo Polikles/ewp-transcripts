@@ -15,34 +15,21 @@ The private incoming/windows-0.26.9 setup report13521B has SHA256
 preserved pinned models and completed automatic diagnostics markers agree with successful
 update. No new raw trace/private media/credential file or three metadata-ZIP repeat requested.
 
-## Next bounded qualification
+## Next bounded qualification — revised by owner
 
-Prepare ONE maintenance test instruction/metadata-collection kit, not another cosmetic build:
+Owner subsequently limits this series to repair and uninstall with the filter enabled.
+Update and pre-public rollback trials are explicitly removed from this current test scope;
+the FIRST PUBLIC RELEASE becomes the future rollback reference. Do not resurrect the previous
+proposal to roll back0.26.9→0.26.8 or older versions for these tests. Existing code cleanup
+safeguards remain; no actual qualification is inferred for an excluded branch.
 
-1. Repair with the filter enabled: retain owned identity/preference and obtain expected
-   ordinary/local and explicit administrator verification after normal restart.
-2. Update with the filter enabled and supported rollback: retain setting/ownership. Where
-   an intact0.26.8 previous runtime is available, rollback0.26.9→0.26.8 then update using the
-   already delivered0.26.9 installer can test these paths without an artificial new version.
-   Do not assume the previous runtime exists. Missing rollback candidates are reported and
-   that branch is marked NOT PERFORMED; no speculative reinstall or old package download.
-3. If an actual retained predecessor older than0.26.7 exists, separately check removal before
-   activation of the older native host. This differs from rollback between filter-aware
-   versions. Record unavailable legacy material honestly, not as a tested path.
-4. Confirmed uninstall with filter enabled: remove ONLY the owned rule/tag before deleting
-   recovery executable/ledger, preserve selected models/work, and independently inspect
-   owned-rule/policy absence afterward. Check cancellation/failure leaves recoverable state
-   only within the bounded authorized scenario; do not broaden to system-wide policy tests.
-   An empty protected directory/zero-byte .operation.lock may remain by design; check exact
-   rule/tag/control-state removal rather than treating that empty lock as an active filter.
-
-The kit must distinguish ordinary rule inspection from privileged CiTool inventory. Capture
-private owned identities before removal so absence can be checked afterward; export only
-allowlisted metadata, not inventories/IDs/paths/credentials. No audit activation, packet capture,
-global/shared-runtime rule, paid cloud operation or automatic uninstall. User runs actual
-maintenance choices; state/model preservation and sequence/recovery instructions must be
-concrete before asking for the Windows run. Unrelated WebView processes must stay out of scope.
-This is the next preparation step, not a claim that those new scripts/tests are ready or run.
+The instruction/metadata kit is recorded in
+[the repair/uninstall checkpoint](2026-12-02-f11-repair-uninstall-kit.md). It captures private
+owned identity before removal, uses same-account privileged reads separately from ordinary
+session creation, exports allowlisted cumulative metadata only and never performs maintenance
+itself. User keeps recorded models/key/work in the actual installer; no new app build, trace,
+ASR/SetupOnly/offline campaign or forced interruption. Consolidated EN reporting follows the
+returned additional results, as requested by the owner.
 
 ## Reporting sequence retained
 

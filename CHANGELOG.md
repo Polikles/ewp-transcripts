@@ -4,6 +4,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add a read-only Windows maintenance kit for repair and uninstall with the experimental
+  filter enabled, private same-account baseline, strict phase order, owned rule/policy absence
+  checks and one cumulative metadata ZIP. Installer operations remain manual and models/work
+  are preserved by selection. No new application build or network capture.
+- Defer current version-transition/legacy rollback tests at the owner's request; future rollback
+  qualification starts from the first public release. Keep existing cleanup guards/tests.
+
 ## 0.26.9 — 2026-12-02 (internal Windows candidate)
 
 - Show a centered themed progress window after filter UAC consent, with an indeterminate

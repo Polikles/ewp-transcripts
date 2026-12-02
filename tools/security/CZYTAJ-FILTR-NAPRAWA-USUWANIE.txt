@@ -1,0 +1,111 @@
+EwP Transcripts 0.26.9 — naprawa i odinstalowanie z włączonym filtrem, v1
+
+Zakres uzgodniony: tylko NAPRAW i ODINSTALUJ. Nie testujemy aktualizacji ani powrotu
+do starszych wersji. Punktem odniesienia przyszłych powrotów będzie pierwszy publiczny
+release. Użyj obecnego instalatora 0.26.9; nie ma nowej wersji aplikacji do pobrania.
+Nie powtarzaj ASR, modeli, testów GUI, SetupOnly, offline ani przechwytywania sieci.
+
+Skrypt NIE naprawia ani nie odinstalowuje programu. Tylko czyta konfigurację i zapisuje
+metadane w nowym prywatnym katalogu konta Windows. Nie zmienia reguł/polityk/audytu,
+nie uruchamia EwP/instalatora i nie pyta o klucze. Konserwację wykonasz ręcznie.
+
+Przygotowanie
+1. Rozpakuj CAŁĄ paczkę. Zachowaj posiadany EwP-Setup-0.26.9-windows-x64.exe poza
+   folderem instalacji. W EwP zapisz bieżącą pracę, włącz filtr, zatwierdź UAC tego
+   samego konta, zapisz pracę i uruchom EwP ponownie. Potem zamknij EwP normalnie.
+   Nie rozpoczynaj przetwarzania. Filtr ma pozostać włączony po zamknięciu programu.
+
+2. W ZWYKŁYM terminalu tego samego konta Windows przejdź do katalogu paczki i wykonaj:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPFilterMaintenance.ps1 -SelfTest
+   Oczekiwane: Maintenance self-test: PASS. Ten test tworzy WYŁĄCZNIE syntetyczne
+   pliki tymczasowe; nie dotyka konfiguracji zabezpieczeń ani danych EwP.
+   Przy FAIL przerwij i przekaż wyświetlony etap/kody. Nie zaczynaj naprawy/usuwania.
+
+3. W tym samym zwykłym terminalu:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPFilterMaintenance.ps1 -Stage Start -InstallRoot 'D:\tranzkribtz'
+   Zmień ścieżkę, jeżeli program jest gdzie indziej. Oczekiwane: SESSION_READY.
+   Skopiuj wyświetloną ścieżkę „Run directory (keep private)”. To prywatna kotwica
+   identyfikatora filtra i konta; bez niej po usunięciu programu nie sprawdzimy jego
+   własnej reguły/polityki. Nie wysyłaj pliku PRIVATE-session.json.
+
+Odczyty z uprawnieniami administratora — to samo konto
+4. Otwórz OSOBNY PowerShell przez „Uruchom jako administrator” na TYM SAMYM koncie.
+   Nie podawaj poświadczeń innej osoby. Przejdź do katalogu rozpakowanej paczki.
+   Ustaw zmienną na dokładną ścieżkę z punktu 3, np.:
+   $ewpMaintenanceRun = 'C:\Users\DS\AppData\Local\EwPTranscriptsState\FilterMaintenance-...'
+   Nie wklejaj wielokropka; wklej pełną ścieżkę ze swojego terminala.
+   Nie uruchamiaj aplikacji ani instalatora z tego terminala administratora.
+
+5. Przy zamkniętym EwP wykonaj:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPFilterMaintenance.ps1 -Stage BeforeRepair -RunDirectory "$ewpMaintenanceRun"
+   Oczekiwane: PASS_BEFORE_REPAIR. To pierwszy pełny odczyt polityki przez CiTool.
+   Jeśli wynik jest inny — nie kontynuuj; wyślij wskazany ZIP i krótki output.
+
+Naprawa
+6. Uruchom posiadany instalator 0.26.9 normalnie z Eksploratora, wybierz „Napraw”
+   i tę samą instalację. Pozostaw domyślną naprawę PROGRAMU. Nie wybieraj pobierania
+   modeli ponownie, nie zmieniaj lokalizacji, nie podawaj nowych kluczy. Zapisz raport.
+   Po zakończeniu uruchom EwP z ikony. Filtr ma nadal być włączony. Wykonaj pełną
+   weryfikację filtra z uprawnieniami administratora w ustawieniach; ma się powieść.
+   Zapisz pracę i zamknij program normalnie. Nie edytuj ani nie porządkuj plików
+   wynikowych/modeli podczas tej serii — to utrudni porównanie zachowania danych.
+
+7. W pozostawionym terminalu administratora:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPFilterMaintenance.ps1 -Stage AfterRepair -RunDirectory "$ewpMaintenanceRun"
+   Oczekiwane: PASS_AFTER_REPAIR. Skrypt sprawdza też publikację naprawionej kopii
+   programu w tej samej wersji. Dopiero po PASS przejdź do odinstalowania.
+
+Odinstalowanie
+8. NIE wyłączaj filtra. Przy zamkniętym EwP uruchom „Odinstaluj” z listy aplikacji
+   Windows albo uninstall.exe w folderze programu. Pozostaw NIEZAZNACZONE:
+   - „Usuń także zapisane wersje modeli...”;
+   - „Usuń także zapisany klucz OpenRouter”.
+   Potwierdź odinstalowanie oraz ewentualny UAC własnego konta. Zapisz raport.
+   Zanotuj, czy usuwanie kończy się jeszcze przy otwartym deinstalatorze, a nie
+   zaczyna dopiero po jego zamknięciu; własny plik deinstalatora może zniknąć później.
+   Zamknij okno deinstalatora. Program pozostanie odinstalowany po tym teście.
+
+9. PRZED ponowną instalacją, w terminalu administratora:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPFilterMaintenance.ps1 -Stage AfterUninstall -RunDirectory "$ewpMaintenanceRun"
+   Oczekiwane: PASS_AFTER_UNINSTALL. Sprawdza brak dokładnej własnej reguły w obu
+   magazynach zapory, własnej polityki w CiTool, znanych plików kontrolnych/programu
+   oraz zachowanie zapisanych modeli/pracy. Pusty chroniony folder i zerowy plik
+   .operation.lock mogą pozostać — same nie oznaczają aktywnego filtra.
+   Dopiero po tym odczycie możesz opcjonalnie ponownie zainstalować 0.26.9,
+   jeśli potrzebujesz programu; ponowna instalacja nie jest częścią tej serii.
+
+Co przesłać
+- TYLKO najnowszy wskazany ZIP „EwP-filter-maintenance-...zip” z etapu 9.
+  Zawiera jeden JSON z wynikami CAŁEJ serii. Przy wcześniejszym FAIL przerwij
+  i wyślij najnowszy ZIP z tego etapu; nie wykonuj kolejnej operacji konserwacyjnej.
+- Raport naprawy, raport odinstalowania i krótką informację o weryfikacji w GUI
+  oraz momencie usunięcia plików. Folder VM: incoming/f11-repair-uninstall-v1.
+- NIE wysyłaj PRIVATE-session.json, całego katalogu sesji, profilu przeglądarki,
+  nagrań, transkrypcji ani sekretów. Po przeglądzie wyników przygotujemy raport EN;
+  na tym etapie nie powstaje finalny raport/PL/polityka prywatności.
+
+Granice pomiaru
+Publiczny ZIP zawiera stałe nazwy kontroli, wyniki, UTC, liczniki i zredukowane typy/
+numery błędów. Bez identyfikatorów reguł/polityk, SID, ścieżek i nazw plików użytkownika.
+Prywatna sesja zachowuje te identyfikatory oraz same nazwy/rozmiary plików, by umożliwić
+porównanie po odinstalowaniu. Dostęp: bieżący użytkownik i SYSTEM. Same odczyty CiTool
+wymagają administratora; skrypt nie uruchamia automatycznego UAC ani dodatkowych usług.
+
+Modele: tylko lokalizacje zapisane w inwentarzu instalacji. Praca: domyślne work-state/
+outputs w folderze programu i standardowym katalogu stanu konta. Własne zewnętrzne
+katalogi wyników nie są automatycznie odczytywane — ich zachowanie sprawdź ręcznie,
+jeżeli ich używasz. Nie czytamy zawartości zapisanej pracy, nagrań ani modeli; porównanie
+wykrywa brak plików/zmianę rozmiaru, a nie podmianę zawartości o tym samym rozmiarze.
+Zmiana rozmiaru pliku pracy przy zwykłym uruchomieniu po naprawie jest raportowana,
+lecz dozwolona; między kontrolą po naprawie a usunięciem porównanie jest ścisłe.
+
+Łącza/junctions, zbyt duże drzewa lub błędne inwentarze zatrzymują kontrolę. Nie usuwaj
+ich tylko po to, by uzyskać PASS; prześlij metadane do przeglądu. Brak innej polityki
+Windows także wymaga przeglądu, ale nie dowodzi, że usunął ją EwP (możliwa zmiana systemu).
+Nie inwentaryzujemy wszystkich cudzych reguł zapory. Ten test nie jest pomiarem ruchu,
+pełnej izolacji WebView2 ani testem zachowania po wymuszonym przerwaniu konserwacji.
+Nie zmieniaj ręcznie polityk Windows w razie błędu. Jeśli program nadal istnieje,
+awaryjne wyłączenie własnego filtra przez aktualne EXE pozostaje dostępne:
+  & 'D:\tranzkribtz\EwP.Transcripts.exe' --network-filter-disable
+PS1 Reference-NativeFilter-0.26.9 jest wyłącznie przypiętym hashem źródłem 17 funkcji
+odczytu. Nie uruchamiaj go osobno. Cały plik nie jest wykonywany przez skrypt testowy.
