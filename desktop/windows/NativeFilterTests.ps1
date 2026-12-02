@@ -103,6 +103,23 @@ try {
     Assert-FilterTest ($a.configured -and $script:policy -and $script:rule) 'Enable failed'
     Assert-FilterTest ((Read-FilterLedger $testDirectory).phase -eq 'enabled') 'Enabled ledger missing'
     Assert-FilterTest ((Get-FilterStatus).configured) 'Configured read failed'
+    # Actual Windows ordinary CiTool returns E_ACCESSDENIED. This must not hide a
+    # broken rule/hash/profile, nor be mistaken for a full policy verification.
+    $script:NativeTestStage='policy-permission'
+    function Get-FilterPolicy([guid]$Id,[switch]$RequireActive) {throw [UnauthorizedAccessException]::new('Synthetic inventory permission')}
+    $partial=Get-FilterStatus
+    Assert-FilterTest ($partial.status -ceq 'policy-check-required' -and $partial.desired -and !$partial.configured -and $partial.managed -and $partial.code -eq -2147024891) 'Policy permission boundary lost'
+    $failed=$false;try {$null=Get-FilterStatus -RequirePolicy} catch {$failed=$true}
+    Assert-FilterTest $failed 'Full verification silently accepted permission failure'
+    $script:rule=$false;$failed=$false;try {$null=Get-FilterStatus} catch {$failed=$true}
+    Assert-FilterTest $failed 'Missing rule hidden by policy permission state'
+    $script:rule=$true;$script:badCompiled=$true;$failed=$false;try {$null=Get-FilterStatus} catch {$failed=$true}
+    Assert-FilterTest $failed 'Bad compiled state hidden by policy permission state'
+    $script:badCompiled=$false
+    function Get-FilterPolicy([guid]$Id,[switch]$RequireActive) {throw 'Synthetic non-permission failure'}
+    $failed=$false;try {$null=Get-FilterStatus} catch {$failed=$true}
+    Assert-FilterTest $failed 'Other inventory error accepted as permission limit'
+    function Get-FilterPolicy([guid]$Id,[switch]$RequireActive) {return $script:policy}
     $id=(Read-FilterLedger $testDirectory).id
     $script:NativeTestStage='disable'
     $b=Set-FilterState 'disable' 'unused'

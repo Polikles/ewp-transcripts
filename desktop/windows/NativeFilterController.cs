@@ -39,12 +39,12 @@ static class NativeFilterController
     internal static bool Administrator => new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
     internal static string Script(string action)
     {
-        if (action is not ("status" or "enable" or "disable" or "remove" or "self-test")) throw new InvalidDataException();
+        if (action is not ("status" or "enable" or "disable" or "remove" or "verify" or "self-test")) throw new InvalidDataException();
         string core = Resource("NativeFilter.ps1");
         string template = Convert.ToBase64String(Encoding.UTF8.GetBytes(Resource("NativeFilter.xml")));
         if (action == "self-test") return "$ErrorActionPreference='Stop'\n" + core + "\n$script:NativeFilterTestTemplate=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + template + "'))\ntry {\n" + Resource("NativeFilterTests.ps1") + "\n" + """
         } catch {
-          $allowed=@('directory','rule-shape','policy-scope','schema','initial','enable','disable','failed-enable','recovery-disable','remove','foreign-ledger','failed-remove','concurrency','locked-ledger')
+          $allowed=@('directory','rule-shape','policy-scope','schema','initial','enable','policy-permission','disable','failed-enable','recovery-disable','remove','foreign-ledger','failed-remove','concurrency','locked-ledger')
           $stage=$(if($script:NativeTestStage -cin $allowed){'selftest-'+$script:NativeTestStage}else{'other'})
           [Console]::Out.WriteLine('EWP_FILTER_RESULT:'+(@{status='unavailable';desired=$false;configured=$false;stage=$stage;code=[int]$_.Exception.HResult}|ConvertTo-Json -Compress))
           exit 2
@@ -58,13 +58,13 @@ static class NativeFilterController
         try {
           $template=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{{template}}'))
           $script:FilterStage='status-read'
-          $result=$(if ('{{action}}' -eq 'status') {Get-FilterStatus} else {Set-FilterState '{{action}}' $template})
+          $result=$(if ('{{action}}' -eq 'status') {Get-FilterStatus} elseif ('{{action}}' -eq 'verify') {Assert-FilterAdministrator;Get-FilterStatus -RequirePolicy} else {Set-FilterState '{{action}}' $template})
           [Console]::Out.WriteLine('EWP_FILTER_RESULT:'+($result|ConvertTo-Json -Compress))
           exit 0
         } catch {
           $desired=$false
           try {$ledger=Read-FilterLedger (Get-FilterDirectory);if($ledger){$desired=$ledger.desired} } catch {}
-          $stages=@('preflight','status-read','read-ledger','capabilities','remove-rule','compile-policy','deploy-policy','enable-rule','commit-enabled')
+          $stages=@('preflight','status-ledger','status-module','status-profiles','status-compiled','status-rule','status-policy','status-read','read-ledger','capabilities','remove-rule','compile-policy','deploy-policy','enable-rule','commit-enabled')
           $stage=$(if($script:FilterStage -cin $stages){$script:FilterStage}else{'other'})
           [Console]::Out.WriteLine('EWP_FILTER_RESULT:'+(@{status='unavailable';desired=$desired;configured=$false;stage=$stage;code=[int]$_.Exception.HResult}|ConvertTo-Json -Compress))
           exit 2
@@ -102,8 +102,9 @@ static class NativeFilterController
             string[] records = output.Split('\n').Where(line => line.StartsWith("EWP_FILTER_RESULT:", StringComparison.Ordinal)).ToArray();
             if (records.Length != 1) return NativeFilterResult.Failed("powershell-result", exitCode);
             var result = JsonSerializer.Deserialize<NativeFilterResult>(records[0]["EWP_FILTER_RESULT:".Length..].Trim()) ?? NativeFilterResult.Unknown;
-            if (result.status is not ("configured" or "disabled" or "removed" or "needs-repair" or "unavailable") ||
+            if (result.status is not ("configured" or "disabled" or "removed" or "needs-repair" or "policy-check-required" or "unavailable") ||
                 result.configured != (result.status == "configured") || result.configured && !result.desired || result.status is "disabled" or "removed" && result.desired ||
+                result.status == "policy-check-required" && (!result.desired || result.configured || !result.managed || result.stage != "policy-inventory" || result.code != -2147024891 || exitCode != 0) ||
                 exitCode != 0 && result.Success) return NativeFilterResult.Unknown;
             return result;
         }
@@ -111,7 +112,7 @@ static class NativeFilterController
     }
     internal static async Task<NativeFilterResult> Change(string action)
     {
-        if (action is not ("enable" or "disable" or "remove")) throw new InvalidDataException();
+        if (action is not ("enable" or "disable" or "remove" or "verify")) throw new InvalidDataException();
         return Administrator ? await Run(action) : await Elevated(action);
     }
     static async Task<NativeFilterResult> Elevated(string action)
@@ -205,7 +206,7 @@ static class NativeFilterController
             using var writer = new StreamWriter(pipe, new UTF8Encoding(false), 4096, true) { AutoFlush = true };
             await writer.WriteLineAsync(WindowsIdentity.GetCurrent().User!.Value);
             string? action = await reader.ReadLineAsync(timeout.Token);
-            if (action is not ("enable" or "disable" or "remove")) return 2;
+            if (action is not ("enable" or "disable" or "remove" or "verify")) return 2;
             NativeFilterResult result = await Run(action);
             await writer.WriteLineAsync(JsonSerializer.Serialize(result));
             return result.Success ? 0 : 2;

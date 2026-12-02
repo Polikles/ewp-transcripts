@@ -1,3 +1,9 @@
+Historyczna, jednorazowa sonda 0.26.7. Odczyt Windows już zakończony: CiTool zwrócił
+E_ACCESSDENIED. Nie jest bramką testową dla nowszego instalatora. SelfTest sondy
+zawiódł na Windows; przyczyny nie ustalono z jego ogólnego kodu. Nie zaliczamy go
+jako PASS. Zachowane instrukcje i stara paczka dokumentują przebieg; dalsze próby
+korzystają z Test-EwPNativeFilter.ps1 i testu kontrolera aplikacji w nowej paczce.
+
 EwP — odczyt stanu filtra 0.26.7, v1
 
 Cel: ustalić, który odczyt nie działa bez uprawnień administratora.

@@ -13,7 +13,7 @@ if (window.chrome?.webview) {
     const id = crypto.randomUUID();
     const timeout = setTimeout(() => { privacyRequests.delete(id); reject(new Error("The filter operation did not return a confirmed result. Refresh its status before trying again.")); }, 180000);
     privacyRequests.set(id, response => { clearTimeout(timeout); resolve(response); });
-    window.chrome.webview.postMessage(typeof enabled === "boolean"
+    window.chrome.webview.postMessage(enabled === "verify" ? {type:"network-filter-verify", id} : typeof enabled === "boolean"
       ? {type:"network-filter-change", id, enabled} : {type:"network-filter-status", id});
   });
   const editableFingerprint = fingerprint => {
@@ -75,41 +75,45 @@ if (window.chrome?.webview && document.querySelector("#telemetry-panel")) {
   panel.id = "native-network-filter";
   panel.innerHTML = `<label class="confirmation"><input type="checkbox" role="switch" id="native-network-filter-toggle" disabled> <span>Block external connections from the main EwP window (experimental)</span></label>
     <p>This setting applies to EwP windows on this computer. Helper processes are outside its scope. Changing it requires administrator permission from the same Windows account.</p>
-    <button type="button" id="native-network-filter-refresh">Refresh filter status</button><button type="button" id="native-network-filter-disable" hidden>Try disabling the filter</button><p id="native-network-filter-status" role="status">Checking filter configuration…</p>`;
+    <button type="button" id="native-network-filter-refresh">Refresh filter status</button><button type="button" id="native-network-filter-verify" hidden>Verify policy with administrator permission</button><button type="button" id="native-network-filter-disable" hidden>Try disabling the filter</button><p id="native-network-filter-status" role="status">Checking filter configuration…</p>`;
   document.querySelector("#telemetry-panel").append(panel);
   const toggle = panel.querySelector("input");
   const refresh = panel.querySelector("#native-network-filter-refresh");
+  const verify = panel.querySelector("#native-network-filter-verify");
   const disable = panel.querySelector("#native-network-filter-disable");
   const status = panel.querySelector('[role="status"]');
   let saved = {status:"unavailable", desired:false, configured:false};
   let busy = false;
   let message = "Checking filter configuration…";
   const render = () => {
-    toggle.disabled = refresh.disabled = disable.disabled = busy;
-    disable.hidden = ["configured", "disabled"].includes(saved.status);
+    toggle.disabled = refresh.disabled = verify.disabled = disable.disabled = busy;
+    verify.hidden = saved.status !== "policy-check-required";
+    disable.hidden = ["configured", "disabled", "policy-check-required"].includes(saved.status);
     toggle.checked = saved.desired === true;
-    toggle.indeterminate = !["configured", "disabled"].includes(saved.status);
+    toggle.indeterminate = !["configured", "disabled", "policy-check-required"].includes(saved.status);
     status.textContent = guiUiText(message);
   };
-  const update = async (change, enabled) => {
+  const update = async (change, enabled, verifyPolicy = false) => {
     if (busy) return;
     busy = true;
     message = change ? "Changing filter configuration…" : "Checking filter configuration…";
     render();
     try {
-      const response = await window.queryNativeNetworkFilter(change ? enabled : undefined);
+      const response = await window.queryNativeNetworkFilter(verifyPolicy ? "verify" : change ? enabled : undefined);
       const result = response.result;
       if (result?.status === "cancelled") {
         message = "The change was cancelled. The previous filter setting was kept.";
       } else {
-        if (!result || !["configured", "disabled", "needs-repair", "unavailable"].includes(result.status) ||
+        if (!result || !["configured", "disabled", "policy-check-required", "needs-repair", "unavailable"].includes(result.status) ||
             typeof result.desired !== "boolean" || typeof result.configured !== "boolean" ||
-            result.configured !== (result.status === "configured") || result.configured && !result.desired) throw new Error("The filter operation did not return a confirmed result. Refresh its status before trying again.");
+            result.configured !== (result.status === "configured") || result.configured && !result.desired || result.status === "policy-check-required" && (!result.desired || result.configured || result.managed !== true || result.stage !== "policy-inventory" || result.code !== -2147024891)) throw new Error("The filter operation did not return a confirmed result. Refresh its status before trying again.");
         saved = result;
         message = result.configured
           ? (response.restart_required ? "Filter configured. Save your work and restart EwP to apply it to a new window."
               : "Filter configuration is enabled. This verifies settings, not all network traffic or helper processes.")
-          : result.status === "disabled" ? "Filter disabled. If a connection problem persists, restart EwP."
+          : result.status === "policy-check-required" && response.restart_required ? "Save your work and restart EwP. The blocking rule passed local checks; full policy verification requires administrator permission."
+              : result.status === "policy-check-required" ? "Filter is enabled in settings; the blocking rule and local checks passed. Full policy verification requires administrator permission. This does not verify network traffic."
+              : result.status === "disabled" ? "Filter disabled. If a connection problem persists, restart EwP."
               : "The filter state could not be confirmed. You can try switching it off; administrator permission is required.";
       }
     } catch (error) {
@@ -119,6 +123,7 @@ if (window.chrome?.webview && document.querySelector("#telemetry-panel")) {
   };
   toggle.addEventListener("change", () => { const enabled = toggle.checked; void update(true, enabled); });
   refresh.addEventListener("click", () => void update(false));
+  verify.addEventListener("click", () => void update(false, undefined, true));
   disable.addEventListener("click", () => void update(true, false));
   document.addEventListener("ewp-preferences-changed", render);
   void update(false);

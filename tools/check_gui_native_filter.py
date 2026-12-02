@@ -16,8 +16,10 @@ NATIVE_MOCK = """window.chrome=window.chrome||{};
 window.__nativeMessages=[];window.__filterMode='disabled';window.__filterReply='normal';
 window.__filterRestart=false;window.__heldFilter=null;
 window.__sendFilter=m=>{
- let result={status:window.__filterMode,desired:window.__filterMode==='configured',
+ let result={status:window.__filterMode,desired:['configured','policy-check-required'].includes(window.__filterMode),
    configured:window.__filterMode==='configured'};
+ if(window.__filterMode==='policy-check-required')Object.assign(result,{managed:true,stage:'policy-inventory',code:-2147024891});
+ if(m.type==='network-filter-verify')result=window.__filterReply==='cancelled'?{status:'cancelled'}:{status:'configured',desired:true,configured:true};
  if(m.type==='network-filter-change'){
    if(window.__filterReply==='cancelled')result={status:'cancelled',desired:false,configured:false};
    else if(window.__filterReply==='unavailable')
@@ -32,7 +34,7 @@ window.__sendFilter=m=>{
 window.chrome.webview={addEventListener:(name,fn)=>{window.__nativeReceive=fn},postMessage:m=>{
  window.__nativeMessages.push(m);
  if(m.type==='privacy-check')queueMicrotask(()=>window.__nativeReceive({data:{type:'privacy-result',id:m.id,ok:true,repaired:false}}));
- if(m.type==='network-filter-status'||m.type==='network-filter-change'){
+ if(m.type==='network-filter-status'||m.type==='network-filter-change'||m.type==='network-filter-verify'){
    if(window.__filterReply==='hold'&&m.type==='network-filter-change')window.__heldFilter=m;
    else window.__sendFilter(m);
  }
@@ -111,6 +113,42 @@ def main() -> None:
         expect(toggle).not_to_be_checked()
         expect(status).to_contain_text("Filter disabled")
         cases.append("EN/PL, dark/light and successful disable")
+        verify = page.locator("#native-network-filter-verify")
+        page.evaluate("__filterMode='policy-check-required';__filterRestart=false")
+        refresh.click()
+        expect(toggle).to_be_checked()
+        assert not toggle.evaluate("e=>e.indeterminate")
+        expect(status).to_contain_text("requires administrator permission")
+        expect(verify).to_be_visible()
+        expect(recovery).to_be_hidden()
+        count = page.evaluate("__nativeMessages.filter(m=>m.type==='network-filter-change').length")
+        page.evaluate("__filterReply='cancelled'")
+        verify.click()
+        expect(status).to_contain_text("cancelled")
+        expect(toggle).to_be_checked()
+        expect(verify).to_be_visible()
+        page.evaluate("__filterReply='normal'")
+        verify.click()
+        expect(status).to_contain_text("Filter configuration is enabled")
+        expect(verify).to_be_hidden()
+        assert count == page.evaluate(
+            "__nativeMessages.filter(m=>m.type==='network-filter-change').length"
+        )
+        refresh.click()
+        expect(verify).to_be_visible()
+        expect(status).to_contain_text("requires administrator permission")
+        cases.append(
+            "partial ordinary checks are distinct; explicit verification/cancel never changes preference; refresh does not reuse cached full success"
+        )
+        page.locator("#gui-locale").select_option("pl")
+        expect(status).to_contain_text("uprawnień administratora")
+        page.locator("#gui-locale").select_option("en")
+        page.evaluate("__filterRestart=true")
+        refresh.click()
+        expect(status).to_contain_text("restart EwP")
+        toggle.click()
+        expect(toggle).not_to_be_checked()
+        cases.append("partial status preserves restart notice and live disable")
         page.evaluate("__filterReply='unavailable'")
         toggle.click()
         expect(status).to_contain_text("could not be confirmed")

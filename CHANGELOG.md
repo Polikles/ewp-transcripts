@@ -4,6 +4,16 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.8 — 2026-12-02 (internal Windows candidate)
+
+- Handle the observed CiTool policy-inventory E_ACCESSDENIED separately: ordinary startup
+  verifies all local rule/profile/compiled-file safeguards and reports that full policy
+  verification needs administrator permission. Other errors still fail closed.
+- Add an explicit read-only policy verification button with same-account UAC; no automatic
+  elevation on startup, new policy/rule changes, or claim of network enforcement.
+- Include the themed pre-UAC confirmation prepared after 0.26.7 feedback. Update the private
+  Windows test helper to distinguish partial local checks from complete policy verification.
+
 - Record the first Windows 0.26.7 native-filter feedback: elevated enable succeeds,
   ordinary enabled-state verification fails, and disable/restart plus local playback/ASR
   work. Add a read-only per-stage diagnostic usable while the filter stays off; it exports

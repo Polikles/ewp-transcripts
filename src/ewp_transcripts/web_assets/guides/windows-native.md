@@ -84,3 +84,9 @@ components/settings. It keeps the regular profile and Evergreen updates. Updates
 preserve the preference. Uninstall and rollback to a version without this feature clean up
 the owned filter first and can request same-account UAC. A cancelled/failed cleanup stops
 removal before deleting its recovery executable.
+
+Ordinary checks inspect the owned rule, firewall profiles and compiled policy file. If Windows
+denies active-policy inventory access, Settings explains the limit and offers Verify policy with
+administrator permission. This optional UAC operation only reads configuration. Normal startup
+never elevates. A complete check is a point-in-time result; later refresh uses ordinary checks
+again rather than treating the earlier result as current proof.

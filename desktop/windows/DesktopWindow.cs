@@ -157,29 +157,31 @@ sealed partial class DesktopWindow : Window
             {
                 using var data = JsonDocument.Parse(e.WebMessageAsJson);
                 var value = data.RootElement;
-                if (value.GetProperty("type").GetString() is "network-filter-status" or "network-filter-change")
+                if (value.GetProperty("type").GetString() is "network-filter-status" or "network-filter-change" or "network-filter-verify")
                 {
                     string requestId = value.GetProperty("id").GetString() ?? "";
                     if (!Guid.TryParse(requestId, out Guid parsedId) || filterBusy || closing || closed) return;
                     bool change = value.GetProperty("type").GetString() == "network-filter-change";
+                    bool verify = value.GetProperty("type").GetString() == "network-filter-verify";
                     bool enable = change && value.GetProperty("enabled").GetBoolean();
+                    string filterAction = verify ? "verify" : enable ? "enable" : "disable";
                     filterBusy = true;
                     try
                     {
-                        if (change && !FilterConfirmation.Confirm(this, appearance,
-                            enable ? T("Enable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. Save your work and restart EwP afterward. This filters only the main browser process; helper processes remain outside its scope.", "Włączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Następnie zapisz pracę i uruchom EwP ponownie. Filtr obejmuje tylko główny proces przeglądarki; procesy pomocnicze pozostają poza jego zakresem.")
+                        if ((change || verify) && !FilterConfirmation.Confirm(this, appearance,
+                            verify ? T("Verify the filter policy with administrator permission? This only reads configuration; it does not enable or disable the filter.", "Sprawdzić politykę filtra z uprawnieniami administratora? Ta operacja tylko odczytuje konfigurację; nie włącza ani nie wyłącza filtra.") : enable ? T("Enable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. Save your work and restart EwP afterward. This filters only the main browser process; helper processes remain outside its scope.", "Włączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Następnie zapisz pracę i uruchom EwP ponownie. Filtr obejmuje tylko główny proces przeglądarki; procesy pomocnicze pozostają poza jego zakresem.")
                                    : T("Disable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. The outbound block will be removed; other privacy settings stay unchanged.", "Wyłączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Blokada połączeń wychodzących zostanie usunięta; pozostałe ustawienia prywatności pozostaną bez zmian."),
                             pl))
                         {
-                            SaveFilterDiagnostic(enable ? "enable" : "disable", new NativeFilterResult("cancelled"));
+                            SaveFilterDiagnostic(filterAction, new NativeFilterResult("cancelled"));
                             core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result = new NativeFilterResult("cancelled") })); return;
                         }
                         NativeFilterResult result;
-                        try { result = change ? await NativeFilterController.Change(enable ? "enable" : "disable") : await NativeFilterController.Run("status"); }
+                        try { result = (change || verify) ? await NativeFilterController.Change(filterAction) : await NativeFilterController.Run("status"); }
                         catch { result = NativeFilterResult.Unknown; }
-                        if (change) SaveFilterDiagnostic(enable ? "enable" : "disable", result);
+                        if (change || verify) SaveFilterDiagnostic(filterAction, result);
                         if (change && result.Success) filterRestartPending = enable && result.configured;
-                        if (!closed) core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result, restart_required = filterRestartPending && result.configured }));
+                        if (!closed) core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result, restart_required = filterRestartPending && (result.configured || result.status == "policy-check-required") }));
                     }
                     finally
                     {

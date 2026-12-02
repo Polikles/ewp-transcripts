@@ -171,6 +171,8 @@ function Invoke-FilterCi([string[]]$Arguments) {
         $stdout=$p.StandardOutput.ReadToEndAsync();$stderr=$p.StandardError.ReadToEndAsync()
         if (!$p.WaitForExit(20000)) {try {$p.Kill()} catch {};throw 'CiTool timeout; owned recovery retained'}
         $out=$stdout.GetAwaiter().GetResult();$null=$stderr.GetAwaiter().GetResult()
+        if ($out.Length -gt 1MB) {throw 'CiTool output size limit'}
+        if ($p.ExitCode -eq -2147024891 -and $Arguments.Count -eq 2 -and $Arguments[0] -ceq '-lp' -and $Arguments[1] -ceq '-json') {throw [UnauthorizedAccessException]::new('Policy inventory requires administrator permission')}
         if ($p.ExitCode -ne 0 -or $out.Length -gt 1MB) {throw 'CiTool failed'}
         $j=$out|ConvertFrom-Json
         if ($j.PSObject.Properties['OperationResult'] -and [string]$j.OperationResult -notin @('0','0x0','0x00000000')) {throw 'CiTool operation failed'}
@@ -257,20 +259,27 @@ function Test-FilterRule($State) {
         Assert-MainRuleShape $rules[0] $spec
     }
 }
-function Get-FilterStatus {
-    $s=Read-FilterLedger (Get-FilterDirectory)
+function Get-FilterStatus([switch]$RequirePolicy) {
+    $script:FilterStage='status-ledger';$s=Read-FilterLedger (Get-FilterDirectory)
     if (!$s) {return @{status='disabled';desired=$false;configured=$false}}
     if ($s.phase -eq 'recovery') {return @{status='needs-repair';desired=$s.desired;configured=$false;managed=$true}}
-    Import-MainFilterSystemModule
+    $script:FilterStage='status-module';Import-MainFilterSystemModule
     if (!$s.desired) {
-        $spec=Get-MainFilterSpec ([guid]$s.id)
+        $script:FilterStage='status-rule';$spec=Get-MainFilterSpec ([guid]$s.id)
         foreach ($store in @('PersistentStore','ActiveStore')) {if (@(Get-OwnMainRule $spec.name $store).Count) {throw 'Disabled preference but rule present'} }
         return @{status='disabled';desired=$false;configured=$false;managed=$true}
     }
     if ($s.phase -ne 'enabled') {return @{status='needs-repair';desired=$s.desired;configured=$false;managed=$true}}
-    Assert-FilterProfiles;Assert-FilterCompiled (Get-FilterDirectory) $s
-    if (!(Get-FilterPolicy ([guid]$s.id) -RequireActive)) {throw 'Own policy not active'}
-    Test-FilterRule $s
+    $script:FilterStage='status-profiles';Assert-FilterProfiles
+    $script:FilterStage='status-compiled';Assert-FilterCompiled (Get-FilterDirectory) $s
+    # Verify all ordinary-readable guards before handling this one documented-in-evidence limit.
+    $script:FilterStage='status-rule';Test-FilterRule $s
+    $script:FilterStage='status-policy'
+    try {if (!(Get-FilterPolicy ([guid]$s.id) -RequireActive)) {throw 'Own policy not active'}}
+    catch [UnauthorizedAccessException] {
+        if ($RequirePolicy) {throw}
+        return @{status='policy-check-required';desired=$true;configured=$false;managed=$true;stage='policy-inventory';code=-2147024891}
+    }
     return @{status='configured';desired=$true;configured=$true;managed=$true}
 }
 function Set-FilterState([string]$Action,[string]$Template) {

@@ -110,9 +110,13 @@ interaction.
 The software is provided without warranty, as described in Sections 15 and 16 of the GNU
 AGPL. Alternative licensing terms may be available directly from the copyright holder.
 
-Windows native0.26.7 test candidate: Settings > Privacy and telemetry includes an optional
+Windows native0.26.8 test candidate: Settings > Privacy and telemetry includes an optional
 experimental filter for the main EwP browser process. It starts OFF and requires same-account
 UAC to change, plus an EwP restart after enabling. It applies to matching EwP windows on the
 computer; helper processes and Python/cloud traffic are outside its scope. It is not a zero-egress
 guarantee. See the [native guide](src/ewp_transcripts/web_assets/guides/windows-native.md) and
 [coverage, lifecycle and maintenance costs](docs/security/F11_FILTER_INTEGRATION.md).
+
+Ordinary filter checks verify the owned rule and local safeguards. Windows may require
+administrator permission to read the active AppControl policy; Settings reports that limit
+and offers an explicit read-only verification with UAC. Startup never elevates automatically.

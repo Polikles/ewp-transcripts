@@ -14,9 +14,10 @@ function Assert-PlainFilterTestPath([string]$Path) {
 function ConvertTo-FilterTestMetadata([string]$Json,[switch]$AllowCancelled) {
     if ($Json.Length -gt 8192) {throw 'Native result too large'}
     $r=$Json|ConvertFrom-Json
-    if (($r.status -cnotin @('configured','disabled','removed','needs-repair','unavailable') -and !($AllowCancelled -and $r.status -ceq 'cancelled')) -or $r.desired -isnot [bool] -or $r.configured -isnot [bool] -or $r.managed -isnot [bool] -or ($r.configured -ne ($r.status -eq 'configured')) -or ($r.configured -and !$r.desired)) {throw 'Unconfirmed native result'}
-    $stages=@('powershell-result','host-entry','elevation','worker-connect','worker-peer','worker-account','worker-result','worker-exit','none','synthetic-self-test','preflight','status-read','read-ledger','capabilities','remove-rule','compile-policy','deploy-policy','enable-rule','commit-enabled','other','selftest-directory','selftest-rule-shape','selftest-policy-scope','selftest-schema','selftest-initial','selftest-enable','selftest-disable','selftest-failed-enable','selftest-recovery-disable','selftest-remove','selftest-foreign-ledger','selftest-failed-remove','selftest-concurrency','selftest-locked-ledger')
+    if (($r.status -cnotin @('configured','disabled','removed','needs-repair','policy-check-required','unavailable') -and !($AllowCancelled -and $r.status -ceq 'cancelled')) -or $r.desired -isnot [bool] -or $r.configured -isnot [bool] -or $r.managed -isnot [bool] -or ($r.configured -ne ($r.status -eq 'configured')) -or ($r.configured -and !$r.desired)) {throw 'Unconfirmed native result'}
+    $stages=@('powershell-result','host-entry','elevation','worker-connect','worker-peer','worker-account','worker-result','worker-exit','none','synthetic-self-test','preflight','status-ledger','status-module','status-profiles','status-compiled','status-rule','status-policy','policy-inventory','status-read','read-ledger','capabilities','remove-rule','compile-policy','deploy-policy','enable-rule','commit-enabled','other','selftest-directory','selftest-rule-shape','selftest-policy-scope','selftest-schema','selftest-initial','selftest-enable','selftest-policy-permission','selftest-disable','selftest-failed-enable','selftest-recovery-disable','selftest-remove','selftest-foreign-ledger','selftest-failed-remove','selftest-concurrency','selftest-locked-ledger')
     if ($r.stage -cnotin $stages -or (($r.code -isnot [int] -and $r.code -isnot [long]) -or $r.code -lt [int]::MinValue -or $r.code -gt [int]::MaxValue)) {throw 'Unknown native diagnostic fields'}
+    if ($r.status -ceq 'policy-check-required' -and (!$r.desired -or $r.configured -or !$r.managed -or $r.stage -cne 'policy-inventory' -or $r.code -ne -2147024891)) {throw 'Unbound policy permission state'}
     # Explicit projection: no raw stdout/stderr, paths, policy IDs, addresses or user data.
     return @{status=$r.status;desired=$r.desired;configured=$r.configured;managed=$r.managed;stage=$r.stage;code=[int]$r.code}
 }
@@ -53,9 +54,9 @@ try {
         $s=[IO.File]::ReadAllText($path)|ConvertFrom-Json
         if ($s.kind -cne 'ewp-transcripts-managed-v1' -or [IO.Path]::GetFullPath($s.root).TrimEnd('\') -ine $root) {throw 'Managed installation identity mismatch'}
     }
-    if ($s.version -cne '0.26.7' -or $s.active -cnotmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'This check requires the installed0.26.7 candidate'}
+    if ($s.version -cne '0.26.8' -or $s.active -cnotmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'This check requires the installed0.26.8 candidate'}
     $exe=Join-Path $root ($s.active+'\control\EwP.Transcripts.exe');Assert-PlainFilterTestPath $exe
-    if ([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion -cne '0.26.7.0') {throw 'Native candidate version mismatch'}
+    if ([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion -cne '0.26.8.0') {throw 'Native candidate version mismatch'}
     $id=[Security.Principal.WindowsIdentity]::GetCurrent().User
     $parent=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'EwPTranscriptsState';Assert-PlainFilterTestPath $parent
     if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveType -ne 'Fixed' -or [IO.DriveInfo]::new([IO.Path]::GetPathRoot($parent)).DriveType -ne 'Fixed') {throw 'Local fixed storage required'}
@@ -66,7 +67,7 @@ try {
     $actual=Get-Acl -LiteralPath $directory
     if (!$actual.AreAccessRulesProtected -or $actual.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $id.Value) {throw 'Private output ACL mismatch'}
     foreach ($rule in $actual.Access) {if ($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value -notin @($id.Value,'S-1-5-18')) {throw 'Private output ACL grant mismatch'}}
-    $report=@{schema='ewp-native-filter-check-v1';version='0.26.7';expected=$Expected;recordedUtc=[datetime]::UtcNow.ToString('o');result='INCOMPLETE';selfTest=$null;configuration=$null;lastGuiAction=$null;lastGuiActionReadError=$false;policyChanged=$false;newCapture=$false;nativeEnforcementProven=$false;wholeApplicationIsolation=$false;rawIncluded=$false}
+    $report=@{schema='ewp-native-filter-check-v1';version='0.26.8';expected=$Expected;recordedUtc=[datetime]::UtcNow.ToString('o');result='INCOMPLETE';selfTest=$null;configuration=$null;lastGuiAction=$null;lastGuiActionReadError=$false;policyChanged=$false;newCapture=$false;nativeEnforcementProven=$false;wholeApplicationIsolation=$false;rawIncluded=$false}
     if ($Expected -eq 'initial') {
         Write-Host 'Running embedded synthetic controller self-test; no firewall/AppControl/UAC changes.'
         $report.selfTest=Invoke-InstalledFilterCheck $exe '--network-filter-self-test'
@@ -80,13 +81,15 @@ try {
             Assert-PlainFilterTestPath $last
             if ((Get-Item -LiteralPath $last).Length -gt 8192) {throw 'Diagnostic size bound'}
             $history=[IO.File]::ReadAllText($last)|ConvertFrom-Json
-            if ($history.schema -cne 'ewp-native-filter-action-v1' -or $history.application_version -cne '0.26.7' -or $history.action -cnotin @('enable','disable')) {throw 'Unconfirmed last-action metadata'}
-            $report.lastGuiAction=@{action=$history.action;metadata=(ConvertTo-FilterTestMetadata ($history.result|ConvertTo-Json -Compress) -AllowCancelled)}
+            if ($history.schema -cne 'ewp-native-filter-action-v1' -or $history.application_version -cne '0.26.8' -or $history.action -cnotin @('enable','disable','verify')) {throw 'Unconfirmed last-action metadata'}
+            $stamp=[DateTimeOffset]::MinValue
+            if (![DateTimeOffset]::TryParse([string]$history.recorded_utc,[ref]$stamp)) {throw 'Invalid last-action time'}
+            $report.lastGuiAction=@{action=$history.action;recordedUtc=$stamp.ToUniversalTime().ToString('o');metadata=(ConvertTo-FilterTestMetadata ($history.result|ConvertTo-Json -Compress) -AllowCancelled)}
         }
     } catch {$report.lastGuiActionReadError=$true}
     $report.configuration=Invoke-InstalledFilterCheck $exe '--network-filter-status'
     $wanted=$(if ($Expected -eq 'enabled') {'configured'} else {'disabled'})
-    $report.result=$(if ($report.configuration.exitCode -eq 0 -and $report.configuration.metadata.status -ceq $wanted) {'PASS_CONFIGURATION_ONLY'} else {'UNCONFIRMED_CONFIGURATION'})
+    $report.result=$(if ($report.configuration.exitCode -eq 0 -and $report.configuration.metadata.status -ceq $wanted) {'PASS_CONFIGURATION_ONLY'} elseif ($Expected -eq 'enabled' -and $report.configuration.exitCode -eq 2 -and $report.configuration.metadata.status -ceq 'policy-check-required') {'PASS_LOCAL_GUARDS_POLICY_UNVERIFIED'} else {'UNCONFIRMED_CONFIGURATION'})
 } catch {
     if (!$directory -or !$report -or !(Test-Path -LiteralPath $directory)) {Write-Host 'Candidate check stopped at preflight. Confirm installed version and use ordinary same-account PowerShell.';exit 2}
     $report.result='FAILED';$report.failureType=$_.Exception.GetType().FullName;$report.failureCode=[int]$_.Exception.HResult
@@ -99,4 +102,4 @@ try {
         Write-Host ('Send ONLY metadata ZIP: '+$zip)
     }
 }
-if ($report.result -ne 'PASS_CONFIGURATION_ONLY') {exit 2}
+if ($report.result -cnotin @('PASS_CONFIGURATION_ONLY','PASS_LOCAL_GUARDS_POLICY_UNVERIFIED')) {exit 2}

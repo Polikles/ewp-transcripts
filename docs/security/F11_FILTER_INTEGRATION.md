@@ -1,13 +1,14 @@
 # Experimental native main-browser filter: integration contract
 
-Current Windows feedback2026-12-02: owner completes the0.26.7 update/manual toggle trial.
-Elevated enable succeeds; ordinary enabled read after restart is UNCONFIRMED/status-read.
-Player/local ASR/live disable/OFF restart work; cancellation preserves preference. Cause is
-unknown, no enforcement verdict. [Checkpoint](../checkpoints/2026-12-02-f11-native-filter-feedback.md)
-and ENv16 retain this gap. Next bounded ordinary read while OFF; no repeated activation/trace.
-Themed EwP confirmation is source-compiled only, awaiting the next corrected installer.
-The contract below remains the target; ordinary enabled status is not yet qualified.
-
+Current Windows diagnosis2026-12-02: ordinary CiTool -lp -json returns E_ACCESSDENIED
+(-2147024891/0x80070005); ledger/ACL, profiles, compiled policy and absent-rule reads pass.
+0.26.8 separates validated local guards from unavailable active-policy inventory; it reports
+policy-check-required rather than treating this specific permission limit as a generic failure.
+Other inventory errors, absent/foreign/malformed rules, profile and compiled-file failures remain
+failures. A new explicit read-only verification uses the existing same-account UAC/peer-checked
+worker. Normal startup/refresh never elevates or reuses an older privileged success as live proof.
+[Permission checkpoint](../checkpoints/2026-12-02-f11-policy-read-permission.md).
+Themed confirmation is included in this candidate. Actual new Windows paths remain pending.
 
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
 chooses MANUAL enablement in the first test package. This is a candidate for Windows tests,
@@ -98,3 +99,16 @@ Emergency recovery without GUI/backend: the current native executable accepts
 `--network-filter-disable` (remove block, retain inert tag) and `--network-filter-remove`
 (full owned cleanup). Both use the same guarded same-account UAC path; neither starts the
 backend/profile. Do not send these flags to retained versions older than0.26.7.
+
+## Active-policy inventory privilege cost (0.26.8)
+
+The first owner ordinary-reader measurement returns native E_ACCESSDENIED, not a missing or
+inactive policy. The normal state checks owned PersistentStore/ActiveStore rule shape and all
+profile/compiled-file safeguards FIRST. Only the exact native -lp/-json access-denied exit is
+mapped to the limited policy-check-required state. It is not configured=true or a packet verdict.
+Explicit Verify policy requires same-account consent; the worker reads with RequirePolicy and
+cannot downgrade a permission error to success. It invokes no policy/rule writer. Cancellation
+preserves the prior preference/status. Its last-action metadata includes UTC and is separate
+from later ordinary reads. No helper service, scheduled task, system ACL relaxation or automatic
+UAC startup was introduced. This costs an optional UAC round trip to fully inspect configuration.
+Ownership, active IsEnforced guard, ranges/selector and update/cleanup obligations remain.

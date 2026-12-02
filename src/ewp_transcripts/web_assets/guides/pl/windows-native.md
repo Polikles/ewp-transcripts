@@ -85,3 +85,9 @@ Zachowuje zwykły profil oraz aktualizacje Evergreen. Aktualizacja i naprawa zac
 Odinstalowanie oraz przywrócenie wersji bez tej funkcji najpierw usuwają własny filtr i mogą
 prosić o UAC z tego samego konta. Anulowana lub nieudana procedura zatrzymuje usuwanie przed
 skasowaniem pliku programu umożliwiającego ponowienie sprzątania.
+
+Zwykły odczyt sprawdza własną regułę, profile zapory i plik polityki. Jeśli Windows odmawia
+odczytu aktywnych polityk, program informuje o ograniczeniu i pokazuje przycisk „Sprawdź
+politykę z uprawnieniami administratora”. Jest to dobrowolny odczyt z UAC, bez zmiany filtra.
+Zwykłe uruchomienie nie podnosi uprawnień. Wynik pełnej kontroli dotyczy chwili jej wykonania;
+późniejsze odświeżenie ponownie pokazuje zakres odczytu zwykłego użytkownika.

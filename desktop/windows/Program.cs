@@ -17,12 +17,12 @@ static class Program
             if (args.Contains("--network-filter-worker"))
                 return int.TryParse(Option("--parent"), out int parent) && Option("--pipe") is string pipe
                     ? NativeFilterController.Worker(pipe, parent).GetAwaiter().GetResult() : 2;
-            if (args.Any(a => a is "--network-filter-remove" or "--network-filter-disable" or "--network-filter-status" or "--network-filter-self-test"))
+            if (args.Any(a => a is "--network-filter-remove" or "--network-filter-disable" or "--network-filter-status" or "--network-filter-verify" or "--network-filter-self-test"))
             {
-                string action = args.Contains("--network-filter-remove") ? "remove" : args.Contains("--network-filter-disable") ? "disable" : args.Contains("--network-filter-self-test") ? "self-test" : "status";
+                string action = args.Contains("--network-filter-remove") ? "remove" : args.Contains("--network-filter-disable") ? "disable" : args.Contains("--network-filter-verify") ? "verify" : args.Contains("--network-filter-self-test") ? "self-test" : "status";
                 if (action == "self-test") NativeFilterProtocolTests.Check();
                 bool changing = action is "remove" or "disable";
-                var result = NativeFilterController.Run(changing ? "status" : action).GetAwaiter().GetResult();
+                var result = (action == "verify" ? NativeFilterController.Change(action) : NativeFilterController.Run(changing ? "status" : action)).GetAwaiter().GetResult();
                 // No UAC on ordinary uninstall when this candidate has never installed a policy.
                 if (changing && (result.status != "disabled" || action == "remove" && result.managed))
                     result = NativeFilterController.Change(action).GetAwaiter().GetResult();
