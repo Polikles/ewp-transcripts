@@ -6,6 +6,26 @@ function Invoke-MainFilterSelfTests([string]$Kit) {
     $reader={param($r) return $filters}.GetNewClosure()
     Assert-MainRuleShape $rule $spec 'False' $reader
     $rule.Enabled='True';Assert-MainRuleShape $rule $spec 'True' $reader
+    # Native package selector is optional. Do not equate missing schema/unknown values
+    # with a present, unassigned SID field; never stringify arrays/objects to "Any".
+    foreach ($value in @($null,'','Any')) {
+        $filters.apps[0].Package=$value;$script:MainFilterEvidence.checks=@()
+        Assert-MainRuleShape $rule $spec 'True' $reader
+        if (!$script:MainFilterEvidence.checks[0].fields.packageAny -or $script:MainFilterEvidence.checks[0].packageCategory -notin @('null','empty','any')) {throw 'Unassigned package incorrectly rejected'}
+    }
+    foreach ($value in @(' ','*','NotConfigured','S-1-15-2-12345','CANARY-PRIVATE',@('Any'),@('Any','CANARY-PRIVATE'),[pscustomobject]@{Value='Any'})) {
+        $filters.apps[0].Package=$value;$script:MainFilterEvidence.checks=@();$blocked=$false
+        try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}
+        $projection=$script:MainFilterEvidence | ConvertTo-Json -Depth 10
+        if (!$blocked -or $script:MainFilterEvidence.checks[0].fields.packageAny -or $projection -match 'CANARY|S-1-15') {throw 'Assigned/unknown package accepted or leaked'}
+    }
+    $filters.apps[0]=[pscustomobject]@{Program='Any'};$script:MainFilterEvidence.checks=@();$blocked=$false
+    try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}
+    if (!$blocked -or $script:MainFilterEvidence.checks[0].packageCategory -ne 'missing') {throw 'Missing package property accepted'}
+    $filters.apps[0]=[pscustomobject]@{Program='Any';Package=$null};$rule.PolicyAppId='CANARY-PRIVATE';$blocked=$false
+    try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}
+    if (!$blocked) {throw 'Unassigned package bypassed mandatory AppId tag'}
+    $rule.PolicyAppId=$spec.key;$filters.apps[0].Package='Any'
     foreach ($field in @('Name','Group','PolicyStoreSourceType','Direction','Action','Profile')) {
         $before=$rule.$field;$rule.$field='CANARY-OTHER';$blocked=$false
         try {Assert-MainRuleShape $rule $spec 'True' $reader} catch {$blocked=$true}

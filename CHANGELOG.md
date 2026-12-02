@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix optional F11 filter validation to distinguish a present unassigned Package field
+  (null/empty) from a missing/assigned/unknown field. Keep the same created AppId rule,
+  mandatory tag, exact remote ranges and disabled-before-enable guard. Add package-category
+  metadata without raw values and regression cases for unknown/SID/missing/array inputs.
+  Actual v3 stopped only on packageAny before enable; v4 Windows filtering remains pending.
+
 - Correct F11 diagnostic ActiveStore source queries to request TracePolicyStore. Add bounded
   per-stage/per-condition metadata and console failure codes without raw rule fields or
   exception text; retained Local ownership and exact filter checks still fail closed.

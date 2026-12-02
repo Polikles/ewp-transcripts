@@ -1,3 +1,25 @@
+# Current — v3 stops only on packageAny before enable; v4 unset-package normalization, 2026-12-02
+
+Owner v3 actual journal/locked-target/schema SelfTest PASS. Live disabled rule CREATED/READ,
+17of18 guards pass, packageAny ONLY fails. No enable attempt, app launch/marker/HTTP/GUI test.
+Own rule/policy absent at end. Raw Package value NOT RECORDED; null/empty is plausible, not
+observed. V2 exact cause remains unknown. Checkpoint docs/checkpoints/2026-12-02-f11-main-filter-package.md + evidence.
+V4 recognizes PRESENT null/exact-empty/Any package property as unassigned, backed by native
+null-selector docs; exact empty CIM text is an explicit normalization inference. Missing/SID/
+unknown/whitespace/arrays/objects rejected. Same creation command, mandatory tag and all other
+guards; no scope/range/source weakening. New allowlisted category only, no raw package value.
+Real guard null/missing/SID/array/privacy tests and immutable v3 null-fixture regression PASS;
+fixture is not reconstructed actual v3 data. Mandatory component/update/cost review retained.
+Next NEW v4 SelfTest then existing-install MainFilter trial, ordinary launcher/same-account UAC;
+desktop EwP ONLY when prompted, GUI/player only/no queue/keys/cloud. ONLY metadataZIP to
+incoming/f11-main-filter-v4 + terminal category/stage/code and UI outcome if reached. Keep files
+until cleanup. No reinstall/model/offline/tag-only repeats, no new private/raw file request.
+Windows v4 query/enabled-store/matching/ETW/UI PENDING; F11 OPEN. ENv13 DRAFT/a60eb1a/145rows/
+prior reports and deliveries frozen; preserve failures/gaps/fixes in next formal comparison.
+NO PUSH/Actions/paid calls/PL/policy/attestations, no risk acceptance or app/runtime/model change.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 F11 main-filter v3 delivery READY2026-12-02. Sourcee9bcd87d2820a38ff67fe1b8e6655962377a5c90,
 ZIP376936B SHA2564690d7e5e453a2213c61229bf44c326ccf5add8b33716e1817621f1051e23532.
 18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,

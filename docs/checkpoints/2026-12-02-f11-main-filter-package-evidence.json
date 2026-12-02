@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "input": {
+    "bytes": 1258,
+    "sha256": "e89f9ee64110aaf2f7660e514fabe36723a2accea733ed62e6a777dbc504224e",
+    "crc_exact_three_json": "PASS"
+  },
+  "owner_selftest": "PASS incl actual journal/locked-target/schema",
+  "actual_v3": {
+    "stage": "verify-disabled-rule",
+    "failure_code": "FILTER_FIELDS_MISMATCH",
+    "disabled_rule_created_and_read": true,
+    "enable_attempted": false,
+    "enabled_verified": false,
+    "checks_count": 18,
+    "sole_failed_check": "packageAny",
+    "other_17_checks_pass": true,
+    "source_category": "Local",
+    "exact_Package_value": "NOT RECORDED; not inferred from boolean",
+    "own_rule_absent_at_end": true,
+    "own_policy_absent_at_end": true,
+    "app_launch_or_marker_http_trace_observation": false,
+    "compiled_policy_hash_matches_ledger": true
+  },
+  "v4": {
+    "normalization": "present null / exactly empty string / literal Any only",
+    "missing_assigned_unknown_whitespace_array_object_rejected": true,
+    "mandatory_tag_and_other_guards": "unchanged; no rule-creation change",
+    "new_metadata": "allowlisted package-category only; no raw value",
+    "local_regression": "immutable v3 reproduces package-only guard failure on documented null fixture; v4 accepts fixture; actual v3 representation unknown",
+    "actual_Windows": "PENDING"
+  },
+  "F11": "OPEN; no risk acceptance or isolation claim",
+  "formal_report": "ENv13/a60eb1a remains DRAFT; preserve failed attempts/fixes in later comparison",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false,
+  "local_checks": {
+    "actual_guard_supported_unset_vs_unknown_assigned_missing_array_object": "PASS",
+    "mandatory_tag_with_unset_package": "PASS: wrong tag still blocks",
+    "immutable_v3_null_fixture_reproduction": "PASS: only packageAny false; fixture not claimed actual raw Windows value",
+    "console_category_allowlist_and_privacy": "PASS",
+    "old_writer_query_marker_native_CSharp5_AST_watchdog_manager_contract_regressions": "PASS",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "integration": "prior unchanged application area19PASS/4deselected, not rerun for diagnostic normalization",
+    "actual_Windows_v4": "PENDING",
+    "creation_command_identical_to_immutable_v3": true
+  }
+}

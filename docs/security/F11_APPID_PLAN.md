@@ -1,3 +1,11 @@
+# Current package-guard normalization — 2026-12-02
+
+V3 creates/reads disabled own rule; only packageAny fails,17other checks pass. No enable/app/
+network observation. Own rule/policy absent at end. [Evidence and v4](../checkpoints/2026-12-02-f11-main-filter-package.md).
+V4 permits only present unassigned null/exact-empty/Any package fields, keeps required tag and
+all other checks. Missing/assigned/unknown fields still refused; created rule unchanged.
+Actual v3 raw value unrecorded, v4 category and Windows behavior pending. ENv13 remains DRAFT.
+
 # Current diagnostic source tracing/visibility — 2026-12-02
 
 V2 owner journal/locked-target/schema tests pass. Live rule preparation fails with generic

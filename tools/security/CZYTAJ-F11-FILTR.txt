@@ -1,4 +1,4 @@
-EwP F11 — wąski filtr procesu głównego v3 — 2026-12-02
+EwP F11 — wąski filtr procesu głównego v4 — 2026-12-02
 
 Wersja v2 naprawia zapis dziennika przed utworzeniem reguły. SelfTest wykonuje
 teraz prawdziwe utworzenie i kilkukrotną podmianę pliku oraz test sprzątania
@@ -7,6 +7,12 @@ Wersja v3 dodaje wymagane śledzenie źródła reguły przy odczycie ActiveStore
 oraz dokładny etap i warunki walidacji w metadanych. Raport v2 nie zawierał
 informacji pozwalającej ustalić, który warunek zawiódł; ta zmiana nie jest
 potwierdzeniem przyczyny v2 ani skuteczności blokady. Nie osłabiamy walidacji.
+Wersja v4 poprawia rozpoznawanie nieprzypisanego pola Package: dopuszcza obecne
+pole z wartością null/pustym tekstem oraz Any. Brak pola, przypisany SID, białe
+znaki i inne nieznane wartości nadal zatrzymują próbę. Tworzona reguła się nie
+zmienia; wymagany jest ten sam tag EwP. Konsola/metadane podają kategorię pola,
+bez jego surowej wartości. V3 zatrzymała się na packageAny przed włączeniem
+reguły; jej dokładna wartość Package nie została zarejestrowana.
 
 Cel: sprawdzić ograniczenie wcześniej wykrytych żądań profilu/zdjęcia Microsoft
 z głównego procesu WebView2 EwP. Pomocnicze procesy WebView2 NIE są objęte tym
@@ -46,7 +52,7 @@ W zwykłym (NIE administrator) terminalu w NOWYM rozpakowanym folderze:
    Jeśli odtwarzacza nie ma, pomiń tę część i zgłoś, że nie była sprawdzana.
    Nie zamykaj EwP przed wynikiem pomiaru.
 
-4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v3
+4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v4
    na VM. Napisz także, czy GUI i odtwarzacz działały. Jeśli coś się zepsuło,
    opisz objaw. MAIN_FILTER_OBSERVED_REVIEW_REQUIRED jest prawidłowym zakończeniem
    pomiaru, a nie deklaracją skuteczności filtra. Wyniki musi przejrzeć agent.
@@ -84,6 +90,8 @@ poszczególnych warunków oraz kategorię źródła (np. Local/None/other). Nie 
 surowych pól reguły, jej tagu ani dowolnego tekstu wyjątku. Wklej także nowe
 wiersze "Rule preparation stage", "Rule verification code" i ewentualne
 "Rule checks not satisfied", jeśli próba zostanie zatrzymana.
+Wklej też "Package field category"; jest to wyłącznie null/empty/any/missing/other
+lub informacja, że pola jeszcze nie odczytano, bez identyfikatora pakietu.
 
 Brak zaobserwowanego połączenia/odpowiedzi nie dowodzi blokady na poziomie pakietów.
 Pomiar ma lukę od startu procesu do włączenia filtra ETW; DNS/brokery Windows,

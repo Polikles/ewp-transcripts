@@ -30,17 +30,32 @@ function Test-MainField($Item,[string]$Name,[string]$Expected) {
     $property=$Item.PSObject.Properties[$Name]
     return ($null -ne $property -and [string]$property.Value -ceq $Expected)
 }
+function Get-MainPackageCategory($Item) {
+    # Package is an optional application SID, not the PolicyAppId selector.
+    # A missing property is unknown, while a present null/empty value is unassigned.
+    if ($null -eq $Item) {return 'missing'}
+    $property=$Item.PSObject.Properties['Package']
+    if ($null -eq $property) {return 'missing'}
+    if ($null -eq $property.Value) {return 'null'}
+    if ($property.Value -isnot [string]) {return 'other'}
+    if ($property.Value.Length -eq 0) {return 'empty'}
+    if ($property.Value -ceq 'Any') {return 'any'}
+    return 'other'
+}
 function Assert-MainRuleShape($Rule,$Spec,[string]$Enabled='True',[scriptblock]$ReadFilters={param($R) @{apps=@($R | NetSecurity\Get-NetFirewallApplicationFilter);addresses=@($R | NetSecurity\Get-NetFirewallAddressFilter);ports=@($R | NetSecurity\Get-NetFirewallPortFilter)}}) {
     $checks=[ordered]@{name=(Test-MainField $Rule 'Name' $Spec.name);group=(Test-MainField $Rule 'Group' $Spec.name);sourceLocal=(Test-MainField $Rule 'PolicyStoreSourceType' 'Local');enabled=(Test-MainField $Rule 'Enabled' $Enabled);outbound=(Test-MainField $Rule 'Direction' 'Outbound');block=(Test-MainField $Rule 'Action' 'Block');allProfiles=(Test-MainField $Rule 'Profile' 'Any');tag=(Test-MainField $Rule 'PolicyAppId' $Spec.key)}
     $sourceCategory='missing';$sourceProperty=$Rule.PSObject.Properties['PolicyStoreSourceType']
     if ($sourceProperty) {$sourceCategory='other';if ([string]$sourceProperty.Value -cin @('None','Local','GroupPolicy','Dynamic','Generated','Hardcoded')) {$sourceCategory=[string]$sourceProperty.Value}}
-    $record=@{stage=$script:MainFilterEvidence.stage;requestedEnabled=$Enabled;sourceCategory=$sourceCategory;fields=$checks}
+    $record=@{stage=$script:MainFilterEvidence.stage;requestedEnabled=$Enabled;sourceCategory=$sourceCategory;packageCategory='not-read';fields=$checks}
     if ($script:MainFilterEvidence.checks.Count -lt 3) {$script:MainFilterEvidence.checks+=@($record)}
     Assert-MainRuleOwnership $Rule $Spec
     if (@($checks.Values | Where-Object {!$_}).Count) {$script:MainFilterEvidence.failureCode='RULE_FIELDS_MISMATCH';throw 'Unexpected owned firewall rule shape/source'}
     $f=& $ReadFilters $Rule;$apps=@($f.apps);$addresses=@($f.addresses);$ports=@($f.ports)
     $checks['oneApplicationFilter']=($apps.Count -eq 1);$checks['oneAddressFilter']=($addresses.Count -eq 1);$checks['onePortFilter']=($ports.Count -eq 1)
-    $checks['programAny']=($apps.Count -eq 1 -and (Test-MainField $apps[0] 'Program' 'Any'));$checks['packageAny']=($apps.Count -eq 1 -and (Test-MainField $apps[0] 'Package' 'Any'))
+    $record.packageCategory=$(if ($apps.Count -eq 1) {Get-MainPackageCategory $apps[0]} else {'unavailable'})
+    $checks['programAny']=($apps.Count -eq 1 -and (Test-MainField $apps[0] 'Program' 'Any'))
+    # Keep the diagnostic field name; it means no package restriction, not literal text.
+    $checks['packageAny']=($apps.Count -eq 1 -and $record.packageCategory -cin @('any','null','empty'))
     foreach ($pair in @(@('Protocol','protocolAny'),@('LocalPort','localPortAny'),@('RemotePort','remotePortAny'))) {$checks[$pair[1]]=($ports.Count -eq 1 -and (Test-MainField $ports[0] $pair[0] 'Any'))}
     $checks['localAddressAny']=($addresses.Count -eq 1 -and (Test-MainField $addresses[0] 'LocalAddress' 'Any'))
     $checks['remoteRangesExact']=$false
