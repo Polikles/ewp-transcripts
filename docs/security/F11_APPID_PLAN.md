@@ -1,3 +1,15 @@
+# Current existing-log result — 2026-12-02
+
+[Review and evidence](../checkpoints/2026-12-02-f11-wfp-log-review.md): original v4 log query
+completes as same-account admin,74.9s/13 trace events,0 matching5157 records,0 read/scope errors.
+No own-rule WFP verdict, no conclusion about historical audit settings or actual FilterOrigin
+availability. An empty result neither proves nor refutes blocking; prior finite suppression
+and owner GUI/player PASS remain. ENv15 DRAFT/F11 OPEN, no production adoption or risk acceptance.
+Next lifecycle/cost/compatibility proposal for the limited main-only boundary. Direct-verdict
+collection, if needed, requires bounded privacy/cleanup design first. No automatic global
+auditing, fresh activation, unchanged retest or raw Security-log request. Dedicated runtime
+remains a fallback with explicit footprint/servicing costs. Historical plans below are dated.
+
 # Current completed main-only trial — 2026-12-02
 
 V4 completes rule lifecycle/three18-field snapshots/main-only marker/normal cleanup. Owner

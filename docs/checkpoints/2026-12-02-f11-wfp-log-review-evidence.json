@@ -1,0 +1,77 @@
+{
+  "schema": "ewp-f11-wfp-existing-log-review-v1",
+  "reviewedAt": "2026-12-02",
+  "input": {
+    "name": "EwP-WFP-log-20261202-152750-848.zip",
+    "bytes": 382,
+    "sha256": "2930fd5438c0c31c3de24f6f4c6d7e53f4215ecf96a0fdf347ee5af4f45cb19f",
+    "members": [
+      "wfp-log-summary.json"
+    ],
+    "crcPassed": true,
+    "standaloneSummaryMatches": true
+  },
+  "returnedSummary": {
+    "rawIncluded": false,
+    "querySeconds": 74.9,
+    "policyChanged": false,
+    "newCapture": false,
+    "schema": "ewp-wfp-existing-log-v1",
+    "wholeApplicationIsolation": false,
+    "denials": 0,
+    "traceEvents": 13,
+    "status": "NO_MATCHING_RECORDED_DENIALS",
+    "ownRuleDenials": 0,
+    "ownRuleNonLoopbackTcp443": 0,
+    "readErrors": 0,
+    "scopeErrors": 0,
+    "originUnavailable": 0
+  },
+  "comparison": {
+    "earlierTraceEvents": 13,
+    "earlierObservedSeconds": 74.86,
+    "queryWindowDeltaSeconds": 0.04
+  },
+  "qualification": {
+    "reportedPreflightAndQueryCompleted": true,
+    "matchingDenialObserved": false,
+    "ownFilterOriginObserved": false,
+    "positiveRecordParsingWindowsQualified": false,
+    "auditSettingAtTrialTimeKnown": false,
+    "packetDenialProven": false,
+    "wholeApplicationIsolation": false,
+    "productionAdoption": false,
+    "riskAccepted": false
+  },
+  "sourceKitCommit": "e6fb40fe0b0fc1fd8831d583135671338b5bcdb8",
+  "limitations": [
+    "No matching records; originUnavailable=0 has an empty denominator.",
+    "No claim that auditing was disabled, no traffic attempted, or no traffic blocked.",
+    "Earlier main-only finite suppression and owner GUI/player results remain separate evidence."
+  ],
+  "actions": {
+    "productCodeChanged": false,
+    "auditOrFirewallChanged": false,
+    "newCapture": false,
+    "newRawRequested": false,
+    "unchangedOwnerRetestRequired": false
+  },
+  "reference": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/filter-origin-documentation",
+  "localChecks": {
+    "zipHashCrcExactMembersAndStandaloneEquality": "PASS",
+    "originalTraceTimeAndCountConsistency": "PASS",
+    "priorReportUnmodified": true,
+    "advisoryAppendixIdentical": true,
+    "advisoryRows": 145,
+    "reportRelativeFileLinks": "PASS",
+    "repositoryGate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy": "PASS"
+    },
+    "newIntegrationOrHardwareRun": false
+  }
+}
