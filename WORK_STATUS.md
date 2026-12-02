@@ -1,3 +1,21 @@
+F11 main-filter v4 delivery READY2026-12-02. Sourceb28b51ce25e2ec894dfa544ba530a22bbb0a53d7,
+ZIP377900B SHA256d837e02a6ba1ce464ae5259b469c3e38bd2a4f2e4b52684e392f3a25967151e2.
+18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,
+legacy SelfTest, six fail-closed cases/private original-identity exclusion PASS. Full gate
+1344PASS/20skips/2warnings; prior unchanged integration area19PASS/4deselected not rerun.
+Receipt docs/checkpoints/2026-12-02-f11-main-filter-v4-delivery.json. Real guard null/empty/Any
+vs missing/SID/unknown/whitespace/array/object tests, wrong-tag negative case, immutable v3
+null-fixture failure + category/console privacy PASS. Actual v3 raw Package value UNRECORDED;
+sole packageAny failure before enable known. V4 rule-creation command unchanged, present
+unset package normalized, all other guards retained. New owner Windows category/enabled-store/
+matching/ETW/UI PENDING; F11 OPEN. Ordinary NEW SelfTest -MainFilter then existing-install trial,
+same-account helper UAC, desktop EwP ONLY when prompted. GUI/player only/no queue/keys/cloud;
+ONLY metadataZIP to incoming/f11-main-filter-v4 + terminal category/stage/code/UI outcome.
+Keep files until cleanup. No reinstall/model/offline/tag-only repeats/new raw-file request.
+ENv13 DRAFT/145rows/prior reports/deliveries frozen. NO PUSH/Actions/paid calls/PL/policy/
+attestations, no risk acceptance or production/runtime/model change. Extracted temporary
+tooling removed after verification; checked public archive retained for reuse.
+
 # Current — v3 stops only on packageAny before enable; v4 unset-package normalization, 2026-12-02
 
 Owner v3 actual journal/locked-target/schema SelfTest PASS. Live disabled rule CREATED/READ,

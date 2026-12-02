@@ -68,3 +68,12 @@ Keep files until cleanup confirmed. No new raw/private-file request or reinstall
 tag-only repeats. F11 OPEN; no risk acceptance or isolation PASS. ENv13/a60eb1a stays DRAFT,
 prior reports/145advisory rows/deliveries frozen. Carry all failures, gaps and fixes into next
 formal comparison. EN acceptance -> PL+EN/PL policy -> attestations/release. NO PUSH/Actions/paid calls.
+
+## Delivery verified
+
+[Receipt](2026-12-02-f11-main-filter-v4-delivery.json), source `b28b51ce25e2ec894dfa544ba530a22bbb0a53d7`;
+ZIP377900bytes SHA256 `d837e02a6ba1ce464ae5259b469c3e38bd2a4f2e4b52684e392f3a25967151e2`. All18 members/CRC/manifest/source match,
+extracted MainFilter SelfTest UTC/Warsaw and legacy SelfTest, six fail-closed cases/private
+original-identity exclusion PASS. Full gate1344passed/20skipped/2existing warnings. Prior unchanged
+application integration area19passed/4deselected, not rerun for this normalization/projection.
+Actual v4 Windows category/enabled-store/matching/ETW/UI still pending. No new app installer.

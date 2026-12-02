@@ -1,0 +1,111 @@
+{
+  "kind": "F11 main-browser filter trial v4",
+  "source_commit": "b28b51ce25e2ec894dfa544ba530a22bbb0a53d7",
+  "source_clean_at_build": true,
+  "built_utc": "2026-12-02",
+  "stage": "explicit MainFilter: temporary owned tag policy and main-only outbound block, native loopback excluded",
+  "windows_execution": "PENDING",
+  "runtime": "existing Evergreen, none shipped",
+  "control_sdk": "1.0.4370.26, immutable previous control/third-party notices included in Control.zip",
+  "trial_effect": "one temporary owned firewall rule; no profile/global/shared-runtime change",
+  "recovery": "same-account admin Undo-EwPAppIdTagTrial.ps1 -RunDirectory <printed owned trial directory>",
+  "zip": "deliveries/ewp-f11-main-filter-v4/EwP-F11-main-filter-v4.zip",
+  "bytes": 377900,
+  "sha256": "d837e02a6ba1ce464ae5259b469c3e38bd2a4f2e4b52684e392f3a25967151e2",
+  "exact_members": 18,
+  "member_sha256": {
+    "AppId-tag-template.xml": "35bc34290589833d45244e72eb9b110f1229cef42b8ec4cf6d191e62aa2f0387",
+    "CZYTAJ-F11-FILTR.txt": "a73d06172cde051e5d6b12034e12e902dbe42127bf11d174874515477446a84d",
+    "Control.zip": "8eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59",
+    "EwP.AppIdToken.Tests.cs": "9793bc5e78f12a82a563cec6afe63776b33d2e76c511d3cffb436addf88a5a35",
+    "EwP.AppIdToken.cs": "6b60804320ca2ab85fa5165bd4f8a8803f469b062eefac8284ef02a0e0cd8871",
+    "EwP.NativeEtw.Tests.cs": "85d5c9fe92c14bee71af3ea33ee34fcfcfb66c54fb72a785e308b6fec3fdcb18",
+    "EwP.NativeEtw.cs": "3b39e926212ac0edb7ccc296f1bde86c5e89073e03eec668f2d35a0d90764772",
+    "F11.MainFilter.Common.ps1": "1c57661cb738abaf8ffa4a56b2535f9b6612dd918db6f569b6f264494a63e12d",
+    "F11.TagTrial.Common.ps1": "6a7894466fd7b2a4d0b57372e2a25be1d6d0a521d4d113583b931c41a42dd5a9",
+    "Invoke-EwPAppIdTagTrial.ps1": "c80352b4820e26baae4c899bb04b9c0b6cd17bb3a259254b9c7b8a3a8e481edb",
+    "LICENSE-project.txt": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+    "SHA256SUMS.txt": "93bfcf63f68ffe1f7cedbad563924875a3766015ff1f0a5040c9ad859dbadbfc",
+    "Test-EwPAppIdTrial.ps1": "980c7590c7e275b9cbba32ab5879fc3e6efb26cf6ed1275a7b50e0225c6f8e2f",
+    "Test-EwPMainFilter.ps1": "668b961c1230e6ac8030b96fde92953c1d3c2ae3f875178a67d8a376da403e17",
+    "Undo-EwPAppIdTagTrial.ps1": "47c237128a6715dc7622cc2ed9fe9c75df05863a2c7227331624942027eea280",
+    "Use-EwPAppIdTagTrial.ps1": "f0726d238b4b6478fd24b981aa6a8e2bf1294300622b1b18d928d782175baeb2",
+    "build-info.json": "07318a169cee173c091a6355d1393098d055b0b529908709621148f1bf95ad70",
+    "native_http_metadata.ps1": "67732febf7fefdf5d38a431ebc42b58fc304ffd4aa0d7c5602e6344c986b45e8"
+  },
+  "validation": {
+    "crc_exact_members_source_blob_manifest": "PASS",
+    "extracted_selftest_UTC": "PASS",
+    "extracted_selftest_Europe_Warsaw": "PASS",
+    "reject_tamper": "PASS",
+    "reject_missing": "PASS",
+    "reject_duplicate": "PASS",
+    "reject_linked": "PASS",
+    "reject_oversized": "PASS",
+    "reject_unsupported_os": "PASS",
+    "legacy_tag_only_selftest": "PASS",
+    "private_original_identity_full_paths_excluded": "PASS"
+  },
+  "actual_windows": "PENDING",
+  "network_isolation": "NOT QUALIFIED",
+  "repository_gate": {
+    "passed": 1344,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format_mypy": "PASS"
+  },
+  "integration_gate": {
+    "prior_v2_passed": 19,
+    "prior_v2_deselected": 4,
+    "rerun": false,
+    "reason": "only diagnostic query/metadata guards changed; application/integration area unchanged"
+  },
+  "journal_writer_regression": {
+    "immutable_v1_reproduced": "PASS; same outer exception/HResult",
+    "new_real_IO_test_rejects_v1": "PASS",
+    "fixed_tag_and_legacy_source_actual_create_update_failure_cleanup": "PASS",
+    "Windows_locked_target_preservation": "PASS in owner v2 SelfTest; retained in v3 SelfTest",
+    "atomicity": "File.Replace retained; true null backup path; own uncommitted temp cleanup"
+  },
+  "source_trace_diagnostics": {
+    "API_contract": "ActiveStore requests TracePolicyStore; PersistentStore remains explicit",
+    "tests": "actual query body mocked at OS boundary, errors/ambiguity refused, source None still rejected; actual console block privacy PASS",
+    "immutable_v2_query": "fails documented contract fixture; not proof of actual v2 failure",
+    "diagnostic_export": "up to3 fixed-stage/boolean/allowlisted-source snapshots, deep copy before cleanup",
+    "exact_v2_cause": "UNKNOWN; awaiting granular Windows v3 outcome"
+  },
+  "package_normalization": {
+    "accepted": "present null / exact empty string / literal Any only",
+    "rejected": "missing property, SID/assigned text, unknown/whitespace/wildcard, arrays/objects",
+    "created_rule": "command identical to immutable v3; mandatory tag and other17 guards retained",
+    "metadata": "allowlisted category only, no raw package value",
+    "tests": "real guard supported/unknown forms, mandatory-tag negative case, immutable v3 null-fixture failure reproduction, console privacy PASS",
+    "actual_v3_Package_value": "NOT RECORDED; fixture is not reconstructed actual data",
+    "actual_v4_Windows": "PENDING"
+  },
+  "scope": "main browser only; five measured helpers untagged; not whole-application isolation",
+  "local_additional_checks": [
+    "disabled-first creation/effective store descriptor guards",
+    "actual lifecycle bodies behind OS mocks: partial-failure cleanup and foreign/preexisting refusal",
+    "actual summary function on synthetic events: counters/scope/privacy canaries",
+    "C#5 marker and native controller descriptor/failure mocks",
+    "new/old AST and instantiated watchdog checks",
+    "prior actual XML/v3 empty-poll regressions and desktop manager contract"
+  ],
+  "windows_limits": [
+    "New key/schema/ConfigCI and firewall CIM format/effective store verification pending",
+    "Actual PolicyAppId packet matching/main-only network reduction pending",
+    "GUI/local player compatibility pending; cloud/queue not tested",
+    "Trace start/stop, UAC, actual rule/policy finally/guarded undo and forced-exit/watchdog/reboot paths pending",
+    "Startup ETW gap, untagged child/broker/DNS/WinHTTP/UDP packet blind spots",
+    "Negative socket/HTTP samples are not packet-denial proof; no network isolation PASS"
+  ],
+  "formal_report": {
+    "version": "EN v13 DRAFT",
+    "commit": "a60eb1a",
+    "unchanged": true,
+    "owner_approved": false
+  },
+  "private_etl_exported": false,
+  "prior_trial_result": "v3 disabled rule created/read; only packageAny failed; no enable attempt; rule and policy absent at end; raw package representation not recorded"
+}
