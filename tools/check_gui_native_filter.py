@@ -16,7 +16,8 @@ NATIVE_MOCK = """window.chrome=window.chrome||{};
 window.__nativeMessages=[];window.__filterMode='disabled';window.__filterReply='normal';
 window.__filterRestart=false;window.__heldFilter=null;
 window.__sendFilter=m=>{
- let result={status:window.__filterMode,desired:['configured','policy-check-required'].includes(window.__filterMode),
+ let result={status:window.__filterMode,
+   desired:['configured','policy-check-required'].includes(window.__filterMode),
    configured:window.__filterMode==='configured'};
  if(window.__filterMode==='policy-check-required')Object.assign(result,{managed:true,stage:'policy-inventory',code:-2147024891});
  if(m.type==='network-filter-verify')result=window.__filterReply==='cancelled'?{status:'cancelled'}:{status:'configured',desired:true,configured:true};
@@ -142,7 +143,9 @@ def main() -> None:
             "Filter is enabled in settings. Verification requires administrator permission."
         )
         cases.append(
-            "partial ordinary checks are distinct; explicit verification/cancel never changes preference; refresh does not reuse cached full success"
+            "partial ordinary checks are distinct; "
+            "explicit verification/cancel never changes preference; "
+            "refresh does not reuse cached full success"
         )
         page.locator("#gui-locale").select_option("pl")
         expect(status).to_have_text(
