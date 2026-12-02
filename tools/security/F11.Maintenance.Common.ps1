@@ -259,7 +259,7 @@ function ConvertTo-MaintMetadata($Entry) {
     $checks=@()
     foreach ($check in @($Entry.checks)) {
         if ($check.name -cnotin $script:MaintCheckNames -or $check.passed -isnot [bool]) {throw 'Unknown public check'}
-        $error=$null
+        $publicError=$null
         if ($null -ne $check.error) {
             $codes=@();foreach ($code in @($check.error.codes)) {if (($code -isnot [int] -and $code -isnot [long]) -or $code -lt [int]::MinValue -or $code -gt [int]::MaxValue) {throw 'Unknown error code'};$codes+=@([int]$code)}
             if ($codes.Count -gt 4) {throw 'Error bound'}
@@ -269,9 +269,9 @@ function ConvertTo-MaintMetadata($Entry) {
             if ($check.error.PSObject.Properties['condition'] -or ($check.error -is [Collections.IDictionary] -and $check.error.Contains('condition'))) {
                 if ($check.error.condition -cin @('LINKED_PATH','LINKED_DATA','CANDIDATE_MISMATCH','NATIVE_HASH_MISMATCH','SESSION_MISMATCH','INSTALLATION_CHANGED','FILTER_IDENTITY_CHANGED','FILTER_NOT_ENABLED','RULE_REMAINS','POLICY_REMAINS','CONTROL_FILES_REMAIN','APPLICATION_FILES_REMAIN','DATA_MISSING_OR_SIZE_CHANGED','OTHER_POLICY_CHANGE_REVIEW','FILE_COUNT_LIMIT','DIRECTORY_COUNT_LIMIT','POLICY_READ_DENIED','REPAIR_NOT_OBSERVED')) {$condition=$check.error.condition}
             }
-            $error=@{codes=$codes;types=$types;condition=$condition}
+            $publicError=@{codes=$codes;types=$types;condition=$condition}
         }
-        $checks+=@(@{name=$check.name;passed=$check.passed;error=$error})
+        $checks+=@(@{name=$check.name;passed=$check.passed;error=$publicError})
     }
     $counts=@()
     foreach ($name in @('modelFiles','workFiles','missing','changed','workRefreshed')) {
