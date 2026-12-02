@@ -74,3 +74,12 @@ Owner: new read-only kit SelfTest; actual same-account ADMIN query against ORIGI
 EwP can stay closed. ONLY one-JSON metadataZIP to incoming/f11-wfp-log-v1 + terminal status.
 No manual logging changes. EN review/risk acceptance -> PL+EN/PL policy -> attestations/release.
 NO PUSH/Actions/paid calls. Stage1–3/final privacy/report acceptance remain pending.
+
+## Delivery verified
+
+[Read-only kit receipt](2026-12-02-f11-wfp-log-delivery.json), source `e6fb40fe0b0fc1fd8831d583135671338b5bcdb8`;
+ZIP21848bytes SHA256 `ef0f1f8b89ad177c3b240ee9476e3eb90bda7ac1a6e6b33e5ed46059c35ca40e`. All7 exact members/CRC/manifest/source match,
+extracted SelfTest UTC/Warsaw, six fail-closed cases and original private-identity exclusion PASS.
+Full gate1344passed/20skipped/2existing warnings after pending doc link creation and approved
+unrestricted rerun of sandbox-blocked socket tests. No application/integration-area change.
+Actual Windows read-only check remains pending; no fresh activation or raw upload needed.

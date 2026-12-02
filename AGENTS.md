@@ -1,3 +1,20 @@
+F11 existing-log WFP check v1 delivery READY2026-12-02. Sourcee6fb40fe0b0fc1fd8831d583135671338b5bcdb8,
+ZIP21848B SHA256ef0f1f8b89ad177c3b240ee9476e3eb90bda7ac1a6e6b33e5ed46059c35ca40e.
+7 exact members/CRC/manifest/Git source match; extracted SelfTest UTC/Warsaw, six fail-closed
+cases/private-original-identity exclusion PASS. Full gate1344PASS/20skips/2warnings, Ruff/
+format/mypy clean; pending doc link resolved and restricted socket tests rerun unrestricted.
+Receipt docs/checkpoints/2026-12-02-f11-wfp-log-delivery.json. This kit ONLY READS prior v4
+trace identity/time + matching existing Security5157/own FilterOrigin; no audit/firewall change,
+new capture/activation or app launch. Synthetic query/projection/origin/privacy/one-JSON export
+and AST guards PASS. Actual Windows availability/XPath/filetime/ACL PENDING; no records means
+inconclusive, no automatic logging fallback. Owner NEW SelfTest then same-account ADMIN read
+with ORIGINAL v4 RunDirectory; EwP can stay closed, ONLY metadataZIP to incoming/f11-wfp-log-v1.
+Completed main-filter v4 supports finite suppression+owner GUI/player PASS, no kernel-denial/
+whole-group/zero-egress proof or production adoption. ENv14 DRAFT archived alone14d4580, prior
+reports/145rows/deliveries frozen. F11 OPEN. NO PUSH/Actions/paid calls/PL/policy/attestations.
+Temporary standalone reader/tooling removed after validation; reviewed content-free methods/
+evidence private, raw stays protected incoming, checked public PS archive/uv cache retained.
+
 # Current — main-filter v4 completes; owner GUI/player PASS, existing-log WFP check next, 2026-12-02
 
 Metadata2067B/8b24c04e... reviewed: all54 rule checks, Package null, main tag only/5children

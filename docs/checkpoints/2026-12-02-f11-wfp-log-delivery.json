@@ -1,0 +1,59 @@
+{
+  "kind": "F11 existing WFP log read-only check v1",
+  "source_commit": "e6fb40fe0b0fc1fd8831d583135671338b5bcdb8",
+  "source_clean_at_build": true,
+  "built_utc": "2026-12-02",
+  "stage": "existing Security5157 records only; same prior process/provider/time and own FilterOrigin",
+  "windows_execution": "PENDING",
+  "audit_firewall_change": false,
+  "new_capture_or_activation": false,
+  "runtime_download": false,
+  "negative_result": "inconclusive, no automatic logging changes",
+  "input": "original completed main-filter-v4 run folder, same-account admin log-read access",
+  "zip": "deliveries/ewp-f11-wfp-log-v1/EwP-F11-WFP-log-v1.zip",
+  "bytes": 21848,
+  "sha256": "ef0f1f8b89ad177c3b240ee9476e3eb90bda7ac1a6e6b33e5ed46059c35ca40e",
+  "exact_members": 7,
+  "member_sha256": {
+    "CZYTAJ-F11-WFP.txt": "b276c45d1abf4f0f43ae3afb8ace1ca07d7a85c1269c68ef183a9c52d217786b",
+    "F11.WfpLog.Common.ps1": "b413532d177c65fc324dadcbd84dbd02c2a395cd51482e201a2ec4904b63e547",
+    "LICENSE-project.txt": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+    "Read-EwPWfpLog.ps1": "9afcea7f25f113c01facfb9b41c9cf93b812c185cd6df9b25a935426587a377c",
+    "SHA256SUMS.txt": "e6058483c2504561aaa1626bed4453bc3718d1c197e213a53a97d95afb781d79",
+    "Test-EwPWfpLog.ps1": "a89377d0d580fafe28326c8d5ac25f3ba198e23bae4d50d75077a9679b76f436",
+    "build-info.json": "928c336d1d98f6ff9312f8ebc3115cf823c2263fb9b8c2afaf69c37b3947fe16"
+  },
+  "validation": {
+    "CRC_exact7_manifest_source": "PASS",
+    "extracted_selftest_UTC": "PASS",
+    "extracted_selftest_Europe_Warsaw": "PASS",
+    "reject_tamper": "PASS",
+    "reject_missing": "PASS",
+    "reject_duplicate": "PASS",
+    "reject_linked": "PASS",
+    "reject_oversized": "PASS",
+    "reject_unsupported_os": "PASS",
+    "private_original_identity_full_paths_excluded": "PASS"
+  },
+  "repository_gate": {
+    "passed": 1344,
+    "skipped": 20,
+    "warnings": 2,
+    "ruff_format_mypy": "PASS",
+    "transient_failures": "pending checkpoint link resolved; restricted socket behavior rerun approved/unrestricted PASS"
+  },
+  "Windows_limits": [
+    "actual Security-log access, XPath and file timestamps pending",
+    "old/missing FilterOrigin cannot be attributed",
+    "no events is inconclusive; logging/retention availability unknown",
+    "no activation/global logging fallback",
+    "own denial would prove only specific target-process connections, not all group egress"
+  ],
+  "formal_report": {
+    "version": "EN v14 DRAFT",
+    "commit": "14d4580",
+    "archived_alone": true,
+    "owner_approved": false
+  },
+  "private_etl_exported": false
+}
