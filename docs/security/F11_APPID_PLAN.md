@@ -1,3 +1,13 @@
+# Current completed main-only trial — 2026-12-02
+
+V4 completes rule lifecycle/three18-field snapshots/main-only marker/normal cleanup. Owner
+GUI/player PASS. Four request handles,0selected responses/0 Established non-loopback samples
+in finite observation supports suppression but no direct WFP verdict or full-group proof.
+[Review/ENv14 and read-only existing-log check](../checkpoints/2026-12-02-f11-main-filter-review.md).
+Next inspect prior Security5157/FilterOrigin without audit/firewall changes or new activation;
+no records means inconclusive. No production adoption/risk acceptance; dedicated runtime is
+still a fallback. Original whole-group criterion below remains unfulfilled.
+
 # Current package-guard normalization — 2026-12-02
 
 V3 creates/reads disabled own rule; only packageAny fails,17other checks pass. No enable/app/

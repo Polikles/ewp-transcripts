@@ -1,3 +1,26 @@
+# Current — main-filter v4 completes; owner GUI/player PASS, existing-log WFP check next, 2026-12-02
+
+Metadata2067B/8b24c04e... reviewed: all54 rule checks, Package null, main tag only/5children
+untagged, control6untagged, all12reads success. Rule/policy absence + trace STOP confirmed.
+ETW74.86s/gap1.7116s,13events (101x4/103x4/104x4/DNS305x1), four known request handles,0responses;
+0 Established non-loopback in24 TCP rounds,0loss/errors. Existing ETL13 payload/schema counts
+cross-check, no headers/new credentials. Owner GUI/settings/player/seek PASS. Consistent with
+suppression, NOT kernel-denial/whole-group/zero-egress proof. DNS STOP is not an error; handles
+are not proved transmissions. Checkpoint docs/checkpoints/2026-12-02-f11-main-filter-review.md.
+ENv14 DRAFT archived ALONE/local14d4580; V1–V13/145rows/prior deliveries frozen. F11 OPEN, no
+production adoption/risk acceptance. New read-only existing Security5157 helper prepared;
+same original run, PID/provider/time/app recheck, exact own FilterOrigin only, one JSON export.
+No audit/firewall change/new capture/activation/app launch. Missing logs inconclusive; no
+fallback to global logging. Windows helper availability/XPath/filetime/ACL PENDING.
+Next owner NEW read-only SelfTest then same-account ADMIN read using original v4 RunDirectory;
+EwP can stay closed, ONLY metadataZIP to incoming/f11-wfp-log-v1 + terminal status. No unchanged
+main-filter/tag/model/reinstall/offline repeat or new raw file request. No app/runtime/model
+change; mandatory component update/cost review retained. NO PUSH/Actions/paid calls/PL/policy/
+attestations; EN acceptance still precedes later release stages. Standalone pinned reader is
+private temporary tooling, no application dependency change; raw analysis networking disabled.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 F11 main-filter v4 delivery READY2026-12-02. Sourceb28b51ce25e2ec894dfa544ba530a22bbb0a53d7,
 ZIP377900B SHA256d837e02a6ba1ce464ae5259b469c3e38bd2a4f2e4b52684e392f3a25967151e2.
 18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,

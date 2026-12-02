@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-02",
+  "input": {
+    "bytes": 2067,
+    "sha256": "8b24c04e1ea82b8c23ef95753203d79100149fc6045cedb3e1ca291032e170fe",
+    "crc_exact_four_json": "PASS"
+  },
+  "actual_v4": {
+    "status": "MAIN_FILTER_OBSERVED_REVIEW_REQUIRED",
+    "runtime": "158.0.4370.45",
+    "target_wait_seconds": 7.42,
+    "three_snapshots_all_54_guards_pass": true,
+    "Package_categories": [
+      "null",
+      "null",
+      "null"
+    ],
+    "target_main_marker": true,
+    "five_children_untagged": true,
+    "control_six_untagged": true,
+    "all12_marker_reads_pass": true,
+    "main_marker_flags": 65,
+    "own_rule_policy_absent_at_end": true,
+    "trace_stop_confirmed": true,
+    "observed_seconds": 74.86,
+    "startup_gap_seconds": 1.7116,
+    "request_handles": 4,
+    "response_events": 0,
+    "nonloopback_established_samples": 0,
+    "tcp_rounds": 24,
+    "loss_read_scope_socket_errors": 0
+  },
+  "owner_GUI_player": "PASS by owner; workflow/settings and playback/seeking; not every lifecycle/cloud/queue/servicing operation",
+  "local_ETL_crosscheck": {
+    "raw_bytes": 327680,
+    "raw_sha256": "d7a2f1d827088c9d3c79789063250d8587d9beecf523b7da2ce506b1072df343",
+    "header_events": 13,
+    "distinct_provider_matched": true,
+    "distinct_target_pids": 1,
+    "event_counts": {
+      "101": 4,
+      "103": 4,
+      "104": 4,
+      "305": 1
+    },
+    "event_symbols": {
+      "101": "WININET_ROOT_HANDLE_CREATED",
+      "103": "WININET_CONNECT_HANDLE_CREATED",
+      "104": "WININET_HTTP_REQUEST_HANDLE_CREATED",
+      "305": "WININET_DNS_QUERYStop"
+    },
+    "manifest_sha256": "d62889612efe8e03f82c9c91d58e448a45c7dead891b17103932386b32e1df29",
+    "prior_registered_windows_schemas_match": true,
+    "full_payloads_consumed": 13,
+    "routes": {
+      "image": 2,
+      "profile": 2
+    },
+    "oneauth_root_classifications": 4,
+    "dns_metadata": [
+      {
+        "numeric_status_fields": {},
+        "has_address_list": true
+      }
+    ],
+    "responses": 0,
+    "header_events_present": false,
+    "first_event_utc": "2026-12-02T13:37:53.991913+00:00",
+    "last_event_utc": "2026-12-02T13:37:54.018938+00:00",
+    "event_span_seconds": 0.027025,
+    "private_values_exported": false,
+    "networking_disabled_before_import": true,
+    "reader_versions": {
+      "dissect.etl": "3.14",
+      "dissect.cstruct": "4.7",
+      "dissect.util": "3.24",
+      "defusedxml": "0.7.1"
+    }
+  },
+  "assessment": "consistent with main traffic suppression; no packet/kernel-denial or full-group/zero-egress proof",
+  "next_check": {
+    "kind": "existing Security5157 read-only PID/provider/time query, exact own FilterOrigin match",
+    "audit_firewall_change": false,
+    "new_capture_or_activation": false,
+    "no_events": "inconclusive; audit may have been off/records unavailable",
+    "Windows_execution": "PENDING"
+  },
+  "formal_report": "ENv14 DRAFT /14d4580, archived alone; V1\u2013V13 unchanged,145 appendix rows identical",
+  "F11": "OPEN; no production adoption or owner risk acceptance",
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false,
+  "local_readonly_helper_checks": {
+    "synthetic_scope_origin_missing_foreign_decimal_hex_time_DTD_loopback_privacy": "PASS",
+    "actual_single_JSON_ZIP_raw_canary": "PASS",
+    "three_ASTs_no_system_mutation_capture_commands": "PASS",
+    "new_Windows_access_query_filetimes_ACL": "PENDING",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff_format_mypy": "PASS",
+      "initial_doc_link": "pending checkpoint created; resolved",
+      "restricted_socket_tests": "2 sandbox-only failures; approved unrestricted rerun passed"
+    },
+    "application_code_changed": false
+  }
+}

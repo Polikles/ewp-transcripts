@@ -1,0 +1,55 @@
+EwP F11 — odczyt ISTNIEJĄCYCH zdarzeń blokady WFP v1 — 2026-12-02
+
+Cel: poszukać dodatkowego dowodu z zakończonej próby main-filter-v4. Windows 11
+może zapisać zdarzenie 5157 z polem FilterOrigin wskazującym konkretną regułę.
+Skrypt porównuje je lokalnie z identyfikatorem naszej usuniętej reguły.
+
+To WYŁĄCZNIE ODCZYT. Nie uruchamia EwP, nie powtarza próby, nie tworzy reguły,
+nie aktywuje polityki ani kolektora, nie włącza audytu i nie zmienia zapory.
+Nie uruchamiaj ponownie main-filter-v4 na potrzeby tego odczytu. Możesz zostawić
+EwP zamknięte. Nie trzeba odłączać komputera od sieci ani ponawiać transkrypcji.
+
+1. Rozpakuj nową paczkę. W zwykłym terminalu, w jej folderze:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Read-EwPWfpLog.ps1 -SelfTest
+
+   Oczekiwany PASS. To test sztucznych danych; nie czyta dziennika Security.
+
+2. Otwórz PowerShell JAKO ADMINISTRATOR tego SAMEGO konta Windows, które wykonało
+   próbę v4. Jest to potrzebne do odczytu dziennika Security. Przejdź do folderu
+   nowej paczki i wykonaj:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Read-EwPWfpLog.ps1 -RunDirectory 'DOKLADNY_KATALOG_Z_RECOVERY_MAIN_FILTER_V4'
+
+   Użyj oryginalnego katalogu z LOCALAPPDATA\EwPTranscriptsState, wypisanego po
+   "Recovery if needed" w ostatniej próbie v4; nie folderu Downloads ani kopii
+   przesłanej na VM. Potrzebne są oryginalne metadane i PRIVATE-main-metadata.etl.
+   Jeśli katalog został usunięty, zgłoś to; nie powtarzaj próby bez ustalenia.
+
+3. Prześlij TYLKO wypisany ZIP z jednym plikiem wfp-log-summary.json oraz output
+   terminala do incoming/f11-wfp-log-v1 na VM. Nie przesyłaj dziennika Security,
+   EVTX, XML zdarzeń, całego katalogu próby ani dodatkowego ETL.
+
+Możliwe wyniki:
+- OWN_RULE_DENIAL_RECORDED: znaleziono zdarzenie blokady dla PID/czasu głównej
+  przeglądarki, z FilterOrigin równym identyfikatorowi naszej reguły. Raport
+  rozróżnia takie zdarzenia dotyczące TCP/443 poza loopback. To dowód tych
+  konkretnych decyzji WFP, nie izolacji całej aplikacji ani wszystkich procesów.
+- DENIALS_WITHOUT_OWN_RULE_ATTRIBUTION: są pasujące blokady, lecz nie można ich
+  przypisać naszej regule (np. brak FilterOrigin w starszej wersji Windows).
+- NO_MATCHING_RECORDED_DENIALS: brak zapisanych pasujących zdarzeń. Audyt mógł
+  nie być włączony podczas próby albo zdarzenia mogły już zniknąć. To BRAK DOWODU,
+  a nie dowód braku blokowania. Niczego nie włączaj ręcznie.
+- SECURITY_LOG_UNAVAILABLE / INCONCLUSIVE_SCOPE_ERROR / zatrzymanie przed
+  odczytem: zgłoś wynik. Skrypt nie poszerza automatycznie zakresu wyszukiwania.
+
+Zakres: PID wynika z jednego procesu w poprzednim ETL WinINet; okno czasu to
+oryginalny czas utworzenia i ostatniego zapisu ETL, maksymalnie 180 sekund,
+sprawdzony względem czasu obserwacji. Zapytanie do dziennika ogranicza EventID,
+providera, czas i PID PRZED odczytem pól zdarzeń; potem ponownie sprawdza
+tożsamość procesu i nazwę msedgewebview2.exe. Nie wykonuje ogólnego zrzutu logów.
+
+Eksport obejmuje wyłącznie status i liczniki. Nie zawiera PID, SID, identyfikatora
+reguły/filtra, adresów IP, ścieżek, nazwy komputera ani surowych zdarzeń.
+Skrypt zapisuje tylko nowy, chroniony katalog wyników diagnostycznych. Nie
+usuwa ani nie modyfikuje poprzedniej próby. Nie ma niczego do cofania w zaporze.

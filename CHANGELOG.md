@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Review completed F11 main-filter v4: all rule/tag/normal cleanup checks pass, owner GUI/player
+  works, but four request-handle creations with zero selected responses/TCP samples remain
+  finite evidence rather than a kernel-denial verdict. Archive EN review v14 separately.
+  Add a read-only, own-process/time-scoped existing Security5157 log check; no audit/firewall
+  activation, new capture or product default change. Windows execution remains pending.
+
 - Fix optional F11 filter validation to distinguish a present unassigned Package field
   (null/empty) from a missing/assigned/unknown field. Keep the same created AppId rule,
   mandatory tag, exact remote ranges and disabled-before-enable guard. Add package-category
