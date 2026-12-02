@@ -1,0 +1,28 @@
+{
+  "schema": "ewp-repair-uninstall-kit-verification-v1",
+  "sourceCommit": "2406bc9e392538507625de3057c31bd8117580dc",
+  "scope": [
+    "repair",
+    "uninstall"
+  ],
+  "versionTransitionTests": "OWNER_DEFERRED_TO_FIRST_PUBLIC_RELEASE_BASELINE",
+  "applicationChanged": false,
+  "referenceReadDefinitionCount": 17,
+  "scriptSyntaxAndReadOnlyAst": "PASS",
+  "selfTest": "PASS",
+  "entryFixture": {
+    "actualEntryStages": 4,
+    "privateSessionReloads": 3,
+    "cumulativeSnapshots": 5,
+    "failedAttemptPreserved": true,
+    "singleMemberZip": true,
+    "privateExclusion": true,
+    "osBoundariesMocked": true,
+    "systemPolicyChanged": false
+  },
+  "windowsExecution": "PENDING",
+  "rawOrUserContentIncluded": false,
+  "newFormalReport": "DEFERRED_UNTIL_OWNER_RESULTS",
+  "latestFormalReport": "ENv18/a9279a5",
+  "f11": "OPEN"
+}

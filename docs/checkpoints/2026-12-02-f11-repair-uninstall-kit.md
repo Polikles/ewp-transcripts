@@ -96,3 +96,19 @@ PASS enter the next comparison. F01–F11/145 dated advisory rows/prior reports 
 EN/risk acceptance before PL/privacy, then attestations/release. F11 OPEN; no push/Actions/paid
 call/default-on adoption. Reviewed methods/evidence retained privately; disposable tooling removed
 once packet verification completes. Checked public PS/SDK build archives may remain cached.
+
+## Delivery verified
+
+Source2406bc9e392538507625de3057c31bd8117580dc. Workspace
+`deliveries/ewp-f11-repair-uninstall-v1/EwP-F11-repair-uninstall-v1.zip`,36371B,
+SHA256810170d6852b75ce1009b0dc32da6c795dfc6ecde094b0f7283fabe262365478.
+[Evidence](2026-12-02-f11-repair-uninstall-evidence.json),
+[delivery receipt](2026-12-02-f11-repair-uninstall-delivery.json).
+7 exact members/source identities/CRC/manifest hashes PASS; extracted portable SelfTest PASS
+also in Europe/Warsaw. Actual entry fixture repeated after publication-path/failed-history
+checks and timezone adjustment PASS. Added deterministic failure categories/guarded export
+errors; no raw exception text. No Windows execution claimed. No new installer.
+Owner follows CZYTAJ in the packet, same-account role split, stops on FAIL, preserves models/key/
+work, and sends ONLY last cumulative ZIP+2maintenance reports+observations. App/installer launched
+normally from Explorer. Uninstall leaves program removed; optional reinstall only AFTER the final
+absence check, not required as part of this series. EN report/rest explicitly follow results.

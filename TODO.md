@@ -1,26 +1,30 @@
-# Current — owner0.26.9 visual steps1–4 PASS; maintenance preparation next,2026-12-02
+# Current — owner scope ONLY repair/uninstall; metadata kit v1 READY,2026-12-02
 
-Owner explicitly reports ALL four delivered visual steps PASS: update/launch, applying progress
-and restart, concise partial/full/checking status, live disable and restored GUI interaction.
-Checkpoint docs/checkpoints/2026-12-02-f11-filter-ui-pass.md + content-free evidence. Incoming
-windows-0.26.9 setup13521B/SHA25672df8b0e64d9f8849362f2241bf2ed891d36549426e18952bde1e89f18cfa8cc
-matches version/models-preserved/diagnostics markers. No new ASR/network/cancel/failure/forced-
-close/all-theme assertion or instrumented WPF SelfTest execution inferred. Prior passes retained.
-Product c0ea13f/0.26.9/packet c08e548b… unchanged, no code/new installer/test-suite repeat here.
-NEXT ASSISTANT: prepare ONE bounded maintenance instruction+metadata kit: repair/upgrade with
-filter ON, available supported rollback (0.26.8→existing0.26.9 update avoids artificial build),
-legacy rollback cleanup ONLY if verified material exists, confirmed uninstall exact-own-rule/
-tag absence before files while preserving selected work/models. Capture private owned identity
-BEFORE cleanup; privileged CiTool read separate from ordinary checks, metadata export only.
-No automatic/user-system mutation, policy-prefix deletion, audit/trace/cloud/model operation.
-Missing rollback candidate recorded NOT PERFORMED; don't invent previous runtime or force
-reinstall/download. This kit is NEXT PREPARATION, not ready or already run; owner has no new
-commands to execute now. Do not repeat basic toggle/GUI/ASR/models/SetupOnly/outputs/offline/probe.
-ENv18/a9279a5 latest IMMUTABLE formal snapshot; current manual PASS goes in next consolidated
-EN revision after maintenance, no full report clone for this short acknowledgment. F11 OPEN;
-no network-enforcement/risk/final-policy approval. EN acceptance then PL/privacy, then attestations/
-release. No push/Actions/paid call/default-on adoption. Prior reports/145 rows/packets frozen.
-Earlier NEXT blocks below are historical. See checkpoint for scope/unknowns and resume sequence.
+Owner removes current update/pre-public rollback trials. FIRST PUBLIC RELEASE is future
+rollback reference; do not revive0.26.8/legacy-version proposal or remove existing code guards.
+Application0.26.9/c0ea13f and installers unchanged; no new EXE/report now. Source kit2406bc9e392538507625de3057c31bd8117580dc.
+Checkpoint docs/checkpoints/2026-12-02-f11-repair-uninstall-kit.md + evidence/delivery receipt.
+Workspace deliveries/ewp-f11-repair-uninstall-v1/EwP-F11-repair-uninstall-v1.zip,
+36371B SHA256810170d6852b75ce1009b0dc32da6c795dfc6ecde094b0f7283fabe262365478.
+7 exact source/README/LICENSE/manifest members,CRC/Git/hash/extracted SelfTest PASS.17 selected
+read-only reference definitions; fixed System32 CiTool -lp/-json, no app/installer/policy mutation,
+network capture or key/media/model-content access. User performs actual maintenance manually.
+Four collector stages: Start ORDINARY same account; BeforeRepair/AfterRepair/AfterUninstall ADMIN
+same account, SID+private anchor+phase bound. Preserve models/key/work by uninstaller selection.
+AfterRepair proves fresh same-version runtime publication, updates current native path; final
+collector BEFORE any reinstall checks exact-owned rule/tag/control/app absence and metadata
+preservation. Private file paths/IDs/SID stay local; ONLY cumulative last ZIP + repair/removal
+reports and brief observations to incoming/f11-repair-uninstall-v1. Other-policy absence requires
+review, not automatic attribution. Empty protected directory/zero-byte lock allowed.
+Portable SelfTest + actual entry fixture4stages/3reloads/5snapshots incl failed-attempt preservation,
+UTC/Warsaw/privacy/atomic IO/AST PASS. Gate1348/20skips/2warnings, integration19/4deselected after
+approved socket retries. Actual Windows5.1/ACL/CiTool/maintenance PENDING. No repeat ASR/GUI/
+SetupOnly/outputs/offline/probe/update/rollback campaign; no automatic uninstall or model download.
+Owner0.26.9 visual steps1–4 PASS retained. ENv18/a9279a5 latest immutable formal snapshot; next
+consolidated EN/report work AFTER returned additional results per owner. All F01–F11/145 rows/
+old packages preserved. F11 OPEN, no risk/final EN/policy/default-on acceptance. Then EN approval,
+PL/privacy, attestations/release. No push/Actions/paid call. Reviewed methods/evidence private;
+disposable tooling removed, checked public PS/SDK archives retained. Older NEXT blocks historical.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 

@@ -1,0 +1,51 @@
+{
+  "schema": "ewp-repair-uninstall-kit-delivery-v1",
+  "sourceCommit": "2406bc9e392538507625de3057c31bd8117580dc",
+  "appCandidate": "0.26.9",
+  "appSource": "c0ea13f937b8464be0f18570b9966bb716088676",
+  "referenceNormalizedSha256": "7c845f2ca73fd3c1a6941df1c58c425975d56f3fc0c3048b6aadb22a9c91773e",
+  "packet": {
+    "name": "EwP-F11-repair-uninstall-v1.zip",
+    "bytes": 36371,
+    "sha256": "810170d6852b75ce1009b0dc32da6c795dfc6ecde094b0f7283fabe262365478",
+    "members": 7,
+    "crc": true
+  },
+  "memberHashes": {
+    "SHA256SUMS.txt": "0d1ec3425c1d2b4aa9ca485c42aba9813336948fb3276df9e635eec437c82397",
+    "LICENSE": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+    "Reference-NativeFilter-0.26.9.ps1": "7c845f2ca73fd3c1a6941df1c58c425975d56f3fc0c3048b6aadb22a9c91773e",
+    "CZYTAJ.txt": "95822fa8b0c4c0433b898129e75a788a0c4aeeb184597c9642346ee823d7c5ed",
+    "Test-EwPFilterMaintenance.Tests.ps1": "dc26bad9ec6fc67c1708eea73b8e5868642ff54e043363f3c8659c96c7f1d010",
+    "F11.Maintenance.Common.ps1": "c99431d7a0cff8aaa50bbeace0e838299eb02f28491f92e22aca1d14579cdb0a",
+    "Test-EwPFilterMaintenance.ps1": "867a6beadc1343a014917c9f1175e08090ad11ac2d418d2ac97385e976c55d4e"
+  },
+  "sourceIdentityAndManifest": "PASS",
+  "applicationOrInstallerRebuilt": false,
+  "probeRunsMaintenance": false,
+  "probeChangesSystemPolicy": false,
+  "newTrace": false,
+  "paidCall": false,
+  "windowsExecution": "PENDING",
+  "rollbackOrUpdateTestInScope": false,
+  "verification": {
+    "sourceSelfTest": "PASS",
+    "extractedSelfTest": "PASS",
+    "utcAndEuropeWarsawPortableChecks": "PASS",
+    "actualEntryFixtureStages": 4,
+    "privateSessionReloads": 3,
+    "cumulativeSnapshotsWithFailedAttempt": 5,
+    "failedAttemptPreservesPhase": true,
+    "astReadDefinitions": 17,
+    "astOsMutationEntryPoints": 0,
+    "gatePassed": 1348,
+    "skipped": 20,
+    "warnings": 2,
+    "mypyFiles": 127,
+    "formattedFiles": 324,
+    "integrationPassed": 19,
+    "integrationDeselected": 4,
+    "initialSandboxSocketFailures": "approved retries PASS",
+    "actualWindowsPowerShell51AclCiTool": "PENDING"
+  }
+}
