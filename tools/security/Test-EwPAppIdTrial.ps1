@@ -1,4 +1,14 @@
 function Invoke-EwPAppIdTrialPureTests([string]$Kit) {
+    $root=Join-Path ([IO.Path]::GetTempPath()) 'ewp-managed-host-fixture';$paths=Get-TagManagedHostPaths $root 'versions/0.0.0-test'
+    if ($paths.desktop -ne (Join-Path $root 'EwP.Transcripts.exe') -or $paths.desktop -eq $paths.release) {throw 'Desktop and retained release host confused'}
+    $birth=[datetime]::SpecifyKind([datetime]'2026-01-01T10:00:00',[DateTimeKind]::Utc);$after=$birth.AddSeconds(-1)
+    $desktop=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.desktop;CreationDate=$birth}
+    $release=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.release;CreationDate=$birth}
+    $stale=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.desktop;CreationDate=$birth.AddMinutes(-1)}
+    $selected=@(Select-TagHostCandidates @($desktop,$release,$stale) $paths.desktop $after)
+    if ($selected.Count -ne 1 -or $selected[0] -ne $desktop) {throw 'Wrong executable or stale host selected'}
+    if (@(Select-TagHostCandidates @($release) $paths.desktop $after).Count) {throw 'Retained payload accepted as desktop process'}
+    if (@(Select-TagHostCandidates @($desktop,$desktop) $paths.desktop $after).Count -ne 2) {throw 'Ambiguous hosts hidden'}
     $rows=@(@{role='target-browser';status='READ';present=$true;valueMatches=$true;disabled=$false},@{role='control-browser';status='READ';present=$false;valueMatches=$false;disabled=$false})
     if ((Get-TagTrialResult $rows) -ne 'TAGS_SCOPED_IN_MEASURED_PROCESSES') {throw 'Positive marker classification'}
     $rows[1].present=$true;if ((Get-TagTrialResult $rows) -ne 'SCOPE_REJECTED_CONTROL_TAGGED') {throw 'Control tag ignored'};$rows[1].present=$false

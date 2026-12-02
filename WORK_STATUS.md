@@ -1,3 +1,21 @@
+# Current — AppId v2 lifecycle passed; v3 desktop target fix, 2026-12-02
+
+Owner v2 Windows schema/SelfTest PASS; live compilation, CiTool update/list and guarded own-policy
+removal with absence confirmation PASS. Failed wait-target before marker/control measurement.
+Diagnostic expected versioned control EXE, desktop runs ROOT EXE; confirmed source mismatch.
+Active checkpoint docs/checkpoints/2026-12-02-f11-appid-tags-target-fix.md + paired evidence.
+V3 fixes exact desktop path (not name-only), tests synthetic selection + actual installer native
+launch contract, adds bounded discovery booleans/timing/fixed failure codes. No policy/default/
+network/app/model/runtime change. Actual v3 discovery/tags/inheritance/control PENDING; F11 OPEN.
+Owner v3 SelfTest then short trial; ordinary desktop EwP ONLY when prompted, same-account helper
+UAC. ONLY metadataZIP to incoming/f11-appid-tags-v3, keep kit/run until cleanup confirmed.
+No repeat readiness/model/reinstall/offline tests. No forced-exit/watchdog/reboot cleanup proof.
+AppId-first/runtime fallback + mandatory component review/cost policy unchanged. ENv12/145rows/
+prior deliveries immutable; carry failed trials/fixes into next formal comparison. NO PUSH/Actions/
+paid calls/PL/policy/attestations; no acceptance or network-isolation claim.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 AppId tag-trial v2 delivery READY2026-12-02. Sourcebc1afa73c67b765880241c950aade29c62262f6a,
 ZIP355184B SHA25691d13b7cb46aea6f65d70bb06e64d6cabae1c2f562ad2dfdaa3d41355d02640f.
 13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw + six fail-closed

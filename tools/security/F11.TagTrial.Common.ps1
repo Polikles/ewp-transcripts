@@ -57,6 +57,15 @@ function Get-TagTrialGuid([string]$Directory) {
     if ([IO.Path]::GetDirectoryName($full) -ine $parent -or [IO.Path]::GetFileName($full) -notmatch '^F11-AppIdTrial-\d{8}-\d{6}-\d{3}-([0-9a-f]{32})$') {throw 'Invalid trial scope'}
     return [guid]::ParseExact($Matches[1],'N')
 }
+function Get-TagManagedHostPaths([string]$Root,[string]$Active) {
+    if ($Active -notmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'Unsafe active version'}
+    # installer.manager.native_executable and desktop shortcut use the ROOT copy.
+    # The versioned control copy is retained payload, not the desktop process path.
+    return @{desktop=(Join-Path $Root 'EwP.Transcripts.exe');release=(Join-Path (Join-Path $Root $Active) 'control/EwP.Transcripts.exe')}
+}
+function Select-TagHostCandidates($Processes,[string]$ExpectedExe,[datetime]$AfterUtc) {
+    return @($Processes | Where-Object {$_.Name -ieq 'EwP.Transcripts.exe' -and $_.ExecutablePath -ieq $ExpectedExe -and $_.CreationDate.ToUniversalTime() -ge $AfterUtc})
+}
 function Read-TagPolicy([string]$Path,[guid]$Id,[string]$Key) {
     Assert-ProbePlainPath $Path
     if ((Get-Item -LiteralPath $Path).Length -gt 64KB) {throw 'Policy size limit'}

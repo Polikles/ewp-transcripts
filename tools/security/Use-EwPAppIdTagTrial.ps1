@@ -17,7 +17,7 @@ try {
     $report=@{schema='ewp-tag-trial-result-v1';status='INCOMPLETE';policyId=$id.ToString('B');networkRulesChanged=$false;networkIsolationQualified=$false;roles=@();otherTokenValuesExported=$false;childDepth=1;capture='single live marker snapshot, main browsers and direct WebView children';activationAttempted=$false;policyCompilationCompleted=$false;policySchemaValidated=$false}
     function Assert-TagParent {
         $current=Get-CimInstance Win32_Process -Filter ('ProcessId = '+[int]$run.parentPid)
-        if (!$current -or $current.CreationDate.ToUniversalTime().ToString('o') -ne $run.parentBirthUtc) {throw 'Launcher exited/reused'}
+        if (!$current -or $current.CreationDate.ToUniversalTime().ToString('o') -ne $run.parentBirthUtc) {$report.failureCode='LAUNCHER_INSTANCE_CHANGED';throw 'Launcher exited/reused'}
     }
     $phase='load-inspector';Add-Type -TypeDefinition $source['EwP.AppIdToken.cs'] -Language CSharp
     if ([EwP.AppId.MarkerReader]::IsElevated([int]$run.parentPid)) {throw 'Launcher must remain ordinary-user'}
@@ -61,19 +61,23 @@ try {
     $report.policyAcceptedByTool=$true
     Write-ProbeJson (Join-Path $RunDirectory 'policy-ready.json') @{ready=$true}
     $phase='wait-target';$clock=[Diagnostics.Stopwatch]::StartNew();$hostProcess=$null;$browser=$null
+    $report.targetDiscovery=@{expectedDesktopHostSeen=$false;multipleExpectedHostsSeen=$false;directBrowserSeen=$false}
     while ($clock.Elapsed.TotalSeconds -lt 100) {
         Assert-TagParent
-        $hosts=@(Get-CimInstance Win32_Process -Filter "Name = 'EwP.Transcripts.exe'" | Where-Object {$_.ExecutablePath -ieq $run.hostExe -and $_.CreationDate.ToUniversalTime() -ge $activated})
-        if ($hosts.Count -gt 1) {Start-Sleep -Milliseconds 250;continue}
+        $hosts=@(Select-TagHostCandidates (Get-CimInstance Win32_Process -Filter "Name = 'EwP.Transcripts.exe'") $run.hostExe $activated)
+        if ($hosts.Count) {$report.targetDiscovery.expectedDesktopHostSeen=$true}
+        if ($hosts.Count -gt 1) {$report.targetDiscovery.multipleExpectedHostsSeen=$true;Start-Sleep -Milliseconds 250;continue}
         if ($hosts.Count -eq 1) {
             $hostProcess=$hosts[0]
             $browsers=@(Get-CimInstance Win32_Process -Filter ('ParentProcessId = '+$hostProcess.ProcessId) | Where-Object {$_.Name -ieq 'msedgewebview2.exe'})
-            if ($browsers.Count -eq 1) {$browser=$browsers[0];break}
+            if ($browsers.Count -eq 1) {$browser=$browsers[0];$report.targetDiscovery.directBrowserSeen=$true;break}
             # Wait out a temporary bootstrap process; never choose the first of several.
         }
         Start-Sleep -Milliseconds 250
     }
-    if (!$browser) {throw 'No fresh ordinary EwP browser; close normally and retain results'}
+    $report.targetWaitSeconds=[math]::Round($clock.Elapsed.TotalSeconds,2)
+    if (!$browser) {$report.failureCode='TARGET_BROWSER_NOT_DISCOVERED';throw 'No fresh ordinary EwP browser; close normally and retain results'}
+    $phase='validate-target-instance'
     if ((Invoke-CimMethod -InputObject $hostProcess -MethodName GetOwnerSid).Sid -ne $identity.sid.Value) {throw 'Target user mismatch'}
     if ([EwP.AppId.MarkerReader]::IsElevated([int]$hostProcess.ProcessId)) {throw 'Target app must remain ordinary-user'}
     $phase='wait-control';Write-ProbeJson (Join-Path $RunDirectory 'start-control.json') @{ready=$true}

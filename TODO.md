@@ -35,8 +35,13 @@ feature priority or an instruction to start every optional item in numeric order
       [Failure review and v2 fix](docs/checkpoints/2026-12-02-f11-appid-tags-compiler-fix.md).
 - [x] Restore neutral required Name; add missing-field regression, full installed-schema check
       before compile/activation and explicit NOT_ACTIVATED versus owned-policy cleanup reporting.
-- [ ] Owner runs NEW v2 SelfTest (includes installed Windows XSD) then short tag trial. Start
-      EwP only when prompted; ONLY metadata ZIP to incoming/f11-appid-tags-v2. No network block.
+- [x] Owner v2 returned: Windows XSD/SelfTest and native compilation PASS; CiTool update/list
+      and guarded removal/absence confirmation PASS. No target/control marker observation.
+- [x] Correct diagnostic target: desktop starts root EXE, not versioned control payload.
+      Synthetic selection + actual installer contract checks and minimized discovery diagnostics.
+      [v2 review/v3 fix](docs/checkpoints/2026-12-02-f11-appid-tags-target-fix.md).
+- [ ] Owner NEW v3 SelfTest then short existing-install trial, EwP only when prompted;
+      ONLY metadata ZIP to incoming/f11-appid-tags-v3. No network block.
 - [ ] Review actual exclusive tags/direct-child coverage/control and cleanup before preparing
       any bounded network-denial pilot; positive marker snapshot alone is not isolation PASS.
 - [ ] If AppId/filtering fails, prepare bounded dedicated-runtime fallback and document actual

@@ -58,6 +58,12 @@ with bounded phase/type/code metadata for review. Do not manually deploy the gen
 
 ## Stage B — tag-only trial after returned draft review
 
+**Latest v2 return:** Windows schema, native compilation, update/list acceptance and guarded
+removal with absence confirmation PASS. Marker measurement not reached: diagnostic expected
+versioned payload EXE, whereas desktop launcher uses root EXE. v3 fixes exact target without
+broadening scope, adds installer-contract regression and small discovery status. [Review/v3](../checkpoints/2026-12-02-f11-appid-tags-target-fix.md).
+Correct target discovery/tags/control remain pending; policy listing alone is not tagging proof.
+
 **Latest2026-12-02:** owner v1 SelfTest passed, native compilation failed before activation.
 Template sanitization removed required Signer.Name; no tagging effectiveness result. v2 restores
 neutral label, tests that regression and validates the whole XML against the installed Windows

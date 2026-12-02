@@ -52,8 +52,12 @@ try {
         if ($name -eq 'installation.json') {$active=[string]$value.active}
     }
     if ($active -notmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'Unsafe active version'}
-    $hostExe=Join-Path (Join-Path $root $active) 'control\EwP.Transcripts.exe';Assert-ProbePlainPath $hostExe
-    if ([Diagnostics.FileVersionInfo]::GetVersionInfo($hostExe).OriginalFilename -cne 'EwP.Transcripts.dll') {throw 'Unexpected host original filename'}
+    $paths=Get-TagManagedHostPaths $root $active
+    foreach ($candidate in @($paths.desktop,$paths.release)) {
+        Assert-ProbePlainPath $candidate
+        if ([Diagnostics.FileVersionInfo]::GetVersionInfo($candidate).OriginalFilename -cne 'EwP.Transcripts.dll') {throw 'Unexpected host original filename'}
+    }
+    $hostExe=$paths.desktop
     if (@(Get-CimInstance Win32_Process -Filter "Name = 'EwP.Transcripts.exe'").Count) {throw 'Close EwP normally before the trial; no process was stopped'}
     $parent=Join-Path $env:LOCALAPPDATA 'EwPTranscriptsState'
     if ($parent.StartsWith('\\') -or [IO.DriveInfo]::new([IO.Path]::GetPathRoot($parent)).DriveType -ne [IO.DriveType]::Fixed) {throw 'Local fixed-disk output required'}

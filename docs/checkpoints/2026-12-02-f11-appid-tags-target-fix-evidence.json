@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "stage": "v2 return reviewed; v3 exact desktop-target correction",
+  "input_zip": {
+    "bytes": 730,
+    "sha256": "753b19a92be22002525e3738c0c83cb2fa08d40d4ee668dfdab4f4113229a6e8",
+    "crc_exact_members": "PASS",
+    "members": [
+      "trial-result.json",
+      "cleanup.json"
+    ]
+  },
+  "private_xml": {
+    "bytes": 1650,
+    "sha256": "bb98eecfbbabfd2966760edc00cedcbe2126bf496f6393f1652f44e5a45a30ef",
+    "normalized_template_match_except_own_identity": true,
+    "raw_private_values_exported": false
+  },
+  "windows_v2": {
+    "owner_installed_schema_selftest": "PASS",
+    "schema_validated": true,
+    "schema_issues": [],
+    "compilation_completed": true,
+    "activation_attempted": true,
+    "policy_accepted_by_tool_and_listed": true,
+    "effective_tagging_from_listing": "NOT PROVEN",
+    "failure_phase": "wait-target",
+    "exception": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087,
+    "roles": [],
+    "cleanup_mode": "OWNED_POLICY_REMOVAL",
+    "cleanup_confirmed": true,
+    "own_policy_still_listed": false,
+    "no_reboot_requested": true,
+    "network_rules_changed": false,
+    "watchdog_failure_reboot_cleanup": "NOT QUALIFIED"
+  },
+  "confirmed_source_blocker": {
+    "diagnostic_v2": "versioned control payload EXE",
+    "actual_desktop_manager_launcher": "root EXE",
+    "why": "exact path matcher cannot accept normal desktop launch",
+    "actual_launch_timing_or_exclusive_exception_cause_from_zip": "UNKNOWN"
+  },
+  "v3_changes": [
+    "exact root desktop host; retained copy separate",
+    "synthetic root/retained/stale/ambiguous selection tests",
+    "cross-layer actual installer native_executable contract and launcher AST",
+    "three discovery booleans, elapsed seconds, fixed failure codes, target validation phase"
+  ],
+  "local_validation": {
+    "portable_selftest": "PASS",
+    "eight_asts_csharp5_schema_watchdog_tests": "PASS",
+    "actual_installer_contract": "PASS",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "existing_warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "extracted_delivery": "PENDING"
+  },
+  "windows_v3_tags_control_network": "PENDING / NOT QUALIFIED",
+  "formal_EN": "v12/51f8a21 unchanged",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false
+}

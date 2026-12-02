@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix optional AppId trial target discovery to match the actual desktop launcher's root EXE,
+  retaining exact path/instance/user checks. Add installer-contract regression and minimized
+  discovery diagnostics. Returned v2 qualifies compilation/update/removal, not effective tagging.
+
 - Fix the optional AppId tag-trial template's missing required Signer.Name. Validate against
   the installed Windows schema before compilation/activation, add the missing-field regression
   and distinguish not-activated cleanup from observed policy removal. No production app changes.
