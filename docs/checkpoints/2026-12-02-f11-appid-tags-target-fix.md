@@ -68,3 +68,10 @@ component/advisory/compatibility review and explicit maintenance cost remain, in
 runtime if later adopted. AppId-first/runtime fallback order unchanged. No F11 risk acceptance,
 PL/policy/attestations, push, Actions or paid calls. ENv12 and145 frozen advisory rows unchanged.
 Carry v1/v2 limited outcomes, fixes and later observations into the next formal EN comparison.
+
+Final v3 delivery:356284 bytes,13 exact members, sourcea6b4348b72014174d055fa72cbf14a380b504025.
+[Receipt](2026-12-02-f11-appid-tags-v3-delivery.json) records digest/member hashes. Extracted
+SelfTest passes UTC/Warsaw; tamper/missing/duplicate/link/oversize/unsupported-OS rejection passes.
+Windows v3 target/marker/control validation pending. Keep verified public PowerShell7.6.10
+archive in /tmp/ewp-security-tooling-cache for this feedback loop to avoid repeated73MB downloads;
+extracted temporary tooling is removed. Development cache only, not a shipped dependency/runtime.

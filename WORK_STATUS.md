@@ -1,3 +1,16 @@
+AppId tag-trial v3 delivery READY2026-12-02. Sourcea6b4348b72014174d055fa72cbf14a380b504025,
+ZIP356284B SHA256c54b8bf928282260bc8079b287d86c5a242b7b9856488873e88b1cb1f29dc987.
+13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw + six fail-closed
+cases PASS. Full gate1344PASS/20skips/2warnings; actual installer launch contract PASS.
+Receipt docs/checkpoints/2026-12-02-f11-appid-tags-v3-delivery.json. v2 compile/update/list/
+normal guarded removal PASS; no actual tags measured. V3 exact desktop ROOT path fixes
+retained-payload mismatch, adds minimized discovery booleans/timing. Owner new v3 SelfTest
+then short existing-install trial, ordinary desktop EwP ONLY when prompted, same-account
+helper UAC. ONLY metadataZIP to incoming/f11-appid-tags-v3. Keep kit/run until cleanup confirmed.
+No network block/isolation proof or production app/model change; F11 OPEN. Prior reports/
+deliveries immutable. NO PUSH/Actions/paid calls. Verified public PS7.6.10 archive cached in
+/tmp/ewp-security-tooling-cache; recheck digest before reuse, no shipped runtime change.
+
 # Current — AppId v2 lifecycle passed; v3 desktop target fix, 2026-12-02
 
 Owner v2 Windows schema/SelfTest PASS; live compilation, CiTool update/list and guarded own-policy
