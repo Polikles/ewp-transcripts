@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix the optional F11 filter diagnostic's pre-rule journal update: pass a true null backup
+  path to File.Replace, retain atomic replacement and clean only uncommitted temp files.
+  Add actual create/repeated-update/failed-commit tests to SelfTest; prior lifecycle mocks
+  missed this IO failure. Apply the same fix to the legacy probe writer in source; immutable
+  delivered probes/control remain unchanged. No production application or filter scope change.
+
 - Add a standalone F11 main-browser filter diagnostic after measured partial AppId coverage:
   explicit optional temporary owned firewall rule, native-loopback exclusion, disabled-first
   scope verification, guarded rule-before-policy recovery, bounded metadata-only observation.

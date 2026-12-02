@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-02",
+  "input": {
+    "bytes": 777,
+    "sha256": "f5e92c7629a6b607027d791c6323016207871482d61fdf09054ee7a725c338da",
+    "crc_exact_two_json": "PASS"
+  },
+  "owner_selftest": {
+    "synthetic": "PASS",
+    "installed_windows_schema": "PASS"
+  },
+  "actual_v1": {
+    "phase": "activate-owned-main-filter",
+    "error_type": "System.Management.Automation.MethodInvocationException",
+    "hresult": -2146233087,
+    "script": {
+      "file": "F11.TagTrial.Common.ps1",
+      "line": 33
+    },
+    "policy_schema_compilation_update": "PASS",
+    "policy_removed": true,
+    "firewall_journal_committed": false,
+    "pending_temp_has_intent": true,
+    "first_and_pending_journal_match_except_new_firewall_flags": true,
+    "cip_hash_matches_ledger": true,
+    "rule_creation_not_reached": "source order plus failed ledger update; no independent OS rule inventory",
+    "app_launch_requested": false,
+    "process_marker_or_http_observation": false
+  },
+  "root_cause": {
+    "literal_null_binds_empty_string": true,
+    "original_writer_exception_reproduced": true,
+    "new_real_IO_test_rejects_immutable_v1_writer": true,
+    "fixed_writer_uses": "System.Management.Automation.Language.NullString.Value",
+    "replacement": "same-file-system atomic File.Replace; no delete-before-move or direct truncate fallback",
+    "temporary_cleanup": "only own uncommitted sibling on failed write"
+  },
+  "windows_v2": "PENDING",
+  "network_isolation": "NOT QUALIFIED",
+  "formal_report": "ENv13/a60eb1a remains DRAFT; preserve this failure/fix for next comparison",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false,
+  "local_checks": {
+    "real_original_writer_regression": "PASS: matching MethodInvocationException/HResult and ArgumentException inner; committed stage1 preserved",
+    "new_selftest_rejects_immutable_v1": "PASS",
+    "new_and_legacy_source_actual_create_update_failure_cleanup": "PASS",
+    "new_windows_only_locked_target_test": "PENDING Windows execution",
+    "ast_and_csharp5_marker_native_mocks": "PASS",
+    "prior_bad_xml_null_poll_and_manager_launch_regressions": "PASS",
+    "full_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "integration": {
+      "passed": 19,
+      "deselected": 4
+    }
+  }
+}

@@ -29,8 +29,15 @@ function Assert-ProbePrivateDirectory([string]$Path,$Sid) {
 }
 function Write-ProbeJson([string]$Path,$Value) {
     $temp=$Path+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
-    [IO.File]::WriteAllText($temp,($Value | ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
-    if (Test-Path -LiteralPath $Path) {[IO.File]::Replace($temp,$Path,$null)} else {[IO.File]::Move($temp,$Path)}
+    try {
+        [IO.File]::WriteAllText($temp,($Value | ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
+        # PowerShell binds literal $null to String.Empty for this .NET string argument.
+        # File.Replace needs a true null backup path; NullString also supports Windows PS5.1.
+        if (Test-Path -LiteralPath $Path) {[IO.File]::Replace($temp,$Path,[System.Management.Automation.Language.NullString]::Value)} else {[IO.File]::Move($temp,$Path)}
+    } finally {
+        # On failure preserve the original journal and delete only our uncommitted temp file.
+        if ([IO.File]::Exists($temp)) {[IO.File]::Delete($temp)}
+    }
 }
 function Read-ProbeJson([string]$Path) {
     if (!(Test-Path -LiteralPath $Path)) {return $null}

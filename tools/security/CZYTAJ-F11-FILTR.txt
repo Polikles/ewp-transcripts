@@ -1,4 +1,8 @@
-EwP F11 — wąski filtr procesu głównego v1 — 2026-12-02
+EwP F11 — wąski filtr procesu głównego v2 — 2026-12-02
+
+Wersja v2 naprawia zapis dziennika przed utworzeniem reguły. SelfTest wykonuje
+teraz prawdziwe utworzenie i kilkukrotną podmianę pliku oraz test sprzątania
+po nieudanym zapisie. Zakres filtra i wymagania bezpieczeństwa pozostają te same.
 
 Cel: sprawdzić ograniczenie wcześniej wykrytych żądań profilu/zdjęcia Microsoft
 z głównego procesu WebView2 EwP. Pomocnicze procesy WebView2 NIE są objęte tym
@@ -38,7 +42,7 @@ W zwykłym (NIE administrator) terminalu w NOWYM rozpakowanym folderze:
    Jeśli odtwarzacza nie ma, pomiń tę część i zgłoś, że nie była sprawdzana.
    Nie zamykaj EwP przed wynikiem pomiaru.
 
-4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v1
+4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v2
    na VM. Napisz także, czy GUI i odtwarzacz działały. Jeśli coś się zepsuło,
    opisz objaw. MAIN_FILTER_OBSERVED_REVIEW_REQUIRED jest prawidłowym zakończeniem
    pomiaru, a nie deklaracją skuteczności filtra. Wyniki musi przejrzeć agent.

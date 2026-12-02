@@ -1,4 +1,30 @@
 function Invoke-EwPAppIdTrialPureTests([string]$Kit) {
+    # Actual IO, not the lifecycle mock: a journal is created, then updated before any rule.
+    $writeScratch=Join-Path ([IO.Path]::GetTempPath()) ('ewp-journal-selftest-'+[guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $writeScratch | Out-Null
+    try {
+        $journalPath=Join-Path $writeScratch 'journal.json'
+        foreach ($stage in @(1,2,3)) {
+            Write-ProbeJson $journalPath @{stage=$stage;firewallIntent=($stage -gt 1)}
+            $saved=Read-ProbeJson $journalPath
+            if (!$saved -or $saved.stage -ne $stage -or $saved.firewallIntent -ne ($stage -gt 1)) {throw 'Actual journal update failed'}
+            if (@(Get-ChildItem -LiteralPath $writeScratch -Filter '*.tmp').Count) {throw 'Committed journal left temporary file'}
+        }
+        # A destination directory forces a real failed commit on both Windows and Linux.
+        # It must remain untouched, and the uncommitted sibling temp must be removed.
+        $blockedPath=Join-Path $writeScratch 'blocked.json';New-Item -ItemType Directory -Path $blockedPath | Out-Null
+        $failed=$false;try {Write-ProbeJson $blockedPath @{stage=4}} catch {$failed=$true}
+        if (!$failed -or !(Test-Path -LiteralPath $blockedPath -PathType Container) -or @((Get-ChildItem -LiteralPath $writeScratch -Filter '*.tmp')).Count) {throw 'Failed write cleanup changed destination or left temporary data'}
+        if ((Read-ProbeJson $journalPath).stage -ne 3) {throw 'Failed write changed committed journal'}
+        if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
+            $locked=[IO.File]::Open($journalPath,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            $failed=$false
+            try {try {Write-ProbeJson $journalPath @{stage=4}} catch {$failed=$true}} finally {$locked.Dispose()}
+            if (!$failed -or (Read-ProbeJson $journalPath).stage -ne 3 -or @(Get-ChildItem -LiteralPath $writeScratch -Filter '*.tmp').Count) {throw 'Locked destination not preserved or temporary data left'}
+            Write-Host 'Windows locked-journal preservation: PASS. Synthetic temporary file only.'
+        }
+    } finally {Remove-Item -LiteralPath $writeScratch -Recurse -Force}
+    Write-Host 'Journal file self-test: PASS. Actual create, repeated atomic update and failed-commit cleanup; no system policy or rule changes.'
     $root=Join-Path ([IO.Path]::GetTempPath()) 'ewp-managed-host-fixture';$paths=Get-TagManagedHostPaths $root 'versions/0.0.0-test'
     if ($paths.desktop -ne (Join-Path $root 'EwP.Transcripts.exe') -or $paths.desktop -eq $paths.release) {throw 'Desktop and retained release host confused'}
     $birth=[datetime]::SpecifyKind([datetime]'2026-01-01T10:00:00',[DateTimeKind]::Utc);$after=$birth.AddSeconds(-1)

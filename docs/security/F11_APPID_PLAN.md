@@ -1,3 +1,12 @@
+# Current diagnostic correction — 2026-12-02
+
+Main-filter v1 owner SelfTest/schema pass; live trial fails BEFORE rule creation on ledger
+File.Replace null-string binding. Own policy removed; no request to launch EwP or effective
+network measurement. [Evidence, reproduced cause and corrected v2](../checkpoints/2026-12-02-f11-main-filter-writer-fix.md).
+V2 adds actual repeated journal IO/failed-commit tests; scope stays main-only, children untagged.
+Windows enforcement/GUI compatibility pending; no risk acceptance or return to broad filtering.
+ENv13 remains latest DRAFT. Historical whole-group criterion below is still unfulfilled.
+
 # Active result and owner-selected narrower scope — 2026-12-02
 
 Actual v4 measurement: main1 tagged, direct children5 untagged, control6 untagged; all12 reads

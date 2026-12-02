@@ -1,3 +1,26 @@
+# Current — main-filter v1 ledger IO failure; corrected v2 candidate, 2026-12-02
+
+Owner SelfTest/installed Windows schema PASS. Live v1 stops at atomic journal overwrite,
+F11.TagTrial.Common.ps1 line33/MethodInvocationException -2146233087. Private committed vs
+pending journal confirms failure BEFORE New-NetFirewallRule; no app launch/marker/HTTP capture.
+Own tag-policy normal removal confirmed. No independent rule inventory or filter cleanup proof.
+Checkpoint docs/checkpoints/2026-12-02-f11-main-filter-writer-fix.md + paired evidence.
+Cause reproduced: PowerShell $null becomes empty backup path for File.Replace. Use documented
+PS5.1 NullString.Value, keep atomic update, delete only own uncommitted temporary on failure.
+New SelfTest ACTUALLY creates/replaces journal repeatedly and tests failed commits; Windows-only
+lock preservation branch. It rejects immutable v1 writer, passes both corrected source writers.
+Old lifecycle mocks missed real IO; preserve gap/fix in next formal EN comparison. Legacy probe
+source duplicate fixed, old delivered Control.zip/probes immutable. No app/runtime/model/default
+change or filter-scope widening. Same-day component review/maintenance policy remains binding.
+Next NEW v2 SelfTest then existing-install -MainFilter trial, ordinary launcher/same-account UAC;
+desktop EwP ONLY when prompted, GUI/player only/no queue/keys/cloud. ONLY metadataZIP to
+incoming/f11-main-filter-v2 + UI/player outcome. No reinstall/model/tag-only/offline repeats.
+Keep files until cleanup confirmed. F11 OPEN, actual Windows matching/store/ETW/UI PENDING.
+ENv13/a60eb1a DRAFT remains latest; prior reports/145rows/deliveries frozen. NO PUSH/Actions/
+paid calls/PL/policy/attestations; EN acceptance still precedes later release stages.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 F11 narrow main-filter v1 delivery READY2026-12-02. Source31b0320e30d2f8fc11a92bf63e0ce70033829904,
 ZIP373655B SHA256326bf3e85d1412e528a3c3581eeab578572f231007962b35660a111b2709c152.
 18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,

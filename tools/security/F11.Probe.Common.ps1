@@ -49,8 +49,13 @@ function Assert-ProbePrivateDirectory([string]$Path,$Sid) {
 }
 function Write-ProbeJson([string]$Path,$Value) {
     $temp=$Path+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
-    [IO.File]::WriteAllText($temp,($Value | ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
-    if (Test-Path -LiteralPath $Path) {[IO.File]::Replace($temp,$Path,$null)} else {[IO.File]::Move($temp,$Path)}
+    try {
+        [IO.File]::WriteAllText($temp,($Value | ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
+        # A true null backup path, including Windows PowerShell5.1 string binding.
+        if (Test-Path -LiteralPath $Path) {[IO.File]::Replace($temp,$Path,[System.Management.Automation.Language.NullString]::Value)} else {[IO.File]::Move($temp,$Path)}
+    } finally {
+        if ([IO.File]::Exists($temp)) {[IO.File]::Delete($temp)}
+    }
 }
 function Read-ProbeJson([string]$Path) {
     if (!(Test-Path -LiteralPath $Path)) {return $null}
