@@ -68,3 +68,21 @@ owner passes and still-pending relevant maintenance tests. Archive ENv17 ALONE, 
 145 dated advisory rows. No risk/final EN/policy approval, PL/privacy/attestations/release/push/
 Actions/paid call. Evidence and delivery receipts will be linked after validation; temporary
 methods/content-free results retained privately and disposable tools removed after checks.
+
+## Delivery completed
+
+Clean source cd04d4a947b6ae4b4633342e8ab89901f79a20e2; ENv17 archived ALONE/local4f1fb75.
+[Evidence](2026-12-02-f11-policy-read-permission-evidence.json),
+[delivery receipt](2026-12-02-f11-policy-permission-delivery.json).
+Packet deliveries/ewp-native-filter-0.26.8/EwP-Windows-native-filter-0.26.8.zip in workspace,
+136252358B SHA2564ae3a58ca2df690284f70bc1d347fe599d25d0fabc8e17b0a817242ae512a068.
+Four members, CRC/manifest/Git-source; all249 Windows/244 Ubuntu members/hashes/source, native
+and installer AMD64 GUI/version/original native filename, extracted wrapper SelfTest PASS.
+Native65448061B; installer142332750B, +3584B vs0.26.7. No own runtime/model/new dependency pin.
+First setup bundling fails with SDK file-access retry/manifest error; a later small write
+confirms temporary EDQUOT. Freeing finished task browser/env and SDK archive permits successful
+fresh-output build; both pre/post-retry source bundles are byte-identical. This supports a
+quota-related build obstacle without reconstructing the SDK's unrecorded original inner error.
+Failed artifacts not delivered. The bounded test server is stopped after exact task-env matching;
+methods/content-free results retained privately and remaining disposable tools removed.
+Owner follows ONLY new packet instructions; no unchanged ASR/probe/network capture repeat.

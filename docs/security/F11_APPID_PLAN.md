@@ -1,24 +1,27 @@
-# Current —0.26.7 Windows feedback reviewed; bounded read diagnosis READY,2026-12-02
+# Current — CiTool E_ACCESSDENIED identified;0.26.8 candidate READY,2026-12-02
 
-Actual owner update/known-controls/UAC-cancel/elevated-enable/player/local-ASR/live-disable/OFF-
-restart results reviewed. Three metadataZIPs+setup report verified. Elevated action configured;
-ordinary enabled read fails status-read/-2146233087 with desired=true. Exact cause UNKNOWN;
-no inference of filter loss, CiTool permission cause or network enforcement. F11 OPEN.
-Checkpoint docs/checkpoints/2026-12-02-f11-native-filter-feedback.md + evidence + read receipt.
-ENv16 DRAFT archived ALONE/local800b4f5; V1–V15/145 dated rows/prior packets remain frozen.
-Next OWNER: deliveries/ewp-f11-native-filter-read-v1/EwP-F11-native-filter-read-v1.zip,
-13926B SHA256c6719c7bf64a73ce76239fee6c03e1b2fe5975023f0ff1f49f1f5c066ff7cced.
-Ordinary same-account terminal, filter OFF: new SelfTest then read script with no parameters.
-Only emitted metadataZIP to incoming/f11-native-filter-read-v1; no UAC/reinstall/restart/ASR/
-new trace/raw-file request. Retained inert tag/CIP allow read diagnosis; absent rule shape is
-not reverified. Actual Windows diagnostic readers PENDING. Source7339f21:15 pinned read-only
-functions, stage/error-code projection, fixed read-only CiTool; extracted/negative/ZIP/AST PASS.
-Themed pre-UAC confirmation cross-build PASS, not delivered/Windows-visual-qualified. Gate1348/
-20skips/2warnings, integration19/4deselected after approved sandbox retry. No new installer/
-pin/default change; fix actual reader cause before next installer. Maintenance paths still
-pending relevant Windows checks. W02/W04 complete; offline deferred. No risk/final EN/policy/
-PL/attestations/release/push/Actions/paid calls. Temporary methods/evidence retained privately;
-disposable tools removed after checks. Earlier NEXT blocks below are historical.
+Owner ordinary read ZIP711B/56c3bbad… verified: ledger/module/profiles/compiled hash+ACL and
+both absent-rule stores read; CiTool native+OperationResult=-2147024891/0x80070005 ONLY fails.
+Legacy one-off probe SelfTest FAIL/-2146233087 assertion UNKNOWN, retained/not reused as gate.
+Checkpoint docs/checkpoints/2026-12-02-f11-policy-read-permission.md + evidence/delivery receipt.
+Clean source cd04d4a947b6ae4b4633342e8ab89901f79a20e2.0.26.8 verifies local guards FIRST;
+only exact CiTool -lp/-json access denial becomes policy-check-required/configured=false.
+Explicit read-only Verify policy uses same-account UAC/strict RequirePolicy; no auto startup
+UAC, cached-proof reuse, ownership/range weakening or new service/default/pin/runtime change.
+Themed pre-UAC dialog included. Gate1348/20skips/2warnings,11 Chromium cases, C# protocol/seven
+rendered PS scripts/actual synthetic controller+extracted wrapper PASS; new Windows paths PENDING.
+Workspace deliveries/ewp-native-filter-0.26.8/EwP-Windows-native-filter-0.26.8.zip,
+136252358B SHA2564ae3a58ca2df690284f70bc1d347fe599d25d0fabc8e17b0a817242ae512a068.
+4 exact members/CRC/manifest/Git source/249+244 bundle members/PE version+original name PASS.
+Installer142332750B (+3584B); first packaging failure followed by confirmed temp EDQUOT,
+finished-tool cleanup and fresh-output success; source bundles identical. Failed EXE not shipped.
+Next OWNER: NEW packet instructions, update/save report, embedded initial check; enable/restart,
+ordinary partial state, NEW verify UAC-cancel/retry/refresh, brief GUI/player, disable/OFF restart.
+Only metadataZIPs+report+observations to incoming/f11-native-filter-0.26.8. No prior ASR/model/
+SetupOnly/outputs/offline/probe/new trace repeat. Maintenance scenarios still pending afterward.
+ENv17 DRAFT archived ALONE/local4f1fb75; V1–V16/145 rows/old packets immutable. F11 OPEN, no
+risk/final EN/policy/PL/attestations/release/push/Actions/paid calls. Temporary methods/content-free
+evidence private; owned test server stopped, disposable tools removed. Older NEXT blocks historical.
 
 # Current existing-log result — 2026-12-02
 

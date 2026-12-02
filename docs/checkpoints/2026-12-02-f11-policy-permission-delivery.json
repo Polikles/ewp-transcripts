@@ -1,0 +1,77 @@
+{
+  "schema": "ewp-native-filter-delivery-v1",
+  "date": "2026-12-02",
+  "source_commit": "cd04d4a947b6ae4b4633342e8ab89901f79a20e2",
+  "version": "0.26.8",
+  "source_clean": true,
+  "packet": {
+    "name": "EwP-Windows-native-filter-0.26.8.zip",
+    "bytes": 136252358,
+    "sha256": "4ae3a58ca2df690284f70bc1d347fe599d25d0fabc8e17b0a817242ae512a068",
+    "members": 4,
+    "crc": true
+  },
+  "products": {
+    "EwP-0.26.8-windows-x64.zip": {
+      "bytes": 76862749,
+      "sha256": "867f262e68e1f9891128539307996cabb39d2ec1dfb657343fcbc2f6e88a4437"
+    },
+    "EwP-0.26.8-ubuntu-x64.zip": {
+      "bytes": 18714737,
+      "sha256": "1189997b8a2dc40b75cc82a51b1b1102d9324a3d3a062ef099bb88fc7fe018e2"
+    },
+    "EwP-Setup-0.26.8.exe": {
+      "bytes": 142332750,
+      "sha256": "20267e11c08e084f0199a23874493700d4343ef40c9929a3a1637bdc43521845"
+    },
+    "EwP-0.26.8-ubuntu-x64.tar.gz": {
+      "bytes": 35568361,
+      "sha256": "82143eb8a48d3a1c137dc5917d5e93135a446f88ee7efb053ac6d990bc03f9dc"
+    },
+    "Install-EwP-0.26.8.ps1": {
+      "bytes": 1426,
+      "sha256": "3ac6adb6d0ab3cec1210a216dab7e6d68e46c96467d43b32f58ca4f0c2402c57"
+    },
+    "Install-EwP-0.26.8.sh": {
+      "bytes": 808,
+      "sha256": "ee1b87585060b240d54f1ed77cd7aee54118659f408dd0f4fccaa7918ad9711b"
+    }
+  },
+  "bundles": {
+    "windows-x64": {
+      "members": 249,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true,
+      "nativeBytes": 65448061,
+      "nativeSha256": "b0d0932b69c6ee5de8c14c051e3857ca0f7c59da7a2f1f3e1575629d39a9b169",
+      "nativeAmd64GuiVersionAndOriginalName": true
+    },
+    "ubuntu-x64": {
+      "members": 244,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true
+    }
+  },
+  "installer_amd64_gui_version": true,
+  "script_source_matches_commit": true,
+  "default_filter_enabled": false,
+  "windows_execution_qualified": false,
+  "nuget_audit": "Initial sandbox NU1301/NU1900; approved locked-restore retry succeeds without warning; no claimed complete vendor audit",
+  "new_runtime_shipped": false,
+  "new_model_or_provider_test": false,
+  "whole_application_isolation": false,
+  "packet_denial_proven": false,
+  "push_or_actions": false,
+  "installerBytesAddedVs0267": 3584,
+  "sourceAndExtractedWrapperSelfTest": "PASS",
+  "newWindowsPaths": "PENDING",
+  "buildPackaging": {
+    "firstAttempt": "GenerateBundle file-access retry/manifest failure",
+    "laterObservedTemporaryQuotaError": "EDQUOT",
+    "taskBrowserAndSdkArchiveCleaned": true,
+    "freshOutputRetry": "PASS",
+    "unchangedFailedAndSuccessfulSourceBundles": true
+  }
+}

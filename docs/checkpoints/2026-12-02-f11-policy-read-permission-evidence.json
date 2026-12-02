@@ -1,0 +1,126 @@
+{
+  "schema": "ewp-policy-read-permission-review-v1",
+  "sourceCommit": "cd04d4a947b6ae4b4633342e8ab89901f79a20e2",
+  "input": {
+    "file": "EwP-native-filter-read-20261202-192456-103.zip",
+    "bytes": 711,
+    "sha256": "56c3bbadd5b5ba691f041a6a6633fb52176b18dc1d1c3bf060528f4a8de11a05",
+    "crc": true,
+    "exactMembers": true,
+    "standaloneEqual": true,
+    "metadata": {
+      "rawIncluded": false,
+      "policyChanged": false,
+      "nativeEnforcementProven": false,
+      "stages": [
+        {
+          "failedFields": [],
+          "stage": "ledger",
+          "error": null,
+          "result": "read",
+          "present": true,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "firewall-module",
+          "error": null,
+          "result": "read",
+          "present": null,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "firewall-profiles",
+          "error": null,
+          "result": "read",
+          "present": null,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "compiled-policy",
+          "error": null,
+          "result": "read",
+          "present": null,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "policy-inventory",
+          "error": {
+            "types": [
+              "System.Management.Automation.RuntimeException"
+            ],
+            "codes": [
+              -2146233087
+            ]
+          },
+          "result": "failed",
+          "present": null,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "persistent-rule",
+          "error": null,
+          "result": "read",
+          "present": false,
+          "shape": null
+        },
+        {
+          "failedFields": [],
+          "stage": "active-rule",
+          "error": null,
+          "result": "read",
+          "present": false,
+          "shape": null
+        }
+      ],
+      "recordedUtc": "2026-12-02T18:24:56.0893739Z",
+      "result": "READ_CHECKS_REVIEW_REQUIRED",
+      "schema": "ewp-native-filter-read-v1",
+      "wholeApplicationIsolation": false,
+      "newCapture": false,
+      "ci": {
+        "exitCode": -2147024891,
+        "operationCode": -2147024891,
+        "jsonRead": true
+      },
+      "ledger": {
+        "phase": "disabled",
+        "policyIntent": true,
+        "desired": false,
+        "ruleIntent": true
+      },
+      "referenceVersion": "0.26.7"
+    }
+  },
+  "ownerLegacyProbeSelfTest": {
+    "result": "FAILED",
+    "code": -2146233087,
+    "exactAssertion": "UNKNOWN",
+    "notReusedAsGate": true
+  },
+  "eAccessDenied": {
+    "signed": -2147024891,
+    "hex": "0x80070005"
+  },
+  "noNetworkVerdict": true,
+  "f11": "OPEN",
+  "localTests": {
+    "gatePassed": 1348,
+    "skipped": 20,
+    "warnings": 2,
+    "mypyFiles": 127,
+    "formattedFiles": 324,
+    "guiCases": 11,
+    "guiExternalRequests": 0,
+    "renderedScripts": 7,
+    "actualProtocolAndSyntheticTest": "PASS",
+    "wrapperSelfTest": "PASS",
+    "newWindowsPaths": "PENDING",
+    "previousIntegrationPassesRetained": 19,
+    "modelOrProviderCalls": false
+  }
+}
