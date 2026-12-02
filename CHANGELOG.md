@@ -4,6 +4,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Record the first Windows 0.26.7 native-filter feedback: elevated enable succeeds,
+  ordinary enabled-state verification fails, and disable/restart plus local playback/ASR
+  work. Add a read-only per-stage diagnostic usable while the filter stays off; it exports
+  fixed metadata and numeric error codes without activating policies or collecting traffic.
+- Match EwP's pre-UAC privacy-filter confirmation to the selected application theme and
+  language, with keyboard-accessible Cancel/Continue buttons. System UAC remains OS-owned.
+
 - Review completed F11 main-filter v4: all rule/tag/normal cleanup checks pass, owner GUI/player
   works, but four request-handle creations with zero selected responses/TCP samples remain
   finite evidence rather than a kernel-denial verdict. Archive EN review v14 separately.

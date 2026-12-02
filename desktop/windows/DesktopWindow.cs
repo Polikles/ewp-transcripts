@@ -166,10 +166,10 @@ sealed partial class DesktopWindow : Window
                     filterBusy = true;
                     try
                     {
-                        if (change && MessageBox.Show(this,
+                        if (change && !FilterConfirmation.Confirm(this, appearance,
                             enable ? T("Enable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. Save your work and restart EwP afterward. This filters only the main browser process; helper processes remain outside its scope.", "Włączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Następnie zapisz pracę i uruchom EwP ponownie. Filtr obejmuje tylko główny proces przeglądarki; procesy pomocnicze pozostają poza jego zakresem.")
                                    : T("Disable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. The outbound block will be removed; other privacy settings stay unchanged.", "Wyłączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Blokada połączeń wychodzących zostanie usunięta; pozostałe ustawienia prywatności pozostaną bez zmian."),
-                            "EwP Transcripts", MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.Cancel) != MessageBoxResult.OK)
+                            pl))
                         {
                             SaveFilterDiagnostic(enable ? "enable" : "disable", new NativeFilterResult("cancelled"));
                             core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result = new NativeFilterResult("cancelled") })); return;

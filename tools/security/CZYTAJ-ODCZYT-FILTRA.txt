@@ -1,0 +1,44 @@
+EwP — odczyt stanu filtra 0.26.7, v1
+
+Cel: ustalić, który odczyt nie działa bez uprawnień administratora.
+Dotychczasowe raporty pokazują poprawne włączenie przez UAC, późniejszy błąd
+status-read i poprawne wyłączenie. Nie ustalają, czy blokada działała w sieci.
+
+Zostaw filtr WYŁĄCZONY. Nie trzeba instalować nowej wersji, uruchamiać
+transkrypcji ani odtwarzać poprzednich prób. EwP może być zamknięty lub otwarty.
+Wyłączenie filtra pozostawia nieaktywną bez własnej reguły politykę tagującą
+oraz plik kontrolny, więc nadal można sprawdzić dostęp do tych elementów.
+
+Rozpakuj całą paczkę. Otwórz ZWYKŁY terminal na tym samym koncie Windows,
+na którym używasz EwP (bez „Uruchom jako administrator”), wejdź do katalogu
+paczki i wykonaj:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Read-EwPNativeFilter.ps1 -SelfTest
+
+Jeśli SelfTest pokazuje PASS, wykonaj:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Read-EwPNativeFilter.ps1
+
+Oczekiwany komunikat: READ_CHECKS_REVIEW_REQUIRED oraz ścieżka ZIP.
+To prośba o przegląd poszczególnych odczytów, a nie ocena izolacji sieciowej.
+Prześlij WYŁĄCZNIE wskazany ZIP z metadanymi do incoming/f11-native-filter-read-v1
+na VM. Nie potrzeba dodatkowych plików prywatnych ani nowego raportu instalacji.
+Jeżeli skrypt zatrzyma się przed zapisaniem ZIP, przekaż wyświetlony krótki kod.
+
+Co sprawdza: dostęp do dziennika filtra i jego zabezpieczeń, modułu NetSecurity,
+profili zapory, pliku skompilowanej polityki, listy polityk CiTool oraz własnej
+reguły w magazynach PersistentStore/ActiveStore. Przy wyłączonym filtrze reguła
+powinna być nieobecna; jej kształtu nie da się wtedy ponownie zweryfikować.
+Każdy etap jest oceniany osobno. ZIP zawiera jeden JSON: wyniki etapów, wartości
+logiczne, stałe kategorie i numery błędów. Bez identyfikatorów polityk, użytkownika,
+adresów, ścieżek, treści błędów, tokenów, audio i transkrypcji.
+
+Skrypt tylko czyta ustawienia systemowe. Nie aktywuje ani nie usuwa reguł/polityk,
+nie uruchamia UAC, EwP, śledzenia sieci ani operacji chmurowych. Zapisuje wyłącznie
+nowy katalog wyników bieżącego użytkownika z JSON i ZIP. Nie uruchamiaj samodzielnie
+pliku Reference-NativeFilter-0.26.7.ps1: jest przypiętym hashem źródłem do wyboru
+ściśle określonych funkcji odczytu. Cały plik nie jest wykonywany.
+
+SelfTest sprawdza wybór funkcji i hash, odrzucanie argumentów zmieniających polityki,
+projekcję błędów bez prywatnej treści i rzeczywisty zapis jednoplikiowego ZIP.
+Nie sprawdza uprawnień Windows, zapory ani skuteczności blokady.
