@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add a standalone F11 main-browser filter diagnostic after measured partial AppId coverage:
+  explicit optional temporary owned firewall rule, native-loopback exclusion, disabled-first
+  scope verification, guarded rule-before-policy recovery, bounded metadata-only observation.
+  Synthetic lifecycle/privacy checks pass; actual Windows enforcement and GUI compatibility
+  remain pending. No installer/application/runtime/model default changes or isolation claim.
+
 - Fix optional AppId trial polling when EwP has not started yet. Normalize empty results,
   exercise real snapshot logic across delayed startup/ambiguity/query failures, reject stale
   browser ancestry and add bounded own-script error locations without private message/path data.

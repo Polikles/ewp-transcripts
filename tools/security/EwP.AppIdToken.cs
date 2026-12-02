@@ -34,7 +34,7 @@ namespace EwP.AppId
         }
         public static MarkerResult Decode(IntPtr start, int length, string marker)
         {
-            if (IntPtr.Size != 8 || length < 16 || length > 1024 * 1024 || marker == null || marker.Length > 120 || !marker.StartsWith("POLICYAPPID://EwP-F11-Trial-", StringComparison.Ordinal)) throw new ArgumentException("Trial attribute scope");
+            if (IntPtr.Size != 8 || length < 16 || length > 1024 * 1024 || marker == null || marker.Length > 120 || !(marker.StartsWith("POLICYAPPID://EwP-F11-Trial-", StringComparison.Ordinal) || marker.StartsWith("POLICYAPPID://EwP.F11.Filter.", StringComparison.Ordinal))) throw new ArgumentException("Trial attribute scope");
             Bound(start, length, start, 16);
             if (Marshal.ReadInt16(start) != 1) throw new ArgumentException("Unsupported attribute version");
             int count = Marshal.ReadInt32(start, 4);

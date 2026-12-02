@@ -1,10 +1,25 @@
+# Active result and owner-selected narrower scope — 2026-12-02
+
+Actual v4 measurement: main1 tagged, direct children5 untagged, control6 untagged; all12 reads
+succeed, normal policy removal confirmed. This FAILS the original full-group criterion.
+Owner chooses a separately scoped **main-browser-only filter trial first**, before a dedicated
+runtime. It targets the origin of previously identified native identity/profile/picture calls;
+it does not silently waive the full-group criterion or accept F11 residual risk.
+See [evidence, scope, safety and limitations](../checkpoints/2026-12-02-f11-appid-tags-review.md).
+The new optional MainFilter kit is a bounded temporary firewall experiment, not the old tag-only
+trial or a production setting. Windows effective enforcement/GUI compatibility remain pending.
+Children/OS brokers/Python/cloud traffic remain out of scope; negative finite samples are not
+proof of isolation. Preserve Evergreen servicing and the mandatory component-review policy.
+
+Earlier staged plan follows; full-group milestones remain unfulfilled.
+
 # F11 — finer filtering and AppId first
 
 Owner order2026-12-02 supersedes the earlier suggestion to try a dedicated runtime first.
 Investigate exact attribution/filtering and AppId tags FIRST, use a dedicated runtime only
 if that route is ineffective or impractical. InPrivate remains rejected; no risk acceptance.
 Costs and mandatory component-update review are in [maintenance policy](../COMPONENT_MAINTENANCE.md).
-ENv12/local51f8a21 remains latest formal report; no old finding/report/delivery is rewritten.
+ENv13/local a60eb1a is the latest formal DRAFT; earlier reports/deliveries remain immutable.
 
 ## New concrete lead and its limits
 

@@ -1,0 +1,83 @@
+EwP F11 — wąski filtr procesu głównego v1 — 2026-12-02
+
+Cel: sprawdzić ograniczenie wcześniej wykrytych żądań profilu/zdjęcia Microsoft
+z głównego procesu WebView2 EwP. Pomocnicze procesy WebView2 NIE są objęte tym
+filtrem. To eksperyment, nie dowód izolacji całej aplikacji ani zmiana instalatora.
+Nie instaluj ponownie EwP i nie powtarzaj testów modeli lub wcześniejszych paczek.
+
+TA PACZKA TYMCZASOWO ZMIENIA ZAPORĘ
+Pomocnik po UAC na TYM SAMYM koncie tworzy własną politykę tagującą i jedną
+regułę blokowania ruchu wychodzącego dla nowego tagu EwP. Reguła jest najpierw
+wyłączona; dopiero po sprawdzeniu tagu/zakresu zostaje włączona. Powstaje przed
+uruchomieniem EwP. Nie zmieniamy profili ani reguł innych aplikacji. IPv4 127/8
+i IPv6 ::1 są wyłączone z blokady; interfejs korzysta z 127.0.0.1:8765.
+Inne adresy IPv6, w tym aliasy IPv4-mapped, są objęte zakresem IPv6. Nie zmieniaj
+konfiguracji aplikacji/proxy na czas testu. Nie wyłączaj sieci na komputerze.
+Nie uruchamiaj na komputerze zarządzanym przez pracodawcę bez jego zgody.
+
+W zwykłym (NIE administrator) terminalu w NOWYM rozpakowanym folderze:
+
+1. powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPAppIdTagTrial.ps1 -SelfTest -MainFilter
+
+   Musi być PASS. Na Windows testuje także lokalny schemat XML. SelfTest nie
+   aktywuje reguł zapory/polityki ani kolektora. Przy FAIL zatrzymaj się i przekaż
+   komunikat. Nie przechodź dalej.
+
+2. Zamknij EwP normalnie, pozwalając zapisać pracę. Potem:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPAppIdTagTrial.ps1 -InstallRoot 'D:\tranzkribtz' -MainFilter
+
+   Zatwierdź UAC tego samego konta. Uruchom EwP normalną ikoną na pulpicie
+   DOPIERO po komunikacie "NOW launch EwP normally...". Nie uruchamiaj kolejki,
+   nie podawaj kluczy, nie uruchamiaj chmury ani linków zewnętrznych. Okno
+   kontrolne uruchomi się automatycznie i zostanie zamknięte przez skrypt.
+
+3. Po komunikacie o obserwacji przez 60 sekund sprawdź, czy widać workflow,
+   można przełączać kroki/ustawienia, a istniejący odtwarzacz działa i przewija
+   lokalne nagranie (jeżeli masz takie w obszarze pracy). Niczego nie kasuj.
+   Jeśli odtwarzacza nie ma, pomiń tę część i zgłoś, że nie była sprawdzana.
+   Nie zamykaj EwP przed wynikiem pomiaru.
+
+4. Przekaż WYŁĄCZNIE ZIP wypisany przez skrypt do incoming/f11-main-filter-v1
+   na VM. Napisz także, czy GUI i odtwarzacz działały. Jeśli coś się zepsuło,
+   opisz objaw. MAIN_FILTER_OBSERVED_REVIEW_REQUIRED jest prawidłowym zakończeniem
+   pomiaru, a nie deklaracją skuteczności filtra. Wyniki musi przejrzeć agent.
+
+   Sprawdź "Own policy removal confirmed: True". Obejmuje ono sprawdzenie usunięcia
+   własnej reguły zapory i polityki. Jeśli uruchomiono kolektor, sprawdź także
+   "Own metadata trace stopped: True". Potem zamknij EwP normalnie. Tagi już
+   działających procesów mogą trwać do ich zamknięcia, mimo usunięcia reguły.
+
+SPRZĄTANIE / AWARIA
+Nie usuwaj paczki ani katalogu próby przed potwierdzeniem sprzątania. W finally
+usuwamy wyłącznie własną regułę, potem politykę, sprawdzając pochodzenie/GUID/hash
+CIP. Osobny pomocnik ponawia to po około 5 minutach. Kolektor metadanych ma
+niezależny limit 120 sekund. Wyłączenie komputera/ubijanie obu pomocników może
+pozostawić artefakty; nie restartuj podczas tej krótkiej próby.
+
+Gdy sprzątanie jest niepotwierdzone: poczekaj 5 minut. W PowerShell uruchomionym
+JAKO ADMINISTRATOR tego SAMEGO konta, w folderze rozpakowanej paczki wykonaj:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Undo-EwPAppIdTagTrial.ps1 -RunDirectory 'DOKLADNY_KATALOG_Z_RECOVERY'
+
+Skrypt wypisuje dokładny katalog na początku. Prześlij nowy ZIP oraz komunikat.
+Jeżeli brak potwierdzenia, nie usuwaj ręcznie innych reguł/polityk. Zgłoś problem.
+
+PRYWATNOŚĆ / GRANICE
+Kolektor obejmuje tylko przypisany PID głównej przeglądarki i pięć identyfikatorów
+zdarzeń WinINet; brak przechwytywania nagłówków/UsageLog/TLS keys. Prywatny ETL
+jest lokalny, ograniczony do 64 MiB i NIE trafia do ZIP. Nie przesyłaj profilu,
+ETL, trial.json, journal.json, XML/CIP ani całego katalogu. Eksport to wyłącznie
+metadane tagów, sprzątania, liczniki znanych tras/odpowiedzi/błędów oraz próbek
+połączeń. Nie eksportuje adresów IP, PID/SID, ścieżek, innych atrybutów tokenu,
+treści nagrań, transkrypcji ani kluczy.
+
+Brak zaobserwowanego połączenia/odpowiedzi nie dowodzi blokady na poziomie pakietów.
+Pomiar ma lukę od startu procesu do włączenia filtra ETW; DNS/brokery Windows,
+WinHTTP, ruch procesów pomocniczych, UDP i późniejsze zdarzenia są poza pomiarem.
+Reguła obejmuje też UDP procesu oznaczonego, ale nie jest on badany próbkami TCP.
+Sam systemowy Evergreen updater nie jest blokowany; wpływ na inne połączenia
+procesu głównego (np. mechanizmy komponentów) wymaga oceny przed wdrożeniem.
+Nie zmieniamy normalnego profilu, preferencji ani wersji aplikacji/runtime.
+Tag rozpoznaje nazwę wewnętrzną EwP, nie konkretny folder ani ochronę przed
+podszywaniem się lokalnego malware. Nie uruchamiaj innych kopii EwP w trakcie.

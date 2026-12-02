@@ -30,6 +30,10 @@ namespace EwP.AppId
                 MarkerResult value = MarkerReader.Decode(buffer, 4096, marker);
                 Check(value.Status == "READ" && value.Present && value.ValueMatches && !value.Disabled);
                 Check(!MarkerReader.Decode(buffer, 4096, marker + "X").Present);
+                string filterMarker = "POLICYAPPID://EwP.F11.Filter.00000000000000000000000000000001";
+                Text(buffer, 56, 400, filterMarker);
+                Check(MarkerReader.Decode(buffer, 4096, filterMarker).ValueMatches);
+                Text(buffer, 56, 400, marker);
                 System.Runtime.InteropServices.Marshal.WriteInt32(buffer, 76, 0x10);
                 Check(MarkerReader.Decode(buffer, 4096, marker).Disabled);
                 System.Runtime.InteropServices.Marshal.WriteInt16(buffer, 72, 2);

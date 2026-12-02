@@ -1,3 +1,26 @@
+# Current — measured partial AppId scope; narrow main-filter candidate, 2026-12-02
+
+Returned v4: all12 marker reads succeed. EwP main tagged/flags0x41; five children untagged;
+control main+five children untagged. Normal owned policy removal confirmed. Full-group scope
+FAILED, not a reader failure. Checkpoint docs/checkpoints/2026-12-02-f11-appid-tags-review.md
+and paired evidence. Latest formal ENv13 DRAFT/a60eb1a, archived alone; V1–V12/145rows immutable.
+Owner explicitly chooses NARROW MAIN-BROWSER FILTER FIRST, no risk acceptance. New optional
+MainFilter diagnostic creates one fresh owned PolicyAppId outbound block, initially disabled,
+verifies tag/scope before enable and effective stores before launch; native127/8 and::1 excluded.
+Five children/Python/cloud/OS brokers remain outside scope. No shared-runtime/global/profile
+change. Protected journal/CIP hash; own rule removed BEFORE policy, finally/watchdog/guarded undo.
+60-second main-only metadata ETW+TCP sample, bounded private ETL/watchdog, export allowlist only;
+no headers/raw/PID/IP/SID/paths. No packet-denial/isolation PASS. Actual Windows firewall/store/
+ETW orchestration PENDING; synthetic lifecycle/partial-failure/ownership/reducer/privacy checks
+PASS. Product/runtime/models/SDK unchanged; mandatory component update/cost review preserved.
+Next owner NEW -SelfTest -MainFilter then short -InstallRoot ... -MainFilter trial, ordinary
+launcher/same-account helper UAC. Desktop EwP ONLY when prompted. GUI/player only, no queue/keys/
+cloud. Return ONLY metadataZIP to incoming/f11-main-filter-v1 + GUI/player outcome. Keep files
+until own rule/policy and trace cleanup confirmed. No installer/model/tag-only/offline repeats.
+F11 OPEN. EN acceptance -> PL+EN/PL policy -> attestations/release. NO PUSH/Actions/paid calls.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 # Current TODO — owner plan revision, 2026-11-27
 
 Delivered product remains **0.26.2**. Unreleased security hardening now includes runtime/installer

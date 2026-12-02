@@ -84,7 +84,7 @@ function Get-TagFailureLocation([Management.Automation.ErrorRecord]$Failure) {
     $result=@{file='other';line=0};$invocation=$Failure.InvocationInfo
     if ($invocation) {
         $name=[IO.Path]::GetFileName($invocation.ScriptName)
-        if ($name -cin @('Use-EwPAppIdTagTrial.ps1','F11.TagTrial.Common.ps1','Invoke-EwPAppIdTagTrial.ps1','Test-EwPAppIdTrial.ps1')) {
+        if ($name -cin @('Use-EwPAppIdTagTrial.ps1','F11.TagTrial.Common.ps1','Invoke-EwPAppIdTagTrial.ps1','Test-EwPAppIdTrial.ps1','F11.MainFilter.Common.ps1')) {
             $result.file=$name;$result.line=[math]::Max(0,[math]::Min(10000,$invocation.ScriptLineNumber))
         }
     }
@@ -171,9 +171,13 @@ function Remove-OwnedTagPolicy([string]$Directory) {
     if (!$identity.admin) {throw 'Same-account administrator required'};Assert-ProbePrivateDirectory $Directory $identity.sid
     $journal=Read-ProbeJson (Join-Path $Directory 'journal.json')
     if (!$journal -or $journal.schema -ne 'ewp-tag-trial-journal-v1' -or [guid]$journal.policyId -ne $id -or !$journal.preexistingAbsent) {throw 'Owned journal required'}
-    $null=Read-TagPolicy (Join-Path $Directory 'PRIVATE-trial.xml') $id ('EwP-F11-Trial-'+$id.ToString('N'))
+    $filterMode=$journal.PSObject.Properties['mode'] -and $journal.mode -eq 'main-filter'
+    $key=$(if ($filterMode) {'EwP.F11.Filter.'+$id.ToString('N')} else {'EwP-F11-Trial-'+$id.ToString('N')})
+    $null=Read-TagPolicy (Join-Path $Directory 'PRIVATE-trial.xml') $id $key
     $cip=Join-Path $Directory 'PRIVATE-trial.cip';Assert-ProbePlainPath $cip
     if ((Get-FileHash -LiteralPath $cip -Algorithm SHA256).Hash -ine $journal.cipSha256) {throw 'Owned compiled policy mismatch'}
+    # Remove the rule even if policy removal later fails. Never leave a tagged running app blocked.
+    if ($filterMode) {$null=Remove-OwnedMainFilter $Directory $journal}
     $state=Get-OwnedTagPolicy $id
     if ($state.present) {$null=Invoke-TagCi -Arguments @('-rp',$id.ToString('B'),'-json');$state=Get-OwnedTagPolicy $id}
     $result=@{confirmed=(!$state.present);ownPolicyStillListed=$state.present;noRebootRequested=$true}
@@ -181,7 +185,7 @@ function Remove-OwnedTagPolicy([string]$Directory) {
     return $result
 }
 function Export-TagTrialMetadata([string]$Directory) {
-    $files=@();foreach ($name in @('trial-result.json','launcher-result.json','cleanup.json')) {
+    $files=@();foreach ($name in @('trial-result.json','launcher-result.json','cleanup.json','filter-cleanup.json','main-network.json')) {
         $path=Join-Path $Directory $name;if (Test-Path -LiteralPath $path) {Assert-ProbePlainPath $path;$files+=$path}
     }
     if (!$files.Count) {throw 'No metadata result'}

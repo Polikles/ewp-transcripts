@@ -1,16 +1,25 @@
 #requires -Version 5.1
-# Ordinary launcher. UAC helper creates/removes ONLY the temporary tag policy, no network rules.
+# Ordinary launcher. Default: tag-only. Explicit MainFilter: temporary owned main-browser block.
 [CmdletBinding()]
-param([string]$InstallRoot,[switch]$SelfTest)
+param([string]$InstallRoot,[switch]$SelfTest,[switch]$MainFilter)
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 $directory=$null;$page=$null;$worker=$null;$window=$null;$phase='verify-kit'
 try {
     . (Join-Path $PSScriptRoot 'F11.TagTrial.Common.ps1');$source=Import-TagTrialKit $PSScriptRoot
+    if ($MainFilter) {
+        foreach ($name in @('F11.MainFilter.Common.ps1','Test-EwPMainFilter.ps1','EwP.NativeEtw.cs','EwP.NativeEtw.Tests.cs','native_http_metadata.ps1')) {if (!$source.ContainsKey($name)) {throw 'Incomplete main-filter kit'}}
+        . ([scriptblock]::Create($source['F11.MainFilter.Common.ps1']))
+    }
     if ($SelfTest) {
         $phase='selftest-synthetic'
         Add-Type -TypeDefinition ($source['EwP.AppIdToken.cs']+"`n"+$source['EwP.AppIdToken.Tests.cs']) -Language CSharp
         [EwP.AppId.MarkerTests]::Run()
         . ([scriptblock]::Create($source['Test-EwPAppIdTrial.ps1']));Invoke-EwPAppIdTrialPureTests $PSScriptRoot
+        if ($MainFilter) {
+            Add-Type -TypeDefinition ($source['EwP.NativeEtw.cs']+"`n"+$source['EwP.NativeEtw.Tests.cs']) -Language CSharp
+            [EwP.F11.ControllerTests]::Run()
+            . ([scriptblock]::Create($source['Test-EwPMainFilter.ps1']));Invoke-MainFilterSelfTests $PSScriptRoot
+        }
         $null=Read-TagPolicy (Join-Path $PSScriptRoot 'AppId-tag-template.xml') ([guid]::Empty) 'EwP-F11-Trial-TEMPLATE'
         if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
             $phase='selftest-windows-schema'
@@ -24,14 +33,15 @@ try {
         }
         $scratch=Join-Path ([IO.Path]::GetTempPath()) ('ewp-tag-selftest-'+[guid]::NewGuid().ToString('N'));New-Item -ItemType Directory -Path $scratch | Out-Null
         try {
-            foreach ($name in @('trial-result.json','launcher-result.json','cleanup.json')) {Write-ProbeJson (Join-Path $scratch $name) @{synthetic=$true}}
-            foreach ($name in @('PRIVATE-trial.xml','PRIVATE-trial.cip','journal.json','trial.json')) {[IO.File]::WriteAllText((Join-Path $scratch $name),'CANARYPRIVATE')}
+            $exportNames=@('trial-result.json','launcher-result.json','cleanup.json');if ($MainFilter) {$exportNames+=@('filter-cleanup.json','main-network.json')}
+            foreach ($name in $exportNames) {Write-ProbeJson (Join-Path $scratch $name) @{synthetic=$true}}
+            foreach ($name in @('PRIVATE-trial.xml','PRIVATE-trial.cip','journal.json','trial.json','PRIVATE-main-metadata.etl')) {[IO.File]::WriteAllText((Join-Path $scratch $name),'CANARYPRIVATE')}
             $zip=Export-TagTrialMetadata $scratch;Add-Type -AssemblyName System.IO.Compression.FileSystem
             $archive=[IO.Compression.ZipFile]::OpenRead($zip)
             try {
-                if ($archive.Entries.Count -ne 3) {throw 'Metadata member count'}
+                if ($archive.Entries.Count -ne $exportNames.Count) {throw 'Metadata member count'}
                 foreach ($entry in $archive.Entries) {
-                    if ($entry.FullName -notin @('trial-result.json','launcher-result.json','cleanup.json')) {throw 'Private member in ZIP'}
+                    if ($entry.FullName -notin $exportNames) {throw 'Private member in ZIP'}
                     $reader=[IO.StreamReader]::new($entry.Open());try {if ($reader.ReadToEnd() -match 'CANARY') {throw 'Private value in ZIP'}} finally {$reader.Dispose()}
                 }
             } finally {$archive.Dispose()}
@@ -75,17 +85,23 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $directory 'A1') | Out-Null
     Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $controlKit 'EwP.ProbePage.cs'))) -Language CSharp
     $page=[EwP.F11Probe.PageServer]::new();$parentProcess=Get-CimInstance Win32_Process -Filter ('ProcessId = '+$PID)
-    Write-ProbeJson (Join-Path $directory 'trial.json') @{schema='ewp-tag-trial-v1';hostExe=$hostExe;sid=$identity.sid.Value;parentPid=$PID;parentBirthUtc=$parentProcess.CreationDate.ToUniversalTime().ToString('o')}
+    Write-ProbeJson (Join-Path $directory 'trial.json') @{schema='ewp-tag-trial-v1';hostExe=$hostExe;sid=$identity.sid.Value;parentPid=$PID;parentBirthUtc=$parentProcess.CreationDate.ToUniversalTime().ToString('o');mode=$(if ($MainFilter) {'main-filter'} else {'tag-only'})}
     Write-ProbeJson (Join-Path $directory 'run.json') @{schema='ewp-f11-hardening-v1';port=$page.Port}
     Write-ProbeJson (Join-Path (Join-Path $directory 'A1') 'enabled.json') @{ready=$true}
     $powershell=Join-Path ([Environment]::GetFolderPath('System')) 'WindowsPowerShell\v1.0\powershell.exe'
     $phase='start-tag-helper'
-    Write-Host 'This trial ACTIVATES a temporary AppId TAGGING policy, then removes only that policy.'
-    Write-Host 'It does NOT block networking. UAC is for the same-account helper; EwP/control stay ordinary-user.'
+    if (!$MainFilter) {
+        Write-Host 'This trial ACTIVATES a temporary AppId TAGGING policy, then removes only that policy.'
+        Write-Host 'It does NOT block networking. UAC is for the same-account helper; EwP/control stay ordinary-user.'
+    }
+    if ($MainFilter) {
+        Write-Host 'MAIN-FILTER MODE: temporary outbound firewall block for the marked EwP main browser, excluding native IPv4/IPv6 loopback. Children are outside scope.'
+        Write-Host 'Metadata-only PID-scoped WinINet observation; private ETL stays local. UAC manages ONLY this temporary rule/tag policy.'
+    }
     Write-Host ('Recovery if needed: '+(Join-Path $PSScriptRoot 'Undo-EwPAppIdTagTrial.ps1')+' -RunDirectory "'+$directory+'"')
     $arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $PSScriptRoot 'Use-EwPAppIdTagTrial.ps1')+'" -RunDirectory "'+$directory+'"'
     $worker=Start-Process -FilePath $powershell -ArgumentList $arguments -Verb RunAs -PassThru
-    $clock=[Diagnostics.Stopwatch]::StartNew();$prompted=$false;$result=$null
+    $clock=[Diagnostics.Stopwatch]::StartNew();$prompted=$false;$observing=$false;$result=$null
     while ($clock.Elapsed.TotalSeconds -lt 240) {
         $result=Read-ProbeJson (Join-Path $directory 'trial-result.json');if ($result) {break}
         if (!$prompted -and (Test-Path -LiteralPath (Join-Path $directory 'policy-ready.json'))) {
@@ -95,6 +111,9 @@ try {
             $start=[Diagnostics.ProcessStartInfo]::new();$start.FileName=$powershell;$start.UseShellExecute=$false;$start.CreateNoWindow=$true
             $start.Arguments='-STA -NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $controlKit 'Show-EwPProbeWindow.ps1')+'" -RunDirectory "'+$directory+'" -Case A1'
             $window=[Diagnostics.Process]::Start($start)
+        }
+        if ($MainFilter -and !$observing -and (Test-Path -LiteralPath (Join-Path $directory 'filter-observing.json'))) {
+            Write-Host 'Observing for 60 seconds. Check ordinary GUI steps and audio playback if available; do not start a queue, enter keys or use cloud operations.';$observing=$true
         }
         if ($worker.HasExited) {
             $result=Read-ProbeJson (Join-Path $directory 'trial-result.json');if ($result) {break}
@@ -106,6 +125,10 @@ try {
     Write-Host ('Result: '+$result.status+'; network isolation is NOT qualified.')
     if ($result.cleanupMode -eq 'NOT_ACTIVATED') {Write-Host 'Policy activation was not attempted; no trial policy was installed.'}
     else {Write-Host ('Own policy removal confirmed: '+$result.cleanupConfirmed)}
+    if ($MainFilter -and $result.PSObject.Properties['traceCleanupConfirmed']) {
+        Write-Host ('Own metadata trace stopped: '+$result.traceCleanupConfirmed)
+        if (!$result.traceCleanupConfirmed) {Write-Host 'Keep files; the separate owned-trace watchdog retries STOP after 120 seconds. Send metadata for review.'}
+    }
     if (!$result.cleanupConfirmed) {Write-Host 'KEEP this kit/run folder. Let the independent watchdog retry, then use the printed recovery command in same-account admin PowerShell.'}
     Write-Host ('Send ONLY this metadata ZIP: '+(Export-TagTrialMetadata $directory))
     if ($prompted) {Write-Host 'Close EwP normally after the result; existing Windows process tags can last until process exit.'}

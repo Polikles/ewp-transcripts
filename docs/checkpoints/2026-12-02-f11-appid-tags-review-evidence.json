@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-02",
+  "stage": "actual tag scope reviewed; owner chose narrow main filter",
+  "input_zip": {
+    "bytes": 950,
+    "sha256": "0f642133832f4de7aedcf307ad165cf5ffbdb36537da6cdaecfdcef85c683ac9",
+    "crc_exact_two_json": "PASS"
+  },
+  "actual_v4": {
+    "roles": {
+      "target-browser": 1,
+      "control-browser": 1,
+      "target-child": 5,
+      "control-child": 5
+    },
+    "all_12_reads_success": true,
+    "main_only_marker": true,
+    "main_flags": 65,
+    "runtime": "158.0.4370.45",
+    "same_runtime": true,
+    "target_wait_seconds": 6.47,
+    "scope_status": "PARTIAL_TARGET_TAG_COVERAGE",
+    "owned_policy_removed": true,
+    "network_rules_changed": false,
+    "http_or_packet_measurement": false
+  },
+  "interpretation": "partial actual application scope, not diagnostic exception or network isolation",
+  "noninheritance": "bit1 consistent with primary Chromium NT flags; exact vendor/kernel cause unproven",
+  "owner_decision": "narrow main-browser filtering experiment first; not risk acceptance",
+  "candidate": {
+    "new_mode": "MainFilter",
+    "initial_rule_disabled_then_scope_verified": "required",
+    "selector": "fresh dot/alphanumeric PolicyAppId key",
+    "loopback_excluded": [
+      "127.0.0.0/8",
+      "::1"
+    ],
+    "IPv4_mapped_aliases": "included in IPv6 block; current UI uses native127.0.0.1",
+    "observation": "PID+event-ID-filtered WinINet,60s, TCP main samples",
+    "children_outside_scope": true,
+    "raw_etl_exported": false,
+    "network_zero_egress_claim": false,
+    "windows_execution": "PENDING"
+  },
+  "formal_EN": "v13 / a60eb1a, DRAFT, archived alone",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false,
+  "local_candidate_checks": {
+    "powershell": "7.6.10 portable; Windows5.1 execution pending",
+    "synthetic_main_filter": "PASS: exact descriptors, disabled-before-enable, no mutation on preexisting rule, shape/enable failure cleanup, foreign removal refused",
+    "metadata_reducer": "PASS: actual summary function mocked OS events, fixed route counters, disallowed event never rendered, private canaries excluded",
+    "native_etw": "C#5 compile and controller descriptor/failure mocks PASS; unchanged native filter source",
+    "prior_tag_regressions": "PASS: actual bad XML and v3 empty poll reproduce; desktop manager contract unchanged",
+    "full_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "actual_windows": "PENDING"
+  }
+}
