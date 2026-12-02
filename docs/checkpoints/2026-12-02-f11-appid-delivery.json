@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-02",
+  "kind": "draft-only AppId readiness, not tagging/filtering activation",
+  "source_commit": "085ffb7959c0d880852a15674d682d80349bf785",
+  "source_clean_at_build": true,
+  "zip": "deliveries/ewp-f11-appid-readiness-v1/EwP-F11-AppId-readiness-v1.zip",
+  "bytes": 22315,
+  "sha256": "fbddbae3ab0549ecd2e9539d020b3ac89a3f67ba87c5d419ce1337e8d4fd04d6",
+  "exact_members": 7,
+  "validation": {
+    "extracted_selftest_UTC": "PASS",
+    "extracted_selftest_Europe/Warsaw": "PASS",
+    "reject_tamper": "PASS",
+    "reject_missing": "PASS",
+    "reject_duplicate": "PASS",
+    "reject_linked": "PASS",
+    "reject_oversized": "PASS",
+    "reject_unsupported_os": "PASS",
+    "exact_manifest_members": "PASS",
+    "crc_7_members_no_policy_or_binaries": "PASS"
+  },
+  "full_gate": {
+    "passed": 1344,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format_mypy": "PASS"
+  },
+  "actual_windows_ConfigCI": "PENDING",
+  "effective_tags_or_network_filtering": "NOT QUALIFIED",
+  "policy_firewall_app_runtime_changes": false,
+  "owner_return": "incoming/f11-appid-v1, only metadata ZIP",
+  "formal_EN_v12_unchanged": true,
+  "push_actions_or_paid_calls": false
+}

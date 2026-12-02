@@ -1,3 +1,13 @@
+AppId readiness-v1 delivery READY2026-12-02. Source085ffb7959c0d880852a15674d682d80349bf785,
+ZIP22315B SHA256fbddbae3ab0549ecd2e9539d020b3ac89a3f67ba87c5d419ce1337e8d4fd04d6.
+Seven exact members/manifest/source/CRC PASS. Extracted SelfTest UTC/Warsaw PASS; tamper,
+missing/duplicate/link/oversize/unsupportedOS fail-closed checks PASS. Receipt
+ docs/checkpoints/2026-12-02-f11-appid-delivery.json. Ordinary SelfTest then same-account ADMIN
+DRAFT-ONLY check with actual InstallRoot. No policy/firewall activation, app launch, reboot,
+process-token dump or runtime download. ONLY metadataZIP to incoming/f11-appid-v1. Windows
+ConfigCI/type/binding behavior PENDING; no isolation PASS. Mandatory feature-batch component
+update/cost policy recorded. Temporary official tooling/cache removed after validation.
+
 # Current — AppId/finer filtering FIRST, runtime fallback, 2026-12-02
 
 Owner explicitly chooses exact filtering/AppId before a separate runtime. Active checkpoint
