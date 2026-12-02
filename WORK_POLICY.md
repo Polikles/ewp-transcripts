@@ -1,3 +1,19 @@
+F11 main-filter v2 delivery READY2026-12-02. Source1c3abbfc7c8eae39b3b72c974de76adc2f9369e4,
+ZIP374630B SHA2568f1037e8c4ea4829e64be736dd0178f4f3681b9a799b73326cadc74f06e69d13.
+18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,
+legacy SelfTest, six fail-closed cases and original private-identity/path exclusion PASS.
+New actual IO regression rejects immutable v1 writer and passes fixed tag/legacy source writers;
+Windows locked-target check remains pending new owner SelfTest. Full gate1344PASS/20skips/
+2warnings + integration19PASS/4deselected. Receipt docs/checkpoints/2026-12-02-f11-main-filter-v2-delivery.json.
+V1 failure BEFORE rule creation is a reproduced writer bug, no evidence against filtering;
+normal tag-policy removal confirmed. Scope/disabled-first rule/loopback/ownership/watchdogs
+unchanged. New ordinary SelfTest -MainFilter then existing-install -MainFilter, same-account
+UAC helper, ordinary desktop EwP ONLY when prompted. GUI/player only/no queue/keys/cloud;
+ONLY metadataZIP to incoming/f11-main-filter-v2 + UI/player outcome. Keep files until cleanup.
+No reinstall/model/tag-only/offline repeats. Windows enforcement/ETW/UI PENDING, F11 OPEN.
+ENv13 DRAFT/145rows/prior deliveries immutable, no risk acceptance/PL/policy/attestations/
+push/Actions/paid calls. Temporary extracted tooling removed; checked public archive retained.
+
 # Current — main-filter v1 ledger IO failure; corrected v2 candidate, 2026-12-02
 
 Owner SelfTest/installed Windows schema PASS. Live v1 stops at atomic journal overwrite,

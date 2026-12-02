@@ -71,3 +71,11 @@ Keep files until cleanup confirmed. No new private/raw file request. ENv13/a60eb
 latest archived DRAFT; preserve this v1 failure/test gap/fix in the next formal comparison.
 V1–V13/145advisory rows/prior deliveries unchanged. F11 OPEN; Windows enforcement still PENDING.
 Final EN acceptance -> PL+EN/PL policy -> attestations/release. NO PUSH/Actions/paid calls.
+
+## Delivery verified
+
+[Receipt](2026-12-02-f11-main-filter-v2-delivery.json), source `1c3abbfc7c8eae39b3b72c974de76adc2f9369e4`;
+ZIP374630bytes SHA256 `8f1037e8c4ea4829e64be736dd0178f4f3681b9a799b73326cadc74f06e69d13`. All18 members/CRC/manifest/source match,
+extracted MainFilter SelfTest UTC/Warsaw and legacy SelfTest, six fail-closed cases, private
+original-identity/path exclusion PASS. Integration19passed/4deselected. Actual new Windows
+SelfTest/activation/firewall matching and UI remain PENDING. New kit only; installed app unchanged.
