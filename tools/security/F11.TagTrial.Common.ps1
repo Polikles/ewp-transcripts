@@ -77,7 +77,29 @@ function Read-TagPolicy([string]$Path,[guid]$Id,[string]$Key) {
     $options=@($doc.SelectNodes('//*[local-name()="Option"]') | ForEach-Object {$_.InnerText})
     if ($options.Count -ne 3 -or @($options | Select-Object -Unique).Count -ne 3 -or @($options | Where-Object {$_ -notin @('Enabled:UMCI','Enabled:Unsigned System Integrity Policy','Enabled:Update Policy No Reboot')}).Count) {throw 'Unexpected policy options'}
     if ($doc.SelectNodes('//*[local-name()="Signer"]').Count -ne 1 -or $doc.SelectNodes('//*[local-name()="CertRoot" and @Type="TBS"]').Count -ne 1 -or $doc.SelectNodes('//*[local-name()="CertPublisher" and @Value="Microsoft Corporation"]').Count -ne 1) {throw 'Expected Microsoft publisher selector'}
+    if ($doc.SelectSingleNode('//*[local-name()="Signer"]').GetAttribute('Name') -cne 'EwP F11 Microsoft WebView2') {throw 'Required public signer label missing or changed'}
     return ,$doc
+}
+function Test-TagPolicySchema([string]$Path,[string]$SchemaPath) {
+    # Full validation against the installed Windows schema before compilation/activation.
+    # The explicit schema is local and DTD/external resolution are disabled in both readers.
+    Assert-ProbePlainPath $Path;Assert-ProbePlainPath $SchemaPath
+    if ((Get-Item -LiteralPath $Path).Length -gt 64KB -or (Get-Item -LiteralPath $SchemaPath).Length -gt 2MB) {throw 'Schema validation size limit'}
+    $safe=[Xml.XmlReaderSettings]::new();$safe.XmlResolver=$null;$safe.DtdProcessing=[Xml.DtdProcessing]::Prohibit;$safe.MaxCharactersInDocument=2MB
+    $schemas=[Xml.Schema.XmlSchemaSet]::new();$schemas.XmlResolver=$null
+    $schemaReader=[Xml.XmlReader]::Create($SchemaPath,$safe)
+    try {$null=$schemas.Add('urn:schemas-microsoft-com:sipolicy',$schemaReader);$schemas.Compile()} finally {$schemaReader.Dispose()}
+    $issues=[Collections.Generic.List[object]]::new()
+    $settings=[Xml.XmlReaderSettings]::new();$settings.XmlResolver=$null;$settings.DtdProcessing=[Xml.DtdProcessing]::Prohibit;$settings.MaxCharactersInDocument=64KB
+    $settings.Schemas=$schemas;$settings.ValidationType=[Xml.ValidationType]::Schema
+    $settings.ValidationFlags=$settings.ValidationFlags -bor [Xml.Schema.XmlSchemaValidationFlags]::ReportValidationWarnings
+    $handler=[Xml.Schema.ValidationEventHandler]{param($sender,$event)
+        if ($issues.Count -lt 32) {$issues.Add(@{severity=$event.Severity.ToString();line=[int]$event.Exception.LineNumber;position=[int]$event.Exception.LinePosition})}
+    }.GetNewClosure()
+    $settings.add_ValidationEventHandler($handler)
+    $reader=[Xml.XmlReader]::Create($Path,$settings)
+    try {while ($reader.Read()) { }} finally {$reader.Dispose()}
+    return @{valid=($issues.Count -eq 0);issues=@($issues.ToArray())}
 }
 function Invoke-TagCi([string[]]$Arguments) {
     $start=[Diagnostics.ProcessStartInfo]::new();$start.FileName=Join-Path ([Environment]::GetFolderPath('System')) 'CiTool.exe'

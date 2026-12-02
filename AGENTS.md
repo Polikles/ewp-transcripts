@@ -1,3 +1,20 @@
+# Current — AppId v1 failed before activation; corrected v2 trial, 2026-12-02
+
+Returned v1 SelfTest PASS but native XML compilation failed before activation (CIPolicyException).
+Template sanitizer removed required Signer.Name; confirmed invalid schema, not AppId failure.
+No target/control measurement or CiTool policy removal; cleanup=true was NOT_ACTIVATED branch.
+Active checkpoint docs/checkpoints/2026-12-02-f11-appid-tags-compiler-fix.md + paired evidence.
+V2 restores neutral Name, adds actual bad-XML regression + installed Windows XSD check in
+SelfTest and before compile, explicit phase/activation/cleanup reporting. No firewall/app/model
+change. Actual Windows compilation/tags/control/cleanup PENDING. New v2 SelfTest then short trial;
+launch ordinary EwP desktop ONLY when prompted. ONLY metadataZIP to incoming/f11-appid-tags-v2.
+No repeat readiness/model/reinstall/offline tests. Prior namespace claim corrected explicitly:
+actual serialized AppIDTags/AppIDTag use SiPolicy namespace. ENv12/145rows/deliveries immutable.
+F11 OPEN; AppId-first/runtime fallback + mandatory component review/cost policy unchanged.
+NO PUSH/Actions/paid calls/PL/policy/attestations; next formal EN after meaningful mitigation evidence.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 AppId tag-trial v1 delivery READY2026-12-02. Source4be2c2e0d1c90b24389187883fb5b218e6dc2fd3,
 ZIP353279B SHA2567346f5b98a5f0b5aa2e770664cf9c7336e252fea84d4f629d35c3f8fe18012e3.
 13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw and six fail-closed

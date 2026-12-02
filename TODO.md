@@ -30,8 +30,13 @@ feature priority or an instruction to start every optional item in numeric order
       No prior activation; original private values excluded from public sources.
 - [x] Prepare tag-only trial + finally/watchdog/guarded undo, unrelated ordinary control and
       metadata-only export. [Review/instructions](docs/checkpoints/2026-12-02-f11-appid-tags.md).
-- [ ] Owner runs NEW tag-trial SelfTest then existing-install trial, starts EwP normally only
-      when prompted, returns ONLY metadata ZIP to incoming/f11-appid-tags-v1. No network block.
+- [x] Owner tag-trial v1 returned: SelfTest PASS, native compilation FAILED before activation.
+      Required Signer.Name was stripped by our sanitizer; no target/control measurement.
+      [Failure review and v2 fix](docs/checkpoints/2026-12-02-f11-appid-tags-compiler-fix.md).
+- [x] Restore neutral required Name; add missing-field regression, full installed-schema check
+      before compile/activation and explicit NOT_ACTIVATED versus owned-policy cleanup reporting.
+- [ ] Owner runs NEW v2 SelfTest (includes installed Windows XSD) then short tag trial. Start
+      EwP only when prompted; ONLY metadata ZIP to incoming/f11-appid-tags-v2. No network block.
 - [ ] Review actual exclusive tags/direct-child coverage/control and cleanup before preparing
       any bounded network-denial pilot; positive marker snapshot alone is not isolation PASS.
 - [ ] If AppId/filtering fails, prepare bounded dedicated-runtime fallback and document actual

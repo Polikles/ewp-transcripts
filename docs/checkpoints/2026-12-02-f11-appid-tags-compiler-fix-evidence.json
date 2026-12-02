@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "stage": "v1 compiler failure reviewed; v2 fix",
+  "input_zip": {
+    "bytes": 474,
+    "sha256": "0b689e1b63dd78bfcbdb642acb508b92431c64841465765ce8e19b615b9d20c3",
+    "crc": "PASS",
+    "exact_members": [
+      "trial-result.json"
+    ]
+  },
+  "private_xml": {
+    "bytes": 1616,
+    "sha256": "3a1323e6b73a60cbf7b376418746907dba4a9b18555dc820a4f1f81c46ad81e5",
+    "required_signer_name_present": false,
+    "original_private_guid_exported": false
+  },
+  "windows_v1": {
+    "owner_selftest": "PASS",
+    "status": "FAILED",
+    "phase": "prepare-tag-policy",
+    "exception_type": "Microsoft.SecureBoot.UserConfig.CIPolicyException",
+    "hresult": -2146233088,
+    "source_attribution": "ConvertFrom-CIPolicy before activation",
+    "activation_reached": false,
+    "policy_removal_observed": false,
+    "cleanup_true_meaning": "NOT_ACTIVATED branch, not removal proof",
+    "roles": [],
+    "network_rules_changed": false,
+    "tagging_effectiveness": "UNMEASURED"
+  },
+  "confirmed_defect": "sanitizer stripped required Signer.Name; generic exception is not exclusive root-cause proof",
+  "v2_changes": [
+    "neutral required signer label",
+    "scope guard and actual defective XML regression",
+    "full installed Windows schema validation in SelfTest and before compile",
+    "bounded DTD/external-disabled schema reader; numeric locations/severity only",
+    "explicit schema/compile/activation phases and NOT_ACTIVATED cleanup"
+  ],
+  "namespace_erratum": "Original/packaged/returned serialized AppIDTags and AppIDTag all use SiPolicy namespace; earlier mixed/empty claim superseded",
+  "local_validation": {
+    "portable_selftest": "PASS",
+    "actual_bad_xml_rejected_and_neutral_label_guard_accepted": "PASS",
+    "eight_asts_csharp5_and_watchdog_quoting": "PASS",
+    "schema_fixture_valid_missing_attribute_unknown_attribute_DTD_privacy": "PASS",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "existing_warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "extracted_delivery": "PENDING"
+  },
+  "windows_v2": "PENDING",
+  "network_isolation": "NOT QUALIFIED",
+  "formal_EN": "v12/51f8a21 unchanged",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false
+}

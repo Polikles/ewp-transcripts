@@ -15,10 +15,32 @@ function Invoke-EwPAppIdTrialPureTests([string]$Kit) {
     $scratch=Join-Path ([IO.Path]::GetTempPath()) ('ewp-tag-policy-test-'+[guid]::NewGuid().ToString('N'));New-Item -ItemType Directory -Path $scratch | Out-Null
     try {
         $original=[IO.File]::ReadAllText((Join-Path $Kit 'AppId-tag-template.xml'));$path=Join-Path $scratch 'candidate.xml'
-        foreach ($bad in @($original.Replace('AppID Tagging Policy','Base Policy'),$original.Replace('msedgewebview2.exe','*'),$original.Replace('EwP.Transcripts.dll','powershell.exe'),$original.Replace('158.0.4370.45','0.0.0.0'),$original.Replace('Microsoft Corporation','Other publisher'),$original.Replace('Enabled:UMCI','Unexpected option'),$original.Replace('Enabled:UMCI','Enabled:Unsigned System Integrity Policy'),$original.Replace('<SiPolicy','<!DOCTYPE x [<!ENTITY x SYSTEM "file:///PRIVATE-CANARY">]><SiPolicy'))) {
+        foreach ($bad in @($original.Replace('AppID Tagging Policy','Base Policy'),$original.Replace('msedgewebview2.exe','*'),$original.Replace('EwP.Transcripts.dll','powershell.exe'),$original.Replace('158.0.4370.45','0.0.0.0'),$original.Replace('Microsoft Corporation','Other publisher'),$original.Replace('Enabled:UMCI','Unexpected option'),$original.Replace('Enabled:UMCI','Enabled:Unsigned System Integrity Policy'),$original.Replace('<SiPolicy','<!DOCTYPE x [<!ENTITY x SYSTEM "file:///PRIVATE-CANARY">]><SiPolicy'),$original.Replace(' Name="EwP F11 Microsoft WebView2"',''))) {
             [IO.File]::WriteAllText($path,$bad);$blocked=$false
             try {Read-TagPolicy $path ([guid]::Empty) 'EwP-F11-Trial-TEMPLATE' | Out-Null} catch {$blocked=$true}
             if (!$blocked) {throw 'Unsafe tag candidate accepted'}
         }
+        # A small independent XSD fixture exercises the validation engine, not Windows compilation.
+        # Signer Name is required by Microsoft's SiPolicy contract; v1 omitted it.
+        $schema=Join-Path $scratch 'fixture.xsd'
+        [IO.File]::WriteAllText($schema,@'
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:schemas-microsoft-com:sipolicy" elementFormDefault="qualified">
+  <xs:element name="SiPolicy"><xs:complexType><xs:sequence>
+    <xs:element name="Signer"><xs:complexType><xs:attribute name="Name" type="xs:string" use="required" /></xs:complexType></xs:element>
+  </xs:sequence></xs:complexType></xs:element>
+</xs:schema>
+'@)
+        $valid='<SiPolicy xmlns="urn:schemas-microsoft-com:sipolicy"><Signer Name="CANARY-PRIVATE" /></SiPolicy>'
+        [IO.File]::WriteAllText($path,$valid)
+        if (!(Test-TagPolicySchema $path $schema).valid) {throw 'Valid schema fixture rejected'}
+        [IO.File]::WriteAllText($path,$valid.Replace(' Name="CANARY-PRIVATE"',''))
+        $validation=Test-TagPolicySchema $path $schema
+        if ($validation.valid -or !$validation.issues.Count) {throw 'Missing required attribute accepted by schema validator'}
+        [IO.File]::WriteAllText($path,$valid.Replace('Name=','CANARY-PRIVATE='))
+        $validation=Test-TagPolicySchema $path $schema
+        if ($validation.valid -or ($validation | ConvertTo-Json -Depth 5) -match 'CANARY') {throw 'Schema error value leak or unsafe acceptance'}
+        [IO.File]::WriteAllText($path,'<!DOCTYPE x [<!ENTITY x SYSTEM "file:///CANARY-PRIVATE">]>'+$valid)
+        $blocked=$false;try {Test-TagPolicySchema $path $schema | Out-Null} catch {$blocked=$true}
+        if (!$blocked) {throw 'Schema reader accepted DTD'}
     } finally {Remove-Item -LiteralPath $scratch -Recurse -Force}
 }

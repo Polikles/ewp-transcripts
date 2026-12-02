@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix the optional AppId tag-trial template's missing required Signer.Name. Validate against
+  the installed Windows schema before compilation/activation, add the missing-field regression
+  and distinguish not-activated cleanup from observed policy removal. No production app changes.
+
 - Review returned Windows AppId draft and add a separate tag-only diagnostic trial with an
   ordinary unrelated WebView control, own-marker-only output, guarded cleanup and watchdog.
   Temporary tag-policy activation requires same-account UAC; no firewall rules or isolation claim.

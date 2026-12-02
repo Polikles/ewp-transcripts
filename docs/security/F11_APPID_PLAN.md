@@ -58,6 +58,13 @@ with bounded phase/type/code metadata for review. Do not manually deploy the gen
 
 ## Stage B — tag-only trial after returned draft review
 
+**Latest2026-12-02:** owner v1 SelfTest passed, native compilation failed before activation.
+Template sanitization removed required Signer.Name; no tagging effectiveness result. v2 restores
+neutral label, tests that regression and validates the whole XML against the installed Windows
+schema before compilation. SelfTest also validates that schema on Windows. Explicit NOT_ACTIVATED
+cleanup reporting replaces the ambiguous earlier success message. [Review and v2 next step](../checkpoints/2026-12-02-f11-appid-tags-compiler-fix.md).
+No v1 policy activation/removal was measured; repeat only corrected short v2 trial.
+
 Stage A returned successfully on owner Windows. The private XML confirms
 AppIDs=EwP.Transcripts.dll (PE OriginalFilename), not an absolute host path; the v1 projection
 omitted this recognized value. Read [review and trial checkpoint](../checkpoints/2026-12-02-f11-appid-tags.md).

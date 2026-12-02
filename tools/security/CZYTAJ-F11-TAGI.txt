@@ -1,4 +1,12 @@
-EwP — F11 AppId, próba samych tagów v1 (2026-12-02)
+EwP — F11 AppId, próba samych tagów v2 (2026-12-02)
+
+POPRAWKA V2
+Próba v1 zatrzymała się przed aktywacją: w szablonie brakowało wymaganego
+atrybutu Signer.Name. To błąd paczki, nie wynik badania skuteczności AppId.
+V2 zachowuje wymagany atrybut z neutralnym opisem i sprawdza XML z pełnym
+schematem zainstalowanego Windows przed kompilacją/aktywacją. SelfTest na
+Windows również sprawdza ten schemat, bez UAC i bez zmiany polityk.
+Rozpakuj do NOWEGO folderu; nie nadpisuj v1. Nie trzeba aktualizować EwP.
 
 Nie instaluj ponownie EwP i nie powtarzaj poprzednich testów modeli/readiness.
 Ta paczka sprawdza, czy Windows odróżnia procesy WebView2 EwP od osobnego okna
@@ -17,8 +25,9 @@ Nie uruchamiaj na zarządzanym przez pracodawcę komputerze bez jego zgody.
 
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Invoke-EwPAppIdTagTrial.ps1 -SelfTest
 
-   Jeśli nie ma PASS, zatrzymaj się i przekaż komunikat. PASS dotyczy tylko
-   testów syntetycznych, a nie działania Windows AppId.
+   Jeśli nie ma PASS, zatrzymaj się i przekaż komunikat. PASS obejmuje testy
+   syntetyczne oraz na Windows zgodność szablonu ze schematem. Nie potwierdza
+   kompilacji, aktywacji ani działania Windows AppId.
 
 2. Zamknij EwP normalnie, pozwalając zapisać pracę. Nie zamykaj innych aplikacji.
    Uruchom w tym samym zwykłym terminalu (popraw ścieżkę, jeśli jest inna):
@@ -32,9 +41,11 @@ Nie uruchamiaj na zarządzanym przez pracodawcę komputerze bez jego zgody.
    także jedno syntetyczne okno kontrolne, które skrypt sam zamknie.
 
 3. Przekaż WYŁĄCZNIE ZIP wypisany po "Send ONLY this metadata ZIP" do folderu
-   incoming/f11-appid-tags-v1 na VM. Nie dołączaj prywatnych plików XML/CIP,
+   incoming/f11-appid-tags-v2 na VM. Nie dołączaj prywatnych plików XML/CIP,
    journal.json, trial.json, profilu przeglądarki ani całego katalogu próby.
-   Sprawdź komunikat "Own policy removal confirmed: True". Potem zamknij EwP
+   Sprawdź komunikat "Own policy removal confirmed: True". Jeśli skrypt poda
+   "Policy activation was not attempted", zatrzymał się przed aktywacją
+   i nie instalował polityki. Potem, jeśli było uruchomione, zamknij EwP
    normalnie. Tagi już działających procesów mogą trwać do ich zakończenia.
 
 ODZYSKIWANIE PO PRZERWANIU / BRAKU POTWIERDZENIA SPRZĄTANIA

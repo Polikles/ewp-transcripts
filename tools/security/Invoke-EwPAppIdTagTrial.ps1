@@ -7,10 +7,21 @@ $directory=$null;$page=$null;$worker=$null;$window=$null;$phase='verify-kit'
 try {
     . (Join-Path $PSScriptRoot 'F11.TagTrial.Common.ps1');$source=Import-TagTrialKit $PSScriptRoot
     if ($SelfTest) {
+        $phase='selftest-synthetic'
         Add-Type -TypeDefinition ($source['EwP.AppIdToken.cs']+"`n"+$source['EwP.AppIdToken.Tests.cs']) -Language CSharp
         [EwP.AppId.MarkerTests]::Run()
         . ([scriptblock]::Create($source['Test-EwPAppIdTrial.ps1']));Invoke-EwPAppIdTrialPureTests $PSScriptRoot
         $null=Read-TagPolicy (Join-Path $PSScriptRoot 'AppId-tag-template.xml') ([guid]::Empty) 'EwP-F11-Trial-TEMPLATE'
+        if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
+            $phase='selftest-windows-schema'
+            $schema=Join-Path ([Environment]::GetFolderPath('Windows')) 'schemas\CodeIntegrity\cipolicy.xsd'
+            $validation=Test-TagPolicySchema (Join-Path $PSScriptRoot 'AppId-tag-template.xml') $schema
+            if (!$validation.valid) {
+                Write-Host ('Windows schema issues (numeric location/severity only): '+($validation.issues | ConvertTo-Json -Compress))
+                throw 'Template rejected by installed Windows schema'
+            }
+            Write-Host 'Installed Windows policy schema: PASS. No policy compilation or activation in SelfTest.'
+        }
         $scratch=Join-Path ([IO.Path]::GetTempPath()) ('ewp-tag-selftest-'+[guid]::NewGuid().ToString('N'));New-Item -ItemType Directory -Path $scratch | Out-Null
         try {
             foreach ($name in @('trial-result.json','launcher-result.json','cleanup.json')) {Write-ProbeJson (Join-Path $scratch $name) @{synthetic=$true}}
@@ -89,10 +100,11 @@ try {
     }
     if (!$result) {throw 'Trial timeout; keep files and use owned recovery if cleanup is unconfirmed'}
     Write-Host ('Result: '+$result.status+'; network isolation is NOT qualified.')
-    Write-Host ('Own policy removal confirmed: '+$result.cleanupConfirmed)
+    if ($result.cleanupMode -eq 'NOT_ACTIVATED') {Write-Host 'Policy activation was not attempted; no trial policy was installed.'}
+    else {Write-Host ('Own policy removal confirmed: '+$result.cleanupConfirmed)}
     if (!$result.cleanupConfirmed) {Write-Host 'KEEP this kit/run folder. Let the independent watchdog retry, then use the printed recovery command in same-account admin PowerShell.'}
     Write-Host ('Send ONLY this metadata ZIP: '+(Export-TagTrialMetadata $directory))
-    Write-Host 'Close EwP normally after the result; existing Windows process tags can last until process exit.'
+    if ($prompted) {Write-Host 'Close EwP normally after the result; existing Windows process tags can last until process exit.'}
 } catch {
     Write-Host ('Tag trial FAILED at '+$phase+'; '+$_.Exception.GetType().FullName+' / '+[int]$_.Exception.HResult)
     if ($directory) {

@@ -14,7 +14,7 @@ try {
     if (!$run -or $run.schema -ne 'ewp-tag-trial-v1' -or $run.sid -ne $identity.sid.Value) {throw 'Trial identity mismatch'}
     $parent=Get-CimInstance Win32_Process -Filter ('ProcessId = '+[int]$run.parentPid)
     if (!$parent -or $parent.CreationDate.ToUniversalTime().ToString('o') -ne $run.parentBirthUtc -or (Invoke-CimMethod -InputObject $parent -MethodName GetOwnerSid).Sid -ne $identity.sid.Value) {throw 'Ordinary parent instance mismatch'}
-    $report=@{schema='ewp-tag-trial-result-v1';status='INCOMPLETE';policyId=$id.ToString('B');networkRulesChanged=$false;networkIsolationQualified=$false;roles=@();otherTokenValuesExported=$false;childDepth=1;capture='single live marker snapshot, main browsers and direct WebView children'}
+    $report=@{schema='ewp-tag-trial-result-v1';status='INCOMPLETE';policyId=$id.ToString('B');networkRulesChanged=$false;networkIsolationQualified=$false;roles=@();otherTokenValuesExported=$false;childDepth=1;capture='single live marker snapshot, main browsers and direct WebView children';activationAttempted=$false;policyCompilationCompleted=$false;policySchemaValidated=$false}
     function Assert-TagParent {
         $current=Get-CimInstance Win32_Process -Filter ('ProcessId = '+[int]$run.parentPid)
         if (!$current -or $current.CreationDate.ToUniversalTime().ToString('o') -ne $run.parentBirthUtc) {throw 'Launcher exited/reused'}
@@ -33,9 +33,16 @@ try {
     $doc.SelectSingleNode('//*[local-name()="AppIDTag"]').SetAttribute('Key',$key)
     $xml=Join-Path $RunDirectory 'PRIVATE-trial.xml';$cip=Join-Path $RunDirectory 'PRIVATE-trial.cip';$doc.Save($xml)
     $null=Read-TagPolicy $xml $id $key
+    $phase='validate-windows-policy-schema'
+    $schema=Join-Path ([Environment]::GetFolderPath('Windows')) 'schemas\CodeIntegrity\cipolicy.xsd'
+    $validation=Test-TagPolicySchema $xml $schema;$report.schemaIssues=$validation.issues
+    if (!$validation.valid) {throw 'Tag policy rejected by installed Windows schema'}
+    $report.policySchemaValidated=$true
+    $phase='compile-tag-policy'
     & $convert $xml $cip | Out-Null
     Assert-ProbePlainPath $cip
     if ((Get-Item -LiteralPath $cip).Length -gt 1MB) {throw 'Compiled policy size limit'}
+    $report.policyCompilationCompleted=$true
     $phase='verify-new-policy-identity'
     if ((Get-OwnedTagPolicy $id).present) {throw 'Policy GUID already exists; no replacement allowed'}
     $journal=@{schema='ewp-tag-trial-journal-v1';policyId=$id.ToString('B');preexistingAbsent=$true;activationIntent=$true;cipSha256=(Get-FileHash -LiteralPath $cip -Algorithm SHA256).Hash}
@@ -47,7 +54,7 @@ try {
     $start=[Diagnostics.ProcessStartInfo]::new();$start.FileName=Join-Path ([Environment]::GetFolderPath('System')) 'WindowsPowerShell\v1.0\powershell.exe';$start.UseShellExecute=$false;$start.CreateNoWindow=$true
     $start.Arguments='-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand '+[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code))
     $watch=@{cancel=$cancel;process=[Diagnostics.Process]::Start($start)}
-    $phase='activate-owned-tag-policy';$intent=$true
+    $phase='activate-owned-tag-policy';$intent=$true;$report.activationAttempted=$true
     $null=Invoke-TagCi -Arguments @('-up',$cip,'-json')
     if (!(Get-OwnedTagPolicy $id).present) {throw 'Owned policy not listed after update; no app launch requested'}
     $activated=[datetime]::UtcNow
@@ -111,9 +118,11 @@ try {
     }
 } finally {
     if ($valid) {
+        $report.activationAttempted=$intent
         if ($intent) {
+            $report.cleanupMode='OWNED_POLICY_REMOVAL'
             try {$cleanup=Remove-OwnedTagPolicy $RunDirectory;$report.cleanupConfirmed=$cleanup.confirmed} catch {$report.cleanupConfirmed=$false;$report.cleanupErrorType=$_.Exception.GetType().FullName;$report.cleanupErrorCode=[int]$_.Exception.HResult}
-        } else {$report.cleanupConfirmed=$true}
+        } else {$report.cleanupConfirmed=$true;$report.cleanupMode='NOT_ACTIVATED'}
         if ($script:TagCiMutationUncertain) {$report.cleanupConfirmed=$false;$report.mutationTimeoutNeedsFollowup=$true}
         if ($watch) {
             if ($report.cleanupConfirmed) {$null=$watch.cancel.Set();$null=$watch.process.WaitForExit(5000)}

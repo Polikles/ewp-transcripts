@@ -15,7 +15,7 @@
   </FileRules>
 
   <Signers>
-    <Signer ID="ID_SIGNER_F_1">
+    <Signer ID="ID_SIGNER_F_1" Name="EwP F11 Microsoft WebView2">
       <CertRoot Type="TBS" Value="B52C1E712CF71D080614DDF95F8258BE0738C0722BD8A55F0AF4361BACEE35B6D73DCACB1B9DE10B5FD28508A3A50EAE" />
       <CertPublisher Value="Microsoft Corporation" />
       <FileAttribRef RuleID="ID_FILEATTRIB_F_1" />
