@@ -110,9 +110,9 @@ if (window.chrome?.webview && document.querySelector("#telemetry-panel")) {
         saved = result;
         message = result.configured
           ? (response.restart_required ? "Filter configured. Save your work and restart EwP to apply it to a new window."
-              : "Filter configuration is enabled. This verifies settings, not all network traffic or helper processes.")
-          : result.status === "policy-check-required" && response.restart_required ? "Save your work and restart EwP. The blocking rule passed local checks; full policy verification requires administrator permission."
-              : result.status === "policy-check-required" ? "Filter is enabled in settings; the blocking rule and local checks passed. Full policy verification requires administrator permission. This does not verify network traffic."
+              : "Filter is enabled.")
+          : result.status === "policy-check-required" && response.restart_required ? "Save your work and restart EwP. Verification requires administrator permission."
+              : result.status === "policy-check-required" ? "Filter is enabled in settings. Verification requires administrator permission."
               : result.status === "disabled" ? "Filter disabled. If a connection problem persists, restart EwP."
               : "The filter state could not be confirmed. You can try switching it off; administrator permission is required.";
       }

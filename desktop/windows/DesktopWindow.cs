@@ -166,6 +166,7 @@ sealed partial class DesktopWindow : Window
                     bool enable = change && value.GetProperty("enabled").GetBoolean();
                     string filterAction = verify ? "verify" : enable ? "enable" : "disable";
                     filterBusy = true;
+                    FilterConfirmation? progress = null;
                     try
                     {
                         if ((change || verify) && !FilterConfirmation.Confirm(this, appearance,
@@ -177,7 +178,12 @@ sealed partial class DesktopWindow : Window
                             core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result = new NativeFilterResult("cancelled") })); return;
                         }
                         NativeFilterResult result;
-                        try { result = (change || verify) ? await NativeFilterController.Change(filterAction) : await NativeFilterController.Run("status"); }
+                        try { result = (change || verify) ? await NativeFilterController.Change(filterAction, () =>
+                        {
+                            if (!closed) progress = FilterConfirmation.ShowProgress(this, appearance,
+                                verify ? T("Checking the filter, please wait…", "Sprawdzanie filtra, proszę czekać…")
+                                       : T("Applying changes, please wait…", "Stosowanie zmian, proszę czekać…"), pl);
+                        }) : await NativeFilterController.Run("status"); }
                         catch { result = NativeFilterResult.Unknown; }
                         if (change || verify) SaveFilterDiagnostic(filterAction, result);
                         if (change && result.Success) filterRestartPending = enable && result.configured;
@@ -185,6 +191,7 @@ sealed partial class DesktopWindow : Window
                     }
                     finally
                     {
+                        progress?.Dispose();
                         filterBusy = false;
                         if (filterCloseBlocked && ready && !closed) { filterCloseBlocked = false; notice.Visibility = Visibility.Collapsed; }
                     }

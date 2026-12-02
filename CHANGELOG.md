@@ -4,6 +4,16 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.9 — 2026-12-02 (internal Windows candidate)
+
+- Show a centered themed progress window after filter UAC consent, with an indeterminate
+  indicator until enable/disable or read-only verification finishes. Restore access to the
+  owner window on completion or failure; UAC cancellation keeps the previous setting.
+- Shorten EN/PL filter status messages. Detailed scope and verification limits remain in
+  the guide and structured diagnostics; the configuration checks themselves are unchanged.
+- Record successful owner 0.26.8 initial/embedded test, ordinary local safeguards, explicit
+  verification/cancellation and live disable. These do not qualify network enforcement.
+
 ## 0.26.8 — 2026-12-02 (internal Windows candidate)
 
 - Handle the observed CiTool policy-inventory E_ACCESSDENIED separately: ordinary startup

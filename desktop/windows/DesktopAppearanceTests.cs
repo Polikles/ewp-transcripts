@@ -69,6 +69,16 @@ sealed partial class DesktopWindow
     async Task CheckPersonalization(string locale, string theme)
     {
         CheckSurfaceTheme(locale + "-live-theme");
+        using (var progress = FilterConfirmation.ShowProgress(this, appearance,
+            locale == "pl" ? "Stosowanie zmian, proszę czekać…" : "Applying changes, please wait…", locale == "pl"))
+        {
+            await Task.Delay(50);
+            Check(progress.IsVisible && !IsEnabled && Equals(progress.Background, Background)
+                && Equals(progress.Foreground, Foreground), "filter progress matches the current theme and blocks duplicate input");
+            progress.Close();
+            Check(progress.IsVisible && !IsEnabled, "filter progress cannot be dismissed before the operation finishes");
+        }
+        Check(IsEnabled, "filter progress completion restores owner interaction");
         var visible = view.Visibility;
         view.Visibility = Visibility.Hidden;
         await Task.Delay(120);

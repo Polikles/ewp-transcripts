@@ -5,11 +5,14 @@ using System.Windows.Media;
 
 namespace EwP.Desktop;
 
-// The OS owns UAC. This is only EwP's preceding, ordinary-user confirmation window.
-sealed class FilterConfirmation : Window
+// The OS owns UAC. EwP's confirmation and authorized-operation progress share this surface.
+sealed class FilterConfirmation : Window, IDisposable
 {
-    FilterConfirmation(Window owner, Appearance appearance, string text, bool pl)
+    readonly bool progress, ownerWasEnabled;
+    bool finished;
+    FilterConfirmation(Window owner, Appearance appearance, string text, bool pl, bool progress = false)
     {
+        this.progress = progress; ownerWasEnabled = owner.IsEnabled;
         Owner = owner; Title = "EwP Transcripts"; Icon = owner.Icon; FontFamily = owner.FontFamily;
         Background = owner.Background; Foreground = owner.Foreground;
         ShowInTaskbar = false; ResizeMode = ResizeMode.NoResize;
@@ -21,20 +24,30 @@ sealed class FilterConfirmation : Window
         panel.Children.Add(new TextBlock { Text = pl ? "Filtr prywatności" : "Privacy filter", FontSize = 21,
             FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14), TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(new TextBlock { Text = text, FontSize = 14, TextWrapping = TextWrapping.Wrap });
-        var actions = new WrapPanel { Margin = new Thickness(0, 22, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
-        foreach (bool accept in new[] { false, true })
+        if (progress)
         {
-            var button = new Button { Content = accept ? (pl ? "Kontynuuj" : "Continue") : (pl ? "Anuluj" : "Cancel"),
-                IsCancel = !accept, IsDefault = !accept, MinWidth = 100, Padding = new Thickness(16, 8, 16, 8),
-                Margin = new Thickness(8, 0, 0, 8), Style = ButtonStyle(appearance.Theme == "dark"), Foreground = Foreground };
-            button.Click += (_, _) => DialogResult = accept;
-            actions.Children.Add(button);
+            panel.Children.Add(new ProgressBar { IsIndeterminate = true, Height = 6, Margin = new Thickness(0, 22, 0, 0),
+                Foreground = (Brush)new BrushConverter().ConvertFromInvariantString(appearance.Theme == "dark" ? "#b3d5e4" : "#24485c")! });
         }
-        panel.Children.Add(actions);
+        else
+        {
+            var actions = new WrapPanel { Margin = new Thickness(0, 22, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
+            foreach (bool accept in new[] { false, true })
+            {
+                var button = new Button { Content = accept ? (pl ? "Kontynuuj" : "Continue") : (pl ? "Anuluj" : "Cancel"),
+                    IsCancel = !accept, IsDefault = !accept, MinWidth = 100, Padding = new Thickness(16, 8, 16, 8),
+                    Margin = new Thickness(8, 0, 0, 8), Style = ButtonStyle(appearance.Theme == "dark"), Foreground = Foreground };
+                button.Click += (_, _) => DialogResult = accept;
+                actions.Children.Add(button);
+            }
+            panel.Children.Add(actions);
+        }
         Content = new Border { Background = Background, Padding = new Thickness(24),
             Child = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = panel } };
         SourceInitialized += (_, _) => TitleBar.Apply(this, appearance);
+        Closing += (_, e) => { if (progress && !finished) e.Cancel = true; };
+        Closed += (_, _) => { if (progress) owner.IsEnabled = ownerWasEnabled; };
     }
     static Style ButtonStyle(bool dark)
     {
@@ -65,4 +78,19 @@ sealed class FilterConfirmation : Window
     }
     internal static bool Confirm(Window owner, Appearance appearance, string text, bool pl) =>
         new FilterConfirmation(owner, appearance, text, pl).ShowDialog() == true;
+    internal static FilterConfirmation ShowProgress(Window owner, Appearance appearance, string text, bool pl)
+    {
+        var window = new FilterConfirmation(owner, appearance, text, pl, progress: true);
+        try { window.Show(); owner.IsEnabled = false; return window; }
+        catch { window.Dispose(); throw; }
+    }
+    public void Dispose()
+    {
+        if (!progress || finished) return;
+        finished = true;
+        var owner = Owner!;
+        owner.IsEnabled = ownerWasEnabled;
+        Close();
+        if (ownerWasEnabled && owner.IsVisible) owner.Activate();
+    }
 }

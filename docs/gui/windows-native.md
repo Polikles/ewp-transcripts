@@ -90,3 +90,7 @@ denies active-policy inventory access, Settings explains the limit and offers Ve
 administrator permission. This optional UAC operation only reads configuration. Normal startup
 never elevates. A complete check is a point-in-time result; later refresh uses ordinary checks
 again rather than treating the earlier result as current proof.
+
+After Windows permission is accepted, a themed progress window stays visible while EwP
+applies changes or checks the filter. It closes on completion or failure and restores
+interaction with the application. Cancelling UAC keeps the previous setting.

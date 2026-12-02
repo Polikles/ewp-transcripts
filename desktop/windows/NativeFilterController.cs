@@ -110,12 +110,14 @@ static class NativeFilterController
         }
         catch (JsonException) { return NativeFilterResult.Failed("powershell-result", exitCode); }
     }
-    internal static async Task<NativeFilterResult> Change(string action)
+    internal static async Task<NativeFilterResult> Change(string action, Action? onAuthorized = null)
     {
         if (action is not ("enable" or "disable" or "remove" or "verify")) throw new InvalidDataException();
-        return Administrator ? await Run(action) : await Elevated(action);
+        if (!Administrator) return await Elevated(action, onAuthorized);
+        onAuthorized?.Invoke();
+        return await Run(action);
     }
-    static async Task<NativeFilterResult> Elevated(string action)
+    static async Task<NativeFilterResult> Elevated(string action, Action? onAuthorized)
     {
         string name = "ewp-filter-" + Guid.NewGuid().ToString("N");
         var sid = WindowsIdentity.GetCurrent().User ?? throw new UnauthorizedAccessException();
@@ -137,6 +139,8 @@ static class NativeFilterController
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(160));
             try
             {
+                // Process.Start returned after consent. Never show applying-progress on UAC cancellation.
+                onAuthorized?.Invoke();
                 var connection = pipe.WaitForConnectionAsync(timeout.Token);
                 if (await Task.WhenAny(connection, worker.WaitForExitAsync(timeout.Token)) != connection && !pipe.IsConnected) return NativeFilterResult.Failed(phase, worker.ExitCode);
                 await connection;

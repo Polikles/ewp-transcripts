@@ -1,66 +1,44 @@
-EwP Transcripts 0.26.8 — poprawka odczytu polityki filtra, 2026-12-02
+EwP Transcripts 0.26.9 — krótkie sprawdzenie okna oczekiwania, 2026-12-02
 
-Poprzednia sonda wskazała: CiTool zwraca zwykłemu użytkownikowi E_ACCESSDENIED
-(0x80070005). Pozostałe odczyty przeszły. To nie dowodzi utraty filtra ani jego
-skuteczności w sieci. Filtr pozostaje eksperymentalny i domyślnie wyłączony.
+Poprzednia seria 0.26.8 jest zakończona: test początkowy/wbudowany, lokalne kontrole
+włączonego filtra, pełna weryfikacja z UAC i anulowanie oraz wyłączenie przeszły.
+Nie powtarzaj transkrypcji, modeli, SetupOnly, usuwania outputs ani pomiarów sieci.
 
-1. Zaktualizuj bieżącą instalację EwP-Setup-0.26.8-windows-x64.exe, zachowując
+1. Zaktualizuj bieżącą instalację EwP-Setup-0.26.9-windows-x64.exe, zachowując
    modele i pracę. Zapisz raport aktualizacji. Uruchom program normalnie.
-   Filtr, który wcześniej wyłączyłeś, powinien pozostać wyłączony.
-   Okno potwierdzenia EwP przed UAC powinno używać motywu i języka aplikacji.
-   Systemowy UAC zachowuje wygląd Windows.
 
-2. W ZWYKŁYM PowerShell tego samego konta Windows, w katalogu paczki:
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -SelfTest
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected initial
-   Popraw ścieżkę, jeśli trzeba. Drugi krok uruchamia również nowy syntetyczny
-   test kontrolera aplikacji (bez AppControl/zapory/UAC). Jeśli FAIL, zachowaj ZIP
-   i przerwij próbę włączania. To inny test niż jednorazowa sonda Read-EwPNativeFilter.
+2. W Ustawienia i informacje > Prywatność i telemetria włącz filtr, potwierdzając
+   komunikat i UAC z tego samego konta Windows. Po akceptacji UAC powinno pojawić
+   się okno zgodne z motywem EwP: „Stosowanie zmian, proszę czekać…” z ruchomym
+   wskaźnikiem. Ma pozostać do zakończenia operacji, potem zniknąć i odblokować GUI.
+   Komunikat o konieczności zapisania pracy/restartu pozostaje. Zapisz pracę
+   i uruchom EwP ponownie.
 
-3. Włącz filtr w Ustawienia i informacje > Prywatność i telemetria; potwierdź
-   komunikat i UAC z TEGO SAMEGO konta. Nie powtarzaj anulowania UAC przy włączaniu
-   ani transkrypcji — te próby już przeszły. Zapisz pracę i uruchom EwP ponownie.
-   Start nie powinien wywołać UAC. Przełącznik ma być włączony, a opis ma mówić,
-   że reguła blokująca i lokalne kontrole przeszły, lecz pełne sprawdzenie polityki
-   wymaga uprawnień administratora. To zamierzony zakres zwykłego odczytu.
+3. Zwykły stan powinien brzmieć dokładnie:
+   „Filtr jest włączony w ustawieniach. Weryfikacja wymaga uprawnień administratora.”
+   Kliknij „Sprawdź politykę z uprawnieniami administratora” i zaakceptuj UAC.
+   Okno oczekiwania pokaże „Sprawdzanie filtra, proszę czekać…”. Po zakończeniu:
+   „Filtr jest włączony.”
+   Odświeżenie stanu nadal wykonuje zwykły odczyt i pokazuje pierwszy komunikat.
+   To te same kontrole konfiguracji co w 0.26.8, z krótszym opisem; nie mierzą ruchu.
 
-4. Kliknij nowy przycisk „Sprawdź politykę z uprawnieniami administratora”.
-   Potwierdź okno EwP, lecz za pierwszym razem anuluj UAC: ustawienie ma pozostać
-   włączone. Ponów tę SAMĄ weryfikację, akceptując UAC. Ma pojawić się potwierdzenie
-   konfiguracji. Weryfikacja tylko czyta; nie włącza ani nie wyłącza filtra.
-   Po „Odśwież stan filtra” znów zobaczysz opis zakresu odczytu zwykłego użytkownika.
-   Nie utrzymujemy poprzedniego pełnego potwierdzenia jako nowego dowodu stanu.
-   Następnie:
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected enabled
-   PASS_LOCAL_GUARDS_POLICY_UNVERIFIED jest poprawnym wynikiem zwykłego odczytu:
-   lokalne zabezpieczenia sprawdzono, aktywnej polityki nie odczytano. W JSON osobno
-   zachowany jest wynik ostatniej operacji GUI, w tym pełnej weryfikacji z UAC.
-   Jeśli zamiast tego FAILED/UNCONFIRMED — zachowaj ZIP i zgłoś wynik.
+4. Wyłącz filtr. Sprawdź zniknięcie okna oczekiwania oraz możliwość korzystania
+   z GUI po zakończeniu. Wystarczy krótka informacja o wyglądzie/działaniu okna
+   i raport aktualizacji do incoming/0.26.9 na VM. Nie potrzeba trzech ZIP-ów
+   z powtórki poprzednich testów. Anulowanie UAC nadal zachowuje ustawienie;
+   wtedy okno stosowania zmian się nie pojawia. Nie anuluj operacji przez
+   zabijanie procesu ani ręczne usuwanie polityk Windows.
 
-5. Sprawdź krótko przełączanie ustawień i odtwarzanie/przewijanie istniejącego
-   nagrania. Wyłącz filtr i zaakceptuj UAC. Stan ma być wyłączony. Wykonaj:
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected disabled
-   Po ponownym uruchomieniu filtr ma nadal być wyłączony.
-
-Prześlij TYLKO metadata ZIP-y, raport aktualizacji i krótką informację o GUI,
-weryfikacji oraz jej anulowaniu do incoming/f11-native-filter-0.26.8 na VM.
-Nie powtarzaj SetupOnly, usuwania outputs, modeli, ASR/offline ani przechwytywania
-sieci. ZIP zawiera jeden JSON bez ścieżek, PID/SID, identyfikatorów polityk/reguł,
-sekretów, audio i transkrypcji. Stara historia GUI z 0.26.7 może zostać pominięta
-przy pierwszym odczycie; nie jest to błąd nowej konfiguracji.
-
-Awaryjne wyłączenie bez GUI, ze zwykłego terminala tego samego konta:
+Jeżeli wystąpi nowy błąd stanu, możesz zebrać metadane do zgłoszenia (ZWYKŁY terminal
+tego samego konta; zmień ścieżkę/Expected zgodnie z bieżącym stanem):
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected disabled
+Awaryjne wyłączenie bez GUI z użyciem aktualnego EXE:
   & 'D:\tranzkribtz\EwP.Transcripts.exe' --network-filter-disable
-Argument jest obsługiwany od 0.26.7; nie używaj EXE 0.26.6 ani starszego. Przy błędzie
-zachowaj wyniki; nie usuwaj ręcznie polityk Windows.
+Nie wysyłaj nagrań, transkrypcji, tokenów ani profilu przeglądarki.
 
-Zakres i koszt: filtr dotyczy pasujących głównych okien EwP na tym komputerze,
-a nie całej grupy procesów. Procesy pomocnicze, systemowe i transport Python/chmura
-pozostają poza zakresem. Windows11 24H2+ x64/ConfigCI/CiTool/PolicyAppId; polityki firmy
-mogą blokować obsługę i nie są obchodzone. UAC jest wymagany przy zmianie, dobrowolnej
-pełnej weryfikacji i sprzątaniu odinstalowania/powrotu do wersji bez obsługi filtra.
-Nie ma usługi ani automatycznego podnoszenia uprawnień. Zwykły profil i aktualizacje
-Evergreen pozostają; aktualizacje komponentów i zgodność filtra wymagają dalszego
-przeglądu przy rozwoju i wydaniach. Nie ma gwarancji zerowego ruchu sieciowego.
-F11 i akceptacja ryzyk pozostają otwarte. Dalsze testy utrzymania/naprawy/odinstalowania
-pozostają do zaplanowania po sprawdzeniu poprawki; nie odinstalowuj teraz programu.
+Zakres pozostaje bez zmian: eksperymentalny filtr głównego procesu okna, domyślnie
+wyłączony, dla pasujących okien EwP na tym komputerze. Procesy pomocnicze, system
+oraz transport Python/chmura pozostają poza zakresem. Pełna kontrola konfiguracji
+jest odczytem w danej chwili, a nie dowodem zablokowania wszystkich połączeń.
+Testy utrzymania przy aktualizacji/naprawie i sprzątania przy odinstalowaniu/powrocie
+pozostają osobnym kolejnym krokiem; nie odinstalowuj programu dla tej próby GUI.

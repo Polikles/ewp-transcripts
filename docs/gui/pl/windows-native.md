@@ -91,3 +91,8 @@ odczytu aktywnych polityk, program informuje o ograniczeniu i pokazuje przycisk 
 politykę z uprawnieniami administratora”. Jest to dobrowolny odczyt z UAC, bez zmiany filtra.
 Zwykłe uruchomienie nie podnosi uprawnień. Wynik pełnej kontroli dotyczy chwili jej wykonania;
 późniejsze odświeżenie ponownie pokazuje zakres odczytu zwykłego użytkownika.
+
+Po zaakceptowaniu uprawnień Windows wyświetla się okno postępu zgodne z motywem EwP.
+Przy zmianie filtra pokazuje „Stosowanie zmian, proszę czekać…”, a przy samym sprawdzeniu
+„Sprawdzanie filtra, proszę czekać…”. Okno zamyka się po zakończeniu operacji lub błędzie
+i przywraca dostęp do programu. Anulowanie UAC zachowuje dotychczasowe ustawienie.

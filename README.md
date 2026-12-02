@@ -110,7 +110,7 @@ interaction.
 The software is provided without warranty, as described in Sections 15 and 16 of the GNU
 AGPL. Alternative licensing terms may be available directly from the copyright holder.
 
-Windows native0.26.8 test candidate: Settings > Privacy and telemetry includes an optional
+Windows native0.26.9 test candidate: Settings > Privacy and telemetry includes an optional
 experimental filter for the main EwP browser process. It starts OFF and requires same-account
 UAC to change, plus an EwP restart after enabling. It applies to matching EwP windows on the
 computer; helper processes and Python/cloud traffic are outside its scope. It is not a zero-egress

@@ -54,9 +54,9 @@ try {
         $s=[IO.File]::ReadAllText($path)|ConvertFrom-Json
         if ($s.kind -cne 'ewp-transcripts-managed-v1' -or [IO.Path]::GetFullPath($s.root).TrimEnd('\') -ine $root) {throw 'Managed installation identity mismatch'}
     }
-    if ($s.version -cne '0.26.8' -or $s.active -cnotmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'This check requires the installed0.26.8 candidate'}
+    if ($s.version -cne '0.26.9' -or $s.active -cnotmatch '^versions[/\\][a-zA-Z0-9.\-]+$') {throw 'This check requires the installed0.26.9 candidate'}
     $exe=Join-Path $root ($s.active+'\control\EwP.Transcripts.exe');Assert-PlainFilterTestPath $exe
-    if ([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion -cne '0.26.8.0') {throw 'Native candidate version mismatch'}
+    if ([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion -cne '0.26.9.0') {throw 'Native candidate version mismatch'}
     $id=[Security.Principal.WindowsIdentity]::GetCurrent().User
     $parent=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'EwPTranscriptsState';Assert-PlainFilterTestPath $parent
     if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).DriveType -ne 'Fixed' -or [IO.DriveInfo]::new([IO.Path]::GetPathRoot($parent)).DriveType -ne 'Fixed') {throw 'Local fixed storage required'}
@@ -67,7 +67,7 @@ try {
     $actual=Get-Acl -LiteralPath $directory
     if (!$actual.AreAccessRulesProtected -or $actual.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $id.Value) {throw 'Private output ACL mismatch'}
     foreach ($rule in $actual.Access) {if ($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value -notin @($id.Value,'S-1-5-18')) {throw 'Private output ACL grant mismatch'}}
-    $report=@{schema='ewp-native-filter-check-v1';version='0.26.8';expected=$Expected;recordedUtc=[datetime]::UtcNow.ToString('o');result='INCOMPLETE';selfTest=$null;configuration=$null;lastGuiAction=$null;lastGuiActionReadError=$false;policyChanged=$false;newCapture=$false;nativeEnforcementProven=$false;wholeApplicationIsolation=$false;rawIncluded=$false}
+    $report=@{schema='ewp-native-filter-check-v1';version='0.26.9';expected=$Expected;recordedUtc=[datetime]::UtcNow.ToString('o');result='INCOMPLETE';selfTest=$null;configuration=$null;lastGuiAction=$null;lastGuiActionReadError=$false;policyChanged=$false;newCapture=$false;nativeEnforcementProven=$false;wholeApplicationIsolation=$false;rawIncluded=$false}
     if ($Expected -eq 'initial') {
         Write-Host 'Running embedded synthetic controller self-test; no firewall/AppControl/UAC changes.'
         $report.selfTest=Invoke-InstalledFilterCheck $exe '--network-filter-self-test'
@@ -81,7 +81,7 @@ try {
             Assert-PlainFilterTestPath $last
             if ((Get-Item -LiteralPath $last).Length -gt 8192) {throw 'Diagnostic size bound'}
             $history=[IO.File]::ReadAllText($last)|ConvertFrom-Json
-            if ($history.schema -cne 'ewp-native-filter-action-v1' -or $history.application_version -cne '0.26.8' -or $history.action -cnotin @('enable','disable','verify')) {throw 'Unconfirmed last-action metadata'}
+            if ($history.schema -cne 'ewp-native-filter-action-v1' -or $history.application_version -cne '0.26.9' -or $history.action -cnotin @('enable','disable','verify')) {throw 'Unconfirmed last-action metadata'}
             $stamp=[DateTimeOffset]::MinValue
             if (![DateTimeOffset]::TryParse([string]$history.recorded_utc,[ref]$stamp)) {throw 'Invalid last-action time'}
             $report.lastGuiAction=@{action=$history.action;recordedUtc=$stamp.ToUniversalTime().ToString('o');metadata=(ConvertTo-FilterTestMetadata ($history.result|ConvertTo-Json -Compress) -AllowCancelled)}

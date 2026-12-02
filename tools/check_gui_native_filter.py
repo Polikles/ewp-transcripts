@@ -118,7 +118,9 @@ def main() -> None:
         refresh.click()
         expect(toggle).to_be_checked()
         assert not toggle.evaluate("e=>e.indeterminate")
-        expect(status).to_contain_text("requires administrator permission")
+        expect(status).to_have_text(
+            "Filter is enabled in settings. Verification requires administrator permission."
+        )
         expect(verify).to_be_visible()
         expect(recovery).to_be_hidden()
         count = page.evaluate("__nativeMessages.filter(m=>m.type==='network-filter-change').length")
@@ -129,19 +131,25 @@ def main() -> None:
         expect(verify).to_be_visible()
         page.evaluate("__filterReply='normal'")
         verify.click()
-        expect(status).to_contain_text("Filter configuration is enabled")
+        expect(status).to_have_text("Filter is enabled.")
         expect(verify).to_be_hidden()
         assert count == page.evaluate(
             "__nativeMessages.filter(m=>m.type==='network-filter-change').length"
         )
         refresh.click()
         expect(verify).to_be_visible()
-        expect(status).to_contain_text("requires administrator permission")
+        expect(status).to_have_text(
+            "Filter is enabled in settings. Verification requires administrator permission."
+        )
         cases.append(
             "partial ordinary checks are distinct; explicit verification/cancel never changes preference; refresh does not reuse cached full success"
         )
         page.locator("#gui-locale").select_option("pl")
-        expect(status).to_contain_text("uprawnień administratora")
+        expect(status).to_have_text(
+            "Filtr jest włączony w ustawieniach. Weryfikacja wymaga uprawnień administratora."
+        )
+        verify.click()
+        expect(status).to_have_text("Filtr jest włączony.")
         page.locator("#gui-locale").select_option("en")
         page.evaluate("__filterRestart=true")
         refresh.click()

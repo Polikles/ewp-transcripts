@@ -1,14 +1,11 @@
 # Experimental native main-browser filter: integration contract
 
-Current Windows diagnosis2026-12-02: ordinary CiTool -lp -json returns E_ACCESSDENIED
-(-2147024891/0x80070005); ledger/ACL, profiles, compiled policy and absent-rule reads pass.
-0.26.8 separates validated local guards from unavailable active-policy inventory; it reports
-policy-check-required rather than treating this specific permission limit as a generic failure.
-Other inventory errors, absent/foreign/malformed rules, profile and compiled-file failures remain
-failures. A new explicit read-only verification uses the existing same-account UAC/peer-checked
-worker. Normal startup/refresh never elevates or reuses an older privileged success as live proof.
-[Permission checkpoint](../checkpoints/2026-12-02-f11-policy-read-permission.md).
-Themed confirmation is included in this candidate. Actual new Windows paths remain pending.
+Current Windows feedback2026-12-02:0.26.8 embedded test, ordinary local safeguards and live
+disable pass in metadata. Owner observes successful explicit administrator verification in GUI;
+the later enabled ZIP retains a subsequently cancelled verify, not the earlier full result.
+0.26.9 adds ONLY themed post-consent progress and concise EN/PL status copy. Checks, partial/
+full distinction, UAC authority and filter scope remain. [UI checkpoint](../checkpoints/2026-12-02-f11-filter-ui-feedback.md).
+Actual new progress behavior/added WPF assertions await a brief visual check; no ASR repeat.
 
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
 chooses MANUAL enablement in the first test package. This is a candidate for Windows tests,
