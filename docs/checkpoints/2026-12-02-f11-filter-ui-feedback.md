@@ -74,3 +74,6 @@ Extracted wrapper SelfTest PASS; current locked native and installer builds succ
 warnings. New Windows progress/added WPF assertions remain unqualified; brief visual feedback
 only next. Owned test server stopped, reviewed content-free methods/evidence retained privately,
 disposable tooling removed; public digest-checked SDK/PS archives retained as reusable caches.
+
+Owner subsequently confirms0.26.9 visual steps1–4 PASS; current scope and next maintenance
+preparation are recorded in [the PASS checkpoint](2026-12-02-f11-filter-ui-pass.md).

@@ -1,0 +1,34 @@
+{
+  "schema": "ewp-filter-ui-owner-pass-v1",
+  "date": "2026-12-02",
+  "version": "0.26.9",
+  "productSource": "c0ea13f937b8464be0f18570b9966bb716088676",
+  "evidenceType": "owner-reported manual steps1-4 PASS plus private setup report",
+  "ownerSteps": {
+    "updateAndLaunch": "PASS",
+    "postConsentApplyingProgressAndRestart": "PASS",
+    "partialFullStatusAndCheckingProgress": "PASS",
+    "disableAndRestoredGuiInteraction": "PASS"
+  },
+  "notInferred": [
+    "all locale/theme combinations",
+    "new cancellation/failure/forced-close tests",
+    "instrumented WPF SelfTest execution",
+    "new ASR/offline/network-enforcement tests",
+    "active-filter maintenance or uninstall cleanup"
+  ],
+  "setupReport": {
+    "bytes": 13521,
+    "sha256": "72df8b0e64d9f8849362f2241bf2ed891d36549426e18952bde1e89f18cfa8cc",
+    "lineCount": 258,
+    "markerCounts": {
+      "0.26.9": 6,
+      "Pinned local models preserved": 1,
+      "Automatic diagnostics completed": 1,
+      "Traceback": 0
+    }
+  },
+  "networkEnforcementProven": false,
+  "riskOrFinalPolicyApproved": false,
+  "f11": "OPEN"
+}

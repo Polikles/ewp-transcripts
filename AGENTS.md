@@ -1,29 +1,26 @@
-# Current —0.26.8 basic checks PASS;0.26.9 progress/copy candidate READY,2026-12-02
+# Current — owner0.26.9 visual steps1–4 PASS; maintenance preparation next,2026-12-02
 
-Owner input incoming/0.26.8: all3 ZIPs/CRC/fields/hash+initial standalone match PASS. Initial/
-embedded SelfTest and disable PASS_CONFIGURATION_ONLY; enabled PASS_LOCAL_GUARDS_POLICY_UNVERIFIED.
-Owner observes successful full admin verify in GUI; later enabled ZIP retains subsequent VERIFY
-CANCELLED, not earlier full success. Preserve evidence distinction, no invented snapshot/new ASR/
-player/OFF-restart observation. Setup13524B/42dd9b79… diagnostics/models preserved. F11 OPEN.
-Checkpoint docs/checkpoints/2026-12-02-f11-filter-ui-feedback.md + evidence/delivery receipt.
-Clean product source c0ea13f937b8464be0f18570b9966bb716088676; QA-only format848bb72 follows.
-0.26.9: same checks/scope; concise EN/PL partial/full statuses; themed post-consent progress,
-read-only wording for verify, finally restores owner/focus. UAC cancel before callback; no new
-system action/pin/default/service. Added actual WPF UI assertions compiled/PENDING Windows.
-Gate1348/20skips/2warnings,11 Chromium exact EN/PL cases, C# protocol/7 rendered PS/actual synthetic
-and extracted wrapper PASS. Pinned native/installer build succeeds. Workspace packet:
-deliveries/ewp-native-filter-0.26.9/EwP-Windows-native-filter-0.26.9.zip,
-136252741B SHA256c08e548b1ad6e3f172808a08bbe7aaba1c55b79defdfe29d4b7e272315ac5be5.
-4 exact members/CRC/manifest/Git source/249+244 bundle entries/native+installer PE/version/original
-name PASS. Installer142333774B (+1024B). No own browser runtime/model/dependency pin change.
-Next OWNER only SHORT0.26.9 visual instructions: update/save report, post-UAC applying/checking
-progress, exact brief statuses and restored GUI interaction; leave filter OFF. Feedback/report
-to incoming/0.26.9. NO three-ZIP/config/ASR/models/SetupOnly/outputs/offline/probe/new trace repeat.
-Targeted active-filter maintenance/repair/cleanup qualification remains a separate next step.
-ENv18 DRAFT archived ALONE/locala9279a5; V1–V17/145 rows/old packets immutable. No risk/final EN/
-PL/policy/attestations/release/push/Actions/paid calls. Temporary methods/evidence private, own
-server stopped/tools removed; checked public SDK/PS archives cached for reuse. Older NEXT blocks
-are historical. Legacy standalone-probe SelfTest FAIL remains preserved, not current release gate.
+Owner explicitly reports ALL four delivered visual steps PASS: update/launch, applying progress
+and restart, concise partial/full/checking status, live disable and restored GUI interaction.
+Checkpoint docs/checkpoints/2026-12-02-f11-filter-ui-pass.md + content-free evidence. Incoming
+windows-0.26.9 setup13521B/SHA25672df8b0e64d9f8849362f2241bf2ed891d36549426e18952bde1e89f18cfa8cc
+matches version/models-preserved/diagnostics markers. No new ASR/network/cancel/failure/forced-
+close/all-theme assertion or instrumented WPF SelfTest execution inferred. Prior passes retained.
+Product c0ea13f/0.26.9/packet c08e548b… unchanged, no code/new installer/test-suite repeat here.
+NEXT ASSISTANT: prepare ONE bounded maintenance instruction+metadata kit: repair/upgrade with
+filter ON, available supported rollback (0.26.8→existing0.26.9 update avoids artificial build),
+legacy rollback cleanup ONLY if verified material exists, confirmed uninstall exact-own-rule/
+tag absence before files while preserving selected work/models. Capture private owned identity
+BEFORE cleanup; privileged CiTool read separate from ordinary checks, metadata export only.
+No automatic/user-system mutation, policy-prefix deletion, audit/trace/cloud/model operation.
+Missing rollback candidate recorded NOT PERFORMED; don't invent previous runtime or force
+reinstall/download. This kit is NEXT PREPARATION, not ready or already run; owner has no new
+commands to execute now. Do not repeat basic toggle/GUI/ASR/models/SetupOnly/outputs/offline/probe.
+ENv18/a9279a5 latest IMMUTABLE formal snapshot; current manual PASS goes in next consolidated
+EN revision after maintenance, no full report clone for this short acknowledgment. F11 OPEN;
+no network-enforcement/risk/final-policy approval. EN acceptance then PL/privacy, then attestations/
+release. No push/Actions/paid call/default-on adoption. Prior reports/145 rows/packets frozen.
+Earlier NEXT blocks below are historical. See checkpoint for scope/unknowns and resume sequence.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 
