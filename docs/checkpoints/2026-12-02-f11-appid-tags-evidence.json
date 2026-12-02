@@ -54,7 +54,18 @@
     "pure_scope_ownership_classification_and_archive_tests": "PASS",
     "actual_private_projection_and_value_exclusion": "PASS",
     "instantiated_watchdog_apostrophe_ast": "PASS",
-    "final_extracted_kit": "PENDING",
+    "final_extracted_kit": {
+      "crc_exact_members_source_blob_manifest": "PASS",
+      "extracted_selftest_UTC": "PASS",
+      "extracted_selftest_Europe_Warsaw": "PASS",
+      "reject_tamper": "PASS",
+      "reject_missing": "PASS",
+      "reject_duplicate": "PASS",
+      "reject_linked": "PASS",
+      "reject_oversized": "PASS",
+      "reject_unsupported_os": "PASS",
+      "private_original_identity_full_paths_excluded": "PASS"
+    },
     "repository_gate": {
       "passed": 1344,
       "skipped": 20,
@@ -76,5 +87,6 @@
   "formal_report": "ENv12/51f8a21 unchanged",
   "f11": "OPEN",
   "provider_spend_usd": "0.0291461230985028369",
-  "push_actions_publication_paid_calls": false
+  "push_actions_publication_paid_calls": false,
+  "delivery_receipt": "2026-12-02-f11-appid-tags-delivery.json"
 }

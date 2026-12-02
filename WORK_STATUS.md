@@ -1,3 +1,14 @@
+AppId tag-trial v1 delivery READY2026-12-02. Source4be2c2e0d1c90b24389187883fb5b218e6dc2fd3,
+ZIP353279B SHA2567346f5b98a5f0b5aa2e770664cf9c7336e252fea84d4f629d35c3f8fe18012e3.
+13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw and six fail-closed
+cases PASS; private original GUID/full-path exclusion PASS. Full gate1344PASS/20skips/2warnings.
+Receipt docs/checkpoints/2026-12-02-f11-appid-tags-delivery.json. Ordinary SelfTest then trial;
+UAC helper temporarily ACTIVATES TAG-ONLY policy, no firewall block, EwP/control stay ordinary.
+Launch EwP desktop ONLY when prompted. Keep files until cleanup confirmed; finally/watchdog/
+guarded undo, power-loss caveat. ONLY metadataZIP to incoming/f11-appid-tags-v1. Windows tags/
+policy lifecycle/ABI/negative control PENDING; F11 OPEN, no network isolation or production change.
+No repeat readiness/model/reinstall/offline tests. ENv12/145rows unchanged. NO PUSH/Actions.
+
 # Current — AppId draft reviewed; tag-only trial next, 2026-12-02
 
 Owner Windows readiness and private XML reviewed. AppIDs=EwP.Transcripts.dll, PE OriginalFilename,
