@@ -1,21 +1,27 @@
-# Current — native filter0.26.7 integration candidate, 2026-12-02
+# Current — native filter0.26.7 packet READY, 2026-12-02
 
-Owner authorizes integration + Settings escape toggle; explicitly MANUAL enablement in first
-packet, default OFF. Native/PS/JS/manager implementation and local checks in progress; delivery
-NOT YET READY. Checkpoint docs/checkpoints/2026-12-02-f11-filter-integration.md and technical
-contract docs/security/F11_FILTER_INTEGRATION.md. Same-account UAC only for changes; normal
-startup/status ordinary-user. Protected machine ledger/files, exact main-only tag/rule, disabled-
-first guard, emergency CLI disable, cleanup before files/old-version rollback; native children/
-OS/Python outside scope. No global audit/path block/runtime copy/security-update freeze.
-1348 local tests +9 Chromium cases pass; Windows UAC/ACL/CI/FW/persistence/lifecycle PENDING.
-UV0.13.10 patch +digests/licenses adopted;155-package offline lock validation PASS. Other
-ML/Python/native/SDK/.NET pins unchanged; scoped component review/costs recorded. Final native
-cross-build/probe/gate/integration/source commit/immutable packet/digest/receipt STILL REQUIRED.
-Existing temp /tmp/ewp-native-filter.YHdTt7 owns SDK/nuget/public PowerShell/browser tooling and
-synthetic GUI; remove after completion, preserve content-free evidence. No owner test requested
-until delivered. ENv15/0a5ef85 remains latest DRAFT, prior reports/145 rows/prior packets frozen.
-F11 OPEN, no final risk acceptance/PL/policy/attestations/push/Actions/paid calls. Earlier status
-below retains history; this active checkpoint takes precedence.
+Owner-approved native-only Settings toggle; first packet MANUAL enablement/default OFF.
+Clean source b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb. Workspace delivery:
+deliveries/ewp-native-filter-0.26.7/EwP-Windows-native-filter-0.26.7.zip,
+136248484B SHA2566fa59c2ad8ddbc10279c6624e624ee19807850baed22e7c91c58f2c1c068052b.
+Checkpoint docs/checkpoints/2026-12-02-f11-filter-integration.md + evidence + delivery receipt.
+4 exact packet members/CRC/manifest/source match, extracted wrapper SelfTest PASS. Both source
+bundles/all hashes and AMD64 GUI/version/original native filename verified. Full gate1348PASS/
+20skips/2warnings, integration19PASS/4deselected,9 Chromium cases, actual C# protocol/rendered
+PS tests PASS. These do NOT qualify Windows UAC/ACL/CI/FW/ordinary reads/persistence/lifecycle.
+Next OWNER: ZIP instructions, update/no model download, initial off+embedded SelfTest, cancel
+UAC, enable/same-account UAC/save/restart, short existing local workflow/player, enabled status,
+live disable/disabled status/restart. Return only3 metadataZIPs+update report+observations to
+incoming/f11-native-filter-0.26.7. No SetupOnly/W02, outputs/W04, model/offline/raw trace repeats.
+Protected machine ledger/files, exact main-only tag/rule, disabled-first, emergency CLI disable,
+cleanup-before-files/old rollback; children/OS/Python remain outside scope. UV0.13.10 patch +
+verified hashes/same licences;155-package offline lock validation. Other dependency/model pins
+unchanged. Installer142329166B, +101376B vs0.26.6; no own browser runtime. NuGet sandbox audit
+warning resolved by approved force-restore; not a fresh universal vendor-code audit. Windows
+repair/update/uninstall/rollback follow-up remains pending after first feedback. Temporary SDK/
+NuGet/browser/PS tooling and fixtures removed; reviewed content-free methods/evidence private. ENv15/0a5ef85 remains latest
+DRAFT; V1–V15/145 rows/prior packets frozen. F11 OPEN, no final risk acceptance/PL/policy/
+attestations/push/Actions/paid calls. Earlier status below retains history.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 

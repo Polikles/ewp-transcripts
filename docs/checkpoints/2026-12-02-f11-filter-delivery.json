@@ -1,0 +1,71 @@
+{
+  "schema": "ewp-native-filter-delivery-v1",
+  "date": "2026-12-02",
+  "source_commit": "b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb",
+  "version": "0.26.7",
+  "source_clean": true,
+  "packet": {
+    "name": "EwP-Windows-native-filter-0.26.7.zip",
+    "bytes": 136248484,
+    "sha256": "6fa59c2ad8ddbc10279c6624e624ee19807850baed22e7c91c58f2c1c068052b",
+    "members": 4,
+    "crc": true
+  },
+  "products": {
+    "EwP-0.26.7-windows-x64.zip": {
+      "bytes": 76858964,
+      "sha256": "abccbcab1534caaffe75e98626193d854f644e63f74f7f5c8fb02ea1788aa18d"
+    },
+    "EwP-0.26.7-ubuntu-x64.zip": {
+      "bytes": 18713822,
+      "sha256": "a963e03b4706ebc7551fcfd2e6d9b01e89454a077a5702d8bc404411cdf84f94"
+    },
+    "EwP-Setup-0.26.7.exe": {
+      "bytes": 142329166,
+      "sha256": "ca76bc58c84bc75d477d829761f1c3d2a887f637d1260a0a8b8446c96dfbdee7"
+    },
+    "EwP-0.26.7-ubuntu-x64.tar.gz": {
+      "bytes": 35567493,
+      "sha256": "0e41cec4848fa9eeddf292ee5536c4310d5bdf2c3caf917d0410ffa15c6fdde9"
+    },
+    "Install-EwP-0.26.7.ps1": {
+      "bytes": 1426,
+      "sha256": "f750eb90bd0af34ae27176134dc145278dc3a30e66e0a2f9599f7c5af809a1bb"
+    },
+    "Install-EwP-0.26.7.sh": {
+      "bytes": 808,
+      "sha256": "e437d9e4a9197bf789d9ae651e018bb84d03e4d7436acd99c91cba4658b91bb3"
+    }
+  },
+  "bundles": {
+    "windows-x64": {
+      "members": 249,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true,
+      "nativeBytes": 65445442,
+      "nativeSha256": "e581ba6081adae87ccfdaeb2cc9035c4a8902b73cac4814784a7b8d4e39e9f73",
+      "nativeAmd64GuiVersionAndOriginalName": true
+    },
+    "ubuntu-x64": {
+      "members": 244,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true
+    }
+  },
+  "installer_amd64_gui_version": true,
+  "script_source_matches_commit": true,
+  "default_filter_enabled": false,
+  "windows_execution_qualified": false,
+  "nuget_audit": "Initial sandbox NU1900; approved force-restore afterward succeeds without warning; no claimed complete vendor audit",
+  "new_runtime_shipped": false,
+  "new_model_or_provider_test": false,
+  "whole_application_isolation": false,
+  "packet_denial_proven": false,
+  "push_or_actions": false,
+  "extracted_packet_manifest": "PASS; all 4 exact members/CRC, script matches committed source",
+  "extracted_wrapper_selftest": "PASS PowerShell7.6.10 Linux/Europe-Warsaw; not Windows qualification",
+  "installer_delta_vs_0266_bytes": 101376,
+  "independent_runtime_copy_shipped": false
+}

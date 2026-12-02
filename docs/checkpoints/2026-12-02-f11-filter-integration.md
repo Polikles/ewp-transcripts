@@ -4,7 +4,7 @@ Owner authorizes integration after ENv15, specifically an escape toggle in Setti
 answer: MANUAL enablement in the first test package. No production default/risk/final-policy
 acceptance or push/Actions. [Contract/costs/coverage](../security/F11_FILTER_INTEGRATION.md).
 
-Implementation in progress. Native-only toggle, same-account authenticated UAC worker,
+Implementation and local delivery complete; Windows qualification pending. Native-only toggle, same-account authenticated UAC worker,
 admin-protected persistent machine ledger, fixed embedded commands, precise tested AppId/ranges,
 disable removes rule first, enabled requires normal app restart. Uninstall cleanup before file
 removal. Read-only refresh without elevation and honest unknown/failed/cancelled status. Preserve
@@ -25,7 +25,7 @@ Windows tests will be supplied with the candidate; local synthetic/cross-build d
 Windows elevation/AppControl/firewall or full app parity. No repeated W02/W04/reinstall/offline
 model campaign. Formal report update after returned results, not before unperformed tests.
 
-## Implemented candidate and local evidence (delivery not yet built)
+## Implemented candidate and local evidence
 
 Native-only Settings switch with fixed boolean messages and shared native dispatcher; no REST
 management route. Normal status reads do not elevate. Native confirmation + same-SID UAC
@@ -143,3 +143,40 @@ is a required pending test.
 Native CLI recovery and test instructions are concrete. No unchanged SetupOnly/model/offline
 repeat; first test packet uses manual default-off and no real network capture. Source commit,
 final package byte counts/digests and content/PE/license verification follow in delivery receipt.
+
+## Delivery READY — 2026-12-02
+
+[Immutable delivery receipt](2026-12-02-f11-filter-delivery.json). Clean source
+`b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb`. Packet
+`deliveries/ewp-native-filter-0.26.7/EwP-Windows-native-filter-0.26.7.zip` (workspace parent),
+136248484bytes, SHA256 `6fa59c2ad8ddbc10279c6624e624ee19807850baed22e7c91c58f2c1c068052b`.
+Exactly4 members: installer/PL instructions/checker/sums. Extracted member/source/CRC/hash checks
+and actual extracted wrapper SelfTest (Europe/Warsaw) PASS. Both bundle manifests/all hashes/
+committed source match: Windows249 members, Ubuntu244. AMD64 GUI PE/version/original native
+filename checks pass. No production policy activation or Windows execution on this VM.
+
+Installer142329166bytes SHA256 `ca76bc58c84bc75d477d829761f1c3d2a887f637d1260a0a8b8446c96dfbdee7`;
+delta versus0.26.6 installer142227790 is101376bytes (~99KiB, includes the uv patch). Actual
+native EXE65445442bytes; no separately maintained browser/runtime is added. Recurring cost is
+Windows/UAC/ownership/lifecycle/selector validation, not a second runtime download. Keep current
+Evergreen servicing and mandatory feature/release component review; own-runtime fallback still
+has its independent update/footprint costs if ever adopted.
+
+Initial Setup restore/build succeeded with NU1900 because sandbox blocked NuGet advisory reads;
+approved force-restore afterward succeeds without warning. It does not establish a complete
+native/ML vendor audit. Post-build docs/evidence only; prior binaries/reports/145 rows untouched.
+Standalone protocol/rendered PS/state-machine/wrapper and source browser checks remain local
+qualification. Final full gate1348PASS/20skips/2warnings and integration19PASS/4deselected retained.
+
+Owner downloads the one ZIP, follows CZYTAJ-FILTR-NATYWNY.txt, updates then runs the short initial/
+enabled/disabled series. Same-account UAC only for changes, no SetupOnly/model/offline repeats.
+Send only the three metadata ZIPs, update report and GUI/player/short local-work observations to
+incoming/f11-native-filter-0.26.7. No raw ETL/netlog/EVTX or paid cloud call needed. Subsequent
+repair/update/uninstall/rollback Windows scenarios follow the first feedback; not silently
+qualified by source mocks. ENv15 remains latest DRAFT; next EN comparison only after results,
+then owner review before PL/privacy/attestations/release. NO PUSH/Actions/paid calls.
+
+Task-owned temporary SDK/NuGet/browser/PowerShell/rendered files/GUI state were removed after
+verification; only reviewed content-free methods/evidence stay in the protected private review
+folder. The exact owned disposable GUI was stopped after identity/environment matching; no
+unrelated process or delivered artifact was removed. Public checked PS archive cache retained.

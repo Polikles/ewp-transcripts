@@ -100,5 +100,7 @@
     }
   },
   "priorReports": "ENv1–V15 immutable; latest ENv15 remains draft; no new formal report before Windows results",
-  "delivery": "Pending clean source commit and immutable package verification"
+  "delivery": "READY; see 2026-12-02-f11-filter-delivery.json",
+  "cleanSourceCommit": "b2325dc9578f8b263b9d4de86c71df3e0ec9b4cb",
+  "lastActionMetadata": "Optional content-free per-root GUI action diagnostic; projected separately from live configuration"
 }
