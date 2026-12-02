@@ -36,12 +36,16 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Owner chooses bounded supported-hardening study FIRST, preserving workflow/functionality.
 - [x] Review supported APIs and storage use; prepare isolated synthetic A1/B1/B2/A2 WPF probe,
       scoped metadata-only ETW filters, persistence canary and PL instructions. Local checks PASS.
-- [ ] Owner executes new standalone probe on Windows, metadata/failure ZIP only; interpret actual
-      reduction versus inconclusive/still-active result. [Study](docs/security/F11_HARDENING.md),
-      [checkpoint](docs/checkpoints/2026-12-01-f11-hardening-probe.md). Installed app unchanged.
-- [ ] If evidence supports it, prepare and qualify a persistence-compatible real-app candidate;
-      plain InPrivate is not a production fix. No blind default/global policy/firewall changes.
-- [ ] Review new hardening Windows evidence/owner risk decision, then EN acceptance before PL/policy.
+- [x] Actual Windows probe/SelfTest completed and metadata reviewed: A1/B1/B2/A2 request
+      counts0/4/4/4, private getter true and marker lost on B2, ordinary A2 retains marker.
+      No reported scope/loss/read/socket errors; [checkpoint](docs/checkpoints/2026-12-02-f11-hardening-review.md).
+- [x] Reject plain InPrivate as blocker/persistence-preserving fix. No adapter/default migration
+      for this failed candidate. A1 empty prevents rate-reduction comparison; B1/B2 positive
+      still defeat blocking. No same-probe/raw/reinstall/model repeats required.
+- [x] Archive ENv12 alone/local51f8a21, all prior findings and145 frozen advisory rows retained.
+- [ ] Owner reviews ENv12 and decides documented residual versus expanded, bounded containment/
+      vendor-remedy/renderer research; no risk acceptance or extra release gate inferred.
+      EN acceptance still precedes PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 
 ## F11 metadata review — 2026-12-01

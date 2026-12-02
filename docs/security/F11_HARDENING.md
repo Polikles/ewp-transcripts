@@ -4,7 +4,38 @@ Owner authorized investigating ways to reduce native OneAuth/profile-image reque
 preserving all EwP functionality. EN v11/raw evidence remains unchanged; no residual acceptance,
 production default change, final policy, publication or Actions is authorized/inferred here.
 
-## Findings from source and supported API research
+## Actual Windows return — 2026-12-02
+
+**Plain InPrivate rejected as blocker/persistence-preserving fix.** Owner's synthetic SelfTest
+passes and all four runs complete. [Reviewed evidence](../checkpoints/2026-12-02-f11-hardening-review.md)
+and [ENv12](archive/2026-12-02-security-privacy-review-EN-v12.md) supersede the pending-measurement
+language in the original experiment design below. Original source checks remain historical.
+
+| Run | Effective mode | Target request events | Before storage marker |
+|---|---|---|---|
+| A1 | regular |0 | absent |
+| B1 | InPrivate |4 | absent |
+| B2 | InPrivate |4 | absent |
+| A2 | regular |4 | regular-marker |
+
+Same runtime158.0.4370.45, explicit SSO-off, page/storage ready, scope/loss/read/socket counters0,
+normal STOP. Each nonempty case has two profile/two image Event104 records and four401 response
+events, zero declared response lengths. No new header/UsageLog data requested/reviewed. Both
+private sessions made the target requests and their marker did not survive restart; ordinary
+marker did. A1 empty prevents a rate-reduction comparison, not observing failure to suppress.
+No forced cleanup/all-API/whole-app/.NET10 qualification or zero-egress claim. Metadata ZIP only,
+independently checked; no further raw file/probe/reinstall/model test required for this hypothesis.
+
+Do not migrate production to plain InPrivate or build a persistence adapter for it based on this
+result. Other remedies remain unproven, not impossible. Genuinely app-scoped containment/vendor
+remedy/renderer alternatives would require separately bounded scope and functional evidence;
+owner has not accepted the residual or authorized an automatic architecture/release gate.
+Microsoft's [flags cautions](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/webview-features-flags)
+and [security-tools guidance](https://learn.microsoft.com/en-us/deployedge/webview2-security-tools)
+were rechecked2026-12-02: keep production flags out and preserve runtime initialization/security
+updates. Vendor guidance is context, not proof EwP needs the observed account requests.
+
+## Original source/API study and experiment design — 2026-12-01
 
 | Option | Current evidence | Functionality / boundary |
 |---|---|---|
@@ -70,7 +101,8 @@ after approved loopback run (sandbox initially blocked the listener). Actual Win
 UAC/ETW/filter support, browser exit and storage/network effects remain pending. A successful
 compile/mock is not actual Windows qualification. No repeated model or disconnected-app campaign.
 
-After returned results, either reject plain InPrivate or prepare a narrowly scoped real-app
+Original planned next step (now resolved by the rejection above): after returned results, either
+reject plain InPrivate or prepare a narrowly scoped real-app
 persistence-compatible candidate if justified. Preserve backend/autosave/CLI/keys and browser-mode
 behavior; validate the affected native/browser persistence cases before any default change.
 Keep original findings, tradeoffs, Windows failures/corrections and frozen145 advisory rows in

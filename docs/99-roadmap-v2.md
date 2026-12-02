@@ -44,6 +44,13 @@ synthetic probe prepared; source checks pass, actual Windows measurement PENDING
 profile/default/dependency/model change. Real-app persistence parity would be a later candidate
 only if this experiment supports it. W02/W04 stay complete, offline deferred, ENv11 unchanged.
 
+Latest2026-12-02: actual hardening probe reviewed. [Checkpoint](checkpoints/2026-12-02-f11-hardening-review.md)
+and ENv12/local51f8a21 supersede pending execution/experiment above: ordinary/private/private/
+ordinary has0/4/4/4 target requests; private mode effective, marker not retained, ordinary marker
+retained. InPrivate rejected; no production switch/adapter or repeated capture requested. A1
+empty forbids rate/causality claims. Owner risk-versus-larger-scope research choice remains OPEN;
+no new release/architecture mandate, app rebuild, push/Actions/PL/policy/attestations.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library

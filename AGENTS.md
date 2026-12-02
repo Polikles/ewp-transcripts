@@ -1,3 +1,20 @@
+# Current — F11 InPrivate rejected after Windows test, 2026-12-02
+
+Active checkpoint docs/checkpoints/2026-12-02-f11-hardening-review.md + aggregate evidence.
+Owner SelfTest PASS; full four-run probe reviewed, nine JSON members/CRC/independent checks PASS.
+A1/B1/B2/A2 target request counts0/4/4/4, runtime158.0.4370.45, effective modes correct,
+all loss/error/scope counters0 and normal STOP. Both InPrivate sessions make profile/image
+requests and lose their storage marker; regular A2 retains A1 marker. A1 empty prevents rate/
+causality claims, not rejection of a blocking guarantee. No new header/ETL/profile review.
+Reject plain InPrivate; no production switch or adapter justified for this failed candidate.
+ENv12 DRAFT archived ALONE/local51f8a21; V1–V11/145 frozen rows and deliveries unchanged.
+No repeat probe/raw upload/reinstall/model/W02/W04/offline test. F11 residual/remediation OPEN;
+owner chooses documented residual versus separately scoped larger containment/vendor/renderer
+research. No risk acceptance inferred; no app/default/build change. EN acceptance → PL/policy →
+attestations/release. NO PUSH/Actions/external message/paid calls; spend unchanged.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 F11 hardening diagnostic v1 delivery READY2026-12-01: clean source4d8c004eee971843e6937f7ac4e063f07b2d0e94.
 ZIP324080B SHA2568eef6fa6926e3e1336f29af92d2307edd0c5d88a7810c01e748e0dd4bca80f59,
 19 exact members/CRC/manifest/source match PASS. Actual extracted kit SelfTest PASS in UTC and

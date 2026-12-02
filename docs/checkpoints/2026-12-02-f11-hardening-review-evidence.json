@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-02",
+  "status": "Plain InPrivate rejected as blocker; F11 residual/remediation OPEN",
+  "owner_reported_selftest": "PASS",
+  "reviewed_probe_source": "4d8c004eee971843e6937f7ac4e063f07b2d0e94",
+  "runtime": "158.0.4370.45",
+  "sdk": "1.0.4370.26",
+  "cases": [
+    {
+      "case": "A1",
+      "in_private": false,
+      "observed_seconds": 35.08,
+      "startup_gap_seconds": 0.6887,
+      "event_counts": {},
+      "identity_requests": 0,
+      "request_methods": [],
+      "route_counts": {},
+      "response_code_event_counts": {},
+      "declared_response_lengths": [],
+      "events_after_enable_seconds": null,
+      "socket_rounds": 56,
+      "public_ipv4_sample_rows": 0,
+      "storage_before": null,
+      "storage_after": "regular-marker",
+      "all_reported_scope_loss_error_checks_pass": true
+    },
+    {
+      "case": "B1",
+      "in_private": true,
+      "observed_seconds": 35.39,
+      "startup_gap_seconds": 0.6814,
+      "event_counts": {
+        "101": 4,
+        "103": 4,
+        "104": 4,
+        "203": 4,
+        "305": 1
+      },
+      "identity_requests": 4,
+      "request_methods": [
+        "GET",
+        "GET",
+        "GET",
+        "GET"
+      ],
+      "route_counts": {
+        "microsoft-account-image": 2,
+        "microsoft-account-profile": 2
+      },
+      "response_code_event_counts": {
+        "401": 4
+      },
+      "declared_response_lengths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "events_after_enable_seconds": [
+        2.8187,
+        3.0063
+      ],
+      "socket_rounds": 57,
+      "public_ipv4_sample_rows": 104,
+      "storage_before": null,
+      "storage_after": "private-marker",
+      "all_reported_scope_loss_error_checks_pass": true
+    },
+    {
+      "case": "B2",
+      "in_private": true,
+      "observed_seconds": 35.07,
+      "startup_gap_seconds": 0.6643,
+      "event_counts": {
+        "101": 4,
+        "103": 4,
+        "104": 4,
+        "203": 4,
+        "305": 1
+      },
+      "identity_requests": 4,
+      "request_methods": [
+        "GET",
+        "GET",
+        "GET",
+        "GET"
+      ],
+      "route_counts": {
+        "microsoft-account-image": 2,
+        "microsoft-account-profile": 2
+      },
+      "response_code_event_counts": {
+        "401": 4
+      },
+      "declared_response_lengths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "events_after_enable_seconds": [
+        2.2552,
+        2.4325
+      ],
+      "socket_rounds": 58,
+      "public_ipv4_sample_rows": 108,
+      "storage_before": null,
+      "storage_after": "private-marker",
+      "all_reported_scope_loss_error_checks_pass": true
+    },
+    {
+      "case": "A2",
+      "in_private": false,
+      "observed_seconds": 35.41,
+      "startup_gap_seconds": 0.6531,
+      "event_counts": {
+        "101": 4,
+        "103": 4,
+        "104": 4,
+        "203": 4,
+        "305": 1
+      },
+      "identity_requests": 4,
+      "request_methods": [
+        "GET",
+        "GET",
+        "GET",
+        "GET"
+      ],
+      "route_counts": {
+        "microsoft-account-image": 2,
+        "microsoft-account-profile": 2
+      },
+      "response_code_event_counts": {
+        "401": 4
+      },
+      "declared_response_lengths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "events_after_enable_seconds": [
+        2.228,
+        2.4079
+      ],
+      "socket_rounds": 59,
+      "public_ipv4_sample_rows": 110,
+      "storage_before": "regular-marker",
+      "storage_after": "regular-marker",
+      "all_reported_scope_loss_error_checks_pass": true
+    }
+  ],
+  "total_retained_events": 51,
+  "total_observed_seconds": 140.95,
+  "total_identity_requests": 12,
+  "total_socket_rounds": 230,
+  "total_public_ipv4_sample_rows": 322,
+  "distinct_public_ipv4_endpoints": 3,
+  "four_distinct_hosts_and_browsers": true,
+  "independent_summary_and_retained_scope_checks": "PASS",
+  "frequency_reduction_comparison": "NOT ESTABLISHED: A1 empty; presence in B1/B2 defeats blocking hypothesis",
+  "new_header_authentication_data_capture": "NOT REQUESTED/NOT REVIEWED; retain earlier V11 evidence separately",
+  "raw_or_profile_requested_or_read": false,
+  "production_app_changed": false,
+  "actual_full_app_feature_parity": "NOT QUALIFIED",
+  "risk_acceptance": "NOT GIVEN",
+  "new_tests_needed_for_same_hypothesis": false,
+  "paid_provider_spend_usd": "0.0291461230985028369",
+  "input": {
+    "zip_bytes": 8217,
+    "sha256": "d4a66c844ad700aa93739fb7ccd730e2c05bbfd9ebe1eeb89e0b4a55f581ca10",
+    "exact_json_members": 9,
+    "crc": "PASS"
+  },
+  "reviewer_negative_cases": {
+    "wrong_pid": "rejected",
+    "foreign_provider": "rejected",
+    "header_event": "rejected",
+    "wrong_count": "rejected",
+    "misreported_mode": "rejected",
+    "data_disclosure": "rejected",
+    "wrong_summary": "rejected",
+    "missing_case": "rejected",
+    "loss": "rejected",
+    "late_start": "rejected"
+  },
+  "formal_report_local_commit": "51f8a21",
+  "no_push_actions_or_policy_finalization": true
+}
