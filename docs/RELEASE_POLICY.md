@@ -28,6 +28,16 @@ project, package/license/asset conditions and owner-approved Actions integration
 not guaranteed. Actual signing procedure, owner instructions, keys and credentials stay OUTSIDE Git.
 No paid certificate, account application or service authorization follows from this policy alone.
 
+## Component maintenance during feature development
+
+Owner instruction2026-12-02: EACH functional work batch and versioned delivery must review
+component updates/advisories/compatibility and record dated decisions/evidence, including any
+EwP-owned browser runtime. See [component maintenance and cost](COMPONENT_MAINTENANCE.md).
+A successful isolation route must document measured footprint, deployment/compatibility and
+continuing maintenance costs. Fixed Version means project-owned security servicing; never
+silently freeze that copy. This does not authorize blind upgrades, paid scans, new Actions or
+background dependency checks in the installed application's offline workflow.
+
 ## Per-version obligations
 
 1. Choose a unique version and source commit; preserve schema/model identities separately.

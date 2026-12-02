@@ -1,0 +1,64 @@
+EwP F11 — AppId readiness v1, 2026-12-02
+
+Cel: rozpocząć wybraną ścieżkę dokładniejszego filtrowania i tagów AppId,
+bez instalowania osobnego runtime'u i bez zmiany polityk bezpieczeństwa Windows.
+
+To próba wstępna. Sprawdza mechanizmy dostępne na tym Windows i generuje
+LOKALNY szkic polityki tagowania z regułą runtime + aplikacja uruchamiająca.
+Nie aktywuje szkicu, nie dodaje reguł zapory i nie uruchamia EwP ani WebView2.
+Nie jest testem skuteczności blokady sieciowej. Nie wymaga restartu komputera.
+
+1. Rozpakuj całą paczkę do zwykłego lokalnego folderu. W PowerShell uruchom:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPAppIdReadiness.ps1 -SelfTest
+
+Oczekiwane: AppId metadata self-test: PASS. To test odfiltrowania danych
+oraz ZIP-a wynikowego; nie uruchamia instalatora, modeli ani operacji sieciowych.
+Przy FAIL prześlij komunikat z konsoli i zakończ próbę.
+
+2. Otwórz PowerShell JAKO ADMINISTRATOR w tym samym koncie Windows.
+Przejdź do rozpakowanego folderu i uruchom (podmień ścieżkę, jeśli inna):
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPAppIdReadiness.ps1 -InstallRoot 'D:\tranzkribtz'
+
+Uprawnienia są potrzebne do użycia wbudowanego modułu ConfigCI do generowania
+szkicu. Aplikacja nie jest uruchamiana jako administrator. Skrypt nie stosuje
+CIP, nie wywołuje CiTool, RefreshPolicy, Set-RuleOption ani zmiany zapory.
+Nie wprowadzaj samodzielnie wygenerowanej polityki do Windows.
+
+3. Prześlij TYLKO wypisany ZIP EwP-AppId-readiness-DATA-GODZINA.zip
+(do incoming/f11-appid-v1 na VM). Przy FAILED prześlij ZIP błędu, jeśli powstał,
+oraz komunikat etapu z konsoli. Nie trzeba testować transkrypcji ani modeli.
+
+Znaczenie wyników:
+- DRAFT_REVIEW_REQUIRED: szkic powstał; potrzebny przegląd jego typu i powiązań.
+  To NIE oznacza działającego tagowania, filtrowania ani kwalifikacji prywatności.
+- UNSUPPORTED_DRAFT_COMMANDS: brakuje wymaganej funkcji/parametru w ConfigCI.
+  Metadane pozwolą ocenić dalszą ścieżkę; nie instaluj innych modułów na własną rękę.
+- FAILED: zachowaj wskazany ZIP i opis etapu. Brak pliku instalacji, nietypowa
+  lokalizacja runtime'u lub odmowa dostępu mogą uniemożliwić tę próbę.
+
+PRYWATNOŚĆ I ZAKRES
+
+Skrypt czyta tylko metadane zarządzanej instalacji i istniejące pliki EXE,
+wybiera najnowszego kandydata Evergreen ze standardowych lokalnych katalogów
+oraz sprawdza metadane wbudowanych poleceń ConfigCI/NetSecurity i klasy zapory.
+Wybór pliku nie jest dowodem, że to efektywny runtime uruchamiany przez aplikację.
+Nie czyta nagrań, transkrypcji, stanu pracy, kluczy API ani cache'u kont Microsoft.
+Nie żąda zrzutów tokenów procesów ani listy wszystkich polityk na komputerze.
+Moduły Windows mogą wykonywać własną walidację certyfikatów przy generowaniu
+reguł — to nie jest pomiar ciszy sieciowej systemu ani gwarancja braku takich zapytań.
+
+PRIVATE-appid-draft.xml pozostaje lokalnie w nowym, chronionym folderze:
+%LOCALAPPDATA%\EwPTranscriptsState\F11-AppId-DATA-GODZINA-identyfikator
+Ten plik zawiera pełne lokalne ścieżki. NIE PRZESYŁAJ go ani całego folderu.
+ZIP zawiera tylko metadata.json oraz, jeśli powstał, policy-structure.json.
+W strukturze identyfikatory są zastępowane aliasami, ścieżki kategoriami;
+inne wartości i nieznane nazwy są pomijane. Wynik nie zawiera wdrażalnej polityki.
+Folder ma uprawnienia bieżącego konta i SYSTEM. Po analizie można go usunąć.
+
+Paczka nie pobiera ani nie kopiuje WebView2, nie restartuje i nie zabija procesów,
+nie zmienia ustawień aktualizacji, rejestru polityk ani zapory. Właściwa próba
+aktywowania tagów i weryfikacji blokady będzie osobnym etapem po tym przeglądzie.
+Lokalne testy składni, odfiltrowania danych i archiwizacji nie zastępują
+sprawdzenia ConfigCI na Windows. Suma SHA256 nie jest podpisem cyfrowym.

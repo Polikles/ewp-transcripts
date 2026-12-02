@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02",
+  "owner_order": "finer filtering and AppId first; separate runtime fallback",
+  "latest_formal_EN": "v12 / 51f8a21 unchanged",
+  "stage": "draft-only readiness, no activation",
+  "new_source": [
+    "Test-EwPAppIdReadiness.ps1",
+    "Test-EwPAppIdMetadata.ps1",
+    "appid_draft_metadata.ps1"
+  ],
+  "public_lead": {
+    "issue": "MicrosoftEdge/WebView2Feedback/369",
+    "state": "closed",
+    "updated_at": "2024-07-03T21:16:46Z",
+    "interpretation": "per-app AppID rule is a test lead, not a confirmed current-runtime boundary",
+    "read_only": true
+  },
+  "source_validation": {
+    "powershell_asts": 3,
+    "forbidden_mutation_commands_absent": true,
+    "pure_projection_privacy_reference_and_actual_archive_tests": "PASS",
+    "windows_ConfigCI": "PENDING",
+    "effective_exclusive_tagging": "NOT QUALIFIED",
+    "effective_network_denial": "NOT QUALIFIED"
+  },
+  "initial_gate": {
+    "pass": 1343,
+    "fail": 1,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "reason": "checkpoint link target not yet written during documentation preparation"
+  },
+  "final_gate": {
+    "passed": 1344,
+    "skipped": 20,
+    "existing_warnings": 2,
+    "ruff_format_mypy": "PASS",
+    "approved_unrestricted_loopback_retry": true
+  },
+  "mandatory_update_review": "each functional batch and versioned delivery, including owned runtime if adopted",
+  "costs": "explicit categories now; actual footprint/deployment/servicing burden and owner decision required if retained",
+  "policy_firewall_app_runtime_changes": false,
+  "risk_acceptance": false,
+  "new_windows_activation_script": false,
+  "owner_return": "incoming/f11-appid-v1 metadata ZIP only",
+  "provider_spend_usd": "0.0291461230985028369",
+  "restricted_gate_retry": {
+    "pass": 1342,
+    "fail": 2,
+    "skipped": 20,
+    "reason": "sandbox prohibited socket creation: loopback HTTP and offline-worker fixture"
+  }
+}

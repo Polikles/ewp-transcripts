@@ -14,6 +14,9 @@ Upcoming implementation must enforce machine-checkable gates; this file is not a
 
 ## Before publication
 
+- [ ] Dated component update/advisory/compatibility review recorded for feature work and this
+      delivery, including SDK/native/ML/support/bundled tools and any owned runtime. Retained
+      isolation cost/security-servicing decisions match [maintenance policy](COMPONENT_MAINTENANCE.md).
 - [ ] Unique version, clean reviewed source, matching changelog AND release description.
 - [ ] README, EN/PL instructions/offline mirrors and hardware requirements match actual package.
 - [ ] Licenses/notices/dependency and asset attribution match actual package; no project comments

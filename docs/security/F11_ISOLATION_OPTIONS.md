@@ -5,6 +5,15 @@ This is source/documentation/design research, not a deployed fix, Windows isolat
 formal security-review version or acceptance of the residual. ENv12/local51f8a21 stays immutable.
 All candidate effectiveness and full workflow compatibility below remain UNQUALIFIED.
 
+## Owner-selected order, later2026-12-02
+
+Owner chose finer filtering/AppId FIRST; dedicated runtime only if ineffective/impractical.
+[Concrete staged plan](F11_APPID_PLAN.md) and draft-only readiness kit supersede the original
+ranking below. A new per-app rule lead from issue369 merits actual capability/XML review;
+no exclusive tag or network result is established. [Maintenance policy](../COMPONENT_MAINTENANCE.md)
+requires update review during feature work and explicit retained-path cost, including runtime
+servicing if adopted. This changes research order, not production behavior or F11 acceptance.
+
 ## What the actual requests concern
 
 The secret-bearing native ETL reviewed in V11 showed four WinINet GETs by the attributed
@@ -192,9 +201,10 @@ No alternate engine/package or licence choice has been made or downloaded in thi
 - Windows Sandbox/VM or another Windows account: possible diagnostic separation, but changes
   storage/desktop/credentials/GPU/online workflow and is not a transparent first consumer fix.
 
-## Recommended next experiment and stop conditions
+## Original dedicated-runtime fallback design and stop conditions
 
-This research selects a **design candidate**, not a shipping change: ordinary persistent-profile
+Original research ranking, superseded by the owner-selected AppId-first order above. The
+dedicated-runtime fallback remains a **design candidate**, not a shipping change: ordinary persistent-profile
 synthetic host + complete dedicated official Fixed Version runtime + narrowly scoped Windows
 network enforcement. It has the clearest path identity while reusing the present UI. AppContainer
 comes next if a separate runtime/update burden is unacceptable or credentials isolation is needed.

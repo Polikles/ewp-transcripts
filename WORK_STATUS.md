@@ -1,3 +1,20 @@
+# Current — AppId/finer filtering FIRST, runtime fallback, 2026-12-02
+
+Owner explicitly chooses exact filtering/AppId before a separate runtime. Active checkpoint
+ docs/checkpoints/2026-12-02-f11-appid-readiness.md + evidence; plan docs/security/F11_APPID_PLAN.md.
+New parent/child AppID rule lead from public WebView2 issue369; not qualified. Small draft-only
+readiness kit prepared: inspect actual Windows capabilities, generate LOCAL candidate XML only,
+metadata projection/ZIP. No policy/firewall activation, app launch, token dump or runtime download.
+Windows ConfigCI execution still PENDING. Owner runs new synthetic SelfTest then same-account
+admin draft check with actual InstallRoot; ONLY metadataZIP to incoming/f11-appid-v1. No old
+probe/model/reinstall/offline repeats. Later tag-exclusive proof precedes any enforcement pilot.
+Mandatory EACH functional work batch/delivery: component update/advisory/compatibility review,
+including own runtime if adopted; costs/servicing explicit in docs/COMPONENT_MAINTENANCE.md.
+Do not assume overall engineering cost lower. No production default/change, formal new report,
+risk acceptance/PL/policy/attestations/push/Actions/paid calls; ENv12 and145 frozen rows unchanged.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 # Current — F11 expanded isolation research authorized, 2026-12-02
 
 Owner asks to research more isolation options and explain actual request purpose; no residual

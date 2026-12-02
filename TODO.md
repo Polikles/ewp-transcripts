@@ -21,10 +21,19 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Compare five options and actual source boundaries in [research note](docs/security/F11_ISOLATION_OPTIONS.md):
       dedicated runtime+Windows rules, split AppContainer, precise WFP, AppId tags, other renderer.
       [Checkpoint](docs/checkpoints/2026-12-02-f11-isolation-options.md). No production changes.
-- [ ] Prepare bounded synthetic dedicated-runtime/isolation pilot if proceeding from design;
-      effective denial, pre-launch scope, persistent storage, audio/loopback/backend and cleanup
-      need Windows qualification. No kit/policy script claimed ready; no test requested yet.
-      Security updates/extra runtime size remain explicit production tradeoffs, not accepted.
+- [x] Owner order: finer filtering/AppId FIRST, dedicated runtime only fallback. New per-app
+      rule lead/limits, stage plan and mandatory cost/update-review policy documented.
+- [x] Prepare small draft-only AppId readiness kit + PL instructions and local privacy tests;
+      no deployment/firewall/app launch/runtime download. [Plan](docs/security/F11_APPID_PLAN.md).
+- [ ] Owner runs readiness SelfTest + same-account admin draft-only check; review actual
+      capability/structure metadata before any tag activation. Runtime candidate isn't proven
+      effective selection. No token dumps or broad policy export. incoming/f11-appid-v1.
+- [ ] If viable, prepare narrowly scoped tag-only proof + owned rollback; verify exclusivity
+      on actual browser/descendants/unrelated control before any network-denial pilot.
+- [ ] If AppId/filtering fails, prepare bounded dedicated-runtime fallback and document actual
+      footprint, update/servicing cost and compatibility tradeoff. No separate runtime shipped yet.
+- [ ] EACH future feature batch/delivery: review component updates/advisories/compatibility,
+      including any owned runtime; record decisions/evidence per [maintenance policy](docs/COMPONENT_MAINTENANCE.md).
 - [ ] Reconcile actual mitigation evidence/owner risk decision into later formal EN; final
       acceptance still precedes PL/policy/attestations/release. W02/W04 closed, offline deferred.
 

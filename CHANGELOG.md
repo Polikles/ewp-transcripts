@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add an optional draft-only AppId readiness kit: inspect built-in Windows capabilities and
+  generate a local per-app tag-policy candidate, exporting minimized metadata only. No policy/
+  firewall activation, app launch or runtime download; Windows generation remains unqualified.
+
 - Add an isolated optional F11 hardening probe comparing regular/InPrivate WebView2 sessions,
   startup identity-request metadata and synthetic browser-storage retention. Ordinary WPF windows,
   same-account elevated PID+event-ID-scoped collector, no app/profile/model changes or header capture

@@ -57,6 +57,14 @@ design choice is separate complete runtime + narrow Windows enforcement, NOT imp
 Windows-qualified. Security patch ownership/footprint and workflow checks remain tradeoffs.
 No risk acceptance, new release gate, Store work, production change or repeated old probe.
 
+Latest owner order2026-12-02: **finer filtering/AppId FIRST, dedicated runtime fallback**.
+[Stage plan](security/F11_APPID_PLAN.md) and [active checkpoint](checkpoints/2026-12-02-f11-appid-readiness.md)
+supersede the research recommendation above. Draft-only readiness kit is available for capability/
+XML review; no Windows qualification/activation/containment result. Tag exclusivity proof must
+precede enforcement. [Component maintenance](COMPONENT_MAINTENANCE.md) now explicitly requires
+update/advisory/compatibility review during feature batches and deliveries, including any own
+runtime, with actual cost/tradeoffs documented if retained. No paid service or release work started.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library
