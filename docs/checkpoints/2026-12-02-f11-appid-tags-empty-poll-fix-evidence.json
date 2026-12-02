@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-02",
+  "stage": "v3 null poll failure reviewed; v4 fix",
+  "input_zip": {
+    "bytes": 795,
+    "sha256": "706c570e546e19e234a8536f0fd07db577fcd51c6c5681c0c4891a46427584cf",
+    "crc_exact_two_json": "PASS"
+  },
+  "private_xml": {
+    "bytes": 1650,
+    "sha256": "d127637530f75bc466a3b29c5ad5267b8352c44eb41fa9e3858895394cec0df9",
+    "raw_identity_exported": false
+  },
+  "windows_v3": {
+    "owner_selftest_schema": "PASS",
+    "schema_compile_tool_update_and_list": true,
+    "failure_phase": "wait-target",
+    "exception": "System.Management.Automation.PropertyNotFoundException",
+    "hresult": -2146233087,
+    "target_discovery": {
+      "expectedDesktopHostSeen": false,
+      "multipleExpectedHostsSeen": false,
+      "directBrowserSeen": false
+    },
+    "roles": [],
+    "cleanup_mode": "OWNED_POLICY_REMOVAL",
+    "cleanup_confirmed": true,
+    "own_policy_still_listed": false,
+    "network_rules_changed": false
+  },
+  "exact_reproduction": {
+    "immutable_source_zip_sha256": "c54b8bf928282260bc8079b287d86c5a242b7b9856488873e88b1cb1f29dc987",
+    "input": "null process set during normal startup gap",
+    "exception_class_hresult_match": true,
+    "cause": "strict-mode Name access on null in selector"
+  },
+  "v4_changes": [
+    "null guard and empty array normalization",
+    "test seam for actual fixed-query polling snapshot, not owner-provided callback",
+    "no-host/no-browser/delayed-ready/ambiguity/stale-parent/query-failure tests",
+    "allowlisted own-script error basename and bounded line only; canary tested"
+  ],
+  "local_validation": {
+    "portable_selftest": "PASS",
+    "immutable_v3_exact_failure_then_fixed_null_selector": "PASS",
+    "eight_asts_csharp5_schema_watchdog_tests": "PASS",
+    "actual_installer_contract": "PASS",
+    "repository_gate": {
+      "passed": 1344,
+      "skipped": 20,
+      "existing_warnings": 2,
+      "ruff_format_mypy": "PASS"
+    },
+    "extracted_delivery": "PENDING"
+  },
+  "windows_v4_tags_control": "PENDING",
+  "network_isolation": "NOT QUALIFIED",
+  "formal_EN": "v12/51f8a21 unchanged",
+  "frozen_advisory_rows": 145,
+  "provider_spend_usd": "0.0291461230985028369",
+  "push_actions_paid_calls": false
+}

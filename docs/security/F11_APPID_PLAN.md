@@ -58,6 +58,12 @@ with bounded phase/type/code metadata for review. Do not manually deploy the gen
 
 ## Stage B — tag-only trial after returned draft review
 
+**Latest v3 return:** lifecycle passed, then strict-mode null-process predicate failed before
+waiting for owner launch. Exact failure reproduced from immutable packet. v4 handles empty
+polling and tests the actual snapshot across startup gaps/ambiguity/stale ancestry/query errors;
+adds allowlisted error basename/line only. [Review/v4](../checkpoints/2026-12-02-f11-appid-tags-empty-poll-fix.md).
+No actual marker/control result yet; no AppId ineffectiveness inference or network block.
+
 **Latest v2 return:** Windows schema, native compilation, update/list acceptance and guarded
 removal with absence confirmation PASS. Marker measurement not reached: diagnostic expected
 versioned payload EXE, whereas desktop launcher uses root EXE. v3 fixes exact target without

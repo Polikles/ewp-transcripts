@@ -2,13 +2,44 @@ function Invoke-EwPAppIdTrialPureTests([string]$Kit) {
     $root=Join-Path ([IO.Path]::GetTempPath()) 'ewp-managed-host-fixture';$paths=Get-TagManagedHostPaths $root 'versions/0.0.0-test'
     if ($paths.desktop -ne (Join-Path $root 'EwP.Transcripts.exe') -or $paths.desktop -eq $paths.release) {throw 'Desktop and retained release host confused'}
     $birth=[datetime]::SpecifyKind([datetime]'2026-01-01T10:00:00',[DateTimeKind]::Utc);$after=$birth.AddSeconds(-1)
-    $desktop=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.desktop;CreationDate=$birth}
+    $desktop=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.desktop;CreationDate=$birth;ProcessId=1234}
     $release=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.release;CreationDate=$birth}
     $stale=[pscustomobject]@{Name='EwP.Transcripts.exe';ExecutablePath=$paths.desktop;CreationDate=$birth.AddMinutes(-1)}
     $selected=@(Select-TagHostCandidates @($desktop,$release,$stale) $paths.desktop $after)
     if ($selected.Count -ne 1 -or $selected[0] -ne $desktop) {throw 'Wrong executable or stale host selected'}
     if (@(Select-TagHostCandidates @($release) $paths.desktop $after).Count) {throw 'Retained payload accepted as desktop process'}
     if (@(Select-TagHostCandidates @($desktop,$desktop) $paths.desktop $after).Count -ne 2) {throw 'Ambiguous hosts hidden'}
+    foreach ($empty in @($null,@(),@($null))) {
+        if (@(Select-TagHostCandidates $empty $paths.desktop $after).Count) {throw 'Empty host set accepted'}
+    }
+    # Exercise the actual live polling snapshot with deterministic queries, not Windows APIs.
+    $state=@{hosts=$null;children=$null;calls=0}
+    $query={param($filter)
+        $state.calls++
+        if ($filter -ceq "Name = 'EwP.Transcripts.exe'") {return $state.hosts}
+        if ($filter -ceq 'ParentProcessId = 1234') {return $state.children}
+        throw 'Unexpected synthetic CIM filter'
+    }.GetNewClosure()
+    $snapshot=Get-TagTargetSnapshot $paths.desktop $after $query
+    if ($snapshot.hosts.Count -or $snapshot.browser -or $state.calls -ne 1) {throw 'Absent process polling failed'}
+    $state.hosts=@($desktop);$state.calls=0
+    $snapshot=Get-TagTargetSnapshot $paths.desktop $after $query
+    if ($snapshot.hosts.Count -ne 1 -or $snapshot.browser -or $state.calls -ne 2) {throw 'Browser startup gap failed'}
+    $browser=[pscustomobject]@{Name='msedgewebview2.exe';CreationDate=$birth.AddSeconds(1)}
+    $state.children=@($browser)
+    $snapshot=Get-TagTargetSnapshot $paths.desktop $after $query
+    if ($snapshot.browser -ne $browser) {throw 'Delayed startup not discovered'}
+    $state.children=@($browser,$browser)
+    if ((Get-TagTargetSnapshot $paths.desktop $after $query).browser) {throw 'Ambiguous browsers accepted'}
+    $state.children=@([pscustomobject]@{Name='msedgewebview2.exe';CreationDate=$birth.AddMinutes(-1)})
+    if ((Get-TagTargetSnapshot $paths.desktop $after $query).browser) {throw 'Stale browser ancestry accepted'}
+    $state.hosts=@($desktop,$desktop);$state.calls=0
+    $snapshot=Get-TagTargetSnapshot $paths.desktop $after $query
+    if ($snapshot.hosts.Count -ne 2 -or $snapshot.browser -or $state.calls -ne 1) {throw 'Ambiguous hosts not preserved'}
+    $blocked=$false;try {Get-TagTargetSnapshot $paths.desktop $after {throw 'Synthetic query failure'} | Out-Null} catch {$blocked=$true}
+    if (!$blocked) {throw 'Failed process query accepted as ready'}
+    try {throw 'CANARY-PRIVATE-PATH-AND-MESSAGE'} catch {$location=Get-TagFailureLocation $_}
+    if (($location | ConvertTo-Json) -match 'CANARY|[/\\]' -or $location.file -notin @('Test-EwPAppIdTrial.ps1','other')) {throw 'Failure location exposed private data'}
     $rows=@(@{role='target-browser';status='READ';present=$true;valueMatches=$true;disabled=$false},@{role='control-browser';status='READ';present=$false;valueMatches=$false;disabled=$false})
     if ((Get-TagTrialResult $rows) -ne 'TAGS_SCOPED_IN_MEASURED_PROCESSES') {throw 'Positive marker classification'}
     $rows[1].present=$true;if ((Get-TagTrialResult $rows) -ne 'SCOPE_REJECTED_CONTROL_TAGGED') {throw 'Control tag ignored'};$rows[1].present=$false

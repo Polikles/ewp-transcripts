@@ -64,7 +64,31 @@ function Get-TagManagedHostPaths([string]$Root,[string]$Active) {
     return @{desktop=(Join-Path $Root 'EwP.Transcripts.exe');release=(Join-Path (Join-Path $Root $Active) 'control/EwP.Transcripts.exe')}
 }
 function Select-TagHostCandidates($Processes,[string]$ExpectedExe,[datetime]$AfterUtc) {
-    return @($Processes | Where-Object {$_.Name -ieq 'EwP.Transcripts.exe' -and $_.ExecutablePath -ieq $ExpectedExe -and $_.CreationDate.ToUniversalTime() -ge $AfterUtc})
+    return @($Processes | Where-Object {$null -ne $_ -and $_.Name -ieq 'EwP.Transcripts.exe' -and $_.ExecutablePath -ieq $ExpectedExe -and $_.CreationDate.ToUniversalTime() -ge $AfterUtc})
+}
+function Get-TagTargetSnapshot([string]$ExpectedExe,[datetime]$AfterUtc,[scriptblock]$Query={param($Filter) Get-CimInstance Win32_Process -Filter $Filter}) {
+    # Query injection is used by pure tests; the live helper uses only this fixed CIM query.
+    # No host/browser yet is a normal polling state, not an exception or an identity fallback.
+    $hosts=@(Select-TagHostCandidates @(& $Query "Name = 'EwP.Transcripts.exe'") $ExpectedExe $AfterUtc)
+    $browser=$null
+    if ($hosts.Count -eq 1) {
+        $hostProcess=$hosts[0]
+        $browsers=@(& $Query ('ParentProcessId = '+$hostProcess.ProcessId) | Where-Object {
+            $null -ne $_ -and $_.Name -ieq 'msedgewebview2.exe' -and $_.CreationDate -ge $hostProcess.CreationDate
+        })
+        if ($browsers.Count -eq 1) {$browser=$browsers[0]}
+    }
+    return @{hosts=$hosts;browser=$browser}
+}
+function Get-TagFailureLocation([Management.Automation.ErrorRecord]$Failure) {
+    $result=@{file='other';line=0};$invocation=$Failure.InvocationInfo
+    if ($invocation) {
+        $name=[IO.Path]::GetFileName($invocation.ScriptName)
+        if ($name -cin @('Use-EwPAppIdTagTrial.ps1','F11.TagTrial.Common.ps1','Invoke-EwPAppIdTagTrial.ps1','Test-EwPAppIdTrial.ps1')) {
+            $result.file=$name;$result.line=[math]::Max(0,[math]::Min(10000,$invocation.ScriptLineNumber))
+        }
+    }
+    return $result
 }
 function Read-TagPolicy([string]$Path,[guid]$Id,[string]$Key) {
     Assert-ProbePlainPath $Path

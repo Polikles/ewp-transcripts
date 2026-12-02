@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix optional AppId trial polling when EwP has not started yet. Normalize empty results,
+  exercise real snapshot logic across delayed startup/ambiguity/query failures, reject stale
+  browser ancestry and add bounded own-script error locations without private message/path data.
+
 - Fix optional AppId trial target discovery to match the actual desktop launcher's root EXE,
   retaining exact path/instance/user checks. Add installer-contract regression and minimized
   discovery diagnostics. Returned v2 qualifies compilation/update/removal, not effective tagging.

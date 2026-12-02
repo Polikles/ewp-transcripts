@@ -1,3 +1,20 @@
+# Current — AppId v3 empty-poll defect; v4 broader startup tests, 2026-12-02
+
+Owner v3 SelfTest/schema/compile/update/list/normal guarded removal PASS; wait-target failed
+immediately with PropertyNotFoundException/-2146233087 before any process was observed.
+Immutable v3 selector + null input reproduces EXACT failure; strict predicate accessed Name
+before owner could launch EwP. Active checkpoint docs/checkpoints/2026-12-02-f11-appid-tags-empty-poll-fix.md.
+V4 handles null/empty results, tests actual polling snapshot with no host/browser/delayed start/
+ambiguity/stale ancestry/query failure; adds safe own-script basename/line (no raw messages).
+Exact root path/SID/privilege/instance scope unchanged. Actual Windows v4 tags/control PENDING;
+F11 OPEN, no network enforcement. Owner v4 SelfTest then short trial; ordinary desktop EwP
+ONLY when prompted, same-account helper UAC. ONLY metadataZIP to incoming/f11-appid-tags-v4.
+Keep files until cleanup confirmed. No installer/model/readiness/offline repeats. ENv12/145rows/
+prior deliveries immutable; carry gaps/fixes into next formal comparison. No acceptance or
+PL/policy/attestations/push/Actions/paid calls. Cached public PS7.6.10 digest rechecked for reuse.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 AppId tag-trial v3 delivery READY2026-12-02. Sourcea6b4348b72014174d055fa72cbf14a380b504025,
 ZIP356284B SHA256c54b8bf928282260bc8079b287d86c5a242b7b9856488873e88b1cb1f29dc987.
 13 exact members/CRC/manifest/source match, extracted SelfTest UTC/Warsaw + six fail-closed

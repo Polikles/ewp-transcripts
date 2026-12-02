@@ -1,4 +1,11 @@
-EwP — F11 AppId, próba samych tagów v3 (2026-12-02)
+EwP — F11 AppId, próba samych tagów v4 (2026-12-02)
+
+POPRAWKA V4
+V3 kończyła próbę, gdy EwP nie było jeszcze uruchomione: pusta lista procesów
+powodowała wyjątek zamiast dalszego oczekiwania. V4 obsługuje ten normalny
+stan i testuje opóźniony start, brak przeglądarki, niejednoznaczne wyniki
+oraz błąd zapytania. W razie błędu raport zawiera tylko dozwoloną nazwę
+naszego skryptu i numer linii, bez pełnych ścieżek czy treści wyjątków.
 
 POPRAWKA V3
 Próba v2 przeszła walidację, kompilację i przyjęcie polityki, a na końcu
@@ -14,7 +21,7 @@ atrybutu Signer.Name. To błąd paczki, nie wynik badania skuteczności AppId.
 V2 zachowuje wymagany atrybut z neutralnym opisem i sprawdza XML z pełnym
 schematem zainstalowanego Windows przed kompilacją/aktywacją. SelfTest na
 Windows również sprawdza ten schemat, bez UAC i bez zmiany polityk.
-Rozpakuj do NOWEGO folderu; nie nadpisuj v1/v2. Nie trzeba aktualizować EwP.
+Rozpakuj do NOWEGO folderu; nie nadpisuj v1/v2/v3. Nie trzeba aktualizować EwP.
 
 Nie instaluj ponownie EwP i nie powtarzaj poprzednich testów modeli/readiness.
 Ta paczka sprawdza, czy Windows odróżnia procesy WebView2 EwP od osobnego okna
@@ -49,7 +56,7 @@ Nie uruchamiaj na zarządzanym przez pracodawcę komputerze bez jego zgody.
    także jedno syntetyczne okno kontrolne, które skrypt sam zamknie.
 
 3. Przekaż WYŁĄCZNIE ZIP wypisany po "Send ONLY this metadata ZIP" do folderu
-   incoming/f11-appid-tags-v3 na VM. Nie dołączaj prywatnych plików XML/CIP,
+   incoming/f11-appid-tags-v4 na VM. Nie dołączaj prywatnych plików XML/CIP,
    journal.json, trial.json, profilu przeglądarki ani całego katalogu próby.
    Sprawdź komunikat "Own policy removal confirmed: True". Jeśli skrypt poda
    "Policy activation was not attempted", zatrzymał się przed aktywacją

@@ -40,8 +40,13 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Correct diagnostic target: desktop starts root EXE, not versioned control payload.
       Synthetic selection + actual installer contract checks and minimized discovery diagnostics.
       [v2 review/v3 fix](docs/checkpoints/2026-12-02-f11-appid-tags-target-fix.md).
-- [ ] Owner NEW v3 SelfTest then short existing-install trial, EwP only when prompted;
-      ONLY metadata ZIP to incoming/f11-appid-tags-v3. No network block.
+- [x] Owner v3 returned: schema/compile/update/normal removal PASS, immediate strict-mode
+      PropertyNotFoundException while no process yet. Exact immutable-packet null-input repro.
+- [x] Fix null/empty polling; exercise actual snapshot with delayed startup, missing browser,
+      ambiguity, stale ancestry and query failure; add privacy-bounded error file/line metadata.
+      [v3 review/v4 fix](docs/checkpoints/2026-12-02-f11-appid-tags-empty-poll-fix.md).
+- [ ] Owner NEW v4 SelfTest then short existing-install trial, EwP only when prompted;
+      ONLY metadata ZIP to incoming/f11-appid-tags-v4. No network block.
 - [ ] Review actual exclusive tags/direct-child coverage/control and cleanup before preparing
       any bounded network-denial pilot; positive marker snapshot alone is not isolation PASS.
 - [ ] If AppId/filtering fails, prepare bounded dedicated-runtime fallback and document actual

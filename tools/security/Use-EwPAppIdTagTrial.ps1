@@ -64,13 +64,12 @@ try {
     $report.targetDiscovery=@{expectedDesktopHostSeen=$false;multipleExpectedHostsSeen=$false;directBrowserSeen=$false}
     while ($clock.Elapsed.TotalSeconds -lt 100) {
         Assert-TagParent
-        $hosts=@(Select-TagHostCandidates (Get-CimInstance Win32_Process -Filter "Name = 'EwP.Transcripts.exe'") $run.hostExe $activated)
+        $snapshot=Get-TagTargetSnapshot $run.hostExe $activated;$hosts=@($snapshot.hosts)
         if ($hosts.Count) {$report.targetDiscovery.expectedDesktopHostSeen=$true}
         if ($hosts.Count -gt 1) {$report.targetDiscovery.multipleExpectedHostsSeen=$true;Start-Sleep -Milliseconds 250;continue}
         if ($hosts.Count -eq 1) {
             $hostProcess=$hosts[0]
-            $browsers=@(Get-CimInstance Win32_Process -Filter ('ParentProcessId = '+$hostProcess.ProcessId) | Where-Object {$_.Name -ieq 'msedgewebview2.exe'})
-            if ($browsers.Count -eq 1) {$browser=$browsers[0];$report.targetDiscovery.directBrowserSeen=$true;break}
+            if ($snapshot.browser) {$browser=$snapshot.browser;$report.targetDiscovery.directBrowserSeen=$true;break}
             # Wait out a temporary bootstrap process; never choose the first of several.
         }
         Start-Sleep -Milliseconds 250
@@ -119,6 +118,7 @@ try {
     if ($valid) {
         if (!$report) {$report=@{schema='ewp-tag-trial-result-v1';networkRulesChanged=$false;networkIsolationQualified=$false}}
         $report.status='FAILED';$report.phase=$phase;$report.errorType=$_.Exception.GetType().FullName;$report.errorCode=[int]$_.Exception.HResult
+        $report.errorLocation=Get-TagFailureLocation $_
     }
 } finally {
     if ($valid) {
