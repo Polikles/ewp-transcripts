@@ -14,6 +14,20 @@ first-release critical path, bounded post-release work, research and larger chan
 owner/test responsibilities. Owner will select the next sequence; it is not an approved new
 feature priority or an instruction to start every optional item in numeric order.
 
+## F11 further isolation — 2026-12-02
+
+- [x] Owner authorizes expanded research, no F11 risk acceptance. Explain identified profile/
+      picture GETs, auth/account metadata and unknown origin/trigger; keep updater separate.
+- [x] Compare five options and actual source boundaries in [research note](docs/security/F11_ISOLATION_OPTIONS.md):
+      dedicated runtime+Windows rules, split AppContainer, precise WFP, AppId tags, other renderer.
+      [Checkpoint](docs/checkpoints/2026-12-02-f11-isolation-options.md). No production changes.
+- [ ] Prepare bounded synthetic dedicated-runtime/isolation pilot if proceeding from design;
+      effective denial, pre-launch scope, persistent storage, audio/loopback/backend and cleanup
+      need Windows qualification. No kit/policy script claimed ready; no test requested yet.
+      Security updates/extra runtime size remain explicit production tradeoffs, not accepted.
+- [ ] Reconcile actual mitigation evidence/owner risk decision into later formal EN; final
+      acceptance still precedes PL/policy/attestations/release. W02/W04 closed, offline deferred.
+
 ## F11 raw review — 2026-12-01
 
 - [x] Review existing raw privately: exact previous-summary match, Default10403events. Endpoint
@@ -43,9 +57,8 @@ feature priority or an instruction to start every optional item in numeric order
       for this failed candidate. A1 empty prevents rate-reduction comparison; B1/B2 positive
       still defeat blocking. No same-probe/raw/reinstall/model repeats required.
 - [x] Archive ENv12 alone/local51f8a21, all prior findings and145 frozen advisory rows retained.
-- [ ] Owner reviews ENv12 and decides documented residual versus expanded, bounded containment/
-      vendor-remedy/renderer research; no risk acceptance or extra release gate inferred.
-      EN acceptance still precedes PL/policy.
+- [x] Owner chose expanded isolation research (see current section above); no risk acceptance.
+- [ ] Owner final EN/risk decision after remaining investigation; EN acceptance precedes PL/policy.
       W02/W04 closed; full disconnected app deferred, no model/hardware campaign.
 
 ## F11 metadata review — 2026-12-01

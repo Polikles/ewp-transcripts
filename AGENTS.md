@@ -1,3 +1,22 @@
+# Current — F11 expanded isolation research authorized, 2026-12-02
+
+Owner asks to research more isolation options and explain actual request purpose; no residual
+acceptance. Active checkpoint docs/checkpoints/2026-12-02-f11-isolation-options.md + evidence;
+research docs/security/F11_ISOLATION_OPTIONS.md. Five candidates compared from source/primary
+docs. First design candidate: complete dedicated Fixed Version runtime + narrowly scoped
+Windows non-loopback enforcement, ordinary persistent profile. NOT implemented or qualified;
+requires owned security-update path/extra footprint and complete policy/cleanup/compatibility
+proof. Other candidates: split AppContainer, exact-instance WFP, AppId tags, renderer alternative.
+No ordinary parent-PID firewall shortcut, shared-runtime/global rule or MSIX=sandbox assumption.
+Actual requests: profile/picture GETs, V11 populated Bearer/CID/all401; synthetic reproduction
+needs no media. Token origin/precise vendor trigger/retention unknown, not new header inspection.
+InPrivate remains rejected; no repeat unchanged probe/raw request/model/reinstall/offline test.
+ENv12/51f8a21 and145 frozen advisory rows unchanged. No new Windows test kit/production change/
+release gate claimed. W02/W04 closed; final EN acceptance → PL/policy → attestations/release.
+NO PUSH/Actions/external message/paid calls; spend unchanged.
+
+Earlier status/instructions below retain history; this active checkpoint takes precedence.
+
 # Current — F11 InPrivate rejected after Windows test, 2026-12-02
 
 Active checkpoint docs/checkpoints/2026-12-02-f11-hardening-review.md + aggregate evidence.

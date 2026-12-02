@@ -4,6 +4,13 @@ Owner authorized investigating ways to reduce native OneAuth/profile-image reque
 preserving all EwP functionality. EN v11/raw evidence remains unchanged; no residual acceptance,
 production default change, final policy, publication or Actions is authorized/inferred here.
 
+## Expanded research — 2026-12-02
+
+Owner authorized examining more isolation possibilities. [Request-purpose and options note](F11_ISOLATION_OPTIONS.md)
+compares five candidates and the real source boundaries. Dedicated runtime + Windows enforcement
+is a bounded first design candidate, not an implemented/tested fix. ENv12 remains latest formal
+report; no residual acceptance, production change or new Windows test request follows.
+
 ## Actual Windows return — 2026-12-02
 
 **Plain InPrivate rejected as blocker/persistence-preserving fix.** Owner's synthetic SelfTest

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "kind": "source and primary-documentation research only",
+  "owner_authorized_expanded_research": true,
+  "owner_risk_acceptance": false,
+  "reviewed_source": "d0df9a6a4135b5aa892f0da04cd7544b71bf3275",
+  "latest_formal_EN": "v12 / 51f8a21, unchanged",
+  "raw_or_credentials_read": false,
+  "windows_isolation_execution": "NOT PERFORMED",
+  "production_changed": false,
+  "candidates": [
+    "dedicated Fixed Version runtime + narrowly scoped Windows network enforcement",
+    "split UI/backend AppContainer",
+    "precise WFP instance attribution",
+    "App Control AppId tags + firewall",
+    "alternative renderer"
+  ],
+  "first_design_candidate": "dedicated runtime with ordinary persistent profile and pre-launch network boundary",
+  "key_unqualified_limits": [
+    "effective denial vs lack of socket samples",
+    "security update ownership and extra runtime footprint",
+    "complete executable/IPv4/IPv6/UDP coverage",
+    "delegated DNS and identity brokers",
+    "AppContainer loopback/backend inheritance/file/persistence integration",
+    "path identity is not PID or parent matching",
+    "dynamic WFP cleanup can fail open",
+    "AppId-only descendant matching not established"
+  ],
+  "public_issue": {
+    "repository": "MicrosoftEdge/WebView2Feedback",
+    "number": 5760,
+    "state": "open",
+    "updated_at": "2026-11-07T21:07:35Z",
+    "comments": 1,
+    "read_only": true
+  },
+  "new_kit_prepared": false,
+  "new_owner_test_requested": false,
+  "push_actions_provider_calls": false,
+  "provider_spend_usd": "0.0291461230985028369"
+}

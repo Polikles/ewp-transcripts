@@ -51,6 +51,12 @@ retained. InPrivate rejected; no production switch/adapter or repeated capture r
 empty forbids rate/causality claims. Owner risk-versus-larger-scope research choice remains OPEN;
 no new release/architecture mandate, app rebuild, push/Actions/PL/policy/attestations.
 
+Owner now authorizes expanded isolation research2026-12-02. [Options/requests](security/F11_ISOLATION_OPTIONS.md)
+and [checkpoint](checkpoints/2026-12-02-f11-isolation-options.md) compare five candidates; first
+design choice is separate complete runtime + narrow Windows enforcement, NOT implemented or
+Windows-qualified. Security patch ownership/footprint and workflow checks remain tradeoffs.
+No risk acceptance, new release gate, Store work, production change or repeated old probe.
+
 ## Delivered foundation
 
 Current authorized security work also covers safe telemetry-off defaults, whole-graph library

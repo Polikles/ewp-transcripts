@@ -58,6 +58,8 @@ Older milestone procedures and checkpoints retain evidence, not competing curren
 - [F11 supported-hardening study](security/F11_HARDENING.md): isolated regular/InPrivate WPF
   experiment, persistence impact and [Polish instructions](../tools/security/CZYTAJ-F11-HARDENING.txt);
   actual Windows probe reviewed: plain InPrivate rejected; see active checkpoint/ENv12.
+- [F11 request purpose and isolation options](security/F11_ISOLATION_OPTIONS.md): source/API
+  comparison of five further candidates; design research, no applied Windows containment.
 - [Independent MSIX/Store research plan](MSIX_STORE_PLAN.md) and [versioned release index](../releases/README.md).
 - [Version and delivery policy](VERSIONING.md), [distribution plan](DISTRIBUTION_PLAN.md)
   and [GitHub Actions usage/costs](GITHUB_ACTIONS.md).
