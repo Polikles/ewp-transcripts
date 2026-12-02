@@ -1,0 +1,72 @@
+EwP Transcripts 0.26.7 — pierwsza paczka testowa trwałego filtra, 2026-12-02
+
+Filtr jest domyślnie WYŁĄCZONY. Włączasz go ręcznie. Bez zmian globalnego audytu,
+przechwytywania sieci, instalacji certyfikatów ani blokowania wspólnego WebView2 po ścieżce.
+To kandydat do testów; F11 i akceptacja ryzyk pozostają otwarte. Nie powtarzamy SetupOnly/W02,
+testów usuniętego outputs/W04 ani pobierania modeli. Pełny test offline pozostaje odłożony.
+
+1. Zaktualizuj bieżącą instalację załączonym EwP-Setup-0.26.7-windows-x64.exe.
+   Nie odinstalowuj jej i nie pobieraj ponownie modeli. Zapisz raport aktualizacji.
+   Uruchom program normalnie. Ustawienia i informacje > Prywatność i telemetria:
+   nowy przełącznik ma być WYŁĄCZONY; uruchom Sprawdź stan filtra.
+
+2. W ZWYKŁYM PowerShell tego samego konta Windows, z rozpakowanej paczki:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -SelfTest
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected initial
+   Zmień ścieżkę, jeśli instalacja jest w innym folderze. Druga komenda wykonuje także
+   NOWY wbudowany syntetyczny test kontrolera, łącznie z rzeczywistym zapisem/lockiem pliku
+   w prywatnym katalogu tymczasowym. Nie uruchamia GUI ani AppControl/zapory/UAC.
+   PASS_CONFIGURATION_ONLY oznacza zgodność ustawień z etapem, a nie izolację sieci.
+   Jeśli wynik FAILED/UNCONFIRMED — zachowaj ZIP i przerwij próbę włączania, prześlij wyniki.
+
+3. W ustawieniach programu kliknij nowy przełącznik. Potwierdź komunikat EwP, lecz
+   ANULUJ UAC. Przełącznik ma zostać wyłączony, komunikat ma mówić o anulowaniu.
+   Następnie włącz ponownie i zaakceptuj UAC z TEGO SAMEGO konta Windows.
+   Inne konto administratora nie jest obsługiwane. To pierwsze nadanie uprawnień dla tej funkcji.
+   Włączenie zapisuje własną politykę oznaczania oraz własną regułę blokowania głównego procesu.
+   Stan ma mówić o skonfigurowaniu i konieczności restartu; Sprawdź stan filtra ma zachować
+   informację o restarcie. Zapisz pracę i zamknij/uruchom EwP normalnie.
+
+4. Sprawdź przełączanie kroków i ustawień, odtwarzanie/przewijanie krótkiego nagrania,
+   jedną krótką transkrypcję lokalną na JUŻ zainstalowanym large-v2 oraz zwykłe zamknięcie
+   i ponowne otwarcie. Nie trzeba wyłączać internetu, podawać nowych kluczy ani używać płatnej chmury.
+   Podczas działania EwP wykonaj:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected enabled
+
+5. Przy nadal otwartym oknie wyłącz filtr w ustawieniach i zaakceptuj same-account UAC.
+   Wyłączenie najpierw usuwa własną blokadę zapory; oznaczenie procesów pozostaje nieaktywne
+   na potrzeby łatwego ponownego włączenia. Nie zmieniamy pozostałych ustawień prywatności.
+   Sprawdź GUI i odtwarzacz. Następnie:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\testy\Test-EwPNativeFilter.ps1 -InstallRoot 'D:\tranzkribtz' -Expected disabled
+   Po zamknięciu/uruchomieniu przełącznik ma pozostać wyłączony.
+
+Prześlij TYLKO metadata ZIP z każdej komendy, raport aktualizacji i krótką informację,
+które operacje GUI/transkrypcji się udały. ZIP zawiera jeden jawnie wybrany JSON: etap,
+wersję, wyniki syntetyczne i zredukowany status konfiguracji. Bez ścieżek, PID, SID,
+identyfikatorów reguł/polityk, tokenów, profili przeglądarki, nagrań czy tekstu transkrypcji.
+Folder VM: incoming/f11-native-filter-0.26.7. Nie potrzeba raw ETL/netlog ani EVTX.
+Testy nie zmieniają polityk; jedynie kliknięcia w Ustawieniach włączają/wyłączają filtr.
+
+Jeśli okno po włączeniu nie działa — WYŁĄCZENIE AWARYJNE BEZ GUI:
+W zwykłym PowerShell tego samego konta:
+  & 'D:\tranzkribtz\EwP.Transcripts.exe' --network-filter-disable
+Polecenie pyta o UAC, gdy blokada jest skonfigurowana lub stan jest niepotwierdzony.
+Nie wymaga uruchomionego backendu ani sprawnego profilu WebView. Po zakończeniu ponownie
+uruchom EwP. Przy błędzie zachowaj pliki i wyniki; nie usuwaj ręcznie polityk Windows.
+Nowszy kontroler z rozpakowanego kompletnego Windows bundle także obsługuje ten stały
+argument — nie używaj starego EXE 0.26.6 lub wcześniejszego z nowymi argumentami.
+
+Koszt i zakres:
+- nowy filtr dotyczy pasujących okien EwP na tym KOMPUTERZE, także kopii programu;
+  nie jest ustawieniem profilu użytkownika ani izolacją wszystkich procesów.
+- procesy pomocnicze WebView2, usługi Windows i połączenia Pythona/chmury są poza zakresem.
+- wstępnie Windows11 24H2+ x64 i dostępne zgodne ConfigCI/CiTool/PolicyAppId; polityki firmowe
+  lub wyłączona zapora mogą uniemożliwić włączenie. Nie obchodzimy ich.
+- regularny profil/zapisy i aktualizacje Evergreen pozostają. Nie dostarczamy osobnego runtime.
+- UAC przy zmianie, przy sprzątaniu odinstalowania oraz przy powrocie do wersji bez przełącznika.
+- odświeżanie nie potwierdza wszystkich połączeń ani faktycznego zablokowania pakietów;
+  nie wykonujemy tutaj nowego pomiaru sieci ani globalnego włączania audytu.
+
+Po przeglądzie tej krótkiej serii ustalimy kolejny test utrzymania ustawienia przy naprawie/
+aktualizacji oraz sprzątania przy odinstalowaniu/rollback. Nie odinstalowuj teraz programu
+wyłącznie dla tej serii. Te Windows ścieżki pozostają niezakwalifikowane do czasu testu.

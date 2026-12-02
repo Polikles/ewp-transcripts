@@ -1,0 +1,104 @@
+{
+  "schema": "ewp-native-filter-integration-evidence-v1",
+  "date": "2026-12-02",
+  "version": "0.26.7",
+  "ownerDecision": "Manual enablement for first test package; default OFF",
+  "scope": "Main browser only; not whole-application isolation",
+  "sourceFiles": {
+    "desktop/windows/NativeFilter.ps1": "f75d12c281f58e199239ddd707e00a502bbd74271e85f00bedc5d9336e6ac248",
+    "desktop/windows/NativeFilter.xml": "35bc34290589833d45244e72eb9b110f1229cef42b8ec4cf6d191e62aa2f0387",
+    "desktop/windows/NativeFilterController.cs": "c667ab3ea78b19ed608e255778f0b707cad180a60d4c67670d621b179e6d72e0",
+    "desktop/windows/NativeFilterProtocolTests.cs": "e9cc1c3584f148ea33acc6ad91ea6a7888a4375ee10e6a0becd90a1e5b133149",
+    "desktop/windows/NativeFilterTests.ps1": "a36ad60e7e664f20d6d8dffe504db310528cc748ad94f302b5af335052b503e7",
+    "tools/security/Test-EwPNativeFilter.ps1": "c31174c2d58051bd950406d2ff61b6d5594cc31b5bf1f3c284d284febda7e877",
+    "tools/security/CZYTAJ-FILTR-NATYWNY.txt": "9a87d855b40cafcdb20ec5231e1c668c6ff98e4f4fc8bbe6ff69335ce82caebe"
+  },
+  "templateNormalizedSha256": "35bc34290589833d45244e72eb9b110f1229cef42b8ec4cf6d191e62aa2f0387",
+  "localChecks": {
+    "fullGate": {
+      "passed": 1348,
+      "skipped": 20,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy": "PASS"
+    },
+    "integration": {
+      "passed": 19,
+      "deselected": 4
+    },
+    "browser": {
+      "result": "PASS",
+      "cases": [
+        "ordinary browser: no native-only filter UI or message API",
+        "initial off; status read does not activate filter",
+        "cancelled native confirmation/UAC retains previous preference",
+        "configured preference and restart notice survive refresh",
+        "EN/PL, dark/light and successful disable",
+        "unknown status exposes explicit disable, never false enabled",
+        "inconsistent native result is rejected",
+        "busy operation disables controls until confirmed result",
+        "shared native dispatcher preserves telemetry and durable save-close"
+      ],
+      "page_errors": [],
+      "external_requests": [],
+      "native_execution": false,
+      "firewall_mutations": false,
+      "provider_calls": false
+    },
+    "nativeCrossBuild": "PASS; no Windows execution",
+    "actualCSharpProtocolCases": "PASS in standalone net10 probe; fixed frame, duplicates, malformed/bool/status/exit/size rejection",
+    "renderedScripts": 6,
+    "renderedParserAndSelfTest": "PASS PowerShell7.6.10 Linux",
+    "wrapperPrivacySelfTest": "PASS",
+    "uv01310OfflineLockPackages": 155
+  },
+  "pendingWindows": [
+    "same-account UAC and cancellation",
+    "privileged file/dir ACL creation and owner guards",
+    "ConfigCI compilation and active IsEnforced presentation",
+    "ordinary-user CI/firewall reads",
+    "actual policy/rule persistence and emergency disable",
+    "local app/player/transcription parity",
+    "subsequent update/repair/uninstall/rollback lifecycle"
+  ],
+  "limits": {
+    "networkCaptureRequested": false,
+    "globalAuditChanged": false,
+    "newRuntimeShipped": false,
+    "wholeApplicationIsolation": false,
+    "packetDenialProven": false,
+    "riskAccepted": false,
+    "productionDefaultEnabled": false,
+    "newGpuModelRunOnVM": false
+  },
+  "uvUpdate": {
+    "version": "0.13.10",
+    "archives": {
+      "windows": {
+        "file": "uv-windows.zip",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip",
+        "sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+        "bytes": 15641577
+      },
+      "ubuntu": {
+        "file": "uv-linux.tar.gz",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
+        "bytes": 17113138
+      }
+    },
+    "licenses": {
+      "LICENSE-MIT": {
+        "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.10/LICENSE-MIT",
+        "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+      },
+      "LICENSE-APACHE": {
+        "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.10/LICENSE-APACHE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  },
+  "priorReports": "ENv1–V15 immutable; latest ENv15 remains draft; no new formal report before Windows results",
+  "delivery": "Pending clean source commit and immutable package verification"
+}

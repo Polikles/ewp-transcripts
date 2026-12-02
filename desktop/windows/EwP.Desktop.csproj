@@ -23,6 +23,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <EmbeddedResource Include="NativeFilter.ps1" LogicalName="NativeFilter.ps1" />
+    <EmbeddedResource Include="NativeFilterTests.ps1" LogicalName="NativeFilterTests.ps1" />
+    <EmbeddedResource Include="NativeFilter.xml" LogicalName="NativeFilter.xml" />
     <EmbeddedResource Include="../../installer/windows/EwP.ico" LogicalName="EwP.ico" />
   </ItemGroup>
 </Project>

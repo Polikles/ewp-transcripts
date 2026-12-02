@@ -1,3 +1,22 @@
+# Current — native filter0.26.7 integration candidate, 2026-12-02
+
+Owner authorizes integration + Settings escape toggle; explicitly MANUAL enablement in first
+packet, default OFF. Native/PS/JS/manager implementation and local checks in progress; delivery
+NOT YET READY. Checkpoint docs/checkpoints/2026-12-02-f11-filter-integration.md and technical
+contract docs/security/F11_FILTER_INTEGRATION.md. Same-account UAC only for changes; normal
+startup/status ordinary-user. Protected machine ledger/files, exact main-only tag/rule, disabled-
+first guard, emergency CLI disable, cleanup before files/old-version rollback; native children/
+OS/Python outside scope. No global audit/path block/runtime copy/security-update freeze.
+1348 local tests +9 Chromium cases pass; Windows UAC/ACL/CI/FW/persistence/lifecycle PENDING.
+UV0.13.10 patch +digests/licenses adopted;155-package offline lock validation PASS. Other
+ML/Python/native/SDK/.NET pins unchanged; scoped component review/costs recorded. Final native
+cross-build/probe/gate/integration/source commit/immutable packet/digest/receipt STILL REQUIRED.
+Existing temp /tmp/ewp-native-filter.YHdTt7 owns SDK/nuget/public PowerShell/browser tooling and
+synthetic GUI; remove after completion, preserve content-free evidence. No owner test requested
+until delivered. ENv15/0a5ef85 remains latest DRAFT, prior reports/145 rows/prior packets frozen.
+F11 OPEN, no final risk acceptance/PL/policy/attestations/push/Actions/paid calls. Earlier status
+below retains history; this active checkpoint takes precedence.
+
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 
 Read-only same-account ADMIN run completes: NO_MATCHING_RECORDED_DENIALS,74.9s/13 original

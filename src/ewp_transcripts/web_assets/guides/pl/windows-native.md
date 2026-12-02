@@ -68,3 +68,20 @@ Przywraca to przypięte TorchCodec i pyannote oraz prywatny FFmpeg. Przy błęda
 Modele zwykle są w `%USERPROFILE%\.cache\huggingface`. Ścieżki typu `C:\Users\name\Podcast files\Żółć.wav` pozostają natywne. Wybieraj zwykłe katalogi użytkownika; katalogi systemowe i cele dowiązań są blokowane. Profil nie kopiuje nagrań: przenoś katalogi mediów i wyników osobno i sprawdzaj brakujące ścieżki.
 
 Przy błędzie starego przygotowania modeli `Blocked import of regex` zaktualizuj kod i powtórz to samo polecenie. Obecny etap danych językowych działa w izolowanym procesie poza repozytorium. Nie trzeba wyłączać zabezpieczeń NLTK. Właściciel przetestował instalację, pracę lokalną i chmurową oraz ponowne uruchomienie na Windows 11 x64 z RTX 3090. To nie jest kwalifikacja każdego komputera.
+
+## Eksperymentalny filtr prywatności głównego okna
+
+W Ustawienia i informacje > Prywatność i telemetria okno Windows ma przełącznik blokowania
+połączeń zewnętrznych głównego procesu przeglądarki. Ta paczka testowa uruchamia się z filtrem
+wyłączonym. Zmiana wymaga uprawnień administratora z TEGO SAMEGO konta Windows. Po włączeniu
+zapisz pracę i uruchom EwP ponownie; wyłączenie najpierw usuwa własną blokadę połączeń.
+Przycisk Sprawdź stan filtra sprawdza konfigurację. Jeśli stanu nie można potwierdzić, użyj
+Spróbuj wyłączyć filtr. Wersja przeglądarkowa nie ma tego przełącznika.
+
+Ustawienie dotyczy pasujących okien EwP na tym komputerze. Procesy pomocnicze, usługi Windows
+i połączenia Pythona/chmury pozostają poza zakresem; to nie gwarancja zerowego ruchu sieciowego.
+Kandydat wymaga Windows11 24H2+ i zgodnych składników oraz ustawień zabezpieczeń systemu.
+Zachowuje zwykły profil oraz aktualizacje Evergreen. Aktualizacja i naprawa zachowują ustawienie.
+Odinstalowanie oraz przywrócenie wersji bez tej funkcji najpierw usuwają własny filtr i mogą
+prosić o UAC z tego samego konta. Anulowana lub nieudana procedura zatrzymuje usuwanie przed
+skasowaniem pliku programu umożliwiającego ponowienie sprzątania.

@@ -1,3 +1,13 @@
+# Current — owner-authorized native filter integration candidate, 2026-12-02
+
+Owner specifically approves Settings toggle and MANUAL enablement/default OFF for first packet.
+[Implementation/cost/coverage contract](F11_FILTER_INTEGRATION.md),
+[checkpoint/local evidence and outstanding Windows qualification](../checkpoints/2026-12-02-f11-filter-integration.md).
+Native-only fixed-action bridge + same-account UAC, protected ledger/files, exact tested main-only
+selector/ranges, emergency CLI disable and owned cleanup before removal/old-version rollback.
+No full-group/risk/production-default acceptance; Windows candidate delivery still in progress.
+Historical plans below retain their dated scope. ENv15/145 rows/prior kits remain immutable.
+
 # Current existing-log result — 2026-12-02
 
 [Review and evidence](../checkpoints/2026-12-02-f11-wfp-log-review.md): original v4 log query

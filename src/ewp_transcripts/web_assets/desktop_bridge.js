@@ -9,6 +9,13 @@ if (window.chrome?.webview) {
     privacyRequests.set(id, result => { clearTimeout(timeout); resolve(result); });
     window.chrome.webview.postMessage({type:"privacy-check", id});
   });
+  window.queryNativeNetworkFilter = enabled => new Promise((resolve, reject) => {
+    const id = crypto.randomUUID();
+    const timeout = setTimeout(() => { privacyRequests.delete(id); reject(new Error("The filter operation did not return a confirmed result. Refresh its status before trying again.")); }, 180000);
+    privacyRequests.set(id, response => { clearTimeout(timeout); resolve(response); });
+    window.chrome.webview.postMessage(typeof enabled === "boolean"
+      ? {type:"network-filter-change", id, enabled} : {type:"network-filter-status", id});
+  });
   const editableFingerprint = fingerprint => {
     const value = JSON.parse(fingerprint || "{}");
     delete value.queue; // Live queue metrics are checkpointed by the backend on shutdown.
@@ -35,7 +42,7 @@ if (window.chrome?.webview) {
   });
   window.chrome.webview.addEventListener("message", async event => {
     const message = event.data;
-    if (message?.type === "privacy-result" && privacyRequests.has(message.id)) {
+    if (["privacy-result", "network-filter-result"].includes(message?.type) && privacyRequests.has(message.id)) {
       privacyRequests.get(message.id)(message); privacyRequests.delete(message.id); return;
     }
     if (!message || !["status", "prepare-close"].includes(message.type) ||
@@ -60,4 +67,59 @@ if (window.chrome?.webview) {
     }
     window.chrome.webview.postMessage({type:"lifecycle-result", id:message.id, ok, ...desktopStatus()});
   });
+}
+
+// A machine setting exposed only by the owned Windows window, never by the loopback API.
+if (window.chrome?.webview && document.querySelector("#telemetry-panel")) {
+  const panel = document.createElement("div");
+  panel.id = "native-network-filter";
+  panel.innerHTML = `<label class="confirmation"><input type="checkbox" role="switch" id="native-network-filter-toggle" disabled> <span>Block external connections from the main EwP window (experimental)</span></label>
+    <p>This setting applies to EwP windows on this computer. Helper processes are outside its scope. Changing it requires administrator permission from the same Windows account.</p>
+    <button type="button" id="native-network-filter-refresh">Refresh filter status</button><button type="button" id="native-network-filter-disable" hidden>Try disabling the filter</button><p id="native-network-filter-status" role="status">Checking filter configuration…</p>`;
+  document.querySelector("#telemetry-panel").append(panel);
+  const toggle = panel.querySelector("input");
+  const refresh = panel.querySelector("#native-network-filter-refresh");
+  const disable = panel.querySelector("#native-network-filter-disable");
+  const status = panel.querySelector('[role="status"]');
+  let saved = {status:"unavailable", desired:false, configured:false};
+  let busy = false;
+  let message = "Checking filter configuration…";
+  const render = () => {
+    toggle.disabled = refresh.disabled = disable.disabled = busy;
+    disable.hidden = ["configured", "disabled"].includes(saved.status);
+    toggle.checked = saved.desired === true;
+    toggle.indeterminate = !["configured", "disabled"].includes(saved.status);
+    status.textContent = guiUiText(message);
+  };
+  const update = async (change, enabled) => {
+    if (busy) return;
+    busy = true;
+    message = change ? "Changing filter configuration…" : "Checking filter configuration…";
+    render();
+    try {
+      const response = await window.queryNativeNetworkFilter(change ? enabled : undefined);
+      const result = response.result;
+      if (result?.status === "cancelled") {
+        message = "The change was cancelled. The previous filter setting was kept.";
+      } else {
+        if (!result || !["configured", "disabled", "needs-repair", "unavailable"].includes(result.status) ||
+            typeof result.desired !== "boolean" || typeof result.configured !== "boolean" ||
+            result.configured !== (result.status === "configured") || result.configured && !result.desired) throw new Error("The filter operation did not return a confirmed result. Refresh its status before trying again.");
+        saved = result;
+        message = result.configured
+          ? (response.restart_required ? "Filter configured. Save your work and restart EwP to apply it to a new window."
+              : "Filter configuration is enabled. This verifies settings, not all network traffic or helper processes.")
+          : result.status === "disabled" ? "Filter disabled. If a connection problem persists, restart EwP."
+              : "The filter state could not be confirmed. You can try switching it off; administrator permission is required.";
+      }
+    } catch (error) {
+      saved = {...saved, status:"unavailable", configured:false};
+      message = error.message;
+    } finally { busy = false; render(); }
+  };
+  toggle.addEventListener("change", () => { const enabled = toggle.checked; void update(true, enabled); });
+  refresh.addEventListener("click", () => void update(false));
+  disable.addEventListener("click", () => void update(true, false));
+  document.addEventListener("ewp-preferences-changed", render);
+  void update(false);
 }

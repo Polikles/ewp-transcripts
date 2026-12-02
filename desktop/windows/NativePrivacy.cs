@@ -5,6 +5,21 @@ namespace EwP.Desktop;
 
 sealed partial class DesktopWindow
 {
+    void SaveFilterDiagnostic(string action, NativeFilterResult result)
+    {
+        string temporary = Path.Combine(config.StateDirectory, ".native-filter-" + Guid.NewGuid() + ".tmp");
+        try
+        {
+            File.WriteAllText(temporary, JsonSerializer.Serialize(new {
+                schema = "ewp-native-filter-action-v1", action,
+                application_version = typeof(DesktopWindow).Assembly.GetName().Version?.ToString(3),
+                recorded_utc = DateTimeOffset.UtcNow, result
+            }));
+            File.Move(temporary, Path.Combine(config.StateDirectory, "native-filter-last.json"), true);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException or NotSupportedException) { }
+        finally { try { File.Delete(temporary); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+    }
     void SaveNativePrivacy(bool repaired = false)
     {
         // Content-free status only. Never collect browser profiles or crash dump contents.

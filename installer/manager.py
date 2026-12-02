@@ -2098,6 +2098,35 @@ def removal_preview(root: Path) -> dict[str, Any]:
     }
 
 
+def remove_native_privacy_filter(root: Path, release: Path | None) -> None:
+    """Clean the fixed embedded machine policy before deleting its recovery executable."""
+    if os.name != "nt" or release is None:
+        return
+    executable = release / "control/EwP.Transcripts.exe"
+    # Old native hosts do not implement this entry point. Query the actual installed version,
+    # never start an old GUI accidentally during removal.
+    state = load_state(root)
+    if state is None or tuple(map(int, state["version"].split("."))) < (0, 26, 7):
+        return
+    if not executable.is_file():
+        raise InstallError(
+            "Native privacy-filter cleanup cannot be verified; "
+            "repair the installation before removal"
+        )
+    temporary = removal_worker_directory()
+    try:
+        environment = app_env(root)
+        environment["DOTNET_BUNDLE_EXTRACT_BASE_DIR"] = str(temporary)
+        emit("privacy", "Removing the owned experimental native-window filter, if configured")
+        run(
+            [str(executable), "--network-filter-remove"],
+            cwd=temporary,
+            environment=environment,
+        )
+    finally:
+        shutil.rmtree(temporary, ignore_errors=True)
+
+
 def uninstall(
     root: Path,
     *,
@@ -2116,6 +2145,7 @@ def uninstall(
     release = active_path(root, state) if state else None
     stop_running_application(root)
     with exclusive(root):
+        remove_native_privacy_filter(root, release)
         if remove_key and release is None:
             raise InstallError(
                 "Finish installation or remove the OS key through the existing application"
@@ -2387,6 +2417,8 @@ def rollback(root: Path, target: str | None = None) -> dict[str, Any]:
         ).strip()
         if version != candidate["version"]:
             raise InstallError("Previous runtime version does not match its inventory")
+        if tuple(map(int, version.split("."))) < (0, 26, 7):
+            remove_native_privacy_filter(root, active_path(root, state))
         previous["version"] = version
         register(root, previous)
         atomic_json(root / "installation.json", previous)

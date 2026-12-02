@@ -37,7 +37,7 @@ sealed partial class DesktopWindow : Window
     readonly DispatcherTimer poll = new() { Interval = TimeSpan.FromMilliseconds(500) };
     readonly Dictionary<string, TaskCompletionSource<JsonElement>> replies = new();
     bool pl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
-    bool ready, closed, closing, allowClose, waiting, ticking;
+    bool ready, closed, closing, allowClose, waiting, ticking, filterBusy, filterRestartPending, filterCloseBlocked;
     readonly string? testReport, previews;
     string? testDownloadPath;
     bool testBusy;
@@ -150,13 +150,44 @@ sealed partial class DesktopWindow : Window
         core.WebResourceRequested += (_, e) => { if (!AppConfig.IsResource(e.Request.Uri)) e.Response = environment.CreateWebResourceResponse(Stream.Null, 403, "Blocked", "Content-Type: text/plain"); };
         core.PermissionRequested += (_, e) => e.State = e.IsUserInitiated && AppConfig.IsDocument(e.Uri) && e.PermissionKind == CoreWebView2PermissionKind.ClipboardRead
             ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
-        core.WebMessageReceived += (_, e) =>
+        core.WebMessageReceived += async (_, e) =>
         {
             if (!AppConfig.IsDocument(e.Source)) return;
             try
             {
                 using var data = JsonDocument.Parse(e.WebMessageAsJson);
                 var value = data.RootElement;
+                if (value.GetProperty("type").GetString() is "network-filter-status" or "network-filter-change")
+                {
+                    string requestId = value.GetProperty("id").GetString() ?? "";
+                    if (!Guid.TryParse(requestId, out Guid parsedId) || filterBusy || closing || closed) return;
+                    bool change = value.GetProperty("type").GetString() == "network-filter-change";
+                    bool enable = change && value.GetProperty("enabled").GetBoolean();
+                    filterBusy = true;
+                    try
+                    {
+                        if (change && MessageBox.Show(this,
+                            enable ? T("Enable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. Save your work and restart EwP afterward. This filters only the main browser process; helper processes remain outside its scope.", "Włączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Następnie zapisz pracę i uruchom EwP ponownie. Filtr obejmuje tylko główny proces przeglądarki; procesy pomocnicze pozostają poza jego zakresem.")
+                                   : T("Disable the experimental privacy filter for EwP windows on this computer? Windows will ask for administrator permission. The outbound block will be removed; other privacy settings stay unchanged.", "Wyłączyć eksperymentalny filtr prywatności okien EwP na tym komputerze? Windows poprosi o uprawnienia administratora. Blokada połączeń wychodzących zostanie usunięta; pozostałe ustawienia prywatności pozostaną bez zmian."),
+                            "EwP Transcripts", MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.Cancel) != MessageBoxResult.OK)
+                        {
+                            SaveFilterDiagnostic(enable ? "enable" : "disable", new NativeFilterResult("cancelled"));
+                            core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result = new NativeFilterResult("cancelled") })); return;
+                        }
+                        NativeFilterResult result;
+                        try { result = change ? await NativeFilterController.Change(enable ? "enable" : "disable") : await NativeFilterController.Run("status"); }
+                        catch { result = NativeFilterResult.Unknown; }
+                        if (change) SaveFilterDiagnostic(enable ? "enable" : "disable", result);
+                        if (change && result.Success) filterRestartPending = enable && result.configured;
+                        if (!closed) core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "network-filter-result", id = requestId, result, restart_required = filterRestartPending && result.configured }));
+                    }
+                    finally
+                    {
+                        filterBusy = false;
+                        if (filterCloseBlocked && ready && !closed) { filterCloseBlocked = false; notice.Visibility = Visibility.Collapsed; }
+                    }
+                    return;
+                }
                 if (value.GetProperty("type").GetString() == "privacy-check")
                 {
                     string requestId = value.GetProperty("id").GetString() ?? "";
@@ -179,7 +210,7 @@ sealed partial class DesktopWindow : Window
                 string id = value.GetProperty("id").GetString()!;
                 if (replies.TryGetValue(id, out var reply)) reply.TrySetResult(value.Clone());
             }
-            catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException) { }
+            catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or System.Runtime.InteropServices.COMException) { }
         };
         core.DownloadStarting += async (_, e) =>
         {
@@ -268,6 +299,13 @@ sealed partial class DesktopWindow : Window
     async Task CloseApplication(bool maintenance = false)
     {
         if (closed || closing) return;
+        if (filterBusy)
+        {
+            filterCloseBlocked = true;
+            ShowNotice(T("Wait for the privacy-filter operation to finish before closing.", "Poczekaj na zakończenie zmiany filtra prywatności przed zamknięciem."));
+            if (maintenance) await backend.Request("refuse");
+            return;
+        }
         closing = true;
         try
         {

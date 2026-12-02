@@ -8,7 +8,8 @@ All notable changes to EWP-transcripts are documented here.
   works, but four request-handle creations with zero selected responses/TCP samples remain
   finite evidence rather than a kernel-denial verdict. Archive EN review v14 separately.
   Add a read-only, own-process/time-scoped existing Security5157 log check; no audit/firewall
-  activation, new capture or product default change. Windows execution remains pending.
+  activation, new capture or product default change. Subsequent owner execution completes with
+  no matching records and no reported read/scope error (ENv15); direct denial proof is absent.
 
 - Fix optional F11 filter validation to distinguish a present unassigned Package field
   (null/empty) from a missing/assigned/unknown field. Keep the same created AppId rule,
@@ -68,6 +69,26 @@ All notable changes to EWP-transcripts are documented here.
   only an allowlisted metadata summary is packaged. No production flags, TLS trust changes,
   forced termination, transcription/model downloads or installer rebuild. Windows execution pending.
 - Record owner confirmation that automatic save-close after clearing outputs now works.
+
+## 0.26.7 — 2026-12-02 (experimental native privacy filter candidate)
+
+- Add a Windows-only experimental main-browser network filter in Settings > Privacy and
+  telemetry. The first test package starts OFF; enabling or disabling requires same-account
+  UAC and a native confirmation. Save and restart EwP after enabling. Ordinary startup and
+  status refresh remain unelevated. This is a main-only boundary, not whole-app isolation.
+- Show confirmed configuration, cancellation and unknown/recovery states separately. Keep the
+  restart notice after refresh and offer explicit disable when the state cannot be confirmed.
+- Keep an administrator-owned machine ledger and exact AppId/firewall identities. Disable
+  removes the owned outbound rule first; uninstall removes it before the tag policy and before
+  deleting program/models. Rollback to a version without the toggle cleans the filter first.
+  Updates and same-version repair preserve the setting; no global audit/firewall-profile change.
+- Update bundled uv to0.13.10 for GHSA-vjvj-3m3f-fgmm (conflicting ZIP compressed sizes), with
+  upstream archive digests and unchanged verified MIT/Apache licence texts. .NET/WebView2 SDK,
+  Python application/ML dependencies, model revisions and Evergreen servicing remain unchanged.
+- Local/browser/synthetic checks and cross-builds do not qualify Windows elevation, AppControl,
+  firewall enforcement or every workflow. The candidate requires the supplied owner scenarios.
+  ENv15 retains the earlier observed reduction/GUI parity and empty existing-log result without
+  direct WFP-denial proof or owner residual-risk acceptance.
 
 ## 0.26.6 — 2026-12-01 (unprivileged installer self-test correction)
 

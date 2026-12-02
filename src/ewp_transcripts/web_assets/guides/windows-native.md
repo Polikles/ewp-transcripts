@@ -67,3 +67,20 @@ This restores locked TorchCodec/pyannote packages and the private FFmpeg runtime
 Models normally live below `%USERPROFILE%\.cache\huggingface`. Native paths such as `C:\Users\name\Podcast files\Żółć.wav` remain native; use ordinary user directories. System directories and symlink/junction targets are blocked. Portable profiles do not copy recordings: move output/media trees separately and check missing paths.
 
 If older model setup reports `Blocked import of regex`, update and rerun the same model command. Current language-data setup uses an isolated child outside the checkout; no disabling of NLTK import security is needed. Native install, local/cloud workflow and restart checks have passed owner tests on Windows 11 x64/RTX 3090; this does not qualify every machine.
+
+## Experimental main-window privacy filter
+
+In Settings and information > Privacy and telemetry, the Windows window has a switch to
+block non-loopback connections from its main browser process. This test candidate starts
+disabled. Changes require administrator permission from the SAME Windows account. After
+enabling, save your work and restart EwP; disabling removes the owned outbound block first.
+Use Refresh filter status to check configuration, or Try disabling the filter if its state
+cannot be confirmed. The browser edition has no such switch.
+
+The setting applies to matching EwP windows on this computer. Helper processes, Windows
+services and Python/cloud transport are outside its scope; it is not a guarantee of zero
+network traffic. This candidate requires Windows11 24H2+ and compatible built-in security
+components/settings. It keeps the regular profile and Evergreen updates. Updates/repair
+preserve the preference. Uninstall and rollback to a version without this feature clean up
+the owned filter first and can request same-account UAC. A cancelled/failed cleanup stops
+removal before deleting its recovery executable.

@@ -1491,3 +1491,97 @@ def test_installer_passes_the_same_telemetry_opt_outs_as_the_app(tmp_path, monke
     monkeypatch.setenv("PYANNOTE_METRICS_ENABLED", "1")
     environment = manager.app_env(tmp_path)
     assert all(environment[name] == value for name, value in TELEMETRY_ENVIRONMENT.items())
+
+
+def test_native_filter_removal_uses_fixed_entrypoint_and_private_extraction(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    root = tmp_path / "installation"
+    release = root / "versions/0.26.7"
+    executable = release / "control/EwP.Transcripts.exe"
+    executable.parent.mkdir(parents=True)
+    executable.write_bytes(b"synthetic metadata only")
+    extraction = tmp_path / "private-extraction"
+    extraction.mkdir()
+    calls = []
+    monkeypatch.setattr(manager, "os", SimpleNamespace(name="nt"))
+    monkeypatch.setattr(manager, "load_state", lambda root: {"version": "0.26.7"})
+    monkeypatch.setattr(manager, "removal_worker_directory", lambda: extraction)
+    monkeypatch.setattr(manager, "app_env", lambda root: {"SAFE_TEST": "1"})
+    monkeypatch.setattr(manager, "run", lambda args, **kw: calls.append((args, kw)))
+    manager.remove_native_privacy_filter(root, release)
+    assert calls == [
+        (
+            [str(executable), "--network-filter-remove"],
+            {
+                "cwd": extraction,
+                "environment": {
+                    "SAFE_TEST": "1",
+                    "DOTNET_BUNDLE_EXTRACT_BASE_DIR": str(extraction),
+                },
+            },
+        )
+    ]
+    assert not extraction.exists()
+    monkeypatch.setattr(manager, "load_state", lambda root: {"version": "0.26.6"})
+    manager.remove_native_privacy_filter(root, release)
+    assert len(calls) == 1  # Never accidentally start a retained old GUI with an unknown option.
+    monkeypatch.setattr(manager, "load_state", lambda root: {"version": "0.26.7"})
+    executable.unlink()
+    with pytest.raises(manager.InstallError, match="cleanup cannot be verified"):
+        manager.remove_native_privacy_filter(root, release)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("cleanup_fails", [False, True])
+def test_native_filter_cleanup_precedes_models_and_program_removal(
+    tmp_path, monkeypatch, cleanup_fails
+):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    root = tmp_path / "root"
+    calls = []
+    monkeypatch.setattr(manager, "os", SimpleNamespace(name="nt"))
+    monkeypatch.setattr(manager, "safe_root", lambda root: root)
+    monkeypatch.setattr(manager, "removal_preview", lambda root: {"paths": []})
+    monkeypatch.setattr(manager, "load_state", lambda root: {"active": "versions/new"})
+    monkeypatch.setattr(manager, "active_path", lambda root, state: root / state["active"])
+    monkeypatch.setattr(manager, "stop_running_application", lambda root: calls.append("stop"))
+    monkeypatch.setattr(manager, "exclusive", lambda root: nullcontext())
+    monkeypatch.setattr(manager, "app_python", lambda root: root / "python.exe")
+
+    def clean(root, release):
+        calls.append("filter")
+        if cleanup_fails:
+            raise manager.InstallError("Synthetic filter cleanup failed")
+
+    monkeypatch.setattr(manager, "remove_native_privacy_filter", clean)
+    monkeypatch.setattr(manager, "remove_exact_models", lambda root: calls.append("models"))
+    monkeypatch.setattr(manager, "defer_windows_removal", lambda *args: calls.append("program"))
+    if cleanup_fails:
+        with pytest.raises(manager.InstallError, match="Synthetic filter cleanup failed"):
+            manager.uninstall(root, confirmed=True, remove_models=True)
+        assert calls == ["stop", "filter"]
+    else:
+        manager.uninstall(root, confirmed=True, remove_models=True)
+        assert calls == ["stop", "filter", "models", "program"]
+
+
+def test_rollback_removes_filter_before_restoring_ui_without_toggle(
+    lifecycle, tmp_path, monkeypatch
+):
+    root, registrations = lifecycle
+    install(root, bundle(tmp_path, "0.26.6"))
+    install(root, bundle(tmp_path, "0.26.7"))
+    calls = []
+
+    def clean(root, release):
+        calls.append(manager.load_state(root)["version"])
+        assert release == manager.active_path(root, manager.load_state(root))
+        assert registrations[-1] == "0.26.7"
+
+    monkeypatch.setattr(manager, "remove_native_privacy_filter", clean)
+    state = manager.rollback(root)
+    assert calls == ["0.26.7"]
+    assert state["version"] == registrations[-1] == "0.26.6"
