@@ -1,0 +1,72 @@
+{
+  "schema": "ewp-native-filter-delivery-v1",
+  "date": "2026-12-02",
+  "source_commit": "c0ea13f937b8464be0f18570b9966bb716088676",
+  "version": "0.26.9",
+  "source_clean": true,
+  "packet": {
+    "name": "EwP-Windows-native-filter-0.26.9.zip",
+    "bytes": 136252741,
+    "sha256": "c08e548b1ad6e3f172808a08bbe7aaba1c55b79defdfe29d4b7e272315ac5be5",
+    "members": 4,
+    "crc": true
+  },
+  "products": {
+    "EwP-0.26.9-windows-x64.zip": {
+      "bytes": 76863506,
+      "sha256": "ce4bb41524f587b34ae5404ccde170f8457a026c205470cc1aa12c5746a7d5eb"
+    },
+    "EwP-0.26.9-ubuntu-x64.zip": {
+      "bytes": 18714744,
+      "sha256": "ccaa640038b026d50192bd3ffa9a3f3cb1f7cd932ff241c7fd070e4afa2ceb8a"
+    },
+    "EwP-Setup-0.26.9.exe": {
+      "bytes": 142333774,
+      "sha256": "94ae60da3ab5e3c23565b567fbba58eabb28808b557b68c90c1ad66cc89dd4fc"
+    },
+    "EwP-0.26.9-ubuntu-x64.tar.gz": {
+      "bytes": 35568378,
+      "sha256": "7766ee82ebc5577d19dc45229370004e0f1bb6987079958a6826a4551104355e"
+    },
+    "Install-EwP-0.26.9.ps1": {
+      "bytes": 1426,
+      "sha256": "93c80278d2939cd3de6ac2b15c1b422599560f97560046c4aeb3b2948511e052"
+    },
+    "Install-EwP-0.26.9.sh": {
+      "bytes": 808,
+      "sha256": "5855d303bb744f896c9967cdfa08c5bebd8dabed041786cefb77287d049636fb"
+    }
+  },
+  "bundles": {
+    "windows-x64": {
+      "members": 249,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true,
+      "nativeBytes": 65449071,
+      "nativeSha256": "26142e1aea7d643bd2cc26eebabbe5fbf83ff76c612104aec1cc8a7051180665",
+      "nativeAmd64GuiVersionAndOriginalName": true
+    },
+    "ubuntu-x64": {
+      "members": 244,
+      "crc": true,
+      "allManifestHashes": true,
+      "committedSourceMatches": true
+    }
+  },
+  "installer_amd64_gui_version": true,
+  "script_source_matches_commit": true,
+  "default_filter_enabled": false,
+  "windows_execution_qualified": false,
+  "nuget_audit": "Approved pinned native locked restore succeeds without warning; no claimed complete vendor audit",
+  "new_runtime_shipped": false,
+  "new_model_or_provider_test": false,
+  "whole_application_isolation": false,
+  "packet_denial_proven": false,
+  "push_or_actions": false,
+  "installerBytesAddedVs0268": 1024,
+  "sourceAndExtractedWrapperSelfTest": "PASS",
+  "newWindowsProgressUi": "PENDING",
+  "filterChecksChanged": false,
+  "publicSdkArchiveCached": true
+}

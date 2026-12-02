@@ -1,0 +1,187 @@
+{
+  "schema": "ewp-filter-ui-owner-feedback-v1",
+  "inputs": [
+    {
+      "file": "EwP-native-filter-disabled-20261202-203139-181.zip",
+      "bytes": 526,
+      "sha256": "9429098e138f79aed34a7ddc55d9325790c956cfc2c232b5c88cff2290766ae5",
+      "metadata": {
+        "expected": "disabled",
+        "version": "0.26.8",
+        "configuration": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": true,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "result": "PASS_CONFIGURATION_ONLY",
+        "newCapture": false,
+        "lastGuiAction": {
+          "recordedUtc": "2026-12-02T19:31:20.1335332+00:00",
+          "action": "disable",
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          }
+        },
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": null,
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T19:31:35.5619844Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    },
+    {
+      "file": "EwP-native-filter-enabled-20261202-203015-515.zip",
+      "bytes": 591,
+      "sha256": "5224cd386b30ba5733ec788e47674bfd0ebcd5696e4bd19066a9de777e901038",
+      "metadata": {
+        "expected": "enabled",
+        "version": "0.26.8",
+        "configuration": {
+          "metadata": {
+            "code": -2147024891,
+            "stage": "policy-inventory",
+            "managed": true,
+            "desired": true,
+            "configured": false,
+            "status": "policy-check-required"
+          },
+          "exitCode": 2
+        },
+        "result": "PASS_LOCAL_GUARDS_POLICY_UNVERIFIED",
+        "newCapture": false,
+        "lastGuiAction": {
+          "recordedUtc": "2026-12-02T19:29:41.3682253+00:00",
+          "action": "verify",
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "cancelled"
+          }
+        },
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": null,
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T19:30:08.8710830Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    },
+    {
+      "file": "EwP-native-filter-initial-20261202-202216-743.zip",
+      "bytes": 580,
+      "sha256": "5bdd2a23ef847276ae0fbd4d88878ab18ad6f9ef4894a6131b68a4275e531949",
+      "metadata": {
+        "expected": "initial",
+        "version": "0.26.8",
+        "configuration": {
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": true,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "result": "PASS_CONFIGURATION_ONLY",
+        "newCapture": false,
+        "lastGuiAction": {
+          "recordedUtc": "2026-12-02T19:21:47.9251559+00:00",
+          "action": "enable",
+          "metadata": {
+            "code": 0,
+            "stage": "none",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "cancelled"
+          }
+        },
+        "schema": "ewp-native-filter-check-v1",
+        "wholeApplicationIsolation": false,
+        "policyChanged": false,
+        "selfTest": {
+          "metadata": {
+            "code": 0,
+            "stage": "synthetic-self-test",
+            "managed": false,
+            "desired": false,
+            "configured": false,
+            "status": "disabled"
+          },
+          "exitCode": 0
+        },
+        "nativeEnforcementProven": false,
+        "recordedUtc": "2026-12-02T19:22:08.2585190Z",
+        "rawIncluded": false,
+        "lastGuiActionReadError": false
+      }
+    }
+  ],
+  "standaloneMatches": [
+    "initial"
+  ],
+  "setup": {
+    "bytes": 13524,
+    "sha256": "42dd9b791b9015aec19a6b9c3e08105dc07ec8629dbb0a13df153125bda0e224",
+    "lineCount": 258,
+    "markers": {
+      "0.26.8": 6,
+      "Pinned local models preserved": 1,
+      "Automatic diagnostics completed": 1,
+      "Traceback": 0
+    }
+  },
+  "ownerObservations": {
+    "update": "PASS",
+    "configuredBeforeRestart": "PASS",
+    "ordinaryPartialAfterRestart": "PASS",
+    "explicitFullVerifyGui": "PASS_OWNER_OBSERVED",
+    "verifyUacCancellation": "PASS",
+    "fullVerifySuccessMetadata": "OVERWRITTEN_BY_LATER_CANCELLATION",
+    "newPlaybackOrAsrConfirmation": "NOT_REPORTED",
+    "disabledRestartConfirmation": "NOT_REPORTED"
+  },
+  "newTrafficCapture": false,
+  "networkEnforcementProven": false,
+  "riskAccepted": false,
+  "f11": "OPEN",
+  "localVerification": {
+    "gatePassed": 1348,
+    "skipped": 20,
+    "warnings": 2,
+    "mypyFiles": 127,
+    "formattedFiles": 324,
+    "guiCases": 11,
+    "exactShortEnPlText": "PASS",
+    "guiErrors": 0,
+    "externalBrowserRequests": 0,
+    "actualProtocolTests": "PASS",
+    "renderedScripts": 7,
+    "renderedSelfTest": "PASS",
+    "newActualWpfAssertions": "PENDING_WINDOWS",
+    "nativeBuild": "PASS",
+    "newProgressAndCallbackWindowsExecution": "PENDING",
+    "noNewModelOrPaidProviderTest": true
+  }
+}

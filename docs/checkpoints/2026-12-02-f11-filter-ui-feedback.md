@@ -59,3 +59,18 @@ separate next step after this visual check. Preserve prior successes; no new raw
 ENv18 intermediate own-commit report must retain F01–F11/145 dated rows, prior reports/packages,
 initial failures and limits. Final EN/risk acceptance still precedes PL/privacy/attestations/
 release. No push/Actions/paid call. Evidence/delivery receipts will be linked after validation.
+
+## Delivery complete
+
+Product source c0ea13f937b8464be0f18570b9966bb716088676; QA-only formatting848bb72 is outside
+application payload. ENv18 archived ALONE/locala9279a5.
+[Evidence](2026-12-02-f11-filter-ui-feedback-evidence.json),
+[delivery receipt](2026-12-02-f11-filter-ui-delivery.json).
+Workspace deliveries/ewp-native-filter-0.26.9/EwP-Windows-native-filter-0.26.9.zip,
+136252741B SHA256c08e548b1ad6e3f172808a08bbe7aaba1c55b79defdfe29d4b7e272315ac5be5.
+4 members/CRC/manifest/source match,249 Windows/244 Ubuntu members/hashes/source, both AMD64
+GUI/version and native OriginalFilename PASS. Installer142333774B (+1024B), native65449071B.
+Extracted wrapper SelfTest PASS; current locked native and installer builds succeed without
+warnings. New Windows progress/added WPF assertions remain unqualified; brief visual feedback
+only next. Owned test server stopped, reviewed content-free methods/evidence retained privately,
+disposable tooling removed; public digest-checked SDK/PS archives retained as reusable caches.

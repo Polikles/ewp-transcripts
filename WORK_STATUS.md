@@ -1,27 +1,29 @@
-# Current — CiTool E_ACCESSDENIED identified;0.26.8 candidate READY,2026-12-02
+# Current —0.26.8 basic checks PASS;0.26.9 progress/copy candidate READY,2026-12-02
 
-Owner ordinary read ZIP711B/56c3bbad… verified: ledger/module/profiles/compiled hash+ACL and
-both absent-rule stores read; CiTool native+OperationResult=-2147024891/0x80070005 ONLY fails.
-Legacy one-off probe SelfTest FAIL/-2146233087 assertion UNKNOWN, retained/not reused as gate.
-Checkpoint docs/checkpoints/2026-12-02-f11-policy-read-permission.md + evidence/delivery receipt.
-Clean source cd04d4a947b6ae4b4633342e8ab89901f79a20e2.0.26.8 verifies local guards FIRST;
-only exact CiTool -lp/-json access denial becomes policy-check-required/configured=false.
-Explicit read-only Verify policy uses same-account UAC/strict RequirePolicy; no auto startup
-UAC, cached-proof reuse, ownership/range weakening or new service/default/pin/runtime change.
-Themed pre-UAC dialog included. Gate1348/20skips/2warnings,11 Chromium cases, C# protocol/seven
-rendered PS scripts/actual synthetic controller+extracted wrapper PASS; new Windows paths PENDING.
-Workspace deliveries/ewp-native-filter-0.26.8/EwP-Windows-native-filter-0.26.8.zip,
-136252358B SHA2564ae3a58ca2df690284f70bc1d347fe599d25d0fabc8e17b0a817242ae512a068.
-4 exact members/CRC/manifest/Git source/249+244 bundle members/PE version+original name PASS.
-Installer142332750B (+3584B); first packaging failure followed by confirmed temp EDQUOT,
-finished-tool cleanup and fresh-output success; source bundles identical. Failed EXE not shipped.
-Next OWNER: NEW packet instructions, update/save report, embedded initial check; enable/restart,
-ordinary partial state, NEW verify UAC-cancel/retry/refresh, brief GUI/player, disable/OFF restart.
-Only metadataZIPs+report+observations to incoming/f11-native-filter-0.26.8. No prior ASR/model/
-SetupOnly/outputs/offline/probe/new trace repeat. Maintenance scenarios still pending afterward.
-ENv17 DRAFT archived ALONE/local4f1fb75; V1–V16/145 rows/old packets immutable. F11 OPEN, no
-risk/final EN/policy/PL/attestations/release/push/Actions/paid calls. Temporary methods/content-free
-evidence private; owned test server stopped, disposable tools removed. Older NEXT blocks historical.
+Owner input incoming/0.26.8: all3 ZIPs/CRC/fields/hash+initial standalone match PASS. Initial/
+embedded SelfTest and disable PASS_CONFIGURATION_ONLY; enabled PASS_LOCAL_GUARDS_POLICY_UNVERIFIED.
+Owner observes successful full admin verify in GUI; later enabled ZIP retains subsequent VERIFY
+CANCELLED, not earlier full success. Preserve evidence distinction, no invented snapshot/new ASR/
+player/OFF-restart observation. Setup13524B/42dd9b79… diagnostics/models preserved. F11 OPEN.
+Checkpoint docs/checkpoints/2026-12-02-f11-filter-ui-feedback.md + evidence/delivery receipt.
+Clean product source c0ea13f937b8464be0f18570b9966bb716088676; QA-only format848bb72 follows.
+0.26.9: same checks/scope; concise EN/PL partial/full statuses; themed post-consent progress,
+read-only wording for verify, finally restores owner/focus. UAC cancel before callback; no new
+system action/pin/default/service. Added actual WPF UI assertions compiled/PENDING Windows.
+Gate1348/20skips/2warnings,11 Chromium exact EN/PL cases, C# protocol/7 rendered PS/actual synthetic
+and extracted wrapper PASS. Pinned native/installer build succeeds. Workspace packet:
+deliveries/ewp-native-filter-0.26.9/EwP-Windows-native-filter-0.26.9.zip,
+136252741B SHA256c08e548b1ad6e3f172808a08bbe7aaba1c55b79defdfe29d4b7e272315ac5be5.
+4 exact members/CRC/manifest/Git source/249+244 bundle entries/native+installer PE/version/original
+name PASS. Installer142333774B (+1024B). No own browser runtime/model/dependency pin change.
+Next OWNER only SHORT0.26.9 visual instructions: update/save report, post-UAC applying/checking
+progress, exact brief statuses and restored GUI interaction; leave filter OFF. Feedback/report
+to incoming/0.26.9. NO three-ZIP/config/ASR/models/SetupOnly/outputs/offline/probe/new trace repeat.
+Targeted active-filter maintenance/repair/cleanup qualification remains a separate next step.
+ENv18 DRAFT archived ALONE/locala9279a5; V1–V17/145 rows/old packets immutable. No risk/final EN/
+PL/policy/attestations/release/push/Actions/paid calls. Temporary methods/evidence private, own
+server stopped/tools removed; checked public SDK/PS archives cached for reuse. Older NEXT blocks
+are historical. Legacy standalone-probe SelfTest FAIL remains preserved, not current release gate.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
 
