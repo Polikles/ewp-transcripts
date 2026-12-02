@@ -68,3 +68,12 @@ if reached. Keep files until cleanup confirmed. No new private-file request. F11
 isolation PASS or residual acceptance. ENv13/a60eb1a stays DRAFT; prior reports/145advisory rows/
 deliveries frozen. Carry all failures, gaps and fixes into next formal comparison. Final EN
 acceptance -> PL+EN/PL policy -> attestations/release. NO PUSH/Actions/paid calls.
+
+## Delivery verified
+
+[Receipt](2026-12-02-f11-main-filter-v3-delivery.json), source `e9bcd87d2820a38ff67fe1b8e6655962377a5c90`;
+ZIP376936bytes SHA256 `4690d7e5e453a2213c61229bf44c326ccf5add8b33716e1817621f1051e23532`. All18 members/CRC/manifest/source match,
+extracted MainFilter SelfTest UTC/Warsaw and legacy SelfTest, six fail-closed cases/private
+original-identity exclusion PASS. Full gate1344passed/20skipped/2existing warnings. Prior unchanged
+application integration area19passed/4deselected, not rerun for this diagnostic query/projection.
+Actual new Windows query/guard/enforcement/ETW/UI outcomes still pending; exact v2 cause unknown.

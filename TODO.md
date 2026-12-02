@@ -1,3 +1,21 @@
+F11 main-filter v3 delivery READY2026-12-02. Sourcee9bcd87d2820a38ff67fe1b8e6655962377a5c90,
+ZIP376936B SHA2564690d7e5e453a2213c61229bf44c326ccf5add8b33716e1817621f1051e23532.
+18 exact members/CRC/manifest/Git source match; extracted MainFilter SelfTest UTC/Warsaw,
+legacy SelfTest, six fail-closed cases/private original-identity exclusion PASS. Full gate
+1344PASS/20skips/2warnings; prior unchanged integration area19PASS/4deselected not rerun.
+Receipt docs/checkpoints/2026-12-02-f11-main-filter-v3-delivery.json. Actual query-body fixture
+rejects missing ActiveStore source trace in immutable v2 and passes v3; this is NOT proof
+of actual v2 failure. None source still rejected; bounded guard/console privacy tests PASS.
+Owner v2 journal/locked-target/schema PASS; live condition UNKNOWN, own rule/policy absent at
+end, no launch/network test. V3 adds traced source queries + granular safe evidence; same main-
+only filter/guards/cleanup, Windows new query/enforcement/ETW/UI PENDING, F11 OPEN. New ordinary
+SelfTest -MainFilter then existing-install -MainFilter, same-account helper UAC, desktop EwP
+ONLY when prompted. GUI/player only/no queue/keys/cloud, ONLY metadataZIP to incoming/f11-main-
+filter-v3 + terminal stage/code/UI outcome. Keep files until cleanup. No reinstall/model/
+offline/tag-only repeats, no risk acceptance/production/runtime/model change. ENv13 DRAFT and
+prior reports/145rows/deliveries frozen. NO PUSH/Actions/paid calls/PL/policy/attestations.
+Temporary extracted tooling removed after verification; checked public archive retained.
+
 # Current — main-filter v2 writer PASS; preparation reason unknown, v3 tracing/visibility, 2026-12-02
 
 Owner actual journal/locked-target/schema SelfTest PASS. Live v2 RuntimeException -2146233087,
