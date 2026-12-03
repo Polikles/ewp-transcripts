@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Require a GitHub CLI version with patched workflow/ref identity checks (minimum2.102.0);
+  log the real verifier version and validate each bootstrap against its own platform payload.
+
 - Record the actual first public EN/PL privacy-policy publication on2026-12-03, independently
   of the future application release; approved substantive wording is unchanged.
 - Give isolated model-free CI tests the explicit source import path; an installed development

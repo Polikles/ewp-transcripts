@@ -105,7 +105,9 @@ Record actual duration and bytes from the real run rather than inventing a cost 
 The pinned attestation action is Node24-based. Review action/CLI/runner security and compatibility
 updates during feature/release work under [component maintenance](COMPONENT_MAINTENANCE.md).
 The GitHub-hosted runner supplies Python and GitHub CLI; the CLI version is logged and required
-features must pass the actual trial. It is not a pinned, independently reproducible VM image.
+features must pass the actual trial. The verifier rejects versions before2.102.0 because of
+known exact-workflow/ref policy bugs; current2.106.0 is recommended. See the checkpoint for
+reachability of the newer CLI advisories. It is not a pinned, independently reproducible VM image.
 Changing actions/verifier/source requires a fresh attested candidate and focused regression.
 The unchanged .NET/WebView2/ML/model pins are not upgraded merely to add provenance.
 

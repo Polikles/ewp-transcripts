@@ -8,7 +8,7 @@ Pobierz instalator, `attestation.sigstore.json` i `release-manifest.json` z TEGO
 [wydania Polikles/ewp-transcripts](https://github.com/Polikles/ewp-transcripts/releases).
 Oczekiwaną wersję i pełny, 40-znakowy commit źródłowy ustal niezależnie z opisu sprawdzonego
 wydania/tagu. Nie ufaj wyłącznie manifestowi dołączonemu do nieznanego pliku. Zainstaluj aktualne
-[oficjalne GitHub CLI](https://cli.github.com/) obsługujące `gh attestation verify`.
+[oficjalne GitHub CLI](https://cli.github.com/) obsługujące `gh attestation verify` (zalecane2.106.0 lub nowsze; minimum2.102.0).
 
 W PowerShell zastąp przykładowe wartości rzeczywistą wersją i commitem:
 

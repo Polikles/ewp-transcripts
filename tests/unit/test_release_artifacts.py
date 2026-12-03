@@ -82,11 +82,34 @@ def candidate(tmp_path):
     windows = directory / f"EwP-{VERSION}-windows-x64.zip"
     for extension in ("ps1", "sh"):
         (directory / f"Install-EwP-{VERSION}.{extension}").write_text(
-            f"# {VERSION} {release.digest(windows)} {release.digest(tar)}\n"
+            (ROOT / f"installer/bootstrap.{extension}.in")
+            .read_text()
+            .replace("@VERSION@", VERSION)
+            .replace("@WINDOWS_SHA@", release.digest(windows))
+            .replace("@UBUNTU_SHA@", release.digest(tar))
         )
     (directory / "README.txt").write_text(f"Version {VERSION}; unsigned synthetic candidate\n")
     refresh_checksums(directory)
     return directory
+
+
+@pytest.fixture(autouse=True)
+def synthetic_verifier_version(monkeypatch):
+    monkeypatch.setattr(release, "check_cli_version", lambda: "2.106.0")
+
+
+@pytest.mark.parametrize("value", [b"gh version 2.101.0", b"gh version 2.99.9", b"unknown"])
+def test_unpatched_or_unknown_verifier_is_rejected(value):
+    with pytest.raises(release.ReleaseError):
+        release.parse_cli_version(value)
+
+
+def test_current_and_minimum_patched_verifiers_are_recognized():
+    assert (
+        release.parse_cli_version(b"gh version 2.102.0 (2026-09-30)\nhttps://github.com/cli/cli")
+        == "2.102.0"
+    )
+    assert release.parse_cli_version(b"gh version 2.106.0 (2026-11-25)") == "2.106.0"
 
 
 def prepare(candidate, tmp_path):

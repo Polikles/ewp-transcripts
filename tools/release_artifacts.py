@@ -230,10 +230,11 @@ def validate_payload(directory: Path, version: str, source: str, *, manifest: bo
     validate_tar(tar, ubuntu, ubuntu_hashes)
     for extension in ("ps1", "sh"):
         text = regular(directory / f"Install-EwP-{version}.{extension}", 65536).read_text()
+        target = windows if extension == "ps1" else tar
+        url = f"https://github.com/{REPOSITORY}/releases/download/v{version}/{target.name}"
         require(
-            version in text
-            and digest(windows) in text
-            and digest(tar) in text
+            url in text
+            and digest(target) in text
             and not re.search(r"@(VERSION|WINDOWS_SHA|UBUNTU_SHA)@", text),
             "Bootstrap version/digest mismatch",
         )
@@ -363,8 +364,23 @@ def checked_gh(command: list[str]) -> bytes:
         return out.read()
 
 
+def parse_cli_version(data: bytes) -> str:
+    match = re.match(rb"gh version (\d+)\.(\d+)\.(\d+)(?:\s|$)", data)
+    require(match is not None, "Unrecognized GitHub CLI version")
+    assert match
+    numbers = tuple(int(part) for part in match.groups())
+    # GHSA-4mq3-hpgx-9cx8 and GHSA-wjmr-j3rp-mh2g: exact ref/workflow policy checks.
+    require(numbers >= (2, 102, 0), "GitHub CLI 2.102.0 or newer required")
+    return ".".join(str(number) for number in numbers)
+
+
+def check_cli_version() -> str:
+    return parse_cli_version(checked_gh(["gh", "--version"]))
+
+
 def verify(directory: Path, bundle: Path, version: str, source: str) -> dict[str, Any]:
     meta = validate_manifest(directory, version, source)
+    cli_version = check_cli_version()
     read_json(bundle)  # Bound input; this does NOT verify its signature.
     original_bundle = digest(bundle)
     originals = {name: digest(directory / name) for name in payload_names(version) | {MANIFEST}}
@@ -432,6 +448,7 @@ def verify(directory: Path, bundle: Path, version: str, source: str) -> dict[str
         "bundle_sha256": digest(bundle),
         "verified": verified,
         "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced",
+        "verifier_version": cli_version,
         "publication": False,
     }
 

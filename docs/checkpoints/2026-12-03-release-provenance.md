@@ -107,3 +107,27 @@ Python's search path. No build, Windows execution or attestation took place. Fix
 workflow `PYTHONPATH=${{ github.workspace }}/src`, plus regression assertion and a `python -S`
 source import with site-packages absent (PASS). Repeat the focused model-free test set and
 controlled run from the corrected clean source. This does not install ML libraries in CI.
+
+## Trial46 validator correction and CLI advisory check
+
+[Run47133733138](https://github.com/Polikles/ewp-transcripts/actions/runs/47133733138), source
+`fc70c49ae270b976f828bbd835a6e6acf40083e2`:166 isolated tests PASS, native build succeeds,
+then pre-upload validation stops with Bootstrap version/digest mismatch. The validator wrongly
+required BOTH platform digests in each bootstrap. Actual templates correctly contain only their
+own platform's URL/digest. Correct the validator to require that exact platform/version URL and
+payload hash; the synthetic fixture now renders the REAL committed templates. No package was
+uploaded or executed on Windows, no attestation minted, no public artifact replaced.
+
+CLI advisory review2026-12-03 found directly applicable exact-ref and exact-workflow validation
+bugs [GHSA-4mq3-hpgx-9cx8](https://github.com/cli/cli/security/advisories/GHSA-4mq3-hpgx-9cx8) and
+[GHSA-wjmr-j3rp-mh2g](https://github.com/cli/cli/security/advisories/GHSA-wjmr-j3rp-mh2g), both
+fixed in2.102.0. Production verification now checks/reports the actual CLI version and rejects
+older or unknown versions. All tests distinguish this mocked version check from real CLI proof.
+The current official [CLI2.106.0 release](https://github.com/cli/cli/releases/tag/v2.106.0) fixes
+seven additional low-severity issues: terminal-output/API-debug controls, agent-task/codespace/
+skill commands and Codespace cookies. This workflow uses none of those commands/debug options,
+captures verifier output without printing it, and parses bounded JSON. Runner CLI>=2.102.0 is
+retained subject to its actual logged version; recommend current2.106.0 for maintainer/user
+verification. This is a scoped reachability decision, not a blanket CLI safety guarantee.
+[actions/attest published advisories](https://github.com/actions/attest/security/advisories)
+listed none at review; absence does not prove security. Existing pins remain unchanged.
