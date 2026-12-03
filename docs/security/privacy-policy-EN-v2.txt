@@ -1,9 +1,8 @@
 EwP Transcripts — privacy policy EN v2
 Prepared: 2026-12-03. Describes reviewed application 0.26.9.
-Status: approved on 2026-12-03; awaiting public publication.
-Effective date: the date of the policy's first public publication, independently of
-the application's public release. Later changes take effect on their stated revision dates.
-Approval does not mean that the policy has already been published.
+Status: approved; first publicly published on 2026-12-03.
+Effective date: 2026-12-03, independently of the application's public release.
+Later changes take effect on their stated revision dates.
 
 1. Provider and scope
 EwP Transcripts is provided by Damian Szczęch.

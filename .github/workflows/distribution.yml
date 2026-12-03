@@ -32,6 +32,9 @@ on:
       - 'scripts/setup-windows.ps1'
 permissions:
   contents: read
+env:
+  # Model-free tests import selected stdlib-only app modules without installing ML deps.
+  PYTHONPATH: ${{ github.workspace }}/src
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

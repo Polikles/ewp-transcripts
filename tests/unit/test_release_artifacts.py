@@ -305,6 +305,7 @@ def test_only_trusted_main_hosted_context_is_eligible(field, value):
 def test_workflow_gates_provenance_after_native_tests_with_least_permissions():
     workflow = yaml.load((ROOT / release.WORKFLOW).read_text(), Loader=yaml.BaseLoader)
     assert workflow["permissions"] == {"contents": "read"}
+    assert workflow["env"]["PYTHONPATH"] == "${{ github.workspace }}/src"
     jobs = workflow["jobs"]
     assert "id-token" not in jobs["build"].get("permissions", {})
     assert "id-token" not in jobs["windows-startup"].get("permissions", {})

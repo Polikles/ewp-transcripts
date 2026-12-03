@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Record the actual first public EN/PL privacy-policy publication on2026-12-03, independently
+  of the future application release; approved substantive wording is unchanged.
+- Give isolated model-free CI tests the explicit source import path; an installed development
+  package no longer masks missing imports in the cloud test environment.
+
 ## 0.26.10 — 2026-12-03 (internal provenance candidate)
 
 - Add a separate, least-privilege GitHub attestation stage after successful build and Windows

@@ -87,3 +87,23 @@ and real attestation/verification output → preserve/reverify exact candidate o
 prepare concrete release notes/checklist and remaining decisions. No public application Release,
 tag or Pages deployment until its agreed step. Policy public publication/date is independent of
 application release and must be recorded when source/docs actually become public.
+
+## Public source/policy event and trial start
+
+Source `0410674` was pushed successfully to the public main branch on2026-12-03. This publishes
+accepted final EN/PL report v20, archived history and approved EN/PL policy v2; it is NOT an
+application Release/tag. First public policy location is
+[EN](https://github.com/Polikles/ewp-transcripts/blob/0410674/docs/security/privacy-policy-EN-v2.txt) /
+[PL](https://github.com/Polikles/ewp-transcripts/blob/0410674/docs/security/privacy-policy-PL-v2.txt).
+The first effective date is therefore **2026-12-03**. A follow-up administrative header change
+records that actual event; substantive approved policy text is unchanged. Earlier delivery ZIPs
+remain immutable. The first trial stopped before producing any artifact. Its successor will therefore include
+publication-current policy metadata. No previously produced candidate bytes were relabeled.
+
+Controlled standard-public run [47133316451](https://github.com/Polikles/ewp-transcripts/actions/runs/47133316451)
+started automatically from that source (run45). Isolated tests:165PASS/1FAIL, missing
+`ewp_transcripts.telemetry` import because only the local editable install supplied `src` on
+Python's search path. No build, Windows execution or attestation took place. Fix: explicit
+workflow `PYTHONPATH=${{ github.workspace }}/src`, plus regression assertion and a `python -S`
+source import with site-packages absent (PASS). Repeat the focused model-free test set and
+controlled run from the corrected clean source. This does not install ML libraries in CI.

@@ -1,9 +1,8 @@
 EwP Transcripts — polityka prywatności PL v2
 Przygotowano: 2026-12-03. Opisuje sprawdzoną aplikację 0.26.9.
-Status: zatwierdzona 2026-12-03; oczekuje na publiczną publikację.
-Data obowiązywania: dzień pierwszej publicznej publikacji polityki, niezależnie od
-publicznego wydania programu. Późniejsze zmiany obowiązują od wskazanych dat ich modyfikacji.
-Zatwierdzenie nie oznacza, że polityka została już opublikowana.
+Status: zatwierdzona; pierwsza publiczna publikacja 2026-12-03.
+Data obowiązywania: 2026-12-03, niezależnie od publicznego wydania programu.
+Późniejsze zmiany obowiązują od wskazanych dat ich modyfikacji.
 
 1. Dostawca i zakres
 EwP Transcripts jest udostępniany przez Damiana Szczęcha.

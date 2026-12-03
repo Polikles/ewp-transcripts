@@ -38,5 +38,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Weryfikacja kandydata nie powiodla sie; przerw
 Pobrany `verification.json`, zgodne sumy kontrolne czy odczyt JSON nie zastępują sprawdzenia
 podpisu. Poprawny wynik wiąże konkretne bajty z tożsamością workflow i źródłami; nie jest
 niezależnym przeglądem kodu ani zależności. Zachowaj attestację razem z archiwalnym instalatorem.
-Szczegóły: [procedura i ograniczenia (EN)](ATTESTATION_WORKFLOW.md),
+Szczegóły: [procedura i ograniczenia (EN)](https://github.com/Polikles/ewp-transcripts/blob/main/docs/ATTESTATION_WORKFLOW.md),
 [dokumentacja weryfikatora (EN)](https://cli.github.com/manual/gh_attestation_verify).

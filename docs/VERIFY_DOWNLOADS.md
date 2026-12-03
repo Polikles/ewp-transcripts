@@ -37,5 +37,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Candidate verification failed; stop here' }
 Do not treat a downloaded `verification.json`, a checksum match alone or JSON parsing as signature
 verification. A successful check ties those exact bytes to the declared workflow/source identity;
 it does not independently audit the code or dependencies. Keep the bundle with archived downloads.
-See [maintainer procedure and boundaries](ATTESTATION_WORKFLOW.md) and
+See [maintainer procedure and boundaries](https://github.com/Polikles/ewp-transcripts/blob/main/docs/ATTESTATION_WORKFLOW.md) and
 [GitHub CLI verification documentation](https://cli.github.com/manual/gh_attestation_verify).
