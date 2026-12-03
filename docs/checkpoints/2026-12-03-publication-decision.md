@@ -65,3 +65,9 @@ After actual publication: independently download public assets, verify hashes/pr
 Windows/Ubuntu bootstrap URLs, retain receipts/update metadata, then implement the required
 GitHub Pages site. Quick update, MSIX, framework mapping and features remain post-release.
 If CI staging expires, restage the same reviewed bytes; do not rebuild or overwrite this version.
+
+## Decision received and tag completed
+
+The owner explicitly approved publication of this concrete candidate on2026-12-03.
+The [approved tag handoff](2026-12-03-release-tag.md) records the source tag pushed and independently
+verified. The next step is owner workflow dispatch, not another publication-approval question.

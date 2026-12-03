@@ -1,13 +1,13 @@
 # 0.27.0 candidate qualification and publication record
 
-**DRAFT — publication NOT approved or performed.** Proposed first public version0.27.0 follows
+**OWNER APPROVED — source tag verified; Release publication awaits manual dispatch.** Version0.27.0 follows
 the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or attestations.
 
 | Obligation | Evidence / state |
 | --- | --- |
 | General security/privacy review | DONE: owner-corrected final EN/PL v20 accepted2026-12-03; F01–F11, dependency findings, third-party/offline/filter limits retained. Reports unchanged in this task. |
 | Privacy policy | DONE: approved EN/PL v2; first public publication/effective2026-12-03 at public source0410674; administrative headers recorded in fc70c49. |
-| Unique version/source | DONE: sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, run47139470806; no public tag/Release yet. |
+| Unique version/source | DONE: sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, run47139470806; annotated v0.27.0 remotely verified at that source. Release assets pending. |
 | Changelog and release notes | EN/PL draft notes here; changelog dated candidate section. Final public date/status must match actual publication. |
 | Component/advisory compatibility review | Scoped dated record in active provenance checkpoint; existing reviewed inventory/pins retained. CLI policy bugs fixed in minimum2.102.0 enforced. No fresh broad ML/GPU campaign claimed. |
 | Quality/static/integration | DONE: artifact source1382PASS/20skip/2known warnings; current publication tooling1417PASS/20skip/2known warnings; integration19PASS/4deselected. |
@@ -20,7 +20,7 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | Real provenance | DONE: attestation75860502, nine CI crypto checks, nine independent VM checks, nine readonly publisher checks. Actual sourcea441d46; no reliance on a saved PASS JSON alone. |
 | Durable retention/index | DONE: exact final archive/EXE/provenance/receipts preserved on VM, reviewed metadata here. CI staging expires2026-12-10. Keep2–3 released versions; no large Git blobs/LFS. |
 | Unsigned disclosure | DONE in EN/PL notes, README and package instructions; signing deferred. Attestations are not Authenticode or a safety verdict. |
-| Owner publication decision | FINAL PREFLIGHT COMPLETE; NEXT: explicit owner-only manual workflow with approve_publication=true, reviewing this candidate and recorded test limits. Workflow ready/local checks pass; live mutation is not yet exercised. |
+| Owner publication decision | COMPLETE2026-12-03: explicit owner approval of this unsigned candidate and disclosed limits; [approval](APPROVAL.md). Exact-source tag pushed/verified. NEXT owner manually dispatches publication on main/version0.27.0/approve_publication=true; no further approval in chat. |
 | Post-publication downloads | PENDING actual immutable Release/tag/assets, independent downloaded hashes/provenance, Windows/Ubuntu bootstrap URLs. |
 | Pages | Required immediately after first release, separate planned deployment. |
 
@@ -36,3 +36,5 @@ Owner feedback/test instructions: [profile smoke checkpoint](../../docs/checkpoi
 Windows feedback and post-release corrections: [saved-work conflicts](../../docs/checkpoints/2026-12-03-profile-workspace-conflicts.md).
 
 Final readonly preflight and approval scope: [owner decision](../../docs/checkpoints/2026-12-03-publication-decision.md).
+
+Approved source tag and remaining owner action: [tag handoff](../../docs/checkpoints/2026-12-03-release-tag.md).

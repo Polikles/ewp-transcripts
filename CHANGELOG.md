@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Record maintainer approval for public0.27.0 and push/verify its exact attested source tag.
+  Prepare the owner workflow instructions; actual Release assets await manual dispatch.
+
 - Reconcile completed report/policy publication, final-artifact attestations and manual publisher
   preparation in the release plan. Keep public app approval/dispatch and anonymous download
   checks pending; record profile saved-work defects as post-release corrections.

@@ -1,0 +1,36 @@
+{
+  "schema": "ewp-owner-approved-tag-v1",
+  "date": "2026-12-03",
+  "version": "0.27.0",
+  "approval": {
+    "owner": "Polikles",
+    "channel": "project owner conversation",
+    "decision": "Explicitly approves the existing unsigned 0.27.0 public release and tag with disclosed scope, including saved-work profile fixes deferred after release.",
+    "release_body_sha256": "fa2f6e11de8a4eef22d5ac344aa56003e1d6cf22500acb9ae73366c4af005992"
+  },
+  "source_commit": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+  "tag": {
+    "ref": "refs/tags/v0.27.0",
+    "object_sha": "d8e6af493855804fa4633e16a6d4c93ad2f71845",
+    "type": "tag",
+    "peeled_type": "commit",
+    "tagger_date": "2026-12-03T18:50:07Z",
+    "remote_verified": true,
+    "force_update": false
+  },
+  "build_run_id": 47139470806,
+  "candidate_artifact_id": 15743882063,
+  "candidate_expires_at": "2026-12-10T15:40:03Z",
+  "release_inventory_after_tag": [],
+  "workflow_dispatch": "PENDING_OWNER_ACTION",
+  "release_published": false,
+  "installer_rebuilt": false,
+  "candidate_index_unchanged": true,
+  "api_credential_added": false,
+  "focused_tests": {
+    "passed": 71,
+    "failed": 0,
+    "command": "uv run --locked --no-sync pytest -q tests/unit/test_release_publication.py tests/unit/test_release_artifacts.py tests/unit/test_documentation_navigation.py",
+    "scope": "Existing publication guard/artifact/documentation tests; no live Release mutation or Windows retest."
+  }
+}

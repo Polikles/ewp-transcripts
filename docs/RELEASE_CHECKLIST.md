@@ -3,8 +3,9 @@
 Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
 reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
 policy approval prerequisite is COMPLETE. Reports/policy are public; policy effective2026-12-03.
-Final0.27.0 attestations and publisher checks are verified. Explicit app-publication approval,
-exact-source tag, owner manual dispatch and post-publication download checks remain.
+Final0.27.0 attestations and publisher checks are verified; explicit app-publication approval
+and the exact-source tag are COMPLETE. Owner manual dispatch and post-publication download
+checks remain. See the [tag handoff](checkpoints/2026-12-03-release-tag.md).
 Current implementation and actual trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 

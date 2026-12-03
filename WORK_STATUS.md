@@ -1,20 +1,20 @@
-# Current — final0.27.0 publication preflight PASS; explicit owner decision next, 2026-12-03
+# Current — owner APPROVES0.27.0; exact-source tag verified; manual dispatch next, 2026-12-03
 
-Report EN/PL v20 and policy EN/PL v2 approved/public; policy effective2026-12-03. REL-01
-complete; REL-02 implementation and REL-03 candidate/text/checklist preparation ready.
-Final readonly candidate check reverified nine crypto subjects/eleven asset hashes; 71 focused
-release/documentation tests PASS. Runtime tree unchanged from attested sourcea441d46.
-GitHub build47139470806 success, artifact15743882063 unexpired until2026-12-10T15:40:03Z,
-publisher439870175 active. App v0.27.0 tag/Release/dispatch not performed.
-Owner native zoom PASS/percentage unknown. Profile personalization PASS, saved-work FAIL;
-GUI-PROFILE-01/02/03 and GUI-ZOOM-01 remain AFTER release per owner decision, no extra tests.
-Known bugs disclosed EN/PL; no full migration/browser200% claim. Installer/approved reports/
-policy unchanged; no rebuild/new Actions. Existing immutable handoffs retained.
-NEXT: owner explicitly approves public unsigned0.27.0 Release/tag with recorded scope, then
-agent pushes exact-source tag by SSH; owner manually dispatches Publish reviewed release.
-After publication verify actual anonymous downloads/bootstrap/provenance, then required Pages.
-Checkpoint: docs/checkpoints/2026-12-03-publication-decision.md + paired evidence JSON.
-Owner brief outside Git: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt. No PAT/key/budget change.
+Owner explicitly approves public unsigned0.27.0 Release/tag with disclosed limits and profile
+saved-work fixes deferred after release. Approval is COMPLETE; do not ask for it again.
+Annotated tag v0.27.0 objectd8e6af493855804fa4633e16a6d4c93ad2f71845 was pushed by existing SSH
+and independently verified to peel to attested app sourcea441d46d94b8818de5ae603a239ed2a1748e83b3.
+Tagger date2026-12-03T18:50:07Z. Release assets are not published; agent did not dispatch Actions.
+Unchanged release-body SHA256fa2f6e11de8a4eef22d5ac344aa56003e1d6cf22500acb9ae73366c4af005992.
+Candidate artifact15743882063 remains unexpired until2026-12-10T15:40:03Z; existing verified
+bytes/build47139470806 used. No rebuild/PAT/signing key/budget change; immutable handoffs kept.
+NEXT OWNER ACTION: Publish reviewed release workflow → main → version0.27.0 →
+approve_publication=true → Run workflow; send run URL/result. No new approval question.
+After run inspect Release/receipt, verify anonymous downloads/bootstrap/hashes/provenance,
+update actual publication metadata, then required Pages. Profile/zoom fixes remain AFTER release.
+Checkpoint: docs/checkpoints/2026-12-03-release-tag.md + paired evidence JSON;
+version record: releases/0.27.0/APPROVAL.md. Owner instructions: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt.
+Staged release.json deliberately unchanged/unpublished; approval recorded separately.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
