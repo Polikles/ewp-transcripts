@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -20,6 +21,17 @@ spec = importlib.util.spec_from_file_location("native_distribution", ROOT / "ins
 assert spec and spec.loader
 manager = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(manager)
+
+
+def native_filter_host(release: Path) -> dict[str, str]:
+    """Use the real current maintenance entry point; never bypass its production guard."""
+    ledger = Path(os.environ["PROGRAMDATA"]) / "EwPTranscripts-NativeFilter"
+    if ledger.exists():
+        pytest.skip("Model-free fixtures must not touch an existing computer filter")
+    target = release / "control/EwP.Transcripts.exe"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "installers/extracted/control/EwP.Transcripts.exe", target)
+    return {"control/EwP.Transcripts.exe": hashlib.sha256(target.read_bytes()).hexdigest()}
 
 
 @pytest.fixture
@@ -51,7 +63,7 @@ def test_direct_remove_script_cleans_readonly_runtime_and_preserves_user_work(
     )
     for name in ("manager.py", "Install-EwP.ps1", "Remove-EwP.ps1"):
         shutil.copyfile(ROOT / "installer" / name, root / name)
-    (app.parent / "bundle.json").write_text(json.dumps({"sha256": {}}))
+    (app.parent / "bundle.json").write_text(json.dumps({"sha256": native_filter_host(app.parent)}))
     for directory in ("cache", "runtime", "tools"):
         folder = root / directory
         folder.mkdir()
@@ -359,6 +371,7 @@ finally:http.server_close()
     files["app/ewp_transcripts/web_runtime.py"] = hashlib.sha256(
         (package / "web_runtime.py").read_bytes()
     ).hexdigest()
+    files.update(native_filter_host(app.parent))
     manager.atomic_json(app.parent / "bundle.json", {"version": "1.0.0", "sha256": files})
     manager.atomic_json(
         root / "owner.json",

@@ -6,12 +6,14 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-Version 0.26.9 is the current internal Windows candidate. Selected real local transcription,
-GUI/recovery/filter controls and normal filter-enabled repair/uninstall have owner Windows passes;
-the general review and disclosed residual limitations were accepted on 2026-12-03. Full disconnected
-operation, other hardware and all failure paths are not qualified. The privacy policy is
-also owner-approved; public policy publication, the first application release and attestations
-are still to be prepared.
+Version **0.27.0** is being prepared as the first public release candidate; no application
+Release/tag has been published. The last owner-tested application is0.26.9. Selected local
+transcription, GUI/recovery/filter controls and normal filter-enabled repair/uninstall passed
+Windows checks. The final security/privacy review and disclosed limitations were accepted;
+the approved EN/PL privacy policy was first publicly published and took effect on2026-12-03.
+Full disconnected operation, other hardware and all failure paths are not qualified.
+Actual provenance/native qualification is recorded in the
+[release checkpoint](docs/checkpoints/2026-12-03-release-provenance.md).
 
 The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
 
@@ -42,21 +44,21 @@ readiness test; ordinary local processing must not fetch missing resources. See
 [local offline readiness and its limits](docs/security/LOCAL_OFFLINE_READINESS.md). This change is
 not included in the immutable 0.26.2 packages. The candidate is supplied privately for owner testing.
 
-Use the standalone Windows wizard `EwP-Setup-0.26.9.exe`, or the terminal packages below.
-The last owner-tested application is 0.26.9. Internal provenance candidate 0.26.10 adds the reviewed build/Windows/attestation workflow; its actual qualification is tracked in the [checkpoint](docs/checkpoints/2026-12-03-release-provenance.md). Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
+Use the standalone Windows wizard `EwP-Setup-0.27.0.exe`, or the terminal packages below.
+The reviewed build/Windows/attestation workflow prepares a verifiable candidate; actual qualification is tracked in the [checkpoint](docs/checkpoints/2026-12-03-release-provenance.md). Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
 
-Windows PowerShell, after downloading `EwP-0.26.9-windows-x64.zip`:
+Windows PowerShell, after downloading `EwP-0.27.0-windows-x64.zip`:
 
 ```powershell
-Expand-Archive .\EwP-0.26.9-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.26.9-windows-x64.zip -Local -AcceptModelTerms
+Expand-Archive .\EwP-0.27.0-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.27.0-windows-x64.zip -Local -AcceptModelTerms
 ```
 
 Ubuntu 24.04/26.04, including WSL2, after downloading the corresponding tar.gz:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.26.9-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.27.0-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip" --local --accept-model-terms
 ```
 
@@ -128,7 +130,7 @@ Runtime/helpers/OS services remain separate boundaries. See the self-contained
 [raport PL](docs/security/2026-12-03-security-privacy-review-PL-v20.md), and approved privacy policies
 [EN](docs/security/privacy-policy-EN-v2.txt) / [PL](docs/security/privacy-policy-PL-v2.txt). The policy
 takes effect on its first public publication independently of the application release; later
-changes are identified by their revision dates. It has not yet been publicly published.
+changes are identified by their revision dates. First public publication and effective date: **2026-12-03**.
 
 Windows native 0.26.9 test candidate: Settings > Privacy and telemetry includes an optional
 experimental filter for the main EwP browser process. It starts OFF and requires same-account

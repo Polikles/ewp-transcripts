@@ -131,3 +131,32 @@ retained subject to its actual logged version; recommend current2.106.0 for main
 verification. This is a scoped reachability decision, not a blanket CLI safety guarantee.
 [actions/attest published advisories](https://github.com/actions/attest/security/advisories)
 listed none at review; absence does not prove security. Existing pins remain unchanged.
+
+## Trial47 Windows fixture correction and first-public candidate
+
+Run47134449727, source9756d81c82960818bdd0ac2e896101ac51120a73: build170PASS,
+actual final payload validation/upload PASS. Original artifact15740046524,267791130B,
+SHA256d02ac2d93b475666932c798d0c662e9cd9f60ac87e1ab3b2542abcfbee16f4c9,
+was independently downloaded through the GitHub connector and matched its API digest. Windows
+payload/source/version checks and WPF wizard self-test PASS. Filesystem tests:5PASS/6SKIP/7FAIL.
+The seven synthetic installations declared version1.0.0 (therefore filter-aware) but omitted
+`control/EwP.Transcripts.exe`. Production correctly refused unverifiable filter cleanup. One
+secondary deferred-wizard assertion follows the same primary failure. No product guard is relaxed.
+
+Correct those fixtures by copying the actual built native host into their control directory
+and including its digest in their inventory, so the real maintenance entry point runs before
+removal. They refuse to operate if an existing computer filter ledger is present. This qualifies
+only never-configured-filter cleanup on a disposable runner; owner's enabled-filter maintenance
+passes remain separate. Existing unit regressions retain missing-host refusal and failure before
+model/program removal. No real legacy-version rollback/update campaign is introduced.
+
+Prepare0.27.0 as the first-public feature candidate under VERSIONING, with version-current README,
+neutral unsigned package wording and EN/PL release notes/checklist. No public Release/tag is made.
+Actual0.27.0 hashes/CI/native/crypto checks remain pending its clean source. New version avoids
+reusing internal0.26.10 trial identities. Owner0.26.9 behavior/pins/default-OFF filter remain.
+
+An isolated official CLI2.106.0 was downloaded from its GitHub Release and checked against its
+published checksum: Linux amd64 tar SHA256
+`a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033`.
+Version executable check PASS. This is maintainer verification tooling in temporary storage,
+not a shipped application dependency. No CLI login, PAT read or credential-store action.

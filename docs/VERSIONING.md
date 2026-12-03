@@ -45,4 +45,6 @@ signing status accurately. Apply [release policy](RELEASE_POLICY.md) and the
 description, package-matched README/instructions/hardware/licenses/notices, evidence, final-byte
 hashes/provenance and actual published-download verification. Verified attestations AND approved
 general cybersecurity report/privacy policy are first-release gates. Quick update follows release.
-New automated enforcement is not yet implemented. Preserve original build bytes and provenance.
+The three-job build/Windows/attestation workflow now enforces payload and provenance checks;
+see [procedure](ATTESTATION_WORKFLOW.md) and [actual run status](checkpoints/2026-12-03-release-provenance.md).
+Public release/tag publication remains an explicit maintainer decision. Preserve original bytes.

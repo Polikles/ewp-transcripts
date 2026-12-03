@@ -27,6 +27,8 @@ PUBLIC_DOCUMENTS = (
     "docs/VERIFY_DOWNLOADS_PL.md",
     "docs/gui/installation.md",
     "docs/gui/pl/installation.md",
+    "releases/0.27.0/NOTES.md",
+    "releases/0.27.0/NOTES_PL.md",
 )
 
 

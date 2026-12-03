@@ -123,18 +123,18 @@ def build_setup(tools: Path, output: Path, *, allow_dirty: bool = False) -> None
         "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in artifacts)
     )
     instructions = [
-        "EwP Transcripts installer test package / Paczka testowa instalatora",
+        "EwP Transcripts installer package / Paczka instalacyjna",
         f"Version / Wersja: {version}",
         "",
         "Windows: run the EXE / uruchom EXE.",
-        "This test build is unsigned / Ta wersja testowa nie jest podpisana.",
+        "This build is unsigned / Ta wersja nie jest podpisana.",
         "Terminal: extract the ZIP or tar.gz and follow docs/gui/installation.md.",
         "Terminal: rozpakuj ZIP lub tar.gz i wykonaj docs/gui/pl/installation.md.",
         "Online bootstrap scripts require publication of the matching GitHub release first.",
         "Skrypty pobierania online wymagają wcześniejszej publikacji pasującego wydania GitHub.",
         "No models or private media are bundled. Installing deps/models needs network access.",
         "Paczka nie zawiera modeli ani prywatnych mediów; ich instalacja wymaga internetu.",
-        "Publication, native Win11 acceptance and code-signing are separate from build success.",
+        "Build/provenance checks do not imply maintainer acceptance or public publication.",
     ]
     (output / "README.txt").write_text("\n".join(instructions) + "\n")
     print("Ready:", output)

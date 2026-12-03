@@ -4,6 +4,14 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.27.0 — 2026-12-03 (first public release candidate; not published)
+
+- Include the actual native maintenance host in model-free Windows fixtures so new-version
+  cleanup guards are exercised without removing the guard or touching an existing computer filter.
+- Prepare the first public release candidate with approved EN/PL security/privacy documents,
+  recorded policy publication date, provenance verification and a versioned release record.
+  Local/cloud processing behavior and the experimental filter default remain unchanged.
+
 - Require a GitHub CLI version with patched workflow/ref identity checks (minimum2.102.0);
   log the real verifier version and validate each bootstrap against its own platform payload.
 
