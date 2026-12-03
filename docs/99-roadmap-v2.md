@@ -14,6 +14,9 @@ files and original EN-v1 policy unchanged. No need to approve the same report ri
 Updated privacy-policy-EN-v2.txt and PL-v2.txt are DRAFTS awaiting separate owner approval;
 no effective date, fixed support-attachment expiry, legal roles or provider guarantees invented.
 Checkpoint docs/checkpoints/2026-12-03-security-finalization.md + evidence/delivery receipt.
+Document ZIP deliveries/ewp-security-final-v20/EwP-security-review-v20-EN-PL.zip, 64896B,
+SHA256 c0fafb9fa0bda6af13f86cbc3613f5480ea56fa613e651a0c899b923a8364b7b; six exact
+report/policy/README/manifest members, committed source/CRC/hashes PASS. No installer/scripts.
 SEC-01 review/substance COMPLETE; PRIV-01 policy approval NEXT. Only afterward attestations /
 release stage; no premature Actions/publication. No new framework analysis in this task.
 Product 0.26.9/c0ea13f and all existing packages unchanged. Windows UI/configuration/normal

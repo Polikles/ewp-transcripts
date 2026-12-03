@@ -1,0 +1,49 @@
+{
+  "schema": "ewp-security-document-delivery-v1",
+  "date": "2026-12-03",
+  "sourceCommit": "1133c0df75051756d6abd126e952a5e571ae2828",
+  "reportsEachCommittedAlone": {
+    "EN": "591087a32af14d4674376d450da3ff16fa8a6915",
+    "PL": "70dca0f1c152f659668c49e42b80e3a1039b3714"
+  },
+  "workspaceArtifact": "deliveries/ewp-security-final-v20/EwP-security-review-v20-EN-PL.zip",
+  "bytes": 64896,
+  "sha256": "c0fafb9fa0bda6af13f86cbc3613f5480ea56fa613e651a0c899b923a8364b7b",
+  "exactMemberCount": 6,
+  "crc": "PASS",
+  "manifest": "PASS",
+  "committedSourceIdentity": "PASS",
+  "containsOnlyReportsPoliciesReadmeAndManifest": true,
+  "containsInstallerScriptRawTraceOrSecrets": false,
+  "policyApproval": "PENDING",
+  "newWindowsTestsRequested": false,
+  "publication": false,
+  "push": false,
+  "actions": false,
+  "files": {
+    "2026-12-03-security-privacy-review-EN-v20.md": {
+      "bytes": 86132,
+      "sha256": "dcefce6174bcbdc17e1da509de57a9a3410078578b6d7e2e2bffd80c1c577f3d"
+    },
+    "2026-12-03-security-privacy-review-PL-v20.md": {
+      "bytes": 95515,
+      "sha256": "4d41cc3bdece7772e8d86ddfd8e46dd8ed83343a42530dd9744760c2110d6eff"
+    },
+    "privacy-policy-EN-v2.txt": {
+      "bytes": 14108,
+      "sha256": "269e63ebec60fdd773e3b3e1397bbf6a46d97b27c0cc8a603b6ea759b4dcccd0"
+    },
+    "privacy-policy-PL-v2.txt": {
+      "bytes": 14238,
+      "sha256": "38b75866a4ae0466bd219e5eaf9116fba2a78a3df397d3e6b06839ae3af9e5b6"
+    },
+    "CZYTAJ.txt": {
+      "bytes": 1382,
+      "sha256": "167ba65e7196263f9ec4cd935bb5b57a733d7b93e06ac9c5aff84e4f3f37690b"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 481,
+      "sha256": "c243054d4d91ddbe61d8f96851e7ca10816639d3a18ca2ae0567a39914a21f58"
+    }
+  }
+}

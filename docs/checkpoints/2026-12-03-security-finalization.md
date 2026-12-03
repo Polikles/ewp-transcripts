@@ -54,3 +54,15 @@ Review scripts/receipts/frozen-hash manifest remain private in the dated workspa
 Final report and delivery hashes/commit identities are in the paired content-free evidence/receipt.
 Next: owner reviews the updated EN/PL policy; after approval, separately plan and perform the
 already agreed attestations/release work with its own checks and publication authorization.
+
+## Verified document packet
+
+Committed document source 1133c0df75051756d6abd126e952a5e571ae2828; EN and PL reports are separately
+committed as 591087a and 70dca0f. Workspace artifact
+`deliveries/ewp-security-final-v20/EwP-security-review-v20-EN-PL.zip`, 64,896 bytes, SHA256
+`c0fafb9fa0bda6af13f86cbc3613f5480ea56fa613e651a0c899b923a8364b7b`.
+[Delivery receipt](2026-12-03-security-finalization-delivery.json).
+Exactly six members: both final reports, both pending-approval policies, Polish README and SHA
+manifest. CRC, manifest, exact member set and committed document byte identity pass. No scripts,
+installer or private evidence. The owner can read each report/policy independently; archive links
+remain optional detail. Owner policy approval is next, not another report-risk/Windows campaign.

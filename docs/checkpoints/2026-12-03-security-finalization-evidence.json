@@ -22,7 +22,7 @@
   "thresholdRemediatedRowsAtV3": 130,
   "retainedFamilyRows": 15,
   "frozenPriorFilesUnchanged": 21,
-  "localLinksResolved": 85,
+  "localLinksResolved": 86,
   "policy": {
     "EN": {
       "numberedSections": 10,
