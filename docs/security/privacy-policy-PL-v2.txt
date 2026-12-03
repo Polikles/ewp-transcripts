@@ -1,8 +1,9 @@
 EwP Transcripts — polityka prywatności PL v2
 Przygotowano: 2026-12-03. Opisuje sprawdzoną aplikację 0.26.9.
-STATUS: ZAKTUALIZOWANY PROJEKT DO AKCEPTACJI WŁAŚCICIELA. Nie obowiązuje i nie został opublikowany.
-Raport i jego ograniczenia zaakceptowano 2026-12-03; nie oznacza to zatwierdzenia tej
-polityki. Nie wyznaczono daty obowiązywania przed akceptacją.
+Status: zatwierdzona 2026-12-03; oczekuje na publiczną publikację.
+Data obowiązywania: dzień pierwszej publicznej publikacji polityki, niezależnie od
+publicznego wydania programu. Późniejsze zmiany obowiązują od wskazanych dat ich modyfikacji.
+Zatwierdzenie nie oznacza, że polityka została już opublikowana.
 
 1. Dostawca i zakres
 EwP Transcripts jest udostępniany przez Damiana Szczęcha.
@@ -11,26 +12,17 @@ Kontakt w sprawie prywatności/bezpieczeństwa: szczech.dam+transcripts@gmail.co
 Polityka opisuje lokalne dane aplikacji, opcjonalne przetwarzanie zewnętrzne, ruch
 instalacji i zależności, poświadczenia, retencję, usuwanie i przekazywanie wsparciu.
 Nie przypisuje niezweryfikowanych ról prawnych twórcy, użytkownikowi ani dostawcy.
-Osobna analiza frameworków i ról prawnych jest planowana. Znaczenie mają Twój wybór
-nagrań, uprawnienie do ich przetwarzania/udostępniania i warunki kont usług zewnętrznych.
 
-Projekt własnego kodu aplikacji nie przewiduje automatycznego przesyłania nagrań ani
-transkrypcji do twórcy. Opcjonalne działania chmurowe/API i zachowanie zewnętrznego
-runtime/OS to osobne przepływy opisane niżej. Nie obiecujemy milczenia wszystkich zależności.
+Projekt aplikacji nie przewiduje automatycznego przesyłania nagrań ani
+transkrypcji do twórcy. Opcjonalne działania chmurowe/API i zachowanie zewnętrznego runtime/OS to osobne przepływy opisane niżej. Nie mogę zagwarantować braku telemetrii wszystkich zależności projektu, choć wykonałem przegląd aktywności sieciowej podczas pracy programu i starałem się ograniczyć telemetrię oraz zależności sieciowe, aby narzędzie było faktycznie lokalne.
 
 2. Przetwarzanie lokalne i dane zapisywane na urządzeniu
 Lokalna transkrypcja przetwarza wybrane audio/wideo zainstalowanymi modelami mowy.
-Zależnie od workflow zapisywane są robocze audio, znormalizowane/zmiksowane podglądy,
-fragmenty chmurowe, słowa/mówcy/czasy, wyniki kanoniczne, weryfikacje, rewizje, tłumaczenia,
-eksporty, słowniki, metadane użycia/kosztów, zapisana praca i stan wznowienia.
-Ścieżki, nazwy, hashe, wybrane modele/dostawcy i ustawienia mogą identyfikować nagrania
-lub projekty. Audyty rewizji i cache wznowienia korekty/tłumaczenia mogą zawierać pełny
-tekst i zmiany przed/po. To poufna praca, nie logi pozbawione treści.
+Zależnie od workflow lokalnie zapisywane są robocze audio, znormalizowane/zmiksowane podglądy, słowa/mówcy/czasy, wyniki kanoniczne, weryfikacje, rewizje, tłumaczenia, eksporty, słowniki, metadane użycia/kosztów, zapisana praca i stan wznowienia. Ścieżki, nazwy, hashe, wybrane modele/dostawcy i ustawienia mogą identyfikować nagrania lub projekty. Audyty rewizji i cache wznowienia korekty/tłumaczenia mogą zawierać pełny tekst i zmiany przed/po.
 
-Aplikacja nie szyfruje ogólnie nagrań, wyników, zapisanej pracy ani profili. Uprawnienia
+Aplikacja nie szyfruje nagrań, wyników, zapisanej pracy ani profili. Uprawnienia
 systemu ograniczają dostęp, ale nie chronią przed przejętym kontem lub administratorem.
-Szyfrowanie dysku, backupy, indeksowanie, synchronizacja, historia schowka, pamięć
-wirtualna i zrzuty zależą od systemu. Zapis klucza w magazynie OS nie szyfruje audio/tekstu.
+Szyfrowanie dysku, backupy, indeksowanie, synchronizacja, historia schowka, pamięć wirtualna i zrzuty zależą od systemu. Zapis klucza w magazynie OS nie szyfruje audio/tekstu.
 
 3. Typowe lokalizacje i dodatkowe kopie
 Zarządzana instalacja z prawem zapisu zwykle używa <install>/outputs i <install>/work-state.
@@ -39,158 +31,61 @@ Chroniona instalacja Windows może używać:
 Samodzielne GUI zwykle używa $XDG_STATE_HOME lub
 ~/.local/state/ewp-transcripts/gui-workspaces. Możesz wybrać inne katalogi wyników/pracy.
 
-Wybór plików przez przeglądarkę może tworzyć rzeczywiste kopie w tymczasowym katalogu
-OS pod ewp-transcripts-gui-selections. Zachowane źródła w .ewp-gui-sources/media lub
-canonical pod wynikami mogą zawierać rzeczywiste audio lub tekst kanoniczny, nie tylko
-odnośniki. Robocze katalogi przetwarzania i ewp-gui-playback również mogą zawierać audio.
+Wybór plików przez przeglądarkę może tworzyć ich kopie w tymczasowym katalogu OS pod ewp-transcripts-gui-selections. Zachowane źródła w .ewp-gui-sources mogą zawierać audio lub tekst kanoniczny, a nie tylko odnośniki. Robocze katalogi przetwarzania i ewp-gui-playback również mogą zawierać audio.
 
-Pamięć przeglądarki/WebView zachowuje preferencje i odwołania do ścieżek. Stan natywny
-Windows, profile WebView, wygląd/pozycja okna i diagnostyka zwykle trafiają pod
-%LOCALAPPDATA%/EwPTranscriptsState/desktop. Lokalne zrzuty awarii mogą zawierać dane pamięci.
-Prywatne rekordy w katalogu locks zawierają tożsamość procesu, port lokalny i losowy
-lokalny token zarządzający, odrębny od poświadczeń dostawców. Zgody/konfiguracja i stan
-wznowienia odpowiedzi mają też lokalizacje config/state użytkownika. Modele, dane językowe
-NLTK i cache Python/uv/HF mogą być poza instalacją. Eksporty profili/obszarów pracy mogą
-ujawniać ścieżki i metadane nawet bez nagrań. Sprawdź je przed udostępnieniem.
+Pamięć przeglądarki/WebView zachowuje preferencje i odwołania do ścieżek. Stan natywny Windows, profile WebView, wygląd/pozycja okna i diagnostyka zwykle trafiają pod %LOCALAPPDATA%/EwPTranscriptsState/desktop. Lokalne zrzuty awarii mogą zawierać dane z pamięci. Prywatne rekordy w katalogu locks zawierają tożsamość procesu, port lokalny i losowy lokalny token zarządzający, odrębny od poświadczeń dostawców. Zgody/konfiguracja i stan wznowienia odpowiedzi mają też lokalizacje config/state użytkownika. Modele, dane językowe NLTK i cache Python/uv/HF mogą być poza instalacją. Eksporty profili/obszarów pracy mogą ujawniać ścieżki i metadane nawet bez nagrań. Sprawdź je przed udostępnieniem.
 
 4. Opcjonalna transkrypcja, korekta i tłumaczenie w chmurze
-Wybór i autoryzacja ASR chmurowego wysyłają przygotowane fragmenty audio i parametry do
-OpenRouter i dalszego dostawcy. Korekta/tłumaczenie przekazują zatwierdzony tekst/kontekst
-oraz istotne dane słownikowe/mówców do wybranej usługi. Usługi widzą też metadane połączeń
-oraz żądań. Test klucza/połączenia kontaktuje się z usługą z kluczem, lecz w tym teście
-nie wysyła audio. Publiczne metadane modeli/dostawców to odrębne żądania online.
+Wybór i autoryzacja ASR chmurowego wysyłają przygotowane fragmenty audio i parametry do OpenRouter i dalszego dostawcy. Korekta/tłumaczenie przekazują zatwierdzony tekst/kontekst oraz istotne dane słownikowe/mówców do wybranej usługi. Usługi widzą też metadane połączeń oraz żądań. Test klucza i połączenia kontaktuje się z usługą online podmiotów zewnętrznych, lecz podczas testu nie wysyła audio. Publiczne metadane modeli/dostawców to odrębne żądania online.
 
-Zapisany klucz i wczytana praca nie są zgodą na upload. Aplikacja używa jawnej zgody
-dla odpowiedniego zakresu operacji/endpointu/routingu; zmiana zakresu może wymagać
-ponownego potwierdzenia. Przed transferem sprawdź odbiorcę i wybrane dane.
+Zapisany klucz i wczytana praca nie oznaczają zgody na upload. Aplikacja używa jawnej zgody dla odpowiedniego zakresu operacji/endpointu/routingu; zmiana zakresu może wymagać ponownego potwierdzenia. Przed transferem sprawdź odbiorcę i wybrane dane.
 
-Operacje OpenRouter wymagają data_collection=deny, bez automatycznej ponownej próby przy
-słabszej polityce zbierania danych. To deklaracje dostawców, nie niezależne sprawdzenie
-zapisu, trenowania czy faktycznego usuwania. Zero Data Retention (ZDR) nie jest wymagane;
-nie ma uniwersalnej gwarancji regionu. Przy braku odpowiedniej trasy operacja może
-zakończyć się błędem zamiast użyć mniej prywatnego wariantu.
+Operacje OpenRouter mają ustawione wymaganie data_collection=deny, bez automatycznej ponownej próby przy słabszej polityce zbierania danych. Opieram się tu na deklaracjach dostawców. Zero Data Retention (ZDR) nie jest gwarantowane. Przy braku odpowiedniej trasy operacja może zakończyć się błędem zamiast użyć mniej prywatnego wariantu.
 
-Endpoint transkrypcji audio nie obsługuje stałego wyboru dalszego dostawcy na żądanie.
-Dla tego samego modelu ASR może obsłużyć inny dostawca. Korekta/tłumaczenie tekstu wymaga
-jawnego dostawcy związanego z modelem, bez fallbacku do innego. Bazowy identyfikator
-może jednak obejmować warianty/regiony tego dostawcy; gdy to ważne, użyj pełnego wariantu.
-Ustawienia nie dowodzą zachowania usługi. Sprawdź warunki i ustawienia kont OpenRouter
-i dostawcy dla swoich danych. EwP nie usuwa zdalnych logów ani nie gwarantuje retencji/
-praktyk trenowania dostawcy.
+Endpoint transkrypcji audio nie pozwala na stałe wybrać dalszego dostawcy. Ten sam model ASR może być obsługiwany przez różnych dostawców i nie mam na to wpływu. Korekta/tłumaczenie tekstu ma zapisany jawny wybór dostawcy związanego z modelem, bez fallbacku do innego. Bazowy identyfikator może jednak obejmować warianty/regiony tego dostawcy. Ustawienia programu nie dowodzą faktycznego zachowania usługi. Sprawdź warunki i ustawienia kont OpenRouter i dostawcy dla swoich danych. EwP nie usuwa zdalnych logów ani nie gwarantuje retencji/praktyk trenowania zewnętrznego dostawcy.
 
 5. Zgodne lokalne i zdalne API
-Osobny lokalny serwer modelu otrzymuje zaakceptowany tekst i może logować pełne żądania/
-odpowiedzi. Serwer LAN/VPN oznacza transfer sieciowy również przy nazwie „lokalny”;
-zdalne API wymaga jawnego dopuszczenia/zgody. Zwykły HTTP sam nie szyfruje transmisji.
-EwP nie sprawdza prywatnej sieci, logowania serwera ani dalszego ujawnienia. Ustawienie
-offline aplikacji nie jest systemową izolacją sieciową.
+Osobny lokalny serwer modelu otrzymuje zaakceptowany tekst i może logować pełne żądania/odpowiedzi. Serwer LAN/VPN oznacza transfer sieciowy również przy nazwie „lokalny”; zdalne API wymaga jawnego dopuszczenia/zgody.
 
 6. Instalacja, znane kontrole telemetrii i granice offline
-Instalacja/aktualizacja/naprawa i przygotowanie modeli pobierają pakiety, modele i języki
-z serwerów/CDN. Operatorzy widzą metadane pobierania/połączeń. Modele warunkowe wymagają
-akceptacji konta/warunków i świadomie podanego tokenu Hugging Face (HF) do odczytu; warunki modelu i
-udostępnienie danych konta przy dostępie są odrębne od telemetrii runtime. Linki do
-instrukcji/dostawców otwierają inną usługę z jej ustawieniami przeglądarki/serwisu.
+Instalacja/aktualizacja/naprawa i przygotowanie modeli pobierają pakiety, modele i języki z zewnętrznych serwerów/CDN. Operatorzy widzą metadane pobierania/połączeń. Modele warunkowe wymagają akceptacji konta/warunków i świadomie podanego tokenu Hugging Face (HF) do odczytu; warunki modelu i udostępnienie danych konta są odrębne od telemetrii runtime. Linki do instrukcji/dostawców otwierają inną usługę z jej ustawieniami przeglądarki/serwisu.
 
 EwP domyślnie wyłącza znane obsługiwane mechanizmy telemetrii, m.in. pyannote,
-HF/Transformers, hf_xet i OpenTelemetry. Ustawienia i CLI umożliwiają kontrolę; start/
-kolejka/zadanie przywracają wyłączenie po nieoczekiwanej aktywacji i zapisują ostrzeżenie.
-To test znanej konfiguracji, nie całego ruchu ani nieznanego kodu zewnętrznego. Nie cofnie
-wcześniejszych transmisji. Globalne ustawienia innych aplikacji nie są zmieniane.
+HF/Transformers, hf_xet i OpenTelemetry. Ustawienia programu umożliwiają kontrolę. Program automatycznie przywraca wyłączenie telemetrii po nieoczekiwanej aktywacji i zapisuje ostrzeżenie. Zmiana ustawień i wyłączenie telemetrii nie cofa wcześniejszych transmisji. Globalne ustawienia innych aplikacji nie są zmieniane.
 
-Lokalna instalacja przygotowuje modele i języki PL/EN, a następnie uruchamia syntetyczne
-sprawdzenie modeli na wygenerowanym audio. Wydłuża to instalację/naprawę, ale ogranicza
-potrzebę późniejszego pobierania. Adaptery używają lokalnych snapshotów i cache-only,
-a przy znanych brakach językowych odmawiają pracy zamiast pobierać po cichu podczas
-przetwarzania. Procesy diagnostyczne ograniczają operacje sieciowe Python; nie są
-firewallem dla całego kodu natywnego i usług OS. Syntetyczny PASS nie ustala jakości,
-każdej ścieżki mowy, działania każdego GPU ani pełnego GUI po odłączeniu sieci.
+Lokalna instalacja przygotowuje modele i języki PL/EN, a następnie uruchamia syntetyczne sprawdzenie modeli na wygenerowanym audio. Wydłuża to instalację/naprawę, ale ogranicza potrzebę późniejszego pobierania danych. Adaptery używają lokalnych snapshotów i cache-only, a przy wykryciu brakujących plików językowych odmawiają pracy zamiast pobierać je po cichu podczas przetwarzania. Procesy diagnostyczne ograniczają operacje sieciowe Python; nie są firewallem dla całego kodu natywnego i usług OS. Syntetyczny PASS nie ustala jakości, każdej ścieżki mowy, działania każdego GPU ani pełnego GUI po odłączeniu sieci.
 
-Nie możemy zagwarantować pełnego działania offline ani braku wszystkich połączeń
-wychodzących. Podjęliśmy kroki, aby ograniczyć łączenie się zależności z zewnętrznymi
-serwisami. Natywne WebView2/runtime/OS mogą komunikować się mimo lokalnego przetwarzania
-i wyłączonej znanej telemetrii. Testy wykryły wymianę aktualizacji komponentów i żądania
-profilu/obrazu Microsoft zawierające metadane konta/autoryzacji. Nie wykazało to uploadu
-audio/transkrypcji, ale nie dowodzi też braku takich danych w każdej przyszłej transmisji.
-Nie ustalono dokładnego wyzwalacza dostawcy, źródła konta/tokenu ani faktycznej retencji.
-Nie wykonano pełnego workflow aplikacji po odłączeniu sieci.
+Nie mogę zagwarantować pełnego działania offline ani braku połączeń wychodzących. Podjąłem kroki, aby ograniczyć łączenie się zależności z zewnętrznymi serwisami. Natywne WebView2/runtime/OS mogą komunikować się z siecią mimo lokalnego przetwarzania i wyłączonej telemetrii. Testy wykryły, że natywny WebView2 wysyła żądania związane z automatyczną aktualizacją swoich komponentów oraz żądania profilu/obrazu Microsoft zawierające metadane konta/autoryzacji. Nie wykazało to uploadu audio/transkrypcji, ale nie dowodzi też braku takich danych w każdej przyszłej transmisji. Nie ustalono dokładnego wyzwalacza dostawcy, źródła konta/tokenu ani faktycznej retencji.
 
-Host wyłącza automatyczne wysyłanie awarii WebView2 i zapytania SmartScreen wewnątrz
-widoku przez obsługiwane ustawienia; lokalne zrzuty i diagnostyka OS pozostają odrębne.
-Linki zewnętrzne używają zwykłej przeglądarki z jej ochroną/ustawieniami. Aktualizacje
-bezpieczeństwa/komponentów pozostają aktywne, nie są zamrażane dla ograniczenia ruchu.
+Automatyczne wysyłanie awarii WebView2 i zapytania SmartScreen wewnątrz widoku zostały wyłączone przez obsługiwane ustawienia. Lokalne zrzuty i diagnostyka OS są ode mnie niezależne. Linki zewnętrzne używają zwykłej przeglądarki z jej ochroną/ustawieniami. Aktualizacje bezpieczeństwa/komponentów pozostają aktywne, nie są zamrażane tylko po to, żeby ograniczyć każdy ruch zewnętrzny.
 
-Ustawienia Windows oferują eksperymentalny, opcjonalny filtr domyślnie wyłączony. Po
-jawnym UAC tego samego konta i restarcie obejmuje pozalokalny ruch wychodzący pasującego
-głównego procesu przeglądarki EwP. Dotyczy pasujących kopii na tym komputerze. Zmierzeni
-pomocnicy, Python/chmura i usługi OS są poza zakresem. Kontrole konfiguracji i ograniczone
-pomiary nie dowodzą zablokowania wszystkiego; nie ustalono bezpośrednio odrzucenia przez
-konkretną regułę WFP. Zwykła weryfikacja może wymagać osobnego sprawdzenia administratora.
-Filtr można wyłączyć przy problemie z funkcjonalnością; nie gwarantuje offline.
+Ustawienia programu na Windows oferują eksperymentalny, opcjonalny filtr (domyślnie wyłączony). Po jawnym UAC z tego samego konta i restarcie programu filtr obejmuje pozalokalny ruch wychodzący głównego procesu przeglądarki EwP. Zmierzeni pomocnicy, Python/chmura i usługi OS są poza zakresem. Kontrole konfiguracji i ograniczone pomiary nie dowodzą zablokowania wszystkiego; nie ustalono bezpośrednio odrzucenia przez konkretną regułę WFP. Filtr można wyłączyć przy problemie z funkcjonalnością; nie gwarantuje działania offline.
 
 7. Tokeny, klucze i hasła
-Traktuj tokeny i klucze API jak hasła. Podawaj je wyłącznie w przeznaczonych polach.
-Token odczytu HF podczas instalacji jest przejściowy w pamięci/środowisku procesu;
-EwP nie zapisuje go celowo przez funkcję trwałego logowania/pliku tokenu. Istniejące
-poświadczenia i cache narzędzi HF są odrębne. Pamięć/środowisko procesu nie są sejfem.
+Traktuj tokeny i klucze API jak hasła. Podawaj je wyłącznie w wyznaczonych polach. Token odczytu HF jest przejściowo obecny w pamięci i środowisku procesu podczas instalacji. EwP nie zapisuje go. Istniejące poświadczenia i cache narzędzi HF są odrębne.
 
-Klucz OpenRouter może zostać w sesji albo świadomie trafić do Menedżera poświadczeń
-Windows / Linux Secret Service bieżącego konta OS. Gdy magazyn jest niedostępny,
-aplikacja nie przechodzi na jawny plik z kluczem. Źródłem może być także skonfigurowane
-odziedziczone środowisko. Sesja bez klucza może wczytać zapisany wpis przy jawnym teście
-połączenia. Zapis nie upoważnia do wysłania audio.
+Klucz OpenRouter może zostać w sesji albo świadomie trafić do Menedżera poświadczeń Windows / Linux Secret Service bieżącego konta OS. Gdy magazyn jest niedostępny, aplikacja nie przechodzi na jawny plik z kluczem. Źródłem kluczy może być także skonfigurowane odziedziczone środowisko. Sesja bez klucza może wczytać zapisany wpis przy jawnym teście połączenia lub po wybraniu opcji „Użyj zapisanego klucza”. Zapis klucza nie upoważnia programu do wysłania audio - to musi być zatwierdzone ręcznie przy każdej kolejce zadań.
 
-Program unika umieszczania kluczy w dosłownych argumentach poleceń, obszarach pracy,
-profilach, wynikach i zwykłych logach; używa stdin procesu/chronionego lokalnego brokera
-i sprawdzonego oczyszczania błędów. Nie gwarantuje to każdego wyjątku zależności, zrzutu,
-historii schowka/środowiska czy przejętego programu. Usuń wpis aplikacją/magazynem OS
-oraz osobno skonfigurowane źródła środowiska. Usunięcie wpisu nie wymaże każdej aktywnej
-kopii w pamięci/backupie. Nie dodano systemu kont/haseł aplikacji; obsługiwany jest jeden
-zaufany użytkownik fizycznego komputera. Nie wystawiaj GUI loopback publicznie.
+Program unika umieszczania kluczy w dosłownych argumentach poleceń, obszarach pracy, profilach, wynikach i zwykłych logach; używa stdin procesu/chronionego lokalnego brokera i sprawdzonego oczyszczania błędów. Nie gwarantuje to każdego wyjątku zależności, zrzutu, historii schowka/środowiska czy przejętego programu. Nie dodano systemu kont/haseł aplikacji; obsługiwany jest jeden zaufany użytkownik fizycznego komputera. Nie wystawiaj GUI loopback publicznie.
 
 8. Retencja i usuwanie
-Brak jednego automatycznego terminu wygaśnięcia wyników, eksportów, słowników, rewizji,
-tekstu audytu/wznowienia, pracy i trwałych kopii źródeł. Pozostają do świadomego usunięcia.
-Domyślnie robocze dane znikają po sukcesie, a pozostają po błędzie; ustawienia,
-anulowanie/awarie i błąd sprzątania mogą zostawić kolejne kopie. Narzędzia kontrolują
-własną znaną pracę, nie wyszukują i nie usuwają każdej kopii.
+Brak jednego automatycznego terminu wygaśnięcia wyników, eksportów, słowników, rewizji, tekstu audytu/wznowienia, pracy i trwałych kopii źródeł. Pliki związane z pracą pozostają do świadomego usunięcia przez użytkownika. Domyślnie pliki robocze znikają po pomyślnym zakończeniu zadań, a pozostają po błędzie; ustawienia, anulowanie/awarie i błąd sprzątania mogą zostawić kolejne kopie plików. Narzędzia kontrolują własną znaną pracę, nie wyszukują i nie usuwają każdej kopii.
 
-Zwykła deinstalacja zachowuje oryginalne media, wyniki i pracę. Modele i zapisany klucz
-OpenRouter usuwa się osobnymi opcjami. Czyszczenie profilu przeglądarki nie usuwa pracy
-na dysku ani poświadczeń OS. Usunięcie modeli nie wymazuje niezwiązanego cache HF/uv.
+Zwykła deinstalacja zachowuje oryginalne media, wyniki i pracę. Modele i zapisany klucz OpenRouter usuwa się osobnymi opcjami podczas deinstalacji programu. Czyszczenie profilu przeglądarki nie usuwa pracy na dysku ani poświadczeń OS. Usunięcie modeli nie wymazuje niezwiązanego cache HF/uv.
+
 Aby przejrzeć usuwanie:
 - zapisz/wyeksportuj potrzebne dane, zatrzymaj przetwarzanie i zamknij aplikację;
 - sprawdź każdy wybrany katalog pracy/wyników, także .ewp-gui-sources, rewizje,
   audyt/wznowienie oraz pozostałości przetwarzania/odtwarzania/wyboru plików;
-- użyj ograniczonych narzędzi sprzątania/opcji deinstalacji, a potem świadomie usuń
-  pozostałą pracę/profile/klucze, które chcesz usunąć; sprawdź własne/zewnętrzne ścieżki;
+- użyj ograniczonych narzędzi sprzątania/opcji deinstalacji, a potem świadomie usuń pozostałą pracę/profile/klucze, które chcesz usunąć; sprawdź własne/zewnętrzne ścieżki;
 - osobno sprawdź eksporty, załączniki email, historię synchronizacji, logi usług i backupy.
 Nie kasuj na ślepo nieznanych wspólnych cache ani reguł bezpieczeństwa innych aplikacji.
-Usunięcie nie jest bezpiecznym wymazaniem i nie wycofa wcześniej skopiowanych/wysłanych danych.
+Usunięcie nie jest równoważne z bezpiecznym wymazaniem i nie wycofa wcześniej skopiowanych/wysłanych danych.
 
 9. Dzienniki, raporty, wsparcie i narzędzia deweloperskie
-Raporty instalacji/działania mogą zawierać ścieżki, wersje, czasy, modele/urządzenia i
-błędy. Natywne zrzuty i surowe ślady mogą zawierać sekrety/dane konta; nie zakładaj, że
-bezczynność komputera oznacza nieszkodliwy log. Przejrzyj i ogranicz załączniki. Nie
-publikuj nagrań, tekstów, kluczy, prywatnych śladów i eksportów pracy w publicznych
-zgłoszeniach. Przekazuj wyłącznie konkretnie uzgodniony materiał prywatnym kanałem.
-Aplikacja nie ma funkcji automatycznego uploadu nagrań/transkrypcji do twórcy;
-zachowanie zależności/platformy opisano osobno wyżej.
+Raporty instalacji mogą zawierać ścieżki, wersje, czasy, modele/urządzenia i błędy. Natywne zrzuty i surowe ślady mogą zawierać sekrety/dane konta. Nie publikuj nagrań, tekstów, kluczy, prywatnych śladów i eksportów pracy w publicznych zgłoszeniach problemów z programem. Przekazuj wyłącznie konkretnie uzgodniony materiał prywatnym kanałem. Aplikacja nie ma funkcji automatycznego uploadu nagrań/transkrypcji do twórcy; zachowanie zależności/platformy opisano osobno wyżej.
 
-Email, zgłoszenie czy przekazanie próbki/raportu ujawniają treść operatorowi tego kanału
-i odbiorcy. Przed poufnym materiałem uzgodnij dostęp, cel, przechowywanie/usunięcie i
-użycie zewnętrznych narzędzi deweloperskich/asystenta. Mają one własne zasady zapisu/
-historii. Nie wdrożono ani nie obiecano tu jednego automatycznego terminu usuwania
-załączników wsparcia. Kopie email, historia usług i backupy są odrębne od usunięcia
-załącznika z VM projektu. Unikaj wysyłania sekretów; w razie potrzeby poproś o usunięcie
-przez podany kontakt. Prośby i ograniczenia techniczne trzeba rozpatrywać indywidualnie,
-bez obiecywania wymazania systemów poza kontrolą twórcy.
+Email, zgłoszenie czy przekazanie próbki/raportu ujawniają treść operatorowi tego kanału oraz odbiorcy wiadomości. Przed przekazaniem materiałów uzgodnij dostęp, cel, przechowywanie/usunięcie i użycie zewnętrznych narzędzi deweloperskich/asystenta AI. Mają one własne zasady zapisu/historii. Unikaj wysyłania sekretów; w razie potrzeby poproś o usunięcie przez podany kontakt. Prośby i ograniczenia techniczne są rozpatrywane indywidualnie, bez obiecywania wymazania systemów poza kontrolą twórcy.
 
 10. Status przeglądu i aktualizacje
-Ograniczenia aplikacji/raportu zaakceptowano 2026-12-03. Ta polityka EN i odpowiadająca PL
-nadal wymagają akceptacji właściciela; zarchiwizowany projekt EN v1 opisuje starsze,
-zastąpione znaleziska implementacji. Nie wymyślono daty obowiązywania/publikacji.
-Zmiana przepływów, dostawców, zależności lub dystrybucji wymaga przeglądu polityki wobec
-paczki i dokumentacji. Nie deklarujemy, że oprogramowanie zewnętrzne zawsze działa
-według opisu. Szczegóły przeglądu/testów zawiera raport końcowy; zrozumienie tej polityki
-nie wymaga czytania raportu ani archiwum.
+Polityka prywatności EN/PL została zatwierdzona 2026-12-03. Zaczyna obowiązywać w dniu pierwszej publicznej publikacji polityki, niezależnie od publicznego wydania programu. Późniejsze zmiany obowiązują od wskazanych dat modyfikacji. Data zatwierdzenia nie zastępuje daty publikacji. Zmiana przepływów, dostawców, zależności lub dystrybucji wymaga przeglądu polityki wobec paczki i dokumentacji. Nie deklaruję, że oprogramowanie zewnętrzne zawsze działa według opisu. Szczegóły przeglądu/testów zawiera raport końcowy; zrozumienie tej polityki nie wymaga czytania raportu ani archiwum.

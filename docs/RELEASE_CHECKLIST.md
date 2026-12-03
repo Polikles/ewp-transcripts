@@ -1,9 +1,9 @@
 # Per-version release checklist template
 
-Review status, 2026-12-03: EN v19 and its documented residual limits are owner-accepted;
-self-contained EN/PL v20 reports are prepared. Updated EN/PL privacy policy v2 still needs
-separate approval. The combined report/policy gate is therefore not yet complete; no attestation,
-Actions, publication or new Windows test campaign is authorized by this documentation update.
+Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
+reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
+policy approval prerequisite is COMPLETE; attestations/release implementation is next in the plan.
+No attestation, Actions, publication or new Windows campaign is performed by this editing task.
 
 
 Copy this template into a dated per-version release record; do not tick this reusable template
@@ -30,6 +30,9 @@ Upcoming implementation must enforce machine-checkable gates; this file is not a
 - [ ] FIRST RELEASE: owner has approved the general cybersecurity report AND privacy policy;
       approval/version/source references recorded. Later releases review changes against that baseline.
       Private reports are not copied to Git before owner approval. Framework mapping is separate.
+- [ ] Record the privacy-policy version, source, public location and actual first-publication/
+      later-modification date. Its effective date is independent of the application release;
+      do not substitute the approval date. Keep EN/PL and the public policy metadata aligned.
 - [ ] Privacy/security description matches changes; open findings and accepted limitations recorded.
 - [ ] Relevant static/unit/integration/dependency/security and native lifecycle checks have evidence.
 - [ ] Full profile export/import/transfer scenario: available Windows/WSL pair, dictionaries/palettes,

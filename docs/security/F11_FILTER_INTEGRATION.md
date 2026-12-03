@@ -8,8 +8,9 @@ presence/size. Two setup reports corroborate diagnostics and cleanup; owner conf
 removed before wizard close. [Maintenance review](../checkpoints/2026-12-03-f11-maintenance-review.md).
 This adds no network-denial proof. On 2026-12-03 the owner accepted the documented remaining
 limits, explicitly including no full offline guarantee despite dependency-network hardening.
-Manual/OFF remains; no default-on change follows. Final self-contained reports and draft EN/PL
-privacy policies record this decision. Policy approval still precedes attestations/release.
+Manual/OFF remains; no default-on change follows. Final self-contained reports and approved EN/PL
+privacy policies record this decision. Report/policy approval is complete; public policy publication
+and attestations/release implementation remain separate subsequent actions.
 Current update/pre-public rollback trials are excluded; first public release is the future baseline.
 
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
@@ -98,9 +99,9 @@ Primary references rechecked2026-12-02:
 - [New processes need restart for tags](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/appidtagging/debugging-operational-guide-appid-tagging-policies)
 - [PolicyAppId grammar/device scope; no Home qualification from CSP edition table](https://learn.microsoft.com/windows/client-management/mdm/firewall-csp)
 
-Full component review and exact candidate evidence remain in the paired task checkpoints. EN v19
-now includes maintenance results for owner review. No production-default acceptance, final policy/PL,
-attestations, push, Actions or publication is implied.
+Full component review and exact candidate evidence remain in the paired task checkpoints. The final
+EN/PL v20 reports include the maintenance results; the corrected policy is approved. No default-on
+change, attestations, push, Actions or publication is implied by that approval.
 
 Emergency recovery without GUI/backend: the current native executable accepts
 `--network-filter-disable` (remove block, retain inert tag) and `--network-filter-remove`

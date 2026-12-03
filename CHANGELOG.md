@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Align the EN review/privacy policy with the maintainer's PL corrections and remove report
+  wording that depends on private conversations. Record privacy-policy approval and its effective
+  date as first public policy publication, independently of the application release; later changes
+  carry revision dates. No application behavior or public publication changes.
+
 - Consolidate the owner-accepted security/privacy review into standalone EN/PL reports; document
   the lack of a full offline guarantee, dependency-network hardening and accepted filter limits.
   Prepare updated EN/PL privacy policy TXT drafts for separate approval. No application change.

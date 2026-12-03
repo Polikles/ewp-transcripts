@@ -9,8 +9,9 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 Version 0.26.9 is the current internal Windows candidate. Selected real local transcription,
 GUI/recovery/filter controls and normal filter-enabled repair/uninstall have owner Windows passes;
 the general review and disclosed residual limitations were accepted on 2026-12-03. Full disconnected
-operation, other hardware and all failure paths are not qualified. The updated privacy policy
-still awaits approval; the first public release and attestations are not yet prepared.
+operation, other hardware and all failure paths are not qualified. The privacy policy is
+also owner-approved; public policy publication, the first application release and attestations
+are still to be prepared.
 
 The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
 
@@ -123,8 +124,10 @@ taken steps to limit dependencies' connections to external services: supported t
 explicit resource preparation, cache-only local adapters, synthetic offline checks and native controls.
 Runtime/helpers/OS services remain separate boundaries. See the self-contained
 [EN security/privacy report](docs/security/2026-12-03-security-privacy-review-EN-v20.md),
-[raport PL](docs/security/2026-12-03-security-privacy-review-PL-v20.md), and updated privacy policy drafts
-[EN](docs/security/privacy-policy-EN-v2.txt) / [PL](docs/security/privacy-policy-PL-v2.txt), pending approval.
+[raport PL](docs/security/2026-12-03-security-privacy-review-PL-v20.md), and approved privacy policies
+[EN](docs/security/privacy-policy-EN-v2.txt) / [PL](docs/security/privacy-policy-PL-v2.txt). The policy
+takes effect on its first public publication independently of the application release; later
+changes are identified by their revision dates. It has not yet been publicly published.
 
 Windows native 0.26.9 test candidate: Settings > Privacy and telemetry includes an optional
 experimental filter for the main EwP browser process. It starts OFF and requires same-account

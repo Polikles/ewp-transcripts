@@ -1,9 +1,9 @@
 # Release policy
 
-Review status, 2026-12-03: EN v19 and its documented residual limits are owner-accepted;
-self-contained EN/PL v20 reports are prepared. Updated EN/PL privacy policy v2 still needs
-separate approval. The combined report/policy gate is therefore not yet complete; no attestation,
-Actions, publication or new Windows test campaign is authorized by this documentation update.
+Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
+reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
+policy approval prerequisite is COMPLETE; attestations/release implementation is next in the plan.
+No attestation, Actions, publication or new Windows campaign is performed by this editing task.
 
 
 Owner revision: 2026-11-27. Applies to EVERY identifiable public version, not only first release.
@@ -33,6 +33,17 @@ Later investigate free OSS signing (e.g. SignPath), eligibility of a solo-mainta
 project, package/license/asset conditions and owner-approved Actions integration. Eligibility is
 not guaranteed. Actual signing procedure, owner instructions, keys and credentials stay OUTSIDE Git.
 No paid certificate, account application or service authorization follows from this policy alone.
+
+## Privacy policy publication and revision dates
+
+Policy approval and public policy publication are distinct. The first effective date is the
+actual first public publication of the privacy policy, independently of any public application
+release. Later changes take effect on their stated modification dates. Record the policy's version,
+actual publication/revision date, source and public location together; do not substitute the
+approval date or an application release date. Keep EN/PL aligned and preserve earlier versions.
+Before publication the approved text remains marked as awaiting publication, with no fabricated
+calendar effective date. Fill the actual date when the policy is publicly published. This task
+does not itself publish the policy or require a new application build to publish a document.
 
 ## Component maintenance during feature development
 

@@ -3,8 +3,10 @@
 This is the technical security/privacy contract. The owner accepted EN v19 and its remaining
 limitations on 2026-12-03. The final self-contained [EN report](security/2026-12-03-security-privacy-review-EN-v20.md)
 and [PL report](security/2026-12-03-security-privacy-review-PL-v20.md) retain findings, remediation,
-tests and accepted boundaries. Updated user policies ([EN TXT](security/privacy-policy-EN-v2.txt),
-[PL TXT](security/privacy-policy-PL-v2.txt)) await separate owner approval; they are not yet effective.
+tests and accepted boundaries. User policies ([EN TXT](security/privacy-policy-EN-v2.txt),
+[PL TXT](security/privacy-policy-PL-v2.txt)) are owner-approved. Their effective date is the first
+public policy publication, independent of the application release; later changes carry revision
+dates. Approval is complete; public publication has not occurred.
 Framework applicability/mapping follows separately. No public release or attestation is implied.
 
 ## 1. Threat model
@@ -105,12 +107,13 @@ verifiable provenance, not a Windows trusted signature or an absence of vulnerab
 
 ## 6. Policy and review status
 
-The updated EN/PL policy drafts describe actual data locations/content, retention/deletion after
+The approved EN/PL policies describe actual data locations/content, retention/deletion after
 success/failure/crash/uninstall, plaintext files and OS protections, source-path metadata, optional
 transfers/routing, downloads, consent/credentials, native runtime connections, support sharing and
-contact. PRIV-01 remains pending owner policy approval, not a missing-text task. General report
-findings and documented residual limits are accepted. No effective date, support-retention deadline,
-provider guarantee or legal-role/framework result is invented. Publication remains separate.
+contact. PRIV-01 approval is complete, as are the general report and residual-risk review. The
+policy becomes effective on first public policy publication and records later modification dates;
+no calendar publication date, provider guarantee or legal-role/framework result is invented.
+Publication remains separate.
 
 ## 7. Internal review and current hardening
 
@@ -119,7 +122,8 @@ intermediate reports remain immutable. Each report has a separate local commit. 
 [v19](security/archive/2026-12-03-security-privacy-review-EN-v19.md) and limitations; final EN/PL v20
 consolidates the full first-to-current comparison without requiring archive navigation. The old
 [EN v1 policy](security/privacy-policy-draft-EN-v1.txt) remains a historical draft; use the updated
-v2 drafts for review. No push, Actions or attestation work starts before agreed policy approval.
+approved v2 policies for current wording. The report/policy approval prerequisite is complete;
+attestations/release work is next in the plan. This editing task does not publish or run workflows.
 
 Known dependency telemetry is disabled through supported process-scoped opt-outs at package startup and in installer/setup children. Settings/CLI can verify and restore controls without ML imports or network I/O; queue/job checks record unexpected reactivation as `TELEMETRY_REACTIVATED_DISABLED`. This validates known configuration, not all third-party behavior or prior packets. pyannote documents opting out explicitly, including in the [pinned 4.0.7 README](https://github.com/pyannote/pyannote-audio/blob/4.0.7/README.md#telemetry); [HF](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables) and [Xet](https://huggingface.co/docs/hub/main/en/xet/telemetry) support the corresponding opt-outs. No global OS preferences or other applications' telemetry settings are changed.
 

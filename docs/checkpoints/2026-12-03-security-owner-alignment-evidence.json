@@ -1,0 +1,80 @@
+{
+  "schema": "ewp-security-owner-alignment-evidence-v1",
+  "date": "2026-12-03",
+  "authoritativeSource": "owner-edited PL working files",
+  "ownerInputs": {
+    "docs/security/2026-12-03-security-privacy-review-PL-v20.md": {
+      "bytes": 93715,
+      "sha256": "cc4bb3f623041e5e48564b525c50b489935216f3a195031d90775e4d2beafdb9"
+    },
+    "docs/security/privacy-policy-PL-v2.txt": {
+      "bytes": 13569,
+      "sha256": "6686f73e223e98625573d865370050425011938cbbab6955a3753e5f49f1c1d0"
+    }
+  },
+  "scope": "unpublished current v20/v2 correction explicitly requested by owner",
+  "archivedReportsAndV1PolicyUnchanged": 21,
+  "oldDocumentPacketUnchanged": true,
+  "applicationChanged": false,
+  "reportVersion": 20,
+  "editorialPacketRevision": 2,
+  "eachLanguageReportSections": 13,
+  "findingsRetained": 11,
+  "additionalFindingsRetained": [
+    "DEP-MAKO",
+    "DEP-PILLOW"
+  ],
+  "advisoryRowsPerLanguage": 145,
+  "bothAdvisoryTablesUnchanged": true,
+  "idsVersionsOrder": "PASS",
+  "enPlEvidenceHashParity": "PASS",
+  "ownerDeletionsCarriedIntoEn": "PASS",
+  "conversationDependentGateApprovalLanguageRemoved": "PASS",
+  "experimentAndReportVersionLabelsExplained": true,
+  "policyApproved": true,
+  "policyPublicationPerformed": false,
+  "firstEffectiveDateRule": "FIRST_PUBLIC_POLICY_PUBLICATION_INDEPENDENT_OF_APPLICATION_RELEASE",
+  "laterEffectiveDateRule": "STATED_MODIFICATION_DATES",
+  "calendarPublicationDate": null,
+  "approvalDate": "2026-12-03",
+  "keyLoadingTwoExplicitActionsConfirmedInSource": true,
+  "policies": {
+    "EN": {
+      "numberedSections": 10,
+      "approved": true,
+      "publiclyPublished": false,
+      "bytes": 12835,
+      "sha256": "bef64056409cfbd12a0b34ebab808ea7f77d507053e2fcc6e9761d56c6c70dbe"
+    },
+    "PL": {
+      "numberedSections": 10,
+      "approved": true,
+      "publiclyPublished": false,
+      "bytes": 13700,
+      "sha256": "86a93ee6c43154152afc9fb02e74ddc69f60bacaf527f79f16c57be14d1fc38a"
+    }
+  },
+  "reports": {
+    "EN": {
+      "bytes": 85096,
+      "sha256": "2b045ea6ebc1bacb54c636607d43ea7814d2ff25405a24856d6a15b14892284e"
+    },
+    "PL": {
+      "bytes": 94401,
+      "sha256": "a917f4630144a71ae5224e5d0f73f49667bbefbee521da35320e80097c63620b"
+    }
+  },
+  "localLinksResolved": 79,
+  "newCodeTests": false,
+  "newAdvisoryScan": false,
+  "newWindowsTestsRequested": false,
+  "newInstaller": false,
+  "push": false,
+  "actions": false,
+  "next": "attestations/release implementation per agreed plan; policy publication tracked independently",
+  "reportCommits": {
+    "EN": "73c25e3ac3253df55e7e6c4abb03cf9023a98ade",
+    "PL": "e6ed18f13137484d3b894430fb5f1ed5e3a90b36"
+  },
+  "eachReportCommittedAlone": true
+}

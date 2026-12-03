@@ -1,36 +1,31 @@
-# Current — EN v19 and residuals ACCEPTED; standalone final EN/PL v20, 2026-12-03
+# Current — owner PL corrections aligned; report AND policy APPROVED, 2026-12-03
 
-Owner accepts report/limits and requires a self-contained final report: essential findings,
-remediation, tests and tradeoffs must be in the main file, archive links optional only.
-Explicit required statement: fully offline operation cannot be guaranteed; steps have been taken
-to limit external dependency connections. This is accepted risk, not a new disconnected/WFP PASS.
-Final reports in docs/security/: 2026-12-03-security-privacy-review-EN-v20.md (alone/local
-591087a32af14d4674376d450da3ff16fa8a6915), corresponding PL-v20.md (alone/local
-70dca0f1c152f659668c49e42b80e3a1039b3714). Both contain architecture, all storage/secret flows,
-F01–F11 and added DEP-MAKO/PILLOW, VM access identities, tests/failures, filter scope/cost,
-accepted tradeoffs, evidence hashes and excluded/unperformed cases. All145 original advisory
-rows retained verbatim EN/translated PL, same IDs/versions/order/classifications. Prior20 archive
-files and original EN-v1 policy unchanged. No need to approve the same report risks again.
-Updated privacy-policy-EN-v2.txt and PL-v2.txt are DRAFTS awaiting separate owner approval;
-no effective date, fixed support-attachment expiry, legal roles or provider guarantees invented.
-Checkpoint docs/checkpoints/2026-12-03-security-finalization.md + evidence/delivery receipt.
-Document ZIP deliveries/ewp-security-final-v20/EwP-security-review-v20-EN-PL.zip, 64896B,
-SHA256 c0fafb9fa0bda6af13f86cbc3613f5480ea56fa613e651a0c899b923a8364b7b; six exact
-report/policy/README/manifest members, committed source/CRC/hashes PASS. No installer/scripts.
-SEC-01 review/substance COMPLETE; PRIV-01 policy approval NEXT. Only afterward attestations /
-release stage; no premature Actions/publication. No new framework analysis in this task.
-Product 0.26.9/c0ea13f and all existing packages unchanged. Windows UI/configuration/normal
-repair/uninstall PASS retained: 4 maintenance stages/19 checks; 106 model/22 work files by
-presence/size, exact owned cleanup and owner timing. No repeat Windows/model/trace/reinstall
-request. Current update/pre-public rollback OWNER-EXCLUDED; first public release future baseline.
-F11 historical privacy finding CONFIRMED, residual limits OWNER-ACCEPTED on2026-12-03.
-Filter remains experimental/manual/default OFF, main-browser/computer-scoped, five measured
-helpers/Python/OS brokers outside; no direct WFP-denial/whole-egress proof. Full offline app
-workflow unperformed/deferred with accepted limitation, not passed or a new immediate gate.
-Known telemetry opt-outs/cache preparation/native controls retained; vendor/ML behavior stays
-third-party trust boundary. Continuing component/advisory/compatibility review remains required.
-README/technical/offline/release docs updated for consistency. Docs/translation-only checks;
-no new code tests/advisory scan/app build/network/paid call/push/Actions/default-on change.
+Owner-edited final PL report v20 and PL policy v2 are authoritative; matching EN is updated.
+Owner explicitly accepts corrected policy/report. SEC-01 and PRIV-01 approval COMPLETE; do not
+ask again. First policy effective date is its own public publication, independent of application
+release; later changes take effect on stated modification dates. Approval2026-12-03 is not a
+public publication/effective date. No actual publication date has been assigned or backdated.
+Canonical docs/security/2026-12-03-security-privacy-review-EN-v20.md + PL-v20.md and
+privacy-policy-EN-v2.txt + PL-v2.txt retain filenames: explicit owner correction of unpublished
+finals, separate local report commits. Earlier archived reports/v1 policy/old ZIPs remain frozen.
+Report now defines maintainer/tester, report vs app versions, A1/B1/B2/A2, marker/AppId/v4 tool;
+private conversation/gate/request wording and stale pending-policy approval are removed.
+Owner deletions/simplifications carried into EN, not restored. All145 advisory rows/IDs/versions/
+classifications and F01–F11/additional dependency findings retained. Raw owner inputs private.
+PL only receives routine editorial/factual clarifications, notably explicit connection check OR
+Use saved key action (both exist), transient HF token, source-copy parent path and successful
+work cleanup. No key-store values or media read, no application behavior change.
+Checkpoint docs/checkpoints/2026-12-03-security-owner-alignment.md + paired evidence/receipt.
+New v20-r2 document packet will supersede old delivery for reading; never overwrite old ZIP.
+Full offline behavior remains unguaranteed despite supported telemetry opt-outs, explicit
+resource preparation/cache-only adapters/synthetic checks/native controls. F11 limits accepted;
+experimental main-browser/computer-scoped filter remains manual/default OFF, five measured
+helpers/Python/OS brokers outside; no new disconnected/WFP/whole-egress proof. Windows UI/
+normal repair/uninstall PASS retained, no repeat tests. First public release future rollback base.
+Product0.26.9/c0ea13f and all installers/ML/runtime pins unchanged. Docs/translation-only checks;
+no fresh code/advisory campaign, new Windows test, build, paid call, network, push or Actions.
+NEXT attestations/release implementation per agreed sequence, with actual policy publication
+tracked independently. Not started by this editing task; no new approval gate invented.
 Earlier NEXT/PENDING blocks below retain dated history; this block governs current work.
 
 # Current — existing-log WFP check complete, no matching denial, 2026-12-02
@@ -456,7 +451,7 @@ AMD Windows ASR remains experimental/physically untested; alignment/diarization 
 | --- | --- |
 | SEC-01 | COMPLETE: owner accepts EN v19/remaining limits on2026-12-03. Final standalone EN/PL v20 includes data/secrets/VM access, all findings/tests/tradeoffs/145 advisory rows and explicit no-full-offline guarantee despite dependency-network hardening. No publication or new qualification inferred. |
 | SEC-02 | After general report: applicability research and separate local EN framework mapping; not an additional first-release gate. |
-| PRIV-01 | NEXT FIRST-RELEASE GATE: EN/PL TXT policy v2 prepared; obtain separate owner approval. Publisher/contact approved, no effective date or legal-role guarantee invented. |
+| PRIV-01 | COMPLETE: owner approves corrected PL v2 on2026-12-03; EN aligned. First effective date is public policy publication independently of the app; later changes use stated modification dates. Public date/source/location tracked separately. |
 | REL-01 | FIRST-RELEASE GATE: implement and verify final-byte artifact attestations, with limited permissions and no Windows-signature claim. |
 | INST-01 | Existing-install quick entry: older → Quick update; same → Repair/reinstall; newer → linked newer installer; Other actions always available. AFTER first release; safely select target if multiple roots exist. |
 | REL-02 | Implement ACCEPTED GitHub Release assets plus versioned releases/ metadata/links/checksums; no large EXE Git blobs or LFS. Preserve 2–3 versions, decide older archival. |
@@ -532,8 +527,9 @@ Current CI remains its two standard public jobs; zero paid budgets and 7-day art
 Required Pages remains AFTER first release. Latest owner sequence: SEC-01 local report → owner
 chooses risk exceptions/fixes → agreed remediation and PRIV-01 approval. Only after acceptance
 of1–3 may REL-01/REL-02 begin. SEC-01 report/residual decisions are now accepted; final standalone
-EN/PL v20 is in local commits. Updated PRIV-01 EN/PL policy still awaits approval. No binaries/
-hardware/CI changes, policy approval or publication follow automatically from report acceptance.
+EN/PL v20 is in local commits, with owner corrections aligned. PRIV-01 EN/PL policy is also
+approved. REL-01/REL-02 implementation is next; public policy publication/date is independent
+of the application release. No binaries/hardware/CI changes or publication occur in this edit.
 
 ## Historical identifiers
 
