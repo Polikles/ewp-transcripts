@@ -49,3 +49,16 @@ and diff hygiene. No unchanged application suite or fresh advisory/hardware/netw
 Commit each report alone; keep the revised documents in a NEW immutable v20-r2 ZIP rather than
 replacing the earlier v20 packet. The paired evidence/receipt records source and delivery hashes.
 Private methods/owner-input snapshots remain under the dated workspace review folder.
+
+## Verified revision-2 document packet
+
+Document source d995830074c1f60932ffcb15dd6d63a4ccf5b943. Report-only commits:
+PL e6ed18f13137484d3b894430fb5f1ed5e3a90b36 and EN 73c25e3ac3253df55e7e6c4abb03cf9023a98ade.
+Workspace artifact `deliveries/ewp-security-final-v20-r2/EwP-security-review-v20-r2-EN-PL.zip`,
+62,933 bytes, SHA256 `72a7de2d160df5fa0514233216d5a81b59510abb530ffae4cd75bd2ed15357d5`.
+[Delivery receipt](2026-12-03-security-owner-alignment-delivery.json).
+Six exact report/policy/README/manifest members; CRC, manifest and committed-source bytes PASS.
+No executable/scripts or private evidence. The old 64,896-byte v20 ZIP remains unchanged.
+Both policy languages are approved, awaiting public publication; first effective date remains
+that separate publication event, with later changes effective on stated modification dates.
+No repeated approval, Windows tests, app build, push or Actions is requested/performed.

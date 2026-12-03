@@ -1,0 +1,53 @@
+{
+  "schema": "ewp-security-owner-alignment-delivery-v1",
+  "date": "2026-12-03",
+  "sourceCommit": "d995830074c1f60932ffcb15dd6d63a4ccf5b943",
+  "reportCommits": {
+    "EN": "73c25e3ac3253df55e7e6c4abb03cf9023a98ade",
+    "PL": "e6ed18f13137484d3b894430fb5f1ed5e3a90b36"
+  },
+  "workspaceArtifact": "deliveries/ewp-security-final-v20-r2/EwP-security-review-v20-r2-EN-PL.zip",
+  "bytes": 62933,
+  "sha256": "72a7de2d160df5fa0514233216d5a81b59510abb530ffae4cd75bd2ed15357d5",
+  "exactMemberCount": 6,
+  "crc": "PASS",
+  "manifest": "PASS",
+  "committedSourceIdentity": "PASS",
+  "priorPacketUnchanged": true,
+  "reportApproved": true,
+  "policyApproved": true,
+  "policyPublished": false,
+  "firstEffectiveDateRule": "FIRST_PUBLIC_POLICY_PUBLICATION_INDEPENDENT_OF_APPLICATION_RELEASE",
+  "laterChangesEffectiveFrom": "STATED_MODIFICATION_DATES",
+  "calendarPublicationDate": null,
+  "applicationChanged": false,
+  "newTestsRequested": false,
+  "push": false,
+  "actions": false,
+  "files": {
+    "2026-12-03-security-privacy-review-EN-v20.md": {
+      "bytes": 85096,
+      "sha256": "2b045ea6ebc1bacb54c636607d43ea7814d2ff25405a24856d6a15b14892284e"
+    },
+    "2026-12-03-security-privacy-review-PL-v20.md": {
+      "bytes": 94401,
+      "sha256": "a917f4630144a71ae5224e5d0f73f49667bbefbee521da35320e80097c63620b"
+    },
+    "privacy-policy-EN-v2.txt": {
+      "bytes": 12835,
+      "sha256": "bef64056409cfbd12a0b34ebab808ea7f77d507053e2fcc6e9761d56c6c70dbe"
+    },
+    "privacy-policy-PL-v2.txt": {
+      "bytes": 13700,
+      "sha256": "86a93ee6c43154152afc9fb02e74ddc69f60bacaf527f79f16c57be14d1fc38a"
+    },
+    "CZYTAJ.txt": {
+      "bytes": 1337,
+      "sha256": "d3cdb09d720cd096fc94eab7651510d35e10659ae8af5ab088d5b3361328d3ce"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 481,
+      "sha256": "5b4ae182b6ea42224cce1771216a09f2c8f39d795fefa8027395fe35874f9a0c"
+    }
+  }
+}

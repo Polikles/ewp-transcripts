@@ -16,7 +16,9 @@ PL only receives routine editorial/factual clarifications, notably explicit conn
 Use saved key action (both exist), transient HF token, source-copy parent path and successful
 work cleanup. No key-store values or media read, no application behavior change.
 Checkpoint docs/checkpoints/2026-12-03-security-owner-alignment.md + paired evidence/receipt.
-New v20-r2 document packet will supersede old delivery for reading; never overwrite old ZIP.
+Verified ZIP deliveries/ewp-security-final-v20-r2/EwP-security-review-v20-r2-EN-PL.zip,62933B,
+SHA25672a7de2d160df5fa0514233216d5a81b59510abb530ffae4cd75bd2ed15357d5. Six exact
+report/policy/README/manifest members/source/CRC/hashes PASS; old ZIP unchanged. No scripts.
 Full offline behavior remains unguaranteed despite supported telemetry opt-outs, explicit
 resource preparation/cache-only adapters/synthetic checks/native controls. F11 limits accepted;
 experimental main-browser/computer-scoped filter remains manual/default OFF, five measured
