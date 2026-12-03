@@ -1,7 +1,8 @@
 # Sprawdzenie pobranego pliku
 
-Nie ma jeszcze publicznego wydania programu. Instrukcja opisuje przygotowany format wydania;
-linki będą działać po publikacji odpowiedniej wersji. Pierwsze pliki EXE będą niepodpisane.
+Instrukcja opisuje format wydania. Linki pobierania działają po publikacji odpowiedniej wersji.
+Nieopublikowany kandydat z CI można sprawdzić, korzystając z dołączonej attestacji i niezależnie
+sprawdzonego commita źródłowego. Pierwsze pliki EXE będą niepodpisane.
 Weryfikacja pochodzenia nie usuwa ostrzeżeń Windows i nie potwierdza bezpieczeństwa programu.
 
 Pobierz instalator, `attestation.sigstore.json` i `release-manifest.json` z TEGO SAMEGO

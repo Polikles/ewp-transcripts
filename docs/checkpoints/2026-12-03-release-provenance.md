@@ -182,3 +182,24 @@ checkout source ahead of its bundled-app .pth. Add a direct packaged __file__ lo
 and remove inherited PYTHONPATH from the native test host. Current source contents were the
 same, but they must not mask future packaging defects. Release notes are now selected by the
 actual candidate version, so a later package cannot silently ship this release's notes.
+
+## First complete live provenance qualification — trial49
+
+[Run47137723392](https://github.com/Polikles/ewp-transcripts/actions/runs/47137723392),
+source6531c1c913602af76106b5976cf4c69e66a8b2b0: ALL THREE JOBS PASS. Windows real wizard,
+18 filesystem cases, six-phase desktop lifecycle test and AMD library-import test PASS. These
+remain model-free/synthetic; no AMD GPU inference or complete network-isolation proof is implied.
+The attestation job used actual CLI2.106.0, issued
+[attestation75853735](https://github.com/Polikles/ewp-transcripts/attestations/75853735), then
+successfully verified all nine final subjects with expected workflow/source/ref/hosted policy.
+Verified candidate artifact15740652353,267823305B, API/archive SHA256
+ede653e6148346db37754ee3871280c6cd597dff35635b1ef291c571cb96e665.
+Original package15740386655,267811570B/SHA25639bfb8f9a17c1066698e76f17e6670c68394bd2a643c5a97774795b9505545a1.
+Native evidence15739664712,17425404B/SHA256f825ccdae66d7b0bb9e39b31be7e619795c1080c0501c4e2a25aabfd7fc13527.
+This qualifies REL-01 implementation, not publication or another build's bytes.
+
+Final packaging review keeps draft release notes in the repository review record rather than
+installed files; approved policies/reports and user verification/installation text remain
+allowlisted. Publication wording in packaged user text is made valid for candidates and actual
+published releases. Regenerate and re-attest the exact final0.27.0 bytes from that new source;
+do not reuse trial49's hashes or label it the final delivery. No GUI/runtime/model behavior change.

@@ -8,7 +8,7 @@ Microsoft. Runtime .NET jest dołączony do programu.
 
 Instalator ma zatwierdzone opisy EN/PL oraz jasny motyw graficzny w tle części głównej.
 Komunikaty „Pobierz nowszą wersję instalatora” zawierają link do [katalogu releases](https://github.com/Polikles/ewp-transcripts/tree/main/releases).
-Pierwszy publiczny instalator pojawi się tam po ukończeniu natywnego interfejsu Windows.
+Wersjonowane wpisy w tym katalogu prowadzą do plików instalatora w GitHub Releases.
 Komentarz o $2 pod instrukcją OpenRouter opisuje wcześniejsze testy, nie gwarantuje kosztu;
 wyświetla się osobno mniejszą czcionką. Informacje projektu są dostępne po polsku, a oryginalna
 AGPL i licencje dostawców pozostają w niezmienionej wersji angielskiej. Dziennik i raport

@@ -30,14 +30,6 @@ PUBLIC_DOCUMENTS = (
 )
 
 
-def public_documents(version: str) -> tuple[str, ...]:
-    return (
-        *PUBLIC_DOCUMENTS,
-        f"releases/{version}/NOTES.md",
-        f"releases/{version}/NOTES_PL.md",
-    )
-
-
 def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[Path]:
     text = (ROOT / "src/ewp_transcripts/_version.py").read_text()
     version = next(
@@ -80,7 +72,7 @@ def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[P
     ):
         sources["app/" + name] = source_bytes(name)
     # Explicit reviewed public documents only: never sweep in draft archives or evidence.
-    for name in public_documents(version):
+    for name in PUBLIC_DOCUMENTS:
         if name not in tracked or (ROOT / name).is_symlink():
             raise ValueError("A required public distribution document is missing or linked")
         sources["app/" + name] = source_bytes(name)

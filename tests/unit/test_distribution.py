@@ -635,7 +635,8 @@ def test_distribution_is_deterministic_and_excludes_untracked_private_files(tmp_
         "src/private-key.txt": "UNTRACKED-SECRET-MUST-NOT-SHIP",
         "private benchmark/sample.txt": "PRIVATE-CORPUS-MUST-NOT-SHIP",
         "docs/security/archive/retired-draft.md": "PRIVATE-DRAFT-MUST-NOT-SHIP",
-        **{n: "approved public document\n" for n in builder.public_documents("0.22.0")},
+        "releases/0.22.0/NOTES.md": "DRAFT-NOTES-MUST-NOT-SHIP",
+        **{n: "approved public document\n" for n in builder.PUBLIC_DOCUMENTS},
         **{
             n: "public project metadata"
             for n in (
@@ -698,7 +699,7 @@ def test_distribution_is_deterministic_and_excludes_untracked_private_files(tmp_
     assert first.read_bytes() == second.read_bytes()
     with zipfile.ZipFile(first) as archive:
         assert archive.read("app/scripts/host.ps1") == b"# committed LF script\n"
-        for name in builder.public_documents("0.22.0"):
+        for name in builder.PUBLIC_DOCUMENTS:
             assert archive.read("app/" + name) == b"approved public document\n"
         assert not any("private" in name or "linked-secret" in name for name in archive.namelist())
         assert not any(b"MUST-NOT-SHIP" in archive.read(n) for n in archive.namelist())

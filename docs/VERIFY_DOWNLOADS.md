@@ -1,7 +1,8 @@
 # Verify a download
 
-No public product Release exists yet. These instructions describe the prepared release format;
-links become usable only after the corresponding version is published. Initial EXEs are unsigned.
+These instructions apply to the release format. Download links work after the corresponding
+version is published. An unpublished CI candidate can be checked with its supplied bundle and
+independently reviewed source SHA. Initial EXEs are unsigned.
 Provenance verification does not remove Windows warnings or establish that software is safe.
 
 Download the installer, `attestation.sigstore.json` and `release-manifest.json` from the SAME

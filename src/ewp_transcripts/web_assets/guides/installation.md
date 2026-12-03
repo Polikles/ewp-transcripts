@@ -7,7 +7,7 @@ is required; a missing-runtime message links to Microsoft. The .NET runtime is b
 
 The wizard includes owner-reviewed EN/PL copy and the application light pattern behind its body.
 Newer-installer prompts link to the [releases folder](https://github.com/Polikles/ewp-transcripts/tree/main/releases).
-The first public installer will appear there after the native Windows interface is complete.
+Versioned entries there link to installer assets in GitHub Releases.
 The smaller $2 comment below the OpenRouter instruction describes previous tests, not a cost
 guarantee. Project notices follow the selected language; original AGPL/vendor licenses and
 technical logs/reports retain their original English.

@@ -6,8 +6,9 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-Version **0.27.0** is being prepared as the first public release candidate; no application
-Release/tag has been published. The last owner-tested application is0.26.9. Selected local
+This source snapshot prepares version **0.27.0**. Published versions are listed in
+[GitHub Releases](https://github.com/Polikles/ewp-transcripts/releases); a CI candidate does not
+by itself mean a public application release. The last owner-tested application is0.26.9. Selected local
 transcription, GUI/recovery/filter controls and normal filter-enabled repair/uninstall passed
 Windows checks. The final security/privacy review and disclosed limitations were accepted;
 the approved EN/PL privacy policy was first publicly published and took effect on2026-12-03.
@@ -42,7 +43,8 @@ alignment/diarization and no physical-card qualification.
 The current candidate includes explicit model/language preparation followed by an offline synthetic
 readiness test; ordinary local processing must not fetch missing resources. See
 [local offline readiness and its limits](docs/security/LOCAL_OFFLINE_READINESS.md). This change is
-not included in the immutable 0.26.2 packages. The candidate is supplied privately for owner testing.
+not included in the immutable 0.26.2 packages. Use GitHub Releases for published packages; before publication use the reviewed candidate
+provided in the maintainer handoff.
 
 Use the standalone Windows wizard `EwP-Setup-0.27.0.exe`, or the terminal packages below.
 The reviewed build/Windows/attestation workflow prepares a verifiable candidate; actual qualification is tracked in the [checkpoint](docs/checkpoints/2026-12-03-release-provenance.md). Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
