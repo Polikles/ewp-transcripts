@@ -1,0 +1,86 @@
+EwP 0.27.0 — krótki test transferu profilu v1
+2026-12-03 | około 5–10 minut | bez terminala, UAC, modeli i transkrypcji
+
+JAK DZIAŁA TRANSFER
+Eksportuj profil zapisuje jeden JSON: preferencje interfejsu, ustawienia workflow,
+własne palety, odwołania do zapisanej pracy/projektów i opcjonalnie słowniki.
+Na drugim komputerze używa się Importuj profil. Nagrania, transkrypcje, wyniki,
+modele, klucze API i zgody nie są przenoszone. Pliki pracy trzeba skopiować osobno,
+a zmienione ścieżki ponownie wskazać. Import nie uruchamia kolejki i nie zastępuje
+aktywnej pracy. Przywrócone zapisy wybiera się w „Zapisana praca i porządkowanie”.
+Import scala katalogi: nie usuwa starych zapisów, palet ani słowników.
+
+CEL PRÓBY
+Przenieść przygotowany na VM profil syntetyczny do zainstalowanego Windows EwP
+0.27.0. Plik ewp-profile-test-v1.json zawiera wyłącznie dane testowe: ustawienia,
+paletę, jedno hasło słownika i zapis z celowo brakującym nagraniem. Nie zawiera
+nagrania ani zadań do wykonania. Nie trzeba instalować WSL ani odłączać sieci.
+To jest próba transferu danych profilu do Windows, nie pełnej migracji odcinka
+z nagraniem i wynikami ani uruchomienia GUI w WSL.
+
+1. KOPIA SWOICH USTAWIEŃ
+   Zatrzymaj kolejkę i zapisz bieżący stan pracy. W „Ustawienia i informacje”
+   → „Profil użytkownika” kliknij „Eksportuj profil…”. Zapisany JSON zachowaj
+   pod nazwą moj-profil-przed-testem.json. Nie zmieniaj jego zawartości.
+   Zapamiętaj swój obecny motyw i ustawienie ETA. Jeśli eksport zgłasza błąd,
+   przerwij próbę i podaj treść błędu; nie kasuj danych, aby obejść problem.
+
+2. IMPORT PLIKU Z PACZKI
+   Kliknij „Importuj profil…” i wybierz ewp-profile-test-v1.json z tej paczki.
+   Oczekiwane: komunikat o wczytaniu, polski interfejs, ciemny motyw,
+   ETA włączone. W „Personalizacja” sprawdź szybkość odtwarzania 1,5
+   i domyślną paletę „EwP TEST profilu v1”. Jeśli któreś ustawienie było już
+   takie samo przed próbą, pozostałe oraz nazwa profilu potwierdzają import.
+   Kolejka i aktywny edytor nie powinny zmienić zawartości ani ruszyć.
+
+3. SŁOWNIK I ZAPIS PRACY
+   W bibliotece słowników odśwież listę, jeśli nie odświeżyła się sama.
+   Powinien być widoczny słownik ewp-profile-test-v1 z jednym wpisem:
+   „EwP test” → „EwP test OK”. Jego lokalizacja będzie już na tym komputerze,
+   w katalogu profile-dictionaries, a nie w /ewp-profile-test-v1.
+   W „Zapisana praca i porządkowanie” odśwież listę. Powinien być zapis
+   „EwP TEST - brak nagrania”, oznaczony jako niedostępny z powodu brakującej
+   ścieżki. To oczekiwane: pliku missing.wav celowo nie dostarczamy.
+   Nie wczytuj tego zapisu jako aktywnej pracy i nie uruchamiaj kolejki.
+
+4. POWTÓRNY IMPORT I EKSPORT
+   Ponownie zaimportuj dokładnie ten sam ewp-profile-test-v1.json.
+   Nie powinno być błędu, drugiego zapisu o nazwie „EwP TEST - brak nagrania”
+   ani kolejnej palety/słownika o tej samej tożsamości. Następnie kliknij
+   „Eksportuj profil…” i zachowaj plik lokalnie jako profil-po-tescie.json.
+   Eksport powinien zakończyć się bez błędu. Pliku nie trzeba mi przesyłać:
+   może zawierać także Twoje własne odwołania do plików i słowniki.
+
+5. RESTART I PRZYWRÓCENIE USTAWIEŃ
+   Zamknij i ponownie uruchom EwP. Sprawdź, że ustawienia z pkt 2 i testowy
+   zapis/słownik nadal są dostępne, a kolejka nie ruszyła sama.
+   Zaimportuj moj-profil-przed-testem.json, aby przywrócić własne preferencje.
+   Motyw i ETA powinny wrócić do wcześniejszego stanu. Import kopii nie usuwa
+   dodanego testowego zapisu, słownika ani palety; mogą zostać jako małe,
+   nieaktywne wpisy. Nie używaj ogólnego czyszczenia danych na potrzeby testu.
+
+WYNIK DO PRZESŁANIA
+Wystarczy odpowiedź w czacie, bez ZIP-a, JSON-ów ani kluczy:
+  Wersja: 0.27.0
+  1. Eksport kopii: PASS / FAIL
+  2. Import i ustawienia: PASS / FAIL
+  3. Słownik i niedostępny zapis: PASS / FAIL
+  4. Powtórny import bez duplikatów i eksport: PASS / FAIL
+  5. Restart i przywrócenie preferencji: PASS / FAIL
+Przy FAIL podaj numer punktu, oczekiwane i faktyczne zachowanie oraz komunikat.
+Nie wpisuj sekretów. Nie trzeba ponawiać ASR, testów filtra ani instalacji.
+
+CO ROBIMY Z WYNIKIEM
+PASS zamyka tę próbę transferu profilu do Windows. Nie oznacza przetestowania
+pełnej migracji mediów, GUI w WSL ani wszystkich kombinacji wersji systemu.
+FAIL trafia do poprawek po pierwszym publicznym release, zgodnie z ustalonym
+zakresem; nie uruchamia automatycznie nowego cyklu budowania instalatora.
+
+ZNANY PRZYPADEK BRZEGOWY — ODŁOŻONY PO RELEASE
+Przygotowując próbę wykryto konflikt ponownego importu poprawnego JSON-a,
+w którym kolory własnej palety zawierają małe litery HEX. Program zapisuje
+palety wielkimi literami; brak normalizacji przy porównaniu może utworzyć
+nową nazwę palety i doprowadzić do konfliktu zapisu. Standardowy eksport
+programu oraz plik tej próby mają kolory w formie normalizowanej. Ten błąd
+jest osobno zapisany do naprawy; jego występowanie nie zostało ukryte przez
+wynik standardowej próby. Nie modyfikuj pliku testowego na potrzeby tej próby.

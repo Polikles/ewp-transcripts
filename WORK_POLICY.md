@@ -1,3 +1,16 @@
+# Current — owner 0.27.0 zoom PASS; profile smoke test pending, 2026-12-03
+
+Owner freshly installed 0.27.0 after removing 0.26.9. Native zoom works; percentage unknown,
+so no actual browser200% claim. Add bottom zoom percentage + one-click100% reset AFTER release.
+Short synthetic profile transfer trial prepared: tests/manual/profile-transfer-v1/INSTRUKCJA-PL.txt.
+Owner returns five GUI PASS/FAIL results. PASS closes the exercised Windows transfer check;
+FAIL goes to post-release fixes, not an automatic new release blocker. Windows/WSL GUI and
+full media migration remain untested. Valid lowercase HEX palette repeated-import conflict
+reproduced locally and explicitly deferred after release; canonical exporter uses uppercase.
+Checkpoint: docs/checkpoints/2026-12-03-profile-transfer-smoke.md + paired evidence JSON.
+0.27.0 installer/source/provenance and approved report/policy unchanged. No rebuild/Actions/
+tag/Release performed. Public publication still requires a separate owner decision.
+
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
 SEC-01/PRIV-01 APPROVED and publicly published on2026-12-03; policy first effective date is

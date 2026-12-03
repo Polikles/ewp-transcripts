@@ -1,5 +1,11 @@
 # Testing Strategy
 
+Owner update2026-12-03: native0.27.0 zoom PASS at an unknown percentage; do not record actual
+browser200% from that feedback. Run the bounded [profile transfer smoke test](checkpoints/2026-12-03-profile-transfer-smoke.md)
+now: PASS closes the exercised VM-fixture-to-Windows scope; FAIL becomes a post-release fix.
+Broader cross-platform GUI/media migration remains untested. Lowercase HEX palette repeat-import
+conflict is reproduced and deferred; canonical export-form testing does not erase that finding.
+
 Owner revision2026-11-27: [current roadmap](99-roadmap-v2.md) and [release checklist](RELEASE_CHECKLIST.md)
 override older research proposals below. Comparative/human-vs-machine, translation/public-corpus/
 universal-dictionary/model/hardware benchmark programs are removed from the active plan. Existing

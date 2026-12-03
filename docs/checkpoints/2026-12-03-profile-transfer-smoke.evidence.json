@@ -1,0 +1,64 @@
+{
+  "schema": "ewp-profile-transfer-smoke-evidence-v1",
+  "date": "2026-12-03",
+  "version": "0.27.0",
+  "owner_feedback": {
+    "fresh_install": true,
+    "native_zoom": "PASS",
+    "zoom_percent": null,
+    "browser_200_percent": "NOT_MEASURED",
+    "windows_profile_gui": "PENDING"
+  },
+  "local_fixture": {
+    "schema": "ewp-profile-transfer-fixture-checks-v1",
+    "date": "2026-12-03",
+    "fixture_sha256": "33b88a9be316bc2c972bad6666eaf3cfedffd436c0903790b0d748c681bc453f",
+    "checks": [
+      {
+        "state": "export-check-first",
+        "validate_restore_reload_repeat": "PASS",
+        "dictionary_exact_bytes": "PASS",
+        "missing_media_unavailable": "PASS",
+        "inactive_workspace": "PASS",
+        "custom_palette": "PASS"
+      },
+      {
+        "state": "export-check-second",
+        "validate_restore_reload_repeat": "PASS",
+        "dictionary_exact_bytes": "PASS",
+        "missing_media_unavailable": "PASS",
+        "inactive_workspace": "PASS",
+        "custom_palette": "PASS"
+      }
+    ],
+    "scope": "Synthetic fixture import/repeat/reload/export and import of that actual export into a second fresh Linux state directory; Windows GUI pending."
+  },
+  "known_defect": {
+    "status": "REPRODUCED_POST_RELEASE_FIX",
+    "scope": "valid lowercase HEX palette, repeated import with workspace palette reference",
+    "error": "Imported workspace conflicts with an existing saved record",
+    "validated_input": true,
+    "first_import": "PASS",
+    "repeat_import": "FAIL",
+    "palette_count_before": 1,
+    "palette_count_after": 2
+  },
+  "focused_tests": {
+    "command": "uv run --locked --no-sync pytest -q tests/unit/test_web_profiles.py tests/unit/test_documentation_navigation.py",
+    "passed": 23,
+    "failed": 0,
+    "scope": "Existing profile controller/credential/consent/dictionary/palette tests and Markdown link navigation; not Windows GUI."
+  },
+  "application_rebuilt": false,
+  "published": false,
+  "owner_packet": {
+    "path": "deliveries/EwP-profile-transfer-0.27.0-v1.zip",
+    "bytes": 3700,
+    "sha256": "71dc2f3c73d02792b710e27e6e7f956f678307617176558a7f089f1a21cfffb3",
+    "files": [
+      "INSTRUKCJA-PL.txt",
+      "ewp-profile-test-v1.json"
+    ],
+    "archive_exact_source_bytes": true
+  }
+}

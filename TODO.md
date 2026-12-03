@@ -1,3 +1,16 @@
+# Current — owner 0.27.0 zoom PASS; profile smoke test pending, 2026-12-03
+
+Owner freshly installed 0.27.0 after removing 0.26.9. Native zoom works; percentage unknown,
+so no actual browser200% claim. Add bottom zoom percentage + one-click100% reset AFTER release.
+Short synthetic profile transfer trial prepared: tests/manual/profile-transfer-v1/INSTRUKCJA-PL.txt.
+Owner returns five GUI PASS/FAIL results. PASS closes the exercised Windows transfer check;
+FAIL goes to post-release fixes, not an automatic new release blocker. Windows/WSL GUI and
+full media migration remain untested. Valid lowercase HEX palette repeated-import conflict
+reproduced locally and explicitly deferred after release; canonical exporter uses uppercase.
+Checkpoint: docs/checkpoints/2026-12-03-profile-transfer-smoke.md + paired evidence JSON.
+0.27.0 installer/source/provenance and approved report/policy unchanged. No rebuild/Actions/
+tag/Release performed. Public publication still requires a separate owner decision.
+
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
 SEC-01/PRIV-01 APPROVED and publicly published on2026-12-03; policy first effective date is
@@ -563,6 +576,15 @@ complete. Track policy public publication/date independently; prior six policy a
       is formalized, but new CI enforcement is still an implementation task, not an existing pass.
 
 ## Independent work / post-release backlog
+
+- [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
+      provide one-click reset to100%. Cover native Windows and browser GUI where available.
+      Owner confirms0.27.0 native zoom works; exact tested percentage is unknown without an indicator.
+- [ ] **GUI-PROFILE-01:** Normalize palette color case during profile collision comparison.
+      Valid lowercase HEX input can create a redundant palette and a workspace conflict on repeat
+      import. Reproduced locally2026-12-03; ordinary exporter uses uppercase. Fix AFTER release.
+      The prepared owner Windows smoke test uses canonical export form; any additional failure
+      from that trial also becomes a scoped post-release correction, per owner decision.
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download

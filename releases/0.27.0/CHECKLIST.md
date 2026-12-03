@@ -13,8 +13,8 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | Quality/static/integration | DONE: artifact source1382PASS/20skip/2known warnings; current publication tooling1417PASS/20skip/2known warnings; integration19PASS/4deselected. |
 | Native final-package checks | DONE: actual final wizard,18 filesystem cases, six-phase desktop lifecycle and AMD-library import PASS. Model-free tests; no GPU inference or new owner UI acceptance inferred. |
 | Existing owner application acceptance |0.26.9 UI/local ASR/save/restart/filter/repair/uninstall PASS;0.27.0 retains application/runtime/model behavior. No forced repeat of accepted unchanged scenarios. |
-| Profiles | Synthetic transfer/consent/credentials/dictionaries/palettes tests pass; full manual Windows/WSL transfer remains unqualified/provisionally accepted. Record an actual scenario or owner exception before public publication. |
-| Browser200% | Previously optional/unperformed; included in upcoming-release scenarios. Record actual browser zoom scope or owner exception; viewport/DPI changes are not a substitute. |
+| Profiles | Synthetic controller transfer/consent/credentials/dictionaries/palettes checks pass. Short VM-fixture → Windows GUI test prepared; owner result pending. PASS closes that scope; FAIL is deferred after release by owner decision. Broader Windows/WSL GUI and full media migration remain untested. Lowercase HEX repeated-import edge case reproduced and deferred (GUI-PROFILE-01). |
+| Browser200% | Owner confirms native0.27.0 zoom works after fresh install; value unknown because no indicator exists. This does not qualify exact browser200%. Indicator +100% reset planned after release (GUI-ZOOM-01); retain numeric/browser scope as unmeasured. |
 | README/help/hardware/license/notices/package | DONE:496 actual Git blob comparisons; Windows6/Ubuntu2 upstream licenses; four approved policy/report files match source; help mirrors identical; pins unchanged. Archives/draft notes excluded. |
 | Final bytes/manifest/bootstrap | DONE: producer fingerprint/platform/source/static bootstrap and all final hashes validated; installer142416718B. Actual public URL retrieval follows publication. |
 | Real provenance | DONE: attestation75860502, nine CI crypto checks, nine independent VM checks, nine readonly publisher checks. Actual sourcea441d46; no reliance on a saved PASS JSON alone. |
@@ -30,3 +30,5 @@ Reusable policy/checklist: [policy](../../docs/RELEASE_POLICY.md) / [template](.
 Prepared public text: [EN/PL release body](RELEASE_BODY.md). Activation and failure boundaries:
 [owner-only publishing](../../docs/PUBLISHING.md). Machine evidence:
 [qualification](../../docs/checkpoints/2026-12-03-release-provenance.evidence.json).
+
+Owner feedback/test instructions: [profile smoke checkpoint](../../docs/checkpoints/2026-12-03-profile-transfer-smoke.md).

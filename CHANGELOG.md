@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Prepare a short synthetic profile-transfer smoke test for Windows0.27.0, with backup/restore
+  instructions and explicit missing-media/merge semantics. Record native zoom acceptance at an
+  unknown percentage. Schedule a zoom indicator/reset and palette-case import correction after
+  the first release; the installed application and attested package are unchanged.
+
 - Add an owner-only manual publication workflow. It rechecks the reviewed candidate and an
   owner-approved existing source tag, creates a draft and uploads eleven files, downloads and verifies them before
   publication, and refuses existing releases or mismatched data. No PAT or automatic dispatch.

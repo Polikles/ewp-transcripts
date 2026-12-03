@@ -1,0 +1,24 @@
+{
+  "schema": "ewp-profile-transfer-fixture-checks-v1",
+  "date": "2026-12-03",
+  "fixture_sha256": "33b88a9be316bc2c972bad6666eaf3cfedffd436c0903790b0d748c681bc453f",
+  "checks": [
+    {
+      "state": "export-check-first",
+      "validate_restore_reload_repeat": "PASS",
+      "dictionary_exact_bytes": "PASS",
+      "missing_media_unavailable": "PASS",
+      "inactive_workspace": "PASS",
+      "custom_palette": "PASS"
+    },
+    {
+      "state": "export-check-second",
+      "validate_restore_reload_repeat": "PASS",
+      "dictionary_exact_bytes": "PASS",
+      "missing_media_unavailable": "PASS",
+      "inactive_workspace": "PASS",
+      "custom_palette": "PASS"
+    }
+  ],
+  "scope": "Synthetic fixture import/repeat/reload/export and import of that actual export into a second fresh Linux state directory; Windows GUI pending."
+}
