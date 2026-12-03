@@ -1,17 +1,20 @@
-# Current — profile preferences PASS; saved-work conflicts FAIL/deferred, 2026-12-03
+# Current — final0.27.0 publication preflight PASS; explicit owner decision next, 2026-12-03
 
-Owner Windows0.27.0 profile test: personalization imports correctly. Closing after import can
-fail GUI_WORKSPACE_NAME_EXISTS; explicit save into imported record allows close, then original
-profile reimport can fail GUI_PROFILE_INVALID with existing-record conflict. Duplicate names
-observed; deleting the conflicting test record allowed import. Owner's own-backup import also
-reported conflict. Canonical fixture affected; separate from lowercase HEX palette bug.
-Local controllers reproduce name collision, save→reimport conflict and export→import duplicate
-path. No Windows GUI close or private owner-backup replay claimed. Overall PARTIAL FAIL;
-GUI-PROFILE-02/03 deferred AFTER release by owner decision, no additional owner tests now.
-Checkpoint: docs/checkpoints/2026-12-03-profile-workspace-conflicts.md + paired evidence JSON.
-Native zoom remains PASS/unknown percentage; indicator+100% reset remains after release.
-Installer/source/provenance and approved report/policy unchanged; no rebuild/Actions/tag/Release.
-Public publication still requires a separate owner decision.
+Report EN/PL v20 and policy EN/PL v2 approved/public; policy effective2026-12-03. REL-01
+complete; REL-02 implementation and REL-03 candidate/text/checklist preparation ready.
+Final readonly candidate check reverified nine crypto subjects/eleven asset hashes; 71 focused
+release/documentation tests PASS. Runtime tree unchanged from attested sourcea441d46.
+GitHub build47139470806 success, artifact15743882063 unexpired until2026-12-10T15:40:03Z,
+publisher439870175 active. App v0.27.0 tag/Release/dispatch not performed.
+Owner native zoom PASS/percentage unknown. Profile personalization PASS, saved-work FAIL;
+GUI-PROFILE-01/02/03 and GUI-ZOOM-01 remain AFTER release per owner decision, no extra tests.
+Known bugs disclosed EN/PL; no full migration/browser200% claim. Installer/approved reports/
+policy unchanged; no rebuild/new Actions. Existing immutable handoffs retained.
+NEXT: owner explicitly approves public unsigned0.27.0 Release/tag with recorded scope, then
+agent pushes exact-source tag by SSH; owner manually dispatches Publish reviewed release.
+After publication verify actual anonymous downloads/bootstrap/provenance, then required Pages.
+Checkpoint: docs/checkpoints/2026-12-03-publication-decision.md + paired evidence JSON.
+Owner brief outside Git: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt. No PAT/key/budget change.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

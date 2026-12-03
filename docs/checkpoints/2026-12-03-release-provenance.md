@@ -307,3 +307,10 @@ Commitfd998bfb7f62fa053bd09ffff926895f982ee075 pushed main successfully (source/
 no tag or Release exists. No manual dispatch has been sent. Worktree clean at implementation
 commit. Subsequent receipt-only commit records this observation; application source staysa441d46.
 No signing credentials, private raw evidence or large installer blobs entered Git.
+
+## Current publication decision handoff
+
+After the Windows profile trial, the [final owner-decision checkpoint](2026-12-03-publication-decision.md)
+records renewed candidate crypto/hash verification, current remote artifact/workflow observations,
+known saved-work failures deferred after release and the concrete public-publication boundary.
+The installer and all earlier immutable receipts retain their original identities.

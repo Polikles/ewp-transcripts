@@ -1,17 +1,20 @@
-# Current — profile preferences PASS; saved-work conflicts FAIL/deferred, 2026-12-03
+# Current — final0.27.0 publication preflight PASS; explicit owner decision next, 2026-12-03
 
-Owner Windows0.27.0 profile test: personalization imports correctly. Closing after import can
-fail GUI_WORKSPACE_NAME_EXISTS; explicit save into imported record allows close, then original
-profile reimport can fail GUI_PROFILE_INVALID with existing-record conflict. Duplicate names
-observed; deleting the conflicting test record allowed import. Owner's own-backup import also
-reported conflict. Canonical fixture affected; separate from lowercase HEX palette bug.
-Local controllers reproduce name collision, save→reimport conflict and export→import duplicate
-path. No Windows GUI close or private owner-backup replay claimed. Overall PARTIAL FAIL;
-GUI-PROFILE-02/03 deferred AFTER release by owner decision, no additional owner tests now.
-Checkpoint: docs/checkpoints/2026-12-03-profile-workspace-conflicts.md + paired evidence JSON.
-Native zoom remains PASS/unknown percentage; indicator+100% reset remains after release.
-Installer/source/provenance and approved report/policy unchanged; no rebuild/Actions/tag/Release.
-Public publication still requires a separate owner decision.
+Report EN/PL v20 and policy EN/PL v2 approved/public; policy effective2026-12-03. REL-01
+complete; REL-02 implementation and REL-03 candidate/text/checklist preparation ready.
+Final readonly candidate check reverified nine crypto subjects/eleven asset hashes; 71 focused
+release/documentation tests PASS. Runtime tree unchanged from attested sourcea441d46.
+GitHub build47139470806 success, artifact15743882063 unexpired until2026-12-10T15:40:03Z,
+publisher439870175 active. App v0.27.0 tag/Release/dispatch not performed.
+Owner native zoom PASS/percentage unknown. Profile personalization PASS, saved-work FAIL;
+GUI-PROFILE-01/02/03 and GUI-ZOOM-01 remain AFTER release per owner decision, no extra tests.
+Known bugs disclosed EN/PL; no full migration/browser200% claim. Installer/approved reports/
+policy unchanged; no rebuild/new Actions. Existing immutable handoffs retained.
+NEXT: owner explicitly approves public unsigned0.27.0 Release/tag with recorded scope, then
+agent pushes exact-source tag by SSH; owner manually dispatches Publish reviewed release.
+After publication verify actual anonymous downloads/bootstrap/provenance, then required Pages.
+Checkpoint: docs/checkpoints/2026-12-03-publication-decision.md + paired evidence JSON.
+Owner brief outside Git: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt. No PAT/key/budget change.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -538,8 +541,9 @@ procedure/private instructions/keys stay outside Git. Do not buy a certificate o
 on the owner's behalf merely because it appears in this plan.
 
 Follow [release policy](RELEASE_POLICY.md) and [per-version checklist](RELEASE_CHECKLIST.md).
-Candidate0.26.10 implements automated payload/provenance checks and an unpublished index; real
-qualification is tracked in the active checkpoint. CI has three standard public jobs; zero paid
+Candidate0.27.0 completed actual build/native/attestation checks and independent verification;
+the unpublished index and owner-only publisher are ready. Qualification and known profile bugs
+are recorded in the active checkpoints; profile fixes remain AFTER release. CI has three standard public jobs; zero paid
 budgets and7-day retention stay. App publication remains a separate explicit owner decision.
 
 ## Post-release scope — unassigned feature versions
@@ -597,10 +601,11 @@ budgets and7-day retention stay. App publication remains a separate explicit own
 
 Required Pages remains AFTER first release. Latest owner sequence: SEC-01 local report → owner
 chooses risk exceptions/fixes → agreed remediation and PRIV-01 approval. Only after acceptance
-of1–3 may REL-01/REL-02 begin. SEC-01 report/residual decisions are now accepted; final standalone
-EN/PL v20 is in local commits, with owner corrections aligned. PRIV-01 EN/PL policy is also
-approved. REL-01/REL-02 implementation is next; public policy publication/date is independent
-of the application release. No binaries/hardware/CI changes or publication occur in this edit.
+of1–3 may REL-01/REL-02 begin. These approvals are complete; final EN/PL v20 and policy v2
+are already public, with policy effective2026-12-03 independently of the app. REL-01 verification,
+REL-02 implementation and REL-03 preparation are ready. Next is explicit owner app-publication
+approval/dispatch, REL-04 public download checks, then WEB-01 Pages. Profile saved-work fixes
+and the zoom indicator/reset are AFTER release. No app Release is inferred from this update.
 
 ## Historical identifiers
 

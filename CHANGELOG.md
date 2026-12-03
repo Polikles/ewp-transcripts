@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Reconcile completed report/policy publication, final-artifact attestations and manual publisher
+  preparation in the release plan. Keep public app approval/dispatch and anonymous download
+  checks pending; record profile saved-work defects as post-release corrections.
+
 - Record the owner Windows profile trial as partial failure: personalization imports correctly,
   but saved-work selection/close and reimport of edited records conflict and can produce duplicate
   names. Reproduce controller failure paths and defer GUI-PROFILE-02/03 after the first release,

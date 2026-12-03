@@ -1,0 +1,63 @@
+{
+  "schema": "ewp-owner-publication-preflight-v1",
+  "date": "2026-12-03",
+  "version": "0.27.0",
+  "source_commit": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+  "remote_main_before_doc_sync": "57b18d8d8ff960f97d0faee7980e92b057b50174",
+  "build": {
+    "id": 47139470806,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+    "run_attempt": 1
+  },
+  "candidate_artifact": {
+    "id": 15743882063,
+    "name": "verified-release-candidate",
+    "expired": false,
+    "digest": "sha256:2f8da240116286510c2c90a716c9be9ffe1a29f78f4517c5f8aff9f0669d7abe",
+    "size_in_bytes": 267803790,
+    "expires_at": "2026-12-10T15:40:03Z"
+  },
+  "publisher": {
+    "id": 439870175,
+    "path": ".github/workflows/release.yml",
+    "state": "active"
+  },
+  "tag_lookup": [],
+  "release_inventory": [],
+  "source_runtime_tree_unchanged": true,
+  "read_only_candidate_check": "PASS_CANDIDATE_ONLY",
+  "verification_scope": "Nine final subjects cryptographically reverified against repository/workflow/source/ref/hosted-runner policy; eleven distribution asset hashes checked. Initial restricted-environment verifier initialization failed; same read-only verification succeeded with permitted network access.",
+  "local_documentation_release_tests": {
+    "passed": 71,
+    "failed": 0,
+    "command": "uv run --locked --no-sync pytest -q tests/unit/test_release_artifacts.py tests/unit/test_release_publication.py tests/unit/test_documentation_navigation.py"
+  },
+  "owner_profile_result": "PARTIAL_FAIL_WORKSPACE_BUGS_DEFERRED_AFTER_RELEASE",
+  "native_zoom": "PASS_PERCENTAGE_UNMEASURED",
+  "browser_200_percent": "UNMEASURED",
+  "owner_publication_approved": false,
+  "app_tag_created": false,
+  "release_published": false,
+  "workflow_dispatched": false,
+  "read_only_asset_receipt": {
+    "assets": {
+      "EwP-0.27.0-ubuntu-x64.tar.gz": "99a57b4a9d709ff4a39feb1b22726d06d666ad707f25200744d2a2a736dfc800",
+      "EwP-0.27.0-ubuntu-x64.zip": "5c9a2fbef68b33eafad292386bc05c98b6ccbec3549693adc1ceac1721b1f2f3",
+      "EwP-0.27.0-windows-x64.zip": "76cb32b428de02265f1e708834861d2ac6b2fcbaf19d88f5ae30876319d17b38",
+      "EwP-Setup-0.27.0.exe": "13b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5",
+      "Install-EwP-0.27.0.ps1": "28c18c5ca1702587716b76334e92e753ba5a4fb64adec074d315a5608bb1957e",
+      "Install-EwP-0.27.0.sh": "05b6d1f162726b0734876868bb13dfe6f0758a1b2157f7c98b57a40e8bbb3a33",
+      "README.txt": "0945d9d62a8bcc11e9de40c6a77dd40c9f443b1be835f51da84081248529a398",
+      "RELEASE_SHA256SUMS.txt": "41fa2b9a3db2557415eb1951e38aa204762025cddbfdec8cdc86214dbc1ce2c1",
+      "SHA256SUMS.txt": "5c6b6afe7640c8e3d3d3c982774d99eaf5d6fa13e7317f6c182abac8a5b25546",
+      "attestation.sigstore.json": "1300718ac5e5657973f0beafaa63cb833f6aa25a051465cc96a3acb269df6737",
+      "release-manifest.json": "f06c705291942a2ab3e9b29e18f7ff0233507bcfec0cc4a186e4110319361ec1"
+    },
+    "publication": false,
+    "result": "PASS_CANDIDATE_ONLY"
+  },
+  "release_body_sha256": "fa2f6e11de8a4eef22d5ac344aa56003e1d6cf22500acb9ae73366c4af005992",
+  "owner_brief_sha256": "85698bce905b8c954dd3f4ec8ac6b6894057347ee5e243c4e7d19b32e7f2774d"
+}

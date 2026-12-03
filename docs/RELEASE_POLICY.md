@@ -2,7 +2,9 @@
 
 Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
 reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
-policy approval prerequisite is COMPLETE; attestations/release implementation is next in the plan.
+policy approval prerequisite is COMPLETE. Reports/policy are public; policy effective2026-12-03.
+Final0.27.0 attestations and publisher checks are verified. Explicit app-publication approval,
+exact-source tag, owner manual dispatch and post-publication download checks remain.
 Current release implementation and trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 
@@ -90,14 +92,14 @@ asset format, not an approved new packaging implementation.
 
 ## Enforcement status
 
-This policy and checklist are formalized. Candidate 0.26.10 implements a third job for explicit
-final-byte attestations, independent build fingerprint checks, cryptographic identity verification
-and generation of an unpublished version index. See [procedure](ATTESTATION_WORKFLOW.md) and
+This policy and checklist are formalized. Candidate0.27.0 completed the three-job build/native/
+attestation workflow (run47139470806). Nine final-byte subjects, independent build fingerprint,
+cryptographic identity checks and an unpublished version index were verified in CI and on VM. See [procedure](ATTESTATION_WORKFLOW.md) and
 [live qualification checkpoint](checkpoints/2026-12-03-release-provenance.md). Local unit tests
 alone do not qualify real issuance/verification. A separate owner-only manual workflow now provides publication; it has no push trigger.
 The explicit owner dispatch/confirmation remains the application-publication gate, with scoped
 repository write permission only in that job. See [publication](PUBLISHING.md). Short-lived OIDC
-permissions are limited to that final job; public-only standard runners and7-day retention remain.
+permissions belong only to the attestation job, not the separate publisher; public-only standard runners and7-day retention remain.
 Release assets and provenance must be retained beyond CI expiry. Signing remains deferred.
 
 The six owner decisions are settled: Release assets/index; required verified attestations and

@@ -32,7 +32,9 @@ The testing system must validate four distinct concerns:
 4. retain existing quality evidence and explicit annotated-material deferrals; a new public-dataset
    benchmark program is not in the current owner plan.
 
-Local quality checks and the documented standard public GitHub Actions Windows packaging/lifecycle checks have distinct roles; see GITHUB_ACTIONS.md. Production release attestations/enforcement are planned, not yet implemented.
+Local quality checks and the documented standard public GitHub Actions Windows packaging/lifecycle checks have distinct roles; see GITHUB_ACTIONS.md. Final-artifact attestations and verification are implemented and qualified for0.27.0. The
+separate owner-only manual publisher is implemented/read-only checked; live publication and
+anonymous post-publication download checks await owner approval/dispatch.
 
 ## 2. Test environments
 

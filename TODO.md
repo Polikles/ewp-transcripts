@@ -1,17 +1,20 @@
-# Current — profile preferences PASS; saved-work conflicts FAIL/deferred, 2026-12-03
+# Current — final0.27.0 publication preflight PASS; explicit owner decision next, 2026-12-03
 
-Owner Windows0.27.0 profile test: personalization imports correctly. Closing after import can
-fail GUI_WORKSPACE_NAME_EXISTS; explicit save into imported record allows close, then original
-profile reimport can fail GUI_PROFILE_INVALID with existing-record conflict. Duplicate names
-observed; deleting the conflicting test record allowed import. Owner's own-backup import also
-reported conflict. Canonical fixture affected; separate from lowercase HEX palette bug.
-Local controllers reproduce name collision, save→reimport conflict and export→import duplicate
-path. No Windows GUI close or private owner-backup replay claimed. Overall PARTIAL FAIL;
-GUI-PROFILE-02/03 deferred AFTER release by owner decision, no additional owner tests now.
-Checkpoint: docs/checkpoints/2026-12-03-profile-workspace-conflicts.md + paired evidence JSON.
-Native zoom remains PASS/unknown percentage; indicator+100% reset remains after release.
-Installer/source/provenance and approved report/policy unchanged; no rebuild/Actions/tag/Release.
-Public publication still requires a separate owner decision.
+Report EN/PL v20 and policy EN/PL v2 approved/public; policy effective2026-12-03. REL-01
+complete; REL-02 implementation and REL-03 candidate/text/checklist preparation ready.
+Final readonly candidate check reverified nine crypto subjects/eleven asset hashes; 71 focused
+release/documentation tests PASS. Runtime tree unchanged from attested sourcea441d46.
+GitHub build47139470806 success, artifact15743882063 unexpired until2026-12-10T15:40:03Z,
+publisher439870175 active. App v0.27.0 tag/Release/dispatch not performed.
+Owner native zoom PASS/percentage unknown. Profile personalization PASS, saved-work FAIL;
+GUI-PROFILE-01/02/03 and GUI-ZOOM-01 remain AFTER release per owner decision, no extra tests.
+Known bugs disclosed EN/PL; no full migration/browser200% claim. Installer/approved reports/
+policy unchanged; no rebuild/new Actions. Existing immutable handoffs retained.
+NEXT: owner explicitly approves public unsigned0.27.0 Release/tag with recorded scope, then
+agent pushes exact-source tag by SSH; owner manually dispatches Publish reviewed release.
+After publication verify actual anonymous downloads/bootstrap/provenance, then required Pages.
+Checkpoint: docs/checkpoints/2026-12-03-publication-decision.md + paired evidence JSON.
+Owner brief outside Git: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt. No PAT/key/budget change.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -528,32 +531,28 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] Record all six owner decisions: storage accepted; attestations AND approved general report/
       privacy policy are first-release gates; quick update AFTER release; Store cloud-first without
       models; shared EXE/Store tiers with compatible6–8 GB/older NVIDIA experimental; contact approved.
-- [x] **SEC-01 — FIRST-RELEASE GATE:** General cybersecurity/privacy report and residual-risk
-      review COMPLETE by owner acceptance of EN v19 on 2026-12-03. Final standalone EN/PL v20
-      contains first/current findings, fixes/tests/limits, storage/secrets/VM access channels,
-      all145 advisory rows and explicit no-full-offline guarantee despite dependency-network
-      hardening. Original/ML/vendor trust boundaries retained; no new tests or same-risk approval.
-      See docs/security/2026-12-03-security-privacy-review-EN-v20.md and corresponding PL.
-      Each report has its own local commit; no push/publication performed. Windows normal filter
-      repair/uninstall and prior qualified scenarios pass; disconnected/other excluded cases stay
-      honestly unperformed/accepted, not converted to passes. Policy approval is now also complete.
-- [x] **PRIV-01 — FIRST-RELEASE GATE:** Owner accepts corrected PL v2 policy on2026-12-03;
-      matching EN v2 reflects that source. Files docs/security/privacy-policy-EN-v2.txt and
-      PL-v2.txt are approved, awaiting public publication. First effective date is the policy's
-      own first public publication independently of the app release; later changes take effect
-      on stated modification dates. No actual publication date is invented. Original v1 frozen.
-      Record public policy version/date/source/location when published; no second approval gate.
-      Next: REL-01/REL-02 implementation per agreed sequence.
-- [ ] **REL-01 — FIRST-RELEASE GATE:** Implement AND verify final-artifact attestations before first release.
-      Attest actual final distributed bytes, verify repository/workflow/commit/digests, retain
-      provenance bundles and verification instructions. No Authenticode/SmartScreen equivalence.
-      Add narrowly scoped OIDC/attestation permissions; keep zero paid budgets/public runners.
-- [ ] **REL-02:** Implement ACCEPTED storage: actual binaries in GitHub Release assets; versioned
-      metadata/links/checksums in releases/. Retain at least2–3 downloadable versions and define
-      older archival without breaking bootstrap URLs/checksums/provenance. No LFS needed.
-- [ ] **REL-03:** Choose public version/scope, build and execute the per-version
-      [release checklist](docs/RELEASE_CHECKLIST.md), including changelog/release notes and package-
-      matched README/instructions/hardware/licenses/notices. Record owner publication approval.
+- [x] **SEC-01 — FIRST-RELEASE GATE:** Owner accepts the report and residual limitations;
+      final standalone EN/PL v20 incorporates owner corrections. Public on2026-12-03. All original
+      findings, hardening, tests, third-party/ML trust boundaries and no-full-offline guarantee
+      remain documented. No report change or repeated approval follows from this status update.
+- [x] **PRIV-01 — FIRST-RELEASE GATE:** Owner-approved corrected EN/PL policy v2 was publicly
+      published/effective2026-12-03, independently of the app release. Actual source/publication
+      metadata is recorded; original v1 remains frozen. No further policy approval is pending.
+- [x] **REL-01 — FIRST-RELEASE GATE:** Final0.27.0 bytes are attested and independently verified.
+      Build run47139470806, sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, attestation75860502,
+      nine subjects. Public standard runners, narrowly scoped OIDC, no signing key/PAT/budget change.
+      Authenticode signing remains deferred; attestations are not a safety verdict.
+- [x] **REL-02 implementation:** Accepted Release-assets/index design and owner-only MANUAL
+      publisher are ready. Eleven upload assets, draft readback/hash/crypto gates, no overwrite.
+      Durable VM copy retained; CI staging expires2026-12-10. Actual public storage/downloads are
+      still pending REL-04, not silently counted as a publication success. Keep2–3 released versions.
+- [x] **REL-03 preparation:** Candidate0.27.0/source/package, EN/PL release text, documentation/
+      hardware/license/notices review and per-version checklist prepared. Owner native zoom
+      works at an unknown percentage; profile preferences PASS, saved-work FAIL explicitly
+      deferred AFTER release. No unchanged privacy/ASR/maintenance repeat required.
+- [ ] **REL-03 owner publication decision:** Explicit approval of the concrete unsigned0.27.0
+      candidate/public tag and known limitations; then exact-source SSH tag and owner's manual
+      Publish reviewed release dispatch. General permission to continue preparation is not a tag.
 - [ ] **REL-04:** Publish deliberately, then verify actual downloads, hashes, attestations and
       Windows/Ubuntu bootstrap targets. This plan revision does not publish/deploy anything.
 - [ ] **WEB-01:** Required GitHub Pages project site linked from repo and linking latest installer,
@@ -563,8 +562,10 @@ feature priority or an instruction to start every optional item in numeric order
 Confirmed first-release gates: verified attestations AND owner approval of the general report and
 privacy policy, alongside normal per-version release checks. Quick update is AFTER first release.
 Framework mapping follows the general report and is not an additional first-release gate.
-Next: REL-01/REL-02 implementation. SEC-01 report/residual and PRIV-01 policy approval are
-complete. Track policy public publication/date independently; prior six policy answers stand.
+SEC-01/PRIV-01 and REL-01 are complete; REL-02 implementation and REL-03 preparation are ready.
+Next: explicit owner app-publication decision, exact-source tag, manual dispatch, then REL-04
+anonymous downloads/metadata checks and WEB-01 Pages. Policy publication/effective2026-12-03
+is already recorded independently of the app. Prior six owner answers stand.
 
 ## Every subsequent release
 

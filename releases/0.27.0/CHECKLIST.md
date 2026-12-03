@@ -20,7 +20,7 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | Real provenance | DONE: attestation75860502, nine CI crypto checks, nine independent VM checks, nine readonly publisher checks. Actual sourcea441d46; no reliance on a saved PASS JSON alone. |
 | Durable retention/index | DONE: exact final archive/EXE/provenance/receipts preserved on VM, reviewed metadata here. CI staging expires2026-12-10. Keep2–3 released versions; no large Git blobs/LFS. |
 | Unsigned disclosure | DONE in EN/PL notes, README and package instructions; signing deferred. Attestations are not Authenticode or a safety verdict. |
-| Owner publication decision | NEXT: explicit owner-only manual workflow with approve_publication=true, reviewing this candidate and recorded test limits. Workflow ready/local checks pass; live mutation is not yet exercised. |
+| Owner publication decision | FINAL PREFLIGHT COMPLETE; NEXT: explicit owner-only manual workflow with approve_publication=true, reviewing this candidate and recorded test limits. Workflow ready/local checks pass; live mutation is not yet exercised. |
 | Post-publication downloads | PENDING actual immutable Release/tag/assets, independent downloaded hashes/provenance, Windows/Ubuntu bootstrap URLs. |
 | Pages | Required immediately after first release, separate planned deployment. |
 
@@ -34,3 +34,5 @@ Prepared public text: [EN/PL release body](RELEASE_BODY.md). Activation and fail
 Owner feedback/test instructions: [profile smoke checkpoint](../../docs/checkpoints/2026-12-03-profile-transfer-smoke.md).
 
 Windows feedback and post-release corrections: [saved-work conflicts](../../docs/checkpoints/2026-12-03-profile-workspace-conflicts.md).
+
+Final readonly preflight and approval scope: [owner decision](../../docs/checkpoints/2026-12-03-publication-decision.md).
