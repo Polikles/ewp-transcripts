@@ -3,7 +3,7 @@
 Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
 reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
 policy approval prerequisite is COMPLETE; attestations/release implementation is next in the plan.
-No attestation, Actions, publication or new Windows campaign is performed by this editing task.
+Current release implementation and trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 
 Owner revision: 2026-11-27. Applies to EVERY identifiable public version, not only first release.
@@ -90,12 +90,14 @@ asset format, not an approved new packaging implementation.
 
 ## Enforcement status
 
-This policy and checklist are formalized. Automated production attestation/release gates are
-**planned, not implemented** in the existing two-job build/startup workflow. Implement verification
-and a manual owner publication gate with least permissions, pinned Actions, existing public-only
-standard runners,7-day CI artifact retention and zero paid budgets. Evaluate solo-owner approval
-mechanics; do not assume GitHub's prevent-self-review setting permits the owner to approve their
-own run. Release assets/provenance must outlive the temporary CI artifact retention.
+This policy and checklist are formalized. Candidate 0.26.10 implements a third job for explicit
+final-byte attestations, independent build fingerprint checks, cryptographic identity verification
+and generation of an unpublished version index. See [procedure](ATTESTATION_WORKFLOW.md) and
+[live qualification checkpoint](checkpoints/2026-12-03-release-provenance.md). Local unit tests
+alone do not qualify real issuance/verification. No automatic publisher or tag operation exists;
+the explicit owner decision remains the manual application-publication gate. Short-lived OIDC
+permissions are limited to that final job; public-only standard runners and7-day retention remain.
+Release assets and provenance must be retained beyond CI expiry. Signing remains deferred.
 
 The six owner decisions are settled: Release assets/index; required verified attestations and
 approved general report/policy; quick update AFTER release; Store initially model-free/cloud-first;

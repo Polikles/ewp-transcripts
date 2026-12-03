@@ -1,3 +1,24 @@
+# Current — REL-01/REL-02 provenance candidate 0.26.10, 2026-12-03
+
+SEC-01/PRIV-01 are APPROVED; no repeat approval or Windows ASR/filter/maintenance campaign.
+Owner authorizes continued release preparation until a decision/action is required. Source
+push was deferred until the accepted final report, and controlled standard public CI is now
+being prepared. App Release/tag publication still requires an explicit concrete owner decision.
+Candidate0.26.10 changes provenance/index tooling and public-document packaging only. Prior
+0.26.9/old deliveries/reports remain immutable; ML/model/runtime pins/default-OFF filter unchanged.
+Workflow now has build → Windows → attest: least privilege, exact producer fingerprint, nine
+explicit final subjects, repository/workflow/source/ref/hosted-runner crypto checks, ten-asset
+unpublished index. No automatic publisher or contents-write permission, no paid service/key.
+Local tests and real-run status are in docs/checkpoints/2026-12-03-release-provenance.md.
+REL-01 real issuance/crypto/native qualification PENDING until that run succeeds; fixture PASS
+is not live proof. REL-02 candidate generator/procedure implemented, public assets not uploaded.
+Zero paid budgets, standard public runners only,7-day artifacts; source/docs publication is
+separate from app Release and determines the policy's actual first-publication date.
+NEXT finish gate → clean commit → controlled CI → preserve/reverify candidate → final release
+record/notes and owner choice. No invented blanket offline/network/advisory qualification.
+This active block supersedes dated NEXT/NO PUSH/Actions restrictions below whose prerequisites
+(final report/policy acceptance) have now been met. Historical blocks retain their dates.
+
 # Current — owner PL corrections aligned; report AND policy APPROVED, 2026-12-03
 
 Owner-edited final PL report v20 and PL policy v2 are authoritative; matching EN is updated.
@@ -470,8 +491,9 @@ procedure/private instructions/keys stay outside Git. Do not buy a certificate o
 on the owner's behalf merely because it appears in this plan.
 
 Follow [release policy](RELEASE_POLICY.md) and [per-version checklist](RELEASE_CHECKLIST.md).
-Formal rules are now documented; new automated release/attestation enforcement is not yet implemented.
-Current CI remains its two standard public jobs; zero paid budgets and 7-day artifact retention stay.
+Candidate0.26.10 implements automated payload/provenance checks and an unpublished index; real
+qualification is tracked in the active checkpoint. CI has three standard public jobs; zero paid
+budgets and7-day retention stay. App publication remains a separate explicit owner decision.
 
 ## Post-release scope — unassigned feature versions
 

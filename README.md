@@ -43,7 +43,7 @@ readiness test; ordinary local processing must not fetch missing resources. See
 not included in the immutable 0.26.2 packages. The candidate is supplied privately for owner testing.
 
 Use the standalone Windows wizard `EwP-Setup-0.26.9.exe`, or the terminal packages below.
-The current candidate is built locally and supplied in the owner handoff; it has not been pushed or built with Actions. Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
+The last owner-tested application is 0.26.9. Internal provenance candidate 0.26.10 adds the reviewed build/Windows/attestation workflow; its actual qualification is tracked in the [checkpoint](docs/checkpoints/2026-12-03-release-provenance.md). Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
 
 Windows PowerShell, after downloading `EwP-0.26.9-windows-x64.zip`:
 
@@ -96,6 +96,7 @@ One OpenRouter key serves ASR, correction and translation. It can live only in t
 - [AMD acceleration (experimental): implementation, installation and limits](docs/AMD_EXPERIMENTAL.md).
 - [Native Windows application: window, lifecycle and qualification](docs/NATIVE_WINDOWS_APP.md).
 - [GitHub Actions: builds, Windows checks and costs](docs/GITHUB_ACTIONS.md).
+- Download provenance verification: [EN](docs/VERIFY_DOWNLOADS.md) / [PL](docs/VERIFY_DOWNLOADS_PL.md).
 - [Changelog](CHANGELOG.md), [testing strategy](docs/TESTING_STRATEGY.md), [current checkpoint](WORK_STATUS.md), [tasks](TODO.md), [roadmap](docs/99-roadmap-v2.md).
 - [Reviewed EN/PL interface reference](docs/ui-language/README.md), [artwork and third-party notices](src/ewp_transcripts/web_assets/brand/NOTICE.txt).
 

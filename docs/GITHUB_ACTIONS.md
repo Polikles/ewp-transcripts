@@ -1,17 +1,11 @@
 # GitHub Actions: builds, Windows checks and costs
 
-Current owner revision2026-11-27: early releases may be unsigned; mandatory pre-release signing is
-withdrawn. Owner answers require verified production attestations before FIRST release, alongside
-owner approval of the general security report/privacy policy; see [release policy](RELEASE_POLICY.md).
-Plan job-scoped OIDC/attestations permissions, pinned Actions, final-byte digest/identity verification
-and retained provenance. Attestations are not Authenticode or a malware guarantee. No workflow,
-permissions, billing, retention, public release or Pages deployment changed in this plan revision.
-Later free OSS signing may integrate with Actions and owner approval; actual private signing
-procedure/keys remain outside Git. Historical run descriptions below retain their dates.
-
-Last checked: 2026-11-26. Workflow: [distribution.yml](../.github/workflows/distribution.yml).
-Repository visibility was verified through GitHub's repository API: **public**.
-Public source visibility is separate from publishing the first versioned product release.
+Current implementation, 2026-12-03: internal candidate 0.26.10 adds a third attestation job.
+The approved EN/PL report v20 and policy v2 satisfy the review prerequisites. Actual trial
+results, source and remaining gates are recorded in the [checkpoint](checkpoints/2026-12-03-release-provenance.md).
+[Provenance procedure](ATTESTATION_WORKFLOW.md) describes the exact subjects, verification
+and manual publication boundary. Public source visibility is separate from an application Release.
+The repository was verified public via GitHub API; owner paid budgets remain zero.
 
 ## Why the project uses Actions
 
@@ -26,12 +20,15 @@ There is one workflow, **Installer build and Windows startup**:
 | Job | Runner | Purpose | Timeout |
 | --- | --- | --- | --- |
 | `build` | Standard `ubuntu-latest` | Prepare pinned tools; run installer transaction tests; build versioned Windows/Ubuntu bundles and the Windows installer/desktop EXE | 25 minutes |
-| `windows-startup` | Standard `windows-latest` | Verify hashes; launch the actual WPF installer; check Windows filesystem/lifecycle behavior and the actual desktop window/renderer | 10 minutes |
+| `windows-startup` | Standard `windows-latest` | Verify build fingerprint/hashes/version; run native installer/desktop/filesystem tests | 10 minutes |
+| `attest` | Standard `ubuntu-latest` | After both jobs pass, attest nine final subjects, verify identity/digests and prepare an unpublished index | 15 minutes |
 
 It starts on manual `workflow_dispatch` or a push to `main` matching the paths listed in the YAML:
 installer/desktop sources, their build/tests, selected GUI/runtime/model-setup files and the version.
 It has no scheduled trigger, automatic public release, deployment, tag creation or publishing step.
-The token has `contents: read`; referenced GitHub actions are pinned by full commit SHA.
+Build/native tokens have `contents: read`. Only `attest` adds job-scoped `id-token: write`
+and `attestations: write`, restricted to the original repository/main. No job has release-write
+permission. Referenced GitHub actions are pinned by full commit SHA.
 
 The CI checks use synthetic data and small non-ML GUI dependencies. They do not download speech
 models, run GPU inference, send recordings to a provider or replace the owner's Windows acceptance.
@@ -40,7 +37,7 @@ Installer/desktop test builds and reports are temporary Actions artifacts, not p
 ## What is free and what must be checked separately
 
 Standard GitHub-hosted runner compute is free in public repositories and does not consume the
-private-repository compute allowance. Our two runner labels select that category. Larger runners
+private-repository compute allowance. Our two standard runner labels select that category. Larger runners
 can be billed even for public repositories. Private/internal repository compute has different
 allowances and overage rules. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
@@ -69,6 +66,7 @@ reported sizes and existing expiry dates.
 | --- | --- | --- |
 | `installer-test-package` | Versioned bundles, installer, bootstrap scripts, README and SHA256SUMS | 7 days |
 | `native-windows-startup-evidence` | Installer report, synthetic desktop reports and rendered previews | 7 days |
+| `verified-release-candidate` | Same final payload, source/run manifest, Sigstore bundle and unpublished index/verification | 7 days |
 
 Before this change, packages requested14 days and evidence used the account/repository default;
 the latest evidence archive had a90-day expiry. Setting7 days applies to **new uploads**; it does
@@ -91,10 +89,10 @@ timeouts, public-only guards, concurrency and7-day retention remain unchanged. T
 also exercises Win+Left Snap and restart. This extends concrete platform verification; it does not
 claim physical AMD hardware qualification.
 
-- Both jobs run only when the event identifies a public repository. If visibility becomes private,
+- All three jobs run only when the event identifies a public repository. If visibility becomes private,
   the jobs are skipped until the owner reviews billing and explicitly authorizes a different policy.
 - One run per workflow/ref is allowed; a newer run cancels an older in-progress run for that ref.
-- Both artifact uploads explicitly request7-day retention. Existing archives keep their old expiry.
+- All artifact uploads explicitly request7-day retention. Existing archives keep their old expiry.
 - No payment method, paid budget, cache quota or repository-level billing setting is enabled by code.
 - Explain a new external CI service or runner/storage billing change before using it; obtain approval
   before enabling potentially billable execution or increasing a paid allowance.

@@ -18,6 +18,16 @@ UV_HASHES = {
     target: (PINS["uv"][key]["file"], PINS["uv"][key]["sha256"])
     for target, key in (("windows-x64", "windows"), ("ubuntu-x64", "ubuntu"))
 }
+PUBLIC_DOCUMENTS = (
+    "docs/security/privacy-policy-EN-v2.txt",
+    "docs/security/privacy-policy-PL-v2.txt",
+    "docs/security/2026-12-03-security-privacy-review-EN-v20.md",
+    "docs/security/2026-12-03-security-privacy-review-PL-v20.md",
+    "docs/VERIFY_DOWNLOADS.md",
+    "docs/VERIFY_DOWNLOADS_PL.md",
+    "docs/gui/installation.md",
+    "docs/gui/pl/installation.md",
+)
 
 
 def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[Path]:
@@ -60,6 +70,11 @@ def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[P
         "LICENSING.md",
         "LICENSING_PL.md",
     ):
+        sources["app/" + name] = source_bytes(name)
+    # Explicit reviewed public documents only: never sweep in draft archives or evidence.
+    for name in PUBLIC_DOCUMENTS:
+        if name not in tracked or (ROOT / name).is_symlink():
+            raise ValueError("A required public distribution document is missing or linked")
         sources["app/" + name] = source_bytes(name)
     for name in ("manager.py", "Install-EwP.ps1", "Install-EwP.sh", "Remove-EwP.ps1"):
         sources["control/" + name] = source_bytes("installer/" + name)

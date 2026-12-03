@@ -4,6 +4,16 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.26.10 — 2026-12-03 (internal provenance candidate)
+
+- Add a separate, least-privilege GitHub attestation stage after successful build and Windows
+  startup checks. Bind the eight original files to the build-job fingerprint, attest them plus
+  a source/run manifest, and cryptographically verify repository/workflow/source identity before
+  preparing an explicitly unpublished version index. No automatic tag or Release publication.
+- Add EN/PL download-verification instructions and ship the approved privacy policies, final
+  security reports, verification instructions and installation text in the distribution bundles.
+  Preserve the application workflow, experimental filter default and model/runtime versions.
+
 - Align the EN review/privacy policy with the maintainer's PL corrections and remove report
   wording that depends on private conversations. Record privacy-policy approval and its effective
   date as first public policy publication, independently of the application release; later changes

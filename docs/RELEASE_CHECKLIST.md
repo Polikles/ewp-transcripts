@@ -3,12 +3,13 @@
 Review status, 2026-12-03: the report and residual limits are owner-accepted. Final EN/PL v20
 reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
 policy approval prerequisite is COMPLETE; attestations/release implementation is next in the plan.
-No attestation, Actions, publication or new Windows campaign is performed by this editing task.
+Current implementation and actual trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 
 Copy this template into a dated per-version release record; do not tick this reusable template
 as proof of a release. Follow [release policy](RELEASE_POLICY.md) and [version policy](VERSIONING.md).
-Upcoming implementation must enforce machine-checkable gates; this file is not an automated gate.
+The build/Windows/attestation workflow enforces artifact gates; this reusable checklist does
+not replace those checks or the manual maintainer publication decision.
 
 ## Identity and decision
 

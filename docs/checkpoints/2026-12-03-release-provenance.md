@@ -1,0 +1,89 @@
+# REL-01 / REL-02 — release provenance preparation, 2026-12-03
+
+## Authority and current state
+
+The maintainer approved the corrected final report EN/PL v20 and privacy policy EN/PL v2,
+then authorized continued work until a decision/action is needed. The earlier restriction on
+attestation work before that approval is satisfied. Source push was deferred until the final
+report; that report is accepted. Application Release/tag publication still requires a separate
+explicit decision on a concrete candidate. No signing service, paid budget or private key is added.
+
+Internal candidate **0.26.10** is distinct from the immutable, owner-tested 0.26.9. Its changes
+are CI provenance, release metadata/verification tools and packaging public documents. The GUI,
+model revisions, ML/runtime pins and experimental/default-OFF main-browser filter are unchanged.
+The initial public application version has not yet been chosen.
+
+## Implementation
+
+- `tools/release_artifacts.py`: eight-file build validation and producer fingerprint; strict
+  ZIP/tar/bootstrap/source checks; GitHub-only manifest/explicit subjects; nine cryptographic
+  verifier calls with expected repository/workflow/signer/source/ref/hosted-runner policy;
+  digest/verified-output checks; unpublished ten-asset index; refuses overwrite and publication.
+- Workflow: build fingerprint output → Windows download/version checks → isolated attestation
+  job after successful build AND Windows tests. All Actions pinned. OIDC/attestation write only
+  in the final trusted main/public-repository job. No `contents: write`, release or tag operation.
+- Public policy/report/verification/installation documents are an explicit packaging allowlist.
+  Archives/private evidence are excluded. Unit fixture checks that a tracked retired draft is
+  excluded and approved documents are included with exact content and bundle hashes.
+- EN/PL verification instructions, maintainer procedure, costs, servicing and release storage
+  documentation. Metadata stays `unpublished-candidate` until a later approved publication.
+
+## Local checks and live trial
+
+Focused tests initially passed 127 cases. The first full run found two references to this not-yet
+written checkpoint plus stale editable-install version metadata after the bump; these are local
+preparation defects, not evidence of an application regression. Integration initially hit the
+sandbox's prohibition on loopback sockets; rerun outside that restriction is required.
+Final local gate: Ruff/format/mypy clean, **1378 PASS /20 skipped /2 pre-existing fork warnings**.
+Integration rerun with ordinary loopback permission: **19 PASS /4 deselected**. Editable package
+rebuilt through the locked installer, now0.26.10; no application dependency version changed.
+Thirty release-tool boundary/policy tests pass within the full gate. No new committed blob reaches
+GitHub's100MiB limit. Actual source/run IDs and download verification will be recorded after CI.
+**Real issuance/crypto/native qualification PENDING**;
+the verifier fixtures exercise control flow and policy, not actual signature validity.
+
+## Dated component and compatibility review
+
+Review date 2026-12-03; scope is build/attestation tooling and shipped-document selection. The
+complete shipped set remains inventoried in `installer/toolchain.json`, `uv.lock`, model
+manifests and the approved v20 report. No new application runtime library is added. Existing
+native/ML components were reviewed during the prior 2026-12-02 filter delivery; this change
+does not claim a new full advisory scan or broader GPU/offline qualification.
+
+| Component | In-use / supported update evidence | Decision and compatibility evidence |
+| --- | --- | --- |
+| GitHub attestation action | New `actions/attest` v4.2.2, full SHA `1e69f48acb82d1966a394da916b4c1698aa569d6`; current v4 and version tag resolved with public `git ls-remote` | Pin exact commit; official action.yml confirms Node24, explicit checksums, local bundle output and registry/storage controls. Actual runner execution pending. |
+| Existing checkout/upload/download | Keep existing pinned v7.0.1/v7.0.2/v8.0.2 | No action-family migration; same standard hosted runners. New workflow tests check full-SHA pins, gates and permissions. |
+| GitHub CLI / hosted image | Runner-provided; official current manual documents all required flags and JSON schema | Log actual version in CI; unknown/missing features fail closed. Record live version before qualifying; no claim of pinned runner reproducibility. |
+| Python / tests | Standard-library tool; synthetic tests use existing PyYAML6.0.3 and pytest9.1.1 | No `uv.lock` dependency change. Isolated CI test env pins those two packages. Python3.12 target retained; local typing/static/full tests required. |
+| .NET/WebView2/ML/models/uv | Existing committed pins retained | No native behavior or library adaptation in this batch; existing native model-free CI is rerun. No automatic broad ML upgrade, model download or paid provider test. Review relevant updates again before an actual public package. |
+
+These are scoped source/compatibility decisions, not a claim that upstream packages are safe.
+GitHub/Actions/CLI/OIDC/Sigstore are added trust boundaries. Exact primary evidence:
+
+- [Pinned action](https://github.com/actions/attest/blob/1e69f48acb82d1966a394da916b4c1698aa569d6/action.yml)
+- [Verification policy, signed fields and local-bundle identity limits](https://cli.github.com/manual/gh_attestation_verify)
+- [GitHub-supported attestation permissions](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
+- [Hosted-runner environment](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)
+- [Billing](https://docs.github.com/en/actions/concepts/billing-and-usage)
+
+## Costs and residual limits
+
+Standard public Ubuntu/Windows runners only, 25/10/15-minute job timeouts, three seven-day
+artifacts, unchanged zero paid budgets. New candidate storage duplicates the final payload in
+a separately verifiable archive; measure actual bytes/durations from the live run. No LFS,
+registry storage, GPU runner, signing subscription or billing setting is enabled. Keep durable
+release assets/provenance outside expiring CI storage. Details: [procedure](../ATTESTATION_WORKFLOW.md).
+
+Attestations are not Authenticode, independent code audit, malware/privacy proof or guaranteed
+reproducibility. Existing reports retain accepted offline/third-party/F11 limitations. Full
+profile-transfer and real browser200% release scenarios remain separate checklist entries;
+do not silently mark them PASS or demand unchanged ASR/maintenance trials again.
+
+## Next steps
+
+Finish local gate → commit reviewed source → controlled public-main CI trial → inspect native
+and real attestation/verification output → preserve/reverify exact candidate outside CI expiry →
+prepare concrete release notes/checklist and remaining decisions. No public application Release,
+tag or Pages deployment until its agreed step. Policy public publication/date is independent of
+application release and must be recorded when source/docs actually become public.

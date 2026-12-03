@@ -10,3 +10,10 @@ retain source/provenance/checksums. Possible later MSIX/DEB assets are not curre
 LFS is not selected and has not been enabled. Actual public release assets have not been uploaded.
 
 See [release policy](../docs/RELEASE_POLICY.md) and [roadmap](../docs/99-roadmap-v2.md).
+
+Candidate 0.26.10 implements index generation after real provenance verification; see
+[maintainer procedure](../docs/ATTESTATION_WORKFLOW.md). Generated metadata stays in the CI
+candidate until reviewed. It is explicitly `unpublished-candidate`, with publication approval
+false. A future Release must preserve the exact nine attested files plus Sigstore bundle and
+publish `RELEASE_SHA256SUMS.txt`; the original attested `SHA256SUMS.txt` remains unchanged.
+An internal trial version does not choose the first public version or authorize its publication.
