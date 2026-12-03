@@ -1,30 +1,34 @@
-# Current — owner scope ONLY repair/uninstall; metadata kit v1 READY,2026-12-02
+# Current — Windows repair/uninstall PASS; EN v19 ready for owner review, 2026-12-03
 
-Owner removes current update/pre-public rollback trials. FIRST PUBLIC RELEASE is future
-rollback reference; do not revive0.26.8/legacy-version proposal or remove existing code guards.
-Application0.26.9/c0ea13f and installers unchanged; no new EXE/report now. Source kit2406bc9e392538507625de3057c31bd8117580dc.
-Checkpoint docs/checkpoints/2026-12-02-f11-repair-uninstall-kit.md + evidence/delivery receipt.
-Workspace deliveries/ewp-f11-repair-uninstall-v1/EwP-F11-repair-uninstall-v1.zip,
-36371B SHA256810170d6852b75ce1009b0dc32da6c795dfc6ecde094b0f7283fabe262365478.
-7 exact source/README/LICENSE/manifest members,CRC/Git/hash/extracted SelfTest PASS.17 selected
-read-only reference definitions; fixed System32 CiTool -lp/-json, no app/installer/policy mutation,
-network capture or key/media/model-content access. User performs actual maintenance manually.
-Four collector stages: Start ORDINARY same account; BeforeRepair/AfterRepair/AfterUninstall ADMIN
-same account, SID+private anchor+phase bound. Preserve models/key/work by uninstaller selection.
-AfterRepair proves fresh same-version runtime publication, updates current native path; final
-collector BEFORE any reinstall checks exact-owned rule/tag/control/app absence and metadata
-preservation. Private file paths/IDs/SID stay local; ONLY cumulative last ZIP + repair/removal
-reports and brief observations to incoming/f11-repair-uninstall-v1. Other-policy absence requires
-review, not automatic attribution. Empty protected directory/zero-byte lock allowed.
-Portable SelfTest + actual entry fixture4stages/3reloads/5snapshots incl failed-attempt preservation,
-UTC/Warsaw/privacy/atomic IO/AST PASS. Gate1348/20skips/2warnings, integration19/4deselected after
-approved socket retries. Actual Windows5.1/ACL/CiTool/maintenance PENDING. No repeat ASR/GUI/
-SetupOnly/outputs/offline/probe/update/rollback campaign; no automatic uninstall or model download.
-Owner0.26.9 visual steps1–4 PASS retained. ENv18/a9279a5 latest immutable formal snapshot; next
-consolidated EN/report work AFTER returned additional results per owner. All F01–F11/145 rows/
-old packages preserved. F11 OPEN, no risk/final EN/policy/default-on acceptance. Then EN approval,
-PL/privacy, attestations/release. No push/Actions/paid call. Reviewed methods/evidence private;
-disposable tooling removed, checked public PS/SDK archives retained. Older NEXT blocks historical.
+Application 0.26.9/c0ea13f and all installers unchanged. Owner SelfTest/GUI PASS; returned final
+875B metadata ZIP SHA256 bb9a8729b53ff0236c06b97bcec26beb9e53aa5eb411cc356de4ed303bbc66b1
+independently passes exact member/CRC/schema/4-stage/19-check/timestamp/counter review.
+AfterRepair proves fresh same-version runtime and retained exact owned filter identity/full
+configuration. AfterUninstall proves exact own rule absent in both stores, own policy absent,
+known control/root/current-native files absent; other baseline policy IDs remain. 106 model
+and 22 work files preserve recorded presence/size, zero missing/changed/refreshed. No content
+hash/key-store/custom external-work guarantee. Private session/raw trace not requested/received.
+Repair report 13524B/aaf8d3b3...: doctor ready/11 passes, pinned models preserved, four synthetic
+offline stages/automatic diagnostics complete. Uninstall report 1604B/0016cd52...: own filter
+removed before program files, final removal marker; unrelated shortcut preserved. Owner separately
+confirms program files gone before wizard close, last wizard file after close, outputs/work kept.
+Checkpoint docs/checkpoints/2026-12-03-f11-maintenance-review.md + content-free evidence JSON.
+EN v19 docs/security/archive/2026-12-03-security-privacy-review-EN-v19.md archived ALONE/local
+commit e8a9a3799239706f02b2ef4b9539e9ada757a454. SHA256
+fdb380875b9f90dc50c61f02cbe23cc291d3afb829bc19f84ca44faa0786a894, 163232B.
+F01–F11/all145 Appendix rows and 19 prior archive files unchanged; new/carried links/JSON/diff/
+pinned kit/source PASS. Evidence/docs only: no fresh app test suite/advisory scan/build/network.
+Normal UI/configuration/repair/uninstall scope COMPLETE; no new test/file/reinstall/model request.
+Current update/pre-public rollback trials OWNER-EXCLUDED; FIRST PUBLIC RELEASE future baseline.
+Keep code cleanup safeguards; excluded Windows branches/forced failures are not claimed qualified.
+F11 historical finding CONFIRMED, limited main-browser mitigation tested, residual acceptance OPEN.
+Main-only/computer scope, five measured children/Python/OS brokers outside; no direct WFP-denial/
+whole-egress proof. Experimental manual/default-OFF unchanged. Full offline app remains deferred.
+NEXT owner EN/residual review; ONLY after acceptance PL + updated EN/PL privacy policy, then their
+approval before attestations/release. ML-family risk stays agreed third-party boundary, no new gate.
+NO PUSH/Actions/paid calls/default-on/final policy acceptance. Prior reports/packages immutable.
+Reviewed method/receipts private; incoming protected, no credential/media contents published.
+Older NEXT and PENDING blocks below retain dated history; this block governs current work.
 
 # Current existing-log result — 2026-12-02
 
