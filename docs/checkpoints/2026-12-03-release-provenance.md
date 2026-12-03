@@ -298,3 +298,12 @@ full final tooling1417PASS/20SKIP/2known warnings. No live tag/API-write test or
 Primary refs: GitHub REST releases#create-a-release and #update-a-release (checked2026-12-03),
 GITHUB_TOKEN concepts (repo scope/lifetime/no recursive release-trigger promise). Earlier draft
 proposal of CI tag creation above is retained as history and is superseded by this final design.
+
+## Final repository publication-tool receipt
+
+Commitfd998bfb7f62fa053bd09ffff926895f982ee075 pushed main successfully (source/docs/tools only,
+[skip ci], no new app build). Read-only connected GitHub API confirms publication workflow
+439870175, path.github/workflows/release.yml, stateactive. Exact v0.27.0 matching refs=[], Releases=[]:
+no tag or Release exists. No manual dispatch has been sent. Worktree clean at implementation
+commit. Subsequent receipt-only commit records this observation; application source staysa441d46.
+No signing credentials, private raw evidence or large installer blobs entered Git.
