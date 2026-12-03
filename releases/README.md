@@ -1,23 +1,22 @@
-# Releases index — accepted storage design
+# Public releases and distribution index
 
-This directory exists for the planned versioned distribution index. There is no public product
-release or downloadable binary here yet. Do not commit the current ~142 MB EXE as an ordinary Git
-blob: it exceeds GitHub's100 MiB limit.
+Latest public version: **[0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0)**,
+published2026-12-03T19:15:11Z. [Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe).
+[Latest metadata](latest.json), [version index](0.27.0/release.json),
+[publication receipt](0.27.0/publication-receipt.json),
+[independent anonymous download/provenance checks](0.27.0/post-publication-verification.json).
 
-Owner-accepted structure: releases/<version>/ notes/metadata/SHA256 and links
-to actual GitHub Release assets. Keep at least2–3 downloadable versions; agree older archival and
-retain source/provenance/checksums. Possible later MSIX/DEB assets are not current deliverables.
-LFS is not selected and has not been enabled. Actual public release assets have not been uploaded.
+Actual EXE/Windows/Ubuntu assets live in GitHub Releases. This repository keeps versioned notes,
+hashes, links, approvals and receipts; no142MB Git blobs or LFS. Keep at least2–3 released versions
+available; agree older archival before removing assets and preserve source/checksums/provenance.
+MSIX/DEB are possible later formats, not shipped assets.
 
-See [release policy](../docs/RELEASE_POLICY.md) and [roadmap](../docs/99-roadmap-v2.md).
+For0.27.0, `release.json` is now published/approved/public-download-verified. The exact original
+unpublished build-stage metadata is retained as [candidate-index.json](0.27.0/candidate-index.json).
+It still describes the immutable CI archive; do not alter that archive or rerun the publisher for
+an already published version. `SHA256SUMS.txt`, `RELEASE_SHA256SUMS.txt`, final binaries and
+Sigstore bundle remain unchanged. Owner approval is recorded separately in [APPROVAL.md](0.27.0/APPROVAL.md).
 
-Candidate 0.26.10 implements index generation after real provenance verification; see
-[maintainer procedure](../docs/ATTESTATION_WORKFLOW.md). Generated metadata stays in the CI
-candidate until reviewed. It is explicitly `unpublished-candidate`, with publication approval
-false. A future Release must preserve the exact nine attested files plus Sigstore bundle and
-publish `RELEASE_SHA256SUMS.txt`; the original attested `SHA256SUMS.txt` remains unchanged.
-An internal trial version does not choose the first public version or authorize its publication.
-
-The concrete [0.27.0 review record](0.27.0/CHECKLIST.md) and [public EN/PL body](0.27.0/RELEASE_BODY.md)
-are prepared. The [owner-only publication workflow](../docs/PUBLISHING.md) requires an explicit
-manual action; no public tag/Release has been created by preparation.
+For each later version follow [release policy](../docs/RELEASE_POLICY.md) and
+[owner publication](../docs/PUBLISHING.md), then update latest metadata and the
+[GitHub Pages site](../docs/PAGES.md) only after real public download verification.

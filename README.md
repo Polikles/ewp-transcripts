@@ -6,15 +6,19 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-This source snapshot prepares version **0.27.0**. Published versions are listed in
-[GitHub Releases](https://github.com/Polikles/ewp-transcripts/releases); a CI candidate does not
-by itself mean a public application release. The last owner-tested application is0.26.9. Selected local
-transcription, GUI/recovery/filter controls and normal filter-enabled repair/uninstall passed
-Windows checks. The final security/privacy review and disclosed limitations were accepted;
-the approved EN/PL privacy policy was first publicly published and took effect on2026-12-03.
-Full disconnected operation, other hardware and all failure paths are not qualified.
-Actual provenance/native qualification is recorded in the
-[release checkpoint](docs/checkpoints/2026-12-03-release-provenance.md).
+**First public release: [0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), published2026-12-03.**
+[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe) ·
+[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0) ·
+[Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website preparation](docs/PAGES.md).
+The11 public assets and nine attested subjects were independently downloaded and checked after
+publication; [evidence](docs/checkpoints/2026-12-03-first-public-release.md).
+
+The installer is unsigned. Known profile-transfer defects can affect saved-work close/reimport
+and create duplicate entries; personalization imports correctly. These corrections are planned
+after the first release. Keep separate copies of valuable saved work. Native zoom works at an
+unmeasured percentage. Local ASR/recovery/filter/maintenance acceptance remains separately recorded;
+full disconnected operation, other hardware and all failure paths are not qualified. The approved
+EN/PL security review and privacy policy are public; policy effective2026-12-03.
 
 The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
 

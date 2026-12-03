@@ -1,8 +1,8 @@
-# EwP Transcripts 0.27.0 — first public release proposal
+# EwP Transcripts 0.27.0 — first public release
 
-**DRAFT. Not published.** Version0.27.0 is prepared under the pre-1.0 feature-release policy;
-publication requires the maintainer's explicit decision after the final candidate is checked.
-Exact source/run/file hashes belong in the generated index; this text is not an attestation.
+Published2026-12-03T19:15:11Z; owner-approved, unsigned. Eleven public assets and nine
+cryptographic subjects passed independent post-publication verification. See the version index
+and post-publication-verification.json; the original distributed bytes are unchanged.
 
 ## Included workflow
 

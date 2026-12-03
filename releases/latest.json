@@ -1,0 +1,10 @@
+{
+  "schema": "ewp-latest-public-release-v1",
+  "version": "0.27.0",
+  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0",
+  "published_at": "2026-12-03T19:15:11Z",
+  "public_downloads_verified": true,
+  "installer_url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe",
+  "installer_sha256": "13b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5",
+  "release_index": "0.27.0/release.json"
+}

@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Prepare the static EN/PL GitHub Pages site, built only from verified public release metadata,
+  with installer/manual/hardware/privacy links and known limitations. Owner Settings activation
+  and manual site deployment remain pending; no application rebuild.
+
 - Record maintainer approval for public0.27.0 and push/verify its exact attested source tag.
   Prepare the owner workflow instructions; actual Release assets await manual dispatch.
 
@@ -26,7 +30,7 @@ All notable changes to EWP-transcripts are documented here.
   publication, and refuses existing releases or mismatched data. No PAT or automatic dispatch.
   This workflow revision does not rebuild or relabel the already attested0.27.0 package.
 
-## 0.27.0 — 2026-12-03 (first public release candidate; not published)
+## 0.27.0 — 2026-12-03 (first public release)
 
 - Keep release-note drafts in the review index and exclude them from installed files; make
   packaged verification/publication wording valid for both candidates and published assets.

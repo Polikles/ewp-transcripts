@@ -1,0 +1,98 @@
+"""Keep the public website tied to verified releases, without app/private data uploads."""
+
+import importlib.util
+import json
+import shutil
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("ewp_build_pages", ROOT / "tools/build_pages.py")
+assert spec and spec.loader
+pages = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pages)
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+        self.tags = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append(tag)
+        self.urls.extend(value for key, value in attrs if key in {"href", "src"} and value)
+
+
+def test_built_pages_use_verified_release_and_only_local_browser_resources(tmp_path):
+    output = tmp_path / "website"
+    values = pages.build(output)
+    latest = json.loads((ROOT / "releases/latest.json").read_text())
+    for path in (output / "index.html", output / "pl/index.html"):
+        text = path.read_text()
+        parsed = Links()
+        parsed.feed(text)
+        assert "{{" not in text and latest["installer_url"] in parsed.urls
+        assert latest["installer_sha256"] in text
+        assert "script" not in parsed.tags and "iframe" not in parsed.tags
+        assert "default-src 'none'" in text
+        for url in parsed.urls:
+            if not urlsplit(url).scheme and not url.startswith("#"):
+                target = path.parent / url
+                assert target.exists(), url
+        assert parsed.urls.count(latest["installer_url"]) == 1
+    assert values["VERSION"] == latest["version"]
+    assert (output / "assets/logo.svg").read_bytes() == (
+        ROOT / "src/ewp_transcripts/web_assets/brand/logo.svg"
+    ).read_bytes()
+    assert {p.name for p in output.iterdir()} == {
+        "index.html",
+        "pl",
+        "assets",
+        ".nojekyll",
+        "release.json",
+    }
+
+
+@pytest.mark.parametrize("mutation", ["unpublished", "unverified", "foreign-installer"])
+def test_site_refuses_unpublished_or_unverified_or_foreign_download(tmp_path, mutation):
+    root = tmp_path / "source"
+    (root / "releases").mkdir(parents=True)
+    latest = json.loads((ROOT / "releases/latest.json").read_text())
+    version = latest["version"]
+    shutil.copytree(ROOT / "releases" / version, root / "releases" / version)
+    index_path = root / "releases" / version / "release.json"
+    index = json.loads(index_path.read_text())
+    if mutation == "unpublished":
+        index["status"] = "unpublished-candidate"
+    elif mutation == "unverified":
+        latest["public_downloads_verified"] = False
+    else:
+        latest["installer_url"] = "https://example.invalid/installer.exe"
+    index_path.write_text(json.dumps(index))
+    (root / "releases/latest.json").write_text(json.dumps(latest))
+    with pytest.raises(ValueError, match="verified release metadata"):
+        pages.build(tmp_path / "output", root)
+    assert not (tmp_path / "output").exists()
+
+
+def test_pages_workflow_is_manual_owner_main_with_bounded_upload_and_permissions():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
+    assert set(workflow.get("on", workflow.get(True))) == {"workflow_dispatch"}
+    job = workflow["jobs"]["pages"]
+    assert "github.actor == github.repository_owner" in job["if"]
+    assert "github.ref == 'refs/heads/main'" in job["if"]
+    assert job["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
+    assert job["timeout-minutes"] == 10
+    assert job["environment"]["name"] == "github-pages"
+    for step in job["steps"]:
+        if "uses" in step:
+            assert len(step["uses"].rsplit("@", 1)[1]) == 40
+        if step.get("name") == "Upload only the static website":
+            assert step["with"]["path"] == "${{ runner.temp }}/ewp-pages"
+        if step.get("name") == "Configure existing Pages site":
+            assert step["with"]["enablement"] is False

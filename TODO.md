@@ -1,20 +1,20 @@
-# Current — owner APPROVES0.27.0; exact-source tag verified; manual dispatch next, 2026-12-03
+# Current —0.27.0 PUBLIC/verified; Pages ready, owner activation next, 2026-12-03
 
-Owner explicitly approves public unsigned0.27.0 Release/tag with disclosed limits and profile
-saved-work fixes deferred after release. Approval is COMPLETE; do not ask for it again.
-Annotated tag v0.27.0 objectd8e6af493855804fa4633e16a6d4c93ad2f71845 was pushed by existing SSH
-and independently verified to peel to attested app sourcea441d46d94b8818de5ae603a239ed2a1748e83b3.
-Tagger date2026-12-03T18:50:07Z. Release assets are not published; agent did not dispatch Actions.
-Unchanged release-body SHA256fa2f6e11de8a4eef22d5ac344aa56003e1d6cf22500acb9ae73366c4af005992.
-Candidate artifact15743882063 remains unexpired until2026-12-10T15:40:03Z; existing verified
-bytes/build47139470806 used. No rebuild/PAT/signing key/budget change; immutable handoffs kept.
-NEXT OWNER ACTION: Publish reviewed release workflow → main → version0.27.0 →
-approve_publication=true → Run workflow; send run URL/result. No new approval question.
-After run inspect Release/receipt, verify anonymous downloads/bootstrap/hashes/provenance,
-update actual publication metadata, then required Pages. Profile/zoom fixes remain AFTER release.
-Checkpoint: docs/checkpoints/2026-12-03-release-tag.md + paired evidence JSON;
-version record: releases/0.27.0/APPROVAL.md. Owner instructions: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt.
-Staged release.json deliberately unchanged/unpublished; approval recorded separately.
+First public Release468223364 published2026-12-03T19:15:11Z by owner workflow47182537792 SUCCESS.
+Sourcea441d46/tagv0.27.0 and approved body unchanged;11 anonymous downloads match all reviewed
+hashes/sizes,9 public crypto subjects PASS. Windows/Ubuntu bootstrap URLs/content targets match
+actual downloads. Receipt/API/body/tag checked; no installer executed/rebuilt/replaced.
+Live releases/0.27.0/release.json is published; original candidate-index.json retained; latest.json
+selects verified public0.27.0. Reports/policy untouched; policy effective date remains2026-12-03.
+REL-01/02/03/04 COMPLETE for first release. Profile saved-work FAIL and zoom indicator remain
+AFTER release; no browser200%/full-offline/other-GPU claim. No new app test or approval needed.
+NEXT WEB-01: prepared static EN/PL site and pinned owner-only Pages workflow. has_pages=false;
+owner Settings→Pages→Source GitHub Actions, then Publish project website on main; return run URL.
+No PAT/admin widening/new hosting service. Static output only, no JS/analytics/external fonts,
+current Node24 first-party Actions,10min public Ubuntu/1day artifact. Visual browser QA unavailable.
+Checkpoint: docs/checkpoints/2026-12-03-first-public-release.md; public proof under releases/0.27.0/.
+Pages instructions: docs/PAGES.md; owner local file: ../PAGES-DLA-WLASCICIELA.txt.
+After site deployment verify EN/PL/assets/downloads, link live site in README and close WEB-01.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -545,7 +545,7 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] **REL-02 implementation:** Accepted Release-assets/index design and owner-only MANUAL
       publisher are ready. Eleven upload assets, draft readback/hash/crypto gates, no overwrite.
       Durable VM copy retained; CI staging expires2026-12-10. Actual public storage/downloads are
-      still pending REL-04, not silently counted as a publication success. Keep2–3 released versions.
+      completed under REL-04:11 public downloads/9 crypto subjects verified. Keep2–3 released versions.
 - [x] **REL-03 preparation:** Candidate0.27.0/source/package, EN/PL release text, documentation/
       hardware/license/notices review and per-version checklist prepared. Owner native zoom
       works at an unknown percentage; profile preferences PASS, saved-work FAIL explicitly
@@ -553,19 +553,21 @@ feature priority or an instruction to start every optional item in numeric order
 - [x] **REL-03 owner publication decision/tag:** Owner explicitly approves public unsigned0.27.0
       with the disclosed limits on2026-12-03. Exact-source annotated v0.27.0 pushed through SSH
       and independently verified. Approval record: releases/0.27.0/APPROVAL.md. No further chat
-      approval pending; actual publication awaits the owner's manual workflow execution (REL-04).
-- [ ] **REL-04:** Publish deliberately, then verify actual downloads, hashes, attestations and
-      Windows/Ubuntu bootstrap targets. This plan revision does not publish/deploy anything.
+      approval pending; owner workflow47182537792 and REL-04 verification are complete.
+- [x] **REL-04:** Public0.27.0 release468223364 at2026-12-03T19:15:11Z; owner run47182537792 SUCCESS.
+      All11 anonymous downloads/hashes and9 crypto subjects verified; actual Windows/Ubuntu
+      bootstrap URLs/targets match. Public receipt and independent content-free proof retained.
 - [ ] **WEB-01:** Required GitHub Pages project site linked from repo and linking latest installer,
       versioned Releases, verification, hardware and privacy information. Latest owner sequence:
-      immediately AFTER first release; prepare content earlier. Public-site requirement retained.
+      immediately AFTER first release. Static EN/PL site and manual workflow are READY; owner
+      Settings activation (has_pages=false) and first Pages dispatch pending. See docs/PAGES.md.
 
 Confirmed first-release gates: verified attestations AND owner approval of the general report and
 privacy policy, alongside normal per-version release checks. Quick update is AFTER first release.
 Framework mapping follows the general report and is not an additional first-release gate.
 SEC-01/PRIV-01 and REL-01 are complete; REL-02 implementation and REL-03 preparation are ready.
-Owner app-publication approval and exact-source tag are COMPLETE. Next: owner manual dispatch,
-then REL-04 anonymous downloads/metadata checks and WEB-01 Pages. Policy publication/effective2026-12-03
+Owner app-publication approval, exact-source tag, public Release and REL-04 verification are COMPLETE.
+Next: owner activates Pages and starts the prepared WEB-01 deployment. Policy publication/effective2026-12-03
 is already recorded independently of the app. Prior six owner answers stand.
 
 ## Every subsequent release

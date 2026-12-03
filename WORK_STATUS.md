@@ -1,20 +1,20 @@
-# Current — owner APPROVES0.27.0; exact-source tag verified; manual dispatch next, 2026-12-03
+# Current —0.27.0 PUBLIC/verified; Pages ready, owner activation next, 2026-12-03
 
-Owner explicitly approves public unsigned0.27.0 Release/tag with disclosed limits and profile
-saved-work fixes deferred after release. Approval is COMPLETE; do not ask for it again.
-Annotated tag v0.27.0 objectd8e6af493855804fa4633e16a6d4c93ad2f71845 was pushed by existing SSH
-and independently verified to peel to attested app sourcea441d46d94b8818de5ae603a239ed2a1748e83b3.
-Tagger date2026-12-03T18:50:07Z. Release assets are not published; agent did not dispatch Actions.
-Unchanged release-body SHA256fa2f6e11de8a4eef22d5ac344aa56003e1d6cf22500acb9ae73366c4af005992.
-Candidate artifact15743882063 remains unexpired until2026-12-10T15:40:03Z; existing verified
-bytes/build47139470806 used. No rebuild/PAT/signing key/budget change; immutable handoffs kept.
-NEXT OWNER ACTION: Publish reviewed release workflow → main → version0.27.0 →
-approve_publication=true → Run workflow; send run URL/result. No new approval question.
-After run inspect Release/receipt, verify anonymous downloads/bootstrap/hashes/provenance,
-update actual publication metadata, then required Pages. Profile/zoom fixes remain AFTER release.
-Checkpoint: docs/checkpoints/2026-12-03-release-tag.md + paired evidence JSON;
-version record: releases/0.27.0/APPROVAL.md. Owner instructions: ../RELEASE-0.27.0-DLA-WLASCICIELA.txt.
-Staged release.json deliberately unchanged/unpublished; approval recorded separately.
+First public Release468223364 published2026-12-03T19:15:11Z by owner workflow47182537792 SUCCESS.
+Sourcea441d46/tagv0.27.0 and approved body unchanged;11 anonymous downloads match all reviewed
+hashes/sizes,9 public crypto subjects PASS. Windows/Ubuntu bootstrap URLs/content targets match
+actual downloads. Receipt/API/body/tag checked; no installer executed/rebuilt/replaced.
+Live releases/0.27.0/release.json is published; original candidate-index.json retained; latest.json
+selects verified public0.27.0. Reports/policy untouched; policy effective date remains2026-12-03.
+REL-01/02/03/04 COMPLETE for first release. Profile saved-work FAIL and zoom indicator remain
+AFTER release; no browser200%/full-offline/other-GPU claim. No new app test or approval needed.
+NEXT WEB-01: prepared static EN/PL site and pinned owner-only Pages workflow. has_pages=false;
+owner Settings→Pages→Source GitHub Actions, then Publish project website on main; return run URL.
+No PAT/admin widening/new hosting service. Static output only, no JS/analytics/external fonts,
+current Node24 first-party Actions,10min public Ubuntu/1day artifact. Visual browser QA unavailable.
+Checkpoint: docs/checkpoints/2026-12-03-first-public-release.md; public proof under releases/0.27.0/.
+Pages instructions: docs/PAGES.md; owner local file: ../PAGES-DLA-WLASCICIELA.txt.
+After site deployment verify EN/PL/assets/downloads, link live site in README and close WEB-01.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

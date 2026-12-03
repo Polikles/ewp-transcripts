@@ -14,10 +14,11 @@ manual workflow provides the needed capability without putting a PAT or signing 
 
 ## Review and trigger
 
-Current0.27.0: owner approval is COMPLETE and exact-source v0.27.0 is pushed/verified.
-See the [approval record](../releases/0.27.0/APPROVAL.md). For this version proceed to step3;
-steps1–2 are recorded, not a request for the owner to approve again. Actual Release execution
-is still pending the owner's manual dispatch below.
+Current0.27.0 is **published and independently verified**; owner run47182537792 succeeded.
+See [publication/verification](../releases/0.27.0/post-publication-verification.json). The live
+index now has status=published, so the candidate publisher refuses it. Do not dispatch it again
+for that version; preserve the immutable assets/tag. The instructions below apply to the next
+fresh reviewed candidate. Website deployment is separate: [Pages](PAGES.md).
 
 1. Review `releases/<version>/CHECKLIST.md`, the exact candidate/source/verification results,
    unsigned status and known limits. `RELEASE_BODY.md` is the proposed public EN/PL description.

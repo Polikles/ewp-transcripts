@@ -1,14 +1,14 @@
 # 0.27.0 candidate qualification and publication record
 
-**OWNER APPROVED — source tag verified; Release publication awaits manual dispatch.** Version0.27.0 follows
+**PUBLISHED AND VERIFIED —2026-12-03T19:15:11Z.** Version0.27.0 follows
 the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or attestations.
 
 | Obligation | Evidence / state |
 | --- | --- |
 | General security/privacy review | DONE: owner-corrected final EN/PL v20 accepted2026-12-03; F01–F11, dependency findings, third-party/offline/filter limits retained. Reports unchanged in this task. |
 | Privacy policy | DONE: approved EN/PL v2; first public publication/effective2026-12-03 at public source0410674; administrative headers recorded in fc70c49. |
-| Unique version/source | DONE: sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, run47139470806; annotated v0.27.0 remotely verified at that source. Release assets pending. |
-| Changelog and release notes | EN/PL draft notes here; changelog dated candidate section. Final public date/status must match actual publication. |
+| Unique version/source | DONE: sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, run47139470806; annotated v0.27.0 remotely verified at that source. Release468223364 and eleven assets public/verified. |
+| Changelog and release notes | EN/PL draft notes here; changelog dated candidate section. Actual publication2026-12-03 recorded; approved public body unchanged. |
 | Component/advisory compatibility review | Scoped dated record in active provenance checkpoint; existing reviewed inventory/pins retained. CLI policy bugs fixed in minimum2.102.0 enforced. No fresh broad ML/GPU campaign claimed. |
 | Quality/static/integration | DONE: artifact source1382PASS/20skip/2known warnings; current publication tooling1417PASS/20skip/2known warnings; integration19PASS/4deselected. |
 | Native final-package checks | DONE: actual final wizard,18 filesystem cases, six-phase desktop lifecycle and AMD-library import PASS. Model-free tests; no GPU inference or new owner UI acceptance inferred. |
@@ -20,9 +20,9 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | Real provenance | DONE: attestation75860502, nine CI crypto checks, nine independent VM checks, nine readonly publisher checks. Actual sourcea441d46; no reliance on a saved PASS JSON alone. |
 | Durable retention/index | DONE: exact final archive/EXE/provenance/receipts preserved on VM, reviewed metadata here. CI staging expires2026-12-10. Keep2–3 released versions; no large Git blobs/LFS. |
 | Unsigned disclosure | DONE in EN/PL notes, README and package instructions; signing deferred. Attestations are not Authenticode or a safety verdict. |
-| Owner publication decision | COMPLETE2026-12-03: explicit owner approval of this unsigned candidate and disclosed limits; [approval](APPROVAL.md). Exact-source tag pushed/verified. NEXT owner manually dispatches publication on main/version0.27.0/approve_publication=true; no further approval in chat. |
-| Post-publication downloads | PENDING actual immutable Release/tag/assets, independent downloaded hashes/provenance, Windows/Ubuntu bootstrap URLs. |
-| Pages | Required immediately after first release, separate planned deployment. |
+| Owner publication decision | COMPLETE2026-12-03: explicit owner approval of this unsigned candidate and disclosed limits; [approval](APPROVAL.md). Exact-source tag pushed/verified. Owner dispatch47182537792 succeeded; actual publication and receipt verified. |
+| Post-publication downloads | DONE: all11 assets actually downloaded anonymously; reviewed lengths/hashes and nine crypto subjects PASS. Published tag/body/receipt/manifests/Windows+Ubuntu bootstrap targets checked. |
+| Pages | EN/PL site and manual workflow prepared; has_pages=false, owner Settings activation and first site deployment pending. [Instructions](../../docs/PAGES.md). |
 
 Primary current checkpoint: [release provenance](../../docs/checkpoints/2026-12-03-release-provenance.md).
 Reusable policy/checklist: [policy](../../docs/RELEASE_POLICY.md) / [template](../../docs/RELEASE_CHECKLIST.md).
@@ -38,3 +38,5 @@ Windows feedback and post-release corrections: [saved-work conflicts](../../docs
 Final readonly preflight and approval scope: [owner decision](../../docs/checkpoints/2026-12-03-publication-decision.md).
 
 Approved source tag and remaining owner action: [tag handoff](../../docs/checkpoints/2026-12-03-release-tag.md).
+
+Actual public publication: [receipt](publication-receipt.json), [public verification](post-publication-verification.json), [checkpoint](../../docs/checkpoints/2026-12-03-first-public-release.md).

@@ -28,3 +28,10 @@ by the publisher and must still match the downloaded candidate. This separate da
 captures the owner's actual decision. Do not edit the staged index before dispatch or interpret
 its unchanged staging sentinel as an outstanding owner decision. Actual publication metadata and
 public download verification will be recorded after the workflow succeeds.
+
+## Execution completed
+
+Owner dispatch47182537792 published Release468223364 at2026-12-03T19:15:11Z.
+All11 public downloads and nine attestations were independently verified. The historical
+staging-state explanation above applies to candidate-index.json; release.json now records
+actual publication. [Receipt](publication-receipt.json) / [public verification](post-publication-verification.json).

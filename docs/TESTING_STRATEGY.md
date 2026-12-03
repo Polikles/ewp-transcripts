@@ -33,8 +33,9 @@ The testing system must validate four distinct concerns:
    benchmark program is not in the current owner plan.
 
 Local quality checks and the documented standard public GitHub Actions Windows packaging/lifecycle checks have distinct roles; see GITHUB_ACTIONS.md. Final-artifact attestations and verification are implemented and qualified for0.27.0. The
-separate owner-only manual publisher is implemented/read-only checked; live publication and
-anonymous post-publication download checks await owner approval/dispatch.
+separate owner-only publisher completed the first public0.27.0 release; actual anonymous
+post-publication download checks passed. Static Pages source is prepared; owner activation
+and site deployment remain pending.
 
 ## 2. Test environments
 

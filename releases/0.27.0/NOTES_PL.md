@@ -1,8 +1,8 @@
-# EwP Transcripts 0.27.0 — propozycja pierwszego publicznego wydania
+# EwP Transcripts 0.27.0 — pierwsze publiczne wydanie
 
-**SZKIC. Nie opublikowano.** Wersję0.27.0 przygotowano zgodnie z polityką wersjonowania przed1.0.
-Publikacja wymaga osobnej decyzji właściciela po sprawdzeniu końcowej paczki. Dokładne źródła,
-przebieg CI i sumy plików zapisuje wygenerowany indeks; ten opis nie zastępuje attestacji.
+Opublikowano2026-12-03T19:15:11Z za zgodą właściciela, bez podpisu Windows. Jedenaście
+publicznych plików i dziewięć podmiotów attestacji przeszło niezależne sprawdzenie po publikacji.
+Indeks i post-publication-verification.json zawierają dowody; pliki programu są niezmienione.
 
 ## Co zawiera program
 

@@ -4,8 +4,8 @@ Review status, 2026-12-03: the report and residual limits are owner-accepted. Fi
 reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also approved. The report/
 policy approval prerequisite is COMPLETE. Reports/policy are public; policy effective2026-12-03.
 Final0.27.0 attestations and publisher checks are verified; explicit app-publication approval
-and the exact-source tag are COMPLETE. Owner manual dispatch and post-publication download
-checks remain. See the [tag handoff](checkpoints/2026-12-03-release-tag.md).
+and the exact-source tag are COMPLETE. Owner manual dispatch and independent public download checks are COMPLETE for0.27.0.
+See [actual publication](checkpoints/2026-12-03-first-public-release.md); Pages activation is next.
 Current implementation and actual trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 

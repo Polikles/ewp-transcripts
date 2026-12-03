@@ -53,3 +53,9 @@ public asset downloads, hashes, attestations and Windows/Ubuntu bootstrap URLs, 
 and update repository publication metadata/date. Then implement the required GitHub Pages site.
 Known profile fixes, zoom indicator/reset and other backlog remain post-release. No new owner
 Windows installation/ASR/privacy/maintenance campaign is requested by this handoff.
+
+## Owner action completed
+
+Owner publication run47182537792 succeeded. The [first public release checkpoint](2026-12-03-first-public-release.md)
+records actual publication, independent anonymous/cryptographic checks and the next required
+owner action: initial GitHub Pages Settings activation and deployment. No release reapproval.

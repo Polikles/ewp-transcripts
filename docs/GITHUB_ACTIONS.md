@@ -1,11 +1,10 @@
 # GitHub Actions: builds, Windows checks and costs
 
-Current implementation, 2026-12-03: internal candidate 0.26.10 adds a third attestation job.
-The approved EN/PL report v20 and policy v2 satisfy the review prerequisites. Actual trial
-results, source and remaining gates are recorded in the [checkpoint](checkpoints/2026-12-03-release-provenance.md).
-[Provenance procedure](ATTESTATION_WORKFLOW.md) describes the exact subjects, verification
-and manual publication boundary. Public source visibility is separate from an application Release.
-The repository was verified public via GitHub API; owner paid budgets remain zero.
+Current implementation2026-12-03:0.27.0 completed build/native/attestation checks and owner
+publication run47182537792. Eleven actual public downloads and nine attestations were independently
+verified. [Publication evidence](checkpoints/2026-12-03-first-public-release.md).
+The static [Pages workflow](PAGES.md) is prepared, with initial owner Settings activation/deployment
+pending. Repository public; owner budgets remain zero. No app rebuild follows a site/docs update.
 
 ## Why the project uses Actions
 
@@ -159,4 +158,14 @@ Only that guarded job gets `contents: write` plus `actions: read`; no OIDC/PAT/s
 It requires the owner-approved source tag, reuses the already attested source/run, creates a draft and verifies actual uploaded/downloaded
 bytes before making it public. Existing drafts/releases are never overwritten automatically.
 Standard public Ubuntu only,20-minute timeout,7-day small receipt artifact; no paid budgets change.
-Live publication awaits the owner's dispatch. [Procedure, costs and boundaries](PUBLISHING.md).
+Actual first publication run47182537792 succeeded; independent public downloads/provenance checks passed. [Procedure, costs and boundaries](PUBLISHING.md).
+
+## Project website workflow
+
+Publish project website is manual/owner/main/public-repo only. A single standard Ubuntu job,
+ten-minute timeout, one-day small static artifact; contents-read/pages-write/id-token-write only
+in that job. No scheduled/push deploy, models, npm dependencies or app rebuild. It renders from
+verified public metadata and uploads only the explicit static output. Original assets keep bytes/
+credits. Enable Pages in owner Settings first: GitHub's configure action cannot auto-enable it
+with GITHUB_TOKEN. No PAT/admin token is introduced. Component choices and Node24/action pins:
+[first release checkpoint](checkpoints/2026-12-03-first-public-release.md).
