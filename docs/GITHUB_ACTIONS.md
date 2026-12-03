@@ -162,10 +162,13 @@ Actual first publication run47182537792 succeeded; independent public downloads/
 
 ## Project website workflow
 
-Publish project website is manual/owner/main/public-repo only. A single standard Ubuntu job,
-ten-minute timeout, one-day small static artifact; contents-read/pages-write/id-token-write only
-in that job. No scheduled/push deploy, models, npm dependencies or app rebuild. It renders from
+Publish project website is manual/owner/main/public-repo only. Two standard Ubuntu jobs replace the original single-job layout after an observed
+artifact-index visibility race. Timeouts: build5min/deploy10min; one-day small static artifact.
+Build has contents-read/pages-read; deploy alone has pages-write/id-token-write. It needs the
+successful build and uses its run/attempt-specific artifact name; deploy retries do not upload. No scheduled/push deploy, models, npm dependencies or app rebuild. It renders from
 verified public metadata and uploads only the explicit static output. Original assets keep bytes/
 credits. Enable Pages in owner Settings first: GitHub's configure action cannot auto-enable it
 with GITHUB_TOKEN. No PAT/admin token is introduced. Component choices and Node24/action pins:
 [first release checkpoint](checkpoints/2026-12-03-first-public-release.md).
+
+Actual first Pages run/correction: [artifact visibility](checkpoints/2026-12-03-pages-artifact-visibility.md).

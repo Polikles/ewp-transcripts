@@ -83,16 +83,36 @@ def test_site_refuses_unpublished_or_unverified_or_foreign_download(tmp_path, mu
 def test_pages_workflow_is_manual_owner_main_with_bounded_upload_and_permissions():
     workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
     assert set(workflow.get("on", workflow.get(True))) == {"workflow_dispatch"}
-    job = workflow["jobs"]["pages"]
-    assert "github.actor == github.repository_owner" in job["if"]
-    assert "github.ref == 'refs/heads/main'" in job["if"]
-    assert job["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
-    assert job["timeout-minutes"] == 10
-    assert job["environment"]["name"] == "github-pages"
-    for step in job["steps"]:
-        if "uses" in step:
-            assert len(step["uses"].rsplit("@", 1)[1]) == 40
+    build, deploy = workflow["jobs"]["build"], workflow["jobs"]["deploy"]
+    for job in (build, deploy):
+        assert "github.actor == github.repository_owner" in job["if"]
+        assert "github.triggering_actor == github.repository_owner" in job["if"]
+        assert "github.ref == 'refs/heads/main'" in job["if"]
+        for step in job["steps"]:
+            if "uses" in step:
+                assert len(step["uses"].rsplit("@", 1)[1]) == 40
+    assert build["permissions"] == {"contents": "read", "pages": "read"}
+    assert deploy["permissions"] == {"pages": "write", "id-token": "write"}
+    assert build["timeout-minutes"] == 5 and deploy["timeout-minutes"] == 10
+    assert deploy["environment"]["name"] == "github-pages"
+    assert deploy["needs"] == "build"
+    for step in build["steps"]:
         if step.get("name") == "Upload only the static website":
             assert step["with"]["path"] == "${{ runner.temp }}/ewp-pages"
         if step.get("name") == "Configure existing Pages site":
             assert step["with"]["enablement"] is False
+
+
+def test_pages_passes_attempt_specific_artifact_from_completed_build_to_deploy():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
+    build, deploy = workflow["jobs"]["build"], workflow["jobs"]["deploy"]
+    package = next(step for step in build["steps"] if step.get("id") == "package")
+    upload = next(
+        step for step in build["steps"] if step.get("name") == "Upload only the static website"
+    )
+    deployment = next(step for step in deploy["steps"] if step.get("id") == "deployment")
+    assert "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" in package["run"]
+    assert build["outputs"]["artifact_name"] == "${{ steps.package.outputs.name }}"
+    assert upload["with"]["name"] == "${{ steps.package.outputs.name }}"
+    assert deployment["with"]["artifact_name"] == "${{ needs.build.outputs.artifact_name }}"
+    assert all("upload" not in step.get("uses", "") for step in deploy["steps"])

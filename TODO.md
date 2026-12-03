@@ -1,20 +1,18 @@
-# Current —0.27.0 PUBLIC/verified; Pages ready, owner activation next, 2026-12-03
+# Current — Pages enabled; first deploy metadata race; corrected jobs need NEW run, 2026-12-03
 
-First public Release468223364 published2026-12-03T19:15:11Z by owner workflow47182537792 SUCCESS.
-Sourcea441d46/tagv0.27.0 and approved body unchanged;11 anonymous downloads match all reviewed
-hashes/sizes,9 public crypto subjects PASS. Windows/Ubuntu bootstrap URLs/content targets match
-actual downloads. Receipt/API/body/tag checked; no installer executed/rebuilt/replaced.
-Live releases/0.27.0/release.json is published; original candidate-index.json retained; latest.json
-selects verified public0.27.0. Reports/policy untouched; policy effective date remains2026-12-03.
-REL-01/02/03/04 COMPLETE for first release. Profile saved-work FAIL and zoom indicator remain
-AFTER release; no browser200%/full-offline/other-GPU claim. No new app test or approval needed.
-NEXT WEB-01: prepared static EN/PL site and pinned owner-only Pages workflow. has_pages=false;
-owner Settings→Pages→Source GitHub Actions, then Publish project website on main; return run URL.
-No PAT/admin widening/new hosting service. Static output only, no JS/analytics/external fonts,
-current Node24 first-party Actions,10min public Ubuntu/1day artifact. Visual browser QA unavailable.
-Checkpoint: docs/checkpoints/2026-12-03-first-public-release.md; public proof under releases/0.27.0/.
-Pages instructions: docs/PAGES.md; owner local file: ../PAGES-DLA-WLASCICIELA.txt.
-After site deployment verify EN/PL/assets/downloads, link live site in README and close WEB-01.
+App0.27.0 PUBLIC/verified unchanged (owner run47182537792;11 downloads/9 crypto subjects PASS).
+Owner enabled Pages. Run47187803543 on457af36: configure/build/upload PASS; deploy lookup
+returned0 about0.45s after artifact15765786585 finalized. REST sees artifact unexpired;
+this matches upstream deploy-pages#451 same-job results-service visibility race, an inference.
+Corrected workflow has separate build→deploy(needs build), run/attempt-specific name passed
+through build output, and no upload in deploy. Build contents-read/pages-read; deploy Pages/OIDC
+write only, same SHA pins/owner/main/public guards. Timeouts5+10min, no fixed sleep/new dependency.
+NEXT OWNER: NEW Publish project website Run workflow on main; do not rerun old47187803543,
+which uses old code and can duplicate artifacts. Pages settings already correct. No app test,
+release republish/reapproval, PAT or extra admin rights. Live correction qualification PENDING.
+Checkpoint: docs/checkpoints/2026-12-03-pages-artifact-visibility.md + paired evidence JSON.
+Guide: docs/PAGES.md; owner instruction: ../PAGES-DLA-WLASCICIELA.txt.
+After new run verify hosted EN/PL/assets/downloads and close WEB-01. Profile/zoom remain backlog.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -560,14 +558,15 @@ feature priority or an instruction to start every optional item in numeric order
 - [ ] **WEB-01:** Required GitHub Pages project site linked from repo and linking latest installer,
       versioned Releases, verification, hardware and privacy information. Latest owner sequence:
       immediately AFTER first release. Static EN/PL site and manual workflow are READY; owner
-      Settings activation (has_pages=false) and first Pages dispatch pending. See docs/PAGES.md.
+      Settings activation COMPLETE; first deploy hit artifact visibility race. Corrected two-job
+      workflow awaits a NEW main dispatch. See docs/PAGES.md.
 
 Confirmed first-release gates: verified attestations AND owner approval of the general report and
 privacy policy, alongside normal per-version release checks. Quick update is AFTER first release.
 Framework mapping follows the general report and is not an additional first-release gate.
 SEC-01/PRIV-01 and REL-01 are complete; REL-02 implementation and REL-03 preparation are ready.
 Owner app-publication approval, exact-source tag, public Release and REL-04 verification are COMPLETE.
-Next: owner activates Pages and starts the prepared WEB-01 deployment. Policy publication/effective2026-12-03
+Next: owner starts a NEW corrected WEB-01 workflow on main; Pages activation is complete. Policy publication/effective2026-12-03
 is already recorded independently of the app. Prior six owner answers stand.
 
 ## Every subsequent release

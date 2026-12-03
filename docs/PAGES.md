@@ -1,10 +1,19 @@
 # Project GitHub Pages site
 
-Application0.27.0 is public and independently verified. WEB-01 is the next stage; the prepared
-static website has **not yet been deployed**. Repository metadata reports has_pages=false.
+Application0.27.0 is public and independently verified. Pages **is enabled**. The first
+site run failed at artifact lookup after successful upload; the corrected two-job workflow
+is ready. The site has not been qualified as deployed. [Failure/correction](checkpoints/2026-12-03-pages-artifact-visibility.md).
 Expected address after deployment: https://polikles.github.io/ewp-transcripts/ and `/pl/`.
 
-## First activation — owner account Polikles
+## Current owner action
+
+Start a **new** [Publish project website](https://github.com/Polikles/ewp-transcripts/actions/workflows/pages.yml)
+run on **main**, then send its URL. Keep the existing Pages settings. Do not use Re-run jobs on
+run47187803543: that uses the old single-job workflow and may duplicate uploaded artifacts.
+After a corrected run, a failed deployment can be inspected/retried separately from successful
+build/upload. Unique names per attempt also protect full reruns from same-name ambiguity.
+
+## First activation — already completed for this repository
 
 1. Open [Settings → Pages](https://github.com/Polikles/ewp-transcripts/settings/pages).
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**. Save if offered.
@@ -27,8 +36,9 @@ installer metadata. There are no JS packages or build-time downloads. Original b
 and their license are copied byte for byte from the application; credits are retained.
 
 Only rendered static output is uploaded. The owner-only manual workflow uses full-SHA-pinned
-Actions, standard Ubuntu, ten-minute timeout, one-day artifact retention and job-scoped
-contents-read/pages-write/id-token-write. It has no scheduled/push trigger. No app installer,
+Actions and two standard Ubuntu jobs: build5min, deploy10min, one-day artifact retention.
+Build has contents-read/pages-read; deploy alone gets pages-write/id-token-write. Deployment
+requires successful build and consumes its exact run-and-attempt-specific artifact name. It has no scheduled/push trigger. No app installer,
 private evidence, work state, model, token or repository directory is included in the site upload.
 No browser scripts/analytics/cookies/external font requests are added by the project; GitHub
 hosting itself handles ordinary website requests. Application policy links are labeled as such.

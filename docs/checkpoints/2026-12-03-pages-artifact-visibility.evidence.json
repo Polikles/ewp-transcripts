@@ -1,0 +1,57 @@
+{
+  "schema": "ewp-pages-visibility-failure-v1",
+  "date": "2026-12-03",
+  "run_id": 47187803543,
+  "source_commit": "457af3698a7b7bbe0e4818b8c6192b8e5939d96c",
+  "job_id": 144544567261,
+  "observed": {
+    "configure": "success",
+    "build": "success",
+    "upload": "success",
+    "deploy": "failure",
+    "artifact_id": 15765786585,
+    "artifact_name": "github-pages",
+    "artifact_digest": "sha256:6a3e7f4cea67750468a6193063e8c549d254c78ead70259306a30d1214489828",
+    "artifact_rest_present": true,
+    "artifact_rest_expired": false,
+    "upload_finalized_at": "2026-12-03T19:41:52.3479189Z",
+    "metadata_lookup_at": "2026-12-03T19:41:52.8001639Z",
+    "lookup_result": "Found 0 artifact(s)",
+    "error": "No artifacts named \"github-pages\" were found for this workflow run."
+  },
+  "interpretation": "Consistent with upstream actions/deploy-pages#451 artifact-index visibility race in same-job upload/deploy; REST visibility does not prove availability in the Twirp listing used by the deploy action.",
+  "upstream_issue": "https://github.com/actions/deploy-pages/issues/451",
+  "repository_pages_enabled": true,
+  "mitigation": {
+    "separate_build_deploy_jobs": true,
+    "deploy_needs_build": true,
+    "artifact_name_per_run_and_attempt": true,
+    "deploy_only_retry_does_not_reupload": true,
+    "build_permissions": [
+      "contents:read",
+      "pages:read"
+    ],
+    "deploy_permissions": [
+      "pages:write",
+      "id-token:write"
+    ],
+    "timeouts_minutes": {
+      "build": 5,
+      "deploy": 10
+    },
+    "action_pins_changed": false,
+    "fixed_sleep_added": false,
+    "live_retest": "PENDING_NEW_OWNER_DISPATCH"
+  },
+  "app_release_changed": false,
+  "local_checks": {
+    "pages_tests": 6,
+    "full_gate_passed": 1423,
+    "skipped": 20,
+    "warnings": 2,
+    "ruff": "PASS",
+    "format": "PASS",
+    "mypy": "PASS",
+    "restricted_attempt": "Two synthetic socket tests hit sandbox PermissionError; same full gate passed with socket permission."
+  }
+}

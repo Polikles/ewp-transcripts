@@ -22,7 +22,7 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | Unsigned disclosure | DONE in EN/PL notes, README and package instructions; signing deferred. Attestations are not Authenticode or a safety verdict. |
 | Owner publication decision | COMPLETE2026-12-03: explicit owner approval of this unsigned candidate and disclosed limits; [approval](APPROVAL.md). Exact-source tag pushed/verified. Owner dispatch47182537792 succeeded; actual publication and receipt verified. |
 | Post-publication downloads | DONE: all11 assets actually downloaded anonymously; reviewed lengths/hashes and nine crypto subjects PASS. Published tag/body/receipt/manifests/Windows+Ubuntu bootstrap targets checked. |
-| Pages | EN/PL site and manual workflow prepared; has_pages=false, owner Settings activation and first site deployment pending. [Instructions](../../docs/PAGES.md). |
+| Pages | Pages enabled; first site run failed artifact lookup. Corrected two-job workflow awaits new main dispatch. [Instructions](../../docs/PAGES.md). |
 
 Primary current checkpoint: [release provenance](../../docs/checkpoints/2026-12-03-release-provenance.md).
 Reusable policy/checklist: [policy](../../docs/RELEASE_POLICY.md) / [template](../../docs/RELEASE_CHECKLIST.md).

@@ -92,3 +92,10 @@ not a request to approve unfinished work. Expected URL after deployment:
 https://polikles.github.io/ewp-transcripts/ (Polish /pl/).
 Return the Pages run URL; then verify the actual hosted EN/PL routes/resources/download links,
 update README to the live site and close WEB-01. No release reapproval or new app test is needed.
+
+## Pages follow-up
+
+Owner activation completed (has_pages=true). First Pages run47187803543 built/uploaded the site
+but failed artifact lookup before deployment. The [visibility correction](2026-12-03-pages-artifact-visibility.md)
+separates jobs and disambiguates per-attempt artifacts; it awaits a new owner run on main.
+This leaves all successful public application distribution checks unchanged.
