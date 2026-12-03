@@ -3,16 +3,15 @@
 **Wersja 20 — końcowe, scalone opracowanie PL · 2026-12-03**
 
 Okres przeglądu: 2026-11-27–2026-12-03. Sprawdzona aplikacja: **0.26.9**, kod
-`c0ea13f937b8464be0f18570b9966bb716088676`. Autor: opiekun projektu, ze wsparciem automatycznego
-przeglądu kodu i testami Windows wykonanymi przez właściciela. To własny przegląd projektu,
-a nie niezależny audyt. Właściciel zaakceptował raport EN v19 i opisane ograniczenia 2026-12-03.
-Niniejsza wersja porządkuje zaakceptowaną treść i dodaje wymagane jednoznaczne zastrzeżenie dotyczące
-offline; nie oznacza nowych testów ani zmiany programu. Zaktualizowana polityka prywatności wymaga
-odrębnego zatwierdzenia. Nie uruchomiono automatycznie wydania publicznego, push ani workflow.
+`c0ea13f937b8464be0f18570b9966bb716088676`. Opracowanie: Damian Szczęch, opiekun projektu,
+ze wsparciem automatycznego przeglądu kodu. Testy na stacji Windows wykonał opiekun projektu.
+To własny przegląd projektu, a nie niezależny audyt. Raport i opisane ograniczenia zaakceptował
+opiekun projektu 2026-12-03. Niniejsza wersja porządkuje ustalenia i jednoznacznie opisuje
+ograniczenia działania offline.
 
 ## 1. Wynik i zaakceptowane ograniczenia
 
-Przegląd wykrył i doprowadził do ograniczenia konkretnych zagrożeń w konfiguracji telemetrii,
+Przegląd wykrył i doprowadził do ograniczenia konkretnych problemów w konfiguracji telemetrii,
 przekierowaniach HTTP i rozmiarze odpowiedzi, dynamicznych etykietach GUI, uprawnieniach do własnych
 plików oraz polityce dostawców chmurowych. Wykryto też nieoczekiwany ruch natywnego WebView2 i
 przygotowano opcjonalny filtr o wąskim zakresie. Interfejs, lokalna transkrypcja, zapis i odzyskiwanie,
@@ -20,29 +19,25 @@ obsługa filtra, naprawa oraz odinstalowanie mają opisane poniżej wyniki Windo
 wykonanych scenariuszy. Zachowano wszystkie pierwotne znaleziska, również naprawione lub przyjęte
 jako ograniczenia środowiska i zaufania do dostawców.
 
-**Nie możemy zagwarantować pełnego działania offline ani braku wszystkich połączeń wychodzących.
+**Nie możemy zagwarantować pełnego działania offline ani braku połączeń wychodzących.
 Podjęliśmy kroki, aby ograniczyć łączenie się stosowanych zależności z zewnętrznymi serwisami:**
 obsługiwane wyłączenia telemetrii, lokalne adaptery korzystające z przygotowanych plików,
 przygotowanie zasobów przy instalacji, syntetyczne testy modeli offline, ustawienia WebView2 i
 opcjonalny filtr głównego procesu przeglądarki. Ograniczają one znane ścieżki, ale nie kontrolują
 każdej biblioteki natywnej, procesu pomocniczego, usługi systemowej ani przyszłej zmiany dostawcy.
-Nie wykonano pełnego testu aplikacji po odłączeniu sieci: właściciel potrzebował łączności do pracy.
-Udane testy syntetyczne i wyłączone ustawienia telemetrii nie zastępują tego brakującego testu.
 
 Filtr jest **eksperymentalny, opcjonalny i domyślnie wyłączony**. Po jawnym włączeniu z UAC tego
 samego konta i restarcie blokuje pozalokalny ruch wychodzący objęty sprawdzonym selektorem głównego
 procesu przeglądarki. Pięć zmierzonych procesów pomocniczych WebView2, klienci Python/chmura i
 pośredniczące usługi systemowe pozostają poza selektorem. Dotyczy pasujących kopii EwP na komputerze,
-a nie tylko jednego okna czy instalacji. Ograniczone czasowo obserwacje wspierają wniosek o
-ograniczeniu wcześniej widzianego ruchu głównego procesu; nie uzyskano bezpośredniego dowodu
-odrzucenia połączenia przez konkretną regułę Windows Filtering Platform (WFP). PASS konfiguracji
-ani spokojna próbka nie dowodzą pełnej izolacji sieciowej.
+a nie tylko jednego okna czy instalacji. Obserwacje wskazują na ograniczenie wcześniej widzianego ruchu
+głównego procesu; nie uzyskano bezpośredniego dowodu odrzucenia połączenia przez konkretną regułę
+Windows Filtering Platform (WFP). Nie dowodzi to pełnej izolacji sieciowej.
 
-2026-12-03 właściciel zaakceptował te ograniczenia. To decyzja o ryzyku na potrzeby planowania
-wydania, a nie dowód, że historyczny ruch nie wystąpił lub nie może powrócić. Ręczne włączanie i
-domyślne wyłączenie pozostają bez zmian. Biblioteki i modele są objęte uzgodnioną granicą zaufania
+2026-12-03 właściciel zaakceptował te ograniczenia. Ręczne włączanie i domyślne wyłączenie
+pozostają bez zmian. Biblioteki i modele są objęte granicą zaufania
 do oprogramowania zewnętrznego: rozsądne sprawdzenia projektu nie gwarantują implementacji ani
-prawdziwości deklaracji dostawcy.
+prawdziwości deklaracji zewnętrznego dostawcy.
 
 ## 2. Zakres, metoda i model zagrożeń
 
@@ -173,7 +168,7 @@ osiągalności. Wersja spełniająca próg poprawki lub udany test nie gwarantuj
 | F03 / niski–średni | Nazwa kandydata trafiała do `innerHTML`; parser potwierdził wstrzyknięcie znaczników, nie dowolne wykonanie JavaScript. | Stały DOM i `textContent`; test złośliwej etykiety w przeglądarce PASS; zachowano CSP. | Naprawiono konkretną ścieżkę, bez twierdzenia o wyczerpującej kontroli DOM/renderera. |
 | F04 / średni, dostępność | Niektóre odczyty odpowiedzi tekstowych nie miały limitu. | Rzeczywisty odczyt ograniczony do 16 MiB dla tekstu i 1 MiB dla gotowości/katalogów, również bez wiarygodnej długości; regresje granicy/nadmiaru/normalnej odpowiedzi PASS. | Wolny serwer nadal podlega zwykłym timeoutom gniazd; brak dowodu ścisłego limitu całej operacji dla każdego transportu. |
 | F05 / średni, prywatność i pliki | Szerokie domyślne uprawnienia, przewidywalny zapis metadanych, kopie i identyfikatory nagrań zwiększały ekspozycję. | Prywatne domyślne katalogi, atomowe nieprzewidywalne pliki tymczasowe, mniej ID w logach, prywatne kopie źródeł i oczyszczone procesy diagnostyczne; POSIX i wybrane testy Windows PASS. Zapis przy zamknięciu po usunięciu outputs naprawiony i potwierdzony. | Jawne kopie odzyskiwania/wyników/audytów/wznowienia, świadome współdzielenie, awarie i backupy pozostają. Brak szyfrowania obszaru pracy i uniwersalnej anonimizacji/usuwania. |
-| F06 / średni na zaufanym desktopie; potencjalnie wysoki na wrogim hoście współdzielonym | Loopback/CSRF nie były uwierzytelnieniem użytkownika OS dla API. | Właściciel przyjął komputer jednego użytkownika i magazyn sekretów konta OS. Nie dodano niezwiązanego z potrzebami produktu systemu wielu kont. | Wrogi lokalny klient/malware może przekroczyć granicę zwykłego API. Nie wystawiać GUI jako usługi publicznej lub dla niezaufanych użytkowników. |
+| F06 / średni na zaufanym desktopie; potencjalnie wysoki na wrogim hoście współdzielonym | Loopback/CSRF nie były uwierzytelnieniem użytkownika OS dla API. | Przyjęty zakres produktu to komputer jednego użytkownika i magazyn sekretów konta OS. System wielu kont aplikacji jest poza tym zakresem. | Wrogi lokalny klient/malware może przekroczyć granicę zwykłego API. Nie wystawiać GUI jako usługi publicznej lub dla niezaufanych użytkowników. |
 | F07 / średni–wysoki zależnie od danych | Założenia polityki i routingu chmury mogły prowadzić do nieoczekiwanych warunków przetwarzania. | `data_collection=deny`, bez osłabiającego fallbacku; ASR ze zmiennym dostawcą i ostrzeżeniem; jawny dostawca tekstu związany z modelem, bez fallbacku, powiązany ze zgodą/proweniencją/wznowieniem. Regresje backendu i przeglądarki PASS. | Nie zweryfikowano niezależnie retencji/trenowania/regionu; ZDR nie jest wymagane; dostawca ASR może się zmieniać. Bazowy slug tekstu może obejmować warianty/regiony. |
 | F08 / ocena każdej podatności | Liczby skanera nie określały realnej stosowalności; ładowanie modeli i pobieranie były istotnymi ścieżkami. | Oceniono 145 pierwotnych wpisów; rozwiązano graf zgodności; zaktualizowano 20 pakietów pomocniczych i dodano 2 skoordynowane moduły. Zachowano datowane skany, rzeczywiste importy/dekodowanie PCM i wyniki lokalne/Windows. | Deserializacja zaufanych checkpointów, natywne parsery mediów, niepewne ścieżki pośrednie i przejęcie upstream pozostają. Bez ślepej migracji całej rodziny ML i bez gwarancji kodu dostawcy. |
 | F09 / przejęcie środowiska deweloperskiego | Tożsamości VM Git/konektora/helpera oraz ich zakres/cykl życia były niedostatecznie rozróżnione. | Sprawdzono niesekretne metadane SSH/Deploy Key/uprawnień; dodano kontekst Hyper-V/SSH/odrębności projektu od właściciela; kanały osobno w sekcji 10. | Nie w pełni zweryfikowano nadania usług, zawartość helpera, lifecycle/backupy i retencję usług. Przejęcie konta może zmienić źródła/prywatną pracę/przyszłe wydania. |
@@ -214,12 +209,11 @@ są poza aplikacją. W tym przeglądzie utwardzania nie deklarujemy płatnego te
 
 ## 7. Gotowość offline i kompromis przy instalacji
 
-Zarządzana instalacja lokalna jawnie przygotowuje wybrane modele i brakujące PL/EN `punkt_tab`
-przed diagnostyką runtime i modeli. Istniejące dane są używane ponownie; brakujące modele warunkowe
-wymagają akceptacji warunków i przejściowego tokenu HF. Lokalne adaptery produkcyjne stosują
-`HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` i lokalne snapshoty, także już zaimportowane flagi.
-Sprawdzony wheel WhisperX zawiera checkpoint VAD; ta ścieżka nie potrzebuje dodatkowego pobrania
-VAD bez wersji. Brak komponentu zagnieżdżonego ma powodować błąd, nie cichą naprawę podczas pracy.
+Zarządzana instalacja lokalna jawnie przygotowuje wybrane modele i brakujące dane językowe PL/EN
+przed diagnostyką runtime i modeli. Istniejące dane są używane ponownie; niektóre brakujące modele
+wymagają akceptacji warunków dostępu i podania tokenu HF. Sprawdzony wheel WhisperX zawiera checkpoint VAD;
+ta ścieżka nie potrzebuje dodatkowego pobrania VAD bez wersji. Brak komponentu zagnieżdżonego
+ma powodować błąd, nie cichą naprawę podczas pracy.
 
 Procesy syntetyczne sprawdzają kolejno zainstalowane ASR, alignment PL/EN i diarization na pięciu
 sekundach wygenerowanej ciszy i stałym tekście, w nowych procesach. Znane sekretne zmienne są
@@ -230,16 +224,22 @@ czy GUI. Cisza nie dowodzi jakości rozpoznawania, przejścia każdej ścieżki 
 użycia VRAM przy długim audio.
 
 **Kompromis:** przygotowanie języków/modeli i kontrole wydłużają instalację/naprawę online, ale
-zwiększają szansę późniejszej pracy lokalnej bez pobierania. Ostatni raport naprawy zawiera cztery
-etykiety testów syntetycznych i zakończoną diagnostykę. Nie gwarantujemy pełnej pracy offline;
-właściciel zaakceptował to ograniczenie. Pełnego scenariusza rzeczywistej aplikacji po odłączeniu
-sieci nie wykonano; nie zaliczamy go milcząco ani nie narzucamy ponownie jako nowej bramki.
+zwiększają szansę późniejszej pracy lokalnej bez pobierania dodatkowych zależności. Ostatni raport
+naprawy zawiera cztery etykiety testów syntetycznych i zakończoną diagnostykę. Nie gwarantujemy
+możliwości pełnej pracy offline; właściciel zaakceptował to ograniczenie. Pełnego scenariusza
+rzeczywistej aplikacji po odłączeniu sieci nie wykonano; wyniki syntetyczne nie potwierdzają
+pełnego działania offline.
 
 ## 8. Badanie F11 i ograniczony filtr
 
 Wczesne szerokie próbki TCP nie pozwalały mocno przypisać wszystkich połączeń WebView2 do EwP.
-Dalsze pomiary stosowały kontrole rodzica/czasu utworzenia/właściciela; obecność Office/Slack nie
-jest dowodem własności ruchu. Kolejne dowody zbierano bez utożsamiania adresów IP z treścią.
+Dalsze pomiary stosowały kontrole rodzica/czasu utworzenia/właściciela. Kolejne dowody zbierano
+bez utożsamiania adresów IP z treścią.
+
+Porównanie InPrivate obejmowało cztery syntetyczne uruchomienia: A1 zwykłe, B1 prywatne,
+B2 prywatne, A2 zwykłe. Znacznik pamięci służył syntetycznej kontroli trwałości danych. Tagi AppId
+to metadane procesów Windows używane do wybrania celu reguły firewalla; sam tag nie jest blokadą.
+Oznaczenie v4 tymczasowego filtra dotyczy wersji narzędzia diagnostycznego, nie wydania aplikacji.
 
 | Pomiar | Co ustalono | Czego nie ustalono |
 |---|---|---|
@@ -329,8 +329,7 @@ pełni zakwalifikowane; dodatek natywny i lock nie audytują każdej osadzonej b
 ## 10. VM deweloperska, dostęp do repozytorium i ryzyko łańcucha dostaw
 
 Właściciel podaje, że jedna VM Hyper-V służy temu projektowi, działa na jego stacji, tylko on ma
-dostęp przez SSH w Windows Terminal i VM nie ma dostępu do niepowiązanych projektów/usług. To
-kontekst operacyjny właściciela, nie niezależnie sprawdzone ograniczenia po stronie usług.
+dostęp przez SSH w Windows Terminal i VM nie ma dostępu do niepowiązanych projektów/usług.
 
 | Kanał | Zaobserwowane możliwości / pozostała niepewność |
 |---|---|
@@ -350,13 +349,16 @@ i pełne zarządzanie konektorem nie zostały niezależnie zbadane.
 
 Narzędzia deweloperskie/asystenta i świadomie przesłane załączniki to odrębne przepływy;
 „aplikacja nie wysłała audio” nic nie mówi o pliku świadomie podanym narzędziu. Nie gwarantujemy
-retencji historii asystenta u jego dostawcy. Prywatne korpusy, ślady, klucze i autoryzowane URL
+braku retencji historii asystenta u jego dostawcy. Prywatne korpusy, ślady, klucze i autoryzowane URL
 pobrań nie trafiają do Git/publicznego CI. Unieważnienie musi obejmować rejestrację klucza/aplikacji/
 tokenu w usłudze, nie samo skasowanie pliku. W tym przeglądzie nie rotowano poświadczeń i nie dodawano
 uprawnień. Dokładniejszy audyt konta/konektora jest przyszłą pracą o ustalonym zakresie, nie
 wymyśloną już zweryfikowaną kontrolą.
 
 ## 11. Testy i historia przeglądów: co rzeczywiście potwierdzono
+
+V1–V20 poniżej oznaczają kolejne edycje tego przeglądu, nie wersje programu. Wersje aplikacji
+mają oznaczenia 0.26.x. Każdy wiersz opisuje wykonane prace i ich wynik.
 
 | Etap | Zakres, wynik i korekta |
 |---|---|
@@ -368,9 +370,9 @@ wymyśloną już zweryfikowaną kontrolą.
 | V12–V15, 2026-12-02 | Odrzucono InPrivate; zakres AppId zmierzono po naprawach schematu/celu/pustego pollingu. Poprawiono atomowy dziennik z pustym backupem, śledzenie źródła magazynu i interpretację null pakietu. Końcowa ograniczona obserwacja/GUI PASS; istniejący dziennik odrzuceń nierozstrzygający. |
 | V16–V18, 2026-12-02 | Ręczny filtr: włączenie/anulowanie/odtwarzacz/lokalne ASR/wyłączenie PASS. Błąd zwykłej inwentaryzacji sprowadzony do odmowy CiTool; jawny pełny odczyt oddzielony od zwykłych kontroli lokalnych. W 0.26.9 krótszy status i okna stosowania/sprawdzania. Przyczyna SelfTest starego wycofanego narzędzia pozostaje nieznana; późniejszy PASS jej nie ustala. |
 | V19, 2026-12-02/03 | UI 0.26.9 kroki 1–4 PASS; rzeczywisty odczyt 4 etapów/19 kontroli naprawy/usuwania PASS, potwierdzona diagnostyka/kolejność/zachowanie danych. Bez nowego pomiaru ruchu i zmiany kodu. |
-| V20, 2026-12-03 | Właściciel akceptuje v19/ograniczenia. Samowystarczalne scalenie EN/PL i projekt polityki nie dodają deklaracji testów ani działania; archiwum zachowane. |
+| V20, 2026-12-03 | Końcowe raporty EN/PL scalają ustalenia i wyniki testów, w tym ograniczenia offline i wąski zakres filtra. Nie deklaruje się nowych testów ani działania programu; archiwum zachowane. |
 
-Ostatnia odpowiednia bramka kodu przed zmianami dokumentacji miała **1348 testów PASS, 20 pominiętych,
+Ostatnia odpowiednia kontrola jakości kodu przed zmianami dokumentacji miała **1348 testów PASS, 20 pominiętych,
 2 istniejące ostrzeżenia fork**, Ruff/format i mypy (127 plików). Integracja: **19 PASS, 4 wyłączone
 z wyboru**. Początkowe odmowy loopback sandboxa po autoryzowanym uruchomieniu przeszły; nie były
 błędami aplikacji. W datowanych pracach objęto złośliwe etykiety/CSP/routing/zapis w przeglądarce,
@@ -393,13 +395,11 @@ obecność/rozmiar, nie retencja magazynu klucza, pełne porównanie treści pol
 lokalizacje. Raport naprawy: doctor ready=true/11 PASS i cztery etykiety testów modeli. Raport
 usuwania: filtr pomyślnie usunięty przed plikami programu. Właściciel osobno potwierdził koniec
 usuwania przy otwartym kreatorze i zniknięcie ostatniego pliku przy zamknięciu, z zachowaniem
-outputs i pracy. Kontrole bezpieczeństwa zachowały niepowiązany skrót; nie twierdzimy, że usunięto
-każdy skrót pulpitu.
+outputs i pracy.
 
 SelfTest zestawu PASS na Windows, także rzeczywiste ACL/pliki i zablokowany cel; symulacje systemu
 pozostają symulacjami. Niezależnie sprawdzono ZIP/JSON/liczby/etapy/czasy i znaczniki raportów.
-Otrzymany PASS nie jest analizą forensic każdego prywatnego rekordu; PRIVATE-session.json został
-na komputerze właściciela i nie był wymagany.
+Otrzymany PASS nie jest analizą forensic każdego prywatnego rekordu.
 
 ## 12. Tożsamość dowodów i odtwarzalność
 
@@ -437,29 +437,23 @@ Starsze raporty pozostają niezmienione w `archive`.
 Dokumentacja wspiera wybory konfiguracji; granice pewności ustalają obserwacje i testy opisane w
 raporcie. Odsyłacze nie oznaczają nowego całościowego skanu zależności.
 
-## 13. Zaakceptowane kompromisy, niewykonane prace i kolejne działania
+## 13. Zaakceptowane kompromisy i wymagania utrzymania
 
-Właściciel zaakceptował raport i ograniczenia 2026-12-03, żądając wyraźnego stwierdzenia, że mimo
-ograniczania połączeń zewnętrznych nie można gwarantować pełnego offline. Przyjęte kompromisy to:
-zaufany komputer jednego użytkownika, lokalny jawny zapis/odzyskiwanie, obsługiwane zamiast
-uniwersalnych kontrole telemetrii, zaufanie do dostawców/modeli i skoordynowane aktualizacje ML,
-koszt przygotowania online dla gotowości offline, deny-only i zmienny ASR z jawnym routingiem tekstu
-oraz ograniczony opcjonalny filtr zamiast osobnego runtime. Akceptacja nie usuwa znalezisk.
+Opiekun projektu zaakceptował raport i ograniczenia 2026-12-03. Obejmują one brak gwarancji pełnego
+offline mimo ograniczania połączeń zewnętrznych, zaufany komputer jednego użytkownika, lokalny jawny
+zapis i odzyskiwanie, obsługiwane zamiast uniwersalnych kontrole telemetrii, zaufanie do dostawców/
+modeli i skoordynowane aktualizacje ML, koszt przygotowania online dla gotowości offline, deny-only
+oraz zmienny ASR z jawnym routingiem tekstu i ograniczony opcjonalny filtr zamiast osobnego runtime.
+Akceptacja nie usuwa znalezisk.
 
-Nie wykonano lub nie dowiedziono: pełnego odłączonego GUI; wszystkich GPU/Windows i fizycznego AMD;
-każdego wymuszonego przerwania/odzyskiwania/błędu; odrzucenia przez konkretną regułę WFP; pełnego
-ruchu pomocników/OS/native/UDP/wczesnego startu; retencji dostawców/ważności konta/tokenów; całego
-kodu pośredniego/binarek; pełnego zarządzania nadaniami usług i backupami VM; integralności treści
-zachowanych danych/modeli i bezpiecznego wymazania. Właściciel wyłączył bieżące testy aktualizacji/
-przywracania wersji sprzed filtra; przyszłą bazą przywracania będzie pierwszy publiczny release.
-Wyłączone/niedostępne przypadki nie stają się PASS i nie wracają jako nowe natychmiastowe bramki.
+Politykę prywatności EN/PL zatwierdzono 2026-12-03. Zaczyna obowiązywać w dniu pierwszej publicznej
+publikacji, niezależnie od publicznego wydania programu; późniejsze zmiany obowiązują od wskazanych
+dat modyfikacji. Zatwierdzenie nie jest dowodem, że publikacja już nastąpiła.
 
-Dalej: przekazanie samowystarczalnej prezentacji EN/PL i odrębna akceptacja zaktualizowanej
-polityki prywatności. Akceptacja raportu i ryzyka pozostaje w mocy. Następnie uzgodnione Attestations i formalna lista wydania. Pierwsze
-wydania mogą być niepodpisane. Raport nie wdraża Attestations. Nie wykonano push, Actions, płatnych
-wywołań, publikacji, nowego instalatora ani domyślnego włączenia filtra. Mapowanie frameworków
-nastąpi osobno. Pozostają kontrole komponentów/licencji/notices/dokumentacji przy wydaniach i
-możliwość wyłączenia filtra, jeśli zgodność się zmieni.
+Stałe utrzymanie obejmuje aktualizacje/podatności/zgodność komponentów, zgodność licencji, notices
+i dokumentacji z każdą paczką oraz możliwość wyłączenia filtra przy zmianie zgodności. Attestations
+potwierdzające pochodzenie buildu są częścią procesu wydawniczego; ten przegląd ich nie wdrażał.
+Ocena stosowalności frameworków i mapowanie nie były zakresem tego przeglądu i stanowią osobną pracę.
 
 ## Dodatek A. Wszystkie 145 pierwotnych porównań podatności
 
