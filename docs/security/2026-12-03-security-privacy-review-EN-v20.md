@@ -3,42 +3,38 @@
 **Version 20 — final consolidated EN edition · 2026-12-03**
 
 Review period: 2026-11-27–2026-12-03. Reviewed application: **0.26.9**, source
-`c0ea13f937b8464be0f18570b9966bb716088676`. Author: the project maintainer, with automated code
-review and owner-executed Windows checks. This is the project's own review, not an independent
-audit. The owner accepted EN v19 and the documented remaining limitations on 2026-12-03. This
-edition consolidates that accepted substance and adds the requested explicit offline limitation;
-it does not claim a new test campaign or change application behavior. The updated privacy policy
-is a separate approval item. No public release, push or workflow execution follows automatically.
+`c0ea13f937b8464be0f18570b9966bb716088676`. Prepared by Damian Szczęch, the project maintainer,
+with automated code-review assistance. Windows workstation checks were performed by the maintainer.
+This is the project's own review, not an independent audit. The report and documented remaining
+limitations were accepted by the maintainer on 2026-12-03. This edition consolidates the findings
+and explicitly describes the limits of offline operation.
 
 ## 1. Outcome and accepted limits
 
-The review found and hardened concrete application risks in telemetry configuration, HTTP
-redirects and response sizes, dynamic UI labels, owned file permissions and cloud-provider policy.
-It also identified unexpected native WebView2 traffic and developed an optional narrow filter.
-The tested UI, local transcription, save/recovery, filter controls, repair and uninstall paths
-now have the qualified Windows results described here. All original findings remain recorded,
-including those mitigated or accepted as deployment/vendor boundaries.
+The review found and reduced concrete problems in telemetry configuration, HTTP redirects and
+response sizes, dynamic UI labels, owned file permissions and cloud-provider policy. It also
+identified unexpected native WebView2 traffic and developed an optional narrow filter. The tested
+UI, local transcription, save/recovery, filter controls, repair and uninstall paths have the
+Windows results described here, within the scenarios performed. All original findings remain
+recorded, including those mitigated or accepted as deployment/vendor boundaries.
 
-**We cannot guarantee fully offline operation or the absence of all outbound connections. We have
+**We cannot guarantee fully offline operation or the absence of outbound connections. We have
 taken steps to limit connections by dependencies to external services:** supported telemetry
-opt-outs, cache-only local adapters, explicit installation-time preparation, synthetic offline
-model checks, WebView2 controls and an optional main-browser network filter. These reduce known
-paths; they do not control every native library, helper, OS service or future vendor change.
-A full disconnected application workflow was not tested: the owner needed network connectivity.
-Successful synthetic workers and disabled telemetry settings do not replace that missing test.
+opt-outs, local adapters using prepared files, installation-time resource preparation, synthetic
+offline model checks, WebView2 controls and an optional main-browser network filter. These reduce
+known paths; they do not control every native library, helper, OS service or future vendor change.
 
 The filter is **experimental, optional and OFF by default**. When enabled with explicit same-account
-UAC and a restart, it blocks non-loopback outbound traffic for the tested main-browser selector.
-Five measured WebView2 helpers, Python/cloud clients and OS brokers are outside that selector.
-It applies to matching EwP copies on the computer, not just one window or installation. Finite
-observations support suppression of the previously observed main-browser traffic; direct
-rule-specific Windows Filtering Platform (WFP) denial evidence was not obtained. Neither a
-configuration PASS nor a quiet sample proves complete network isolation.
+UAC and a restart, it blocks non-loopback outbound traffic covered by the tested main-browser
+selector. Five measured WebView2 helpers, Python/cloud clients and OS brokers are outside that
+selector. It applies to matching EwP copies on the computer, not just one window or installation.
+Observations indicate a reduction in the previously observed main-browser traffic; direct evidence
+of a connection denied by the specific Windows Filtering Platform (WFP) rule was not obtained.
+This does not prove complete network isolation.
 
-On 2026-12-03 the owner accepted these documented limitations. This records a release-planning
-risk decision, not proof that the historical traffic never occurred or that it cannot recur.
-The manual/OFF default is unchanged. Library/model behavior remains within the agreed third-party
-software boundary: reasonable project checks cannot guarantee a vendor's implementation or claims.
+The maintainer accepted these limitations on 2026-12-03. Manual enablement and the OFF default
+remain unchanged. Libraries and models are treated as a third-party software trust boundary:
+reasonable project checks cannot guarantee an external vendor's implementation or claims.
 
 ## 2. Scope, method and threat model
 
@@ -58,7 +54,7 @@ as the same account, administrator compromise and a hostile OS/hypervisor cannot
 contained by this application. That boundary does not excuse unnecessary path/text disclosure.
 
 Methods included static source/dependency inspection, synthetic and real loopback tests, private
-file/atomic-write checks, actual browser rendering, local regression gates, cross-build/integrity
+file/atomic-write checks, actual browser rendering, local regression checks, cross-build/integrity
 checks, owner Windows/GPU/store/UI tests, process-attributed TCP/ETW observations and filtered
 private NetLog/ETL analysis. Production secrets were not used for attack probes; no credential-store
 payloads, private keys or recordings were read by this general review. The owner supplied
@@ -166,7 +162,7 @@ are less certain. A fixed version threshold or passing test is not a universal s
 | F03 / low–medium | A candidate basename was inserted into `innerHTML`; parser probe showed markup injection, not proven arbitrary JavaScript. | Static DOM plus `textContent`; hostile-label browser check passes; CSP retained. | Narrow affected path fixed; no exhaustive DOM/renderer safety claim. |
 | F04 / medium availability | Some text-provider reads were unbounded. | 16 MiB text and 1 MiB readiness/catalog caps on actual reads, including absent/misleading lengths; exact-limit/oversize/normal regressions pass. | A sufficiently slow peer can still exploit ordinary socket-timeout semantics; no strict total deadline for every transport. |
 | F05 / medium privacy/storage | Broad owned-default permissions, predictable metadata writes, retained copies and recording identifiers increased exposure. | Private owned defaults, atomic unpredictable temporary files, fewer default recording IDs, private source-copy containers and redacted synthetic workers; POSIX and selected Windows tests pass. Save-close after deleted outputs is repaired and owner-confirmed. | Plaintext recovery/output/audit/resume copies, intentional sharing, crashes and host backups remain. No workspace encryption or universal redaction/deletion feature. |
-| F06 / medium trusted desktop; potentially high hostile shared host | Loopback/CSRF was not per-OS-user API authentication. | Owner explicitly chooses single-user physical-machine scope; OS-account secret stores retained. No unrelated multi-account login product added. | Local hostile clients/malware can cross the ordinary API boundary. Do not forward/expose the GUI as a public or untrusted multi-user service. |
+| F06 / medium trusted desktop; potentially high hostile shared host | Loopback/CSRF was not per-OS-user API authentication. | Supported deployment is a single-user physical computer with OS-account secret stores. A multi-account application login is outside that scope. | Local hostile clients/malware can cross the ordinary API boundary. Do not forward/expose the GUI as a public or untrusted multi-user service. |
 | F07 / medium–high by sensitivity | Cloud policy/routing assumptions could disclose data under unexpected provider terms. | `data_collection=deny`, no weaker-policy fallback; retain variable-provider ASR with warning; require explicit model-bound text provider, no fallback, consent/provenance/resume binding. Browser/backend regressions pass. | Provider retention/training/region are not independently verified; ZDR is not mandatory; ASR provider can vary. A base text-provider slug can cover variants/regions. |
 | F08 / per-advisory assessment | Scanner counts lacked concrete applicability; model loading and downloads were meaningful paths. | 145 original per-ID rows assessed; whole compatibility graph resolved; 20 support packages updated and 2 coordinated modules added. Dated scans, real imports/PCM decode and local/Windows results retained. | Trusted checkpoint deserialization, native/media parsing, uncertain transitive paths and upstream compromise remain. No blind latest-ML migration or guarantee about vendor code. |
 | F09 / development compromise | VM Git/connector/helper identities and their scopes/lifecycle were insufficiently distinguished. | Non-secret SSH/deploy-key/permissions inspection plus owner Hyper-V/SSH/project-isolation context; channels documented separately in section 10. | Account-side grants, helper contents, lifecycle/backups and service retention are not fully verified. Same-account compromise can affect source/private work/future releases. |
@@ -206,12 +202,11 @@ is outside the app. No paid production-provider probe is claimed in this hardeni
 
 ## 7. Offline readiness and installation-time compromise
 
-Managed local setup explicitly prepares selected model snapshots and missing PL/EN `punkt_tab`
-language data before runtime/model diagnostics. Already-present data is reused; missing gated
-snapshots need terms acceptance and a transient HF token. The production local adapters use
-`HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` and local snapshots, including already-loaded flags.
-The reviewed WhisperX wheel carries its VAD checkpoint; no extra unversioned VAD fetch is needed
-for that reviewed path. Missing nested components fail rather than silently repair during work.
+Managed local setup explicitly prepares selected models and missing Polish/English language data
+before runtime/model diagnostics. Existing data is reused; some missing models require acceptance
+of access terms and an HF token. The reviewed WhisperX wheel carries its VAD checkpoint; that
+path needs no extra unversioned VAD download. A missing nested component must fail rather than
+silently repair itself during processing.
 
 Synthetic workers run installed ASR models, PL/EN alignment and diarization sequentially on five
 seconds of generated silence/fixed text, in fresh processes. Known secret environment entries are
@@ -221,16 +216,21 @@ Python-level test boundary, not a firewall around all native code, children or t
 Silence does not prove recognition accuracy, every decoder/embedding branch or long-audio VRAM use.
 
 **Tradeoff:** language/model preparation and these checks lengthen online installation/repair,
-but improve the chance of later local use without downloading resources. The final repair report
-records all four synthetic stage labels and completed diagnostics. We do not guarantee fully
-offline operation; the owner accepted that limit. The complete disconnected real application
-scenario remains unperformed, not silently counted as a pass or imposed again as a new gate.
+but improve the chance of later local use without downloading additional dependencies. The final
+repair report records all four synthetic stage labels and completed diagnostics. We do not
+guarantee fully offline operation; the maintainer accepted that limit. A complete disconnected
+application workflow was not tested; synthetic results do not establish full offline operation.
 
 ## 8. F11 investigation and the limited filter
 
 Early broad TCP samples could not firmly associate all WebView2 connections with EwP. Subsequent
-samples used parent/creation/owner checks; unrelated Office/Slack presence is not proof of ownership.
-The following evidence was progressively added without assuming IP addresses identify payloads.
+samples used parent/creation/owner checks. Evidence was progressively added without assuming
+IP addresses identify payloads.
+
+The InPrivate comparison used four synthetic launches: A1 regular, B1 private, B2 private,
+A2 regular. Its storage marker was a synthetic persistence check. AppId tags are Windows process
+metadata used to select the firewall target; a tag is not itself a network block. The temporary
+filter's v4 label identifies the diagnostic tool revision, not an application release.
 
 | Measurement | What was established | What was not established |
 |---|---|---|
@@ -320,7 +320,6 @@ qualified; neither native annex nor lock scanning is a complete audit of every e
 
 The owner states that one Hyper-V VM serves this project, runs on their workstation, is accessible
 only by them over SSH through Windows Terminal, and has no access to unrelated project/services.
-These are owner-supplied operational facts, not independently verified service-side restrictions.
 
 | Channel | Observed capability / remaining uncertainty |
 |---|---|
@@ -339,14 +338,17 @@ repository-write damage. Service grants may be separate/wider. Disk encryption, 
 trusted groups, key lifecycle and full connector governance were not independently audited.
 
 Development/assistant tools and deliberately shared support attachments are separate data flows;
-“the app did not upload audio” says nothing about a file deliberately given to such a tool. No
-provider-side assistant-history retention guarantee is asserted. Keep private corpora, raw traces,
+“the app did not upload audio” says nothing about a file deliberately given to such a tool. There is no
+guarantee that the assistant provider does not retain conversation history. Keep private corpora, raw traces,
 keys and authenticated download URLs out of Git/public CI. Revocation must address the server-side
 key/app/token registration, not just deleting a local file. No credential rotation or additional
 privilege was performed by this review. A stronger account/connector audit is future scoped work,
 not an invented verified control.
 
 ## 11. Tests and review history: what each stage actually established
+
+V1–V20 below identify successive editions of this review, not application versions. Application
+versions are written as 0.26.x. Each row states the work performed and its result.
 
 | Review stage | Scope, result and correction |
 |---|---|
@@ -358,9 +360,9 @@ not an invented verified control.
 | V12–V15, 2026-12-02 | InPrivate rejected; AppId scope measured after schema/target/empty-poll fixes. Main-filter journal null-backup, store-source tracing and package-null interpretation corrected. Final finite main-only suppression/GUI tests passed; read-only existing denial log inconclusive. |
 | V16–V18, 2026-12-02 | Integrated manual filter: enable/cancel/player/local ASR/disable pass. Ordinary policy inventory failure narrowed to CiTool access denied; explicit privileged verification separated from ordinary local guards. Shorter status and applying/checking progress added in 0.26.9. A retired diagnostic SelfTest failure remains unclassified; later tests do not establish its cause. |
 | V19, 2026-12-02/03 | Owner 0.26.9 UI steps 1–4 pass; actual read-only 4-stage/19-check repair/uninstall sequence passes; diagnostics/order/preservation corroborated. No new traffic capture or code change. |
-| V20, 2026-12-03 | Owner accepts v19/remaining limitations. This standalone EN/PL consolidation and updated draft policy add no test or behavioral claim; archive preserved. |
+| V20, 2026-12-03 | Final EN/PL reports consolidate the findings and test results, including the offline limitation and narrow filter scope. No new test or application behavior is claimed; the archive is preserved. |
 
-The most recent relevant code gate before these documentation-only reviews passed **1,348 tests,
+The most recent relevant code quality check before these documentation-only reviews passed **1,348 tests,
 20 skipped, 2 existing fork warnings**, Ruff/format and mypy (127 source files). Relevant integration:
 **19 passed, 4 deselected**. Initial sandbox loopback denials were rerun with approved permissions
 and passed; they are not app failures. Browser hostile-label/CSP/routing/persistence regressions,
@@ -383,13 +385,11 @@ entries. This is presence/size evidence only, not key-store retention, full poli
 or arbitrary custom data coverage. The repair report has doctor ready=true/11 pass entries and all
 four synthetic model stage labels. The removal report records successful filter removal before
 program files. The owner separately confirms deletion finished while the wizard was open and its
-last file disappeared on close, leaving outputs and saved work. An unrelated shortcut was preserved
-by the safety checks; no claim that every desktop shortcut was removed is made.
-
+last file disappeared on close, leaving outputs and saved work.
 The maintenance SelfTest passed on Windows, including actual private-file/locked-target assertions;
 its simulated system branches remain simulated. Exact ZIP/JSON stage/check counts, timestamps and
 report markers were independently reviewed. A submitted PASS is not a forensic audit of every
-private record; PRIVATE-session.json stayed on the owner's machine and was not requested.
+private record.
 
 ## 12. Evidence identity and reproducibility
 
@@ -427,30 +427,24 @@ Primary references used in the dated reviews, not newly revalidated vendor promi
 Provider/platform documentation supports configuration choices; observations and tests set this
 report's actual assurance limits. No fresh universal dependency scan is implied by these links.
 
-## 13. Accepted compromises, unperformed work and next steps
+## 13. Accepted compromises and maintenance requirements
 
-The owner accepted the report and limitations on 2026-12-03, specifically requiring an explicit
-statement that fully offline behavior cannot be guaranteed despite measures limiting external
-connections. Accepted compromises are: trusted single-user deployment; local plaintext/recovery
-retention; supported rather than universal telemetry controls; vendor/model trust and coordinated
-rather than blind ML updates; online preparation cost for later offline readiness; deny-only cloud
-policy with variable-provider ASR and explicit text routing; and the limited optional native filter
-instead of a dedicated runtime. This is acceptance with disclosed limits, not removal of findings.
+The maintainer accepted the report and limitations on 2026-12-03. These include the lack of a full
+offline guarantee despite measures limiting external connections, trusted single-user deployment,
+local plaintext/recovery retention, supported rather than universal telemetry controls, vendor/model
+trust and coordinated ML updates, online preparation cost for later offline readiness, deny-only
+cloud policy with variable-provider ASR and explicit text routing, and the limited optional native
+filter instead of a dedicated runtime. Acceptance does not erase the findings.
 
-Not performed or not proven: a full disconnected real GUI workflow; all hardware/Windows versions
-and physical AMD inference; every forced interruption/recovery/failure branch; direct rule-specific
-WFP denial; exhaustive child/OS/native/UDP/early-startup egress; provider retention/account/token
-validity; all transitive code/embedded binaries; complete VM service-grant/backup governance; content
-integrity of preserved work/models and secure erasure. Current update/pre-public rollback tests
-were explicitly excluded by the owner; future rollback starts from the first public release.
-Excluded/unavailable cases do not become PASS and are not reinstated as new immediate test gates.
+The EN/PL privacy policy was approved on 2026-12-03. It takes effect on its first public publication,
+independently of the application's public release; later changes take effect on their stated
+revision dates. Approval is not evidence that publication has already occurred.
 
-Next: deliver this standalone bilingual presentation and obtain separate owner approval of the
-updated EN/PL privacy policy. The accepted report/risk decision is retained. Then the agreed attestation and formal release checklist
-work may begin. Early releases may be unsigned. Attestations are not implemented by this report.
-No push, Actions, paid call, release publication, new installer or default-on filter change was
-performed. Framework mapping follows separately. Continue per-release component/licence/notices/
-documentation checks and preserve the ability to disable the filter if compatibility changes.
+Ongoing maintenance includes component updates/advisories/compatibility, package-matched licenses,
+notices and documentation at each release, and retaining the ability to disable the filter if
+compatibility changes. Build-provenance attestations are handled by the release process; this
+review did not implement them. Framework applicability/mapping was outside this review's scope
+and is separate work.
 
 ## Appendix A. All 145 original advisory comparisons
 
