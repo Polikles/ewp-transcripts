@@ -37,7 +37,8 @@ Fixture: 1811 bytes; SHA256
 `33b88a9be316bc2c972bad6666eaf3cfedffd436c0903790b0d748c681bc453f`.
 Its one dictionary entry, one missing-media workspace and two-color custom palette are
 synthetic. The foreign path `/ewp-profile-test-v1/missing.wav` must remain unavailable.
-Windows GUI import is PENDING. This can qualify the VM-fixture-to-Windows scenario, not
+Windows GUI test is now **PARTIAL FAIL**: preferences pass; saved-work close/reimport conflicts
+are recorded in the [follow-up](2026-12-03-profile-workspace-conflicts.md). This can qualify the VM-fixture-to-Windows scenario, not
 Windows-to-WSL GUI operation, complete recording migration or all platform combinations.
 
 ## Local verification and known defect
@@ -69,7 +70,7 @@ Do not silently remove this finding when the canonical Windows smoke test passes
 
 ## Resume
 
-Await the owner's five results. PASS closes the exercised Windows transfer smoke check;
-FAIL records the exact post-release fix. Keep broader cross-platform/media-migration scope
+Owner feedback received: preferences PASS; saved-work close/reimport FAIL. Follow-up fixes
+GUI-PROFILE-02/03 are deferred after release per owner decision; no more owner testing now. Keep broader cross-platform/media-migration scope
 explicitly untested. Publication/tag still needs the owner's separate approval; do not
 substitute the unspecified native zoom result for a 200% browser measurement.

@@ -70,8 +70,13 @@ odzyskiwanie/zamykanie, sterowanie filtrem oraz zwykłą naprawę i deinstalacj�
 filtrem i zachowaniem danych.0.27.0 zachowuje to działanie aplikacji, lecz wymaga własnego
 zapisu nowych kontroli instalatora/okna bez modeli i weryfikacji pochodzenia. Testy jednostkowe
 nie zastępują prób GPU. Pełne odłączenie sieci, niedostępne GPU i wszystkie awarie nie zostały
-sprawdzone. Pełny transfer profilu i rzeczywisty zoom przeglądarki200% trzeba odnotować według
-rzeczywistego zakresu lub zapisać jawny wyjątek właściciela w checkliście wydania.
+sprawdzone. Próba profilu w Windows0.27.0 potwierdziła import personalizacji, ale wykryła
+błędy stanu pracy: zapis przy zamykaniu po imporcie może zakończyć się
+`GUI_WORKSPACE_NAME_EXISTS`, a ponowny import po zapisie — `GUI_PROFILE_INVALID`.
+Mogą także pojawić się zdublowane nazwy obszarów pracy. Poprawki są zaplanowane po pierwszym
+wydaniu. Zachowuj osobne kopie ważnych zapisów pracy; import profilu nie jest pełną kopią pracy.
+Powiększanie okna natywnego działa przy nieustalonej wartości; dokładne200% w przeglądarce
+pozostaje niezmierzone. Pełnej migracji profilu i mediów między systemami nie przetestowano.
 
 Pierwsze publiczne wydanie będzie punktem odniesienia do późniejszych testów przywracania
 publicznych wersji; przejścia do wewnętrznych wersji sprzed filtra pomijamy zgodnie z planem.

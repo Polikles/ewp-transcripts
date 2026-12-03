@@ -1,0 +1,20 @@
+{
+  "schema": "ewp-profile-save-conflict-reproduction-v1",
+  "date": "2026-12-03",
+  "scope": "Isolated Linux controllers; GUI close/selection path reported by owner on Windows, not executed here.",
+  "same_name_new_record": "GUI_WORKSPACE_NAME_EXISTS",
+  "save_to_imported_record": "SUCCEEDED_AND_UPDATED_RECORD",
+  "original_profile_reimport_after_save": "Imported workspace conflicts with an existing saved record",
+  "export_modified_record_then_import": {
+    "same_name_records": 2,
+    "distinct_ids": 2
+  },
+  "reimport_after_deleting_test_records": "SUCCEEDED",
+  "application_modified": false,
+  "focused_tests": {
+    "passed": 58,
+    "failed": 0,
+    "command": "uv run --locked --no-sync pytest -q tests/unit/test_web_profiles.py tests/unit/test_documentation_navigation.py tests/unit/test_release_publication.py",
+    "scope": "Previously existing profile tests, documentation navigation and publication guards; these do not cover the new failure sequences."
+  }
+}

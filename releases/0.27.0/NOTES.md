@@ -64,8 +64,13 @@ Owner Windows testing of0.26.9 covers local large-v2 transcription, recovery/clo
 playback and normal filter-enabled repair/uninstall with data preservation.0.27.0 retains that
 application behavior; its fresh model-free native/installer/provenance checks require their own
 run evidence. Unit tests are not GPU tests. Full disconnected operation, unavailable GPUs and
-every crash/failure path are not qualified. Full profile transfer and actual browser200% zoom
-must be recorded with their real scope or a stated maintainer exception in the release checklist.
+every crash/failure path are not qualified. The0.27.0 Windows profile trial confirmed
+personalization import, but found saved-work bugs: closing after import can fail with
+`GUI_WORKSPACE_NAME_EXISTS`; reimport after saving can fail with `GUI_PROFILE_INVALID`
+and duplicate workspace names can appear. Corrections are scheduled after the first release.
+Keep separate copies of valuable saved work; importing a profile is not a full work backup.
+Native zoom works at an unspecified scale; exact browser200% remains unmeasured. Full
+cross-platform profile/media migration remains untested.
 
 This first public release will become the reference for later public-version rollback tests;
 pre-filter internal-version transitions are intentionally excluded. There is no Store/MSIX,

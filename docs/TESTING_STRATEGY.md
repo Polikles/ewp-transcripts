@@ -1,8 +1,10 @@
 # Testing Strategy
 
 Owner update2026-12-03: native0.27.0 zoom PASS at an unknown percentage; do not record actual
-browser200% from that feedback. Run the bounded [profile transfer smoke test](checkpoints/2026-12-03-profile-transfer-smoke.md)
-now: PASS closes the exercised VM-fixture-to-Windows scope; FAIL becomes a post-release fix.
+browser200% from that feedback. The bounded [profile transfer smoke test](checkpoints/2026-12-03-profile-transfer-smoke.md)
+result: Windows personalization PASS, saved-work close/reimport FAIL; corrections are deferred
+AFTER release per owner decision. See the [failure reproduction](checkpoints/2026-12-03-profile-workspace-conflicts.md).
+The unmodified-record checks do not qualify import→save/close→reimport.
 Broader cross-platform GUI/media migration remains untested. Lowercase HEX palette repeat-import
 conflict is reproduced and deferred; canonical export-form testing does not erase that finding.
 

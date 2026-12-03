@@ -7,7 +7,13 @@
     "native_zoom": "PASS",
     "zoom_percent": null,
     "browser_200_percent": "NOT_MEASURED",
-    "windows_profile_gui": "PENDING"
+    "windows_profile_gui": "PARTIAL_FAIL",
+    "personalization_import": "PASS",
+    "close_save_after_import": "FAIL_GUI_WORKSPACE_NAME_EXISTS",
+    "reimport_after_save": "FAIL_GUI_PROFILE_INVALID_EXISTING_RECORD_CONFLICT",
+    "duplicate_workspace_names": "OBSERVED",
+    "own_backup_import_conflict": "OWNER_REPORTED_NOT_LOCALLY_REPLAYED",
+    "manual_delete_then_reimport": "OWNER_REPORTED_SUCCESS"
   },
   "local_fixture": {
     "schema": "ewp-profile-transfer-fixture-checks-v1",
@@ -60,5 +66,14 @@
       "ewp-profile-test-v1.json"
     ],
     "archive_exact_source_bytes": true
+  },
+  "follow_up": {
+    "checkpoint": "2026-12-03-profile-workspace-conflicts.md",
+    "fixes": [
+      "GUI-PROFILE-02",
+      "GUI-PROFILE-03"
+    ],
+    "timing": "AFTER_FIRST_RELEASE",
+    "additional_owner_test_requested": false
   }
 }

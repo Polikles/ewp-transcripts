@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Record the owner Windows profile trial as partial failure: personalization imports correctly,
+  but saved-work selection/close and reimport of edited records conflict and can produce duplicate
+  names. Reproduce controller failure paths and defer GUI-PROFILE-02/03 after the first release,
+  without changing the existing installer or requesting another owner test.
+
 - Prepare a short synthetic profile-transfer smoke test for Windows0.27.0, with backup/restore
   instructions and explicit missing-media/merge semantics. Record native zoom acceptance at an
   unknown percentage. Schedule a zoom indicator/reset and palette-case import correction after

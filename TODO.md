@@ -1,15 +1,17 @@
-# Current — owner 0.27.0 zoom PASS; profile smoke test pending, 2026-12-03
+# Current — profile preferences PASS; saved-work conflicts FAIL/deferred, 2026-12-03
 
-Owner freshly installed 0.27.0 after removing 0.26.9. Native zoom works; percentage unknown,
-so no actual browser200% claim. Add bottom zoom percentage + one-click100% reset AFTER release.
-Short synthetic profile transfer trial prepared: tests/manual/profile-transfer-v1/INSTRUKCJA-PL.txt.
-Owner returns five GUI PASS/FAIL results. PASS closes the exercised Windows transfer check;
-FAIL goes to post-release fixes, not an automatic new release blocker. Windows/WSL GUI and
-full media migration remain untested. Valid lowercase HEX palette repeated-import conflict
-reproduced locally and explicitly deferred after release; canonical exporter uses uppercase.
-Checkpoint: docs/checkpoints/2026-12-03-profile-transfer-smoke.md + paired evidence JSON.
-0.27.0 installer/source/provenance and approved report/policy unchanged. No rebuild/Actions/
-tag/Release performed. Public publication still requires a separate owner decision.
+Owner Windows0.27.0 profile test: personalization imports correctly. Closing after import can
+fail GUI_WORKSPACE_NAME_EXISTS; explicit save into imported record allows close, then original
+profile reimport can fail GUI_PROFILE_INVALID with existing-record conflict. Duplicate names
+observed; deleting the conflicting test record allowed import. Owner's own-backup import also
+reported conflict. Canonical fixture affected; separate from lowercase HEX palette bug.
+Local controllers reproduce name collision, save→reimport conflict and export→import duplicate
+path. No Windows GUI close or private owner-backup replay claimed. Overall PARTIAL FAIL;
+GUI-PROFILE-02/03 deferred AFTER release by owner decision, no additional owner tests now.
+Checkpoint: docs/checkpoints/2026-12-03-profile-workspace-conflicts.md + paired evidence JSON.
+Native zoom remains PASS/unknown percentage; indicator+100% reset remains after release.
+Installer/source/provenance and approved report/policy unchanged; no rebuild/Actions/tag/Release.
+Public publication still requires a separate owner decision.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -583,8 +585,20 @@ complete. Track policy public publication/date independently; prior six policy a
 - [ ] **GUI-PROFILE-01:** Normalize palette color case during profile collision comparison.
       Valid lowercase HEX input can create a redundant palette and a workspace conflict on repeat
       import. Reproduced locally2026-12-03; ordinary exporter uses uppercase. Fix AFTER release.
-      The prepared owner Windows smoke test uses canonical export form; any additional failure
-      from that trial also becomes a scoped post-release correction, per owner decision.
+      Canonical Windows smoke test later confirms additional saved-work bugs below, independent
+      of HEX case. Keep this separate normalization finding open.
+
+- [ ] **GUI-PROFILE-02 — AFTER FIRST RELEASE:** Fix profile-import selection/name versus active
+      autosave identity/catalog mismatch. Owner0.27.0 close can fail GUI_WORKSPACE_NAME_EXISTS;
+      explicit save into the selected imported record allows close. Preserve current work and
+      do not silently load/overwrite another record when merely selecting it. Add close/restart,
+      save-as-new/existing selection and default/custom catalog regressions.
+- [ ] **GUI-PROFILE-03 — AFTER FIRST RELEASE:** Reconcile imported snapshots after ordinary save.
+      Owner0.27.0 reimport fails GUI_PROFILE_INVALID and duplicate names appear. Local controllers
+      reproduce modified-record conflict and export→import duplication. Preserve edited work,
+      avoid ambiguous duplicate identities and partial imports; offer clear conflict handling.
+      Cover original-profile and synthetic backup restore after save/restart. Preferences PASS;
+      full saved-work transfer is FAIL/deferred. No new owner test requested before release.
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download
