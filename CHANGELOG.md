@@ -6,6 +6,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## 0.27.0 — 2026-12-03 (first public release candidate; not published)
 
+- Drain in-flight polling before the desktop self-test injects artificial busy state, and
+  ensure native GUI checks import the actual bundled application rather than a checkout path.
 - Include the actual native maintenance host in model-free Windows fixtures so new-version
   cleanup guards are exercised without removing the guard or touching an existing computer filter.
 - Prepare the first public release candidate with approved EN/PL security/privacy documents,

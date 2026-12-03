@@ -160,3 +160,25 @@ published checksum: Linux amd64 tar SHA256
 `a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033`.
 Version executable check PASS. This is maintainer verification tooling in temporary storage,
 not a shipped application dependency. No CLI login, PAT read or credential-store action.
+
+## Trial48 native self-test synchronization
+
+Run47136456964, source67fe12b5cdb166070f728195dce729121eb9c6e9: build/static payload/wizard
+PASS. Corrected real-host filesystem tests now12PASS/6SKIP. The desktop's first save phase passes
+(all rendered checks, close/save, controls); restore phase retains pending media and window/theme
+but fails the artificial Wait assertion. The small synthetic evidence archive15739163789,
+8352534B/SHA2562812fdf0c1e90f9e8232b7081c75385205578bf71ce6fe66ff2bd33ae4799fd0,
+was downloaded and checked before examining the report. It contains synthetic work only.
+
+Test harness race: `poll.Stop()` prevents later timer ticks but does not drain an in-flight
+async Poll. That real idle-state reply can clear the test's synthetic waiting state during
+CloseApplication's awaits; the backend intentionally has no real running job. Add a bounded
+`PauseTestPolling` await before both artificial-busy sequences. Production polling/close logic
+and real user jobs are unchanged. Qualify through another actual Windows run, not by weakening
+an assertion or raising an arbitrary sleep.
+
+Also restrict the source-test PYTHONPATH to its one build step; the native test must not import
+checkout source ahead of its bundled-app .pth. Add a direct packaged __file__ location assertion
+and remove inherited PYTHONPATH from the native test host. Current source contents were the
+same, but they must not mask future packaging defects. Release notes are now selected by the
+actual candidate version, so a later package cannot silently ship this release's notes.

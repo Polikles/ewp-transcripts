@@ -32,9 +32,6 @@ on:
       - 'scripts/setup-windows.ps1'
 permissions:
   contents: read
-env:
-  # Model-free tests import selected stdlib-only app modules without installing ML deps.
-  PYTHONPATH: ${{ github.workspace }}/src
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -66,6 +63,9 @@ jobs:
       - name: Prepare verified build tools
         run: python3 tools/prepare_distribution_tools.py --directory "$RUNNER_TEMP/installer-tools"
       - name: Installer transaction tests without ML dependencies
+        env:
+          # Only this source-test step: native desktop checks must import the bundled app.
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           mkdir -p "$RUNNER_TEMP/test-uv"
           tar -xzf "$RUNNER_TEMP/installer-tools/uv-linux.tar.gz" -C "$RUNNER_TEMP/test-uv"

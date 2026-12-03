@@ -89,6 +89,20 @@ def test_real_desktop_save_restart_focus_and_crash_owns_process_tree(tmp_path):
     subprocess.run([str(uv), "pip", "install", "--python", str(python), *packages], check=True)
     sites = venv / "Lib/site-packages"
     (sites / "ewp-test-source.pth").write_text(str(release / "app/src"), encoding="utf-8")
+    packaged_environment = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    # A checkout import path must never substitute the source tree for the installed payload.
+    subprocess.run(
+        [
+            str(python),
+            "-c",
+            "import ewp_transcripts,sys;from pathlib import Path;"
+            "assert Path(ewp_transcripts.__file__).resolve().is_relative_to("
+            "Path(sys.argv[1]).resolve())",
+            str(release / "app/src"),
+        ],
+        env=packaged_environment,
+        check=True,
+    )
     # A test-only site hook creates fake media-worker descendants inside the owned backend's job.
     # It is never included in the product; neither process imports ML or contacts a provider.
     (sites / "sitecustomize.py").write_text(
@@ -116,7 +130,7 @@ if os.environ.get("EWP_DESKTOP_MODE")=="1" and "gui" in sys.argv:
         for phase in ["save", "restore", "crash", "maintenance", "amd-interface", "light-restart"]:
             worker_record = tmp_path / f"{phase}-workers.json"
             report = evidence / f"{phase}.json"
-            environment = {**os.environ, "EWP_TEST_WORKER_RECORD": str(worker_record)}
+            environment = {**packaged_environment, "EWP_TEST_WORKER_RECORD": str(worker_record)}
             if phase == "amd-interface":
                 state = json.loads((root / "installation.json").read_text(encoding="utf-8"))
                 state["local_accelerator"] = "amd"

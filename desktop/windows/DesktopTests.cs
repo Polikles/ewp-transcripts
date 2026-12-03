@@ -28,6 +28,13 @@ sealed partial class DesktopWindow
         throw new TimeoutException("Desktop self-test condition timed out");
     }
     async Task<bool> ScriptFlag(string code) => await view.ExecuteScriptAsync(code) == "true";
+    async Task PauseTestPolling()
+    {
+        poll.Stop();
+        // Stop prevents future ticks; a previous async Poll may still be awaiting its reply.
+        // Drain it before the test injects artificial busy state that the real backend lacks.
+        await Until(() => Task.FromResult(!ticking));
+    }
     async Task TestFailure(Exception error)
     {
         string detail = error.Message + "\n" + backend.Diagnostic;
@@ -98,7 +105,7 @@ sealed partial class DesktopWindow
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
         }
         else Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "recovery restores pending media without restarting processing");
-        poll.Stop(); testBusy = true; testChoice = CloseAction.Stay;
+        await PauseTestPolling(); testBusy = true; testChoice = CloseAction.Stay;
         await CloseApplication(); Check(!closed && !waiting, "Keep working cancels native close");
         testChoice = CloseAction.Wait; await CloseApplication();
         Check(waiting && !closed && !backend.Process.HasExited, "Wait keeps the window and backend alive");
@@ -115,7 +122,7 @@ sealed partial class DesktopWindow
         await Until(async () => !Flag(await Ui("status"), "busy"));
         await CloseApplication();
         Check(!backend.Process.HasExited && !closed && view.IsEnabled && notice.Visibility == Visibility.Visible, "invalid work state refuses close and keeps backend/window alive");
-        poll.Stop(); testBusy = true; testChoice = CloseAction.Wait;
+        await PauseTestPolling(); testBusy = true; testChoice = CloseAction.Wait;
         await CloseApplication();
         notice.Children.OfType<Button>().Single(button => Equals(button.Tag, "wait")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check(!waiting && !closed, "waiting remains cancellable after an earlier save failure");

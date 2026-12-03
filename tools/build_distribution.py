@@ -27,9 +27,15 @@ PUBLIC_DOCUMENTS = (
     "docs/VERIFY_DOWNLOADS_PL.md",
     "docs/gui/installation.md",
     "docs/gui/pl/installation.md",
-    "releases/0.27.0/NOTES.md",
-    "releases/0.27.0/NOTES_PL.md",
 )
+
+
+def public_documents(version: str) -> tuple[str, ...]:
+    return (
+        *PUBLIC_DOCUMENTS,
+        f"releases/{version}/NOTES.md",
+        f"releases/{version}/NOTES_PL.md",
+    )
 
 
 def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[Path]:
@@ -74,7 +80,7 @@ def build(output: Path, downloads: Path, *, allow_dirty: bool = False) -> list[P
     ):
         sources["app/" + name] = source_bytes(name)
     # Explicit reviewed public documents only: never sweep in draft archives or evidence.
-    for name in PUBLIC_DOCUMENTS:
+    for name in public_documents(version):
         if name not in tracked or (ROOT / name).is_symlink():
             raise ValueError("A required public distribution document is missing or linked")
         sources["app/" + name] = source_bytes(name)
