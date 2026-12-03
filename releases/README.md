@@ -17,3 +17,7 @@ candidate until reviewed. It is explicitly `unpublished-candidate`, with publica
 false. A future Release must preserve the exact nine attested files plus Sigstore bundle and
 publish `RELEASE_SHA256SUMS.txt`; the original attested `SHA256SUMS.txt` remains unchanged.
 An internal trial version does not choose the first public version or authorize its publication.
+
+The concrete [0.27.0 review record](0.27.0/CHECKLIST.md) and [public EN/PL body](0.27.0/RELEASE_BODY.md)
+are prepared. The [owner-only publication workflow](../docs/PUBLISHING.md) requires an explicit
+manual action; no public tag/Release has been created by preparation.

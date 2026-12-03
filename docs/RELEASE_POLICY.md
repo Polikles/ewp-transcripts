@@ -94,8 +94,9 @@ This policy and checklist are formalized. Candidate 0.26.10 implements a third j
 final-byte attestations, independent build fingerprint checks, cryptographic identity verification
 and generation of an unpublished version index. See [procedure](ATTESTATION_WORKFLOW.md) and
 [live qualification checkpoint](checkpoints/2026-12-03-release-provenance.md). Local unit tests
-alone do not qualify real issuance/verification. No automatic publisher or tag operation exists;
-the explicit owner decision remains the manual application-publication gate. Short-lived OIDC
+alone do not qualify real issuance/verification. A separate owner-only manual workflow now provides publication; it has no push trigger.
+The explicit owner dispatch/confirmation remains the application-publication gate, with scoped
+repository write permission only in that job. See [publication](PUBLISHING.md). Short-lived OIDC
 permissions are limited to that final job; public-only standard runners and7-day retention remain.
 Release assets and provenance must be retained beyond CI expiry. Signing remains deferred.
 

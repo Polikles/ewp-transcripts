@@ -15,7 +15,7 @@ WebView2, Windows paths, shortcuts or process-lifetime handling actually work on
 GitHub-hosted Windows machines provide those checks. This external service and its resource use
 should have been explained to the owner before use; this page records the missing explanation.
 
-There is one workflow, **Installer build and Windows startup**:
+The distribution workflow is **Installer build and Windows startup**:
 
 | Job | Runner | Purpose | Timeout |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ It starts on manual `workflow_dispatch` or a push to `main` matching the paths l
 installer/desktop sources, their build/tests, selected GUI/runtime/model-setup files and the version.
 It has no scheduled trigger, automatic public release, deployment, tag creation or publishing step.
 Build/native tokens have `contents: read`. Only `attest` adds job-scoped `id-token: write`
-and `attestations: write`, restricted to the original repository/main. No job has release-write
+and `attestations: write`, restricted to the original repository/main. No distribution job has release-write
 permission. Referenced GitHub actions are pinned by full commit SHA.
 
 The CI checks use synthetic data and small non-ML GUI dependencies. They do not download speech
@@ -150,3 +150,13 @@ first run fromd6dd924, including47 installer groups,18 filesystem cases and six 
 Both archive digests and final products were verified/copied to the VM; see
 [qualification evidence](checkpoints/2026-11-26-release-readiness-evidence.json). No new billing audit
 or physical GPU inference qualification is implied.
+
+## Separate owner-only publisher
+
+[release.yml](../.github/workflows/release.yml) is manual only, with an unchecked-by-default
+publication confirmation and original/triggering owner checks. It is not started by source pushes.
+Only that guarded job gets `contents: write` plus `actions: read`; no OIDC/PAT/signing key is added.
+It requires the owner-approved source tag, reuses the already attested source/run, creates a draft and verifies actual uploaded/downloaded
+bytes before making it public. Existing drafts/releases are never overwritten automatically.
+Standard public Ubuntu only,20-minute timeout,7-day small receipt artifact; no paid budgets change.
+Live publication awaits the owner's dispatch. [Procedure, costs and boundaries](PUBLISHING.md).

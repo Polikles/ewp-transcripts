@@ -1,0 +1,52 @@
+name: Publish reviewed release (owner only)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Reviewed candidate version
+        required: true
+        type: string
+        default: '0.27.0'
+      approve_publication:
+        description: Publish reviewed unsigned version publicly, with recorded test limits
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: publication-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ inputs.approve_publication && github.event.repository.private == false && github.repository == 'Polikles/ewp-transcripts' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_HOST: github.com
+      EWP_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve the maintainer-reviewed candidate
+        id: candidate
+        run: python3 tools/publish_release.py resolve --version "$EWP_VERSION" --output "$RUNNER_TEMP/publication-context.json"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-release-candidate
+          run-id: ${{ steps.candidate.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify, create draft, upload, read back and publish exact reviewed bytes
+        run: python3 tools/publish_release.py publish --approve --version "$EWP_VERSION" --directory candidate --output "$RUNNER_TEMP/publication-receipt.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publication-receipt
+          path: ${{ runner.temp }}/publication-receipt.json
+          if-no-files-found: error
+          retention-days: 7

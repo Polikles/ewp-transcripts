@@ -1,0 +1,167 @@
+{
+  "schema": "ewp-release-preparation-evidence-v1",
+  "date": "2026-12-03",
+  "version": "0.27.0",
+  "application_source": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+  "distribution_run": 47139470806,
+  "distribution_url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47139470806",
+  "all_distribution_jobs_pass": true,
+  "attestation_id": 75860502,
+  "attestation_url": "https://github.com/Polikles/ewp-transcripts/attestations/75860502",
+  "actual_cli_version": "2.106.0",
+  "ci_and_independent_crypto_checks": 9,
+  "independent_verification": {
+    "bundle_sha256": "1300718ac5e5657973f0beafaa63cb833f6aa25a051465cc96a3acb269df6737",
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced",
+    "payload_sha256": "376452d6c51a35106e5d54f528b0f86a60cfcfa84e5fbc6c995d4c8472087732",
+    "publication": false,
+    "repository": "Polikles/ewp-transcripts",
+    "result": "PASS",
+    "run_attempt": "1",
+    "run_id": "47139470806",
+    "schema": "ewp-provenance-verification-v1",
+    "source_commit": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+    "source_ref": "refs/heads/main",
+    "verified": [
+      {
+        "name": "EwP-0.27.0-ubuntu-x64.tar.gz",
+        "sha256": "99a57b4a9d709ff4a39feb1b22726d06d666ad707f25200744d2a2a736dfc800"
+      },
+      {
+        "name": "EwP-0.27.0-ubuntu-x64.zip",
+        "sha256": "5c9a2fbef68b33eafad292386bc05c98b6ccbec3549693adc1ceac1721b1f2f3"
+      },
+      {
+        "name": "EwP-0.27.0-windows-x64.zip",
+        "sha256": "76cb32b428de02265f1e708834861d2ac6b2fcbaf19d88f5ae30876319d17b38"
+      },
+      {
+        "name": "EwP-Setup-0.27.0.exe",
+        "sha256": "13b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5"
+      },
+      {
+        "name": "Install-EwP-0.27.0.ps1",
+        "sha256": "28c18c5ca1702587716b76334e92e753ba5a4fb64adec074d315a5608bb1957e"
+      },
+      {
+        "name": "Install-EwP-0.27.0.sh",
+        "sha256": "05b6d1f162726b0734876868bb13dfe6f0758a1b2157f7c98b57a40e8bbb3a33"
+      },
+      {
+        "name": "README.txt",
+        "sha256": "0945d9d62a8bcc11e9de40c6a77dd40c9f443b1be835f51da84081248529a398"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "sha256": "5c6b6afe7640c8e3d3d3c982774d99eaf5d6fa13e7317f6c182abac8a5b25546"
+      },
+      {
+        "name": "release-manifest.json",
+        "sha256": "f06c705291942a2ab3e9b29e18f7ff0233507bcfec0cc4a186e4110319361ec1"
+      }
+    ],
+    "verifier_version": "2.106.0",
+    "version": "0.27.0",
+    "workflow": ".github/workflows/distribution.yml"
+  },
+  "independent_package_review": {
+    "schema": "ewp-independent-candidate-review-v1",
+    "result": "PASS",
+    "version": "0.27.0",
+    "source": "a441d46d94b8818de5ae603a239ed2a1748e83b3",
+    "archive_sha256": "2f8da240116286510c2c90a716c9be9ffe1a29f78f4517c5f8aff9f0669d7abe",
+    "archive_bytes": 267803790,
+    "committed_members_checked": 496,
+    "public_security_documents": {
+      "docs/security/2026-12-03-security-privacy-review-EN-v20.md": "2b045ea6ebc1bacb54c636607d43ea7814d2ff25405a24856d6a15b14892284e",
+      "docs/security/2026-12-03-security-privacy-review-PL-v20.md": "a917f4630144a71ae5224e5d0f73f49667bbefbee521da35320e80097c63620b",
+      "docs/security/privacy-policy-EN-v2.txt": "e6764503d02039bf0b1789a2624c353e7742d201ce73ac8f7cefe1414884fadf",
+      "docs/security/privacy-policy-PL-v2.txt": "6111ffa7524baa2c1b83d4df9a0982c17b5c522c776be01a7d80d709ce0c1d6d"
+    },
+    "upstream_licenses": [
+      "windows:licenses/dotnet-LICENSE.txt",
+      "windows:licenses/dotnet-THIRD-PARTY-NOTICES.txt",
+      "windows:licenses/uv-LICENSE-APACHE.txt",
+      "windows:licenses/uv-LICENSE-MIT.txt",
+      "windows:licenses/webview2-LICENSE.txt",
+      "windows:licenses/windowsdesktop-LICENSE.txt",
+      "ubuntu:licenses/uv-LICENSE-APACHE.txt",
+      "ubuntu:licenses/uv-LICENSE-MIT.txt"
+    ],
+    "runtime_and_model_pins_changed": false,
+    "publication": false
+  },
+  "publisher_read_only_check": {
+    "assets": {
+      "EwP-0.27.0-ubuntu-x64.tar.gz": "99a57b4a9d709ff4a39feb1b22726d06d666ad707f25200744d2a2a736dfc800",
+      "EwP-0.27.0-ubuntu-x64.zip": "5c9a2fbef68b33eafad292386bc05c98b6ccbec3549693adc1ceac1721b1f2f3",
+      "EwP-0.27.0-windows-x64.zip": "76cb32b428de02265f1e708834861d2ac6b2fcbaf19d88f5ae30876319d17b38",
+      "EwP-Setup-0.27.0.exe": "13b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5",
+      "Install-EwP-0.27.0.ps1": "28c18c5ca1702587716b76334e92e753ba5a4fb64adec074d315a5608bb1957e",
+      "Install-EwP-0.27.0.sh": "05b6d1f162726b0734876868bb13dfe6f0758a1b2157f7c98b57a40e8bbb3a33",
+      "README.txt": "0945d9d62a8bcc11e9de40c6a77dd40c9f443b1be835f51da84081248529a398",
+      "RELEASE_SHA256SUMS.txt": "41fa2b9a3db2557415eb1951e38aa204762025cddbfdec8cdc86214dbc1ce2c1",
+      "SHA256SUMS.txt": "5c6b6afe7640c8e3d3d3c982774d99eaf5d6fa13e7317f6c182abac8a5b25546",
+      "attestation.sigstore.json": "1300718ac5e5657973f0beafaa63cb833f6aa25a051465cc96a3acb269df6737",
+      "release-manifest.json": "f06c705291942a2ab3e9b29e18f7ff0233507bcfec0cc4a186e4110319361ec1"
+    },
+    "publication": false,
+    "result": "PASS_CANDIDATE_ONLY"
+  },
+  "publisher_local_tests": 35,
+  "publisher_live_mutation_tested": false,
+  "publication_performed": false,
+  "tag_created": false,
+  "signing": "unsigned",
+  "policy_first_publication": "2026-12-03",
+  "quality": {
+    "passed": 1417,
+    "skipped": 20,
+    "known_warnings": 2,
+    "lint": "PASS",
+    "format": "PASS",
+    "mypy": "PASS",
+    "integration_passed": 19,
+    "integration_deselected": 4
+  },
+  "windows": {
+    "wizard": "PASS",
+    "filesystem_tests": 18,
+    "six_phase_desktop_lifecycle": "PASS",
+    "amd_dll_import": "PASS",
+    "gpu_inference": false
+  },
+  "artifacts": [
+    {
+      "id": 15743882063,
+      "name": "verified-release-candidate",
+      "bytes": 267803790,
+      "sha256": "2f8da240116286510c2c90a716c9be9ffe1a29f78f4517c5f8aff9f0669d7abe"
+    },
+    {
+      "id": 15743075891,
+      "name": "installer-test-package",
+      "bytes": 267792106,
+      "sha256": "449accf0aa3a0cf514ece74b530674031fb9a5b1d1d4e743d7c31809ad4bd763"
+    },
+    {
+      "id": 15743437061,
+      "name": "native-windows-startup-evidence",
+      "bytes": 17431988,
+      "sha256": "977431df050820945dc591dba2c2038e6ed4a538708b4442c52474f66fa73f16"
+    }
+  ],
+  "ci_expiry": "2026-12-10",
+  "paid_budget_changed": false,
+  "larger_private_gpu_runner_added": false,
+  "scope_limits": [
+    "Full offline operation not guaranteed",
+    "Full manual profile transfer not requalified",
+    "Actual browser 200% zoom not qualified",
+    "AMD physical inference not qualified",
+    "Experimental main-browser filter remains manual/default OFF with helpers outside scope"
+  ],
+  "tag_creation": "Pending owner approval; existing SSH step, never performed by publisher",
+  "publisher_requires_existing_tag": true,
+  "release_api_target_commitish": "omitted; existing verified tag is authoritative"
+}

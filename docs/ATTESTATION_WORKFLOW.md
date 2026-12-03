@@ -17,12 +17,13 @@ The job uses GitHub's short-lived OIDC identity and ephemeral workflow token; it
 developer certificate, signing key or new repository secret. Provenance is public. Do not put
 recordings, transcripts, private logs, credentials or private review evidence in its inputs.
 
-The workflow has no `contents: write`, publication command, tag creation or release trigger.
+The distribution workflow has no `contents: write`, publication command, tag creation or release trigger.
 A push can publish source/documents and run CI; it does not publish an application Release.
 The maintainer must separately approve the concrete version, notes, checks and final bytes.
 A protected environment with mandatory other-person approval is not assumed to work for a
-solo maintainer. The current publication gate is the explicit maintainer decision and manual
-publication procedure, with no automatic publisher possessing write permission.
+solo maintainer. The publication gate is the explicit owner dispatch described in
+[owner-controlled publication](PUBLISHING.md). Its separate manual job receives repository-scoped
+write permission only after that guard; ordinary pushes do not publish.
 
 ## Exact files and validation
 

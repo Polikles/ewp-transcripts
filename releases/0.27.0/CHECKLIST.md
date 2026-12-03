@@ -7,22 +7,26 @@ the pre-1.0 feature-release rule. Do not reuse the0.26.10 trial's hashes or atte
 | --- | --- |
 | General security/privacy review | DONE: owner-corrected final EN/PL v20 accepted2026-12-03; F01–F11, dependency findings, third-party/offline/filter limits retained. Reports unchanged in this task. |
 | Privacy policy | DONE: approved EN/PL v2; first public publication/effective2026-12-03 at public source0410674; administrative headers recorded in fc70c49. |
-| Unique version/source | Version0.27.0 prepared; exact clean source and workflow run PENDING. |
+| Unique version/source | DONE: sourcea441d46d94b8818de5ae603a239ed2a1748e83b3, run47139470806; no public tag/Release yet. |
 | Changelog and release notes | EN/PL draft notes here; changelog dated candidate section. Final public date/status must match actual publication. |
 | Component/advisory compatibility review | Scoped dated record in active provenance checkpoint; existing reviewed inventory/pins retained. CLI policy bugs fixed in minimum2.102.0 enforced. No fresh broad ML/GPU campaign claimed. |
-| Quality/static/integration | PENDING final candidate run; provenance trial gate1382PASS/20skip/2known fork warnings; integration19PASS/4deselected. |
-| Native final-package checks | PENDING actual0.27.0 installer/desktop/filesystem/AMD-library CI; no GPU inference or owner UI acceptance inferred. |
+| Quality/static/integration | DONE: artifact source1382PASS/20skip/2known warnings; current publication tooling1417PASS/20skip/2known warnings; integration19PASS/4deselected. |
+| Native final-package checks | DONE: actual final wizard,18 filesystem cases, six-phase desktop lifecycle and AMD-library import PASS. Model-free tests; no GPU inference or new owner UI acceptance inferred. |
 | Existing owner application acceptance |0.26.9 UI/local ASR/save/restart/filter/repair/uninstall PASS;0.27.0 retains application/runtime/model behavior. No forced repeat of accepted unchanged scenarios. |
 | Profiles | Synthetic transfer/consent/credentials/dictionaries/palettes tests pass; full manual Windows/WSL transfer remains unqualified/provisionally accepted. Record an actual scenario or owner exception before public publication. |
 | Browser200% | Previously optional/unperformed; included in upcoming-release scenarios. Record actual browser zoom scope or owner exception; viewport/DPI changes are not a substitute. |
-| README/help/hardware/license/notices/package | Exact committed documents and license/runtime inventory must be checked against final bundle. Public policy/report/verification/installation documents have an explicit allowlist. No archive/evidence sweep. |
-| Final bytes/manifest/bootstrap | PENDING original build fingerprint, platform/hash/source manifests, all final sizes/digests and static bootstrap identity. Public URL retrieval is a post-publication check. |
-| Real provenance | PENDING successful0.27.0 final-job issuance and nine cryptographic verifications; trial0.26.10 proof is not proof for changed bytes. |
-| Durable retention/index | PENDING independent download/reverification and preserved bundle/checksums; keep2–3 released versions. No large EXE Git blobs/LFS. |
+| README/help/hardware/license/notices/package | DONE:496 actual Git blob comparisons; Windows6/Ubuntu2 upstream licenses; four approved policy/report files match source; help mirrors identical; pins unchanged. Archives/draft notes excluded. |
+| Final bytes/manifest/bootstrap | DONE: producer fingerprint/platform/source/static bootstrap and all final hashes validated; installer142416718B. Actual public URL retrieval follows publication. |
+| Real provenance | DONE: attestation75860502, nine CI crypto checks, nine independent VM checks, nine readonly publisher checks. Actual sourcea441d46; no reliance on a saved PASS JSON alone. |
+| Durable retention/index | DONE: exact final archive/EXE/provenance/receipts preserved on VM, reviewed metadata here. CI staging expires2026-12-10. Keep2–3 released versions; no large Git blobs/LFS. |
 | Unsigned disclosure | DONE in EN/PL notes, README and package instructions; signing deferred. Attestations are not Authenticode or a safety verdict. |
-| Owner publication decision | REQUIRED after concrete candidate/evidence. No tag/Release may be created based on this draft. |
+| Owner publication decision | NEXT: explicit owner-only manual workflow with approve_publication=true, reviewing this candidate and recorded test limits. Workflow ready/local checks pass; live mutation is not yet exercised. |
 | Post-publication downloads | PENDING actual immutable Release/tag/assets, independent downloaded hashes/provenance, Windows/Ubuntu bootstrap URLs. |
 | Pages | Required immediately after first release, separate planned deployment. |
 
 Primary current checkpoint: [release provenance](../../docs/checkpoints/2026-12-03-release-provenance.md).
 Reusable policy/checklist: [policy](../../docs/RELEASE_POLICY.md) / [template](../../docs/RELEASE_CHECKLIST.md).
+
+Prepared public text: [EN/PL release body](RELEASE_BODY.md). Activation and failure boundaries:
+[owner-only publishing](../../docs/PUBLISHING.md). Machine evidence:
+[qualification](../../docs/checkpoints/2026-12-03-release-provenance.evidence.json).

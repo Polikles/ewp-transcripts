@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Add an owner-only manual publication workflow. It rechecks the reviewed candidate and an
+  owner-approved existing source tag, creates a draft and uploads eleven files, downloads and verifies them before
+  publication, and refuses existing releases or mismatched data. No PAT or automatic dispatch.
+  This workflow revision does not rebuild or relabel the already attested0.27.0 package.
+
 ## 0.27.0 — 2026-12-03 (first public release candidate; not published)
 
 - Keep release-note drafts in the review index and exclude them from installed files; make

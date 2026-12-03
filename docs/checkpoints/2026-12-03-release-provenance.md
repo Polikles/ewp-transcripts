@@ -203,3 +203,98 @@ installed files; approved policies/reports and user verification/installation te
 allowlisted. Publication wording in packaged user text is made valid for candidates and actual
 published releases. Regenerate and re-attest the exact final0.27.0 bytes from that new source;
 do not reuse trial49's hashes or label it the final delivery. No GUI/runtime/model behavior change.
+
+## Final candidate qualification and durable retention
+
+[Run50/47139470806](https://github.com/Polikles/ewp-transcripts/actions/runs/47139470806), source
+**a441d46d94b8818de5ae603a239ed2a1748e83b3**, ALL THREE JOBS PASS. Windows filesystem18PASS,
+six-phase actual native desktop test1PASS, AMD DLL/import1PASS (no GPU inference), real WPF
+wizard/source/version/static payload checks PASS. Actual CLI2.106.0 issues
+[attestation75860502](https://github.com/Polikles/ewp-transcripts/attestations/75860502), then
+verifies all nine final subjects under the expected repository/workflow/source/ref/hosted policy.
+Verified artifact15743882063,267803790B/SHA256
+2f8da240116286510c2c90a716c9be9ffe1a29f78f4517c5f8aff9f0669d7abe. Native evidence15743437061,
+17431988B/SHA256977431df050820945dc591dba2c2038e6ed4a538708b4442c52474f66fa73f16.
+Original artifact15743075891,267792106B/SHA256449accf0aa3a0cf514ece74b530674031fb9a5b1d1d4e743d7c31809ad4bd763.
+
+The final archive was independently downloaded through the connector, matched to the API digest,
+strictly unpacked (exact13 files) in scratch, and verified again on the VM using official CLI2.106.0
+with no login/PAT/token and an independent expected source SHA. All nine crypto checks PASS.
+496 source/control Git blob comparisons PASS; Windows6/Ubuntu2 upstream license files present;
+four approved report/policy files exactly match source; archives/draft release notes excluded.
+Toolchain/model/uv pins match the owner-tested0.26.9 source. EN/PL installed help matches source docs.
+Installer142416718B/SHA25613b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5.
+Durable archive/EXE/bundle/manifest/verification copies are in
+`deliveries/ewp-release-candidate-0.27.0-a441d46/` OUTSIDE Git, exact-copy hashes checked.
+Index/checksums/CI verification are copied under releases/0.27.0 as UNPUBLISHED candidate metadata.
+No tag/Release created. CI copies expire2026-12-10; VM copies remain. No relabel/rebuild after handoff.
+
+Final artifact-source local gate1382PASS/20SKIP/2known fork warnings, Ruff/format/mypy clean;
+integration19PASS/4deselected. Subsequent publication tooling has its own local gate below and
+is not shipped in or claimed as the source of the already attested package.
+
+## Owner-only publication route
+
+Connected GitHub tools cannot create Releases/upload binaries, and the VM Deploy Key is not an API
+credential. Prepare a separate owner-only main/public `workflow_dispatch`, false-by-default
+confirmation, pinned Actions, standard Ubuntu/20min and scoped contents-write/actions-read token.
+No automatic trigger, PAT, signing key, paid-budget change or live publisher invocation. Explicit
+GitHub owner action is now the next required action; see PUBLISHING and the candidate checklist.
+
+The publisher resolves the reviewed index, verifies actual candidate bytes/crypto and original
+successful run, refuses existing release/draft/wrong tag, then creates exact tag/draft and uploads
+11 assets. It downloads every server asset, rechecks hashes and nine signatures before publication.
+Failures leave inspected state; no overwrite/deletion/automatic retry. A failure after the final
+API commit can still leave a published release and must not be blindly retried. Actor checks do
+not defend against compromise of trusted main/owner/VM. This new repository-write token exists
+only in that explicitly dispatched job; no application credential handling changes.
+
+Publisher CLI minimum2.106.0 explicitly covers the newer API/terminal advisories because this
+route uses API/release commands. Read-only `resolve` and `check` pass against the REAL final
+candidate; check performs nine real cryptographic checks without publication. Local tests cover
+owner/context/approval, source/run/index/digest/tag mismatches, server bytes/size and crypto failure
+before publication. Live tag/Release/upload/publish behavior is NOT claimed tested before the
+owner dispatch. This is separate from the already live-qualified attestation pipeline.
+
+Footprint: final build artifact267792106B + verified candidate267803790B + native evidence17431988B,
+all7days. Provenance adds one roughly268MB temporary copy plus small JSON; persistent release assets
+outlive CI expiry. Six controlled public distribution runs45–50 were used, four failures retained
+with causes/fixes above,49 and50 successful. No larger/private/GPU runner or paid service/budget
+was enabled. These archive sizes/log spans are not an account invoice or proof of unlimited storage.
+
+## Final handoff state
+
+Publication-tool boundary suite35PASS; full current tooling gate1417PASS/20SKIP/2known fork
+warnings, Ruff/format/mypy clean. Artifact-source gate remains1382PASS; these counts refer to
+separate source snapshots, not a fictional single CI run. Final artifact-source integration
+19PASS/4deselected. Actual readonly publisher check on the real candidate PASS, with nine fresh
+CLI crypto checks and no owner context/PAT/login/publication. Mutation paths remain mock-tested
+until the owner's first real manual dispatch. Paired reviewed content-free evidence is
+2026-12-03-release-provenance.evidence.json. Receipt records app/build source separately from the
+later publication-tool source. Transfers are bounded to600s, other release commands120s, whole
+job20min; command output is captured/bounded and errors never echo raw credential-bearing text.
+
+NEXT requires owner decision/action: review0.27.0 public body/checklist and explicitly dispatch
+Publish reviewed release on main/version0.27.0/approve_publication=true. That authorizes the
+actual public tag and Release with recorded test limits. If the owner wants remaining manual
+profile/200% cases first, those remain unqualified rather than silently labelled PASS. Earlier
+security report/policy and offline/F11 residual acceptance remain valid; no repeat approval/test
+campaign is requested. No manual publication dispatch, tag or Release has been performed here.
+After publication: independent anonymous downloads/URL/hash/provenance checks, publication/index
+metadata and immediately the planned Pages work. No new post-release feature is started now.
+
+## Final API permission review supersedes automatic tag proposal
+
+Official GitHub Release create/update docs explicitly require Workflows-write if the explicit
+resolved target differs in workflow contents from default main; GITHUB_TOKEN cannot obtain that
+permission. The candidate a441d46 predates the publisher file. No credential scope is widened.
+Final publisher now REQUIRES an existing owner-approved exact-source tag and omits the unused
+Release target_commitish field (existing-tag contract); it never creates/modifies refs. A missing
+or wrong tag fails before a draft/write. Source is still checked against signed a441d46 before
+and after publication. This is NOT a fallback to tagging newer HEAD. Owner first approves the
+public version/tag, agent pushes that tag through existing SSH, then owner dispatches the manual
+Release job.35 boundary cases still PASS, including absent-tag denial/default target handling;
+full final tooling1417PASS/20SKIP/2known warnings. No live tag/API-write test or publication done.
+Primary refs: GitHub REST releases#create-a-release and #update-a-release (checked2026-12-03),
+GITHUB_TOKEN concepts (repo scope/lifetime/no recursive release-trigger promise). Earlier draft
+proposal of CI tag creation above is retained as history and is superseded by this final design.

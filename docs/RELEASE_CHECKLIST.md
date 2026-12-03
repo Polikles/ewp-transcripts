@@ -46,7 +46,8 @@ not replace those checks or the manual maintainer publication decision.
 - [ ] Unsigned/signed status, relevant warnings and verification steps are accurate and visible.
 - [ ] Bootstrap URLs and embedded hashes prepared for this exact immutable public version.
 - [ ] Versioned releases/ metadata links to the actual Release assets; retention/archival follows the accepted design.
-- [ ] Owner explicitly approves publication after reviewing the complete candidate/evidence.
+- [ ] Owner explicitly approves publication after reviewing the complete candidate/evidence,
+      through the owner-only [manual publication workflow](PUBLISHING.md) or an explicitly recorded decision.
 
 ## After publication
 

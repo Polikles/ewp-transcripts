@@ -1,3 +1,35 @@
+# Current — 0.27.0 qualified; owner publication action next, 2026-12-03
+
+SEC-01/PRIV-01 APPROVED and publicly published on2026-12-03; policy first effective date is
+2026-12-03 independently of future app release. Canonical report EN/PL v20 unchanged; policy v2
+only records actual publication metadata. Old reports/archive/deliveries remain immutable.
+REL-01 COMPLETE: actual run50/47139470806 from app sourcea441d46d94b8818de5ae603a239ed2a1748e83b3
+passes build, Windows and attestation jobs; attestation75860502; nine crypto subjects verified
+in CI, independently on VM and by readonly publisher.496 source/control Git blobs and8 upstream
+license files checked; no model/runtime pin change.35 new publisher guard/ordering/error tests.
+Final app-source gate1382PASS; current tooling gate1417PASS/20SKIP/2known warnings; integration
+19PASS/4deselected. Actual native wizard,18 filesystem cases, six-phase desktop and AMD import
+PASS; no inference/whole-egress/full-offline/manual profile transfer/actual200% claim.
+REL-02 index and owner-only MANUAL publisher ready: trusted main/owner/triggering owner/public
+repo, false-by-default confirmation, scoped contents-write/actions-read only in that job. Exact
+reviewed signed bytes/run, no rebuild/overwrite/delete; draft upload+server readback+crypto BEFORE
+publication. No PAT/signing key or paid budget change. Local/readonly checks pass; live publisher
+mutation awaits owner. SSH source writes do not remove the need for the owner's final decision.
+REL-03 candidate0.27.0 ready; EN/PL public body/checklist/index under releases/0.27.0. Durable
+archive/EXE/provenance in deliveries/ewp-release-candidate-0.27.0-a441d46 OUTSIDE Git, exact copies.
+EXE142416718B/SHA25613b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5.
+ZIP267803790B/SHA2562f8da240116286510c2c90a716c9be9ffe1a29f78f4517c5f8aff9f0669d7abe.
+Checkpoint docs/checkpoints/2026-12-03-release-provenance.md + paired .evidence.json.
+NEXT OWNER: approve public release/tag after reviewing the body/test limits. Agent then pushes
+exact source tag via existing SSH; owner dispatches Publish reviewed release on main/version0.27.0/
+approve_publication=true. Publisher requires that tag (no Workflows-write/PAT). App tag/
+Release NOT created, workflow NOT dispatched. CI staging expires2026-12-10; VM copies durable.
+After publication: independent anonymous downloads/bootstrap/hash/provenance; update metadata,
+then required Pages. Quick update/MSIX/other backlog remain after first release. No unchanged
+ASR/privacy/maintenance repeat or report/policy reapproval requested. Filter stays manual/OFF.
+This active block supersedes dated pending/NO PUSH/Actions restrictions below. Approval prerequisites
+have been met; source/docs were pushed for the controlled trial, not an app Release.
+
 # Current — REL-01/REL-02 provenance candidate 0.26.10, 2026-12-03
 
 SEC-01/PRIV-01 are APPROVED; no repeat approval or Windows ASR/filter/maintenance campaign.
@@ -475,9 +507,9 @@ AMD Windows ASR remains experimental/physically untested; alignment/diarization 
 | SEC-01 | COMPLETE: owner accepts EN v19/remaining limits on2026-12-03. Final standalone EN/PL v20 includes data/secrets/VM access, all findings/tests/tradeoffs/145 advisory rows and explicit no-full-offline guarantee despite dependency-network hardening. No publication or new qualification inferred. |
 | SEC-02 | After general report: applicability research and separate local EN framework mapping; not an additional first-release gate. |
 | PRIV-01 | COMPLETE: owner approves corrected PL v2 on2026-12-03; EN aligned. First effective date is public policy publication independently of the app; later changes use stated modification dates. Public date/source/location tracked separately. |
-| REL-01 | FIRST-RELEASE GATE: implement and verify final-byte artifact attestations, with limited permissions and no Windows-signature claim. |
+| REL-01 | COMPLETE: run50 plus independent VM/publisher checks verify nine final subjects for0.27.0; exact source/digests recorded. No Authenticode/safety claim. |
 | INST-01 | Existing-install quick entry: older → Quick update; same → Repair/reinstall; newer → linked newer installer; Other actions always available. AFTER first release; safely select target if multiple roots exist. |
-| REL-02 | Implement ACCEPTED GitHub Release assets plus versioned releases/ metadata/links/checksums; no large EXE Git blobs or LFS. Preserve 2–3 versions, decide older archival. |
+| REL-02 | READY: reviewed versioned index plus owner-only manual publisher; draft/readback/hash/crypto gates, no PAT/overwrite. Live publication awaits owner dispatch. Preserve2–3 versions; no large Git blobs/LFS. |
 | REL-03 | Final version/source/package, changelog and release description, matching docs/hardware/licenses/notices, per-version checklist and owner publication decision. |
 | REL-04 | Deliberate first public release, then actual download/bootstrap/hash/provenance verification. |
 | WEB-01 | Required GitHub Pages site AFTER first release per the owner's final sequencing statement; prepare earlier, link repository/latest installer/versioned Releases and privacy/verification information. |
