@@ -1,11 +1,13 @@
 # Experimental native main-browser filter: integration contract
 
-Current Windows feedback2026-12-02:0.26.8 embedded test, ordinary local safeguards and live
-disable pass in metadata. Owner observes successful explicit administrator verification in GUI;
-the later enabled ZIP retains a subsequently cancelled verify, not the earlier full result.
-0.26.9 adds ONLY themed post-consent progress and concise EN/PL status copy. Checks, partial/
-full distinction, UAC authority and filter scope remain. [UI checkpoint](../checkpoints/2026-12-02-f11-filter-ui-feedback.md).
-Actual new progress behavior/added WPF assertions await a brief visual check; no ASR repeat.
+Current Windows feedback, 2026-12-03: 0.26.9 UI steps 1–4 and the scoped enabled-filter
+repair/uninstall series PASS. The reviewed cumulative metadata has four stages/19 passing checks;
+repair preserves owned identity/configuration and publishes a new same-version runtime. Uninstall
+removes exact owned rule/policy/control/app artifacts while preserving 106 model/22 work files by
+presence/size. Two setup reports corroborate diagnostics and cleanup; owner confirms program files
+removed before wizard close. [Maintenance review](../checkpoints/2026-12-03-f11-maintenance-review.md).
+This adds no network-denial proof or owner residual/default-on acceptance. Manual/OFF remains.
+Current update/pre-public rollback trials are excluded; first public release is the future baseline.
 
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
 chooses MANUAL enablement in the first test package. This is a candidate for Windows tests,
@@ -77,7 +79,7 @@ negative ownership/shape/scope cases, source/bridge/locale tests and locked nati
 These do not qualify Windows AppControl/firewall/elevation. Basic toggle/configuration and
 progress UI have owner Windows passes through0.26.9. Current owner-authorized follow-up is ONLY
 repair and confirmed uninstall with filter ON, preserved selected work/models and exact-owned
-cleanup verification. No current update/rollback/legacy-version trial; future transition tests
+cleanup verification; these normal branches now PASS on the owner workstation. No current update/rollback/legacy-version trial; future transition tests
 use the FIRST PUBLIC RELEASE as their reference. Existing code/negative cleanup tests remain,
 but these excluded Windows branches are not claimed qualified or made a pre-release test gate.
 Cloud stays Python-owned; use synthetic/no-spend transport checks. Direct own-rule denial proof
@@ -93,8 +95,9 @@ Primary references rechecked2026-12-02:
 - [New processes need restart for tags](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/appidtagging/debugging-operational-guide-appid-tagging-policies)
 - [PolicyAppId grammar/device scope; no Home qualification from CSP edition table](https://learn.microsoft.com/windows/client-management/mdm/firewall-csp)
 
-Full component review and exact candidate evidence go in the paired task checkpoint. No production
-default acceptance, new final report/policy/PL, attestations, push, Actions or publication implied.
+Full component review and exact candidate evidence remain in the paired task checkpoints. EN v19
+now includes maintenance results for owner review. No production-default acceptance, final policy/PL,
+attestations, push, Actions or publication is implied.
 
 Emergency recovery without GUI/backend: the current native executable accepts
 `--network-filter-disable` (remove block, retain inert tag) and `--network-filter-remove`

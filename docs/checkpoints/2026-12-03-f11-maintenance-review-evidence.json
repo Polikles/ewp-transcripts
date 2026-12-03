@@ -1,0 +1,261 @@
+{
+  "schema": "ewp-f11-maintenance-review-v1",
+  "date": "2026-12-03",
+  "candidate": "0.26.9",
+  "productSource": "c0ea13f937b8464be0f18570b9966bb716088676",
+  "kitSource": "2406bc9e392538507625de3057c31bd8117580dc",
+  "metadataZip": {
+    "bytes": 875,
+    "sha256": "bb9a8729b53ff0236c06b97bcec26beb9e53aa5eb411cc356de4ed303bbc66b1",
+    "crc": "PASS",
+    "exactMembers": 1,
+    "schemaAndStrictStageChecks": "PASS"
+  },
+  "steps": [
+    {
+      "checks": [
+        {
+          "error": null,
+          "name": "installation",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "filter",
+          "passed": true
+        }
+      ],
+      "recordedUtc": "2026-12-03T08:52:30.5326021+00:00",
+      "counts": [],
+      "result": "SESSION_READY",
+      "stage": "Start"
+    },
+    {
+      "checks": [
+        {
+          "error": null,
+          "name": "installation",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "installation-identity",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "filter",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "filter-identity",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "data",
+          "passed": true
+        }
+      ],
+      "recordedUtc": "2026-12-03T08:56:28.0077444+00:00",
+      "counts": [],
+      "result": "PASS_BEFORE_REPAIR",
+      "stage": "BeforeRepair"
+    },
+    {
+      "checks": [
+        {
+          "error": null,
+          "name": "installation",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "repair-publication",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "installation-identity",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "filter",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "filter-identity",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "other-policies",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "data",
+          "passed": true
+        }
+      ],
+      "recordedUtc": "2026-12-03T09:03:08.6808076+00:00",
+      "counts": [
+        {
+          "value": 106,
+          "name": "modelFiles"
+        },
+        {
+          "value": 22,
+          "name": "workFiles"
+        },
+        {
+          "value": 0,
+          "name": "missing"
+        },
+        {
+          "value": 0,
+          "name": "changed"
+        },
+        {
+          "value": 0,
+          "name": "workRefreshed"
+        }
+      ],
+      "result": "PASS_AFTER_REPAIR",
+      "stage": "AfterRepair"
+    },
+    {
+      "checks": [
+        {
+          "error": null,
+          "name": "rule-absence",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "policy-absence",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "control-files",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "application-files",
+          "passed": true
+        },
+        {
+          "error": null,
+          "name": "data",
+          "passed": true
+        }
+      ],
+      "recordedUtc": "2026-12-03T09:06:56.6139816+00:00",
+      "counts": [
+        {
+          "value": 106,
+          "name": "modelFiles"
+        },
+        {
+          "value": 22,
+          "name": "workFiles"
+        },
+        {
+          "value": 0,
+          "name": "missing"
+        },
+        {
+          "value": 0,
+          "name": "changed"
+        },
+        {
+          "value": 0,
+          "name": "workRefreshed"
+        }
+      ],
+      "result": "PASS_AFTER_UNINSTALL",
+      "stage": "AfterUninstall"
+    }
+  ],
+  "totalChecks": 19,
+  "repairReport": {
+    "bytes": 13524,
+    "sha256": "aaf8d3b36331040bba6ff7464206c708575787fe21a5e77508a280febaa8f111",
+    "lineCount": 258,
+    "operation": "repair",
+    "doctorReady": true,
+    "doctorPassChecks": 11,
+    "pinnedModelsPreserved": true,
+    "syntheticOfflineWorkerStages": [
+      "asr_configured",
+      "alignment_pl",
+      "alignment_en",
+      "diarization"
+    ],
+    "automaticDiagnosticsCompleted": true,
+    "installationReady": true
+  },
+  "uninstallReport": {
+    "bytes": 1604,
+    "sha256": "0016cd52872f59009263801a12717c9aaf0588c5d4f573c44d27b0c5a0562ea1",
+    "lineCount": 28,
+    "operation": "uninstall",
+    "filterRemovedResult": {
+      "status": "removed",
+      "desired": false,
+      "configured": false,
+      "stage": "none",
+      "code": 0,
+      "managed": false,
+      "Success": true
+    },
+    "filterCleanupPrecedesProgramFileRemoval": true,
+    "applicationRemovedMarker": true,
+    "unrelatedDesktopShortcutPreservedMarker": true
+  },
+  "ownerObservations": {
+    "selfTest": "PASS",
+    "guiInstructionElements": "PASS",
+    "programFilesRemovedWhileWizardOpen": "PASS",
+    "lastWizardFileRemovedAfterClose": "PASS",
+    "outputsAndSavedWorkRemain": "PASS"
+  },
+  "preservation": "106 recorded model files and 22 work files: presence/size only; no content hashes; external custom work locations not inventoried",
+  "credentialStoreRead": false,
+  "credentialRetentionIndependentlyProven": false,
+  "privateSessionReceived": false,
+  "rawTraceReceived": false,
+  "newTrace": false,
+  "applicationChanged": false,
+  "networkEnforcementProven": false,
+  "f11ResidualAccepted": false,
+  "finalReportOrPolicyApproved": false,
+  "currentUpdateAndPrePublicRollback": "OWNER_EXCLUDED; future rollback baseline is first public release",
+  "reviewValidation": "archive/schema/exact sequence/timestamps/counts; pinned collector semantics; installer operation/doctor/completion/order corroboration",
+  "notQualified": [
+    "forced interruption or other failure branches",
+    "all Windows versions/managed profiles/other hardware",
+    "all other firewall rules or policy contents",
+    "content integrity or arbitrary added/custom work files",
+    "credential-store retention or secret values",
+    "network denial or all-process isolation",
+    "complete disconnected application workflow",
+    "a fresh broad dependency advisory scan"
+  ],
+  "documentationVerification": {
+    "priorArchiveFilesUnchanged": 19,
+    "appendixAdvisoryRowsUnchanged": 145,
+    "findingsRetained": 11,
+    "newAndCarriedLocalLinksResolved": 47,
+    "json": "PASS",
+    "reviewedDataPrivacyProjection": "PASS",
+    "unchangedPinnedKitAndCollectorSource": "PASS",
+    "unchangedProductController": "PASS",
+    "newCodeTestRun": false
+  }
+}
