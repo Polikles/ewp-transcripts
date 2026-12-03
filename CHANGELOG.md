@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Prioritize website copy/appearance and release README review. The next package README must
+  contain a complete English block followed by a complete Polish block. Record later task
+  ordering as a proposal; this planning update changes no published assets or site content.
+
 - Record the successful Pages deployment and independent EN/PL/resource/download-link checks.
   Link the live project site from README; defer copy and appearance review per maintainer feedback.
 
