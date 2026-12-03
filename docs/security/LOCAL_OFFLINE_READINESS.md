@@ -1,5 +1,14 @@
 # Local processing: explicit preparation and offline readiness
 
+Current review status, 2026-12-03: known controls below are implemented and selected Windows model/
+maintenance checks pass. **Fully offline operation cannot be guaranteed.** We have taken steps to
+limit dependencies' external connections, but native runtime/helpers/OS services are separate.
+The owner accepted this limitation; a complete disconnected app workflow remains unperformed,
+not a PASS or a renewed immediate test gate. See the self-contained
+[EN review](2026-12-03-security-privacy-review-EN-v20.md) and
+[PL review](2026-12-03-security-privacy-review-PL-v20.md).
+
+
 Status: internal test candidate0.26.3, 2026-11-28; Windows/GPU acceptance pending. This behavior
 is not in the immutable0.26.2 installer.
 
@@ -94,8 +103,9 @@ before ML imports. This hook stays out of the GUI/server process, so it does not
 traffic or cloud functions. It also applies to the diagnostic AMD worker. These are supported
 cache-only controls and a Python-level test boundary, **not an OS firewall**: native code, subprocesses,
 unknown telemetry implementations, already-compromised dependencies or future library changes are
-not universally constrained or certified by them. Workstation offline/egress scenarios remain required
-evidence for the selected real pipeline. Third-party code remains a security boundary.
+not universally constrained or certified by them. A full disconnected workstation scenario remains
+unperformed and deferred by the owner; selected bounded egress observations do not establish
+comprehensive isolation. Third-party code remains a security boundary.
 
 NLTK language data uses upstream's explicit downloader and data index, not an immutable project
 snapshot with a project-maintained content manifest. This is a supply-chain tradeoff, retained to

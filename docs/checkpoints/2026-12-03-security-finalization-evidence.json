@@ -1,0 +1,69 @@
+{
+  "schema": "ewp-security-finalization-evidence-v1",
+  "date": "2026-12-03",
+  "productVersion": "0.26.9",
+  "productChanged": false,
+  "acceptedReport": "EN v19/e8a9a3799239706f02b2ef4b9539e9ada757a454",
+  "reportAndResidualAccepted": true,
+  "ownerRequiresStandaloneReport": true,
+  "fullOfflineGuarantee": false,
+  "externalDependencyConnectionReductionDocumented": true,
+  "experimentalFilterDefault": "OFF_UNCHANGED",
+  "finalReportVersion": 20,
+  "reportSectionsPerLanguage": 13,
+  "findingsRetained": 11,
+  "additionalDependencyFindingsRetained": [
+    "DEP-MAKO",
+    "DEP-PILLOW"
+  ],
+  "originalAdvisoryRows": 145,
+  "canonicalEnRows": "EXACTLY_PRESERVED",
+  "translatedPlIdsVersionsOrderClassifications": "PASS",
+  "thresholdRemediatedRowsAtV3": 130,
+  "retainedFamilyRows": 15,
+  "frozenPriorFilesUnchanged": 21,
+  "localLinksResolved": 85,
+  "policy": {
+    "EN": {
+      "numberedSections": 10,
+      "pendingApproval": true,
+      "contact": "OWNER_APPROVED",
+      "bytes": 14108,
+      "sha256": "269e63ebec60fdd773e3b3e1397bbf6a46d97b27c0cc8a603b6ea759b4dcccd0"
+    },
+    "PL": {
+      "numberedSections": 10,
+      "pendingApproval": true,
+      "contact": "OWNER_APPROVED",
+      "bytes": 14238,
+      "sha256": "38b75866a4ae0466bd219e5eaf9116fba2a78a3df397d3e6b06839ae3af9e5b6"
+    }
+  },
+  "reports": {
+    "EN": {
+      "bytes": 86132,
+      "sha256": "dcefce6174bcbdc17e1da509de57a9a3410078578b6d7e2e2bffd80c1c577f3d"
+    },
+    "PL": {
+      "bytes": 95515,
+      "sha256": "4d41cc3bdece7772e8d86ddfd8e46dd8ed83343a42530dd9744760c2110d6eff"
+    }
+  },
+  "sensitiveValueExclusion": "PASS",
+  "unchangedProductController": "PASS",
+  "newCodeTestRun": false,
+  "newAdvisoryScan": false,
+  "newInstaller": false,
+  "newWindowsTestsRequested": false,
+  "privacyPolicyApproved": false,
+  "attestationsImplemented": false,
+  "push": false,
+  "actions": false,
+  "publication": false,
+  "next": "owner approval of updated EN/PL privacy policy; then separately authorized attestations/release work",
+  "reportCommits": {
+    "EN": "591087a32af14d4674376d450da3ff16fa8a6915",
+    "PL": "70dca0f1c152f659668c49e42b80e3a1039b3714"
+  },
+  "eachReportCommittedAlone": true
+}

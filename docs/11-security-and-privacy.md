@@ -1,10 +1,11 @@
 # Security and Privacy
 
-This is a technical contract, not a complete user-facing privacy policy or a completed security
-assessment. The owner-requested [review plan](SECURITY_REVIEW_PLAN.md) requires a general local
-English report first, owner approval before publication, then framework applicability/mapping.
-PRIV-01 tracks the missing consolidated policy. Requirements below must be checked against code;
-they are not blanket assurance that every control works in all environments.
+This is the technical security/privacy contract. The owner accepted EN v19 and its remaining
+limitations on 2026-12-03. The final self-contained [EN report](security/2026-12-03-security-privacy-review-EN-v20.md)
+and [PL report](security/2026-12-03-security-privacy-review-PL-v20.md) retain findings, remediation,
+tests and accepted boundaries. Updated user policies ([EN TXT](security/privacy-policy-EN-v2.txt),
+[PL TXT](security/privacy-policy-PL-v2.txt)) await separate owner approval; they are not yet effective.
+Framework applicability/mapping follows separately. No public release or attestation is implied.
 
 ## 1. Threat model
 
@@ -21,8 +22,10 @@ The application may process unpublished podcasts, training recordings, and perso
 ## 2. Requirements
 
 - the MVP pipeline runs locally;
-- transcription performs no network requests in offline mode;
-- no telemetry;
+- reviewed local adapters use cache-only resources and reject known missing language data;
+- known supported dependency telemetry is disabled by default; checks verify configuration,
+  not absence of all network traffic. Full offline behavior cannot be guaranteed: native
+  runtime, helpers and OS services are separate boundaries;
 - HF model setup accepts a deliberately supplied transient token through the installer/setup
   environment; normal complete offline snapshots require no token. Review all transport/error paths;
 - GUI OpenRouter session keys may be deliberately saved/read/deleted in the OS credential store
@@ -100,18 +103,23 @@ Early public releases may be unsigned under [release policy](RELEASE_POLICY.md).
 attestations are prioritized but not implemented by this documentation task; they establish
 verifiable provenance, not a Windows trusted signature or an absence of vulnerabilities.
 
-## 6. Policy and review gaps
+## 6. Policy and review status
 
-The consolidated user policy must explain actual data locations/content, retention/deletion after
-success/failure/crash/uninstall, local plaintext files and OS protections, source-path metadata,
-optional external transfers/provider responsibility, installation traffic, consent/credential
-controls and project contact. Do not invent encryption, deletion guarantees or third-party retention.
-SEC-01 verifies these mechanisms at code/process/OS/network/supply-chain levels and records threats,
-tradeoffs and residual risk. Reports remain LOCAL/EN until the owner approves publication.
+The updated EN/PL policy drafts describe actual data locations/content, retention/deletion after
+success/failure/crash/uninstall, plaintext files and OS protections, source-path metadata, optional
+transfers/routing, downloads, consent/credentials, native runtime connections, support sharing and
+contact. PRIV-01 remains pending owner policy approval, not a missing-text task. General report
+findings and documented residual limits are accepted. No effective date, support-retention deadline,
+provider guarantee or legal-role/framework result is invented. Publication remains separate.
 
 ## 7. Internal review and current hardening
 
-Owner-reviewed baseline [v1](security/archive/2026-11-28-security-privacy-review-EN-v1.md) is archived. Intermediate reports each get a separate local commit; no push until the final report. Final EN and corresponding PL reports will retain the first findings and compare subsequent scope, fixes, tests, new findings and explicit residual-risk decisions. Framework studies follow closure of the general review. The [policy TXT](security/privacy-policy-draft-EN-v1.txt) remains a draft.
+The original [v1](security/archive/2026-11-28-security-privacy-review-EN-v1.md) and subsequent
+intermediate reports remain immutable. Each report has a separate local commit. The owner accepted
+[v19](security/archive/2026-12-03-security-privacy-review-EN-v19.md) and limitations; final EN/PL v20
+consolidates the full first-to-current comparison without requiring archive navigation. The old
+[EN v1 policy](security/privacy-policy-draft-EN-v1.txt) remains a historical draft; use the updated
+v2 drafts for review. No push, Actions or attestation work starts before agreed policy approval.
 
 Known dependency telemetry is disabled through supported process-scoped opt-outs at package startup and in installer/setup children. Settings/CLI can verify and restore controls without ML imports or network I/O; queue/job checks record unexpected reactivation as `TELEMETRY_REACTIVATED_DISABLED`. This validates known configuration, not all third-party behavior or prior packets. pyannote documents opting out explicitly, including in the [pinned 4.0.7 README](https://github.com/pyannote/pyannote-audio/blob/4.0.7/README.md#telemetry); [HF](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables) and [Xet](https://huggingface.co/docs/hub/main/en/xet/telemetry) support the corresponding opt-outs. No global OS preferences or other applications' telemetry settings are changed.
 
@@ -135,3 +143,23 @@ authorize the new scope; review and grant consent again. This consent format add
 route field while preserving readability of older records. A base provider slug can match several
 variants/regions of that provider; choose a full variant/region tag when that distinction matters.
 Neither selection nor deny independently verifies the provider's actual storage behavior.
+
+## 8. Native runtime and offline boundaries
+
+We cannot guarantee fully offline operation or the absence of all external connections. Supported
+opt-outs, explicit model/language preparation, cache-only adapters, synthetic offline model checks
+and native controls limit known dependency network paths. A complete disconnected GUI workflow
+was not performed; the owner accepted this disclosed limit on 2026-12-03, not a new test PASS.
+
+Actual private traces identified runtime component-update traffic and Microsoft account-profile/
+image requests with authentication/account metadata. This did not demonstrate an audio/transcript
+upload and does not prove all flows harmless. Automatic crash uploads and embedded SmartScreen
+requests are disabled; OS diagnostics and local dumps remain separate. Evergreen updates remain.
+
+The Windows experimental filter is optional/default OFF. It covers the measured main-browser
+selector across matching EwP copies on the computer; five measured helpers, Python/cloud clients
+and OS brokers remain outside. Same-account UAC/restart and partial/full verification semantics
+apply. Finite suppression observations and normal UI/repair/uninstall PASS are not direct WFP
+packet-denial or comprehensive isolation proof. The owner accepted these residual limits; the
+historical F11 finding remains recorded. Do not silently enable the filter or promise silent OS/
+vendor behavior. Recheck components and compatibility at each functional batch/release.

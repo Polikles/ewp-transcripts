@@ -1,5 +1,11 @@
 # Per-version release checklist template
 
+Review status, 2026-12-03: EN v19 and its documented residual limits are owner-accepted;
+self-contained EN/PL v20 reports are prepared. Updated EN/PL privacy policy v2 still needs
+separate approval. The combined report/policy gate is therefore not yet complete; no attestation,
+Actions, publication or new Windows test campaign is authorized by this documentation update.
+
+
 Copy this template into a dated per-version release record; do not tick this reusable template
 as proof of a release. Follow [release policy](RELEASE_POLICY.md) and [version policy](VERSIONING.md).
 Upcoming implementation must enforce machine-checkable gates; this file is not an automated gate.

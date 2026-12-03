@@ -6,7 +6,10 @@ repair preserves owned identity/configuration and publishes a new same-version r
 removes exact owned rule/policy/control/app artifacts while preserving 106 model/22 work files by
 presence/size. Two setup reports corroborate diagnostics and cleanup; owner confirms program files
 removed before wizard close. [Maintenance review](../checkpoints/2026-12-03-f11-maintenance-review.md).
-This adds no network-denial proof or owner residual/default-on acceptance. Manual/OFF remains.
+This adds no network-denial proof. On 2026-12-03 the owner accepted the documented remaining
+limits, explicitly including no full offline guarantee despite dependency-network hardening.
+Manual/OFF remains; no default-on change follows. Final self-contained reports and draft EN/PL
+privacy policies record this decision. Policy approval still precedes attestations/release.
 Current update/pre-public rollback trials are excluded; first public release is the future baseline.
 
 2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly

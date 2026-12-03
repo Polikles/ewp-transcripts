@@ -1,5 +1,11 @@
 # Release policy
 
+Review status, 2026-12-03: EN v19 and its documented residual limits are owner-accepted;
+self-contained EN/PL v20 reports are prepared. Updated EN/PL privacy policy v2 still needs
+separate approval. The combined report/policy gate is therefore not yet complete; no attestation,
+Actions, publication or new Windows test campaign is authorized by this documentation update.
+
+
 Owner revision: 2026-11-27. Applies to EVERY identifiable public version, not only first release.
 See [versioning](VERSIONING.md), [checklist](RELEASE_CHECKLIST.md) and [roadmap](99-roadmap-v2.md).
 

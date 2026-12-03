@@ -1,0 +1,204 @@
+EwP Transcripts — privacy policy EN v2
+Prepared: 2026-12-03. Describes reviewed application 0.26.9.
+STATUS: UPDATED DRAFT FOR OWNER APPROVAL. Not yet effective or published.
+The report and its residual limitations were accepted on 2026-12-03; that acceptance
+is not approval of this policy. No effective date is assigned before approval.
+
+1. Provider and scope
+EwP Transcripts is provided by Damian Szczęch.
+Privacy/security contact: szczech.dam+transcripts@gmail.com.
+
+This policy describes local application data, optional external processing, installation
+and dependency traffic, credentials, retention, deletion and support sharing. It does
+not assign unverified legal roles to the developer, user or external provider. Separate
+framework/legal-role analysis is planned. Your choice of recordings, permissions to
+process/share them and external-service account terms remain relevant.
+
+The app's own design does not automatically submit recordings or transcripts to the
+developer. Optional cloud/API actions and third-party runtime/OS behavior are separate
+flows described below. This policy does not promise that all dependencies are silent.
+
+2. Local processing and information saved on your device
+Local transcription processes selected audio/video with installed speech models.
+Working audio, normalized/mixed previews, cloud chunks, words/speakers/timestamps,
+canonical results, reviews, revisions, translations, exports, dictionaries, usage/cost
+metadata, saved work and resume state may be written as needed for the chosen workflow.
+Paths, names, hashes, selected models/providers and processing settings can identify
+recordings or projects. Revision audits and correction/translation resume caches can
+contain full transcript text and before/after changes. They are sensitive work, not
+content-free logs.
+
+The application does not generally encrypt recordings, results, saved work or profiles.
+OS permissions restrict access but do not protect against a compromised account or
+administrator. Disk encryption, backups, indexing, cloud sync, clipboard history,
+virtual memory and crash dumps depend on your system. Saving a key in the OS store
+does not encrypt audio or transcripts.
+
+3. Usual locations and additional copies
+Managed writable installations normally use <install>/outputs and <install>/work-state.
+Protected Windows installs can instead use:
+%LOCALAPPDATA%/ewp-transcripts/installations/<installation-hash>/outputs and work-state.
+Standalone GUI saved work normally uses $XDG_STATE_HOME or
+~/.local/state/ewp-transcripts/gui-workspaces. You can choose other output/work locations.
+
+Browser file selection can create real copies in the OS temporary directory under
+ewp-transcripts-gui-selections. Preserved sources in .ewp-gui-sources/media or canonical
+beneath an output directory can contain actual audio or canonical text, not just links.
+Managed processing and ewp-gui-playback temporary work can also contain audio.
+
+Browser/WebView storage retains preferences and path references. Native Windows state,
+WebView profiles, appearance/window settings and diagnostics normally live under
+%LOCALAPPDATA%/EwPTranscriptsState/desktop. Local crash dumps can contain memory data.
+Private runtime records under the locks directory contain process identity, local port
+and a random local management token. That token is separate from provider credentials.
+Consent/configuration and provider response-resume state also use user config/state
+locations. Models, NLTK language data and Python/uv/HF caches can exist outside the
+installation. Exported profiles/workspaces can reveal paths and metadata even without
+including recordings. Review them before sharing.
+
+4. Optional cloud transcription, correction and translation
+Selecting and authorizing cloud ASR sends prepared audio chunks and parameters to
+OpenRouter and its downstream provider. Correction/translation sends the approved
+transcript/context and relevant dictionary or speaker information to the selected
+service. Network services also see connection/request metadata. A key/connection check
+contacts the service with the key but does not send audio as part of that check.
+Public provider/model metadata actions are separate online requests.
+
+A saved key or restored workspace is not upload consent. The app uses explicit consent
+for the relevant operation/endpoint/routing scope; changing that scope can require
+confirmation again. Check the destination and selected data before approving transfer.
+
+OpenRouter operations require data_collection=deny, without automatic retry under a
+weaker collection policy. This is based on provider declarations, not an independent
+verification of storage, training or actual deletion. Zero Data Retention (ZDR) is not
+mandatory, and no universal processing-region guarantee is made. If no suitable route
+exists, the operation can fail instead of using a less private route.
+
+The audio transcription endpoint does not support fixed per-request downstream-provider
+selection. Cloud ASR can use a different provider for the chosen model. Text correction/
+translation requires an explicit provider bound to the model, with no provider fallback.
+A base provider identifier can still cover that provider's variants/regions; use the
+full variant identifier where relevant. These settings cannot prove vendor behavior.
+Review OpenRouter and downstream-provider terms/account settings for your material.
+EwP cannot delete remote provider logs or guarantee their retention/training practices.
+
+5. Compatible local and remote APIs
+A separate local model server receives approved text and may keep complete request/
+response logs. A LAN/VPN server is a network transfer even when described as local;
+remote API use needs explicit permission/consent. Plain HTTP does not encrypt traffic
+by itself. EwP does not verify a private overlay, server logging or onward disclosure.
+Application offline settings are not system-wide network isolation.
+
+6. Installation, known telemetry controls and offline limitations
+Installation/update/repair and model preparation download software, models and language
+data from their hosts/CDNs. Those operators can observe download/connection metadata.
+Gated models require account/terms acceptance and an explicitly supplied Hugging Face (HF) read token;
+model access terms and any account information shared to obtain access are separate
+from runtime telemetry. Clicking documentation/provider links opens another service
+under that browser/service's own settings.
+
+EwP disables known supported dependency telemetry controls by default, including
+pyannote, HF/Transformers, hf_xet and OpenTelemetry. Settings and CLI can check them;
+startup/queue/job controls restore unexpected reactivation and record a warning.
+This verifies known configuration, not all network traffic or unknown third-party code.
+It cannot recall earlier transmissions. No global setting of other apps is changed.
+
+Local setup prepares selected model and PL/EN language resources, then runs synthetic
+model checks using generated audio. This lengthens installation/repair but reduces
+the need to download resources later. Local adapters use prepared snapshots/cache-only
+controls and reject known missing language data instead of silently downloading it
+while processing. Diagnostic workers restrict Python network operations; these are
+not a firewall around all native libraries or system services. A synthetic pass does
+not establish accuracy, every speech path, every GPU or a full disconnected GUI run.
+
+We cannot guarantee fully offline operation or the absence of all outbound connections.
+We have taken steps to limit dependencies' connections to external services. Native
+WebView2/runtime/OS behavior can still communicate despite local processing and disabled
+known telemetry. Tests identified a component-update exchange and Microsoft profile/
+image requests containing account/authentication metadata. This did not demonstrate
+an audio/transcript upload, but neither proves every future flow contains no such data.
+The precise vendor trigger, account/token origin and actual retention were not verified.
+A complete application workflow after disconnecting the network was not tested.
+
+The native host disables automatic WebView2 crash uploads and embedded SmartScreen
+requests through supported controls; local dumps and OS-governed diagnostics remain
+separate. External links use your ordinary browser and its protections/settings.
+Security/component updates are preserved, not frozen to suppress traffic.
+
+Windows Settings offers an experimental, optional, default-OFF filter. After explicit
+same-account UAC and restart it targets non-loopback outbound traffic of the matching
+main EwP browser. It applies across matching copies on that computer. Measured helper
+processes, Python/cloud clients and OS brokers are outside it. Configuration checks and
+finite observations do not prove all traffic blocked; direct rule-specific WFP denial
+was not established. Ordinary verification can require a separate administrator check.
+The filter can be disabled if it affects functionality; it is not an offline guarantee.
+
+7. Tokens, keys and passwords
+Treat tokens and API keys as passwords. Supply them only in the intended fields.
+The HF read token used during setup is transient in memory/worker environment; EwP does
+not intentionally persist it through a login/token-file feature. Existing HF tooling
+credentials and caches are separate. Process memory/environment are not encrypted vaults.
+
+An OpenRouter key can be session-only or deliberately saved in Windows Credential
+Manager / Linux Secret Service for the current OS account. The application does not
+fall back to a plaintext credential file if the OS store is unavailable. Keys can also
+come from a configured inherited environment. A session without a key may load the
+saved key during the explicit connection check. Saving does not authorize audio upload.
+
+The app avoids putting provider keys in literal command-line arguments, workspaces,
+portable profiles, canonical results and ordinary logs; it uses worker stdin/protected
+local broker exchange and reviewed error redaction. This is not a guarantee about all
+third-party exceptions, dumps, clipboard/environment history or compromised software.
+Remove saved entries through the app/OS store and clear separately configured environment
+sources as needed. Removing an entry does not erase every active memory or backup copy.
+No app user-account/password system is introduced; the supported use is one trusted user
+on a physical machine. Do not expose or forward the loopback GUI as a public service.
+
+8. Retention and deletion
+There is no single automatic expiry for outputs, exports, dictionaries, revisions,
+audit/resume text, saved work or durable source copies. They remain until deliberately
+deleted. Default processing work is cleaned on success and retained after failure;
+settings, cancellation/crashes and cleanup failures can leave additional copies.
+Owned cleanup tools validate known app work rather than search and delete every copy.
+
+Ordinary uninstall preserves original media, outputs and saved work. Model removal and
+saved OpenRouter-key removal are separate options. Browser/profile clearing does not
+delete filesystem work or OS credentials. Model removal does not wipe unrelated shared
+HF/uv caches. To review deletion:
+- save/export anything you need, stop processing and close the app;
+- review each chosen output/work directory, including .ewp-gui-sources, revisions,
+  audit/resume state and retained failed processing/playback/selection work;
+- use scoped cleanup/uninstall options, then deliberately remove any remaining user
+  work/profile/key material you intend to delete; check custom/external locations;
+- separately check exports, email attachments, sync history, provider logs and backups.
+Do not delete unfamiliar shared caches or other applications' security rules by guesswork.
+Deletion is not secure erasure and cannot recall data already copied or sent elsewhere.
+
+9. Logs, reports, support and development tools
+Setup/operational reports can include paths, versions, timestamps, model/device and
+error metadata. Native dumps and raw diagnostic traces can include secrets or account
+information; never assume that an idle computer produces harmless logs. Review and
+minimize attachments. Do not publish recordings, transcripts, keys, private traces or
+workspace exports in public issues. Share only specifically requested material through
+an agreed private channel. The app has no automatic upload-to-developer feature for
+recordings/transcripts; dependency/platform behavior is described separately above.
+
+If you email, open an issue or supply a sample/report, you disclose its contents to that
+communication service and the recipient. Agree access, purpose, retention/deletion and
+any use of external development/assistant tools before sending confidential material.
+Those services have their own storage/history policies. No universal automated support-
+attachment deletion period is implemented or promised here. Copies in email, service
+history and backups are separate from deleting an attachment on a project VM. Avoid
+sending secrets and request deletion through the contact above when appropriate;
+requests and technical limits must be handled individually rather than promising erasure
+of systems the developer does not control.
+
+10. Review status and updates
+The underlying application/report limitations were accepted on 2026-12-03. This updated
+EN policy and corresponding PL version are still awaiting owner approval; the archived
+EN v1 draft describes older, superseded implementation findings. No effective/publication
+date is invented. Changes to data flows, providers, dependencies or distribution require
+review of this policy alongside the released package and documentation. No claim is made
+that third-party software always behaves as documented. For details of the project's
+review and tests see the final security/privacy report; understanding this policy does
+not require reading that report or an archive.

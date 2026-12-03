@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Consolidate the owner-accepted security/privacy review into standalone EN/PL reports; document
+  the lack of a full offline guarantee, dependency-network hardening and accepted filter limits.
+  Prepare updated EN/PL privacy policy TXT drafts for separate approval. No application change.
+
 - Add a read-only Windows maintenance kit for repair and uninstall with the experimental
   filter enabled, private same-account baseline, strict phase order, owned rule/policy absence
   checks and one cumulative metadata ZIP. Installer operations remain manual and models/work

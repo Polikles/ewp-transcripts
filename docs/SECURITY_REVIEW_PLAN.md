@@ -1,5 +1,14 @@
 # Security and privacy review plan
 
+Current status, 2026-12-03: the owner accepted EN v19 and disclosed limitations. Self-contained
+final reports [EN](security/2026-12-03-security-privacy-review-EN-v20.md) /
+[PL](security/2026-12-03-security-privacy-review-PL-v20.md) consolidate the findings and evidence.
+The updated [EN](security/privacy-policy-EN-v2.txt) / [PL](security/privacy-policy-PL-v2.txt) TXT
+policies await separate approval before attestations/release. Full offline operation is not
+guaranteed despite measures limiting external dependency connections. Earlier draft instructions
+below describe the original specification; they do not reopen accepted review decisions.
+
+
 This is a TASK SPECIFICATION, not an audit report, security assurance or privacy policy.
 Owner instruction2026-11-27: general report first, EN, local outside Git; owner approval before
 publishing a reviewed version under docs/security/. Review-delivery status is tracked in WORK_STATUS;
@@ -10,7 +19,8 @@ does not accept findings, risk exceptions, policy wording or publication.
 
 [Technical security/privacy requirements](11-security-and-privacy.md), README, CLI privacy notes,
 [key settings](gui/settings.md) and [saved-work guidance](gui/saved-work.md) describe parts of the
-mechanism. No complete maintained user-facing privacy policy was found in the tracked docs.
+mechanism. The first review found no complete maintained user-facing privacy policy; current v2 drafts now
+cover that text gap but remain pending approval.
 Technical requirements are not evidence that every control is correctly implemented. PRIV-01 must
 produce a factual policy from verified data flows and owner decisions, without invented contact
 details, retention periods, provider guarantees or certification claims.
