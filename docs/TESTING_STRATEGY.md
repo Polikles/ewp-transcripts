@@ -34,8 +34,8 @@ The testing system must validate four distinct concerns:
 
 Local quality checks and the documented standard public GitHub Actions Windows packaging/lifecycle checks have distinct roles; see GITHUB_ACTIONS.md. Final-artifact attestations and verification are implemented and qualified for0.27.0. The
 separate owner-only publisher completed the first public0.27.0 release; actual anonymous
-post-publication download checks passed. Static Pages source is prepared; owner activation
-and site deployment remain pending.
+post-publication download checks passed. Pages owner run47191576323 and independent live resource/download-link checks pass;
+website copy/appearance reservations remain a separate owner-deferred review.
 
 ## 2. Test environments
 

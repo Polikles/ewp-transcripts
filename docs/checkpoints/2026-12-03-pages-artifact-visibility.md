@@ -57,3 +57,9 @@ text are unchanged. No installer download, app test or publication approval is r
 
 Owner: open Publish project website → Run workflow → main → Run workflow. Send the NEW run URL.
 Pages is already enabled. After success verify hosted EN/PL/resources/downloads, then close WEB-01.
+
+## Live follow-up
+
+Corrected owner run47191576323 succeeded. The [live-site checkpoint](2026-12-03-pages-live.md)
+records actual EN/PL/resources/download checks and the owner's deferred copy/design reservations.
+No new dispatch or setting change is pending.

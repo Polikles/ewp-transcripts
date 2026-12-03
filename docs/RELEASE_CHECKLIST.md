@@ -5,7 +5,7 @@ reports reflect the maintainer's PL edits. EN/PL privacy policy v2 is also appro
 policy approval prerequisite is COMPLETE. Reports/policy are public; policy effective2026-12-03.
 Final0.27.0 attestations and publisher checks are verified; explicit app-publication approval
 and the exact-source tag are COMPLETE. Owner manual dispatch and independent public download checks are COMPLETE for0.27.0.
-See [actual publication](checkpoints/2026-12-03-first-public-release.md); Pages activation is next.
+See [actual publication](checkpoints/2026-12-03-first-public-release.md); Pages is deployed and live EN/PL/resource/download-link checks are complete.
 Current implementation and actual trial status: [checkpoint](checkpoints/2026-12-03-release-provenance.md).
 
 

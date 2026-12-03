@@ -9,7 +9,7 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 **First public release: [0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), published2026-12-03.**
 [Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe) ·
 [All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0) ·
-[Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website preparation](docs/PAGES.md).
+[Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website](https://polikles.github.io/ewp-transcripts/) · [Strona PL](https://polikles.github.io/ewp-transcripts/pl/).
 The11 public assets and nine attested subjects were independently downloaded and checked after
 publication; [evidence](docs/checkpoints/2026-12-03-first-public-release.md).
 
@@ -20,7 +20,7 @@ unmeasured percentage. Local ASR/recovery/filter/maintenance acceptance remains 
 full disconnected operation, other hardware and all failure paths are not qualified. The approved
 EN/PL security review and privacy policy are public; policy effective2026-12-03.
 
-The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Full portable-profile exchange has provisional owner acceptance rather than complete manual qualification. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
+The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Profile personalization passes; saved-work transfer has known post-release corrections, as described in the release notes. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
 
 The workflow supports PL/EN/automatic source language, audio and video, synchronized speaker tracks, explicit cancellation/retry, work checkpoints, dictionaries and portable preferences. Recognition and translation quality still require human checking. Latest cloud qualification used short Polish samples; no representative English sample was supplied. Broad comparative research/benchmark programs are removed from the active plan; annotated-quality limits remain explicit. See the [scope and roadmap](docs/99-roadmap-v2.md).
 

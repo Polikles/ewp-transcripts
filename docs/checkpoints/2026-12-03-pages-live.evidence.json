@@ -1,0 +1,106 @@
+{
+  "schema": "ewp-live-pages-verification-v1",
+  "date": "2026-12-03",
+  "workflow_run": 47191576323,
+  "site_source_commit": "cc2d134695d07aee97579904747cc1b74d9434a7",
+  "website": "https://polikles.github.io/ewp-transcripts/",
+  "resources": [
+    {
+      "path": "/",
+      "http_status": 200,
+      "sha256": "45e627160e2bdbd1f6e0840cd3e475e9a1b46a4fe7576e53e9441b06959f2a39",
+      "bytes": 5339,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/LICENSE-ASSETS.txt",
+      "http_status": 200,
+      "sha256": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+      "bytes": 1379,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/favicon.svg",
+      "http_status": 200,
+      "sha256": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+      "bytes": 8316,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/logo.svg",
+      "http_status": 200,
+      "sha256": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+      "bytes": 8575,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/style.css",
+      "http_status": 200,
+      "sha256": "4063f076a07907b28831b70413b65f3c8c196f41dc80c6b7ae4909bc6b55c352",
+      "bytes": 3589,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/web-pattern-dark.svg",
+      "http_status": 200,
+      "sha256": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+      "bytes": 98429,
+      "matches_generated_source": true
+    },
+    {
+      "path": "assets/web-pattern-light.svg",
+      "http_status": 200,
+      "sha256": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+      "bytes": 98407,
+      "matches_generated_source": true
+    },
+    {
+      "path": "pl/",
+      "http_status": 200,
+      "sha256": "81309118d751d92f21ac220506fa573bce5c6e6aeb44c00f5c9fb0aeeb329c13",
+      "bytes": 5639,
+      "matches_generated_source": true
+    },
+    {
+      "path": "release.json",
+      "http_status": 200,
+      "sha256": "a31928e4ced03ffd5d2b7a3c36b1c3e781a7f394f94fbd7c0d3cdaf7a613d1f9",
+      "bytes": 479,
+      "matches_generated_source": true
+    }
+  ],
+  "installer_link": {
+    "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe",
+    "http_status": 200,
+    "bytes": 142416718,
+    "final_host": "release-assets.githubusercontent.com",
+    "method": "HEAD",
+    "sha256": "13b8bed445bfd68380f128f7116e18a43bd7f0e8aacc0aba0fc14dca3d51c3a5",
+    "sha256_scope": "Previously independently downloaded and cryptographically verified; current link check is HEAD only."
+  },
+  "browser_visual_qualification": false,
+  "owner_feedback": "Deployment works; owner has content/design reservations and defers those to a later review. This is not full content/visual acceptance.",
+  "workflow_result": "success",
+  "actor": "Polikles",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "build",
+      "id": 144558223865,
+      "conclusion": "success",
+      "completed_at": "2026-12-03T20:02:39Z"
+    },
+    {
+      "name": "deploy",
+      "id": 144558371660,
+      "conclusion": "success",
+      "completed_at": "2026-12-03T20:02:54Z"
+    }
+  ],
+  "local_checks": {
+    "passed": 8,
+    "failed": 0,
+    "command": "uv run --locked --no-sync pytest -q tests/unit/test_pages_site.py tests/unit/test_documentation_navigation.py",
+    "scope": "Existing Pages and documentation-navigation checks; source HTML/CSS/workflow unchanged."
+  }
+}

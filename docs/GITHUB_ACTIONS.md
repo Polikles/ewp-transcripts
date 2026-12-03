@@ -3,8 +3,8 @@
 Current implementation2026-12-03:0.27.0 completed build/native/attestation checks and owner
 publication run47182537792. Eleven actual public downloads and nine attestations were independently
 verified. [Publication evidence](checkpoints/2026-12-03-first-public-release.md).
-The static [Pages workflow](PAGES.md) is prepared, with initial owner Settings activation/deployment
-pending. Repository public; owner budgets remain zero. No app rebuild follows a site/docs update.
+The corrected [Pages workflow](PAGES.md) deployed successfully in owner run47191576323;
+EN/PL/resources/download link were independently verified. Repository public; owner budgets remain zero. No app rebuild follows a site/docs update.
 
 ## Why the project uses Actions
 

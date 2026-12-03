@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Record the successful Pages deployment and independent EN/PL/resource/download-link checks.
+  Link the live project site from README; defer copy and appearance review per maintainer feedback.
+
 - Fix Pages deployment handoff after the uploaded artifact was temporarily absent from the
   deployment service listing: separate build/deploy jobs and bind the exact run/attempt-specific
   artifact name. A deploy-only retry reuses the completed upload; no new credentials or app build.
