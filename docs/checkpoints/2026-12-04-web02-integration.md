@@ -55,7 +55,7 @@ Authors, SIL OFL1.1. Both contain Polish glyphs. The supplied OFL text matches t
 [Tinos license](https://github.com/googlefonts/tinos/blob/main/OFL.txt) ignoring its missing
 final newline; supplied bytes are preserved. Existing Montserrat9.000 and Noto Sans Mono2.014
 fonts/licenses are reused unchanged. Font hashes are recorded in the paired evidence.
-The five fonts total1,333,748 bytes: explicit tradeoff is larger cacheable static resources for
+The four fonts total1,333,748 bytes: explicit tradeoff is larger cacheable static resources for
 brand typography without contacting a font service. Installer size/dependencies are unaffected.
 
 Scoped component review2026-12-04: current official latest releases match existing workflow

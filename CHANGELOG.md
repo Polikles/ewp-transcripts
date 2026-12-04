@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Verify WEB-02 publication in owner Pages run47306271732: all17 live files match generated
+  bytes and the installer link responds. Record package README EN→PL as the next review task.
+
 - Integrate the maintainer's revised EN/PL website copy and layout, local licensed typography
   and a saved system/light/dark theme. Clarify variable cloud-ASR providers and the unsigned
   installer. Hardware wording is recommendations only; application support is unchanged.

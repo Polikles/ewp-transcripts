@@ -3,7 +3,7 @@
 Current implementation2026-12-03:0.27.0 completed build/native/attestation checks and owner
 publication run47182537792. Eleven actual public downloads and nine attestations were independently
 verified. [Publication evidence](checkpoints/2026-12-03-first-public-release.md).
-The corrected [Pages workflow](PAGES.md) deployed successfully in owner run47191576323;
+The corrected [Pages workflow](PAGES.md) deployed the revised website successfully in owner run47306271732;
 EN/PL/resources/download link were independently verified. Repository public; owner budgets remain zero. No app rebuild follows a site/docs update.
 
 ## Why the project uses Actions
@@ -177,3 +177,4 @@ WEB-02 source update2026-12-04 adds locally served fonts/OFL notices and one fir
 script; it does not add npm/build downloads, analytics or a new workflow. Theme localStorage and
 scoped local browser qualification are described in [PAGES](PAGES.md) and its integration
 checkpoint. Existing Pages settings stay; publishing new source requires a NEW owner run on main.
+That revision is now live/verified in run47306271732; no further deployment is pending.
