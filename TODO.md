@@ -624,8 +624,9 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
       No blanket Windows/WSL/media-migration qualification or automatic old-duplicate deletion.
 - [ ] **GUI-PLAN-01:** Preserve the reviewed plan before staging across adding a new episode,
   profile operations and restart. Implemented in0.27.2; synthetic real-server-restart and selective
-  invalidation tests PASS. No automatic planning/start or reused consent. Candidate/owner focused
-  check pending; [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
+  invalidation tests PASS. Native Windows/provenance/exact-byte delivery PASS. No automatic
+  planning/start or reused consent. Only owner focused plan check pending;
+  [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
 - Next release candidate0.27.2 includes the accepted profile fixes and this plan correction.
   Concise English release description + instructions link; package README complete EN then PL.
   Keep0.27.1 artifacts/index immutable; publication approval/tag still pending.

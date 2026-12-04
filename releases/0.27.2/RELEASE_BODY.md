@@ -7,4 +7,4 @@
 
 [Installation and user guide](https://github.com/Polikles/ewp-transcripts/blob/v0.27.2/docs/gui/README.md).
 
-Unsigned Windows installer. Back up saved work before updating. Saved plans use format4, which older apps cannot read.
+Unsigned Windows installer. Back up saved work before updating. Saved plans use format 4, which older apps cannot read.

@@ -1,5 +1,5 @@
 {
-  "owner_profile": "0.27.1 steps1\u20136 PASS, variation includes grouped planning and a new independent episode; unconfirmed-plan loss is separate GUI-PLAN-01",
+  "owner_profile": "0.27.1 steps1–6 PASS, variation includes grouped planning and a new independent episode; unconfirmed-plan loss is separate GUI-PLAN-01",
   "component_review": "2026-12-04 current-day full inventory reviewed against unchanged lock/toolchain/model pins; existing OSV154 inventory and approved ML/native boundaries retained. New Pydantic exclude_if serialization tested on locked2.13.4; no upgrade needed. No claim of a new full advisory database scan.",
   "unit_new_cases": 10,
   "browser": {
@@ -59,7 +59,7 @@
     "external_requests": 0,
     "scope": "Disposable Chromium, synthetic data and native lifecycle-message adapter; no Windows/ML qualification."
   },
-  "windows": "PENDING native candidate build; owner profile1\u20136 already accepted, only new plan trial remains",
+  "windows": "PASS final run47345372154; owner profile1–6 already accepted, only focused plan trial remains",
   "native_first_run": {
     "run_id": 47342794624,
     "source_commit": "1b31146cb0d3834928338a6144fbc77f9de05e17",
@@ -81,5 +81,23 @@
     },
     "resolution": "Await !filterBusy before artificial busy-state testing; preserve production guards/assertions. Earlier timer hypothesis does not explain observed failure.",
     "artifact_sha256": "d642e4587c2b8cdcd5306c7fa9170504689740005575d4d9e9223533aa0f16e2"
+  },
+  "native_final_run": {
+    "run_id": 47345372154,
+    "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+    "result": "SUCCESS build/windows-startup/attest",
+    "installer_checks": 50,
+    "filesystem_cases": 18,
+    "desktop_phases": 6,
+    "phase_checks": [
+      72,
+      75,
+      73,
+      73,
+      73,
+      76
+    ],
+    "delivery_receipt": "2026-12-04-plan-delivery.evidence.json",
+    "qualification_limits": "AMD import only, no physical GPU inference; no new disconnected/whole-egress/Windows–WSL/200% claim."
   }
 }

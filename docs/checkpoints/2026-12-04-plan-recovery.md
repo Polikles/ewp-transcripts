@@ -1,6 +1,6 @@
 # Saved pre-queue plans — 2026-12-04
 
-Status: implemented and locally verified; native candidate0.27.2 preparation pending. GUI-PROFILE-02/03 Windows1–6 PASS in0.27.1.
+Status: candidate0.27.2 built, Windows-qualified and independently verified; focused owner plan trial pending. GUI-PROFILE-02/03 Windows1–6 PASS in0.27.1.
 Owner variation: two tracks grouped as one episode, explicit Plan processing, import profile,
 add another file, close/reopen. Preferences/media/work survived; pre-queue plan did not.
 This is GUI-PLAN-01, separate from the accepted profile identity/merge corrections.
@@ -21,7 +21,7 @@ allows updating the owner's already installed0.27.1. Public release approval rem
 Current-day full component/advisory inventory from the previous correction is reviewed again
 for this bounded change; unchanged dependency/native/model pins. Validate locked Pydantic
 serialization and existing transport/consent guards. No ML/paid calls or unrelated test campaign.
-Tests and delivery evidence pending. All disposable outputs under /tmp/ewp-plan-recovery.DliRRU.
+Tests and retained delivery evidence are recorded below. Disposable outputs used /tmp/ewp-plan-recovery.DliRRU.
 
 ## Implemented behavior and trade-offs
 
@@ -91,3 +91,29 @@ finishes. Adoption now compares the captured plan signature as well as pending m
 replies cannot clear a newer plan. Follow-up durable save/reload PASS. Failed plan validation
 removes only the affected cached preview; unrelated previews remain. Invalidated preview details
 are cleared. Full corrected native qualification/delivery remains pending.
+
+## Qualified candidate and next owner action
+
+Final source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16/run47345372154 completes build,
+Windows-startup and attestation jobs successfully. Actual Windows installer50 checks, filesystem18
+cases and six desktop phases (72/75/73/73/73/76 checks) PASS. AMD library import PASS is not
+physical-GPU inference qualification. The isolated test startup ordering correction above passes;
+production close/privacy guards remain intact.
+
+All nine final-byte provenance subjects independently verify on the VM using official gh2.106.1,
+isolated configuration and no PAT. CI and local verification agree on source, workflow, ref,
+hosted runner and subject hashes. Payload comparison covers498 source/control Git blobs and
+eight unchanged upstream license files; README is complete EN followed by PL. CRC and exact
+six-member owner ZIP checks PASS. See [delivery receipt](2026-12-04-plan-delivery.evidence.json)
+for exact archive/EXE hashes, native phase evidence and qualification limits.
+
+Durable candidate/provenance/evidence are outside Git under
+`deliveries/ewp-release-candidate-0.27.2-9bd5e09`; focused owner kit under
+`deliveries/ewp-0.27.2-plan-recovery/EwP-test-planu-0.27.2.zip` (paths relative to parent workspace).
+Only [plan trial steps1–2, optional3](../../tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt)
+remain. Profile1–6 are accepted; no repeated ASR/filter/repair/uninstall campaign. No public
+tag/Release, latest/site update or publication approval. Public0.27.0 remains unchanged.
+
+Final metadata checks: release-artifact/publication/Pages unit suites76PASS; all30 source/offline
+help pairs byte-identical; exact CI index/local verification/durable kit comparisons and diff checks PASS.
+Only release/status documentation changed after attested source9bd5e09; no redundant build required.

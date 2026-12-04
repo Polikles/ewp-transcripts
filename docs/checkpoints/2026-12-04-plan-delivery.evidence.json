@@ -1,0 +1,74 @@
+{
+  "version": "0.27.2",
+  "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+  "run_id": 47345372154,
+  "run_conclusion": "success",
+  "candidate_artifact": {
+    "id": 15847877007,
+    "size": 267824442,
+    "sha256": "0f8730e8847492d2d62b68fdfaa7572f5b5a50ad449bc865c55afac8a7baaeb1"
+  },
+  "exe": {
+    "size": 142422862,
+    "sha256": "0d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9"
+  },
+  "owner_zip": {
+    "name": "EwP-test-planu-0.27.2.zip",
+    "size": 136337837,
+    "sha256": "6d70174cd2f91beb642e174274636d9fe0e69a3bbf9618dbbc4a9818ab2d9a81",
+    "members": 6,
+    "crc": "PASS",
+    "exe_bytes_match": "PASS"
+  },
+  "native_evidence_sha256": "1bfe7ad0dff07a4b1c24b960830d60b297e8ba8b254406a9a5c55701e231ec7f",
+  "crypto_verifier": "gh2.106.1; official tool archive checksum1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d; isolated config/no PAT",
+  "verified_subjects": 9,
+  "source_git_blobs_exact": 498,
+  "upstream_licenses_equal_approved_baseline": 8,
+  "actual_Windows": {
+    "installer_checks": 50,
+    "filesystem_cases": 18,
+    "desktop_phases": 6,
+    "phase_results": {
+      "windows-self-test.json": {
+        "result": "PASS",
+        "checks": 50
+      },
+      "windows-import.json": {
+        "result": "PASS",
+        "checks": 0
+      },
+      "save.json": {
+        "result": "PASS",
+        "checks": 72
+      },
+      "restore.json": {
+        "result": "PASS",
+        "checks": 75
+      },
+      "maintenance.json": {
+        "result": "PASS",
+        "checks": 73
+      },
+      "light-restart.json": {
+        "result": "PASS",
+        "checks": 73
+      },
+      "crash.json": {
+        "result": "PASS",
+        "checks": 73
+      },
+      "amd-interface.json": {
+        "result": "PASS",
+        "checks": 76
+      }
+    },
+    "AMD_library_import": "PASS; no GPU inference or physical-card qualification"
+  },
+  "owner_profile_trial": "0.27.1 steps1–6 accepted PASS; not repeated",
+  "scope_limits": "Only focused plan-preservation owner trial pending. No new ML, disconnected operation, full Windows–WSL migration or exact200% qualification.",
+  "signing": "unsigned",
+  "publication_approved": false,
+  "public_release_created": false,
+  "generated_at": "2026-12-04T14:00:38.693709+00:00"
+}

@@ -1,6 +1,6 @@
 # 0.27.2 candidate checklist
 
-Status: unpublished candidate in preparation. No tag/publication approval.
+Status: verified unpublished candidate, source `9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16`, run [47345372154](https://github.com/Polikles/ewp-transcripts/actions/runs/47345372154). No tag/publication approval.
 
 | Area | Qualification / remaining action |
 |---|---|
@@ -9,9 +9,9 @@ Status: unpublished candidate in preparation. No tag/publication approval.
 | Data/consent | Read-only bounded non-secret previews, workspace4; legacy1–3 readable, backups needed for old-app rollback. No automatic planning/start/consent; explicit local revalidation. |
 | Components | Same-day inventory/review against unchanged library/model/runtime pins; Pydantic serializer tested. No new physical GPU/ML qualification. |
 | Documentation | EN/PL saved-work guides/offline mirrors aligned; README remains complete EN then PL. Short English Release body links instructions. |
-| Windows build and provenance | PENDING trusted native checks, all final-byte subjects and independent verification/retention. |
+| Windows build and provenance | PASS: installer50, filesystem18, six desktop phases and AMD library import; nine final-byte subjects independently verified on VM,498 source/control blobs and8 unchanged license files checked. Candidate/evidence retained outside Git. No physical-GPU inference or whole-offline claim. |
 | Owner plan trial | PENDING only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt. |
 | Signing | Unsigned, disclosed. Attestations are provenance, not Authenticode/safety verdict. |
 | Public release | PENDING final approval/tag/manual publisher, independent public downloads and later latest/site update. |
 
-Evidence: [plan recovery](../../docs/checkpoints/2026-12-04-plan-recovery.md).
+Evidence: [plan recovery](../../docs/checkpoints/2026-12-04-plan-recovery.md), [delivery receipt](../../docs/checkpoints/2026-12-04-plan-delivery.evidence.json).

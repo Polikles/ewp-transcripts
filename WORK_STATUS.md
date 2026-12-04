@@ -1,19 +1,26 @@
-# Current — pre-queue plan recovery ready for candidate0.27.2, 2026-12-04
+# Current — qualified plan-recovery candidate0.27.2 delivered, 2026-12-04
 
-Owner0.27.1 profile steps1–6 PASS with grouped planned files and another independent pending
-recording. GUI-PROFILE-02/03 accepted; do not reopen that trial. GUI-PLAN-01 exception corrected:
-bounded per-episode previews persist in workspace4/profile/checkpoints; new episodes keep old
-plans, changed grouping/options invalidate affected plans. No automatic dry-run/staging/start/
-consent. Explicit Add revalidates restored metadata locally before existing stage guards.
-Legacy1–3 remain readable/emptyplans serializev3; keep backups for older-app rollback fromv4.
-Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + evidence. Gate1444PASS/20SKIP/2warnings,
-10 new unit cases; actual-server-restart plan save/restore + selective invalidation/profile PASS,
-earlier Chromium8 profile cases PASS; integration19PASS/4deselected. No new ML/paid calls.
-Pins/model/runtime/resources unchanged; same-day component inventory/Pydantic review retained.
-Next source push builds0.27.2 through existing public Actions; native/attestation/delivery pending.
-Owner installed0.27.1 so new version permits update. Older0.27.1 index/binaries stay immutable.
-Then only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt, not another profile/filter/ASR campaign.
-Public0.27.0/latest/site/report/policy stay unchanged; no tag or Release publication approval yet.
+Owner0.27.1 profile steps1–6 PASS; accepted, no repetition. Separate GUI-PLAN-01 fixed:
+bounded episode previews survive an independent added episode/profile/restart; changed
+sources/group/options require renewed review. No automatic planning/staging/start/consent.
+Explicit Add locally revalidates restored metadata. Workspace4; legacy1–3 readable, keep backups.
+Source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16/run47345372154 build/native/attest SUCCESS.
+Gate1444PASS/20SKIP/2knownwarnings; integration19PASS/4deselected; ten new unit cases;
+real-server-restart/selective-invalidation/profile/late-save-race browser checks PASS.
+Windows installer50, filesystem18, desktop six phases72/75/73/73/73/76 and AMD import PASS.
+Nine subjects independently verified with gh2.106.1;498 exact Git blobs/eight unchanged licenses.
+Two failed native harness runs and corrected startup filter-status ordering documented; production
+close/privacy guards unchanged. No ML/paid calls/runtime/model/hardware support change.
+Same-day component baseline/Pydantic review retained; no blanket offline/security qualification.
+Durable candidate/provenance outside Git: deliveries/ewp-release-candidate-0.27.2-9bd5e09.
+Owner kit: deliveries/ewp-0.27.2-plan-recovery/EwP-test-planu-0.27.2.zip,136337837B,
+SHA2566d70174cd2f91beb642e174274636d9fe0e69a3bbf9618dbbc4a9818ab2d9a81.
+EXE142422862B/SHA2560d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9.
+Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + paired recovery/delivery evidence.
+NEXT OWNER: update0.27.1→0.27.2; only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt steps1–2,
+optional3. No repeat profile1–6/ASR/filter/repair/uninstall. Then final release approval/publication.
+Public0.27.0/latest/site/report/policy and older0.27.1 artifacts/index unchanged. No tag/Release
+created or publication approved. New release body concise English; package README EN then PL.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
