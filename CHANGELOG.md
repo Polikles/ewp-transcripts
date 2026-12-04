@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Verify the documentation-aligned website deployment: owner run47319742647, all17 public
+  resources matching source and the expected installer link. Close the pending site update.
+
 - Review public documentation end to end: separate current user/technical/maintainer guidance
   from archived work notes, reconcile README edits, hardware advice (8+ cores, 32 GB RAM,
   RTX 30xx+ with 12+ GB VRAM), singular Polish author voice and version/link/spacing consistency.

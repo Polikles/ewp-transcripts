@@ -14,10 +14,11 @@ Final-byte attestations, immutable GitHub Releases assets and independent downlo
 complete for that release. Pages is deployed. Dated evidence remains in checkpoints/release metadata.
 
 WEB-02 supplied website revisions were deployed/verified; further appearance feedback is possible.
-DOC-REL-01 README has complete EN then PL blocks. The current documentation review reconciles
+DOC-REL-01 README has complete EN then PL blocks. The completed documentation review reconciles
 product scope, hardware advice, author voice and public versus historical records, including
 additional README edits. Documentation source changes ship in the next package; released bytes
-are not replaced.
+are not replaced. Site recommendation copy is deployed/verified in
+[run47319742647](checkpoints/2026-12-04-docs-site-live.md); no deployment action remains.
 
 ## Proposed next product order
 
