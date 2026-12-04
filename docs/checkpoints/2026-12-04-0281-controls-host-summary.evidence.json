@@ -86,7 +86,73 @@
     "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
     "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
   },
-  "native": "PENDING",
+  "native": {
+    "windows-self-test.json": {
+      "result": "PASS",
+      "checks": 52
+    },
+    "desktop-evidence/amd-interface.json": {
+      "result": "PASS",
+      "checks": 81
+    },
+    "desktop-evidence/crash.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/light-restart.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/maintenance.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/restore.json": {
+      "result": "PASS",
+      "checks": 80
+    },
+    "desktop-evidence/save.json": {
+      "result": "PASS",
+      "checks": 77
+    },
+    "amd-evidence/windows-import.json": {
+      "result": "PASS",
+      "checks": 0
+    }
+  },
   "public_release_approved": false,
-  "public_site_changed": false
+  "public_site_changed": false,
+  "status": "ready; focused owner UI check pending",
+  "source_commit": "1639cf02a361eacd182934ff17898705636d1315",
+  "run_id": 47395470718,
+  "crypto_subjects": 9,
+  "delivery_evidence": "2026-12-04-0281-delivery.evidence.json",
+  "integration": {
+    "passed": 20,
+    "deselected": 4
+  },
+  "ci_summary": {
+    "run_id": 47395470718,
+    "source_commit": "1639cf02a361eacd182934ff17898705636d1315",
+    "jobs": {
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "native_job_id": 145260556040,
+    "actual_native_test_summaries": [
+      "19 passed in 44.17s",
+      "1 passed in 69.92s (0:01:09)",
+      "1 passed in 67.05s (0:01:07)"
+    ],
+    "candidate_artifact_id": 15875770166,
+    "native_artifact_id": 15871149610,
+    "metadata_release_documentation_tests": 73,
+    "final_local_gate_passed": 1464,
+    "integration_passed": 20,
+    "source_blobs_exact": 502,
+    "unchanged_upstream_license_files": 8,
+    "public_release_created": false,
+    "public_website_changed": false
+  }
 }

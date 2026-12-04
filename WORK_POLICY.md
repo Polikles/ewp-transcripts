@@ -8,18 +8,27 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current —0.28.0 owner steps1–4 PASS;0.28.1 UI follow-up, 2026-12-04
+# Current —0.28.1 UI follow-up READY, owner0.28.0 steps1–4 PASS, 2026-12-04
 
-Owner accepts all four functional items and CLI metadata PASS verified. Follow-up authorized:
-constant visible zoom-control size25–500%; concise five-row hardware summary, binary RAM units
-(95.8GB Windows-style vs former102.8decimal), cleaned CPU/GPU names/system version,25GB disk
-label consistent with actual check. Keep essential exceptional warnings. No other feature work.
-No missing-install-report rerun; no repeat ASR/filter/CLI campaign. Old0.28.0 artifacts immutable.
-Ollama/all other backlog stays later. Public0.27.2/site/latest/policy/reports unchanged; NO public
-0.28.x publication approval. Existing website content approval rule remains binding.
-Checkpoint docs/checkpoints/2026-12-04-0281-controls-host-summary.md plus owner acceptance JSON.
-Scratch /tmp/ewp-0281.GTbBuD. Next local/browser and actual Windows gates, exact-byte crypto
-verification and focused candidate delivery; owner review limited to changed two UI items.
+Old four functional items accepted: quick update/same-version repair, hardware, native200%
+full/half-screen and CLI; incoming321B/one JSON/three checks/CRC/hash PASS. No installer report,
+no repeat requested. New0.28.1 keeps zoom controls constant at25–500%, five concise hardware
+facts, binary Windows-style RAM95.8 instead of former decimal102.8, no CPU trademarks/64-bit
+or GeForce clutter, Windows11,26H2, actual25GB preflight. Required exceptional warnings retained.
+Local1464PASS/21SKIP/2knownwarnings, integration20PASS/4deselected,30help mirrors exact. Real
+browser six geometry cases144.375×42px/full-half/pointer reset PASS,0errors/external requests.
+Source1639cf02a361eacd182934ff17898705636d1315, CI47395470718 SUCCESS. Windows52 groups/filesystem19/six desktop phases including
+25/200/500% geometry and reset/AMD import PASS. No physical GPU/ML/whole-offline claim.
+Nine final-byte crypto subjects independently verified with hashed gh2.106.1/no PAT;502 source
+blobs/eight upstream licenses and README EN then PL exact. Durable candidate outside Git.
+Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.1-ui-fixes/EwP-poprawki-UI-0.28.1.zip
+ZIP136351384B SHA2568e94f53a121aba3273fd96fb070b11e1e009a910cde774f9f4923734090810ee. Instruction parent TEST-POPRAWEK-UI-0.28.1.txt.
+NEXT owner focused1–2 only, when convenient; old1–4/CLI/ASR/filter need no repetition. No new
+public0.28.x approval, tag, publisher or Pages action. Public0.27.2/site/latest/security unchanged.
+Ollama/all other roadmap items remain later. Website approval rule binding. Shipped pins unchanged;
+same-day154-component baseline reconciled, no new scan/upgrade. Scratch removed after evidence
+persisted, disposable server stopped. Checkpoint docs/checkpoints/2026-12-04-0281-controls-host-summary.md
+and paired delivery evidence; GUI-ZOOM-02/INST-HOST-02 implementation done, owner UI check pending.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

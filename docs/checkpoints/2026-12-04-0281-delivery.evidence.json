@@ -1,0 +1,81 @@
+{
+  "version": "0.28.1",
+  "source_commit": "1639cf02a361eacd182934ff17898705636d1315",
+  "build_run_id": 47395470718,
+  "build_run_url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47395470718",
+  "exe_sha256": "1520a241b853bbd882de283e678c622feea364f250cd8d48a0d04c48cc979993",
+  "publication_approved": false,
+  "owner_0280_steps_1_4": "PASS",
+  "owner_0281_focused_ui_check": "PENDING",
+  "native_automated": "PASS; bounded synthetic checks, not owner hardware qualification",
+  "attestation_subjects_verified": 9,
+  "exe_bytes": 142446414,
+  "owner_zip": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-0.28.1-ui-fixes/EwP-poprawki-UI-0.28.1.zip",
+    "bytes": 136351384,
+    "sha256": "8e94f53a121aba3273fd96fb070b11e1e009a910cde774f9f4923734090810ee",
+    "members": 4,
+    "crc": "PASS",
+    "exact_bytes": "PASS"
+  },
+  "candidate_artifacts": {
+    "verified-release-candidate.zip": {
+      "bytes": 267872074,
+      "sha256": "12505f4886d3e182118ce75919e4b93c445f34c293c17a294d120b67a29a159e"
+    },
+    "native-windows-startup-evidence.zip": {
+      "bytes": 18083495,
+      "sha256": "0ac28dc1527b2e381edb70c673f495db8f46019f82cdab0adddb72acb48134ba"
+    },
+    "EwP-Setup-0.28.1.exe": {
+      "bytes": 142446414,
+      "sha256": "1520a241b853bbd882de283e678c622feea364f250cd8d48a0d04c48cc979993"
+    }
+  },
+  "native": {
+    "windows-self-test.json": {
+      "result": "PASS",
+      "checks": 52
+    },
+    "desktop-evidence/amd-interface.json": {
+      "result": "PASS",
+      "checks": 81
+    },
+    "desktop-evidence/crash.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/light-restart.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/maintenance.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/restore.json": {
+      "result": "PASS",
+      "checks": 80
+    },
+    "desktop-evidence/save.json": {
+      "result": "PASS",
+      "checks": 77
+    },
+    "amd-evidence/windows-import.json": {
+      "result": "PASS",
+      "checks": 0
+    }
+  },
+  "source_and_licenses": {
+    "windows": {
+      "source_blobs": 251,
+      "unchanged_licenses": 6
+    },
+    "ubuntu": {
+      "source_blobs": 251,
+      "unchanged_licenses": 2
+    }
+  },
+  "crypto_verifier": "official hash-checked gh2.106.1; isolated configuration/no PAT;9 subjects independently verified",
+  "public_site_changed": false
+}

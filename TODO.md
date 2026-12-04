@@ -1,15 +1,24 @@
-# Current — owner0.28.0 combined steps1–4 PASS; two presentation fixes, 2026-12-04
+# Current —0.28.1 UI follow-up READY, owner0.28.0 steps1–4 PASS, 2026-12-04
 
-Owner confirms quick update/same-version repair entry, hardware detection, native zoom200% at
-full/half screen, controls/Ctrl+wheel/Ctrl+0 and CLI all PASS. Received321B ZIP SHA256
-59e540299ea36832702ee590f9019c0d87fb2627d84de995df7415171eab2778: CRC/one results.json,
-version0.28.0, complete/PASS/three expected CLI checks, no errors. No install report supplied.
-Accepted four functional items; follow-up0.28.1 keeps zoom-control visible size at25–500%,
-shortens host summary to five facts, displays RAM in binary Windows-style units and aligns
-25GB minimum label/preflight. Required exceptional GPU/dependency warnings remain. Ollama/all
-other roadmap work stays later. No public Release/site action authorized.
-- [ ] GUI-ZOOM-02: constant-size controls; owner focused follow-up after automated/native checks.
-- [ ] INST-HOST-02: concise labels/RAM units; owner focused follow-up after automated/native checks.
+Old four functional items accepted: quick update/same-version repair, hardware, native200%
+full/half-screen and CLI; incoming321B/one JSON/three checks/CRC/hash PASS. No installer report,
+no repeat requested. New0.28.1 keeps zoom controls constant at25–500%, five concise hardware
+facts, binary Windows-style RAM95.8 instead of former decimal102.8, no CPU trademarks/64-bit
+or GeForce clutter, Windows11,26H2, actual25GB preflight. Required exceptional warnings retained.
+Local1464PASS/21SKIP/2knownwarnings, integration20PASS/4deselected,30help mirrors exact. Real
+browser six geometry cases144.375×42px/full-half/pointer reset PASS,0errors/external requests.
+Source1639cf02a361eacd182934ff17898705636d1315, CI47395470718 SUCCESS. Windows52 groups/filesystem19/six desktop phases including
+25/200/500% geometry and reset/AMD import PASS. No physical GPU/ML/whole-offline claim.
+Nine final-byte crypto subjects independently verified with hashed gh2.106.1/no PAT;502 source
+blobs/eight upstream licenses and README EN then PL exact. Durable candidate outside Git.
+Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.1-ui-fixes/EwP-poprawki-UI-0.28.1.zip
+ZIP136351384B SHA2568e94f53a121aba3273fd96fb070b11e1e009a910cde774f9f4923734090810ee. Instruction parent TEST-POPRAWEK-UI-0.28.1.txt.
+NEXT owner focused1–2 only, when convenient; old1–4/CLI/ASR/filter need no repetition. No new
+public0.28.x approval, tag, publisher or Pages action. Public0.27.2/site/latest/security unchanged.
+Ollama/all other roadmap items remain later. Website approval rule binding. Shipped pins unchanged;
+same-day154-component baseline reconciled, no new scan/upgrade. Scratch removed after evidence
+persisted, disposable server stopped. Checkpoint docs/checkpoints/2026-12-04-0281-controls-host-summary.md
+and paired delivery evidence; GUI-ZOOM-02/INST-HOST-02 implementation done, owner UI check pending.
 
 # Current — four-feature0.28.0 candidate READY for one owner trial, 2026-12-04
 
@@ -652,6 +661,8 @@ Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 together
 combined0.28.0 test package, including CLI/pipeline documentation. Implementation/native/provenance
 qualification complete; combined owner steps1–4 pending; no public publication yet. Ollama and every other retained item below remain later.
 [Batch checkpoint](docs/checkpoints/2026-12-04-four-features.md).
+
+- [ ] **GUI-ZOOM-02 / INST-HOST-02:**0.28.1 implementation/local/native/crypto PASS; focused owner two-item UI review pending.
 
 - [x] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
