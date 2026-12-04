@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Revise the EN/PL website backup guidance using maintainer-approved wording and remove its
+  unsigned-installer sentence. Require prior approval for website content changes; only the
+  displayed version and links to new releases may change automatically.
+
 ## Website — 2026-12-04
 
 - Update the EN/PL website to the independently verified 0.27.2 release, including download,

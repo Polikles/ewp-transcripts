@@ -20,6 +20,12 @@ additional README edits. Documentation source changes ship in the next package; 
 are not replaced. Site recommendation copy is deployed/verified in
 [run47319742647](checkpoints/2026-12-04-docs-site-live.md); no deployment action remains.
 
+A subsequent maintainer-supplied website copy correction is prepared separately: exact approved
+backup wording EN/PL and removal of the unsigned sentence. Only its new Pages execution/live
+check remain; application0.27.2 publication stays complete. All website content edits require prior
+maintainer knowledge/approval, except automatic version-number and new-release-link updates.
+[Copy checkpoint](checkpoints/2026-12-04-web-owner-copy-correction.md).
+
 ## Proposed next product order
 
 Documentation review is complete. Profile corrections passed the owner Windows trial in0.27.1. A separate pre-queue-plan

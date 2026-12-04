@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "scope": "Owner-requested website copy correction and permanent approval rule",
+  "version": "0.27.2",
+  "approved_current_edit": true,
+  "approved_polish_text": [
+    "Zawsze rób kopie zapasowe",
+    "Przed aktualizacją zawsze rób kopie nagrań, wyników i zapisanej pracy. Eksport profilu programu nie zawiera nagrań, wyników ani zapisanych kluczy API.",
+    "Ze względu na różnice w zapisywanym formacie pracy nie zalecam przywracania wcześniejszych wersji niż 0.27.2."
+  ],
+  "english_counterpart": [
+    "Always keep backups",
+    "Always back up your recordings, results and saved work before updating. An exported app profile does not include recordings, results or saved API keys.",
+    "Because of differences in the saved-work format, I do not recommend reverting to versions earlier than 0.27.2."
+  ],
+  "removed_unsigned_sentence_both_languages": true,
+  "removed_internal_format_number_both_languages": true,
+  "exact_rendered_text_checks": "PASS",
+  "unchanged_version_download_checksum": "PASS",
+  "only_rendered_resource_changes": [
+    "index.html",
+    "pl/index.html"
+  ],
+  "public_resources": {
+    "release.json": "1d48f8f526cd7380abd280f7e4d7c56e0f764906fa8e8d4b67c9545859ecaa99",
+    "index.html": "e20befabcc63428e76467e8dd275f4614b3bbf83efafad0bce3441a40bba07eb",
+    "assets/Tinos-OFL.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+    "assets/Tinos-Bold.woff2": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+    "assets/Tinos-Regular.woff2": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+    "assets/NotoSansMono-OFL.txt": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+    "assets/mono.woff2": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721",
+    "assets/Montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+    "assets/montserrat.woff2": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c",
+    "assets/LICENSE-ASSETS.txt": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+    "assets/web-pattern-light.svg": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+    "assets/web-pattern-dark.svg": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+    "assets/favicon.svg": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+    "assets/logo.svg": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+    "assets/theme.js": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+    "assets/style.css": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+    "pl/index.html": "dcba67ab9ae135bbc93f9da72d0160c2563d9f1589f0cc44db27742e63b2b1c4"
+  },
+  "website_rule": "Prior owner knowledge and explicit approval required for all website content changes; only displayed version number and links to new releases may change automatically.",
+  "rule_locations": [
+    "AGENTS.md top and permanent scope rules",
+    "WORK_POLICY.md",
+    "docs/PAGES.md",
+    "docs/RELEASE_POLICY.md"
+  ],
+  "test_result": {
+    "passed": 9,
+    "failed": 0,
+    "scope": "Existing Pages and documentation-navigation suites; exact approved rendered text and unchanged metadata/resource checks.",
+    "initial_navigation_check": "Referenced evidence file not yet generated; created before final9PASS run."
+  },
+  "deployment": "PENDING_NEW_OWNER_MAIN_PAGES_RUN",
+  "live_verification": "PENDING_DEPLOYMENT",
+  "app_rebuilt": false,
+  "qualified_release_metadata_changed": false,
+  "component_change": "None; no dependency/runtime/action upgrade or new qualification claimed."
+}

@@ -593,6 +593,12 @@ is already recorded independently of the app. Prior six owner answers stand.
       [Review/evidence](docs/checkpoints/2026-12-04-public-documentation-review.md).
       Next package adopts the source; site copy is deployed/verified in run47319742647.
 
+- [ ] **WEB-COPY-01 — owner-supplied correction:** Exact backup heading/text PL and corresponding
+      EN, remove website unsigned sentence and internal format-number explanation. Source/render
+      checks and9 Pages/navigation tests PASS. Permanent rule: no website content edits without
+      prior owner knowledge/approval; only version number and release links may change automatically.
+      NEW owner Pages dispatch/live checks pending; app0.27.2 remains fully published/verified.
+      [Checkpoint](docs/checkpoints/2026-12-04-web-owner-copy-correction.md).
 - [x] **WEB-02 — provided-copy integration/publication COMPLETE:** Revised EN/PL site and
       documentation-aligned recommendations deployed in owner run47319742647; all17 resources
       match source and installer link returns200. Further design comments are ordinary follow-up,

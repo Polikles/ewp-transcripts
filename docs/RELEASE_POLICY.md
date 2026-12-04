@@ -62,6 +62,10 @@ Installed offline processing must not silently become a background dependency-up
    least 2–3 versions; review archival before removing old download URLs. Never overwrite assets
    or silently break an existing version's bootstrap scripts.
 
+Website content changes require the maintainer's prior knowledge and explicit approval.
+Only the displayed version number and links to new releases may change automatically;
+release approval does not grant broader editorial permission. See [website content approval](PAGES.md#content-approval).
+
 ## Storage and automation
 
 Versioned metadata, hashes and links live in releases/; binary assets live in GitHub Releases.

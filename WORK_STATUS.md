@@ -1,25 +1,22 @@
-# Current — 0.27.2 release AND live website COMPLETE, 2026-12-04
+# Current — owner website copy correction READY; Pages execution next, 2026-12-04
 
-Owner Release47355619666 SUCCESS: Release469281434/public2026-12-04T14:37:46Z.
-All11 anonymous public assets/receipt/digests/body/bootstrap targets PASS; nine public-byte
-crypto subjects independently verified with gh2.106.1/no PAT. GitHub latest=v0.27.2.
-App source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16 and tag object79e04dd35bda0e8860cf472e48a999eaeab446de
-unchanged. No rebuild/overwrite/new app test. Candidate-index preserves original staged metadata;
-release index/latest/README record actual publication. Prior deliveries/reports/policy unchanged.
-Owner Pages47358351034 SUCCESS, main/source8f7d325ed40e38887c0a8bc4c808007cd250f0ab.
-All17 live resources exact-byte/SHA256 match rendered/pre-deployment output. Both EN/PL show
-0.27.2 version/tag/download/EXE hash; resolved profile warning absent, backup/format4 advice kept.
-Installer HEAD200/142422862B; prior full download/provenance verification retained, not repeated.
-Publication and website update CLOSED. No pending workflow dispatch/approval/manual app trial.
-Profile0.27.1 steps1–6, plan0.27.2 steps1–3 accepted; GUI-PROFILE-01/02/03 and GUI-PLAN-01 COMPLETE.
-One self-clearing GUI_API_UNAVAILABLE observation remains comment only, no diagnosis requested.
-Gate1444PASS/20SKIP/2knownwarnings, integration19PASS/4deselected, native six phases/installer50/
-filesystem18/AMD import qualification retained. No fresh browser visual/GPU/offline/egress claim.
-Active checkpoint docs/checkpoints/2026-12-04-release-0272-pages-live.md + paired evidence;
-prior release proof under releases/0.27.2. Durable small proofs/site preview/live hashes under
-parent deliveries/ewp-0.27.2-public-release-verified. Original candidate9bd5e09 retained separately.
-Next proposed feature GUI-ZOOM-01 percentage/reset, then installer/hardware and CLI/analyses
-per TODO/roadmap; no feature change or automatic new campaign started by publication verification.
+Owner supplies replacement Polish backup heading/text, requests EN counterpart and removal of
+unsigned-installer sentence from website. Exact approved text rendered PASS in both languages;
+internal workspace format-number explanation removed. No unrelated copy/layout/resource edit.
+Only EN/PL HTML hashes change;15 other resources and0.27.2 version/tag/download/hash unchanged.
+Permanent rule in AGENTS top + scope, WORK_POLICY, docs/PAGES and release policy: no website
+content edits without owner's prior knowledge and explicit approval. Automatic exception ONLY
+version number and links to new releases. Current supplied correction already authorized;
+no repeat approval. Release preparation is not blanket editorial permission.
+Static build +9 Pages/navigation checks PASS; no new tests or dependency/runtime/action change.
+Active checkpoint docs/checkpoints/2026-12-04-web-owner-copy-correction.md + evidence.
+Reviewed output retained parent deliveries/ewp-web-owner-copy-correction-2026-12-04.
+NEXT OWNER: NEW Publish project website workflow on main, then send run URL. Existing tools
+cannot dispatch owner-only workflow. Agent then verifies exact approved live EN/PL and17 hashes.
+Live site still prior47358351034 until that operation; do not claim new copy already deployed.
+Release0.27.2 publication/provenance/owner app tests remain COMPLETE; binaries/index/latest/
+reports/policy unchanged. No installer rebuild or manual app/ASR/filter retest. Zoom/other
+feature queue resumes after this authorized copy correction, without other website rewriting.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

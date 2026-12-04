@@ -3,6 +3,15 @@
 - [English website](https://polikles.github.io/ewp-transcripts/)
 - [Polish website](https://polikles.github.io/ewp-transcripts/pl/)
 
+## Content approval
+
+Do not modify website content without the maintainer's prior knowledge and explicit approval.
+Only the displayed version number and links to new releases may be updated automatically.
+Every other change requires approval, including wording, translations, headings, warnings,
+technical explanations, layout and other displayed values. Release approval or a request to
+update download links does not authorize additional editorial changes. Preserve approved copy;
+do not add implementation notes or references that require private development context.
+
 ## Source and build
 
 Editable source is site/en.html, site/pl.html, site/style.css and site/theme.js. The builder
