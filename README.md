@@ -6,15 +6,17 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-**First public release: [0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), published 2026-12-03.**
-[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe) ·
-[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0) ·
+**Latest public release: [0.27.2](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.2), published 2026-12-04.**
+[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.2/EwP-Setup-0.27.2.exe) ·
+[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.2) ·
 [Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website](https://polikles.github.io/ewp-transcripts/) · [Strona PL](https://polikles.github.io/ewp-transcripts/pl/).
 The 11 public assets and nine attested subjects were independently downloaded and checked after
-publication; [evidence](docs/checkpoints/2026-12-03-first-public-release.md).
+publication; [evidence](releases/0.27.2/post-publication-verification.json).
 
-The installer is unsigned. Known profile-transfer defects can affect saved-work close/reimport
-and create duplicate entries; personalization imports correctly. Keep separate copies of valuable saved work. The privacy policy and dated security review describe stored/transferred data and known limits.
+The installer is unsigned. This release fixes profile reimport, save-on-close and preservation
+of pre-queue processing plans. Keep separate copies of valuable saved work; saved plans use
+workspace format 4, which older app versions cannot read. The privacy policy and dated security
+review describe stored/transferred data and known limits.
 
 Windows 11 and Ubuntu 24.04/26.04, including WSL2, provide native Windows, browser and terminal
 workflows. The installed distribution retains CLI access. Windows AMD ASR is **experimental**,
@@ -39,8 +41,8 @@ Windows is experimental. GPU/driver compatibility is separate from memory capaci
 
 ## Install and launch
 
-Use the standalone Windows wizard `EwP-Setup-0.27.0.exe` from the
-[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), or the terminal
+Use the standalone Windows wizard `EwP-Setup-0.27.2.exe` from the
+[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.2), or the terminal
 packages below. [Verify downloaded files](docs/VERIFY_DOWNLOADS.md) before installation.
 No manual repository clone or preinstalled Python/uv is needed.
 
@@ -48,18 +50,18 @@ Installation prepares model/language resources and runs a synthetic local workfl
 reduce later downloads. Fully offline operation cannot be guaranteed; see
 [offline preparation and limits](docs/security/LOCAL_OFFLINE_READINESS.md).
 
-Windows PowerShell, after downloading `EwP-0.27.0-windows-x64.zip`:
+Windows PowerShell, after downloading `EwP-0.27.2-windows-x64.zip`:
 
 ```powershell
-Expand-Archive .\EwP-0.27.0-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.27.0-windows-x64.zip -Local -AcceptModelTerms
+Expand-Archive .\EwP-0.27.2-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.27.2-windows-x64.zip -Local -AcceptModelTerms
 ```
 
 Ubuntu 24.04/26.04, including WSL2, after downloading the corresponding tar.gz:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.27.0-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.27.2-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip" --local --accept-model-terms
 ```
 

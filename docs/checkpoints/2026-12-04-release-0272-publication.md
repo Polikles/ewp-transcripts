@@ -59,3 +59,10 @@ Then rebuild the prepared EN/PL site against verified0.27.2 metadata and push so
 only a NEW owner Pages dispatch on main, without repeating approval. Confirm the live EN/PL
 bytes, download version/hash and absence of the old warning. Existing0.27.0 remains available.
 Zoom indicator/installer/hardware/CLI backlog follows the release; no feature work started here.
+
+## Execution completed
+
+Owner run47355619666 published0.27.2 at2026-12-04T14:37:46Z. All11 anonymous public downloads,
+nine crypto subjects, receipt and bootstrap targets independently pass. Latest metadata/README
+and the prepared site now select0.27.2. The [publication follow-up](2026-12-04-release-0272-published.md)
+records actual results and the remaining NEW owner Pages dispatch. No publisher retry/reapproval.

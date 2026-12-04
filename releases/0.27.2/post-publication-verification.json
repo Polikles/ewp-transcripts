@@ -1,0 +1,178 @@
+{
+  "schema": "ewp-postpublication-verification-v1",
+  "version": "0.27.2",
+  "published_at": "2026-12-04T14:37:46Z",
+  "release_id": 469281434,
+  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.2",
+  "publication_run_id": "47355619666",
+  "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+  "release_body_sha256": "adb3d06b790c031d9ebbc49cf99a25483d5617b6b689cb5c010d1311e4e2533c",
+  "workflow_result": "success",
+  "receipt_matches_api_and_reviewed_digests": true,
+  "anonymous_downloads": {
+    "schema": "ewp-anonymous-release-downloads-v1",
+    "version": "0.27.2",
+    "files": [
+      {
+        "name": "attestation.sigstore.json",
+        "bytes": 13156,
+        "sha256": "dd54d82abc47bea659b40bcd3e1f704b83151eb035499b62ea2b88c9ee17f528",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "EwP-0.27.2-ubuntu-x64.tar.gz",
+        "bytes": 35655506,
+        "sha256": "9e5e713cc9ddde454d0e96ccb855a2f5bd56cbc0439c66b8fbded194767cf7ea",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "EwP-0.27.2-ubuntu-x64.zip",
+        "bytes": 18802809,
+        "sha256": "0a06912bf355f0acdf47faf576fc4ce3ec16315df8671c9721f5490c5b9ed91c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "EwP-0.27.2-windows-x64.zip",
+        "bytes": 76952743,
+        "sha256": "cb6424d5e1fcd452a80a9adb0784ced6fad6955f515126c44a473bb2248f306f",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "EwP-Setup-0.27.2.exe",
+        "bytes": 142422862,
+        "sha256": "0d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "Install-EwP-0.27.2.ps1",
+        "bytes": 1426,
+        "sha256": "90200575622f8fe6e6e0242df1d923a97f0e98cc14589aa0bbc75e8d5c56675c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "Install-EwP-0.27.2.sh",
+        "bytes": 808,
+        "sha256": "ead415ecf26eebe65b2a49d75e67b74d18aa269b63fba2bdf967cb1d43fb6dbe",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "README.txt",
+        "bytes": 6345,
+        "sha256": "23d6a96a05e68c1eec430cfcc867c377468b822ba44c8212d789cd8a24568a67",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "release-manifest.json",
+        "bytes": 1212,
+        "sha256": "2d9cae9074a3d4dd4d9f82134b34d2e0ede54809d4caed5da7cef19521dd5c31",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "RELEASE_SHA256SUMS.txt",
+        "bytes": 882,
+        "sha256": "9602e29bc9938b2914d549b10d09bb452b886befbdb7d4fcc50aac9f93004ee3",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 544,
+        "sha256": "3a2f504d7a63fd9d8a9cc338bf517e7c8a7ed3a981277662b3eeb5adad13242c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com"
+      }
+    ]
+  },
+  "cryptographic_verification": {
+    "bundle_sha256": "dd54d82abc47bea659b40bcd3e1f704b83151eb035499b62ea2b88c9ee17f528",
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced",
+    "payload_sha256": "74bebb38443abb79784e424b5b8ac1e90c7741a901fc890fcd5e475ae4af286e",
+    "publication": false,
+    "repository": "Polikles/ewp-transcripts",
+    "result": "PASS",
+    "run_attempt": "1",
+    "run_id": "47345372154",
+    "schema": "ewp-provenance-verification-v1",
+    "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+    "source_ref": "refs/heads/main",
+    "verified": [
+      {
+        "name": "EwP-0.27.2-ubuntu-x64.tar.gz",
+        "sha256": "9e5e713cc9ddde454d0e96ccb855a2f5bd56cbc0439c66b8fbded194767cf7ea"
+      },
+      {
+        "name": "EwP-0.27.2-ubuntu-x64.zip",
+        "sha256": "0a06912bf355f0acdf47faf576fc4ce3ec16315df8671c9721f5490c5b9ed91c"
+      },
+      {
+        "name": "EwP-0.27.2-windows-x64.zip",
+        "sha256": "cb6424d5e1fcd452a80a9adb0784ced6fad6955f515126c44a473bb2248f306f"
+      },
+      {
+        "name": "EwP-Setup-0.27.2.exe",
+        "sha256": "0d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9"
+      },
+      {
+        "name": "Install-EwP-0.27.2.ps1",
+        "sha256": "90200575622f8fe6e6e0242df1d923a97f0e98cc14589aa0bbc75e8d5c56675c"
+      },
+      {
+        "name": "Install-EwP-0.27.2.sh",
+        "sha256": "ead415ecf26eebe65b2a49d75e67b74d18aa269b63fba2bdf967cb1d43fb6dbe"
+      },
+      {
+        "name": "README.txt",
+        "sha256": "23d6a96a05e68c1eec430cfcc867c377468b822ba44c8212d789cd8a24568a67"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "sha256": "3a2f504d7a63fd9d8a9cc338bf517e7c8a7ed3a981277662b3eeb5adad13242c"
+      },
+      {
+        "name": "release-manifest.json",
+        "sha256": "2d9cae9074a3d4dd4d9f82134b34d2e0ede54809d4caed5da7cef19521dd5c31"
+      }
+    ],
+    "verifier_version": "2.106.1",
+    "version": "0.27.2",
+    "workflow": ".github/workflows/distribution.yml"
+  },
+  "bootstrap_targets": {
+    "windows": {
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.2/EwP-0.27.2-windows-x64.zip",
+      "sha256": "cb6424d5e1fcd452a80a9adb0784ced6fad6955f515126c44a473bb2248f306f",
+      "actual_public_download_verified": true
+    },
+    "ubuntu": {
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.2/EwP-0.27.2-ubuntu-x64.tar.gz",
+      "sha256": "9e5e713cc9ddde454d0e96ccb855a2f5bd56cbc0439c66b8fbded194767cf7ea",
+      "actual_public_download_verified": true
+    }
+  },
+  "source_tag": {
+    "object_sha": "79e04dd35bda0e8860cf472e48a999eaeab446de",
+    "source_unchanged": true
+  },
+  "verification_limits": "Downloaded executables/bootstrap installers were not executed. Published archive contents, embedded URLs/hashes and nine crypto subjects were checked. Existing native/owner functional tests retain their separate scope.",
+  "verification_environment": "No download authorization/cookies/proxy credentials; allowlisted HTTPS redirect host; signed redirect URLs not retained. Official checksum-verified gh2.106.1, isolated config and no PAT."
+}

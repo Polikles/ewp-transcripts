@@ -32,3 +32,12 @@ and point downloads/checksums at0.27.2. Do not deploy the site early with stale 
 Evidence: [qualified candidate](../../docs/checkpoints/2026-12-04-plan-recovery.md),
 [owner acceptance](../../docs/checkpoints/2026-12-04-plan-owner-acceptance.evidence.json),
 [publication handoff](../../docs/checkpoints/2026-12-04-release-0272-publication.md).
+
+## Execution completed
+
+Owner run47355619666 published Release469281434 at2026-12-04T14:37:46Z. All11 public asset
+downloads and nine attestations independently verified. [Receipt](publication-receipt.json),
+[public verification](post-publication-verification.json) and
+[follow-up](../../docs/checkpoints/2026-12-04-release-0272-published.md). The historical staged
+sentinel explanation above now applies to candidate-index.json; release.json records actual
+publication. The remaining website workflow is separate; no further approval is pending.

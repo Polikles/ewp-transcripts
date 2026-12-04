@@ -51,7 +51,7 @@
       "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.2/attestation.sigstore.json"
     }
   ],
-  "publication_approved": false,
+  "publication_approved": true,
   "repository": "Polikles/ewp-transcripts",
   "run_attempt": "1",
   "run_id": "47345372154",
@@ -59,8 +59,14 @@
   "signing": "unsigned",
   "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
   "source_ref": "refs/heads/main",
-  "status": "unpublished-candidate",
+  "status": "published",
   "tag": "v0.27.2",
   "version": "0.27.2",
-  "workflow": ".github/workflows/distribution.yml"
+  "workflow": ".github/workflows/distribution.yml",
+  "release_id": 469281434,
+  "published_at": "2026-12-04T14:37:46Z",
+  "publication_run_id": "47355619666",
+  "publication_source_commit": "7faae33f7f9c98f209a36d4060f736ee756f168b",
+  "public_downloads_verified": true,
+  "verification_record": "post-publication-verification.json"
 }

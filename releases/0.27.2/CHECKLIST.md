@@ -1,6 +1,6 @@
 # 0.27.2 candidate checklist
 
-Status: verified candidate approved for publication, source `9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16`, run [47345372154](https://github.com/Polikles/ewp-transcripts/actions/runs/47345372154). Exact source tag pushed; owner publisher execution pending. [Approval](APPROVAL.md).
+Status: published at2026-12-04T14:37:46Z by owner run [47355619666](https://github.com/Polikles/ewp-transcripts/actions/runs/47355619666). Source `9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16`, build [47345372154](https://github.com/Polikles/ewp-transcripts/actions/runs/47345372154); exact source tag unchanged. [Approval](APPROVAL.md), [public verification](post-publication-verification.json).
 
 | Area | Qualification / remaining action |
 |---|---|
@@ -12,7 +12,7 @@ Status: verified candidate approved for publication, source `9bd5e093aaaf38d1102
 | Windows build and provenance | PASS: installer50, filesystem18, six desktop phases and AMD library import; nine final-byte subjects independently verified on VM,498 source/control blobs and8 unchanged license files checked. Candidate/evidence retained outside Git. No physical-GPU inference or whole-offline claim. |
 | Owner plan trial | PASS steps1–3 on0.27.2, repeated close/reopen/file additions with one/two planned episodes. One self-clearing GUI_API_UNAVAILABLE recorded as an observation; no further diagnosis requested. |
 | Signing | Unsigned, disclosed. Attestations are provenance, not Authenticode/safety verdict. |
-| Public release | APPROVED; exact v0.27.2 source tag pushed/verified. PENDING owner manual publisher execution, independent public downloads and latest/site update. |
-| Website | EN/PL source removes resolved profile warning and retains backup/format guidance. Deployment waits for public0.27.2 verification/latest metadata. |
+| Public release | COMPLETE: owner publisher SUCCESS;11 anonymous downloads, nine crypto subjects, receipt/body/source/bootstrap targets PASS. GitHub latest and repository latest metadata/README select0.27.2. |
+| Website | EN/PL render removes resolved profile warning and shows verified0.27.2 tag/download/hash with backup/format guidance.78 publication/Pages/navigation checks PASS. PENDING NEW owner Pages dispatch on main and live-byte verification. |
 
 Evidence: [plan recovery](../../docs/checkpoints/2026-12-04-plan-recovery.md), [delivery receipt](../../docs/checkpoints/2026-12-04-plan-delivery.evidence.json).

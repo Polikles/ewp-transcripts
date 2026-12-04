@@ -1,38 +1,27 @@
-# Current — 0.27.2 approved/tagged; owner publisher execution next, 2026-12-04
+# Current — 0.27.2 published/verified; NEW owner Pages dispatch next, 2026-12-04
 
-Owner0.27.1 profile steps1–6 PASS; accepted, no repetition. Separate GUI-PLAN-01 fixed:
-bounded episode previews survive an independent added episode/profile/restart; changed
-sources/group/options require renewed review. No automatic planning/staging/start/consent.
-Explicit Add locally revalidates restored metadata. Workspace4; legacy1–3 readable, keep backups.
-Source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16/run47345372154 build/native/attest SUCCESS.
-Gate1444PASS/20SKIP/2knownwarnings; integration19PASS/4deselected; ten new unit cases;
-real-server-restart/selective-invalidation/profile/late-save-race browser checks PASS.
-Windows installer50, filesystem18, desktop six phases72/75/73/73/73/76 and AMD import PASS.
-Nine subjects independently verified with gh2.106.1;498 exact Git blobs/eight unchanged licenses.
-Two failed native harness runs and corrected startup filter-status ordering documented; production
-close/privacy guards unchanged. No ML/paid calls/runtime/model/hardware support change.
-Same-day component baseline/Pydantic review retained; no blanket offline/security qualification.
-Durable candidate/provenance outside Git: deliveries/ewp-release-candidate-0.27.2-9bd5e09.
-Owner kit: deliveries/ewp-0.27.2-plan-recovery/EwP-test-planu-0.27.2.zip,136337837B,
-SHA2566d70174cd2f91beb642e174274636d9fe0e69a3bbf9618dbbc4a9818ab2d9a81.
-EXE142422862B/SHA2560d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9.
-Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + paired recovery/delivery evidence.
-Owner0.27.2 plan steps1–3 PASS, repeated close/reopen/additions with one/two planned episodes.
-GUI-PLAN-01 COMPLETE. One GUI_API_UNAVAILABLE cleared on adding another file; observation only,
-no diagnosis requested and no established cause. Separate owner-acceptance evidence preserves
-immutable delivery receipt. Publication APPROVED, including website update; do not ask again.
-Annotated v0.27.2 tag79e04dd35bda0e8860cf472e48a999eaeab446de pushed/independently verified
-at exact attested source9bd5e09. Candidate staged index remains unchanged by publisher contract.
-NEXT OWNER EXECUTION: Publish reviewed release on main/version0.27.2/approve_publication=true.
-Connected tools lack dispatch/upload; SSH key is not API auth. No new credentials needed.
-Then agent independently verifies public bytes/provenance, records actual release/latest metadata,
-and finishes prepared EN/PL site source. Old profile warning replaced by backup/format4 advice;
-no deployment yet. Only after verified public0.27.2/latest push request NEW owner Pages dispatch.
-Source/checkpoint docs/checkpoints/2026-12-04-release-0272-publication.md + evidence.
-78 focused publisher/artifact/Pages/navigation tests PASS, local static build/ten assets PASS.
-Public0.27.0/latest/site/report/policy and older0.27.1 artifacts/index unchanged; Release0.27.2
-not yet published. No rebuild or more app/ASR/filter/manual tests; no new diagnosis of transient notice.
-New release body concise English; package README EN then PL. Keep earlier immutable receipts.
+Owner publication47355619666 SUCCESS: Release469281434, public2026-12-04T14:37:46Z.
+GitHub latest=v0.27.2. Exact app source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16/tag object
+79e04dd35bda0e8860cf472e48a999eaeab446de unchanged; publisher source7faae33f7f9c98f209a36d4060f736ee756f168b.
+All11 anonymous public assets/receipt/digests/body/bootstrap targets PASS; nine public-byte
+crypto subjects independently verified with official checksum-verified gh2.106.1/no PAT.
+No rebuild/overwrite/new app test. Profile0.27.1 steps1–6 and plan0.27.2 steps1–3 accepted;
+GUI-PROFILE-01/02/03 and GUI-PLAN-01 COMPLETE. One self-clearing GUI_API_UNAVAILABLE observation
+remains comment only, no diagnosis requested. Native/gate/component limits retain earlier scope.
+Original staged index retained as releases/0.27.2/candidate-index.json; release.json now published/
+approved/public-download-verified. Latest/release listing/repository README point to0.27.2.
+Earlier reports/policy0.27.0/0.27.1/candidate payload/provenance remain immutable. No publisher retry.
+EN/PL site source removes resolved profile warning; backup/workspace4 advice retained. Rendered
+site uses verified0.27.2 version/tag/download/EXE hash.78 focused tests and17-resource build PASS.
+NEXT OWNER: NEW Publish project website workflow on main (pages.yml), NOT rerun of an old run.
+Already approved; only execution required, connected tools cannot dispatch. No Settings/version
+input/new credentials. On result agent verifies all17 public resources/links/hash/warning removal.
+Live site still old until deployment; release workflow does not deploy Pages. No app reapproval.
+Active checkpoint docs/checkpoints/2026-12-04-release-0272-published.md + paired evidence;
+release receipts/public-byte verification under releases/0.27.2. Durable small proofs/site preview:
+deliveries/ewp-0.27.2-public-release-verified. Original candidate9bd5e09 retained separately.
+After live verification choose next feature (zoom indicator, installer/hardware, CLI/analyses)
+from existing proposed queue; no unrelated feature or new manual campaign started here.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

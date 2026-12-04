@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-04",
+  "version": "0.27.2",
+  "release_id": 469281434,
+  "published_at": "2026-12-04T14:37:46Z",
+  "publication_run_id": 47355619666,
+  "publication_result": "success",
+  "publication_source_commit": "7faae33f7f9c98f209a36d4060f736ee756f168b",
+  "app_source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+  "tag_object_unchanged": "79e04dd35bda0e8860cf472e48a999eaeab446de",
+  "github_latest_tag": "v0.27.2",
+  "receipt_artifact": {
+    "id": 15851399762,
+    "bytes": 1127,
+    "sha256": "3320f20b8a9409873800e2710546937024581f4c8740fc9f30df0545489c0cea",
+    "crc": "PASS",
+    "exact_one_json": "PASS"
+  },
+  "anonymous_assets_verified": 11,
+  "cryptographic_subjects_verified": 9,
+  "bootstrap_target_checks": "PASS",
+  "candidate_index_preserved": true,
+  "latest_and_readme_updated": true,
+  "tests": {
+    "passed": 78,
+    "scope": "Existing publication/artifact/Pages/navigation suites, rendered EN/PL version/tag/download/hash and resolved-warning checks."
+  },
+  "pages": {
+    "rendered_version": "0.27.2",
+    "old_warning_removed_both_languages": true,
+    "public_resources": {
+      "release.json": "1d48f8f526cd7380abd280f7e4d7c56e0f764906fa8e8d4b67c9545859ecaa99",
+      "index.html": "6db4847dd5ba625007f02b68e608a5be4a46e5dacc5bf1606d7abeeb682e6b4c",
+      "assets/Tinos-OFL.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+      "assets/Tinos-Bold.woff2": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+      "assets/Tinos-Regular.woff2": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+      "assets/NotoSansMono-OFL.txt": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "assets/mono.woff2": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721",
+      "assets/Montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "assets/montserrat.woff2": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c",
+      "assets/LICENSE-ASSETS.txt": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+      "assets/web-pattern-light.svg": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+      "assets/web-pattern-dark.svg": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+      "assets/favicon.svg": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+      "assets/logo.svg": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+      "assets/theme.js": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+      "assets/style.css": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+      "pl/index.html": "5be9ba6262535eab4b217fd818fc0f7a92c8ccd2a7e743b99eea4dc5b72c67f5"
+    },
+    "deployment": "PENDING_NEW_OWNER_MAIN_DISPATCH",
+    "live_verification": "PENDING_DEPLOYMENT",
+    "approval": "Already granted; no further approval required."
+  },
+  "application_rebuilt": false,
+  "public_binaries_modified": false,
+  "limits": "Distribution and static-content checks; no new native/GPU/offline/egress/visual browser qualification."
+}

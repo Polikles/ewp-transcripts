@@ -40,6 +40,8 @@ completed build. There is no scheduled or push deployment and no new service/PAT
 
 After each release, verify downloads, update latest metadata, review the page and explicitly
 redeploy. Review pinned Actions and site dependencies under [component maintenance](COMPONENT_MAINTENANCE.md).
+Publishing a GitHub Release does not deploy this site: its displayed version, tag and download
+link change only after verified release metadata is committed and a new Pages workflow completes.
 Local browser checks, live-byte checks and whole-system traffic checks have different scopes.
 Dated publication evidence: [first site](checkpoints/2026-12-03-pages-live.md) and
 [reviewed revision](checkpoints/2026-12-04-web02-live.md), and

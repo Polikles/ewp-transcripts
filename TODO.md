@@ -629,10 +629,12 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
   and adding files with one/two episodes already planned. One transient GUI_API_UNAVAILABLE
   cleared on the next file addition; recorded as an observation, no further diagnosis requested.
   [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
-- Next release candidate0.27.2 includes the accepted profile fixes and this plan correction.
+- Public release0.27.2 includes the accepted profile fixes and this plan correction.
   Concise English release description + instructions link; package README complete EN then PL.
-  Keep0.27.1 artifacts/index immutable. Owner approved0.27.2 and website update; exact source tag
-  pushed/verified. Owner publisher execution, public-byte checks/latest and prepared Pages deployment remain.
+  Keep0.27.1 artifacts/index immutable. Owner publisher47355619666 SUCCESS;11 anonymous downloads,
+  nine crypto subjects/bootstrap/source checks PASS. Latest/README select0.27.2. EN/PL site output
+  uses0.27.2 and removes resolved warning; only NEW owner Pages dispatch/live-byte checks remain.
+  [Release follow-up](docs/checkpoints/2026-12-04-release-0272-published.md).
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download
