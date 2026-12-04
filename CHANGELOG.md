@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Replace the website's old profile-import warning with backup and saved-plan format guidance
+  for the corrected release. Website download links follow independently verified public assets.
+
 ## 0.27.2 — 2026-12-04
 
 - Preserve pre-queue processing plans per episode in saved work and profile transfers. Adding

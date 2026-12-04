@@ -1,0 +1,48 @@
+{
+  "schema": "ewp-owner-approved-tag-v1",
+  "date": "2026-12-04",
+  "version": "0.27.2",
+  "approval": {
+    "owner": "Polikles",
+    "decision": "Explicit approval to publish reviewed unsigned0.27.2 and update EN/PL website, removing resolved profile warning. No further conversation approval pending.",
+    "release_body_sha256": "adb3d06b790c031d9ebbc49cf99a25483d5617b6b689cb5c010d1311e4e2533c"
+  },
+  "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+  "tag": {
+    "ref": "refs/tags/v0.27.2",
+    "object_sha": "79e04dd35bda0e8860cf472e48a999eaeab446de",
+    "type": "tag",
+    "peeled_type": "commit",
+    "tagger_date": "2026-12-04T14:26:48Z",
+    "remote_verified": true,
+    "force_update": false
+  },
+  "build_run_id": 47345372154,
+  "candidate_artifact_id": 15847877007,
+  "candidate_expires_at": "2026-12-11T13:42:18Z",
+  "workflow_dispatch": "PENDING_OWNER_EXECUTION",
+  "release_published": false,
+  "installer_rebuilt": false,
+  "candidate_index_unchanged": true,
+  "api_credential_added": false,
+  "website": {
+    "source_ready": true,
+    "deployment_pending": true,
+    "requires_verified_public_release": true,
+    "latest_still_public_version": "0.27.0",
+    "changes": "EN/PL old profile warning replaced by backup/workspace4 compatibility advice."
+  },
+  "focused_tests": {
+    "passed": 78,
+    "failed": 0,
+    "scope": "Existing publisher/artifact/Pages/documentation suites, local ten-asset identity and static build; no new native or ML campaign."
+  },
+  "release_inventory_after_tag": [
+    {
+      "id": 468223364,
+      "tag_name": "v0.27.0",
+      "draft": false,
+      "published_at": "2026-12-03T19:15:11Z"
+    }
+  ]
+}

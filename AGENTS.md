@@ -1,4 +1,4 @@
-# Current — owner plan trial0.27.2 PASS; publication decision next, 2026-12-04
+# Current — 0.27.2 approved/tagged; owner publisher execution next, 2026-12-04
 
 Owner0.27.1 profile steps1–6 PASS; accepted, no repetition. Separate GUI-PLAN-01 fixed:
 bounded episode previews survive an independent added episode/profile/restart; changed
@@ -20,10 +20,19 @@ Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + paired recovery/delive
 Owner0.27.2 plan steps1–3 PASS, repeated close/reopen/additions with one/two planned episodes.
 GUI-PLAN-01 COMPLETE. One GUI_API_UNAVAILABLE cleared on adding another file; observation only,
 no diagnosis requested and no established cause. Separate owner-acceptance evidence preserves
-immutable delivery receipt. NEXT: explicit publication decision, exact source tag and owner-only
-publisher, independent public-byte verification, then latest/Pages. No further manual trial.
-Public0.27.0/latest/site/report/policy and older0.27.1 artifacts/index unchanged. No tag/Release
-created or publication approved. New release body concise English; package README EN then PL.
+immutable delivery receipt. Publication APPROVED, including website update; do not ask again.
+Annotated v0.27.2 tag79e04dd35bda0e8860cf472e48a999eaeab446de pushed/independently verified
+at exact attested source9bd5e09. Candidate staged index remains unchanged by publisher contract.
+NEXT OWNER EXECUTION: Publish reviewed release on main/version0.27.2/approve_publication=true.
+Connected tools lack dispatch/upload; SSH key is not API auth. No new credentials needed.
+Then agent independently verifies public bytes/provenance, records actual release/latest metadata,
+and finishes prepared EN/PL site source. Old profile warning replaced by backup/format4 advice;
+no deployment yet. Only after verified public0.27.2/latest push request NEW owner Pages dispatch.
+Source/checkpoint docs/checkpoints/2026-12-04-release-0272-publication.md + evidence.
+78 focused publisher/artifact/Pages/navigation tests PASS, local static build/ten assets PASS.
+Public0.27.0/latest/site/report/policy and older0.27.1 artifacts/index unchanged; Release0.27.2
+not yet published. No rebuild or more app/ASR/filter/manual tests; no new diagnosis of transient notice.
+New release body concise English; package README EN then PL. Keep earlier immutable receipts.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

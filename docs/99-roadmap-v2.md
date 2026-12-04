@@ -25,7 +25,8 @@ are not replaced. Site recommendation copy is deployed/verified in
 Documentation review is complete. Profile corrections passed the owner Windows trial in0.27.1. A separate pre-queue-plan
 persistence exception is corrected in candidate0.27.2; automated/native/provenance qualification passed.
 Owner0.27.2 plan trial steps1–3 passed, including repeated close/reopen/addition with one/two
-planned episodes. Release approval/publication is next. Later feature order remains a proposal:
+planned episodes. Publication and website update are approved; source tag is pushed. Owner publisher
+execution, independent public verification/latest and Pages deployment are next. Later feature order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,
    save-on-close and edited-record repeat-import conflicts/duplicate names. Preserve edited work;

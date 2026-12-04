@@ -631,7 +631,8 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
   [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
 - Next release candidate0.27.2 includes the accepted profile fixes and this plan correction.
   Concise English release description + instructions link; package README complete EN then PL.
-  Keep0.27.1 artifacts/index immutable; publication approval/tag still pending.
+  Keep0.27.1 artifacts/index immutable. Owner approved0.27.2 and website update; exact source tag
+  pushed/verified. Owner publisher execution, public-byte checks/latest and prepared Pages deployment remain.
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download
