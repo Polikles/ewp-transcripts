@@ -1,0 +1,38 @@
+{
+  "schema": "ewp-package-readme-review-v1",
+  "date": "2026-12-04",
+  "preview_version": "0.27.0",
+  "preview_is_new_release": false,
+  "bytes": 6522,
+  "sha256": "897749f8265b308a3deb69e848d32660e156cf95887f7c44ed8569a5f8f15f1d",
+  "layout": "complete EN then complete PL",
+  "encoding": "UTF-8 without BOM",
+  "url_count": 14,
+  "version_tag_paths_checked": [
+    "docs/HARDWARE.md",
+    "docs/VERIFY_DOWNLOADS.md",
+    "docs/VERIFY_DOWNLOADS_PL.md",
+    "docs/gui/README.md",
+    "docs/gui/installation.md",
+    "docs/gui/pl/README.md",
+    "docs/gui/pl/installation.md",
+    "docs/security/privacy-policy-EN-v2.txt",
+    "docs/security/privacy-policy-PL-v2.txt"
+  ],
+  "url_check_scope": "Repository paths exist in current source and existing public v0.27.0 Git tag; no fresh HTTP request.",
+  "actual_writer_scope": "Executed only the two final README template-read/write AST statements of build_setup; no build/download steps.",
+  "synthetic_future_version_substitution": "PASS",
+  "old_release_readme_sha256": "0945d9d62a8bcc11e9de40c6a77dd40c9f443b1be835f51da84081248529a398",
+  "old_release_readme_preserved": true,
+  "preview_checks": "PASS",
+  "gate": {
+    "passed": 1424,
+    "skipped": 20,
+    "known_warnings": 2,
+    "initial_restricted_run": "Two socket PermissionErrors; complete unchanged gate passed with permitted loopback access."
+  },
+  "integration": {
+    "passed": 19,
+    "deselected": 4
+  }
+}

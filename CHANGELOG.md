@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Restructure the package README into complete English and Polish blocks, in that order, using
+  a UTF-8 template with automatic version substitution. Add standalone version-specific help,
+  verification/privacy links and concise hardware/processing guidance. Existing public0.27.0
+  files remain unchanged; the next package build will use the revised README.
+
 - Verify WEB-02 publication in owner Pages run47306271732: all17 live files match generated
   bytes and the installer link responds. Record package README EN→PL as the next review task.
 

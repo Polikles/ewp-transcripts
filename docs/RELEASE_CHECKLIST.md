@@ -29,6 +29,9 @@ not replace those checks or the manual maintainer publication decision.
       isolation cost/security-servicing decisions match [maintenance policy](COMPONENT_MAINTENANCE.md).
 - [ ] Unique version, clean reviewed source, matching changelog AND release description.
 - [ ] README, EN/PL instructions/offline mirrors and hardware requirements match actual package.
+- [ ] Package README.txt is UTF-8 with one complete English block first, then one complete
+      Polish block. Review installer/README.txt.in and rendered output: substituted version,
+      filenames, version-specific documentation/release links, signing status and known limits.
 - [ ] Licenses/notices/dependency and asset attribution match actual package; no project comments
       masquerade as license terms. No unapproved translation/rewrite of original licenses.
 - [ ] FIRST RELEASE: owner has approved the general cybersecurity report AND privacy policy;

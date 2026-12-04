@@ -1,0 +1,129 @@
+EwP Transcripts @VERSION@
+
+ENGLISH
+-------
+
+INSTALL AND START
+
+Windows 11 x64: run EwP-Setup-@VERSION@.exe and follow the wizard. For an existing
+installation, choose Update or Repair as appropriate. Start the installed app
+from its desktop shortcut. The terminal interface (CLI) remains available.
+
+For terminal installation, extract the complete Windows ZIP or Ubuntu tar.gz/ZIP
+and follow the installation guide below. No repository checkout or preinstalled
+Python/uv is needed. Ubuntu packages target 24.04/26.04, including WSL2.
+Windows needs Microsoft WebView2 Evergreen; the .NET runtime is bundled.
+
+Installation guide:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/installation.md
+
+Installation requires internet access to download dependencies and any selected
+local models. Models and private recordings are not bundled. Online launchers
+Install-EwP-@VERSION@.ps1 and Install-EwP-@VERSION@.sh download the matching package;
+they work only after that GitHub Release has been published.
+
+HARDWARE AND PROCESSING
+
+Recommended for fully local transcription: a compatible NVIDIA GPU with 12+ GB
+VRAM, 32 GB RAM, a multicore x64 CPU and an SSD. Allow at least 25 GB plus space
+for extra models, recordings and results. Smaller VRAM configurations may work,
+but are untested and not guaranteed; cloud transcription is recommended below
+12 GB. VRAM alone does not establish GPU/driver compatibility. Windows AMD ASR
+is experimental and has not been tested on a physical AMD GPU.
+
+Cloud transcription and reviewing existing results do not require an NVIDIA GPU.
+Cloud operations require an internet connection and an OpenRouter key, incur
+provider charges and send audio or text only after your consent. Local models
+are prepared during installation and known telemetry controls default off, but
+fully offline operation and no external dependency/OS connections cannot be
+guaranteed. Machine-generated text still needs human review. Keep separate
+backups of recordings and saved work; a profile export is not a full backup.
+
+Full hardware and driver requirements:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/HARDWARE.md
+Application privacy policy:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/security/privacy-policy-EN-v2.txt
+
+VERIFY DOWNLOADS AND CHECK RELEASE NOTES
+
+The installer is unsigned (no Windows Authenticode signature). Check the supplied
+checksums and follow the verification guide for GitHub attestations. Attestations
+verify file origin and integrity, not software safety or Windows reputation.
+Do not disable system security to install the app. Read the matching release notes
+for known issues and update guidance before installing or updating.
+
+Verification guide:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/VERIFY_DOWNLOADS.md
+Release notes and all files for this version:
+https://github.com/Polikles/ewp-transcripts/releases/tag/v@VERSION@
+User manual:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/README.md
+Project website:
+https://polikles.github.io/ewp-transcripts/
+
+
+POLSKI
+------
+
+INSTALACJA I URUCHOMIENIE
+
+Windows 11 x64: uruchom EwP-Setup-@VERSION@.exe i wykonaj kroki kreatora. Jeśli
+program jest już zainstalowany, wybierz odpowiednio Aktualizuj lub Napraw.
+Zainstalowany program uruchomisz skrótem na pulpicie. Interfejs terminalowy (CLI)
+nadal jest dostępny.
+
+Aby zainstalować program przez terminal, rozpakuj całą paczkę Windows ZIP albo
+Ubuntu tar.gz/ZIP i wykonaj instrukcję instalacji podlinkowaną poniżej. Nie musisz
+pobierać repozytorium ani wcześniej instalować Python/uv. Paczki Ubuntu są
+przeznaczone dla wersji 24.04/26.04, także w WSL2. Windows wymaga Microsoft
+WebView2 Evergreen; środowisko .NET jest dołączone.
+
+Instrukcja instalacji:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/pl/installation.md
+
+Instalacja wymaga internetu do pobrania zależności i wybranych modeli lokalnych.
+Paczka nie zawiera modeli ani prywatnych nagrań. Skrypty pobierania online
+Install-EwP-@VERSION@.ps1 i Install-EwP-@VERSION@.sh pobierają odpowiednią paczkę;
+działają dopiero po opublikowaniu pasującego wydania w GitHub Releases.
+
+SPRZĘT I PRZETWARZANIE
+
+Do w pełni lokalnej transkrypcji zalecamy zgodną kartę NVIDIA z co najmniej 12 GB
+VRAM, 32 GB RAM, wielordzeniowy procesor x64 i SSD. Przeznacz co najmniej 25 GB
+oraz miejsce na dodatkowe modele, nagrania i wyniki. Mniejsza ilość VRAM może
+wystarczyć, ale nie była testowana i nie gwarantujemy działania; poniżej 12 GB
+zalecamy transkrypcję w chmurze. Sama pojemność VRAM nie potwierdza zgodności
+karty i sterownika. ASR na AMD w Windows jest eksperymentalne i nie zostało
+sprawdzone na fizycznej karcie AMD.
+
+Transkrypcja w chmurze i praca z gotowymi wynikami nie wymagają karty NVIDIA.
+Operacje chmurowe wymagają internetu i klucza OpenRouter, wiążą się z opłatami
+dostawcy i wysyłają audio lub tekst dopiero po Twojej zgodzie. Modele lokalne
+są przygotowywane podczas instalacji, a znane ustawienia telemetrii są domyślnie
+wyłączone. Nie gwarantujemy jednak pełnej pracy offline ani braku połączeń
+zależności/systemu z usługami zewnętrznymi. Tekst wygenerowany automatycznie
+nadal wymaga sprawdzenia przez człowieka. Rób osobne kopie nagrań i zapisanej
+pracy; eksport profilu nie jest pełną kopią zapasową.
+
+Szczegółowe wymagania sprzętowe i sterowników:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/HARDWARE.md
+Polityka prywatności aplikacji:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/security/privacy-policy-PL-v2.txt
+
+SPRAWDZENIE PLIKÓW I INFORMACJE O WYDANIU
+
+Instalator nie jest podpisany certyfikatem Windows Authenticode. Sprawdź dołączone
+sumy kontrolne i wykonaj instrukcję weryfikacji atestacji GitHuba. Atestacje
+potwierdzają pochodzenie i integralność plików, a nie bezpieczeństwo programu
+ani jego reputację w Windows. Nie wyłączaj zabezpieczeń systemu, aby zainstalować
+program. Przed instalacją lub aktualizacją przeczytaj opis odpowiedniego wydania,
+w tym znane problemy i wskazówki dotyczące aktualizacji.
+
+Instrukcja weryfikacji:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/VERIFY_DOWNLOADS_PL.md
+Opis wydania i wszystkie pliki tej wersji:
+https://github.com/Polikles/ewp-transcripts/releases/tag/v@VERSION@
+Instrukcja użytkownika:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/pl/README.md
+Strona projektu:
+https://polikles.github.io/ewp-transcripts/pl/

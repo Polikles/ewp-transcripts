@@ -122,21 +122,8 @@ def build_setup(tools: Path, output: Path, *, allow_dirty: bool = False) -> None
     (output / "SHA256SUMS.txt").write_text(
         "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in artifacts)
     )
-    instructions = [
-        "EwP Transcripts installer package / Paczka instalacyjna",
-        f"Version / Wersja: {version}",
-        "",
-        "Windows: run the EXE / uruchom EXE.",
-        "This build is unsigned / Ta wersja nie jest podpisana.",
-        "Terminal: extract the ZIP or tar.gz and follow docs/gui/installation.md.",
-        "Terminal: rozpakuj ZIP lub tar.gz i wykonaj docs/gui/pl/installation.md.",
-        "Online bootstrap scripts require publication of the matching GitHub release first.",
-        "Skrypty pobierania online wymagają wcześniejszej publikacji pasującego wydania GitHub.",
-        "No models or private media are bundled. Installing deps/models needs network access.",
-        "Paczka nie zawiera modeli ani prywatnych mediów; ich instalacja wymaga internetu.",
-        "Build/provenance checks do not imply maintainer acceptance or public publication.",
-    ]
-    (output / "README.txt").write_text("\n".join(instructions) + "\n")
+    instructions = (ROOT / "installer/README.txt.in").read_text(encoding="utf-8")
+    (output / "README.txt").write_text(instructions.replace("@VERSION@", version), encoding="utf-8")
     print("Ready:", output)
 
 
