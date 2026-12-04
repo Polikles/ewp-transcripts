@@ -8,7 +8,7 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — 0.28.2 scroll candidate READY, owner0.28.1 PASS, 2026-12-04
+# Current — 0.28.2 owner scrolling PASS; publication decision next, 2026-12-04
 
 Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
 recording context/task panels and workflow steps scroll away in normal document flow. Below175%
@@ -25,9 +25,11 @@ retained, not repeated: no production media/filesystem change. Fixture wait/rese
 no guard weakened. Old0.28.1/0.28.0 archives/index remain immutable.
 Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.2-zoom-scroll/EwP-przewijanie-0.28.2.zip
 ZIP136352680B SHA2567f128bbba9a823eaef01942c84e214cf71be4bc848c0f9a9384ff4bfbd3cf6b9. Instruction parent TEST-PRZEWIJANIA-0.28.2.txt.
-NEXT owner ONLY focused scrolling check at175/200%, full/half, then below175%; no repeat
-hardware/CLI/ASR/filter campaign. GUI-ZOOM-03 owner UI acceptance pending. Public0.27.2/latest/
-site/security unchanged; no0.28.x publication approval/tag/publisher/Pages action. Website rule
+Owner confirmed the 0.28.2 scrolling correction PASS on 2026-12-04; GUI-ZOOM-03 closed.
+All agreed owner checks for the combined batch and presentation follow-ups are accepted.
+No repeated hardware/CLI/ASR/filter campaign or rebuild. NEXT: explicit publication decision
+for the existing qualified 0.28.2 candidate. Public0.27.2/latest/site/security unchanged;
+no0.28.x publication approval/tag/publisher/Pages action. Website rule
 binding. Ollama/all other topics stay later. Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md
 and paired delivery evidence. Disposable server stopped; owned scratch removed after persistence.
 

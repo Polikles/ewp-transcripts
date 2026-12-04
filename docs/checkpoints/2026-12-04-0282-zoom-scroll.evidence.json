@@ -259,7 +259,7 @@
   "component_review": "same-day154-entry2026-12-04-profile-components.evidence.json reused; no new scan",
   "public_release_approved": false,
   "public_site_changed": false,
-  "status": "ready; owner scroll check pending",
+  "status": "owner scrolling PASS; awaiting explicit publication approval",
   "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
   "run_id": 47403886771,
   "crypto_subjects": 9,
@@ -286,5 +286,6 @@
     "unchanged_upstream_license_files": 8,
     "public_release_created": false,
     "public_website_changed": false
-  }
+  },
+  "owner_acceptance": "2026-12-04-0282-owner-acceptance.evidence.json"
 }

@@ -1,0 +1,18 @@
+{
+  "version": "0.28.2",
+  "date": "2026-12-04",
+  "requirement": "GUI-ZOOM-03",
+  "owner_feedback": "ta poprawka ma PASS",
+  "result": "PASS",
+  "scope": "Owner acceptance of the delivered 0.28.2 scrolling correction, following TEST-PRZEWIJANIA-0.28.2.txt; no separate per-step results supplied.",
+  "prior_acceptance": {
+    "0.28.0_steps_1_4": "PASS",
+    "0.28.1_steps_1_2": "PASS"
+  },
+  "candidate_source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "qualification_run_id": 47403886771,
+  "public_release_approved": false,
+  "public_site_changed": false,
+  "candidate_rebuilt": false,
+  "delivery_receipt_preserved": true
+}

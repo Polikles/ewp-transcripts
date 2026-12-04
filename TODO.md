@@ -1,4 +1,4 @@
-# Current — 0.28.2 scroll candidate READY, owner0.28.1 PASS, 2026-12-04
+# Current — 0.28.2 owner scrolling PASS; publication decision next, 2026-12-04
 
 Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
 recording context/task panels and workflow steps scroll away in normal document flow. Below175%
@@ -15,9 +15,11 @@ retained, not repeated: no production media/filesystem change. Fixture wait/rese
 no guard weakened. Old0.28.1/0.28.0 archives/index remain immutable.
 Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.2-zoom-scroll/EwP-przewijanie-0.28.2.zip
 ZIP136352680B SHA2567f128bbba9a823eaef01942c84e214cf71be4bc848c0f9a9384ff4bfbd3cf6b9. Instruction parent TEST-PRZEWIJANIA-0.28.2.txt.
-NEXT owner ONLY focused scrolling check at175/200%, full/half, then below175%; no repeat
-hardware/CLI/ASR/filter campaign. GUI-ZOOM-03 owner UI acceptance pending. Public0.27.2/latest/
-site/security unchanged; no0.28.x publication approval/tag/publisher/Pages action. Website rule
+Owner confirmed the 0.28.2 scrolling correction PASS on 2026-12-04; GUI-ZOOM-03 closed.
+All agreed owner checks for the combined batch and presentation follow-ups are accepted.
+No repeated hardware/CLI/ASR/filter campaign or rebuild. NEXT: explicit publication decision
+for the existing qualified 0.28.2 candidate. Public0.27.2/latest/site/security unchanged;
+no0.28.x publication approval/tag/publisher/Pages action. Website rule
 binding. Ollama/all other topics stay later. Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md
 and paired delivery evidence. Disposable server stopped; owned scratch removed after persistence.
 
@@ -660,16 +662,16 @@ is already recorded independently of the app. Prior six owner answers stand.
 
 Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 together for one
 combined0.28.0 test package, including CLI/pipeline documentation. Implementation/native/provenance
-qualification complete; combined owner steps1–4 pending; no public publication yet. Ollama and every other retained item below remain later.
+qualification complete; owner 0.28.0 steps 1–4 PASS, with presentation follow-ups accepted in 0.28.1 and 0.28.2; no public publication yet. Ollama and every other retained item below remain later.
 [Batch checkpoint](docs/checkpoints/2026-12-04-four-features.md).
 
 - [x] **GUI-ZOOM-02 / INST-HOST-02:** owner0.28.1 steps1–2 PASS. Separate scroll behavior tracked as GUI-ZOOM-03.
-- [ ] **GUI-ZOOM-03:** implemented/native/crypto PASS in0.28.2: page flow from175%, full/half and restore below. Focused owner UI check pending.
+- [x] **GUI-ZOOM-03:** page flow from 175%, full/half and restore below; implementation/native/crypto PASS in 0.28.2. Owner confirmed the correction PASS on 2026-12-04. [Acceptance](docs/checkpoints/2026-12-04-0282-owner-acceptance.evidence.json).
 
 - [x] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
       Implemented in0.28.0; automated native actual200%/reset and browser application scale PASS.
-      Combined owner trial pending; prior0.27.0 percentage was unknown without an indicator.
+      Owner 0.28.0 trial PASS; presentation follow-ups accepted in 0.28.1 and 0.28.2. Prior 0.27.0 percentage was unknown without an indicator.
 - [x] **GUI-PROFILE-01:** Normalize palette HEX before collision comparison. Repeated lowercase
       import preserves one palette and workspace identity; unit regression PASS in candidate0.27.1.
 - [x] **GUI-PROFILE-02:** Implementation and automated qualification PASS in0.27.1. Active saved-work
