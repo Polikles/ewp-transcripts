@@ -36,7 +36,8 @@ Pages47358351034 and all17 live resource/version/tag/download/hash checks passed
 website update are complete. No publication action remains.
 Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 as one combined0.28.0
 Windows test candidate, with CLI/pipeline docs. Candidate implementation/local/native/provenance
-qualification is complete; combined owner trial pending. Ollama and all other retained topics remain later.
+qualification is complete; owner combined0.28.0 steps1–4 PASS. Two presentation follow-ups
+(constant-size zoom controls and concise hardware/RAM units) are prepared in0.28.1. Ollama and all other retained topics remain later.
 The later feature/research order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,

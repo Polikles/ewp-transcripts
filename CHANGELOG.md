@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.28.1 — 2026-12-04
+
+- Keep the interface zoom controls at a constant visible size from 25% to 500% in the native window and browser application scale.
+- Shorten computer checks to processor, RAM, system/version, disk space and GPU/driver. Remove trademark/architecture clutter and show RAM in Windows-style binary units. Keep actionable compatibility/dependency warnings.
+- Align the reported 25 GB free-space minimum with install/update/model preflight checks.
+
 ## 0.28.0 — 2026-12-04
 
 - Add a persistent bottom interface-scale indicator with one-click 100% reset and scale controls.

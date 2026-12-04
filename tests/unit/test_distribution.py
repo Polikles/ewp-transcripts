@@ -822,6 +822,11 @@ def test_host_checks_are_structured_and_use_selected_volume_and_25gb_margin(tmp_
     }
     free -= 1
     assert manager.host_report(root, False)["ready"] is False
+    root.mkdir(parents=True)
+    manager.atomic_json(root / "owner.json", {"kind": manager.MAGIC, "root": str(root)})
+    assert manager.host_report(root, False)["ready"] is False
+    free += 1
+    assert manager.host_report(root, False)["ready"] is True
 
 
 def test_cancel_interrupts_a_quiet_dependency_child_without_waiting_for_output(tmp_path):

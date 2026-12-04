@@ -14,7 +14,7 @@ technical logs/reports retain their original English.
 New installation checks for an existing registered/managed installation at step 2 before diagnostics
 or downloads, even if a different empty folder was selected. Use Update for an older version,
 Repair for the same version, or Restore previous version/a newer installer for a newer version.
-The original location and version are shown. Both fresh-install disk descriptions require 25 GB.
+The original location and version are shown. Computer checks require at least 25 GB free, including updates.
 The check is repeated before preparation; cached complete models still do not require an HF token.
 
 ## Recommended hardware
@@ -123,7 +123,8 @@ files and starts computer diagnostics automatically. Use Check models for offlin
 revision and SHA verification, then Download models again to choose exact models for recovery.
 Public models need no HF token; the HF control appears only for a selected missing/gated model.
 Add local models also starts diagnostics automatically and never asks for an OpenRouter key.
-Disk results distinguish the full 20 GB program/basic-model budget from additional free space.
+The summary shows processor, RAM, system/version, disk space and GPU/driver. Checks require at
+least 25 GB free; additional models have a separate space check.
 
 The left-aligned gear, current stage, activity and elapsed time remain visible during
 installation. Model-file and FFmpeg downloads show measured bytes, rate and approximate remaining

@@ -1,0 +1,21 @@
+{
+  "version": "0.28.0",
+  "owner_steps": {
+    "1": "PASS",
+    "2": "PASS with presentation feedback",
+    "3": "PASS with size feedback",
+    "4": "PASS"
+  },
+  "metadata_zip": {
+    "bytes": 321,
+    "sha256": "59e540299ea36832702ee590f9019c0d87fb2627d84de995df7415171eab2778",
+    "crc": "PASS",
+    "exact_one_json": "PASS",
+    "reported_cli_checks": 3,
+    "result": "PASS"
+  },
+  "owner_zoom": "200% fullscreen usable, half-screen acceptable; button and Ctrl+wheel work, Ctrl+0 resets; size follows zoom and needs fixing",
+  "installer": "quick update and same-version Repair/reinstall PASS; install report not saved",
+  "hardware": "i7-14700K detected; owner96GB installed/about95.8 OS-visible, former decimal UI102.8; compact labels requested",
+  "scope": "targeted0.28.1 UI follow-up; no repeated ASR/filter/CLI campaign or new public approval"
+}

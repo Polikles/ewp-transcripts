@@ -78,3 +78,4 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .gui-workbench { padding-bottom: 4rem; }
 .interface-zoom { position: fixed; inset-inline-end: .75rem; inset-block-end: .5rem; z-index: 20; display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--gui-line); border-radius: .5rem; background: var(--gui-surface); color: var(--gui-ink); }
 .interface-zoom button { min-height: 2rem; padding: .3rem .6rem; font-size: .8rem; }
+.interface-zoom #interface-zoom-reset { inline-size: 4.25rem; }

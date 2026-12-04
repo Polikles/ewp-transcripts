@@ -1,0 +1,92 @@
+{
+  "version": "0.28.1",
+  "scope": [
+    "constant-size controls25\u2013500%",
+    "concise hardware facts and binary RAM display",
+    "25GB stated minimum and actual preflight"
+  ],
+  "owner_baseline": "0.28.0 steps1\u20134 PASS; CLI ZIP verified; no repeated campaign",
+  "local_gate": {
+    "passed": 1464,
+    "skipped": 21,
+    "warnings": 2
+  },
+  "browser": {
+    "result": "PASS",
+    "scope": "Chromium app CSS zoom; native ZoomFactor checked separately on Windows",
+    "cases": [
+      {
+        "viewport": [
+          1280,
+          900
+        ],
+        "zoom": 200,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      },
+      {
+        "viewport": [
+          1280,
+          900
+        ],
+        "zoom": 500,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      },
+      {
+        "viewport": [
+          1280,
+          900
+        ],
+        "zoom": 25,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      },
+      {
+        "viewport": [
+          640,
+          720
+        ],
+        "zoom": 200,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      },
+      {
+        "viewport": [
+          640,
+          720
+        ],
+        "zoom": 500,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      },
+      {
+        "viewport": [
+          640,
+          720
+        ],
+        "zoom": 25,
+        "width": 144.375,
+        "height": 42,
+        "in_viewport": true
+      }
+    ],
+    "errors": [],
+    "external_requests": []
+  },
+  "component_review": "same-day2026-12-04-profile-components.evidence.json reused/reconciled, not a fresh advisory scan",
+  "unchanged_pins": {
+    "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
+    "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
+    "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
+    "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
+  },
+  "native": "PENDING",
+  "public_release_approved": false,
+  "public_site_changed": false
+}

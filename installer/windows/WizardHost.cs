@@ -26,7 +26,7 @@ sealed partial class Wizard
         var rows = document["checks"]!.AsArray();
         var row = rows.OfType<JsonObject>().FirstOrDefault(r => r["code"]?.GetValue<string>() == "disk");
         if (row == null) { hostReady = false; return; }
-        long required = operation == "install" ? 25_000_000_000L : 8L * 1024 * 1024 * 1024;
+        long required = 25_000_000_000L;
         long free = 0; bool available;
         try { free = DiskProbe(root.Text).Free; available = free >= required; }
         catch { available = false; }

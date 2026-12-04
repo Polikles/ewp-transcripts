@@ -7,6 +7,8 @@ zmieniaj skalę przez −/+ lub Ctrl+−/Ctrl++, a resetuj przez Ctrl+0. Okno Wi
 powiększenie, także po Ctrl+kółko myszy. W wersji przeglądarkowej przyciski skalują stronę EwP;
 powiększenie wybrane w menu samej przeglądarki działa niezależnie.
 
+Przyciski powiększenia zachowują stały widoczny rozmiar, gdy zmieniasz skalę reszty interfejsu.
+
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Preferencje i profil: Pozostaw ETA wyłączone lub włącz je po kalibracji. Zapisz, wczytaj lub przenieś jeden plik JSON profilu z preferencjami, obszarami pracy i słownikami.

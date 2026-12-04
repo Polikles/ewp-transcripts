@@ -592,10 +592,13 @@ sealed partial class Wizard : Window
         {
             string status = row.GetProperty("status").GetString()!;
             string code = row.GetProperty("code").GetString()!;
+            // Successful dependency checks stay in the technical report. Failures stay actionable.
+            if (status == "pass" && (code is "vc_runtime" or "media")) continue;
             var grid = new Grid { Margin = new Thickness(0, 5, 0, 5) }; grid.ColumnDefinitions.Add(new ColumnDefinition()); grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(100) });
             var description = new StackPanel { Margin = new Thickness(0, 0, 14, 0) };
             description.Children.Add(new TextBlock { Text = HostText(row), TextWrapping = TextWrapping.Wrap });
-            if (code == "gpu" && row.TryGetProperty("context", out var gpuContext) && gpuContext.TryGetProperty("compatibility", out _))
+            if (code == "gpu" && row.TryGetProperty("context", out var gpuContext) && gpuContext.TryGetProperty("compatibility", out var compatibility)
+                && (compatibility.GetString() != "supported" || gpuContext.TryGetProperty("local_tier", out var tier) && tier.GetString() == "experimental"))
             {
                 var note = Copy(NvidiaCompatibilityText(gpuContext), muted: true);
                 note.Margin = new Thickness(0, 4, 0, 0);
@@ -621,22 +624,6 @@ sealed partial class Wizard : Window
             }
             hostRows.Children.Add(grid);
         }
-    }
-    string HostText(JsonElement row)
-    {
-        string code = row.GetProperty("code").GetString()!;
-        JsonElement context = row.TryGetProperty("context", out var value) ? value : default;
-        string Field(string name) => context.ValueKind == JsonValueKind.Object && context.TryGetProperty(name, out var field) ? field.GetString() ?? "" : "";
-        return code switch
-        {
-            "architecture" => T("64-bit processor: ", "Procesor 64-bit: ") + Field("cpu_model"),
-            "resources" => ResourceRecommendation(context),
-            "platform" => T("System: ", "System: ") + Field("name"),
-            "disk" => T("Disk space: ", "Miejsce na dysku: ") + "(" + GB(context.GetProperty("free_bytes").GetInt64()) + T(" GB free; ", " GB wolne; ") + GB(operation == "install" ? 25_000_000_000L : context.GetProperty("installation_bytes").GetInt64()) + T(" GB required", " GB wymagane") + (context.TryGetProperty("additional_bytes", out var additional) && operation != "install" ? T(" for program and basic models; additional free space: ", " na program i podstawowe modele; dodatkowe wolne miejsce: ") + GB(additional.GetInt64()) + " GB" : "") + ")",
-            "gpu" => T("GPU driver: ", "Sterownik GPU: ") + (context.TryGetProperty("devices", out var devices) && devices.GetArrayLength() > 0 ? string.Join("; ", devices.EnumerateArray().Select(d => d.GetProperty("name").GetString() + " · " + d.GetProperty("driver").GetString())) : T("not detected", "nie wykryto")) + (context.TryGetProperty("amd_devices", out var amd) && amd.GetArrayLength() > 0 ? " · AMD (experimental)" : ""),
-            "vc_runtime" => T("Visual C++ libraries", "Biblioteki Visual C++"),
-            _ => "FFmpeg / ffprobe"
-        };
     }
     async Task<int> Worker(string op, bool confirm)
     {

@@ -1225,8 +1225,7 @@ def host_report(root: Path, local: bool) -> dict[str, Any]:
         check("platform", "fail", "Only Windows and Ubuntu x64 are supported", name=system)
     existing = next(parent for parent in (root, *root.parents) if parent.exists())
     free = shutil.disk_usage(existing).free
-    owner = load_owner(root)
-    required = 8 * 1024**3 if owner else 25_000_000_000
+    required = 25_000_000_000
     check(
         "disk",
         "pass" if free >= required else "fail",
@@ -1235,7 +1234,7 @@ def host_report(root: Path, local: bool) -> dict[str, Any]:
         required_bytes=required,
         installation_bytes=20_000_000_000,
         additional_bytes=required,
-        reserve_bytes=0 if owner else 5_000_000_000,
+        reserve_bytes=5_000_000_000,
     )
     devices = nvidia_devices()
     driver_system = (

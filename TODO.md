@@ -1,3 +1,16 @@
+# Current — owner0.28.0 combined steps1–4 PASS; two presentation fixes, 2026-12-04
+
+Owner confirms quick update/same-version repair entry, hardware detection, native zoom200% at
+full/half screen, controls/Ctrl+wheel/Ctrl+0 and CLI all PASS. Received321B ZIP SHA256
+59e540299ea36832702ee590f9019c0d87fb2627d84de995df7415171eab2778: CRC/one results.json,
+version0.28.0, complete/PASS/three expected CLI checks, no errors. No install report supplied.
+Accepted four functional items; follow-up0.28.1 keeps zoom-control visible size at25–500%,
+shortens host summary to five facts, displays RAM in binary Windows-style units and aligns
+25GB minimum label/preflight. Required exceptional GPU/dependency warnings remain. Ollama/all
+other roadmap work stays later. No public Release/site action authorized.
+- [ ] GUI-ZOOM-02: constant-size controls; owner focused follow-up after automated/native checks.
+- [ ] INST-HOST-02: concise labels/RAM units; owner focused follow-up after automated/native checks.
+
 # Current — four-feature0.28.0 candidate READY for one owner trial, 2026-12-04
 
 Prepared one combined package: GUI zoom percentage/reset, version-aware quick installer entry,
@@ -640,7 +653,7 @@ combined0.28.0 test package, including CLI/pipeline documentation. Implementatio
 qualification complete; combined owner steps1–4 pending; no public publication yet. Ollama and every other retained item below remain later.
 [Batch checkpoint](docs/checkpoints/2026-12-04-four-features.md).
 
-- [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
+- [x] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
       Implemented in0.28.0; automated native actual200%/reset and browser application scale PASS.
       Combined owner trial pending; prior0.27.0 percentage was unknown without an indicator.
@@ -672,11 +685,11 @@ qualification complete; combined owner steps1–4 pending; no public publication
   [Release follow-up](docs/checkpoints/2026-12-04-release-0272-published.md),
   [live site](docs/checkpoints/2026-12-04-release-0272-pages-live.md).
 
-- [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
+- [x] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download
       newer installer. Preserve full maintenance actions, safe roots, work and model identities.
       Select the target safely when multiple roots exist; no automatic mutation.
-      Implemented/native synthetic version cases PASS in0.28.0; combined owner trial pending.
+      Implemented/native synthetic version cases PASS in0.28.0; owner0.28.0 steps1–4 PASS; presentation follow-up tracked above.
 - [ ] **SEC-02:** After the general report, research applicable frameworks and create a separate
       local EN mapping (ISO27001/42001, GDPR and selected candidates). Owner review before publishing;
       no claim of certification/legal compliance and no added first-release gate.
@@ -687,16 +700,16 @@ qualification complete; combined owner steps1–4 pending; no public publication
       package/state/model paths, executable dependencies, CLI access and EXE↔Store coexistence.
       Initial Store package has NO speech models: cloud ASR/optional cloud correction first, with
       a Settings local-model wizard on qualifying hardware. Shared EXE/Store tiers are agreed in HARDWARE.
-- [ ] **HWPOL-01:** Implement the agreed shared EXE/Store/model-wizard classification: unsupported
+- [x] **HWPOL-01:** Implement the agreed shared EXE/Store/model-wizard classification: unsupported
       runtime or <6 GB cannot use local; compatible 6–<8 GB, older NVIDIA and AMD are experimental;
       compatible RTX 30xx+ 8–<12 GB experimental, 12+ GB expected. Test metadata/boundaries/cloud fallback
       without claiming physical qualification. Implemented in0.28.0 with shared tiers, DXGI best-effort
-      dedicated memory and separate physical-core/RAM advice; combined owner trial pending.
+      dedicated memory and separate physical-core/RAM advice; owner0.28.0 steps1–4 PASS; presentation follow-up tracked above.
 - [ ] Ollama/further local API adapters; existing LM Studio/OpenRouter remain delivered.
 - [ ] Alignment/timing refinements; no manual timing editor.
-- [ ] Core CLI content-aware directory discovery (FR-A05/ADR-0017), followed by a mandatory CLI/
+- [x] Core CLI content-aware directory discovery (FR-A05/ADR-0017), followed by a mandatory CLI/
       pipeline documentation review. Installed distribution MUST retain usable CLI entry points.
-      Implemented with managed CLI and synchronized help in0.28.0; combined owner trial pending.
+      Implemented with managed CLI and synchronized help in0.28.0; owner0.28.0 steps1–4 PASS; presentation follow-up tracked above.
 - [ ] Advanced channels/crosstalk/surround with source/repetition integrity.
 - [ ] Bounded audio diagnostics/normalization and feasible useful dereverberation; no audio-rescue
       subproject. Separate poor-audio attempt mode/button, original/repaired comparison and optional

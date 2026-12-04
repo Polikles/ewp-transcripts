@@ -8,30 +8,18 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — four-feature0.28.0 candidate READY for one owner trial, 2026-12-04
+# Current —0.28.0 owner steps1–4 PASS;0.28.1 UI follow-up, 2026-12-04
 
-Prepared one combined package: GUI zoom percentage/reset, version-aware quick installer entry,
-shared hardware diagnostics and installed/content-aware CLI plus pipeline docs. All scoped code,
-docs/help and synthetic test tooling complete. Local1464PASS/21SKIP/2knownwarnings, integration
-20PASS/4deselected,30help mirrors exact. Full-backend Chromium application200%/reset/ENPL PASS.
-Source21001b67a856bc5a2de3a2256d7e68a8b3356edb; normal CI47378814727 SUCCESS. Windows installer51, filesystem19, six native desktop
-phases including actual ZoomFactor200%/reset, AMD library import PASS. No physical GPU inference,
-whole-offline/egress/browser-menu/OS-DPI/migration qualification. Unicode isolated-CLI failure
-was caught before delivery, traced to ignored PYTHONIOENCODING, fixed with explicit-Xutf8 while
-retaining-I; failed attempts/proofs preserved. No failed binary offered to owner.
-Nine final-byte crypto subjects independently verified on VM with official hashed gh2.106.1,
-source/control blobs and unchanged upstream licenses exact, package hashes/CRC/member identity PASS.
-One owner ZIP: /home/linuch/project-ewp/deliveries/ewp-0.28.0-four-features/EwP-cztery-zmiany-0.28.0.zip
-ZIP136351673B SHA25638420fa36a720219615a97ca0a7193e09be1dfb65345e42d8dd97c9d20ec1e9a; EXE SHA256b8507ee428e74ec2075b2633946be7eb75583eff874074d43e676dfc7a023905.
-Instruction tests/manual/four-features-v1/INSTRUKCJA-PL.txt, parent TEST-CZTERECH-ZMIAN-0.28.0.txt.
-NEXT OWNER: update0.27.2→0.28.0 and combined1–4 when convenient; status/metadata only. No repeated
-ASR/filter/profile/repair/uninstall campaign. No new decision required before that trial.
-All four features remain owner acceptance PENDING; Ollama and other retained roadmap topics stay
-later. Checkpoint docs/checkpoints/2026-12-04-four-features.md + batch/delivery evidence.
-Shipped ML/toolchain/models unchanged, same-day154-component baseline reconciled. Public0.27.2,
-latest/site/tag/assets/report/policy unchanged. No0.28.0 public publication approval, no publisher/
-Pages dispatch. Website content approval rule remains binding. Durable candidate outside Git;
-disposable server stopped and scratch removed after proofs preserved.
+Owner accepts all four functional items and CLI metadata PASS verified. Follow-up authorized:
+constant visible zoom-control size25–500%; concise five-row hardware summary, binary RAM units
+(95.8GB Windows-style vs former102.8decimal), cleaned CPU/GPU names/system version,25GB disk
+label consistent with actual check. Keep essential exceptional warnings. No other feature work.
+No missing-install-report rerun; no repeat ASR/filter/CLI campaign. Old0.28.0 artifacts immutable.
+Ollama/all other backlog stays later. Public0.27.2/site/latest/policy/reports unchanged; NO public
+0.28.x publication approval. Existing website content approval rule remains binding.
+Checkpoint docs/checkpoints/2026-12-04-0281-controls-host-summary.md plus owner acceptance JSON.
+Scratch /tmp/ewp-0281.GTbBuD. Next local/browser and actual Windows gates, exact-byte crypto
+verification and focused candidate delivery; owner review limited to changed two UI items.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

@@ -35,6 +35,7 @@ sealed partial class Wizard
         "AMD display-adapter warning, acknowledgement and mixed-GPU host result",
         "NVIDIA architecture/driver and low-VRAM notices with cloud-safe/local-choice gates",
         "version-aware quick maintenance entry with unchanged preflight and full actions",
+        "concise hardware rows, binary RAM units and retained failure warnings",
         "deterministic missing/cached model fixtures independent of workstation snapshots",
         "unprivileged same-user broker with private extraction ACL; no UAC qualification"
     ];
@@ -72,9 +73,9 @@ sealed partial class Wizard
         DiskProbe = _ => (24_999_999_999L, "TEST-VOLUME"); Render(); Assert(!CanAdvance, "25GB margin gate");
         DiskProbe = _ => (25_000_000_000L, "TEST-VOLUME"); Render(); Assert(CanAdvance, "25GB boundary");
         DiskProbe = _ => (100_000_000_000L, "TEST-VOLUME");
-        var cpu = HostStrings(); Assert(cpu.Contains("64-bit processor: Test CPU"), "host structured model");
-        language.SelectedIndex = 1; Assert(HostStrings().Contains("Procesor 64-bit") && !HostStrings().Contains("GB free"), "cached host PL");
-        language.SelectedIndex = 0; Assert(HostStrings().Contains("GB free") && HostStrings().Contains("25 GB required") && !HostStrings().Contains("20 GB required") && !HostStrings().Contains("wolne"), "cached host EN has full 25GB requirement");
+        var cpu = HostStrings(); Assert(cpu.Contains("Processor: Test CPU"), "host structured model");
+        language.SelectedIndex = 1; Assert(HostStrings().Contains("Procesor: Test CPU") && !HostStrings().Contains("GB free"), "cached host PL");
+        language.SelectedIndex = 0; Assert(HostStrings().Contains("GB free") && HostStrings().Contains("at least 25 GB required") && !HostStrings().Contains("20 GB required") && !HostStrings().Contains("wolne"), "cached host EN has full 25GB requirement");
         await Next(); Assert(page == 2, "model page follows host checks");
         ModelMissingBytes = _ => 0; ResetModelState(); Render();
         Assert(CanAdvance && !NeedsHf && !hfValid && terms.IsChecked != true,
@@ -132,6 +133,8 @@ sealed partial class Wizard
         await TestAmdWarning(previewDirectory);
         TestPhase = "NVIDIA compatibility";
         await TestNvidiaCompatibility(previewDirectory);
+        TestPhase = "concise host summary";
+        await TestConciseHostSummary(previewDirectory);
         TestPhase = "quick maintenance entry";
         await TestQuickWelcome(previewDirectory);
         TestPhase = "information focus and final presentation";
@@ -181,7 +184,7 @@ sealed partial class Wizard
             foreach (int locale in new[] { 0, 1 })
             {
                 language.SelectedIndex = locale; RefreshHostDisk(); Render();
-                Assert(diskStatus.Text.Contains("25 GB") && HostStrings().Contains(locale == 1 ? "25 GB wymagane" : "25 GB required"), "both disk descriptions show25GB after rerender");
+                Assert(diskStatus.Text.Contains("25 GB") && HostStrings().Contains(locale == 1 ? "wymagane co najmniej 25 GB" : "at least 25 GB required"), "both disk descriptions show25GB after rerender");
             }
             FindInstallation = (_, _) => new InstallationInfo(Path.Combine(temporary, "late-registration"), null, version);
             page = 3; await RunOperation();
@@ -464,6 +467,7 @@ sealed partial class Wizard
         using var fixture = JsonDocument.Parse("""
         {"checks":[
           {"code":"architecture","status":"pass","context":{"cpu_model":"Test CPU 64-bit"}},
+          {"code":"resources","status":"pass","context":{"physical_cores":24,"ram_bytes":102864466739}},
           {"code":"platform","status":"pass","context":{"name":"Windows 11 26H2","display_version":"26H2"}},
           {"code":"disk","status":"pass","context":{"free_bytes":100000000000,"installation_bytes":20000000000}},
           {"code":"gpu","status":"pass","context":{"devices":[{"name":"NVIDIA test GPU","driver":"000.00"}]}},

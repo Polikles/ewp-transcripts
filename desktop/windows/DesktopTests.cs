@@ -98,6 +98,7 @@ sealed partial class DesktopWindow
         if (Environment.GetEnvironmentVariable("EWP_DESKTOP_EXPECT_AMD") == "1")
             Check(await ScriptFlag("document.documentElement.dataset.localAccelerator==='amd' && document.querySelector('#cloud-asr-provider option[value=local]').textContent.includes('(experimental)')"), "managed AMD profile is visibly experimental in the actual renderer without loading models");
         await CheckPlacement();
+        var zoomBaseline = await ZoomControlBounds();
         // Programmatic ZoomFactor changes do not raise the browser's user-zoom event.
         // Exercise the real footer/bridge path rather than inventing that event in a test.
         for (int step = 1; step <= 10; step++)
@@ -109,6 +110,7 @@ sealed partial class DesktopWindow
         await view.ExecuteScriptAsync("document.querySelector('#interface-zoom-reset').click()");
         await Until(() => ScriptFlag("document.querySelector('#interface-zoom-reset')?.textContent==='100%'"));
         Check(Math.Abs(view.ZoomFactor - 1) < .001, "footer one-click reset restores actual native100% zoom");
+        await CheckConstantZoomControl(zoomBaseline);
         Check(!AppConfig.IsLocal("http://127.0.0.1:8765.evil/") && !AppConfig.IsLocal("http://localhost:8765/") && !AppConfig.IsResource("file:///C:/private") && !AppConfig.IsResource("https://example.com/"), "strict loopback origin and resource rules");
         Check(!AppConfig.IsDocument(AppConfig.Origin + "/help") && !AppConfig.IsDocument(AppConfig.Origin + "/assets/app.js"), "only the root document can answer native lifecycle requests");
         await view.ExecuteScriptAsync("window.nativeBlocked=false;fetch('https://example.com/').then(r=>{window.nativeBlocked=r.status===403}).catch(()=>{window.nativeBlocked=true})");

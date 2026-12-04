@@ -15,6 +15,8 @@
   reset.id = "interface-zoom-reset";
   bar.append(less, reset, more); document.body.append(bar);
   const render = () => {
+    // Cancel application/native page zoom only for this fixed control.
+    bar.style.zoom = String(1 / factor);
     const pl = document.documentElement.lang === "pl";
     bar.setAttribute("aria-label", pl ? "Powiększenie interfejsu" : "Interface scale");
     const percentage = `${Math.round(factor * 100)}%`;

@@ -82,3 +82,9 @@ runtime manifests when updating them.
 - [CTranslate2 4.8.1 Windows build](https://github.com/OpenNMT/CTranslate2/blob/v4.8.1/python/tools/prepare_build_environment_windows.sh)
 - [CTranslate2 float16 capabilities](https://github.com/OpenNMT/CTranslate2/blob/v4.8.1/docs/quantization.md)
 - [CUDA 12.8 Update 1 driver table](https://docs.nvidia.com/cuda/archive/12.8.1/cuda-toolkit-release-notes/)
+
+The installer summary displays OS-visible RAM using binary units (labelled GB, as in Windows).
+Hardware-reserved memory may make it slightly lower than the capacity of installed DIMMs.
+Processor/core details and successful dependency checks remain in diagnostics; failures and
+necessary GPU compatibility warnings remain visible. Computer checks require at least 25 GB
+free on the target volume, including updates and model maintenance.

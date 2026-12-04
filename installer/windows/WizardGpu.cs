@@ -4,15 +4,6 @@ namespace EwP.Setup;
 
 sealed partial class Wizard
 {
-    string ResourceRecommendation(JsonElement context)
-    {
-        string missing = T("not verified", "niezweryfikowane");
-        string cores = context.TryGetProperty("physical_cores", out var cpu) && cpu.ValueKind == JsonValueKind.Number && cpu.TryGetInt32(out int count) ? count.ToString() : missing;
-        string ram = context.TryGetProperty("ram_bytes", out var memory) && memory.ValueKind == JsonValueKind.Number && memory.TryGetInt64(out long bytes) ? GB(bytes) + " GB" : missing;
-        return T("Fully local recommendation: 8+ CPU cores and 32 GB RAM. Detected: ", "Zalecane do pracy w pełni lokalnej: 8+ rdzeni CPU i 32 GB RAM. Wykryto: ")
-            + cores + T(" cores, ", " rdzeni, ") + ram + ".";
-    }
-
     string LocalGpuProblem
     {
         get

@@ -16,7 +16,7 @@ techniczny również pozostają po angielsku.
 Nowa instalacja wykrywa istniejącą instalację w kroku 2, przed diagnostyką i pobieraniem,
 również po wybraniu innego pustego folderu. Dla starszej wersji wybierz Aktualizuj, dla tej samej
 Napraw, a dla nowszej Przywróć poprzednią wersję lub pobierz nowszy instalator. Kreator pokazuje
-wykryty folder i wersję. Oba opisy miejsca przy nowej instalacji wymagają 25 GB. Sprawdzenie jest
+wykryty folder i wersję. Sprawdzenie miejsca wymaga co najmniej 25 GB wolnego miejsca, także przy aktualizacji. Sprawdzenie jest
 ponawiane przed przygotowaniem programu. Kompletne modele w cache nadal nie wymagają tokenu HF.
 
 ## Bieżące zachowanie instalatora
@@ -27,8 +27,8 @@ Sprawdź modele weryfikuje lokalizacje, wersje i sumy kontrolne plików bez pobi
 Pobierz ponownie modele pozwala następnie wybrać konkretne modele. Publiczne modele nie
 wymagają HF; przycisk tokenu pojawia się dla wybranego brakującego lub ponownie pobieranego
 modelu wymagającego dostępu. Doinstalowanie modeli także uruchamia diagnostykę automatycznie
-bez pytania o OR. Test dysku rozróżnia pełny budżet 20 GB programu i podstawowych modeli
-od dodatkowego wolnego miejsca potrzebnego do operacji.
+bez pytania o OR. Podsumowanie pokazuje procesor, RAM, system i wersję, wolne miejsce oraz GPU i sterownik.
+Test wymaga co najmniej 25 GB wolnego miejsca. Dodatkowe modele mają osobne sprawdzenie miejsca.
 
 Trybik po lewej, aktualny etap, czynność i czas pokazują przebieg instalacji.
 Pobieranie plików modeli i FFmpeg pokazuje mierzone bajty, prędkość i przybliżony pozostały czas.

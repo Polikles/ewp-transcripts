@@ -7,6 +7,8 @@ use −/+ or Ctrl+−/Ctrl++ to adjust it, and Ctrl+0 to reset. The Windows wind
 WebView2 zoom, including Ctrl+mouse-wheel changes. In browser mode these controls scale the EwP
 page; zoom selected in the browser's own menu is independent.
 
+The zoom controls keep the same visible size while the rest of the interface is scaled.
+
 Use the numbered steps below with the matching GUI stage.
 
 1. Preferences and profile: Keep ETA off or enable it after calibration. Save, load or transfer one user-profile JSON with preferences, workspaces and dictionaries.
