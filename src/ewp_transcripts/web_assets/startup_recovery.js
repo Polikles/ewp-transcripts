@@ -84,11 +84,11 @@ async function saveAutomaticWorkspace(force = false, closing = false) {
     const fields = collectWorkspaceFields();
     const payload = await workspacePost("/api/v1/workspaces/save", {
       workspace_id:activeWorkspaceId, name, current_step:lastWorkspaceStep,
-      fields, pending_media:media, autosave:autosaveEnabled,
+      fields, pending_media:media, pending_plans:collectSavedGuiPlans(), autosave:autosaveEnabled,
     }, {feedback:false, storageDirectory:storage});
     const saved = payload.workspace;
     const unchanged = fingerprint === workspaceFingerprint();
-    adoptSavedGuiMedia(saved.pending_media || [], media);
+    adoptSavedGuiMedia(saved.pending_media || [], media, saved.pending_plans || []);
     // Match explicit Save when deleted outputs made old file references unavailable.
     // Never clear a value the user changed while this request was in flight.
     for (const [id, value] of Object.entries(saved.fields)) {

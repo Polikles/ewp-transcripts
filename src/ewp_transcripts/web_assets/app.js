@@ -7,6 +7,8 @@ let guiQueueStarting = false;
 let guiQueueJobs = [];
 let guiBatchBusy = false;
 let guiBatchPlan = null;
+let guiSavedPlans = [];
+let guiPlanPreviewVisible = false;
 let openRouterKeyConfigured = false;
 let guiPendingRequests = 0;
 const inlineWorkingIndicators = new Map();
@@ -822,6 +824,7 @@ function rememberGuiAudioLanguage() {
 }
 for (const id of ["workflow-language", "workflow-speaker-count", "workflow-speaker-auto"]) document.getElementById(id).addEventListener("change", rememberGuiAudioLanguage);
 function selectGuiAudio(episode, announce = true) {
+  guiPlanPreviewVisible=true;
   rememberGuiAudioLanguage();
   activeGuiAudio = episode;
   const language = episode.files[0].language || "pl";
@@ -877,6 +880,7 @@ function renderGuiAudioChoices() {
     });
     row.append(name, settings, remove); if(typeof appendGuiMediaControls==="function") appendGuiMediaControls(row,episode); audioChoices.append(row);
   }
+  if(typeof showSavedGuiPlans==="function")showSavedGuiPlans();
 }
 workflowInput.after(audioChoices);
 let pendingGuiResultFiles=[];
@@ -1011,6 +1015,7 @@ function showWorkspaceFile(path) {
 function clearWorkspaceNameError(){workspaceName.classList.remove("field-error");workspaceName.setAttribute("aria-invalid","false");workspaceName.removeAttribute("aria-describedby");}
 function collectPendingGuiMedia(){return selectedGuiAudio.filter(file=>!file.staged).map(file=>({path:file.path,name:file.name,language:file.language || "pl",speaker_count:file.speaker_count ?? "auto",...(file.source_sha256 ? {source_sha256:file.source_sha256} : {}),...(file.recording_id ? {recording_id:file.recording_id} : {}),...(file.stream_index!==undefined ? {stream_index:file.stream_index} : {})}));}
 async function restorePendingGuiMedia(media,{keepStaged=false}={}) {
+  guiSavedPlans=[];
   const staged=keepStaged ? selectedGuiAudio.filter(file=>file.staged) : [];
   selectedGuiAudio.splice(0,selectedGuiAudio.length,...staged,...(media || []).map(file=>{const restored={...file,staged:false};if(restored.stream_index===null)delete restored.stream_index;return restored;}));
   activeGuiAudio=null;guiBatchPlan=null;
@@ -1020,7 +1025,7 @@ async function restorePendingGuiMedia(media,{keepStaged=false}={}) {
   else renderGuiAudioChoices();
 }
 
-function adoptSavedGuiMedia(saved, original) {
+function adoptSavedGuiMedia(saved, original, plans = []) {
   if (JSON.stringify(collectPendingGuiMedia()) !== JSON.stringify(original)) return;
   const pending = selectedGuiAudio.filter(file => !file.staged);
   if (saved.length !== pending.length) return;
@@ -1037,6 +1042,7 @@ function adoptSavedGuiMedia(saved, original) {
     guiBatchPlan = null;
     document.querySelector('#workflow input[name="confirmed"]').checked = false;
   }
+  adoptSavedGuiPlans(plans);
   renderGuiAudioChoices();
 }
 
@@ -1092,7 +1098,7 @@ async function waitForWorkspaceAutosave() {
   if (workspaceAutosaveBusy) throw new Error("GUI_WORKSPACE_BUSY: Wait for the current save to finish and try again.");
 }
 function collectWorkspaceFields() { checkpointGuiWorkspaceFields(); const fields = {}; for (const id of workspaceFieldIds) { const element = document.getElementById(id); if (!element) continue; fields[id] = element.type === "checkbox" ? element.checked : element.value; } return fields; }
-function workspaceFingerprint() { return JSON.stringify({current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:collectPendingGuiMedia(), queue: guiQueueJobs.map(job => [job.job_id, job.status, job.updated_at, job.result_path, job.workflow_errors, job.workflow_skips])}); }
+function workspaceFingerprint() { return JSON.stringify({current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:collectPendingGuiMedia(), pending_plans:collectSavedGuiPlans(), queue: guiQueueJobs.map(job => [job.job_id, job.status, job.updated_at, job.result_path, job.workflow_errors, job.workflow_skips])}); }
 function workspaceKey(workspaceId, storageDirectory) { return JSON.stringify([storageDirectory || "", workspaceId]); }
 function selectedWorkspaceReference() {
   const option = workspaceList.selectedOptions[0];
@@ -1218,11 +1224,11 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
     const targetStorageDirectory = selectedWorkspace?.storageDirectory ?? workspaceStorageDirectory();
     const payload = await workspacePost("/api/v1/workspaces/save", {
       workspace_id: selectedWorkspace?.workspaceId || "", name: requestedName,
-      current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:pendingMedia,
+      current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:pendingMedia, pending_plans:collectSavedGuiPlans(),
     }, {storageDirectory: targetStorageDirectory});
     const saved = payload.workspace;
     showWorkspaceFile(payload.workspace_file);
-    adoptSavedGuiMedia(saved.pending_media || [], pendingMedia);
+    adoptSavedGuiMedia(saved.pending_media || [], pendingMedia, saved.pending_plans || []);
     for (const [id, value] of Object.entries(saved.fields)) {
       const element = document.getElementById(id);
       if (value === "" && element && element.type !== "checkbox" && fingerprint === workspaceFingerprint()) element.value = "";

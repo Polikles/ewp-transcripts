@@ -4,6 +4,16 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.27.2 — 2026-12-04
+
+- Preserve pre-queue processing plans per episode in saved work and profile transfers. Adding
+  an independent recording keeps previous plans; changing grouping/options invalidates affected
+  plans. Restore previews without automatically planning, staging, starting jobs or restoring consent.
+- Revalidate restored previews locally only after explicit confirmation to add to the queue.
+  Changed sources/output decisions require a new reviewed plan. Workspace format4 stores these
+  non-secret previews; existing formats remain readable. Keep backups for older-app rollback.
+
+
 ## 0.27.1 — 2026-12-04
 
 - Fix profile import and saved-work persistence: repeated import preserves identity and local

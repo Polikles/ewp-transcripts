@@ -1,26 +1,19 @@
-# Current — profile patch0.27.1 ready for owner Windows trial, 2026-12-04
+# Current — pre-queue plan recovery ready for candidate0.27.2, 2026-12-04
 
-GUI-PROFILE-01/02/03 implemented and automatically qualified. Stable/legacy workspace identities,
-preservation-first merge/unique names, HEX normalization, staged IO rollback, active autosave
-name/catalog separate from selection, profile/save/close serialization, repeat full GUI export.
-App source18f4ece00719abe2ea46572f9ced3f798197df1d; successful run53/47327920895.
-Gate1434PASS/20SKIP/2knownwarnings; profile31PASS; Chromium8PASS; missing-record7PASS;
-integration19PASS/4deselected. Actual Windows: installer50 checks, filesystem18, desktop6phases,
-AMD library import PASS (no inference). Old invalid-draft close test was corrected to preserve
-both positive draft-name and actual failed-save checks; no gate bypass. All9 crypto subjects
-independently verified with isolated/no-PAT gh2.106.1;496 Git blobs/8 unchanged licences checked.
-EXE142417230B SHA2565fd54e21345e7bf518357739e1d15e94ec08cc9b956b3d74100dd79334deefe2.
-Checkpoint docs/checkpoints/2026-12-04-profile-saved-work.md plus aggregate/components/delivery evidence.
-OWNER ZIP ../deliveries/ewp-0.27.1-profile-fix/EwP-test-profilu-0.27.1.zip,136333809B,
-SHA2567a79423523768c14a271bcd0ae26f7b15ab5c278db35cfd5413a7b3123cc14e3;6 members/CRC/exact EXE PASS.
-Durable full candidate ../deliveries/ewp-release-candidate-0.27.1-18f4ece; reviewed index/notes here.
-NEXT OWNER: six focused UI steps from tests/manual/profile-saved-work-v2/INSTRUKCJA-PL.txt
-(also in ZIP). Update existing0.27.0, do not uninstall; send PASS/FAIL, no private profiles/audio.
-Then fix any returned issue or finalize release approval/tag/publication. No unrelated ASR/filter/
-maintenance retest or new risk/policy approval. Full media/WSL migration and numeric zoom unqualified.
-New Release body is concise English changes+instruction link; package README/manuals EN then PL.
-No0.27.1 public Release/tag/publication approval/Pages action yet; first public0.27.0 unchanged.
-Filter/runtime/model/dependency/security-report/policy pins/bytes unchanged. Old NEXT blocks are history.
+Owner0.27.1 profile steps1–6 PASS with grouped planned files and another independent pending
+recording. GUI-PROFILE-02/03 accepted; do not reopen that trial. GUI-PLAN-01 exception corrected:
+bounded per-episode previews persist in workspace4/profile/checkpoints; new episodes keep old
+plans, changed grouping/options invalidate affected plans. No automatic dry-run/staging/start/
+consent. Explicit Add revalidates restored metadata locally before existing stage guards.
+Legacy1–3 remain readable/emptyplans serializev3; keep backups for older-app rollback fromv4.
+Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + evidence. Gate1444PASS/20SKIP/2warnings,
+10 new unit cases; actual-server-restart plan save/restore + selective invalidation/profile PASS,
+earlier Chromium8 profile cases PASS; integration19PASS/4deselected. No new ML/paid calls.
+Pins/model/runtime/resources unchanged; same-day component inventory/Pydantic review retained.
+Next source push builds0.27.2 through existing public Actions; native/attestation/delivery pending.
+Owner installed0.27.1 so new version permits update. Older0.27.1 index/binaries stay immutable.
+Then only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt, not another profile/filter/ASR campaign.
+Public0.27.0/latest/site/report/policy stay unchanged; no tag or Release publication approval yet.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

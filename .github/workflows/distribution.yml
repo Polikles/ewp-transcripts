@@ -21,6 +21,7 @@ on:
       - 'src/ewp_transcripts/web_assets/**'
       - 'src/ewp_transcripts/web_server.py'
       - 'src/ewp_transcripts/web_workspaces.py'
+      - 'src/ewp_transcripts/web_plan_state.py'
       - 'src/ewp_transcripts/web_profiles.py'
       - 'src/ewp_transcripts/web_projects.py'
       - 'src/ewp_transcripts/gui_library.py'

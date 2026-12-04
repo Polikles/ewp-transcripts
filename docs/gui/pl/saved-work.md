@@ -33,6 +33,18 @@ rzeczywistą ścieżkę. Nazwane zapisy nadal służą do świadomego tworzenia 
 Przed zatrzymaniem serwera poczekaj na zakończenie zapisu. Brakujące ścieżki nie powodują
 zastąpienia ostatniego zapisu pustym stanem.
 
+Plany wybranych nagrań sprzed dodania do kolejki są zapisywane osobno dla każdego odcinka.
+Dodanie innego odcinka zachowuje wcześniejsze plany. Zmiana składu odcinka, języka, liczby
+mówców, modelu, strumienia lub katalogu wyników wymaga ponownego planu danego odcinka.
+Po otwarciu programu zobaczysz zapisany podgląd; program nie uruchamia planowania ani kolejki.
+Potwierdzenie sprawdzenia planu i zgoda chmurowa pozostają odznaczone. Przy jawnym dodaniu do
+kolejki przywrócony plan jest lokalnie sprawdzany względem bieżących plików i wyników.
+Jeśli się zmienił, trzeba ponownie go zaplanować i sprawdzić. Wszystkie dodawane odcinki
+muszą mieć aktualny plan; nowo dodane nagrania nie otrzymują go automatycznie.
+
+Zapisy zawierające takie plany używają formatu4. Wcześniejsze formaty nadal można wczytywać;
+przed powrotem do starszej wersji aplikacji zachowaj kopie zapisów, bo może nie rozumieć formatu4.
+
 Wyniki kolejki są zapisywane również po zamknięciu przeglądarki. Niedokończone zadania wracają
 do stanu oczekującego i wymagają jawnego uruchomienia. Zamknięcie karty nadal pozostawia serwer
 włączony; po zakończeniu pracy zatrzymaj go przez Ctrl+C. Zarządzana instalacja Windows ma własne okno: zamknięcie zapisuje stan i szkice oraz zatrzymuje

@@ -1,0 +1,197 @@
+"""Synthetic grouped-plan recovery across a real service restart; no models/provider calls."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import wave
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--phase", choices=["save", "restore", "variations"], required=True)
+    parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
+    args = parser.parse_args()
+    assert urlsplit(args.url).hostname in {"127.0.0.1", "localhost"}
+    args.root.mkdir(parents=True, exist_ok=True)
+    errors, external, operations = [], [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context()
+        context.add_init_script("""window.chrome=window.chrome||{};window.testReplies=[];
+          window.chrome.webview={addEventListener:(name,fn)=>window.testReceive=fn,
+          postMessage:value=>window.testReplies.push(value)};""")
+        page = context.new_page()
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on(
+            "request",
+            lambda request: (
+                operations.append(urlsplit(request.url).path) if request.method == "POST" else None
+            ),
+        )
+        page.route(
+            "**/*",
+            lambda route: (
+                route.continue_()
+                if urlsplit(route.request.url).hostname in {"127.0.0.1", "localhost"}
+                else (external.append(route.request.url), route.abort())
+            ),
+        )
+        page.goto(args.url)
+
+        def ready():
+            page.wait_for_function(
+                "()=>automaticRecoveryReady&&!workspaceRestoreBusy&&!workspaceAutosaveBusy&&!userProfileBusy&&!guiMediaImportBusy&&!guiBatchBusy"
+            )
+
+        def close_ready(tag):
+            page.evaluate("tag=>window.testReceive({data:{type:'prepare-close',id:tag}})", tag)
+            page.wait_for_function("tag=>window.testReplies.some(r=>r.id===tag)", arg=tag)
+            reply = page.evaluate("tag=>window.testReplies.find(r=>r.id===tag)", tag)
+            assert reply["ok"] and not reply["dirty"], reply
+
+        ready()
+        if args.phase == "variations":
+            sources = [
+                args.root / name
+                for name in ["s1e01-A.wav", "s1e01-B.wav", "s1e02-A.wav", "s1e01-C.wav"]
+            ]
+            for i, source in enumerate(sources):
+                with wave.open(str(source), "wb") as audio:
+                    audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                    audio.writeframes(bytes([i + 4, 0]) * 16000)
+            page.locator("#workflow input[type=file]").set_input_files(sources[:3])
+            ready()
+            page.locator("#workflow button[value=dry-run]").click()
+            page.wait_for_function("()=>!guiBatchBusy&&collectSavedGuiPlans().length===2")
+            page.locator("#gui-audio-choices li").filter(has_text="s1e01-A.wav").locator(
+                "select[data-episode-language]"
+            ).select_option("en")
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            page.locator("#workflow button[value=dry-run]").click()
+            page.wait_for_function("()=>!guiBatchBusy&&collectSavedGuiPlans().length===2")
+            page.locator("#workflow input[type=file]").set_input_files(sources[3:])
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            assert "s1e02-A.wav" in page.locator(".plan-table").inner_text()
+            assert not page.locator("#workflow input[name=confirmed]").is_checked()
+            close_ready("changed-group-keeps-other-plan")
+            exported = page.evaluate("async()=> (await saveUserProfile()).profile")
+            page.locator("#user-profile-file").set_input_files(
+                {
+                    "name": "synthetic-export.json",
+                    "mimeType": "application/json",
+                    "buffer": json.dumps(exported).encode(),
+                }
+            )
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            assert page.evaluate("guiQueueJobs.every(job=>job.status==='staged')")
+            (args.root / "variation-proof.json").write_text(
+                json.dumps(
+                    {
+                        "status": "PASS",
+                        "changed_options_invalidate_only_affected_episode": True,
+                        "changed_group_invalidate_only_affected_episode": True,
+                        "profile_roundtrip_preserves_active_plan": True,
+                        "queue_started": False,
+                    }
+                )
+            )
+        elif args.phase == "save":
+            sources = [args.root / name for name in ["s0e01-A.wav", "s0e01-B.wav", "s0e02-A.wav"]]
+            for i, source in enumerate(sources):
+                with wave.open(str(source), "wb") as audio:
+                    audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                    audio.writeframes(bytes([i, 0]) * 16000)
+            page.locator("#workflow input[type=file]").set_input_files(sources[:2])
+            ready()
+            page.locator("#workflow button[value=dry-run]").click()
+            page.wait_for_function("()=>!guiBatchBusy&&guiSavedPlans.length===1")
+            close_ready("planned-before-profile")
+            profile = (
+                Path(__file__).resolve().parents[1]
+                / "tests/manual/profile-transfer-v1/ewp-profile-test-v1.json"
+            )
+            page.locator("#user-profile-file").set_input_files(profile)
+            ready()
+            page.evaluate(
+                "()=>{guiLocale='en';document.querySelector('#gui-locale').value='en';translateGui();}"
+            )
+            page.locator("#workflow input[type=file]").set_input_files(sources[2:])
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            assert page.locator(".plan-table tbody tr").count() == 1
+            assert (
+                page.evaluate("guiBatchPlan") is None
+            )  # The independent new episode needs a plan.
+            close_ready("save-with-new-episode")
+            saved = page.evaluate("async()=> (await saveUserProfile()).profile")
+            (args.root / "synthetic-profile.json").write_text(json.dumps(saved))
+            (args.root / "save-proof.json").write_text(
+                json.dumps(
+                    {
+                        "status": "PASS",
+                        "phase": "save",
+                        "pending_media": 3,
+                        "pending_plans": 1,
+                        "queue_started": False,
+                    }
+                )
+            )
+        else:
+            assert not any(
+                path in {"/api/v1/dry-run", "/api/v1/plans/revalidate", "/api/v1/transcriptions"}
+                for path in operations
+            ), operations
+            assert page.evaluate("collectPendingGuiMedia().length") == 3
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            assert page.locator(".plan-table tbody tr").count() == 1
+            assert not page.locator("#workflow input[name=confirmed]").is_checked()
+            assert page.evaluate("guiQueueJobs.length") == 0
+            # Remove only the new unplanned synthetic episode. The restored grouped plan
+            # must stage after fresh confirmation without another Plan button click.
+            page.evaluate("()=>showGuiStage('workspace')")
+            page.locator("#gui-audio-choices li").filter(has_text="s0e02-A.wav").get_by_role(
+                "button", name="Remove from list"
+            ).click()
+            assert page.evaluate("guiBatchPlan.results.length") == 1
+            page.locator("#workflow input[name=confirmed]").check()
+            page.locator("#workflow button[value=transcriptions]").click()
+            page.wait_for_function("()=>!guiBatchBusy")
+            assert page.evaluate("guiQueueJobs.length") == 1, page.locator(
+                "#operation-status"
+            ).inner_text()
+            assert page.evaluate("guiQueueJobs[0].status") == "staged"
+            assert "/api/v1/plans/revalidate" in operations
+            assert "/api/v1/dry-run" not in operations
+            assert page.evaluate("Object.keys(guiQueueJobs[0].group_sources).length") == 2
+            close_ready("group-staged-after-restart")
+            (args.root / "restore-proof.json").write_text(
+                json.dumps(
+                    {
+                        "status": "PASS",
+                        "phase": "restore",
+                        "automatic_dry_run": False,
+                        "automatic_staging": False,
+                        "fresh_confirmation": True,
+                        "explicit_revalidation": True,
+                        "group_sources": 2,
+                        "queue_started": False,
+                    }
+                )
+            )
+        assert not errors, errors
+        assert not external, "Unexpected external request"
+        browser.close()
+    print("PASS:", args.phase)
+
+
+if __name__ == "__main__":
+    main()

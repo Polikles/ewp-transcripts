@@ -33,6 +33,17 @@ work file line shows its actual path. Named saves remain available for deliberat
 Wait until saving finishes before stopping the server. Missing paths do not cause the last
 recovery file to be overwritten by an empty state.
 
+Pre-queue plans for selected recordings are saved separately for each episode. Adding an
+independent episode keeps earlier plans. Changing its tracks, language, speaker count, model,
+stream or output directory requires a new plan for the affected episode. Startup restores the
+preview without running planning or starting the queue. Plan confirmation and cloud consent
+remain unchecked. Explicitly adding restored work to the queue checks its plan locally against
+current sources and output decisions; a changed plan requires fresh planning and review.
+All episodes being added must have current plans; newly selected recordings are not planned automatically.
+
+Saved work containing these plans uses format4. Earlier formats remain readable. Keep separate
+backups before rolling back to older application versions that cannot read format4.
+
 Queue outcomes continue to be checkpointed while the browser is closed. Unfinished work restores
 as staged jobs and requires a new explicit start. Closing a browser tab still leaves the local
 server running; stop it with Ctrl+C after work finishes. Managed Windows uses the delivered native window: closing flushes saved work/review drafts and

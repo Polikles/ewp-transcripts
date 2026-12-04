@@ -4,7 +4,7 @@
 const mediaOptionsPanel=document.createElement("div");mediaOptionsPanel.id="gui-media-options";mediaOptionsPanel.hidden=true;
 document.querySelector(".workflow-options").after(mediaOptionsPanel);
 let directMediaStreams={},directMediaIdentity="",directMediaPath="";
-function invalidateMediaPlan() {guiBatchPlan=null;document.querySelector('#workflow input[name="confirmed"]').checked=false;}
+function invalidateMediaPlan() {guiBatchPlan=null;guiPlanPreviewVisible=true;showSavedGuiPlans();document.querySelector('#workflow input[name="confirmed"]').checked=false;}
 function appendStreamChoice(host,file,disabled=false) {
   if(!file.streams || file.streams.length<2)return;
   const warning=document.createElement("p");warning.className="notice";

@@ -49,6 +49,7 @@ async function loadSelectedWorkspace() {
     }
     await refreshJobs();
     await restorePendingGuiMedia(payload.workspace.pending_media);
+    restoreSavedGuiPlans(payload.workspace.pending_plans);
     displayWorkspaceName(payload.workspace.name);clearWorkspaceNameError();showWorkspaceFile(payload.workspace_file);
     lastWorkspaceStep = payload.workspace.current_step || lastWorkspaceStep;
     activateWorkspace(payload.workspace, selected.storageDirectory);

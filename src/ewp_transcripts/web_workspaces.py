@@ -15,13 +15,14 @@ from pathlib import Path, PureWindowsPath
 from typing import Any, ClassVar, Literal
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ewp_transcripts.config import SpeechConfig
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import recording_identity, stream_choices
 from ewp_transcripts.storage import is_preserved_gui_result
 from ewp_transcripts.web_jobs import GuiTranscriptionJob
+from ewp_transcripts.web_plan_state import GuiPlanSnapshot
 
 _FIELD_NAMES = frozenset(
     {
@@ -169,7 +170,7 @@ class GuiWorkspaceMedia(BaseModel):
 class GuiWorkspaceDocument(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    workspace_version: Literal[1, 2, 3] = 3
+    workspace_version: Literal[1, 2, 3, 4] = 3
     workspace_id: str
     name: str
     saved_at: datetime
@@ -178,6 +179,22 @@ class GuiWorkspaceDocument(BaseModel):
     staged_jobs: tuple[dict[str, Any], ...] = ()
     terminal_jobs: tuple[GuiTranscriptionJob, ...] = ()
     pending_media: tuple[GuiWorkspaceMedia, ...] = Field(default=(), max_length=300)
+    pending_plans: tuple[GuiPlanSnapshot, ...] = Field(
+        default=(), max_length=300, exclude_if=lambda value: not value
+    )
+
+    @model_validator(mode="after")
+    def plan_references(self) -> GuiWorkspaceDocument:
+        pending = {item.path: item.source_sha256 for item in self.pending_media}
+        if self.pending_plans and self.workspace_version != 4:
+            raise ValueError("Saved plans require workspace version 4")
+        for snapshot in self.pending_plans:
+            paths = snapshot.request.get("group_paths") or [snapshot.request["path"]]
+            if set(paths) != set(snapshot.sources) or any(
+                pending.get(path) != digest for path, digest in snapshot.sources.items()
+            ):
+                raise ValueError("Saved plan does not match pending media fingerprints")
+        return self
 
 
 ResolvePath = Callable[..., Path]
@@ -293,6 +310,7 @@ class GuiWorkspaceController:
         staged_jobs: builtin_list[dict[str, Any]] | None = None,
         terminal_jobs: builtin_list[dict[str, Any]] | None = None,
         pending_media: builtin_list[dict[str, Any]] | None = None,
+        pending_plans: builtin_list[dict[str, Any]] | None = None,
         workspace_id: str = "",
         omit_unavailable: bool = False,
         catalogs: tuple[GuiWorkspaceController, ...] = (),
@@ -312,7 +330,7 @@ class GuiWorkspaceController:
             self._normalize_workspace_id(workspace_id) if workspace_id.strip() else str(uuid4())
         )
         document = GuiWorkspaceDocument(
-            workspace_version=3,
+            workspace_version=4 if pending_plans else 3,
             workspace_id=identifier,
             name=clean_name,
             saved_at=datetime.now(UTC),
@@ -321,6 +339,7 @@ class GuiWorkspaceController:
             staged_jobs=clean_staged_jobs,
             terminal_jobs=clean_terminal_jobs,
             pending_media=clean_media,
+            pending_plans=tuple(GuiPlanSnapshot.model_validate(p) for p in (pending_plans or [])),
         )
         with self._publication_lock:
             self.ensure_name_available(clean_name, workspace_id=workspace_id, catalogs=catalogs)
@@ -424,6 +443,7 @@ class GuiWorkspaceController:
             staged_jobs=list(document.staged_jobs),
             terminal_jobs=[item.model_dump(mode="json") for item in document.terminal_jobs],
             pending_media=[item.model_dump(mode="json") for item in document.pending_media],
+            pending_plans=[item.model_dump(mode="json") for item in document.pending_plans],
             workspace_id=document.workspace_id,
         )
 

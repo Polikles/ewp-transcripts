@@ -22,8 +22,8 @@ are not replaced. Site recommendation copy is deployed/verified in
 
 ## Proposed next product order
 
-Documentation review is complete. Profile corrections are implemented and automatically qualified in candidate0.27.1;
-focused owner Windows trial and release approval/publication are next. Later feature order remains a proposal:
+Documentation review is complete. Profile corrections passed the owner Windows trial in0.27.1. A separate pre-queue-plan
+persistence exception is corrected in candidate0.27.2; focused qualification and release approval/publication are next. Later feature order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,
    save-on-close and edited-record repeat-import conflicts/duplicate names. Preserve edited work;

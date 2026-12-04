@@ -115,6 +115,7 @@ class GuiStartupRecovery:
                 staged_jobs=staged,
                 terminal_jobs=terminal,
                 pending_media=[m.model_dump(mode="json") for m in previous.pending_media],
+                pending_plans=[p.model_dump(mode="json") for p in previous.pending_plans],
                 omit_unavailable=True,
             )
             self.queue_signature = signature

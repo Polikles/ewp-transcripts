@@ -1,0 +1,21 @@
+EwP 0.27.2 — sprawdzenie zachowania planu przed dodaniem do kolejki
+
+Profil i zapisana praca w 0.27.1: Twoje punkty 1–6 są zaliczone. Nie trzeba ich powtarzać.
+Ta próba dotyczy tylko znikającego planu. Nie trzeba ASR, testów filtra ani odinstalowania.
+Zachowaj kopię zapisanej pracy. Zapisy z planem mają format4, nieczytelny dla starszych aplikacji.
+
+1. Zaktualizuj 0.27.1 do 0.27.2. Dodaj dwie ścieżki jednego odcinka i kliknij
+   „Zaplanuj przetwarzanie”, bez dodawania do kolejki. Możesz powtórzyć import profilu
+   użytego wcześniej; nie powinien zmienić bieżących plików ani planu.
+2. Dodaj plik INNEGO odcinka. Plan pierwszego ma być nadal widoczny; nowy odcinek
+   powinien wymagać planu. Zamknij i uruchom program ponownie: mają wrócić pliki
+   i podgląd wcześniejszego planu. Planowanie i transkrypcja nie powinny ruszyć same.
+   Checkbox sprawdzenia planu i zgoda chmurowa mają pozostać odznaczone.
+3. Opcjonalnie usuń z listy tylko nowo dodany, jeszcze niezaplanowany odcinek.
+   Potwierdź sprawdzenie przywróconego planu i dodaj pierwszy odcinek do kolejki,
+   bez ponownego klikania „Zaplanuj” i bez uruchamiania kolejki. Program może chwilę
+   sprawdzać lokalnie aktualność planu; nie wysyła nagrania. Jeśli zmieniłeś pliki
+   lub ustawienia odcinka, ponowne planowanie będzie wymagane — to prawidłowe.
+
+Wystarczy odpowiedź: wersja i PASS/FAIL dla 1–2 (oraz 3, jeśli go wykonałeś).
+Nie przesyłaj nagrań, prywatnego profilu ani kluczy. Testy profilu1–6 nie są otwierane ponownie.

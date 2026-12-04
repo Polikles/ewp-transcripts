@@ -612,17 +612,23 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
       Owner confirms0.27.0 native zoom works; exact tested percentage is unknown without an indicator.
 - [x] **GUI-PROFILE-01:** Normalize palette HEX before collision comparison. Repeated lowercase
       import preserves one palette and workspace identity; unit regression PASS in candidate0.27.1.
-- [ ] **GUI-PROFILE-02:** Implementation and automated qualification PASS in0.27.1. Active saved-work
+- [x] **GUI-PROFILE-02:** Implementation and automated qualification PASS in0.27.1. Active saved-work
       name/UUID/catalog no longer depend on list selection or Save as new. Native draft-name/actual
       save-failure controls PASS; eight Chromium cases cover close/restart/default/custom/selection
-      races and pending media. Remaining: focused owner Windows trial, then publication decision.
-- [ ] **GUI-PROFILE-03:** Implementation and automated qualification PASS in0.27.1. Stable source IDs,
+      races and pending media. Owner0.27.1 steps1–6 PASS with grouped planned files and another pending episode;
+      profile/close accepted. Separate pre-queue-plan exception tracked as GUI-PLAN-01.
+- [x] **GUI-PROFILE-03:** Implementation and automated qualification PASS in0.27.1. Stable source IDs,
       legacy aliases, preserving local editions, unique same-name records and IO rollback. Full GUI
-      export with current fields can be reimported repeatedly. Remaining: same focused owner trial.
+      export with current fields can be reimported repeatedly. Owner0.27.1 profile import/export/save/restart PASS; plan persistence tracked separately.
       See [checkpoint](docs/checkpoints/2026-12-04-profile-saved-work.md) and delivery evidence.
       No blanket Windows/WSL/media-migration qualification or automatic old-duplicate deletion.
-- Next release0.27.1: concise English changes + instructions link; README stays complete EN then PL.
-  Candidate built/Windows-tested/attested/retained; owner trial and public approval pending.
+- [ ] **GUI-PLAN-01:** Preserve the reviewed plan before staging across adding a new episode,
+  profile operations and restart. Implemented in0.27.2; synthetic real-server-restart and selective
+  invalidation tests PASS. No automatic planning/start or reused consent. Candidate/owner focused
+  check pending; [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
+- Next release candidate0.27.2 includes the accepted profile fixes and this plan correction.
+  Concise English release description + instructions link; package README complete EN then PL.
+  Keep0.27.1 artifacts/index immutable; publication approval/tag still pending.
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download

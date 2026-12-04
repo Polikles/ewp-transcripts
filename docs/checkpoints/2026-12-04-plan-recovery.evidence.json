@@ -1,0 +1,57 @@
+{
+  "owner_profile": "0.27.1 steps1\u20136 PASS, variation includes grouped planning and a new independent episode; unconfirmed-plan loss is separate GUI-PLAN-01",
+  "component_review": "2026-12-04 current-day full inventory reviewed against unchanged lock/toolchain/model pins; existing OSV154 inventory and approved ML/native boundaries retained. New Pydantic exclude_if serialization tested on locked2.13.4; no upgrade needed. No claim of a new full advisory database scan.",
+  "unit_new_cases": 10,
+  "browser": {
+    "save": {
+      "status": "PASS",
+      "phase": "save",
+      "pending_media": 3,
+      "pending_plans": 1,
+      "queue_started": false
+    },
+    "restore": {
+      "status": "PASS",
+      "phase": "restore",
+      "automatic_dry_run": false,
+      "automatic_staging": false,
+      "fresh_confirmation": true,
+      "explicit_revalidation": true,
+      "group_sources": 2,
+      "queue_started": false
+    },
+    "variation": {
+      "status": "PASS",
+      "changed_options_invalidate_only_affected_episode": true,
+      "changed_group_invalidate_only_affected_episode": true,
+      "profile_roundtrip_preserves_active_plan": true,
+      "queue_started": false
+    }
+  },
+  "full_gate": {
+    "passed": 1444,
+    "skipped": 20,
+    "known_warnings": 2
+  },
+  "integration": {
+    "passed": 19,
+    "deselected": 4
+  },
+  "profile_regression": {
+    "status": "PASS",
+    "cases": [
+      "repeat-import-preserves-active-work-and-close",
+      "selection-and-save-as-new-do-not-redirect-close",
+      "explicit-save-restart-and-reimport-preserve-one-record",
+      "unplanned-media-survives-import-close-and-restart",
+      "real-gui-export-current-fields-and-repeat-reimport",
+      "default-catalog-stays-active-after-destination-change-and-restart",
+      "custom-catalog-stays-active-after-destination-change-and-restart",
+      "in-flight-autosave-retains-new-selection"
+    ],
+    "page_errors": 0,
+    "external_requests": 0,
+    "scope": "Disposable Chromium, synthetic data and native lifecycle-message adapter; no Windows/ML qualification."
+  },
+  "windows": "PENDING native candidate build; owner profile1\u20136 already accepted, only new plan trial remains"
+}

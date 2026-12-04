@@ -2579,3 +2579,9 @@ for (const [en,pl] of [
 guiPolishErrorDescriptions.set("GUI_PROFILE_BUSY", "Poczekaj na zakończenie zapisu lub wczytywania pracy i spróbuj ponownie.");
 
 guiPolishErrorDescriptions.set("GUI_WORKSPACE_BUSY", "Poczekaj na zakończenie bieżącego zapisu i spróbuj ponownie.");
+
+for(const [en,pl] of [
+ ["Saved processing plans are available. Review them before adding jobs.","Zapisane plany przetwarzania są dostępne. Sprawdź je przed dodaniem zadań do kolejki."],
+ ["Some recordings have no current plan. Plan the remaining recordings before adding jobs.","Niektóre nagrania nie mają aktualnego planu. Zaplanuj je przed dodaniem zadań do kolejki."]
+]) guiPolish.set(en,pl);
+guiPolishErrorDescriptions.set("GUI_PLAN_CHANGED_REVIEW_REQUIRED","Zapisany plan nie jest już aktualny. Zaplanuj to nagranie ponownie i sprawdź nowy plan.");

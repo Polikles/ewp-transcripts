@@ -1,0 +1,61 @@
+# Saved pre-queue plans — 2026-12-04
+
+Status: implemented and locally verified; native candidate0.27.2 preparation pending. GUI-PROFILE-02/03 Windows1–6 PASS in0.27.1.
+Owner variation: two tracks grouped as one episode, explicit Plan processing, import profile,
+add another file, close/reopen. Preferences/media/work survived; pre-queue plan did not.
+This is GUI-PLAN-01, separate from the accepted profile identity/merge corrections.
+
+## Acceptance and boundaries
+
+Persist read-only plan previews per episode alongside pending media. Appending an independent
+recording preserves previous plans. Changed grouping/options/source bytes invalidate the affected
+plan. Restart/profile import do not run dry-run, stage jobs or start processing automatically.
+No confirmation or cloud consent is restored. Explicit Add to queue revalidates the saved plan
+against current local sources/output/config before staging; changed plans require fresh review.
+Pending state and plan previews survive profile transfer and automatic/backend checkpoints.
+Old workspaces remain readable. Preserve0.27.1 candidate bytes and records; next candidate0.27.2
+allows updating the owner's already installed0.27.1. Public release approval remains pending.
+
+## Review and validation
+
+Current-day full component/advisory inventory from the previous correction is reviewed again
+for this bounded change; unchanged dependency/native/model pins. Validate locked Pydantic
+serialization and existing transport/consent guards. No ML/paid calls or unrelated test campaign.
+Tests and delivery evidence pending. All disposable outputs under /tmp/ewp-plan-recovery.DliRRU.
+
+## Implemented behavior and trade-offs
+
+Workspace format4 adds bounded per-episode preview records: exact sparse request/settings,
+source SHA256 map and minimal job/output decisions/warning codes. No media bytes, warning
+payloads, credentials or confirmations are embedded. Empty preview lists remain legacy format3
+and are omitted on serialization. Formats1–3 remain readable; old applications cannot read4,
+so keep a separate backup before rollback. Canonical transcript formats are unchanged.
+
+Adding an independent recording leaves matching earlier previews intact. Group/option changes
+invalidate only affected matching requests; unmatched records are not serialized into the next
+checkpoint. Preserved media paths are remapped only alongside hash-validated copies. Background
+queue checkpointing/profile transfer retain previews. Normal directory planning is unchanged.
+
+Load only renders metadata. Explicit Add after fresh review uses a CSRF-protected local
+revalidation endpoint: current planning/availability/fingerprints/output decisions must match
+before the existing staging checks run. A mismatch requires fresh reviewed planning. This costs
+an additional local inspection on restored-plan staging; it avoids both automatic startup planning
+and trusting an edited/stale file as authority. It does not send audio or start transcription.
+
+## Validation
+
+10 new unit cases cover bounded secret-free data, request/confirmation/CSRF gates, changed
+sources/output/decisions, workspace restart/path remapping, profile transfer and backend checkpoint
+retention. Real Chromium/full backend save→actual server restart→restore passes the reported two
+tracks/one episode→profile import→independent file→close sequence. No automatic dry-run/staging,
+fresh checkbox required, explicit revalidation and two-track staging without another Plan click PASS.
+Selective language/group invalidation and profile roundtrip PASS. Earlier eight profile/save-close
+browser cases also PASS; no owner repetition of profile1–6. Full gate1444PASS/20SKIP/2knownwarnings;
+integration19PASS/4deselected. No ML/cloud calls or private recordings used.
+
+Current-day full inventory is reconciled with unchanged lock/toolchain/model resources. Pydantic
+2.13.4 serialization/exclude_if is exercised; [upstream API guidance](https://pydantic.dev/docs/validation/latest/concepts/serialization/)
+and [release metadata](https://pypi.org/pypi/pydantic/json) checked2026-12-04 (latest2.14.4).
+Retain locked2.13.4/core2.46.4; no upgrade needed for this correction. Earlier same-day OSV154
+inventory and approved third-party/ML/native applicability remain the baseline, not a fresh
+universal vulnerability guarantee. No runtime/model/hardware support change.

@@ -54,6 +54,7 @@ from ewp_transcripts.web_jobs import (
     workflow_progress,
 )
 from ewp_transcripts.web_media import GuiMediaController, media_byte_range
+from ewp_transcripts.web_plan_state import GuiPlanSnapshot, plan_snapshot, remap_plan
 from ewp_transcripts.web_profiles import PROFILE_LIMIT, GuiProfileController
 from ewp_transcripts.web_projects import GuiProjects
 from ewp_transcripts.web_recovery import GuiStartupRecovery
@@ -1449,6 +1450,9 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     workspaces.ensure_name_available(
                         name, workspace_id=workspace_id, catalogs=catalogs
                     )
+                    raw_plans = document.get("pending_plans", [])
+                    if not isinstance(raw_plans, list) or len(raw_plans) > 300:
+                        raise ValueError("Workspace plan previews must be a bounded list")
                     pending_media = self._preserve_workspace_media(
                         document.get("pending_media", []), fields
                     )
@@ -1498,6 +1502,20 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         ],
                         terminal_jobs=[job.model_dump(mode="json") for job in durable_terminal],
                         pending_media=pending_media,
+                        pending_plans=[
+                            remap_plan(
+                                GuiPlanSnapshot.model_validate(p),
+                                {
+                                    old["path"]: new["path"]
+                                    for old, new in zip(
+                                        document.get("pending_media", []),
+                                        pending_media,
+                                        strict=True,
+                                    )
+                                },
+                            ).model_dump(mode="json")
+                            for p in raw_plans
+                        ],
                         workspace_id=workspace_id,
                         omit_unavailable=True,
                         catalogs=catalogs,
@@ -2380,6 +2398,62 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/v1/inspect":
             operation = self.server.gui_workflows.run("inspect", document)
+        elif path == "/api/v1/plans/revalidate":
+            if not secrets.compare_digest(
+                self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
+            ):
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.FORBIDDEN,
+                        {"error": {"code": "GUI_CSRF_REJECTED", "message": "Invalid session."}},
+                    )
+                )
+                return
+            if document.get("confirmed") is not True:
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.BAD_REQUEST,
+                        {
+                            "error": {
+                                "code": "GUI_CONFIRMATION_REQUIRED",
+                                "message": "Review the saved plan before adding jobs.",
+                            }
+                        },
+                    )
+                )
+                return
+            try:
+                saved_preview = GuiPlanSnapshot.model_validate(document.get("snapshot"))
+                operation = self.server.gui_workflows.run("dry-run", saved_preview.request)
+                if operation.status != "completed" or operation.result is None:
+                    raise ValueError(
+                        "The saved plan could not be validated. Plan this recording again."
+                    )
+                current = plan_snapshot(saved_preview.request, operation.result)
+                if current != saved_preview:
+                    raise ValueError(
+                        "The saved plan changed. Plan this recording again and review it."
+                    )
+            except (ValueError, OSError):
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.BAD_REQUEST,
+                        {
+                            "error": {
+                                "code": "GUI_PLAN_CHANGED_REVIEW_REQUIRED",
+                                "message": (
+                                    "The saved plan is no longer current. "
+                                    "Plan and review this recording again."
+                                ),
+                            }
+                        },
+                    )
+                )
+                return
+            self._write_response(
+                _json_response(HTTPStatus.OK, {"snapshot": current.model_dump(mode="json")})
+            )
+            return
         elif path == "/api/v1/dry-run":
             operation = self.server.gui_workflows.run("dry-run", document)
         elif path.startswith("/api/v1/transcriptions"):
@@ -3033,7 +3107,33 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             )
             return
         status = HTTPStatus.OK if operation.status == "completed" else HTTPStatus.BAD_REQUEST
-        self._write_response(_json_response(status, operation.model_dump(mode="json")))
+        payload = operation.model_dump(mode="json")
+        if (
+            path == "/api/v1/dry-run"
+            and operation.status == "completed"
+            and operation.result
+            and "inspection" in operation.result
+            and operation.result.get("jobs")
+            and Path(operation.input_path).is_file()
+        ):
+            try:
+                payload["plan_snapshot"] = plan_snapshot(document, operation.result).model_dump(
+                    mode="json"
+                )
+            except ValueError:
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.BAD_REQUEST,
+                        {
+                            "error": {
+                                "code": "GUI_REQUEST_INVALID",
+                                "message": "Unsupported processing plan request.",
+                            }
+                        },
+                    )
+                )
+                return
+        self._write_response(_json_response(status, payload))
 
     def _handle_projects_request(self, path: str, document: dict[str, Any]) -> None:
         if not secrets.compare_digest(
