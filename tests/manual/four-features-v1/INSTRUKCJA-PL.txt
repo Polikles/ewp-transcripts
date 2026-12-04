@@ -1,0 +1,36 @@
+EwP 0.28.0 — wspólna próba czterech zmian
+
+Zachowaj kopie nagrań, wyników i zapisanej pracy. Nie trzeba ponawiać kampanii ASR, filtra,
+naprawy/odinstalowania ani testów profilu 1–6. Poniżej jedna aktualizacja i krótki test GUI/CLI.
+
+1. Zainstalowana starsza wersja 0.27.2: uruchom EwP-Setup-0.28.0.exe.
+   Pierwszy ekran powinien pokazać wykrytą ścieżkę/wersję oraz Szybka aktualizacja i Inne działania.
+   Sprawdź Inne działania: wraca pełna lista. Wybierz Aktualizuj, albo uruchom instalator ponownie
+   i użyj Szybkiej aktualizacji. Skrót prowadzi do zwykłego testu komputera i dalszego potwierdzenia;
+   nic nie powinno instalować się samoczynnie. Niezmienione modele nie wymagają ponownego pobrania.
+
+2. Na ekranie testu komputera sprawdź nazwę GPU i pamięć, rdzenie CPU/RAM oraz komunikat.
+   Zgodna nowa NVIDIA z 12+ GB VRAM powinna dostać zalecany wariant. Starsza zgodna lub z mniejszą
+   pamięcią i AMD są eksperymentalne; znana pamięć poniżej 6 GB lub niezgodne biblioteki blokują
+   nowe modele lokalne. Chmura pozostaje dostępna. Brak odczytu pamięci nie oznacza potwierdzenia.
+   Nie trzeba mieć innych kart — pozostałe przypadki sprawdzają testy z danymi syntetycznymi.
+   Dokończ aktualizację. Raport instalacji jest opcjonalny.
+
+3. Uruchom program. W prawym dolnym rogu ma być widoczny procent i przyciski −/+ na każdym etapie.
+   Powiększ do 200% (Ctrl++ lub przyciski), kliknij procent: ma wrócić 100%.
+   Sprawdź też Ctrl+0 oraz Ctrl+kółko myszy w oknie Windows. Etykiety mają działać w PL i EN.
+   W zwykłej przeglądarce przyciski dotyczą skali strony EwP; menu przeglądarki działa niezależnie.
+   Zapisz pracę i zamknij program. Ponownie otwarty instalator 0.28.0 powinien teraz proponować
+   Napraw / zainstaluj ponownie oraz Inne działania. Wystarczy obejrzeć ekran i go zamknąć.
+
+4. Przy ZAMKNIĘTYM programie uruchom w zwykłym PowerShell, z folderu tej paczki:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPBatchFeatures.ps1 -InstallRoot 'D:\tranzkribtz'
+   Zmień ścieżkę na własną. Skrypt tworzy tylko krótkie syntetyczne WAV-y w folderze tymczasowym,
+   sprawdza CLI z nazwami ze spacjami/PL, nietypowym/brakującym rozszerzeniem, pomijaniem notatki
+   i rekurencją. Nie uruchamia ASR, nie zmienia pracy/profilu, nie odczytuje kluczy ani Twoich nagrań.
+   Wynik powinien być PASS. Na pulpicie powstaje ZIP z samymi statusami, bez ścieżek czy audio.
+
+Odpowiedz: wersja i PASS/FAIL dla 1–4. Przy FAIL podaj numer punktu, komunikat i zachowanie;
+dołącz metadane ZIP z punktu 4. Nie przesyłaj nagrań, prywatnego profilu ani kluczy.
+Pierwszy ekran z nowszą wersją niż instalator jest sprawdzany automatycznie na syntetycznej
+instalacji; nie cofaj działającego programu do starszej wersji tylko dla tej próby.

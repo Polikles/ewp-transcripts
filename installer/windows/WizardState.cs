@@ -19,6 +19,7 @@ sealed partial class Wizard
     void SelectOperation(string value, bool focusChoice = false)
     {
         if (busy || !VisibleOperations.Contains(value)) return;
+        quickWelcome = false;
         resettingOperation = true;
         try
         {

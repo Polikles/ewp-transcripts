@@ -35,6 +35,48 @@ def device(cc="8.6", memory=24 * 1024**3, driver="580.00", index="0"):
     }
 
 
+@pytest.mark.parametrize(
+    ("cc", "memory", "tier", "usable"),
+    [
+        ("6.1", 24, "unsupported", False),
+        ("8.6", 4, "unsupported", False),
+        ("8.6", 6, "experimental", True),
+        ("8.6", 8, "experimental", True),
+        ("8.6", 12, "recommended", True),
+        ("7.5", 24, "experimental", True),
+        ("8.6", None, "experimental", True),
+    ],
+)
+def test_shared_hardware_tiers_never_override_runtime_compatibility(cc, memory, tier, usable):
+    raw = manager.nvidia_compatibility(
+        [device(cc, None if memory is None else memory * 1024**3)], "Windows"
+    )
+    value = manager.local_hardware_policy(raw, "nvidia")
+    assert value["local_tier"] == tier
+    assert value["local_supported"] is usable
+
+
+@pytest.mark.parametrize(
+    ("memory", "tier", "usable"),
+    [
+        (4, "unsupported", False),
+        (8, "experimental", True),
+        (16, "experimental", True),
+        (None, "experimental", True),
+    ],
+)
+def test_amd_never_gets_a_qualified_recommended_tier(memory, tier, usable):
+    value = manager.local_hardware_policy(
+        {
+            "compatibility": "amd_experimental",
+            "local_supported": True,
+            "selected_device": {"vram_bytes": None if memory is None else memory * 1024**3},
+        },
+        "amd",
+    )
+    assert value["local_tier"] == tier and value["local_supported"] is usable
+
+
 @pytest.fixture(autouse=True)
 def clean_cuda_selection(monkeypatch):
     monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)

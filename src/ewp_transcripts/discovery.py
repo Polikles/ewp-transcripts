@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import sys
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from hashlib import sha256
 from pathlib import Path
 from typing import Literal
@@ -16,12 +16,15 @@ from ewp_transcripts.domain import (
     DiscoverySkipReason,
     EpisodeCandidate,
     GroupedSource,
+    MediaProbeResult,
     SkippedPath,
     SourceFingerprint,
 )
 from ewp_transcripts.domain.errors import (
     AmbiguousGroupError,
     InputNotFoundError,
+    MediaProbeRejectedError,
+    NoAudioStreamError,
     SymlinkInputError,
     UnsupportedInputError,
 )
@@ -84,8 +87,9 @@ def discover_input(
     recursive: bool = False,
     supported_extensions: Iterable[str],
     cwd: Path | None = None,
+    content_probe: Callable[[Path], MediaProbeResult] | None = None,
 ) -> DiscoveryResult:
-    """Discover candidate audio files without reading or modifying their contents."""
+    """Discover regular media, optionally inspecting content without modifying sources."""
 
     input_path = normalize_input_path(supplied_path, cwd=cwd)
     if input_path.is_symlink():
@@ -112,7 +116,22 @@ def discover_input(
         if not path.is_file():
             continue
         suffix = path.suffix.removeprefix(".").casefold()
-        if suffix not in supported:
+        if content_probe is not None:
+            try:
+                content_probe(path.absolute())
+            except NoAudioStreamError:
+                skipped.append(
+                    SkippedPath(path=path.absolute(), reason=DiscoverySkipReason.NON_MEDIA)
+                )
+                continue
+            except MediaProbeRejectedError:
+                if suffix not in supported:
+                    skipped.append(
+                        SkippedPath(path=path.absolute(), reason=DiscoverySkipReason.NON_MEDIA)
+                    )
+                    continue
+                # Preserve actionable failures for damaged files with an accepted media suffix.
+        elif suffix not in supported:
             skipped.append(
                 SkippedPath(
                     path=path.absolute(),

@@ -11,6 +11,14 @@ Working command name: `transcriber`.
   logging is selected through configuration.
 - Secrets are never printed.
 
+Managed installations from0.28.0 expose `transcriber.ps1`/`transcriber.cmd` on Windows and
+`transcriber` on Ubuntu. They select the active managed version, preserve arguments, caller
+working directory, stdio and exit status, and use isolated Python imports. Close the GUI/other
+maintenance first; the installation lock is shared. See [installed examples](gui/cli.md).
+Directory inspection is content-aware even without a recognized extension. Non-audio siblings
+are structured `non-media` skips; successful probes are reused during inspection while source
+identity/size/timestamps match. Recursion remains opt-in; symlinks remain skipped.
+
 ## 1.1 `gui`
 
 ```text

@@ -62,7 +62,7 @@ wymaga zgodnych sterowników i bibliotek; zobacz [szczegółową zgodność](htt
 
 ## Wybierz sposób instalacji
 
-1. W Windows uruchom kreator `EwP-Setup-0.27.0.exe` i wykonaj opisane niżej kroki.
+1. W Windows uruchom kreator `EwP-Setup-0.28.0.exe` i wykonaj opisane niżej kroki.
 2. Do instalacji terminalowej pobierz ZIP Windows albo tar.gz/ZIP Ubuntu i użyj krótkich poleceń poniżej. Nie trzeba ręcznie klonować repozytorium ani wcześniej instalować Python i uv.
 3. Jeśli pracujesz z repozytorium jako programista lub dotychczasowy użytkownik, zachowaj ten sposób i korzystaj z sekcji aktualizacji checkoutu. To nie jest instalacja zarządzana.
 
@@ -88,9 +88,18 @@ lub sterownik kończy się błędem diagnostyki. W terminalu potwierdzenie ma po
 `-AcceptExperimentalAmd`. [Opis implementacji i ograniczeń](https://github.com/Polikles/ewp-transcripts/blob/main/docs/AMD_EXPERIMENTAL.md)
 oraz [uruchamianie i naprawa Windows](windows-native.md). Ten adapter nie włącza AMD w Ubuntu/WSL.
 
+### Wykryta instalacja: szybki wybór (od0.28.0)
+
+Po uruchomieniu kreator pokazuje wykrytą ścieżkę/wersję i dwa działania. Starsza instalacja
+udostępnia **Szybką aktualizację**, taka sama wersja — **Napraw / zainstaluj ponownie**, a nowsza
+— link **Pobierz nowszy instalator**. **Inne działania** otwierają pełną listę opcji.
+Skrót przechodzi do zwykłego sprawdzania lokalizacji/komputera i dalszego potwierdzenia;
+nie rozpoczyna zmian od razu ani nie pobiera niezmienionych modeli. Inną instalację wybierzesz
+przez Inne działania. Wejście z deinstalatora nadal ma ograniczony zestaw działań.
+
 ## Kreator Windows
 
-Uruchom `EwP-Setup-0.27.0.exe` na zwykłym koncie użytkownika. Paczka zawiera program,
+Uruchom `EwP-Setup-0.28.0.exe` na zwykłym koncie użytkownika. Paczka zawiera program,
 środowisko graficzne i wyśrodkowane logo EwP w ramce; nie zawiera wielogigabajtowych modeli.
 
 1. **Działanie i język.** Wybierz English/Polski oraz jedno działanie: Zainstaluj, Aktualizuj,

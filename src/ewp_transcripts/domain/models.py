@@ -60,7 +60,7 @@ class SkippedPath(BaseModel):
 
 
 class DiscoveryResult(BaseModel):
-    """Deterministic output of file discovery before media probing."""
+    """Deterministic selected paths and structured skip reasons from discovery."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 

@@ -51,6 +51,7 @@ from ewp_transcripts.domain import (
     EpisodeInspection,
     InspectionResult,
     JobReservation,
+    MediaProbeResult,
     TranscriptReview,
     TranscriptRevision,
 )
@@ -86,7 +87,8 @@ from ewp_transcripts.export_service import (
     export_result,
 )
 from ewp_transcripts.inspection import apply_explicit_speaker_labels, inspect_episode
-from ewp_transcripts.media import measure_file_channels
+from ewp_transcripts.media import measure_file_channels, probe_media
+from ewp_transcripts.media.discovery_probe import DiscoveryProbeCache
 from ewp_transcripts.pipeline import (
     run_diarization_pipeline,
     run_single_speaker_pipeline,
@@ -1571,6 +1573,7 @@ def discover(
     input_path: str | Path,
     *,
     config: ApplicationConfig | None = None,
+    probe: Callable[[Path], MediaProbeResult] | None = None,
 ) -> DiscoveryResult:
     """Discover candidate media paths using the resolved application configuration."""
 
@@ -1582,6 +1585,7 @@ def discover(
             *effective_config.input.supported_audio,
             *effective_config.input.supported_video,
         ),
+        content_probe=probe or probe_media,
     )
 
 
@@ -1598,6 +1602,7 @@ def inspect_input(
     """Discover, group, probe, and classify input without loading ML models."""
 
     effective_config = load_config() if config is None else config
+    discovery_probe = DiscoveryProbeCache(probe_media)
     episodes: tuple[EpisodeCandidate, ...]
     if explicit_group_paths is not None:
         if explicit_group_id is None:
@@ -1613,7 +1618,7 @@ def inspect_input(
     else:
         if explicit_group_id is not None:
             raise UnsupportedPipelineScopeError("A group ID requires explicit group sources")
-        discovery = discover(input_path, config=effective_config)
+        discovery = discover(input_path, config=effective_config, probe=discovery_probe.probe)
         episodes = group_discovered_files(
             discovery.files,
             separator=effective_config.grouping.speaker_suffix_separator,
@@ -1637,6 +1642,7 @@ def inspect_input(
     inspections = tuple(
         inspect_episode(
             episode,
+            probe=discovery_probe.probe,
             selected_streams=selected_streams,
             channel_analyzer=(
                 lambda path: measure_file_channels(path, stream_index=stream_selection.get(path))

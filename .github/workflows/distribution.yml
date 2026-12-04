@@ -18,6 +18,12 @@ on:
       - 'tools/release_artifacts.py'
       - 'tests/unit/test_release_artifacts.py'
       - 'src/ewp_transcripts/_version.py'
+      - 'src/ewp_transcripts/application.py'
+      - 'src/ewp_transcripts/discovery.py'
+      - 'src/ewp_transcripts/media/**'
+      - 'src/ewp_transcripts/domain/**'
+      - 'tests/unit/test_installed_cli.py'
+      - 'tests/unit/test_content_discovery.py'
       - 'src/ewp_transcripts/web_assets/**'
       - 'src/ewp_transcripts/web_server.py'
       - 'src/ewp_transcripts/web_workspaces.py'
@@ -73,7 +79,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/test-uv"
           tar -xzf "$RUNNER_TEMP/installer-tools/uv-linux.tar.gz" -C "$RUNNER_TEMP/test-uv"
-          "$RUNNER_TEMP/test-uv/uv-x86_64-unknown-linux-gnu/uv" run --no-project --python 3.12 --with pytest==9.1.1 --with pyyaml==6.0.3 python -m pytest -q tests/unit/test_distribution.py tests/unit/test_nvidia_preflight.py tests/unit/test_release_artifacts.py
+          "$RUNNER_TEMP/test-uv/uv-x86_64-unknown-linux-gnu/uv" run --no-project --python 3.12 --with pytest==9.1.1 --with pyyaml==6.0.3 python -m pytest -q tests/unit/test_distribution.py tests/unit/test_nvidia_preflight.py tests/unit/test_release_artifacts.py tests/unit/test_installed_cli.py
       - name: Build fixed-version bundles and standalone Windows EXE
         run: python3 tools/build_setup.py --tools "$RUNNER_TEMP/installer-tools" --output "$RUNNER_TEMP/installer-artifacts"
       - name: Validate final payload before upload

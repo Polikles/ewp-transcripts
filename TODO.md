@@ -1,3 +1,20 @@
+# Current — four-feature0.28.0 candidate, local qualification complete, 2026-12-04
+
+Owner authorizes ONE package for later combined Windows testing: zoom/reset, quick installer
+entry, shared hardware diagnostics and content-aware/installed CLI plus pipeline docs. Ollama
+and all other retained roadmap topics stay later. Code/docs/test helper implemented. Local gate
+1464PASS/21SKIP/2knownwarnings; integration20PASS/4deselected;30guide mirrors exact. Full-backend
+Chromium application-scale200%/reset/keyboard/ENPL PASS, no page errors or external requests.
+Actual native ZoomFactor/quick-entry/CLI argv checks await Windows CI, then final-byte attestations
+and durable candidate delivery. No new physical GPU/ML, whole-offline or migration qualification.
+Dedicated scratch /tmp/ewp-four-features.8MSGnv; disposable server STOPPED. No credentials/audio.
+Unchanged coordinated pins reconciled with today's154-package review; relevant official zoom/
+DXGI/ffprobe docs reviewed. All four items remain owner-test pending, not marked accepted.
+Checkpoint docs/checkpoints/2026-12-04-four-features.md and paired evidence. Next commit/push
+normal source CI, inspect native results, independently verify nine subjects and deliver one ZIP.
+No0.28.0 public Release/tag/publication approval; public0.27.2/site remain unchanged. Website
+content rule remains binding; this batch authorizes no editorial or layout changes to the site.
+
 # Current — docs and aligned website complete/verified, 2026-12-04
 
 Active product/user/maintainer docs reviewed and reorganized; planning stays in TODO/roadmap,
@@ -610,9 +627,10 @@ is already recorded independently of the app. Prior six owner answers stand.
       0.27.0 files preserved. Next package adopts the template, without an extra release now.
       [Review/evidence](docs/checkpoints/2026-12-04-package-readme.md).
 
-Suggested after this immediate batch: profile fixes → zoom indicator/reset → INST-01+HWPOL-01 →
-CLI/docs or separately selected SEC-02/STORE-01 analyses → chosen optional features. Later exact
-order is a proposal, not a previously owner-approved total queue. [Queue record](docs/checkpoints/2026-12-03-post-release-review-queue.md).
+Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 together for one
+combined0.28.0 test package, including CLI/pipeline documentation. Implementation/qualification
+in progress; no public publication yet. Ollama and every other retained item below remain later.
+[Batch checkpoint](docs/checkpoints/2026-12-04-four-features.md).
 
 - [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.

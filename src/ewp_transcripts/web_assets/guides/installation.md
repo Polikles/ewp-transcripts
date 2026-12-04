@@ -31,7 +31,7 @@ are required for local processing; see [hardware and driver compatibility](https
 
 ## Choose installation mode
 
-1. For the Windows graphical installer, run `EwP-Setup-0.27.0.exe` and follow the wizard below.
+1. For the Windows graphical installer, run `EwP-Setup-0.28.0.exe` and follow the wizard below.
 2. For terminal installation, download the Windows ZIP or Ubuntu tar.gz/ZIP and run the short commands below. No manual repository checkout or preinstalled Python/uv is required.
 3. Keep an existing source checkout if that is how you develop/run the app; use the source-update section instead of treating it as a managed installation.
 
@@ -57,9 +57,18 @@ or drivers fail diagnostics. Terminal installation acknowledges this with `-Acce
 See [implementation and limits](https://github.com/Polikles/ewp-transcripts/blob/main/docs/AMD_EXPERIMENTAL.md)
 and [Windows setup/repair](windows-native.md). This adapter does not enable AMD on Ubuntu/WSL.
 
+### Existing installation: quick entry (0.28.0 or newer)
+
+At startup the wizard shows the detected path/version and two actions. An older installation
+offers **Quick update**; the same version offers **Repair / reinstall**; a newer installation
+links **Download a newer installer**. **Other actions** opens the full operation selector.
+The shortcut enters the normal location/computer checks and later confirmation; it does not
+start changes immediately or download unchanged models. Use Other actions to choose a different
+installation. Uninstall/maintenance entry points keep their restricted operation choices.
+
 ## Windows wizard
 
-Run `EwP-Setup-0.27.0.exe` from a normal user account. It embeds the application bundle,
+Run `EwP-Setup-0.28.0.exe` from a normal user account. It embeds the application bundle,
 its own graphical runtime and the centered framed EwP icon, not multi-GB model data.
 
 1. **Action and language.** Select English/Polski and one radio action: Install, Update, Repair,

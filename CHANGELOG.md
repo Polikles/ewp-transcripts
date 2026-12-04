@@ -4,6 +4,22 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.28.0 — 2026-12-04
+
+- Add a persistent bottom interface-scale indicator with one-click100% reset and scale controls.
+  Windows reflects actual WebView2 zoom; browser mode controls application scale independently
+  of browser-menu zoom. Native and browser200% regression checks cover reset and localization.
+- Offer version-aware Quick update, Repair/reinstall or Download newer installer when an existing
+  installation is detected. Other actions retains the full wizard; preflight/consent guards remain.
+- Apply shared local-hardware tiers: incompatible runtime or known VRAM below6GB unavailable;
+  compatible lower-memory/older NVIDIA and AMD experimental; modern compatible NVIDIA with12GB+
+  recommended. Report CPU-core/RAM recommendations separately; never combine GPU memory.
+- Discover directory media by content, including unfamiliar or missing extensions. Report ordinary
+  non-media siblings as structured skips and reuse successful probes within an inspection,
+  invalidating them when source metadata changes. Existing recursion/symlink/grouping rules remain.
+- Add managed Windows/Ubuntu CLI launchers preserving arguments, relative paths, stdio and exit
+  codes, using the active installed version and isolated Python imports. Update CLI/pipeline help.
+
 ## Website copy — 2026-12-04
 
 - Revise the EN/PL website backup guidance using maintainer-approved wording and remove its

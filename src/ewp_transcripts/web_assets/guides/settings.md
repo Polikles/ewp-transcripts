@@ -1,5 +1,13 @@
 # Settings & About
 
+
+## Interface scale
+
+The bottom-right controls show the current interface scale. Click the percentage to reset to100%;
+use −/+ or Ctrl+−/Ctrl++ to adjust it, and Ctrl+0 to reset. The Windows window reports actual
+WebView2 zoom, including Ctrl+mouse-wheel changes. In browser mode these controls scale the EwP
+page; zoom selected in the browser's own menu is independent.
+
 Use the numbered steps below with the matching GUI stage.
 
 1. Preferences and profile: Keep ETA off or enable it after calibration. Save, load or transfer one user-profile JSON with preferences, workspaces and dictionaries.

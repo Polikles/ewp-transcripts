@@ -1,8 +1,46 @@
 # Command-line reference
 
-1. Run from the transcriber checkout; quote paths containing spaces.
+1. Use the installed launcher below or run source commands from the checkout; quote paths containing spaces.
 2. Use `uv run --locked transcriber --help`, then the selected command's `--help` before using options.
 3. Keep canonical source JSON unchanged. A CLI preview and a GUI button with an approved user-facing name can have different publication semantics; follow the command's help.
+
+## Installed command line (0.28.0 or newer)
+
+Close the GUI before using the managed CLI. The launcher selects the active installed version;
+you do not need a repository checkout or a version-specific Python path. Arguments and relative
+paths are passed unchanged, with the caller's working directory, stdout/stderr and exit code.
+Python ignores import paths supplied by the current directory or PYTHONPATH. A running GUI or
+maintenance operation holds the installation lock; finish it before starting a CLI operation.
+
+Windows, from an ordinary PowerShell terminal:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\EwP Transcripts\transcriber.ps1" --version
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\EwP Transcripts\transcriber.ps1" inspect "recordings" --json-output
+$LASTEXITCODE
+```
+
+Ubuntu/WSL:
+
+```bash
+"$HOME/.local/share/EwPTranscripts/transcriber" --version
+"$HOME/.local/share/EwPTranscripts/transcriber" inspect "recordings" --json-output > inspection.json
+```
+
+Use your actual installation location. The Ubuntu launcher is offline and reuses managed Python.
+For automation, capture UTF-8 stdout and check the exit code before reading JSON; do not treat a
+failed inspection as an empty successful batch. The examples below use a source checkout; replace
+`uv run --locked transcriber` with the installed launcher when working from an installed app.
+
+## Directory discovery
+
+Directory inputs are probed by content, including recordings with no extension or an unfamiliar
+extension. Notes, images and other inputs without audio are structured `non-media` skips, not
+transcription jobs. Symlinks remain skipped; recursion is opt-in. Probe startup/timeouts or invalid
+metadata remain errors, while damaged inputs with configured media suffixes retain actionable
+inspection errors. Successful probes are reused during that inspection and repeated if the
+source's filesystem identity/size/timestamps change. Nothing is transcribed during `inspect`.
+Probing every regular candidate costs extra metadata I/O in folders containing many non-media files.
 
 ## Common commands
 

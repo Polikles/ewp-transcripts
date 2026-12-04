@@ -42,8 +42,22 @@ The CUDA version displayed by `nvidia-smi` describes driver compatibility, not a
 The installer reads GPU identity, driver, compute capability and dedicated VRAM without loading
 models. Unsupported or unverified devices receive diagnostics and cloud guidance. A compatible
 device below 12 GB VRAM receives a warning; a deliberate local choice may remain available.
-The recommendation above does not change those checks or guarantee inference on a given device.
+The classification below separates compatibility, minimum memory and recommendations.
 Automatic post-install diagnostics test the prepared runtime separately.
+
+From0.28.0 the installer/model-preparation gate uses these shared tiers:
+
+| Result | Local-model preparation |
+| --- | --- |
+| Unsupported runtime/driver or known dedicated VRAM below6GB | Unavailable; cloud ASR remains available. |
+| Compatible lower-memory or older NVIDIA | Experimental; below12GB cloud ASR is recommended. |
+| AMD, including8GB+ | Experimental and physically untested. Unknown dedicated memory is unverified. |
+| Compatible NVIDIA Ampere or newer (GeForce RTX30xx+) with12GB+ | Recommended capacity; actual diagnostics still apply, no blanket performance guarantee. |
+
+Unknown memory never becomes a recommendation. AMD dedicated memory is read through DXGI when
+it can be matched unambiguously, rather than the legacy32-bit AdapterRAM value; multiple cards'
+VRAM is not summed. CPU physical-core/RAM inventory is compared with8+ cores/32GB as advice,
+not a cloud-installation blocker. The cloud path does not require the fully local recommendation.
 
 VRAM from separate GPUs is not added. The check respects an explicit `CUDA_VISIBLE_DEVICES`
 selection (index/UUID), an unambiguous single GPU or explicit `PCI_BUS_ID` ordering; otherwise

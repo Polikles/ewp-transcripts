@@ -56,6 +56,7 @@ def test_inspect_input_composes_discovery_grouping_and_inspection(
     original_inspect = application.inspect_episode
 
     def inspect_with_adapters(episode, **kwargs):
+        kwargs.pop("probe", None)
         return original_inspect(
             episode,
             probe=probe,
@@ -71,7 +72,7 @@ def test_inspect_input_composes_discovery_grouping_and_inspection(
 
     result = inspect_input(tmp_path, config=config)
 
-    assert [path.reason.value for path in result.discovery.skipped] == ["unsupported-extension"]
+    assert [path.reason.value for path in result.discovery.skipped] == ["non-media"]
     assert [episode.job_id for episode in result.episodes] == ["show"]
     assert [source.speaker_label for source in result.episodes[0].sources] == ["Ada", "Jan"]
     assert all(

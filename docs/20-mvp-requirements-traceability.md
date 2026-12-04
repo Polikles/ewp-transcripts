@@ -22,7 +22,7 @@ Status meanings:
 | --- | --- | --- |
 | FR-A01, FR-A02, FR-A03 | verified | `discovery.py`; discovery and recursive CLI tests. |
 | FR-A04 | verified | `media/probe.py`; media-probe tests and ADR-0015 format matrix. |
-| FR-A05 | deferred | Direct files are content-probed regardless of suffix. Content-aware inclusion of arbitrary-extension directory entries is deferred by ADR-0017; configured standard audio formats remain supported and externally validated. |
+| FR-A05 | verified in0.28.0 | Core/CLI directory discovery uses content probing, non-media skips and successful probe reuse. Recursion/symlinks/order remain guarded. Unit and real-media CLI integration tests; ADR-0017 resolution. |
 | FR-A07 | verified | Windows/WSL/POSIX normalization tests in `test_discovery.py`. |
 | FR-A08, FR-A08.1, FR-A08.2, FR-A08.3 | verified | Symlink rejection/skip tests across discovery, grouping, and CLI behavior. |
 | FR-B00, FR-B01, FR-B02, FR-B03 | verified | `group_discovered_files`; grouping tests cover suffix and speaker-count semantics. |
@@ -150,6 +150,7 @@ not a blanket claim of physical GPU or every platform/input quality.
 | FR-M02, FR-M03 | implemented | Early no-mutation local guard, cloud-safe warning status/app-only maintenance, independent low-VRAM choice. Standard-library metadata checks; no physical inference claim. Focused Python/native tests and current checkpoint. |
 | FR-M04 | implemented | Existing AMD profile/acknowledgement and isolated-runtime/CPU-stage tests retained; actual DLL import is distinct from unavailable physical AMD inference. |
 
-FR-A05 remains the narrow core directory-discovery deferral in ADR-0017; current GUI media probing
-does not satisfy that generic CLI obligation. Dataset-dependent English/three-speaker/timing/DER
+FR-A05's original MVP deferral is resolved in0.28.0 by content-aware core/CLI discovery,
+structured non-media skips and request-local probe reuse (ADR-0017 resolution and real-media
+integration checks). Dataset-dependent English/three-speaker/timing/DER
 quality stays deferred under ADR-0014 as optional research, not an unrecorded release blocker.

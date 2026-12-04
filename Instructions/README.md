@@ -61,6 +61,13 @@ uv run --locked transcriber doctor --json-output
 `HF_TOKEN` is present without printing the secret. On a fresh installation, missing model
 messages point to `WSL config/MODEL_SETUP.md`. Resolve checks required by the selected local workflow before transcribing. Cloud ASR uses separate provider checks and does not load local ML snapshots; local-model absence on a deliberately cloud-only setup is distinct from a native media-runtime failure.
 
+### Installed CLI (0.28.0+)
+
+Managed Windows installs provide `transcriber.ps1`/`transcriber.cmd`; Ubuntu provides executable
+`transcriber` in the installation root. Close the GUI first. Use the launcher instead of
+`uv run --locked transcriber` in the commands below; relative input/output paths use the caller's
+working directory and JSON stdout/exit status are preserved. See the [installed CLI reference](../docs/gui/cli.md).
+
 ## 4. Inspect inputs: `inspect`
 
 Always inspect unfamiliar material before transcription:
@@ -73,7 +80,8 @@ uv run --locked transcriber inspect "/path/to/season" --json-output
 
 Inspection is model-free. It reports discovery/grouping, duration, streams, channel mode,
 speaker-source hints, hashes, and warnings. Directory discovery is non-recursive unless
-`--recursive` is supplied.
+`--recursive` is supplied. It probes content even for unfamiliar/missing extensions; non-media
+siblings are structured skips and successful probe metadata is reused in the same inspection.
 
 Preferred multi-speaker input order:
 

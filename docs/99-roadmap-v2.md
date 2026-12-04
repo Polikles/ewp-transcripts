@@ -26,7 +26,7 @@ all17 live resource checks PASS; application0.27.2 publication stays complete. A
 maintainer knowledge/approval, except automatic version-number and new-release-link updates.
 [Copy checkpoint](checkpoints/2026-12-04-web-owner-copy-correction.md).
 
-## Proposed next product order
+## Current authorized batch and later order
 
 Documentation review is complete. Profile corrections passed the owner Windows trial in0.27.1. A separate pre-queue-plan
 persistence exception is corrected in public0.27.2; automated/native/provenance qualification passed.
@@ -34,7 +34,9 @@ Owner0.27.2 plan trial steps1–3 passed, including repeated close/reopen/additi
 planned episodes. Release0.27.2 is public and independently verified; latest metadata/README are updated.
 Pages47358351034 and all17 live resource/version/tag/download/hash checks passed; the release and
 website update are complete. No publication action remains.
-Later feature order remains a proposal:
+Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 as one combined0.28.0
+Windows test candidate, with CLI/pipeline docs. Ollama and all other retained topics remain later.
+The later feature/research order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,
    save-on-close and edited-record repeat-import conflicts/duplicate names. Preserve edited work;

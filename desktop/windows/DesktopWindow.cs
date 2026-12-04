@@ -136,6 +136,7 @@ sealed partial class DesktopWindow : Window
     void ConfigureWebView(CoreWebView2Environment environment)
     {
         var core = view.CoreWebView2;
+        view.ZoomFactorChanged += (_, _) => core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "zoom-state", factor = view.ZoomFactor }));
         core.Settings.AreHostObjectsAllowed = false; core.Settings.IsWebMessageEnabled = true;
         core.Settings.AreDevToolsEnabled = false; core.Settings.AreBrowserAcceleratorKeysEnabled = false;
         core.Settings.IsPasswordAutosaveEnabled = false; core.Settings.IsGeneralAutofillEnabled = false;
@@ -157,6 +158,14 @@ sealed partial class DesktopWindow : Window
             {
                 using var data = JsonDocument.Parse(e.WebMessageAsJson);
                 var value = data.RootElement;
+                if (value.GetProperty("type").GetString() is "zoom" or "zoom-query")
+                {
+                    if (value.GetProperty("type").GetString() == "zoom" && value.TryGetProperty("factor", out var requested)
+                        && requested.ValueKind == JsonValueKind.Number && requested.TryGetDouble(out double factor) && double.IsFinite(factor) && factor >= .25 && factor <= 5 && !closing)
+                        view.ZoomFactor = factor;
+                    core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "zoom-state", factor = view.ZoomFactor }));
+                    return;
+                }
                 if (value.GetProperty("type").GetString() is "network-filter-status" or "network-filter-change" or "network-filter-verify")
                 {
                     string requestId = value.GetProperty("id").GetString() ?? "";

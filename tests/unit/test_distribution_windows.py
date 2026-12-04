@@ -45,6 +45,69 @@ def native_target():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_real_managed_cli_preserves_unicode_argv_cwd_json_and_exit(tmp_path):
+    root = tmp_path / "Żółć managed CLI"
+    app = root / "versions/test/app"
+    app.mkdir(parents=True)
+    subprocess.run(
+        [sys.executable, "-m", "venv", "--without-pip", str(app / ".venv")],
+        check=True,
+        capture_output=True,
+    )
+    package = app / ".venv/Lib/site-packages/ewp_transcripts"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("")
+    (package / "__main__.py").write_text(
+        "import sys,os,json\n"
+        'print(json.dumps({"argv":sys.argv[1:],"cwd":os.getcwd()},ensure_ascii=False))\n'
+        "raise SystemExit(7)\n"
+    )
+    shutil.copyfile(ROOT / "installer/manager.py", root / "manager.py")
+    manager.atomic_json(
+        root / "installation.json",
+        {"kind": manager.MAGIC, "root": str(root), "active": "versions/test", "version": "1.0.0"},
+    )
+    manager.write_launchers(root)
+    caller = tmp_path / "caller directory"
+    caller.mkdir()
+    # CWD imports must not shadow the managed package under isolated Python.
+    (caller / "ewp_transcripts.py").write_text("raise RuntimeError('untrusted cwd import')")
+    args = ["inspect", "zażółć with spaces.data", "--json-output", "--root", "child-flag"]
+    result = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(root / "transcriber.ps1"),
+            *args,
+        ],
+        cwd=caller,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=30,
+    )
+    assert result.returncode == 7, result.stderr
+    assert json.loads(result.stdout) == {"argv": args, "cwd": str(caller)}
+    script = ROOT / "tests/manual/four-features-v1/Test-EwPBatchFeatures.ps1"
+    quoted_script = str(script).replace("'", "''")
+    parsed = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-Command",
+            "$tokens=$null;$errors=$null;"
+            f"[System.Management.Automation.Language.Parser]::ParseFile('{quoted_script}',[ref]$tokens,[ref]$errors)|Out-Null;"
+            "if($errors.Count){exit 1}",
+        ],
+        capture_output=True,
+        timeout=15,
+    )
+    assert parsed.returncode == 0
+
+
 @pytest.mark.parametrize(
     ("preserve_work", "broken_python", "live_wizard"),
     [(False, False, False), (True, False, False), (False, True, False), (True, False, True)],

@@ -1,5 +1,13 @@
 # Ustawienia i informacje
 
+
+## Powiększenie interfejsu
+
+Przyciski w prawym dolnym rogu pokazują bieżące powiększenie. Kliknij procent, aby wrócić do100%;
+zmieniaj skalę przez −/+ lub Ctrl+−/Ctrl++, a resetuj przez Ctrl+0. Okno Windows pokazuje rzeczywiste
+powiększenie, także po Ctrl+kółko myszy. W wersji przeglądarkowej przyciski skalują stronę EwP;
+powiększenie wybrane w menu samej przeglądarki działa niezależnie.
+
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Preferencje i profil: Pozostaw ETA wyłączone lub włącz je po kalibracji. Zapisz, wczytaj lub przenieś jeden plik JSON profilu z preferencjami, obszarami pracy i słownikami.

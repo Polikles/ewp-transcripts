@@ -110,6 +110,8 @@ sealed partial class Wizard : Window
         Closed += (_, _) => { executableGuard.Dispose(); hfSecret = orSecret = ""; locationChange?.Cancel(); try { Directory.Delete(temporary, true); } catch { } };
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { e.Handled = true; Cancel(); } };
         SelectOperation(operation);
+        quickWelcome = !maintenance && !localMaintenance && !args.Contains("--operation") && QuickOperation != null;
+        Render();
     }
 
     internal static TextBlock Heading(string text) => new() { Text = text, FontSize = 23, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 16), TextWrapping = TextWrapping.Wrap };
@@ -202,6 +204,7 @@ sealed partial class Wizard : Window
 
     void RenderWelcome()
     {
+        if (quickWelcome && QuickOperation != null) { RenderQuickWelcome(); return; }
         body.Children.Add(Heading(T("What would you like to do?", "Co chcesz zrobić?")));
         body.Children.Add(Copy(T("Choose installer language and select one action.", "Wybierz język instalatora i jedno działanie."), muted: true));
         var choices = new StackPanel(); actionChoices.Clear();
@@ -362,6 +365,7 @@ sealed partial class Wizard : Window
         back.IsEnabled = !busy; language.IsEnabled = !busy;
         cancel.IsEnabled = !busy || (!(operation is "uninstall" or "rollback" && IsProgressPage) && !File.Exists(CancelFile));
         next.Visibility = finished && (!successful || operation is "uninstall" or "rollback") ? Visibility.Collapsed : Visibility.Visible;
+        if (page == 0 && quickWelcome && QuickOperation != null) next.Visibility = Visibility.Collapsed;
         next.Content = finished ? T("Launch program", "Uruchom program") : page == ProgressPage - 1 ? (IsInstall ? T("Next — ", "Dalej — ") + OperationName(operation) : OperationName(operation)) : T("Next", "Dalej");
         // Keep blocked navigation clickable so it can explain and highlight requirements.
         next.IsEnabled = !busy && (!finished || successful);
@@ -591,7 +595,7 @@ sealed partial class Wizard : Window
             var grid = new Grid { Margin = new Thickness(0, 5, 0, 5) }; grid.ColumnDefinitions.Add(new ColumnDefinition()); grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(100) });
             var description = new StackPanel { Margin = new Thickness(0, 0, 14, 0) };
             description.Children.Add(new TextBlock { Text = HostText(row), TextWrapping = TextWrapping.Wrap });
-            if (code == "gpu" && row.TryGetProperty("context", out var gpuContext) && gpuContext.TryGetProperty("compatibility", out var gpuCompatibility) && gpuCompatibility.GetString() != "amd_experimental")
+            if (code == "gpu" && row.TryGetProperty("context", out var gpuContext) && gpuContext.TryGetProperty("compatibility", out _))
             {
                 var note = Copy(NvidiaCompatibilityText(gpuContext), muted: true);
                 note.Margin = new Thickness(0, 4, 0, 0);
@@ -626,6 +630,7 @@ sealed partial class Wizard : Window
         return code switch
         {
             "architecture" => T("64-bit processor: ", "Procesor 64-bit: ") + Field("cpu_model"),
+            "resources" => ResourceRecommendation(context),
             "platform" => T("System: ", "System: ") + Field("name"),
             "disk" => T("Disk space: ", "Miejsce na dysku: ") + "(" + GB(context.GetProperty("free_bytes").GetInt64()) + T(" GB free; ", " GB wolne; ") + GB(operation == "install" ? 25_000_000_000L : context.GetProperty("installation_bytes").GetInt64()) + T(" GB required", " GB wymagane") + (context.TryGetProperty("additional_bytes", out var additional) && operation != "install" ? T(" for program and basic models; additional free space: ", " na program i podstawowe modele; dodatkowe wolne miejsce: ") + GB(additional.GetInt64()) + " GB" : "") + ")",
             "gpu" => T("GPU driver: ", "Sterownik GPU: ") + (context.TryGetProperty("devices", out var devices) && devices.GetArrayLength() > 0 ? string.Join("; ", devices.EnumerateArray().Select(d => d.GetProperty("name").GetString() + " · " + d.GetProperty("driver").GetString())) : T("not detected", "nie wykryto")) + (context.TryGetProperty("amd_devices", out var amd) && amd.GetArrayLength() > 0 ? " · AMD (experimental)" : ""),

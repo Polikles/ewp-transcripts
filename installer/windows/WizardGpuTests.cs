@@ -14,7 +14,7 @@ sealed partial class Wizard
         {
             FindInstallation = (_, _) => null; ModelMissingBytes = _ => 0;
             foreach (int locale in new[] { 0, 1 })
-            foreach (string state in new[] { "unsupported_architecture", "low_vram", "supported", "unknown", "driver_too_old", "selection_unknown", "memory_unknown" })
+            foreach (string state in new[] { "unsupported_architecture", "insufficient_vram", "low_vram", "supported", "unknown", "driver_too_old", "selection_unknown", "memory_unknown" })
             {
                 language.SelectedIndex = locale; SelectOperation("install");
                 root.Text = System.IO.Path.Combine(temporary, "nvidia-preflight-" + state);

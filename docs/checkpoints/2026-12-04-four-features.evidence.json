@@ -1,0 +1,58 @@
+{
+  "version": "0.28.0",
+  "status": "local gates passed; native CI and owner combined trial pending",
+  "authorized": [
+    "GUI-ZOOM-01",
+    "INST-01",
+    "HWPOL-01",
+    "FR-A05/ADR-0017 with installed CLI/docs"
+  ],
+  "pins": {
+    "uv.lock": {
+      "sha256": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
+      "unchanged_from_base": true
+    },
+    "installer/toolchain.json": {
+      "sha256": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
+      "unchanged_from_base": true
+    },
+    "installer/models.json": {
+      "sha256": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
+      "unchanged_from_base": true
+    },
+    "src/ewp_transcripts/resources/amd-windows-runtime.json": {
+      "sha256": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea",
+      "unchanged_from_base": true
+    }
+  },
+  "component_baseline": "2026-12-04-profile-components.evidence.json; same-day full154-PyPI exact-version review reused, not a second OSV scan",
+  "component_decision": "Keep coordinated pins; new WebView2 zoom/DXGI and ffprobe interfaces checked against official documentation. Existing vendor/ML/native residual assessment unchanged. No new advisory applicability claims.",
+  "local": {
+    "gate_passed": 1464,
+    "skipped": 21,
+    "warnings": 2,
+    "integration_passed": 20,
+    "integration_deselected": 4,
+    "guides_equal": 30
+  },
+  "browser": {
+    "result": "PASS",
+    "default": 100,
+    "actual_app_css_scale_tested": 200,
+    "one_click_reset": 100,
+    "keyboard_reset": "PASS",
+    "localized_labels": "PASS",
+    "page_errors": [],
+    "external_requests": [],
+    "scope": "Chromium disposable full backend; browser application scale, not browser menu/OS DPI."
+  },
+  "limitations": [
+    "Physical GPU inference/AMD memory unavailable on VM; synthetic policy cases are not hardware qualification.",
+    "Owner Windows combined test pending.",
+    "Additional optional plan browser helper stopped on expected local-model gate; no models downloaded or gate bypassed. Accepted saved-plan regression unchanged.",
+    "No ASR/provider call, whole-offline/network isolation or new full profile migration claim."
+  ],
+  "public_release_approved": false,
+  "public_site_changed": false,
+  "later_backlog": "Ollama and all other retained roadmap topics remain later."
+}

@@ -8,24 +8,22 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — owner website copy deployed/verified; next proposed GUI-ZOOM-01, 2026-12-04
+# Current — four-feature0.28.0 candidate, local qualification complete, 2026-12-04
 
-Owner-supplied PL backup heading/text and corresponding EN are live; unsigned-installer sentence
-and internal format-number explanation removed as explicitly requested. Owner confirms success.
-Pages47361144771/source4c84400a9a2e6eb41fd4609a3ed646a2dc837d78 SUCCESS; all17 live resources
-match approved preview bytes/hashes.0.27.2 version/tag/download/checksum unchanged.
-WEB-COPY-01 COMPLETE. No pending website/Release action or approval. Permanent rule remains:
-no website content changes without owner's prior knowledge and explicit approval; automatic
-exception ONLY displayed version number and links to new releases. No editorial edits inferred
-from a feature/release task. Rule kept in AGENTS top/permanent scope, WORK_POLICY and Pages/release policy.
-Active copy checkpoint docs/checkpoints/2026-12-04-web-owner-copy-correction.md and separate
-live evidence2026-12-04-web-owner-copy-live.evidence.json. Earlier evidence/deliveries immutable.
-Public0.27.2 source9bd5e09, candidate/provenance, release indices/latest/reports/policy unchanged.
-Profile0.27.1 steps1–6, plan0.27.2 steps1–3 accepted; no new native/ML/offline/visual claim.
-NEXT PROPOSED PRODUCT ORDER: GUI-ZOOM-01 percentage at bottom/reset100%, Windows + browser
-where available; then INST-01 quick entry + HWPOL-01 diagnostic consistency; then CLI/docs
-or separately chosen SEC-02/STORE-01 research. Larger scope remains a proposal, not blanket
-execution of the whole backlog. User asks what comes next; no new feature implemented here.
+Owner authorizes ONE package for later combined Windows testing: zoom/reset, quick installer
+entry, shared hardware diagnostics and content-aware/installed CLI plus pipeline docs. Ollama
+and all other retained roadmap topics stay later. Code/docs/test helper implemented. Local gate
+1464PASS/21SKIP/2knownwarnings; integration20PASS/4deselected;30guide mirrors exact. Full-backend
+Chromium application-scale200%/reset/keyboard/ENPL PASS, no page errors or external requests.
+Actual native ZoomFactor/quick-entry/CLI argv checks await Windows CI, then final-byte attestations
+and durable candidate delivery. No new physical GPU/ML, whole-offline or migration qualification.
+Dedicated scratch /tmp/ewp-four-features.8MSGnv; disposable server STOPPED. No credentials/audio.
+Unchanged coordinated pins reconciled with today's154-package review; relevant official zoom/
+DXGI/ffprobe docs reviewed. All four items remain owner-test pending, not marked accepted.
+Checkpoint docs/checkpoints/2026-12-04-four-features.md and paired evidence. Next commit/push
+normal source CI, inspect native results, independently verify nine subjects and deliver one ZIP.
+No0.28.0 public Release/tag/publication approval; public0.27.2/site remain unchanged. Website
+content rule remains binding; this batch authorizes no editorial or layout changes to the site.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

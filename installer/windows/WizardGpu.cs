@@ -4,6 +4,15 @@ namespace EwP.Setup;
 
 sealed partial class Wizard
 {
+    string ResourceRecommendation(JsonElement context)
+    {
+        string missing = T("not verified", "niezweryfikowane");
+        string cores = context.TryGetProperty("physical_cores", out var cpu) && cpu.ValueKind == JsonValueKind.Number && cpu.TryGetInt32(out int count) ? count.ToString() : missing;
+        string ram = context.TryGetProperty("ram_bytes", out var memory) && memory.ValueKind == JsonValueKind.Number && memory.TryGetInt64(out long bytes) ? GB(bytes) + " GB" : missing;
+        return T("Fully local recommendation: 8+ CPU cores and 32 GB RAM. Detected: ", "Zalecane do pracy w pełni lokalnej: 8+ rdzeni CPU i 32 GB RAM. Wykryto: ")
+            + cores + T(" cores, ", " rdzeni, ") + ram + ".";
+    }
+
     string LocalGpuProblem
     {
         get
@@ -19,9 +28,11 @@ sealed partial class Wizard
     string NvidiaCompatibilityText(JsonElement context)
     {
         string code = context.GetProperty("compatibility").GetString() ?? "unknown";
-        string cloud = T("Cloud ASR is recommended.", "Zalecamy ASR w chmurze.");
+        string cloud = T("Cloud ASR is recommended.", "Zalecam ASR w chmurze.");
         string text = code switch
         {
+            "insufficient_vram" => T("Less than 6 GB VRAM: local ASR is unavailable for this configuration.", "Mniej niż 6 GB VRAM: lokalne ASR nie jest dostępne dla tej konfiguracji."),
+            "amd_experimental" => T("AMD local ASR is experimental and has not been tested on a physical AMD GPU. A dedicated GPU with 8 GB VRAM or more is recommended; unknown VRAM is not confirmed readiness.", "Lokalne ASR na AMD jest eksperymentalne i nie było testowane na fizycznej karcie AMD. Zalecana jest dedykowana karta z co najmniej 8 GB VRAM; nieznana ilość pamięci nie potwierdza gotowości."),
             "unsupported_architecture" => T("This GPU architecture is unsupported by the locked libraries. Local transcription will not work. CUDA Compute Capability 7.0 or newer supported architecture is required (Volta; GeForce Turing or later).", "Architektura tej karty nie jest obsługiwana przez przypięte biblioteki. Lokalna transkrypcja nie zadziała. Wymagana jest obsługiwana architektura z CUDA Compute Capability co najmniej 7.0 (Volta; GeForce Turing lub nowsze)."),
             "driver_too_old" => T("The driver does not meet this application's CUDA 12.8 Update 1 compatibility baseline. Update it before using local ASR. Required version: ", "Sterownik nie spełnia przyjętych wymagań zgodności programu z CUDA 12.8 Update 1. Zaktualizuj go przed użyciem lokalnego ASR. Wymagana wersja: ") + context.GetProperty("minimum_driver").GetString() + ".",
             "low_vram" => T("The GPU architecture is compatible, but it has less than the recommended 12 GB VRAM. Local transcription will probably not work with this amount of memory. This configuration has not been tested; operation is not guaranteed. It may work in some cases.", "Architektura GPU jest zgodna, ale karta ma mniej niż zalecane 12 GB VRAM. Lokalna transkrypcja prawdopodobnie nie zadziała przy tej ilości pamięci. Taka konfiguracja nie była testowana; nie gwarantujemy działania. W niektórych przypadkach może działać."),
@@ -39,6 +50,13 @@ sealed partial class Wizard
             if (device.TryGetProperty("vram_bytes", out var memory) && memory.ValueKind == JsonValueKind.Number && memory.TryGetInt64(out long bytes))
                 facts += (facts.Length > 0 ? " · " : "") + (bytes / (double)(1024L * 1024 * 1024)).ToString("0.#", Pl ? System.Globalization.CultureInfo.GetCultureInfo("pl-PL") : System.Globalization.CultureInfo.InvariantCulture) + " GiB VRAM";
             if (facts.Length > 0) text = facts + ". " + text;
+        }
+        if (context.TryGetProperty("local_tier", out var tier) && tier.GetString() == "experimental")
+        {
+            text = T("Experimental configuration: operation has not been tested or guaranteed. ", "Konfiguracja eksperymentalna: działanie nie było testowane ani gwarantowane. ") + text;
+            if (context.TryGetProperty("policy_reason", out var reason) && reason.GetString() == "older_architecture")
+                text += " " + T("For fully local work I recommend NVIDIA RTX 30xx or newer with at least 12 GB VRAM.", "Do pracy w pełni lokalnej zalecam NVIDIA RTX 30xx lub nowszą z co najmniej 12 GB VRAM.");
+            return text + " " + cloud;
         }
         return code == "supported" ? text : text + " " + cloud;
     }

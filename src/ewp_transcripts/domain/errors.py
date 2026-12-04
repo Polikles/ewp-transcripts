@@ -43,6 +43,14 @@ class MediaProbeError(ApplicationError):
     code = "MEDIA_PROBE_FAILED"
 
 
+class MediaProbeExecutionError(MediaProbeError):
+    """The probe could not run; this is not evidence that an input is non-media."""
+
+
+class MediaProbeRejectedError(MediaProbeError):
+    """The probe ran and rejected the supplied input."""
+
+
 class AudioPreparationError(ApplicationError):
     """Raised when FFmpeg cannot create a safe working-audio file."""
 

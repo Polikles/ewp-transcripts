@@ -816,7 +816,74 @@ def validate_elevated_model_targets(paths: list[str], home: Path | None = None) 
                     raise InstallError("Elevated model download would leave the user profile")
 
 
-def amd_display_adapters() -> list[dict[str, str]]:
+def amd_dedicated_memory() -> list[dict[str, Any]]:
+    """Read DXGI dedicated memory, never the truncated Win32 AdapterRAM value."""
+    if platform.system() != "Windows":
+        return []
+    try:
+        import ctypes as c
+        import uuid
+
+        class Description(c.Structure):
+            _fields_ = [
+                ("name", c.c_wchar * 128),
+                ("vendor", c.c_uint32),
+                ("device", c.c_uint32),
+                ("subsystem", c.c_uint32),
+                ("revision", c.c_uint32),
+                ("dedicated", c.c_size_t),
+                ("system", c.c_size_t),
+                ("shared", c.c_size_t),
+                ("luid_low", c.c_uint32),
+                ("luid_high", c.c_int32),
+                ("flags", c.c_uint32),
+            ]
+
+        def method(pointer: Any, index: int, result: Any, *args: Any) -> Any:
+            address = c.cast(pointer, c.POINTER(c.POINTER(c.c_void_p))).contents[index]
+            return c.WINFUNCTYPE(result, c.c_void_p, *args)(address)
+
+        dxgi = c.WinDLL("dxgi", winmode=0x800)
+        create = dxgi.CreateDXGIFactory1
+        create.argtypes = [c.c_void_p, c.POINTER(c.c_void_p)]
+        create.restype = c.c_long
+        guid = (c.c_ubyte * 16).from_buffer_copy(
+            uuid.UUID("770aae78-f26f-4dba-a829-253c83d1b387").bytes_le
+        )
+        factory = c.c_void_p()
+        if create(guid, c.byref(factory)) < 0:
+            return []
+        rows = []
+        try:
+            for index in range(16):
+                adapter = c.c_void_p()
+                if (
+                    method(factory, 12, c.c_long, c.c_uint, c.POINTER(c.c_void_p))(
+                        factory, index, c.byref(adapter)
+                    )
+                    < 0
+                ):
+                    break
+                try:
+                    info = Description()
+                    if (
+                        method(adapter, 10, c.c_long, c.POINTER(Description))(
+                            adapter, c.byref(info)
+                        )
+                        >= 0
+                        and info.vendor == 0x1002
+                    ):
+                        rows.append({"name": info.name, "vram_bytes": int(info.dedicated)})
+                finally:
+                    method(adapter, 2, c.c_ulong)(adapter)
+        finally:
+            method(factory, 2, c.c_ulong)(factory)
+        return rows
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def amd_display_adapters() -> list[dict[str, Any]]:
     """Query PCI display adapters; an AMD CPU/AMD64 architecture is not an AMD GPU."""
     if platform.system() != "Windows":
         return []
@@ -839,7 +906,7 @@ def amd_display_adapters() -> list[dict[str, str]]:
         )
         value = json.loads(result.stdout.lstrip("\ufeff")) if result.returncode == 0 else []
         rows = value if isinstance(value, list) else [value]
-        return [
+        devices = [
             {
                 "name": str(row["Name"]),
                 "driver": str(row.get("DriverVersion") or ""),
@@ -850,6 +917,16 @@ def amd_display_adapters() -> list[dict[str, str]]:
             and "VEN_1002" in str(row.get("PNPDeviceID", "")).upper()
             and isinstance(row.get("Name"), str)
         ]
+        memory = amd_dedicated_memory()
+        for device in devices:
+            matches = [
+                item for item in memory if item["name"].casefold() == device["name"].casefold()
+            ]
+            if not matches and len(devices) == len(memory) == 1:
+                matches = memory
+            if len(matches) == 1:
+                device["vram_bytes"] = matches[0]["vram_bytes"]
+        return devices
     except (OSError, ValueError, subprocess.SubprocessError):
         return []
 
@@ -986,6 +1063,86 @@ def nvidia_compatibility(devices: list[dict[str, Any]], system: str) -> dict[str
     return context
 
 
+def local_hardware_policy(context: dict[str, Any], accelerator: str) -> dict[str, Any]:
+    """Shared installer/model-wizard tiers; compatibility is separate from recommendations."""
+    result = dict(context)
+    device = result.get("selected_device", {})
+    memory = device.get("vram_bytes")
+    if not result.get("local_supported"):
+        result.update(
+            local_tier="unsupported", policy_reason=result.get("compatibility", "unknown")
+        )
+    elif isinstance(memory, int) and 0 <= memory < 6_000_000_000:
+        result.update(
+            compatibility="insufficient_vram",
+            local_supported=False,
+            local_tier="unsupported",
+            policy_reason="below_6gb",
+        )
+    else:
+        modern = (
+            accelerator == "nvidia"
+            and str(device.get("compute_capability", "")).split(".")[0].isdigit()
+            and int(str(device["compute_capability"]).split(".")[0]) >= 8
+        )
+        recommended = modern and isinstance(memory, int) and memory >= RECOMMENDED_VRAM_BYTES
+        result.update(
+            local_tier="recommended" if recommended else "experimental",
+            policy_reason="recommended"
+            if recommended
+            else "amd_experimental"
+            if accelerator == "amd"
+            else "memory_unknown"
+            if not memory
+            else "older_architecture"
+            if not modern
+            else "low_vram",
+        )
+    result.update(minimum_vram_bytes=6_000_000_000, recommended_vram_bytes=RECOMMENDED_VRAM_BYTES)
+    return result
+
+
+def system_resources() -> dict[str, int | None]:
+    """Best-effort physical-core/RAM inventory; unknown measurements remain unknown."""
+    try:
+        if platform.system() == "Windows":
+            found = subprocess.run(
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-Command",
+                    "@{physical_cores=(Get-CimInstance Win32_Processor | "
+                    "Measure-Object NumberOfCores -Sum).Sum;"
+                    "ram_bytes=([long](Get-CimInstance Win32_OperatingSystem)."
+                    "TotalVisibleMemorySize)*1024} | ConvertTo-Json -Compress",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                creationflags=0x08000000,
+            )
+            data = json.loads(found.stdout) if found.returncode == 0 else {}
+            return {
+                k: int(data[k]) if isinstance(data.get(k), (int, float)) and data[k] > 0 else None
+                for k in ("physical_cores", "ram_bytes")
+            }
+        processors = []
+        for block in Path("/proc/cpuinfo").read_text().split("\n\n"):
+            fields = dict(line.split(":", 1) for line in block.splitlines() if ":" in line)
+            processors.append({k.strip(): v.strip() for k, v in fields.items()})
+        physical = {
+            (p["physical id"], p["core id"])
+            for p in processors
+            if "physical id" in p and "core id" in p
+        }
+        return {
+            "physical_cores": len(physical) or None,
+            "ram_bytes": int(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")),
+        }
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        return {"physical_cores": None, "ram_bytes": None}
+
+
 def host_report(root: Path, local: bool) -> dict[str, Any]:
     system = platform.system()
     checks: list[dict[str, Any]] = []
@@ -1019,6 +1176,18 @@ def host_report(root: Path, local: bool) -> dict[str, Any]:
         cpu,
         cpu_model=cpu,
         architecture=platform.machine(),
+    )
+    resources = system_resources()
+    recommended = (resources["physical_cores"] or 0) >= 8 and (
+        resources["ram_bytes"] or 0
+    ) >= 32_000_000_000
+    check(
+        "resources",
+        "pass" if recommended else "warning",
+        "Fully local recommendation: 8+ physical CPU cores and 32 GB RAM",
+        **resources,
+        recommended_cpu_cores=8,
+        recommended_ram_bytes=32_000_000_000,
     )
     if system == "Windows":
         import re
@@ -1078,10 +1247,15 @@ def host_report(root: Path, local: bool) -> dict[str, Any]:
     if (load_state(root) or {}).get("local_accelerator") == "amd" and amd_devices:
         selected_accelerator = "amd"
     if selected_accelerator == "amd":
-        compatibility = {"compatibility": "amd_experimental", "local_supported": True}
+        compatibility = {
+            "compatibility": "amd_experimental",
+            "local_supported": True,
+            "selected_device": amd_devices[0] if len(amd_devices) == 1 else {},
+        }
+    compatibility = local_hardware_policy(compatibility, selected_accelerator)
     gpu_status = (
         "pass"
-        if compatibility["compatibility"] in {"supported", "amd_experimental"}
+        if compatibility["local_tier"] == "recommended"
         else "warning"
         if devices or amd_devices or not local
         else "fail"
@@ -1614,6 +1788,7 @@ def install(
     amd_accepted: bool = False,
 ) -> dict[str, Any]:
     root = safe_root(root)
+    check_cli_entry_conflicts(root)
     check_cancelled()
     meta = inspect_bundle(bundle)
     expected = "windows-x64" if os.name == "nt" else "ubuntu-x64"
@@ -1873,7 +2048,31 @@ def native_executable(root: Path, state: dict[str, Any]) -> Path | None:
     )
 
 
+CLI_ENTRY_MARKER = b"EwP managed CLI entry v1"
+
+
+def owned_cli_entry(path: Path) -> bool:
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        with path.open("rb") as stream:
+            return CLI_ENTRY_MARKER in stream.read(256)
+    except OSError:
+        return False
+
+
+def check_cli_entry_conflicts(root: Path) -> None:
+    names = ("transcriber.ps1", "transcriber.cmd") if os.name == "nt" else ("transcriber",)
+    if any(
+        (root / name).exists() or (root / name).is_symlink()
+        for name in names
+        if not owned_cli_entry(root / name)
+    ):
+        raise InstallError("Move the existing personal transcriber launcher before updating")
+
+
 def write_launchers(root: Path) -> None:
+    check_cli_entry_conflicts(root)
     if os.name == "nt":
         (root / "EwP.cmd").write_text('@echo off\n"%~dp0tools-launch.cmd"\n')
         # PowerShell reads the atomic pointer, never executes it as code.
@@ -1897,6 +2096,23 @@ $python=Join-Path $r ($s.active+'\app\.venv\Scripts\python.exe')
 exit $LASTEXITCODE
 """
         (root / "launch.ps1").write_text(script, encoding="utf-8")
+        cli_script = "# EwP managed CLI entry v1\n" + script.split("if(-not $Browser", 1)[
+            0
+        ].replace("param([switch]$Browser)\n", "")
+        cli_script += (
+            "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)\n"
+            "$OutputEncoding=[Console]::OutputEncoding\n"
+        )
+        cli_script += r"""$python=Join-Path $r ($s.active+'\app\.venv\Scripts\python.exe')
+& $python (Join-Path $r 'manager.py') cli --root $r -- @args
+exit $LASTEXITCODE
+"""
+        (root / "transcriber.ps1").write_text(cli_script, encoding="utf-8")
+        (root / "transcriber.cmd").write_text(
+            "@echo off\n@rem EwP managed CLI entry v1\n"
+            "powershell.exe -NoProfile -ExecutionPolicy Bypass "
+            '-File "%~dp0transcriber.ps1" %*\n'
+        )
         (root / "tools-launch.cmd").write_text(
             '@echo off\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0launch.ps1"\n'
         )
@@ -1919,6 +2135,40 @@ exit $LASTEXITCODE
         )
         (root / "ewp").write_text(script)
         (root / "ewp").chmod(0o700)
+        cli_script = script.rsplit(" launch --root ", 1)[0]
+        cli_script = cli_script.replace("#!/bin/sh\n", "#!/bin/sh\n# EwP managed CLI entry v1\n", 1)
+        cli_script = cli_script.replace(" run --no-project", " run --offline --no-project")
+        cli_script += " cli --root " + quoted + ' -- "$@"\n'
+        (root / "transcriber").write_text(cli_script)
+        (root / "transcriber").chmod(0o700)
+
+
+def run_installed_cli(root: Path, arguments: list[str]) -> int:
+    """Use the active managed runtime with unmodified argv, stdio and caller-relative paths."""
+    # Lifecycle recovery notices must not prefix the child's machine-readable stdout.
+    with contextlib.redirect_stdout(sys.stderr), exclusive(root):
+        state = load_state(root)
+        if state is None:
+            raise InstallError("No managed installation found")
+        release = active_path(root, state)
+        process = subprocess.Popen(
+            [str(app_python(release)), "-I", "-m", "ewp_transcripts", *(arguments or ["--help"])],
+            cwd=Path.cwd(),
+            env=app_env(root),
+        )
+        try:
+            return process.wait()
+        except KeyboardInterrupt:
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                process.wait(timeout=3)
+            if process.poll() is None:
+                process.terminate()
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    process.wait(timeout=3)
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
+            return 130
 
 
 def gui_state_directory(root: Path) -> Path:
@@ -2069,6 +2319,11 @@ def removal_preview(root: Path) -> dict[str, Any]:
         "uninstall.exe",
         "ewp",
     ]
+    allowed.extend(
+        name
+        for name in ("transcriber.ps1", "transcriber.cmd", "transcriber")
+        if owned_cli_entry(root / name)
+    )
     paths = [str(root / p) for p in allowed if (root / p).exists()]
     unknown = [
         p.name for p in root.iterdir() if p.name not in {*allowed, "versions", ".lifecycle.lock"}
@@ -2431,6 +2686,11 @@ def rollback(root: Path, target: str | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    supplied = list(sys.argv[1:] if argv is None else argv)
+    cli_arguments: list[str] = []
+    if supplied and supplied[0] == "cli" and "--" in supplied:
+        boundary = supplied.index("--")
+        cli_arguments, supplied = supplied[boundary + 1 :], supplied[:boundary]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
@@ -2443,6 +2703,7 @@ def main(argv: list[str] | None = None) -> int:
             "repair",
             "rollback",
             "launch",
+            "cli",
             "uninstall",
         ),
     )
@@ -2462,7 +2723,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", action="append")
     parser.add_argument("--redownload", action="store_true")
     parser.add_argument("--target-release")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(supplied)
     secrets: dict[str, Any] = {}
     try:
         CANCEL_FILE.set(args.cancel_file)
@@ -2480,6 +2741,8 @@ def main(argv: list[str] | None = None) -> int:
             report = host_report(root, args.local)
             emit("host", "Host checks completed", **report)
             return 0 if report["ready"] else 3
+        if args.action == "cli":
+            return run_installed_cli(root, cli_arguments)
         if args.action == "verify-models":
             verify_models(root, Path(__file__).with_name("models.json"))
         elif args.action == "models":

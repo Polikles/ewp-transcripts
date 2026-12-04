@@ -34,6 +34,7 @@ sealed partial class Wizard
         "no installation/model/provider operation; broker transport probe only",
         "AMD display-adapter warning, acknowledgement and mixed-GPU host result",
         "NVIDIA architecture/driver and low-VRAM notices with cloud-safe/local-choice gates",
+        "version-aware quick maintenance entry with unchanged preflight and full actions",
         "deterministic missing/cached model fixtures independent of workstation snapshots",
         "unprivileged same-user broker with private extraction ACL; no UAC qualification"
     ];
@@ -131,6 +132,8 @@ sealed partial class Wizard
         await TestAmdWarning(previewDirectory);
         TestPhase = "NVIDIA compatibility";
         await TestNvidiaCompatibility(previewDirectory);
+        TestPhase = "quick maintenance entry";
+        await TestQuickWelcome(previewDirectory);
         TestPhase = "information focus and final presentation";
         var infoButton = Symbols.InfoButton("Token do pobrania pyannote. Kliknij, aby uzyskać pomoc.", () => { });
         var infoWindow = new Window { Owner = this, Content = infoButton, Width = 180, Height = 120 };

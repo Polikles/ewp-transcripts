@@ -23,6 +23,11 @@ D:/podcast/season01
 
 Creates jobs from files directly inside the directory. Subdirectories are ignored unless `--recursive` is used.
 
+From0.28.0 discovery uses ffprobe content inspection, including unfamiliar/missing extensions.
+Non-audio siblings are structured `non-media` skips. Successful probes are reused within inspection
+and invalidated when the source changes. The configured suffix list preserves error handling for
+damaged known media, rather than excluding valid recordings solely by their names.
+
 If separate discovered episodes derive the same `job_id` (for example `S01E01.mp3` and
 `S01E01.wav`), inspection reports both sources but dry-run and transcription fail with
 `AMBIGUOUS_JOB_ID`. The application does not assume that formats are duplicates, silently
@@ -55,7 +60,8 @@ The current GUI increment also discovers MP4, MKV, MOV, WebM, AVI and M4V video 
 with one decodable audio stream. FFprobe detects actual video streams, excluding cover art;
 canonical provenance records media_type=video, original path/hash/container and selected audio
 stream index. FFmpeg prepares mono PCM in the existing job workdir. Video frames are ignored.
-No new ML dependency is needed. Videos with no audio fail with NO_AUDIO_STREAM; multiple audio
+No new ML dependency is needed. A directly supplied video with no audio fails with NO_AUDIO_STREAM;
+directory entries without audio are skipped. Multiple audio
 streams fail with MULTIPLE_AUDIO_STREAMS and guidance to export the intended track separately.
 Interactive audio-track selection remains deferred. Synchronization rules apply to video groups too.
 

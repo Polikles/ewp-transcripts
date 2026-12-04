@@ -1,8 +1,47 @@
 # Obsługa z terminala
 
-1. Wykonuj polecenia z repozytorium transkrybera. Ścieżki ze spacjami obejmuj cudzysłowami.
+1. Użyj opisanego niżej skryptu instalacji albo poleceń z repozytorium. Ścieżki ze spacjami obejmuj cudzysłowami.
 2. Użyj `uv run --locked transcriber --help`, a potem `--help` wybranego polecenia przed użyciem opcji.
 3. Zachowuj canonical JSON bez zmian. Podgląd CLI i przycisk GUI o zatwierdzonej nazwie mogą mieć różne znaczenie zapisu końcowego; czytaj pomoc konkretnego polecenia.
+
+## Terminal zainstalowanego programu (od0.28.0)
+
+Zamknij GUI przed użyciem zarządzanego CLI. Skrypt wybiera aktywną zainstalowaną wersję; nie
+potrzebujesz repozytorium ani ścieżki do Pythona konkretnego wydania. Argumenty i ścieżki względne
+przechodzą bez zmian; zachowane są katalog roboczy, stdout/stderr i kod zakończenia. Python nie
+wczytuje modułów z bieżącego katalogu ani ścieżek PYTHONPATH. Działające GUI lub konserwacja
+blokuje instalację; zakończ tę operację przed użyciem CLI.
+
+Windows, zwykły terminal PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\EwP Transcripts\transcriber.ps1" --version
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\EwP Transcripts\transcriber.ps1" inspect "recordings" --json-output
+$LASTEXITCODE
+```
+
+Ubuntu/WSL:
+
+```bash
+"$HOME/.local/share/EwPTranscripts/transcriber" --version
+"$HOME/.local/share/EwPTranscripts/transcriber" inspect "recordings" --json-output > inspection.json
+```
+
+Użyj własnej lokalizacji instalacji. Skrypt Ubuntu działa offline i korzysta z przygotowanego
+Pythona. W automatyzacji odczytuj stdout jako UTF-8 i sprawdzaj kod zakończenia przed JSON;
+błąd inspekcji nie oznacza poprawnie pustej kolejki. Poniższe przykłady dotyczą repozytorium:
+w instalacji zastąp `uv run --locked transcriber` ścieżką do skryptu.
+
+## Rozpoznawanie zawartości katalogu
+
+Program sprawdza zawartość plików, także nagrań bez rozszerzenia lub z nietypowym rozszerzeniem.
+Notatki, obrazy i inne pliki bez audio są pomijane z powodem `non-media`; nie tworzą zadań
+transkrypcji. Linki symboliczne nadal są pomijane, a podkatalogi wymagają jawnej opcji rekurencji.
+Brak narzędzia, przekroczenie czasu lub niepoprawne metadane pozostają błędami. Uszkodzone pliki
+ze skonfigurowanym rozszerzeniem multimedialnym nadal zgłaszają błędy inspekcji. Poprawny wynik
+sondowania jest używany ponownie w ramach inspekcji; zmiana tożsamości pliku, rozmiaru lub czasów
+zapisu wymusza powtórzenie. `inspect` nie uruchamia transkrypcji. Katalog z wieloma plikami bez
+audio może wymagać więcej odczytów metadanych.
 
 ## Zwykłe polecenia
 

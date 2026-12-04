@@ -42,6 +42,9 @@ if (window.chrome?.webview) {
   });
   window.chrome.webview.addEventListener("message", async event => {
     const message = event.data;
+    if (message?.type === "zoom-state") {
+      document.dispatchEvent(new CustomEvent("ewp-native-zoom", {detail:message})); return;
+    }
     if (["privacy-result", "network-filter-result"].includes(message?.type) && privacyRequests.has(message.id)) {
       privacyRequests.get(message.id)(message); privacyRequests.delete(message.id); return;
     }

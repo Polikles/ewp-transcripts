@@ -38,3 +38,13 @@ alone: every accepted source is still validated through ffprobe before processin
 - The MVP contract is explicit about its directory-format boundary.
 - Common podcast directories remain safe and predictable.
 - V2 has a generic design target rather than a transcript- or codec-specific exception.
+
+## Resolution in0.28.0
+
+The original MVP deferral above is resolved by content probing during directory discovery.
+Non-media siblings are structured skips; missing/failed probe execution is an error. Known
+media suffixes retain actionable corruption errors. Successful metadata is request-local and
+reused during inspection only while file identity/size/timestamps match. Recursion, symlink,
+ordering and grouping rules remain. No automatic transcription, ML loading or network access
+is added; existing file/pipe protocol restriction and probe timeout remain. More directory
+entries are parsed, increasing local metadata I/O and exposure to third-party media parsing.

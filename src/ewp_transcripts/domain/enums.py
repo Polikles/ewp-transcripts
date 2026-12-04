@@ -35,6 +35,7 @@ class DiscoverySkipReason(StrEnum):
 
     SYMLINK = "symlink"
     UNSUPPORTED_EXTENSION = "unsupported-extension"
+    NON_MEDIA = "non-media"
 
 
 class WarningSeverity(StrEnum):

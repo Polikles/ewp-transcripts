@@ -10,7 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from ewp_transcripts.domain import AudioStream, MediaProbeResult
-from ewp_transcripts.domain.errors import MediaProbeError, NoAudioStreamError
+from ewp_transcripts.domain.errors import (
+    MediaProbeError,
+    MediaProbeExecutionError,
+    MediaProbeRejectedError,
+    NoAudioStreamError,
+)
 from ewp_transcripts.platform_runtime import background_creation_flags
 
 CommandRunner = Callable[[Sequence[str]], subprocess.CompletedProcess[str]]
@@ -145,9 +150,11 @@ def probe_media(
     try:
         completed = runner(arguments)
     except FileNotFoundError as error:
-        raise MediaProbeError("ffprobe executable is missing") from error
+        raise MediaProbeExecutionError("ffprobe executable is missing") from error
     except (OSError, subprocess.SubprocessError) as error:
-        raise MediaProbeError("ffprobe execution failed") from error
+        raise MediaProbeExecutionError("ffprobe execution failed") from error
     if completed.returncode != 0:
-        raise MediaProbeError(f"ffprobe rejected the input with exit code {completed.returncode}")
+        raise MediaProbeRejectedError(
+            f"ffprobe rejected the input with exit code {completed.returncode}"
+        )
     return _parse_probe(absolute_path, completed.stdout)

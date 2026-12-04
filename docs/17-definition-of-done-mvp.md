@@ -8,6 +8,7 @@ The MVP is complete when the following conditions are met.
 
 The requirement-by-requirement evidence and the narrow FR-A05 directory-discovery
 deferral are recorded in the [MVP requirements traceability matrix](20-mvp-requirements-traceability.md).
+The original FR-A05 deferral is resolved in0.28.0; see ADR-0017's resolution and CLI integration tests.
 - [x] `doctor`, `inspect`, `dry-run`, `transcribe`, `export`, and `clean` work.
 - [x] A results JSON is always generated after successful transcription.
 - [x] TXT, SRT, VTT, and optional segments JSON are generated without running ASR again.
