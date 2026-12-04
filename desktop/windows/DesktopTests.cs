@@ -119,6 +119,8 @@ sealed partial class DesktopWindow
             Check((await Ui("status")).GetProperty("locale").GetString() == locale, "native lifecycle follows explicit " + locale + " preference");
         }
         await view.ExecuteScriptAsync("workspaceName.value='x'.repeat(101)");
+        Check(Flag(await Ui("prepare-close"), "ok"), "an unsubmitted save-as name does not redirect or invalidate active save-close");
+        await view.ExecuteScriptAsync("window.nativeValidWorkspaceName=activeWorkspaceName;activeWorkspaceName='x'.repeat(101)");
         await Until(async () => !Flag(await Ui("status"), "busy"));
         await CloseApplication();
         Check(!backend.Process.HasExited && !closed && view.IsEnabled && notice.Visibility == Visibility.Visible, "invalid work state refuses close and keeps backend/window alive");
@@ -127,7 +129,7 @@ sealed partial class DesktopWindow
         notice.Children.OfType<Button>().Single(button => Equals(button.Tag, "wait")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check(!waiting && !closed, "waiting remains cancellable after an earlier save failure");
         testBusy = false; testChoice = CloseAction.Stop; poll.Start();
-        await view.ExecuteScriptAsync("workspaceName.value=''");
+        await view.ExecuteScriptAsync("activeWorkspaceName=window.nativeValidWorkspaceName;workspaceName.value=''");
         await view.ExecuteScriptAsync("workspaceAutosave.checked=false");
         Check(Flag(await Ui("prepare-close"), "ok"), "close flush durably saves pending media without a chosen name");
         Check(await ScriptFlag("!workspaceAutosave.checked"), "close saves explicitly without re-enabling a disabled autosave preference");

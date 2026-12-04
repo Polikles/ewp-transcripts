@@ -68,3 +68,17 @@ EN then PL. Previous0.27.0 assets, report/policy and attestations are immutable.
 in Unreleased are retained in the [dated checkpoint](2026-12-04-pre-patch-changelog-notes.md).
 Candidate build/native/attestation checks and a focused Windows profile trial precede publication;
 no new public release/tag/Pages action here. No repeat ASR/filter/repair campaign is required.
+
+## Native regression harness correction
+
+Run47326817448/source3c239d4 passed installer and18 filesystem checks, but the desktop
+save phase timed out before producing its report. The previews end at the closing screen.
+The old test injected an overlong *unsubmitted form name* and expected CloseApplication to
+fail. With selection separated from active save identity, that draft correctly no longer
+invalidates close, so the test closed its own application before writing its report.
+
+The native self-test now asserts successful prepare-close with the invalid draft name, then
+injects the same invalid name into the tracked active identity to retain the real save-failure/
+keep-window-alive check. It restores the original active name before recovery/close tests.
+This changes the isolated self-test only; its existing owned-test-installation guard remains.
+The failed artifact is not a deliverable and has no attestations. A corrected native run is required.

@@ -36,5 +36,16 @@
   },
   "windows": "PENDING candidate build and focused owner test",
   "privacy": "No real media/provider keys/services; synthetic WAV only. Existing consent/key exclusions retained.",
-  "additional_regression": "Full GUI export includes current fields plus an earlier settings snapshot; do not generate a second conflicting synthetic snapshot of that identity. Added failing regression then corrected; eight complete browser cases PASS."
+  "additional_regression": "Full GUI export includes current fields plus an earlier settings snapshot; do not generate a second conflicting synthetic snapshot of that identity. Added failing regression then corrected; eight complete browser cases PASS.",
+  "native_first_run": {
+    "run_id": 47326817448,
+    "source": "3c239d4120a5117134fe3f33a6c964fda4472cc1",
+    "build": "PASS",
+    "installer": "PASS",
+    "filesystem": "PASS",
+    "desktop": "old test closes its own window after injecting an unsubmitted invalid form name; no report produced",
+    "evidence_artifact_sha256": "6cb3e1884684ad24baf40a9f25e09cf90e33127186da2ac73504a71f951d0267",
+    "resolution": "Isolated test now separates invalid draft name (close succeeds) and invalid tracked identity (save fails and close is refused); new native qualification pending",
+    "attestation": "NOT produced; failed candidate not distributed"
+  }
 }
