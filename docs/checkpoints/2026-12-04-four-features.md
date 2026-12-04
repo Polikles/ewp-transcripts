@@ -1,6 +1,6 @@
 # Combined post-release feature candidate — 2026-12-04
 
-Status: implementation in progress, authorized as one package for later owner Windows testing.
+Status: candidate0.28.0 READY; one combined owner Windows trial pending.
 
 ## Accepted scope
 
@@ -56,8 +56,8 @@ locale-observer feedback loop and Settings-only footer placement. A separate opt
 stopped on the expected unavailable-pinned-model gate; it is not counted as a pass and no models
 were downloaded or gate bypassed. Accepted saved-plan regression coverage remains in the suite.
 
-Windows CI must still compile/exercise the actual installer, native zoom and managed CLI argument
-contract before delivery. The owner helper and combined instruction are source-controlled under
+The pre-delivery gate required Windows CI to compile/exercise the actual installer, native zoom
+and managed CLI argument contract; the completed result is recorded below. The owner helper and combined instruction are source-controlled under
 `tests/manual/four-features-v1`; it creates synthetic media, exports statuses only and leaves user
 media/profiles/keys untouched. Its source is ASCII for Windows PowerShell5.1 encoding compatibility;
 Unicode paths are constructed explicitly. Owner combined steps1–4 remain pending.
@@ -107,3 +107,22 @@ one-click factor1. User zoom events still update the label via the existing even
 programmatic button requests already send explicit state. No production guard or test assertion
 is bypassed. The failed desktop report/screenshot is retained. API semantics reference:
 https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39
+
+## Final candidate and delivery
+
+Source `21001b67a856bc5a2de3a2256d7e68a8b3356edb` in [run47378814727](https://github.com/Polikles/ewp-transcripts/actions/runs/47378814727)
+passes build/native/attestation. Actual installer51 checks, filesystem19 cases, six desktop phases
+including actual native200%/reset and AMD library import PASS. No physical inference is implied.
+Independently verified nine attested final-byte subjects with official hashed gh2.106.1 and isolated
+configuration/no PAT; source/control blobs and eight unchanged license files match. Full candidate,
+native/failed evidence, crypto report, browser proof and logs retained outside Git.
+Owner ZIP `/home/linuch/project-ewp/deliveries/ewp-0.28.0-four-features/EwP-cztery-zmiany-0.28.0.zip`: 136351673B, SHA256`38420fa36a720219615a97ca0a7193e09be1dfb65345e42d8dd97c9d20ec1e9a`.
+Six exact members/CRC/EXE identity PASS. One instruction1–4, synthetic model-free CLI helper,
+source/manifest/checksums; no user media/profile/key. [Receipt](2026-12-04-four-features-delivery.evidence.json).
+Public0.27.2/latest/site/assets remain unchanged;0.28.0 publication NOT approved. Ollama/all other
+retained roadmap topics remain later. Disposable server stopped; owned scratch cleaned only after
+required evidence was persisted. Next owner combined test, not a new unrelated ASR/privacy campaign.
+
+Final release/documentation/CLI navigation checks:73PASS. Exact package README matches the
+committed UTF-8 template with EN before PL.502 source/control blobs and8 upstream license files
+verified. Native test logs confirm19 filesystem,1 six-phase desktop and1 AMD-import test PASS.

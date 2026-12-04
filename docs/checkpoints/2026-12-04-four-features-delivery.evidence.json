@@ -1,0 +1,80 @@
+{
+  "version": "0.28.0",
+  "source_commit": "21001b67a856bc5a2de3a2256d7e68a8b3356edb",
+  "build_run_id": 47378814727,
+  "build_run_url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47378814727",
+  "exe_sha256": "b8507ee428e74ec2075b2633946be7eb75583eff874074d43e676dfc7a023905",
+  "publication_approved": false,
+  "native_automated": "PASS; bounded model-free checks, not owner workflow or physical GPU qualification",
+  "owner_combined_trial": "PENDING; instructions1-4",
+  "attestation_subjects_verified": 9,
+  "exe_bytes": 142440782,
+  "owner_zip": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-0.28.0-four-features/EwP-cztery-zmiany-0.28.0.zip",
+    "bytes": 136351673,
+    "sha256": "38420fa36a720219615a97ca0a7193e09be1dfb65345e42d8dd97c9d20ec1e9a",
+    "members": 6,
+    "crc": "PASS",
+    "exe_bytes_match": "PASS"
+  },
+  "candidate_artifacts": {
+    "verified-release-candidate.zip": {
+      "bytes": 267868770,
+      "sha256": "3282d9c10d051e10b67db1a3074be311055207b18cfbdf44b62c011135f42c95"
+    },
+    "native-windows-startup-evidence.zip": {
+      "bytes": 18340842,
+      "sha256": "77811bfdbaae70542297f6e0449b38891fd133abdc4f0fb4367fa69ccbbb4990"
+    },
+    "EwP-Setup-0.28.0.exe": {
+      "bytes": 142440782,
+      "sha256": "b8507ee428e74ec2075b2633946be7eb75583eff874074d43e676dfc7a023905"
+    }
+  },
+  "native": {
+    "windows-self-test.json": {
+      "result": "PASS",
+      "checks": 51
+    },
+    "desktop-evidence/amd-interface.json": {
+      "result": "PASS",
+      "checks": 78
+    },
+    "desktop-evidence/crash.json": {
+      "result": "PASS",
+      "checks": 75
+    },
+    "desktop-evidence/light-restart.json": {
+      "result": "PASS",
+      "checks": 75
+    },
+    "desktop-evidence/maintenance.json": {
+      "result": "PASS",
+      "checks": 75
+    },
+    "desktop-evidence/restore.json": {
+      "result": "PASS",
+      "checks": 77
+    },
+    "desktop-evidence/save.json": {
+      "result": "PASS",
+      "checks": 74
+    },
+    "amd-evidence/windows-import.json": {
+      "result": "PASS",
+      "checks": 0
+    }
+  },
+  "source_and_licenses": {
+    "windows": {
+      "source_blobs": 251,
+      "unchanged_licenses": 6
+    },
+    "ubuntu": {
+      "source_blobs": 251,
+      "unchanged_licenses": 2
+    }
+  },
+  "crypto_verifier": "GitHub CLI2.106.1; official archive hash checked, isolated configuration/no PAT; actual9 subjects verified independently",
+  "signing": "unsigned; provenance is not Authenticode"
+}

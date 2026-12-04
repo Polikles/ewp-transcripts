@@ -1,19 +1,27 @@
-# Current — four-feature0.28.0 candidate, local qualification complete, 2026-12-04
+# Current — four-feature0.28.0 candidate READY for one owner trial, 2026-12-04
 
-Owner authorizes ONE package for later combined Windows testing: zoom/reset, quick installer
-entry, shared hardware diagnostics and content-aware/installed CLI plus pipeline docs. Ollama
-and all other retained roadmap topics stay later. Code/docs/test helper implemented. Local gate
-1464PASS/21SKIP/2knownwarnings; integration20PASS/4deselected;30guide mirrors exact. Full-backend
-Chromium application-scale200%/reset/keyboard/ENPL PASS, no page errors or external requests.
-Actual native ZoomFactor/quick-entry/CLI argv checks await Windows CI, then final-byte attestations
-and durable candidate delivery. No new physical GPU/ML, whole-offline or migration qualification.
-Dedicated scratch /tmp/ewp-four-features.8MSGnv; disposable server STOPPED. No credentials/audio.
-Unchanged coordinated pins reconciled with today's154-package review; relevant official zoom/
-DXGI/ffprobe docs reviewed. All four items remain owner-test pending, not marked accepted.
-Checkpoint docs/checkpoints/2026-12-04-four-features.md and paired evidence. Next commit/push
-normal source CI, inspect native results, independently verify nine subjects and deliver one ZIP.
-No0.28.0 public Release/tag/publication approval; public0.27.2/site remain unchanged. Website
-content rule remains binding; this batch authorizes no editorial or layout changes to the site.
+Prepared one combined package: GUI zoom percentage/reset, version-aware quick installer entry,
+shared hardware diagnostics and installed/content-aware CLI plus pipeline docs. All scoped code,
+docs/help and synthetic test tooling complete. Local1464PASS/21SKIP/2knownwarnings, integration
+20PASS/4deselected,30help mirrors exact. Full-backend Chromium application200%/reset/ENPL PASS.
+Source21001b67a856bc5a2de3a2256d7e68a8b3356edb; normal CI47378814727 SUCCESS. Windows installer51, filesystem19, six native desktop
+phases including actual ZoomFactor200%/reset, AMD library import PASS. No physical GPU inference,
+whole-offline/egress/browser-menu/OS-DPI/migration qualification. Unicode isolated-CLI failure
+was caught before delivery, traced to ignored PYTHONIOENCODING, fixed with explicit-Xutf8 while
+retaining-I; failed attempts/proofs preserved. No failed binary offered to owner.
+Nine final-byte crypto subjects independently verified on VM with official hashed gh2.106.1,
+source/control blobs and unchanged upstream licenses exact, package hashes/CRC/member identity PASS.
+One owner ZIP: /home/linuch/project-ewp/deliveries/ewp-0.28.0-four-features/EwP-cztery-zmiany-0.28.0.zip
+ZIP136351673B SHA25638420fa36a720219615a97ca0a7193e09be1dfb65345e42d8dd97c9d20ec1e9a; EXE SHA256b8507ee428e74ec2075b2633946be7eb75583eff874074d43e676dfc7a023905.
+Instruction tests/manual/four-features-v1/INSTRUKCJA-PL.txt, parent TEST-CZTERECH-ZMIAN-0.28.0.txt.
+NEXT OWNER: update0.27.2→0.28.0 and combined1–4 when convenient; status/metadata only. No repeated
+ASR/filter/profile/repair/uninstall campaign. No new decision required before that trial.
+All four features remain owner acceptance PENDING; Ollama and other retained roadmap topics stay
+later. Checkpoint docs/checkpoints/2026-12-04-four-features.md + batch/delivery evidence.
+Shipped ML/toolchain/models unchanged, same-day154-component baseline reconciled. Public0.27.2,
+latest/site/tag/assets/report/policy unchanged. No0.28.0 public publication approval, no publisher/
+Pages dispatch. Website content approval rule remains binding. Durable candidate outside Git;
+disposable server stopped and scratch removed after proofs preserved.
 
 # Current — docs and aligned website complete/verified, 2026-12-04
 
@@ -628,13 +636,14 @@ is already recorded independently of the app. Prior six owner answers stand.
       [Review/evidence](docs/checkpoints/2026-12-04-package-readme.md).
 
 Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 together for one
-combined0.28.0 test package, including CLI/pipeline documentation. Implementation/qualification
-in progress; no public publication yet. Ollama and every other retained item below remain later.
+combined0.28.0 test package, including CLI/pipeline documentation. Implementation/native/provenance
+qualification complete; combined owner steps1–4 pending; no public publication yet. Ollama and every other retained item below remain later.
 [Batch checkpoint](docs/checkpoints/2026-12-04-four-features.md).
 
 - [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
-      Owner confirms0.27.0 native zoom works; exact tested percentage is unknown without an indicator.
+      Implemented in0.28.0; automated native actual200%/reset and browser application scale PASS.
+      Combined owner trial pending; prior0.27.0 percentage was unknown without an indicator.
 - [x] **GUI-PROFILE-01:** Normalize palette HEX before collision comparison. Repeated lowercase
       import preserves one palette and workspace identity; unit regression PASS in candidate0.27.1.
 - [x] **GUI-PROFILE-02:** Implementation and automated qualification PASS in0.27.1. Active saved-work
@@ -667,6 +676,7 @@ in progress; no public publication yet. Ollama and every other retained item bel
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download
       newer installer. Preserve full maintenance actions, safe roots, work and model identities.
       Select the target safely when multiple roots exist; no automatic mutation.
+      Implemented/native synthetic version cases PASS in0.28.0; combined owner trial pending.
 - [ ] **SEC-02:** After the general report, research applicable frameworks and create a separate
       local EN mapping (ISO27001/42001, GDPR and selected candidates). Owner review before publishing;
       no claim of certification/legal compliance and no added first-release gate.
@@ -678,13 +688,15 @@ in progress; no public publication yet. Ollama and every other retained item bel
       Initial Store package has NO speech models: cloud ASR/optional cloud correction first, with
       a Settings local-model wizard on qualifying hardware. Shared EXE/Store tiers are agreed in HARDWARE.
 - [ ] **HWPOL-01:** Implement the agreed shared EXE/Store/model-wizard classification: unsupported
-      runtime or <6 GB cannot use local; compatible6–<8 GB, older NVIDIA and AMD are experimental;
-      compatible RTX30xx+8–<12 GB experimental,12+ GB expected. Test metadata/boundaries/cloud fallback
-      without claiming physical qualification. This planning task does not modify0.26.2 hardware gates.
+      runtime or <6 GB cannot use local; compatible 6–<8 GB, older NVIDIA and AMD are experimental;
+      compatible RTX 30xx+ 8–<12 GB experimental, 12+ GB expected. Test metadata/boundaries/cloud fallback
+      without claiming physical qualification. Implemented in0.28.0 with shared tiers, DXGI best-effort
+      dedicated memory and separate physical-core/RAM advice; combined owner trial pending.
 - [ ] Ollama/further local API adapters; existing LM Studio/OpenRouter remain delivered.
 - [ ] Alignment/timing refinements; no manual timing editor.
 - [ ] Core CLI content-aware directory discovery (FR-A05/ADR-0017), followed by a mandatory CLI/
       pipeline documentation review. Installed distribution MUST retain usable CLI entry points.
+      Implemented with managed CLI and synchronized help in0.28.0; combined owner trial pending.
 - [ ] Advanced channels/crosstalk/surround with source/repetition integrity.
 - [ ] Bounded audio diagnostics/normalization and feasible useful dereverberation; no audio-rescue
       subproject. Separate poor-audio attempt mode/button, original/repaired comparison and optional

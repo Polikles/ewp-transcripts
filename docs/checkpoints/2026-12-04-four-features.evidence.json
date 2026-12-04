@@ -1,6 +1,6 @@
 {
   "version": "0.28.0",
-  "status": "local gates passed; native CI and owner combined trial pending",
+  "status": "candidate ready; combined owner trial pending",
   "authorized": [
     "GUI-ZOOM-01",
     "INST-01",
@@ -54,5 +54,34 @@
   ],
   "public_release_approved": false,
   "public_site_changed": false,
-  "later_backlog": "Ollama and all other retained roadmap topics remain later."
+  "later_backlog": "Ollama and all other retained roadmap topics remain later.",
+  "source_commit": "21001b67a856bc5a2de3a2256d7e68a8b3356edb",
+  "build_run_id": 47378814727,
+  "delivery_evidence": "2026-12-04-four-features-delivery.evidence.json",
+  "native_automated": "PASS; installer51/filesystem19/six desktop phases/AMD import",
+  "crypto_subjects_verified": 9,
+  "ci_summary": {
+    "run_id": 47378814727,
+    "source_commit": "21001b67a856bc5a2de3a2256d7e68a8b3356edb",
+    "jobs": {
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "native_job_id": 145201791486,
+    "actual_test_summaries": [
+      "19 passed in 40.64s",
+      "1 passed in 61.74s (0:01:01)",
+      "1 passed in 52.14s"
+    ],
+    "candidate_artifact_id": 15863117096,
+    "native_artifact_id": 15863616450,
+    "metadata_release_documentation_tests": 73,
+    "final_local_gate_passed": 1464,
+    "integration_passed": 20,
+    "source_blobs_exact": 502,
+    "unchanged_upstream_license_files": 8,
+    "public_release_created": false,
+    "public_website_changed": false
+  }
 }

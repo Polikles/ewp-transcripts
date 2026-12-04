@@ -35,7 +35,8 @@ planned episodes. Release0.27.2 is public and independently verified; latest met
 Pages47358351034 and all17 live resource/version/tag/download/hash checks passed; the release and
 website update are complete. No publication action remains.
 Owner authorizes GUI-ZOOM-01, INST-01, HWPOL-01 and CLI FR-A05/ADR-0017 as one combined0.28.0
-Windows test candidate, with CLI/pipeline docs. Ollama and all other retained topics remain later.
+Windows test candidate, with CLI/pipeline docs. Candidate implementation/local/native/provenance
+qualification is complete; combined owner trial pending. Ollama and all other retained topics remain later.
 The later feature/research order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,
@@ -62,7 +63,8 @@ preflight, preservation and explicit model/key/consent behavior.
 Current public hardware recommendations are 8+ CPU cores,32 GB RAM, NVIDIA RTX 30xx+ with 12+ GB VRAM,
 SSD25 GB plus material, and cloud guidance below 12 GB. This replaces old-card experimental advice in
 product documentation; it does not change current code's architecture/driver/runtime gates.
-HWPOL-01 still reconciles actual EXE/Store diagnostic behavior independently of this wording change.
+Candidate0.28.0 implements the shared classification independently of the earlier wording-only change;
+combined owner testing remains pending. Future Store integration reuses the same policy.
 
 ## Remaining feature/research scope
 
