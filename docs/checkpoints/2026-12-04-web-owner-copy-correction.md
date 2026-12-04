@@ -50,3 +50,13 @@ After the source push, owner starts a NEW Publish project website workflow on ma
 tools cannot dispatch that owner-only workflow. Send its URL; then compare the live EN/PL text
 and all output bytes, preserving current0.27.2 download identity. The previous live site remains
 until this deployment; do not claim the source edit is already published.
+
+## Deployment completed
+
+The maintainer confirms the correction works. Discovered Pages run47361144771 on the exact
+source4c84400a9a2e6eb41fd4609a3ed646a2dc837d78 completed SUCCESS. All17 live public resources
+match the approved preview bytes/hashes. Thus the exact supplied PL copy, matching EN,
+removed sentences and unchanged0.27.2 version/download/checksum are verified live.
+[Live evidence](2026-12-04-web-owner-copy-live.evidence.json). Copy correction COMPLETE;
+no owner action remains. Permanent content-approval rule remains in force. Next proposed
+product item is GUI-ZOOM-01, not another website rewrite. No new app feature/build/test added.

@@ -20,9 +20,9 @@ additional README edits. Documentation source changes ship in the next package; 
 are not replaced. Site recommendation copy is deployed/verified in
 [run47319742647](checkpoints/2026-12-04-docs-site-live.md); no deployment action remains.
 
-A subsequent maintainer-supplied website copy correction is prepared separately: exact approved
-backup wording EN/PL and removal of the unsigned sentence. Only its new Pages execution/live
-check remain; application0.27.2 publication stays complete. All website content edits require prior
+A subsequent maintainer-supplied website copy correction is deployed and verified separately:
+exact approved backup wording EN/PL and removal of the unsigned sentence. Pages47361144771 and
+all17 live resource checks PASS; application0.27.2 publication stays complete. All website content edits require prior
 maintainer knowledge/approval, except automatic version-number and new-release-link updates.
 [Copy checkpoint](checkpoints/2026-12-04-web-owner-copy-correction.md).
 

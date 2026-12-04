@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-04",
+  "deployment_run_id": 47361144771,
+  "deployment_result": "success",
+  "source_commit": "4c84400a9a2e6eb41fd4609a3ed646a2dc837d78",
+  "owner_confirmed": true,
+  "version": "0.27.2",
+  "result": "PASS",
+  "public_resource_count": 17,
+  "resources": [
+    {
+      "path": "release.json",
+      "http_status": 200,
+      "bytes": 479,
+      "sha256": "1d48f8f526cd7380abd280f7e4d7c56e0f764906fa8e8d4b67c9545859ecaa99",
+      "matches_approved_source": true
+    },
+    {
+      "path": "index.html",
+      "http_status": 200,
+      "bytes": 8180,
+      "sha256": "e20befabcc63428e76467e8dd275f4614b3bbf83efafad0bce3441a40bba07eb",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/Tinos-OFL.txt",
+      "http_status": 200,
+      "bytes": 4383,
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/Tinos-Bold.woff2",
+      "http_status": 200,
+      "bytes": 201616,
+      "sha256": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/Tinos-Regular.woff2",
+      "http_status": 200,
+      "bytes": 181660,
+      "sha256": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/NotoSansMono-OFL.txt",
+      "http_status": 200,
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/mono.woff2",
+      "http_status": 200,
+      "bytes": 734492,
+      "sha256": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/Montserrat-OFL.txt",
+      "http_status": 200,
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/montserrat.woff2",
+      "http_status": 200,
+      "bytes": 215980,
+      "sha256": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/LICENSE-ASSETS.txt",
+      "http_status": 200,
+      "bytes": 1379,
+      "sha256": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/web-pattern-light.svg",
+      "http_status": 200,
+      "bytes": 98407,
+      "sha256": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/web-pattern-dark.svg",
+      "http_status": 200,
+      "bytes": 98429,
+      "sha256": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/favicon.svg",
+      "http_status": 200,
+      "bytes": 8316,
+      "sha256": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/logo.svg",
+      "http_status": 200,
+      "bytes": 8575,
+      "sha256": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/theme.js",
+      "http_status": 200,
+      "bytes": 836,
+      "sha256": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+      "matches_approved_source": true
+    },
+    {
+      "path": "assets/style.css",
+      "http_status": 200,
+      "bytes": 9467,
+      "sha256": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+      "matches_approved_source": true
+    },
+    {
+      "path": "pl/index.html",
+      "http_status": 200,
+      "bytes": 8539,
+      "sha256": "dcba67ab9ae135bbc93f9da72d0160c2563d9f1589f0cc44db27742e63b2b1c4",
+      "matches_approved_source": true
+    }
+  ],
+  "approved_EN_PL_copy": "Exact-byte match to previously checked owner-supplied Polish and corresponding English.",
+  "version_download_checksum_unchanged": true,
+  "limits": "Live HTTP/text/hash verification only; no new browser visual/app/ML/offline tests."
+}

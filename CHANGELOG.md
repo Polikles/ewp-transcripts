@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## Website copy — 2026-12-04
+
 - Revise the EN/PL website backup guidance using maintainer-approved wording and remove its
   unsigned-installer sentence. Require prior approval for website content changes; only the
   displayed version and links to new releases may change automatically.

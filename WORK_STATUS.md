@@ -1,22 +1,21 @@
-# Current — owner website copy correction READY; Pages execution next, 2026-12-04
+# Current — owner website copy deployed/verified; next proposed GUI-ZOOM-01, 2026-12-04
 
-Owner supplies replacement Polish backup heading/text, requests EN counterpart and removal of
-unsigned-installer sentence from website. Exact approved text rendered PASS in both languages;
-internal workspace format-number explanation removed. No unrelated copy/layout/resource edit.
-Only EN/PL HTML hashes change;15 other resources and0.27.2 version/tag/download/hash unchanged.
-Permanent rule in AGENTS top + scope, WORK_POLICY, docs/PAGES and release policy: no website
-content edits without owner's prior knowledge and explicit approval. Automatic exception ONLY
-version number and links to new releases. Current supplied correction already authorized;
-no repeat approval. Release preparation is not blanket editorial permission.
-Static build +9 Pages/navigation checks PASS; no new tests or dependency/runtime/action change.
-Active checkpoint docs/checkpoints/2026-12-04-web-owner-copy-correction.md + evidence.
-Reviewed output retained parent deliveries/ewp-web-owner-copy-correction-2026-12-04.
-NEXT OWNER: NEW Publish project website workflow on main, then send run URL. Existing tools
-cannot dispatch owner-only workflow. Agent then verifies exact approved live EN/PL and17 hashes.
-Live site still prior47358351034 until that operation; do not claim new copy already deployed.
-Release0.27.2 publication/provenance/owner app tests remain COMPLETE; binaries/index/latest/
-reports/policy unchanged. No installer rebuild or manual app/ASR/filter retest. Zoom/other
-feature queue resumes after this authorized copy correction, without other website rewriting.
+Owner-supplied PL backup heading/text and corresponding EN are live; unsigned-installer sentence
+and internal format-number explanation removed as explicitly requested. Owner confirms success.
+Pages47361144771/source4c84400a9a2e6eb41fd4609a3ed646a2dc837d78 SUCCESS; all17 live resources
+match approved preview bytes/hashes.0.27.2 version/tag/download/checksum unchanged.
+WEB-COPY-01 COMPLETE. No pending website/Release action or approval. Permanent rule remains:
+no website content changes without owner's prior knowledge and explicit approval; automatic
+exception ONLY displayed version number and links to new releases. No editorial edits inferred
+from a feature/release task. Rule kept in AGENTS top/permanent scope, WORK_POLICY and Pages/release policy.
+Active copy checkpoint docs/checkpoints/2026-12-04-web-owner-copy-correction.md and separate
+live evidence2026-12-04-web-owner-copy-live.evidence.json. Earlier evidence/deliveries immutable.
+Public0.27.2 source9bd5e09, candidate/provenance, release indices/latest/reports/policy unchanged.
+Profile0.27.1 steps1–6, plan0.27.2 steps1–3 accepted; no new native/ML/offline/visual claim.
+NEXT PROPOSED PRODUCT ORDER: GUI-ZOOM-01 percentage at bottom/reset100%, Windows + browser
+where available; then INST-01 quick entry + HWPOL-01 diagnostic consistency; then CLI/docs
+or separately chosen SEC-02/STORE-01 research. Larger scope remains a proposal, not blanket
+execution of the whole backlog. User asks what comes next; no new feature implemented here.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
