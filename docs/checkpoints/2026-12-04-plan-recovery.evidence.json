@@ -26,6 +26,12 @@
       "changed_group_invalidate_only_affected_episode": true,
       "profile_roundtrip_preserves_active_plan": true,
       "queue_started": false
+    },
+    "race": {
+      "status": "PASS",
+      "late_save_response_preserves_new_plan": true,
+      "plan_survives_followup_save_and_reload": true,
+      "queue_started": false
     }
   },
   "full_gate": {
@@ -60,5 +66,20 @@
     "result": "FAIL restore-phase synthetic Wait assertion after save-phase PASS",
     "artifact_sha256": "4615ad461043250d9ff45b48633f8195cf26209035d2e7df3538058aae45eb57",
     "next": "Drain queued DispatcherTimer ticks as well as in-flight polls before injecting artificial busy; assertions retained, no production close change. Corrected Windows run required."
+  },
+  "native_second_run": {
+    "run_id": 47344172341,
+    "source_commit": "4bea7cfd63805dd8467ae033e77d458c538fc1de",
+    "result": "FAIL restore-phase Wait due to actual startup filter-status operation",
+    "diagnostics": {
+      "waiting": false,
+      "closing": false,
+      "ticking": false,
+      "closed": false,
+      "testBusy": true,
+      "notice": "Wait for the privacy-filter operation to finish before closing."
+    },
+    "resolution": "Await !filterBusy before artificial busy-state testing; preserve production guards/assertions. Earlier timer hypothesis does not explain observed failure.",
+    "artifact_sha256": "d642e4587c2b8cdcd5306c7fa9170504689740005575d4d9e9223533aa0f16e2"
   }
 }

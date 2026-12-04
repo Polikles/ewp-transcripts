@@ -74,3 +74,20 @@ Fixed-state diagnostics are extended for any repeat failure. This addresses the 
 race; actual corrected Windows results remain required before delivery, not inferred from VM tests.
 Failed artifact SHA2564615ad461043250d9ff45b48633f8195cf26209035d2e7df3538058aae45eb57;
 no attestations/delivery/publication from that failed run. Focused source tests103PASS/1WindowsSKIP.
+
+## Expanded diagnostics and asynchronous save regression
+
+Run47344172341/source4bea7cf repeats the restore Wait failure. Expanded state conclusively shows
+filterBusy's close guard: waitingfalse/closingfalse/tickingfalse/closedfalse/testBusytrue, native
+notice “Wait for the privacy-filter operation to finish before closing.” Startup's read-only
+filter-status operation was still active after page recovery; the synthetic work-choice test
+was premature. The earlier queued-tick hypothesis did NOT explain this observed failure.
+The isolated harness now awaits the real filter operation before stopping/draining polling and
+injecting work state. Production privacy/close guards and all assertions remain unchanged.
+Second failed evidence SHA256d642e4587c2b8cdcd5306c7fa9170504689740005575d4d9e9223533aa0f16e2.
+
+An additional controlled-browser race holds an old autosave reply until a new explicit plan
+finishes. Adoption now compares the captured plan signature as well as pending media; stale
+replies cannot clear a newer plan. Follow-up durable save/reload PASS. Failed plan validation
+removes only the affected cached preview; unrelated previews remain. Invalidated preview details
+are cleared. Full corrected native qualification/delivery remains pending.

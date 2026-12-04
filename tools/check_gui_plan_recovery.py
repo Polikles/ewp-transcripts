@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--phase", choices=["save", "restore", "variations"], required=True)
+    parser.add_argument("--phase", choices=["save", "restore", "variations", "race"], required=True)
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
     args = parser.parse_args()
     assert urlsplit(args.url).hostname in {"127.0.0.1", "localhost"}
@@ -57,7 +57,41 @@ def main():
             assert reply["ok"] and not reply["dirty"], reply
 
         ready()
-        if args.phase == "variations":
+        if args.phase == "race":
+            sources = [args.root / name for name in ["s2e01-A.wav", "s2e01-B.wav"]]
+            for i, source in enumerate(sources):
+                with wave.open(str(source), "wb") as audio:
+                    audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                    audio.writeframes(bytes([i + 8, 0]) * 16000)
+            page.locator("#workflow input[type=file]").set_input_files(sources)
+            ready()
+            page.evaluate("""()=>{window.planRaceOriginal=workspacePost;window.planRaceHeld=false;
+              workspacePost=async (...args)=>{const response=await window.planRaceOriginal(...args);
+                if(args[0]==='/api/v1/workspaces/save'&&!window.planRaceHeld){window.planRaceHeld=true;
+                  await new Promise(resolve=>window.releasePlanSave=resolve);}return response;};
+              void saveAutomaticWorkspace(true);} """)
+            page.wait_for_function("()=>typeof window.releasePlanSave==='function'")
+            page.locator("#workflow button[value=dry-run]").click()
+            page.wait_for_function("()=>!guiBatchBusy&&guiSavedPlans.length===1")
+            page.evaluate("()=>window.releasePlanSave()")
+            ready()
+            page.evaluate("()=>{workspacePost=window.planRaceOriginal;}")
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            close_ready("plan-created-during-save")
+            page.reload()
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == 1
+            (args.root / "race-proof.json").write_text(
+                json.dumps(
+                    {
+                        "status": "PASS",
+                        "late_save_response_preserves_new_plan": True,
+                        "plan_survives_followup_save_and_reload": True,
+                        "queue_started": False,
+                    }
+                )
+            )
+        elif args.phase == "variations":
             sources = [
                 args.root / name
                 for name in ["s1e01-A.wav", "s1e01-B.wav", "s1e02-A.wav", "s1e01-C.wav"]

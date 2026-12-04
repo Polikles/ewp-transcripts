@@ -32,7 +32,7 @@ function showSavedGuiPlans() {
   const {entries,saved}=rebuildGuiBatchPlan();
   if(!guiPlanPreviewVisible || guiBatchBusy)return;
   const present=saved.map((item,index)=>item ? {item,request:entries[index].request} : null).filter(Boolean);
-  if(!present.length) {document.querySelector("#operation-summary").replaceChildren();return;}
+  if(!present.length) {document.querySelector("#operation-summary").replaceChildren();document.querySelector("#operation-result").textContent="";if(guiSavedPlans.length)document.querySelector("#operation-status").textContent="Some recordings have no current plan. Plan the remaining recordings before adding jobs.";return;}
   const combined={jobs:present.flatMap(({item,request})=>guiSnapshotResult(item.snapshot).jobs.map(job=>({...job,gui_language:request.language,gui_speaker_count:request.speaker_count}))),
     inspection:{episodes:present.flatMap(({item})=>guiSnapshotResult(item.snapshot).inspection.episodes)}};
   showSummary("dry-run",combined);
@@ -75,7 +75,8 @@ async function runGuiBatch(kind, trigger) {
         const {episode, request} = entries[index];
         const saved=savedPlans[index];
         if(saved.needsValidation) {
-          await queuePost("/api/v1/plans/revalidate",{snapshot:saved.snapshot,confirmed:true},{feedback:false});
+          try { await queuePost("/api/v1/plans/revalidate",{snapshot:saved.snapshot,confirmed:true},{feedback:false}); }
+          catch(error) { if(error.message.startsWith("GUI_PLAN_CHANGED_REVIEW_REQUIRED"))guiSavedPlans=guiSavedPlans.filter(item=>guiPlanKey(item.snapshot.request)!==guiPlanKey(saved.snapshot.request)); throw error; }
           saved.needsValidation=false;
         }
         if (plan.results[index].jobs.every(job=>job.decision === "skip")) { skipped += 1; continue; }
@@ -119,9 +120,6 @@ async function runGuiBatch(kind, trigger) {
     succeeded = true;
   } catch (error) {
     if (!error.message.startsWith("GUI_CONFIRMATION_REQUIRED")) guiBatchPlan = null;
-    if(error.message.startsWith("GUI_PLAN_CHANGED_REVIEW_REQUIRED")) {
-      guiSavedPlans=guiSavedPlans.filter(saved=>!entries.some(({request})=>guiPlanKey(request)===guiPlanKey(saved.snapshot.request)));
-    }
     status.textContent = error.message;
     if (error.message.startsWith("GUI_DRY_RUN_REQUIRED")) highlightDryRun();
     if (kind === "transcriptions") await refreshJobs();

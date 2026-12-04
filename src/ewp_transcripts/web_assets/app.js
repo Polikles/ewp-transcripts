@@ -1025,8 +1025,9 @@ async function restorePendingGuiMedia(media,{keepStaged=false}={}) {
   else renderGuiAudioChoices();
 }
 
-function adoptSavedGuiMedia(saved, original, plans = []) {
-  if (JSON.stringify(collectPendingGuiMedia()) !== JSON.stringify(original)) return;
+function adoptSavedGuiMedia(saved, original, plans = [], originalPlanSignature = JSON.stringify(collectSavedGuiPlans())) {
+  if (JSON.stringify(collectPendingGuiMedia()) !== JSON.stringify(original) ||
+      JSON.stringify(collectSavedGuiPlans()) !== originalPlanSignature) return;
   const pending = selectedGuiAudio.filter(file => !file.staged);
   if (saved.length !== pending.length) return;
   const changedPaths = saved.some((media, index) => media.path !== pending[index].path);
@@ -1222,13 +1223,14 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
     }
     const selectedWorkspace = requestedWorkspace;
     const targetStorageDirectory = selectedWorkspace?.storageDirectory ?? workspaceStorageDirectory();
+    const pendingPlans=collectSavedGuiPlans(), planSignature=JSON.stringify(pendingPlans);
     const payload = await workspacePost("/api/v1/workspaces/save", {
       workspace_id: selectedWorkspace?.workspaceId || "", name: requestedName,
-      current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:pendingMedia, pending_plans:collectSavedGuiPlans(),
+      current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:pendingMedia, pending_plans:pendingPlans,
     }, {storageDirectory: targetStorageDirectory});
     const saved = payload.workspace;
     showWorkspaceFile(payload.workspace_file);
-    adoptSavedGuiMedia(saved.pending_media || [], pendingMedia, saved.pending_plans || []);
+    adoptSavedGuiMedia(saved.pending_media || [], pendingMedia, saved.pending_plans || [], planSignature);
     for (const [id, value] of Object.entries(saved.fields)) {
       const element = document.getElementById(id);
       if (value === "" && element && element.type !== "checkbox" && fingerprint === workspaceFingerprint()) element.value = "";

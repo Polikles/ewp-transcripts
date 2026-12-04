@@ -30,6 +30,9 @@ sealed partial class DesktopWindow
     async Task<bool> ScriptFlag(string code) => await view.ExecuteScriptAsync(code) == "true";
     async Task PauseTestPolling()
     {
+        // Startup filter-status reads have their own close guard. Finish that real
+        // operation before this test exercises unrelated synthetic active-work choices.
+        await Until(() => Task.FromResult(!filterBusy), 45);
         poll.Stop();
         // A timer tick can already be queued while ticking is still false. Drain the
         // dispatcher before checking in-flight polls and injecting synthetic busy state.
