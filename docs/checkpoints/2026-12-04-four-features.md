@@ -96,3 +96,14 @@ is used for successful JSON. Unit argv expectations and real Windows regression 
 Unicode/cwd/child flags/exit7 assertions. Local1464PASS/21SKIP/2warnings after the correction.
 Both failed native reports are retained alongside final delivery; no failed package is offered to
 the owner. This is a new feature caught before delivery, not a defect observed in public0.27.2.
+
+Sourcefaaa22a/run47377479328 resolves the exact Windows Unicode/cwd/argv/JSON/exit case:19
+filesystem tests PASS. The next newly added desktop assertion exposed a harness assumption:
+setting ZoomFactor programmatically zooms the page but does not raise the user-zoom event.
+The failure screenshot shows the page at200% with the old100% label; this artificial property
+change bypassed the production button/bridge path. The correction tests ten real footer+bridge
+increments, waiting for each response, and independently asserts actual WebView2 factor2 and
+one-click factor1. User zoom events still update the label via the existing event; successful
+programmatic button requests already send explicit state. No production guard or test assertion
+is bypassed. The failed desktop report/screenshot is retained. API semantics reference:
+https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller?view=webview2-1.0.2849.39

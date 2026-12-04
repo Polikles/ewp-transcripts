@@ -98,9 +98,14 @@ sealed partial class DesktopWindow
         if (Environment.GetEnvironmentVariable("EWP_DESKTOP_EXPECT_AMD") == "1")
             Check(await ScriptFlag("document.documentElement.dataset.localAccelerator==='amd' && document.querySelector('#cloud-asr-provider option[value=local]').textContent.includes('(experimental)')"), "managed AMD profile is visibly experimental in the actual renderer without loading models");
         await CheckPlacement();
-        view.ZoomFactor = 2;
-        await Until(() => ScriptFlag("document.querySelector('#interface-zoom-reset')?.textContent==='200%'"));
-        Check(true, "actual native200% zoom is reflected in the footer");
+        // Programmatic ZoomFactor changes do not raise the browser's user-zoom event.
+        // Exercise the real footer/bridge path rather than inventing that event in a test.
+        for (int step = 1; step <= 10; step++)
+        {
+            await view.ExecuteScriptAsync("document.querySelector('#interface-zoom button:last-child').click()");
+            await Until(() => ScriptFlag($"document.querySelector('#interface-zoom-reset')?.textContent==='{100 + step * 10}%'"));
+        }
+        Check(Math.Abs(view.ZoomFactor - 2) < .001, "actual native200% zoom is reflected in the footer");
         await view.ExecuteScriptAsync("document.querySelector('#interface-zoom-reset').click()");
         await Until(() => ScriptFlag("document.querySelector('#interface-zoom-reset')?.textContent==='100%'"));
         Check(Math.Abs(view.ZoomFactor - 1) < .001, "footer one-click reset restores actual native100% zoom");
