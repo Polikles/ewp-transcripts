@@ -1,0 +1,229 @@
+{
+  "version": "0.28.2",
+  "requirement": "GUI-ZOOM-03: normal page flow from175% inclusive; restore below; full/half viewports",
+  "owner_0281_steps_1_2": "PASS",
+  "local_gate": {
+    "passed": 1464,
+    "skipped": 21,
+    "warnings": 2
+  },
+  "browser": {
+    "result": "PASS",
+    "scope": "Browser keyboard/modelled host175%; Windows checked separately",
+    "cases": [
+      {
+        "mode": "browser",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 170,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 180,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 200,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 500,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 170,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 170,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 180,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 200,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 500,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "browser",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 170,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 174,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 175,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 200,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 500,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "zoom": 174,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 174,
+        "flow": false,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 175,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 200,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 500,
+        "flow": true,
+        "result": "PASS"
+      },
+      {
+        "mode": "modelled-host",
+        "viewport": [
+          960,
+          1080
+        ],
+        "zoom": 174,
+        "flow": false,
+        "result": "PASS"
+      }
+    ],
+    "errors": [],
+    "external_requests": [],
+    "synthetic_recordings": 4
+  },
+  "native": "PENDING",
+  "unchanged_pins": {
+    "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
+    "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
+    "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
+    "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
+  },
+  "component_review": "same-day154-entry2026-12-04-profile-components.evidence.json reused; no new scan",
+  "public_release_approved": false,
+  "public_site_changed": false
+}

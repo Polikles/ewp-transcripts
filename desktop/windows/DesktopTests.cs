@@ -125,6 +125,7 @@ sealed partial class DesktopWindow
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
         }
         else Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "recovery restores pending media without restarting processing");
+        await CheckZoomScrollLayout();
         await PauseTestPolling(); testBusy = true; testChoice = CloseAction.Stay;
         await CloseApplication(); Check(!closed && !waiting, "Keep working cancels native close");
         testChoice = CloseAction.Wait; await CloseApplication();

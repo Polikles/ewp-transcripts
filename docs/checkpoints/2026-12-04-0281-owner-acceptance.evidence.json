@@ -1,0 +1,10 @@
+{
+  "version": "0.28.1",
+  "owner_steps": {
+    "1": "PASS",
+    "2": "PASS"
+  },
+  "new_issue": "Sticky navigation obscures content when scrolling at175%+; earlier200% acceptance did not evaluate scrolling.",
+  "new_scope": "Normal page flow at175% inclusive, full/half windows; restore below; fixed zoom control and left player retained",
+  "public_release_approved": false
+}

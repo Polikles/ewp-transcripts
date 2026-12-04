@@ -9,6 +9,9 @@ page; zoom selected in the browser's own menu is independent.
 
 The zoom controls keep the same visible size while the rest of the interface is scaled.
 
+At 175% or higher, recording panels and workflow steps scroll away with the page. Below 175%,
+they follow the existing window layout. The zoom control remains fixed.
+
 Use the numbered steps below with the matching GUI stage.
 
 1. Preferences and profile: Keep ETA off or enable it after calibration. Save, load or transfer one user-profile JSON with preferences, workspaces and dictionaries.

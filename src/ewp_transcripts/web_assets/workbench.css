@@ -127,3 +127,8 @@
 }
 .gui-recording[aria-pressed=true] > strong,
 .stage-queue-item[aria-current=true] h4 { font-weight: 800; }
+
+/* Enlarged navigation scrolls away with the page instead of covering the workspace. */
+:root[data-gui-zoom-flow] :is(#gui-sidebar, #gui-active-context, #gui-stage-nav, #gui-task-context) { position: static; top: auto; }
+:root[data-gui-zoom-flow] :is(#gui-sidebar, #gui-task-context) { max-height: none; overflow: visible; }
+:root[data-gui-zoom-flow] .gui-workbench :is(h2, h3, button, input, select, textarea, .gui-workflow-step, [id^="gui-"][id*="-step-"], #review-editor, #translation-review-editor) { scroll-margin-top: 1rem; }

@@ -9,6 +9,9 @@ powiększenie wybrane w menu samej przeglądarki działa niezależnie.
 
 Przyciski powiększenia zachowują stały widoczny rozmiar, gdy zmieniasz skalę reszty interfejsu.
 
+Od 175% panele nagrań i kroki pracy przewijają się razem ze stroną. Poniżej 175% wraca ich
+dotychczasowe zachowanie. Przyciski powiększenia nadal pozostają w stałym miejscu.
+
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Preferencje i profil: Pozostaw ETA wyłączone lub włącz je po kalibracji. Zapisz, wczytaj lub przenieś jeden plik JSON profilu z preferencjami, obszarami pracy i słownikami.

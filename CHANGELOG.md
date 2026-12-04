@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.28.2 — 2026-12-04
+
+- At 175% interface scale or higher, let recording/navigation panels scroll away with the page instead of covering the workspace. Restore the existing layout below 175%; keep the zoom control fixed and the audio player in its column.
+
 ## 0.28.1 — 2026-12-04
 
 - Keep the interface zoom controls at a constant visible size from 25% to 500% in the native window and browser application scale.

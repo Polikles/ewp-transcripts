@@ -15,6 +15,7 @@
   reset.id = "interface-zoom-reset";
   bar.append(less, reset, more); document.body.append(bar);
   const render = () => {
+    document.documentElement.toggleAttribute("data-gui-zoom-flow", factor >= 1.75);
     // Cancel application/native page zoom only for this fixed control.
     bar.style.zoom = String(1 / factor);
     const pl = document.documentElement.lang === "pl";
