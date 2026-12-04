@@ -17,7 +17,7 @@ All notable changes to EWP-transcripts are documented here.
 - Discover directory media by content, including unfamiliar or missing extensions. Report ordinary
   non-media siblings as structured skips and reuse successful probes within an inspection,
   invalidating them when source metadata changes. Existing recursion/symlink/grouping rules remain.
-- Add managed Windows/Ubuntu CLI launchers preserving arguments, relative paths, stdio and exit
+- Add managed Windows/Ubuntu CLI launchers preserving arguments, relative paths, UTF-8 stdio and exit
   codes, using the active installed version and isolated Python imports. Update CLI/pipeline help.
 
 ## Website copy — 2026-12-04

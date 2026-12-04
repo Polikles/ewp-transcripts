@@ -35,8 +35,8 @@ def test_installed_cli_forwards_arguments_without_parsing_child_flags(
     args = ["inspect", "recordings with spaces/odcinek.data", "--json-output", "--recursive"]
     assert manager.main(["cli", "--root", str(root), "--", *args]) == 7
     command, kwargs = commands[0]
-    assert command[1:4] == ["-I", "-m", "ewp_transcripts"]
-    assert command[4:] == args
+    assert command[1:6] == ["-I", "-X", "utf8", "-m", "ewp_transcripts"]
+    assert command[6:] == args
     assert kwargs["cwd"] == Path.cwd() and kwargs["env"] == {"DO_NOT_TRACK": "1"}
     assert "shell" not in kwargs and "stdout" not in kwargs and "stderr" not in kwargs
     assert capsys.readouterr().out == ""
@@ -54,6 +54,7 @@ def test_posix_cli_entry_is_offline_and_forwards_quoted_argv(tmp_path):
     manager.write_launchers(root)
     script = (root / "transcriber").read_text()
     assert "--offline" in script and " cli --root " in script and ' -- "$@"' in script
+    assert " python -I -X utf8 " in script
     assert (root / "transcriber").stat().st_mode & 0o100
 
 

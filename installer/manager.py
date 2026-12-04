@@ -2104,7 +2104,7 @@ exit $LASTEXITCODE
             "$OutputEncoding=[Console]::OutputEncoding\n"
         )
         cli_script += r"""$python=Join-Path $r ($s.active+'\app\.venv\Scripts\python.exe')
-& $python (Join-Path $r 'manager.py') cli --root $r -- @args
+& $python -I -X utf8 (Join-Path $r 'manager.py') cli --root $r -- @args
 exit $LASTEXITCODE
 """
         (root / "transcriber.ps1").write_text(cli_script, encoding="utf-8")
@@ -2138,6 +2138,7 @@ exit $LASTEXITCODE
         cli_script = script.rsplit(" launch --root ", 1)[0]
         cli_script = cli_script.replace("#!/bin/sh\n", "#!/bin/sh\n# EwP managed CLI entry v1\n", 1)
         cli_script = cli_script.replace(" run --no-project", " run --offline --no-project")
+        cli_script = cli_script.replace(" python ", " python -I -X utf8 ", 1)
         cli_script += " cli --root " + quoted + ' -- "$@"\n'
         (root / "transcriber").write_text(cli_script)
         (root / "transcriber").chmod(0o700)
@@ -2152,7 +2153,15 @@ def run_installed_cli(root: Path, arguments: list[str]) -> int:
             raise InstallError("No managed installation found")
         release = active_path(root, state)
         process = subprocess.Popen(
-            [str(app_python(release)), "-I", "-m", "ewp_transcripts", *(arguments or ["--help"])],
+            [
+                str(app_python(release)),
+                "-I",
+                "-X",
+                "utf8",
+                "-m",
+                "ewp_transcripts",
+                *(arguments or ["--help"]),
+            ],
             cwd=Path.cwd(),
             env=app_env(root),
         )

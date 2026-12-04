@@ -81,3 +81,18 @@ Interface references reviewed: [ffprobe](https://ffmpeg.org/ffprobe.html),
 The exact pinned WebView2 SDK is qualified by compilation/native checks, not by assuming an online
 API documentation version exists. No physical AMD/NVIDIA inference, full offline, egress, browser-
 menu zoom/OS DPI or broader migration qualification is claimed. [Machine-readable evidence](2026-12-04-four-features.evidence.json).
+
+## Windows pre-delivery correction history
+
+Source3d4121b/run47374895182 built and passed51 installer checks, then was superseded/cancelled
+by the final instruction/fixture correction build. Source708ad83/run47375404017 passed51 wizard
+checks and18 filesystem cases but failed the new Unicode managed-CLI case. Its captured error
+was obscured by the test's strict UTF-8 stderr decoder. Source840a6d4/run47376434160 changes only
+test failure diagnostics; it reproduces the same CLI failure and exposes a Python UnicodeEncodeError
+under a legacy Windows character map. Isolation (`-I`) ignores PYTHONIOENCODING, so setting that
+environment variable was insufficient. The fix explicitly selects `-X utf8` while retaining `-I`
+in both the CLI bootstrap and child; no isolation weakening or replacement-character acceptance
+is used for successful JSON. Unit argv expectations and real Windows regression retain exact
+Unicode/cwd/child flags/exit7 assertions. Local1464PASS/21SKIP/2warnings after the correction.
+Both failed native reports are retained alongside final delivery; no failed package is offered to
+the owner. This is a new feature caught before delivery, not a defect observed in public0.27.2.
