@@ -1,6 +1,6 @@
 # Saved pre-queue plans — 2026-12-04
 
-Status: candidate0.27.2 built, Windows-qualified and independently verified; focused owner plan trial pending. GUI-PROFILE-02/03 Windows1–6 PASS in0.27.1.
+Status: candidate0.27.2 built, Windows-qualified, independently verified and owner plan steps1–3 PASS. GUI-PROFILE-02/03 Windows1–6 PASS in0.27.1. Publication approval remains pending.
 Owner variation: two tracks grouped as one episode, explicit Plan processing, import profile,
 add another file, close/reopen. Preferences/media/work survived; pre-queue plan did not.
 This is GUI-PLAN-01, separate from the accepted profile identity/merge corrections.
@@ -117,3 +117,22 @@ tag/Release, latest/site update or publication approval. Public0.27.0 remains un
 Final metadata checks: release-artifact/publication/Pages unit suites76PASS; all30 source/offline
 help pairs byte-identical; exact CI index/local verification/durable kit comparisons and diff checks PASS.
 Only release/status documentation changed after attested source9bd5e09; no redundant build required.
+
+## Owner acceptance — 2026-12-04
+
+Installed0.27.2: focused plan trial steps1–3 PASS. Owner additionally repeated closing/opening
+and adding files while one or two episodes already had plans. GUI-PLAN-01 is complete;
+profile1–6 acceptance remains in force. No further manual regression trial requested.
+
+During that extended sequence one GUI_API_UNAVAILABLE notice appeared and cleared when the
+next file was added. This is an owner-reported observation, not a diagnosed root cause or proof
+that restart frequency caused it. Owner explicitly provides it as a comment and requests no
+further diagnosis. It is not treated as a failed plan trial or a new release blocker.
+
+The immutable delivery receipt describes the state at delivery; subsequent acceptance is
+recorded separately in [owner acceptance evidence](2026-12-04-plan-owner-acceptance.evidence.json).
+No app/binary/dependency change, new build, network campaign or new test kit. Next obtain the
+explicit publication decision for exact reviewed0.27.2/source9bd5e09 and the short English
+[Release body](../../releases/0.27.2/RELEASE_BODY.md), then follow the existing owner-controlled
+publisher and independent public-download/Pages sequence. No tag or Release is created by
+recording the test acceptance.

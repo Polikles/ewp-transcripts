@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "version": "0.27.2",
+  "source_commit": "9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16",
+  "owner_plan_trial": {
+    "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+    },
+    "additional_scope": "Repeated closing/reopening and adding files with one and two episodes already planned.",
+    "GUI_PLAN_01": "COMPLETE"
+  },
+  "prior_profile_trial": "0.27.1 steps1–6 PASS; not reopened",
+  "observation": {
+    "code": "GUI_API_UNAVAILABLE",
+    "occurrences_reported": 1,
+    "recovery": "Notice cleared when another file was added.",
+    "root_cause": "Not established; restart-frequency explanation is an owner hypothesis.",
+    "owner_instruction": "Comment only; no further diagnosis requested.",
+    "test_verdict": "PASS; no additional blocker"
+  },
+  "app_binary_changes": false,
+  "publication_approved": false,
+  "tag_or_release_created": false,
+  "next": "Explicit publication approval for reviewed0.27.2; existing owner-only publisher, public-byte checks, then latest/Pages."
+}

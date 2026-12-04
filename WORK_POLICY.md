@@ -1,4 +1,4 @@
-# Current — qualified plan-recovery candidate0.27.2 delivered, 2026-12-04
+# Current — owner plan trial0.27.2 PASS; publication decision next, 2026-12-04
 
 Owner0.27.1 profile steps1–6 PASS; accepted, no repetition. Separate GUI-PLAN-01 fixed:
 bounded episode previews survive an independent added episode/profile/restart; changed
@@ -17,8 +17,11 @@ Owner kit: deliveries/ewp-0.27.2-plan-recovery/EwP-test-planu-0.27.2.zip,1363378
 SHA2566d70174cd2f91beb642e174274636d9fe0e69a3bbf9618dbbc4a9818ab2d9a81.
 EXE142422862B/SHA2560d5f16937f7b9987f72c50fb7451261ced37dda602b5aae328657fc016fc1eb9.
 Checkpoint docs/checkpoints/2026-12-04-plan-recovery.md + paired recovery/delivery evidence.
-NEXT OWNER: update0.27.1→0.27.2; only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt steps1–2,
-optional3. No repeat profile1–6/ASR/filter/repair/uninstall. Then final release approval/publication.
+Owner0.27.2 plan steps1–3 PASS, repeated close/reopen/additions with one/two planned episodes.
+GUI-PLAN-01 COMPLETE. One GUI_API_UNAVAILABLE cleared on adding another file; observation only,
+no diagnosis requested and no established cause. Separate owner-acceptance evidence preserves
+immutable delivery receipt. NEXT: explicit publication decision, exact source tag and owner-only
+publisher, independent public-byte verification, then latest/Pages. No further manual trial.
 Public0.27.0/latest/site/report/policy and older0.27.1 artifacts/index unchanged. No tag/Release
 created or publication approved. New release body concise English; package README EN then PL.
 

@@ -10,7 +10,7 @@ Status: verified unpublished candidate, source `9bd5e093aaaf38d1102e65fef2143eb9
 | Components | Same-day inventory/review against unchanged library/model/runtime pins; Pydantic serializer tested. No new physical GPU/ML qualification. |
 | Documentation | EN/PL saved-work guides/offline mirrors aligned; README remains complete EN then PL. Short English Release body links instructions. |
 | Windows build and provenance | PASS: installer50, filesystem18, six desktop phases and AMD library import; nine final-byte subjects independently verified on VM,498 source/control blobs and8 unchanged license files checked. Candidate/evidence retained outside Git. No physical-GPU inference or whole-offline claim. |
-| Owner plan trial | PENDING only tests/manual/plan-recovery-v1/INSTRUKCJA-PL.txt. |
+| Owner plan trial | PASS steps1–3 on0.27.2, repeated close/reopen/file additions with one/two planned episodes. One self-clearing GUI_API_UNAVAILABLE recorded as an observation; no further diagnosis requested. |
 | Signing | Unsigned, disclosed. Attestations are provenance, not Authenticode/safety verdict. |
 | Public release | PENDING final approval/tag/manual publisher, independent public downloads and later latest/site update. |
 

@@ -622,10 +622,12 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
       export with current fields can be reimported repeatedly. Owner0.27.1 profile import/export/save/restart PASS; plan persistence tracked separately.
       See [checkpoint](docs/checkpoints/2026-12-04-profile-saved-work.md) and delivery evidence.
       No blanket Windows/WSL/media-migration qualification or automatic old-duplicate deletion.
-- [ ] **GUI-PLAN-01:** Preserve the reviewed plan before staging across adding a new episode,
+- [x] **GUI-PLAN-01:** Preserve the reviewed plan before staging across adding a new episode,
   profile operations and restart. Implemented in0.27.2; synthetic real-server-restart and selective
   invalidation tests PASS. Native Windows/provenance/exact-byte delivery PASS. No automatic
-  planning/start or reused consent. Only owner focused plan check pending;
+  planning/start or reused consent. Owner0.27.2 steps1–3 PASS, including repeated close/reopen
+  and adding files with one/two episodes already planned. One transient GUI_API_UNAVAILABLE
+  cleared on the next file addition; recorded as an observation, no further diagnosis requested.
   [checkpoint](docs/checkpoints/2026-12-04-plan-recovery.md).
 - Next release candidate0.27.2 includes the accepted profile fixes and this plan correction.
   Concise English release description + instructions link; package README complete EN then PL.
