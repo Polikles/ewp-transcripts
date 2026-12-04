@@ -87,9 +87,10 @@ def test_real_managed_cli_preserves_unicode_argv_cwd_json_and_exit(tmp_path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
-    assert result.returncode == 7, result.stderr
+    assert result.returncode == 7, (result.stdout, result.stderr)
     assert json.loads(result.stdout) == {"argv": args, "cwd": str(caller)}
     script = ROOT / "tests/manual/four-features-v1/Test-EwPBatchFeatures.ps1"
     quoted_script = str(script).replace("'", "''")
