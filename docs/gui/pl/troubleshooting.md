@@ -47,3 +47,12 @@ Odsłuch wymaga wszystkich niezmienionych ścieżek. Po ich przywróceniu przeł
 ## Komunikaty terminala
 
 Ostrzeżenie ONNX o wykrywaniu urządzeń `/sys/class/drm` może wystąpić w WSL przy działającym CUDA. Sprawdź doctor i rzeczywisty wynik zadania. Informacja Wav2Vec2 o `masked_spec_embed` jest ostrzeżeniem ładowania modelu i sama nie dowodzi awarii transkrypcji. Nie trenuj modelu tylko po to, aby ją uciszyć. Przy nieudanym zadaniu sprawdź właściwy kod błędu i biblioteki mowy. Przewijanie lub zamykanie odtwarzacza może przerwać strumień HTTP; zwykłe rozłączenia są obsługiwane bez traktowania ich jako awarii ASR. Nowy nieobsłużony traceback zgłoś wraz z czynnością i kodem, bez prywatnych danych.
+
+## Konflikt zapisu po imporcie profilu
+
+Wersja 0.27.0 może pokazać `GUI_WORKSPACE_NAME_EXISTS` przy zamykaniu po imporcie profilu.
+W Zapisanej pracy wybierz jawnie właściwy zapisany obszar i zapisz tam bieżącą pracę zamiast
+używać Zapisz jako nowy. Nie wybieraj ani nie nadpisuj innego zapisu tylko po to, aby zamknąć okno.
+Ponowny import po edycji/zapisie może też pokazać `GUI_PROFILE_INVALID` i utworzyć duplikaty nazw.
+Rób osobne kopie i unikaj kolejnych importów jako metody naprawy; te błędy są wymienione w opisie
+wydania. Nie usuwaj jedynej kopii zapisu, aby wymusić kolejny import.

@@ -1,0 +1,132 @@
+{
+  "source_commit": "1ed41db3edc75fef3fea070ac7a636d2b3fa4956",
+  "original_prefix": "docs/",
+  "files": {
+    "00-development-handoff.md": {
+      "file": "00-development-handoff.md.txt",
+      "sha256": "1996f148f60a9c1ff6420e2db4d75e6d28a4f59f5b83c6422c37038e35de31f4"
+    },
+    "EXECUTION_ORDER.md": {
+      "file": "EXECUTION_ORDER.md.txt",
+      "sha256": "4a77366a671d33a3e7793c5e7789cddcafee81c5c1918d152a285ba7e6671170"
+    },
+    "DOCUMENTATION_AUDIT.md": {
+      "file": "DOCUMENTATION_AUDIT.md.txt",
+      "sha256": "891a200a24d2b047ae9027628602531a84bb0fc75acab00b3c7eaafbf221d866"
+    },
+    "27-gui-34a-verification.md": {
+      "file": "27-gui-34a-verification.md.txt",
+      "sha256": "d602e64526748589af813d4b40fcfdb62d5ee3fc38f1d20522b4bbf10b7688d7"
+    },
+    "28-integrated-gui-preview.md": {
+      "file": "28-integrated-gui-preview.md.txt",
+      "sha256": "301c8b5c548e297071634c1bf05892907b407d5c05b4265dee2efdb9c862d65b"
+    },
+    "29-guided-workflow-and-prototype.md": {
+      "file": "29-guided-workflow-and-prototype.md.txt",
+      "sha256": "c5fdac29e01ab1e42d419c4aef4b14e4a2c2a1325e0004972c5f22258f041754"
+    },
+    "security/F11_APPID_PLAN.md": {
+      "file": "security--F11_APPID_PLAN.md.txt",
+      "sha256": "7fc7842d9456c66f1b5b6957d6187ee3a3d2af398b4bf3f092aa22b53d06f07a"
+    },
+    "security/F11_DIAGNOSTICS.md": {
+      "file": "security--F11_DIAGNOSTICS.md.txt",
+      "sha256": "ad2c5b3be4dad9f8d04ac8fa4f01d9005f42c221aade79461dae0ccf55da6329"
+    },
+    "security/F11_HARDENING.md": {
+      "file": "security--F11_HARDENING.md.txt",
+      "sha256": "137fa9fa0eb62cc5895619b006253a32f813d576be5641c02d19b3687c0024bc"
+    },
+    "security/F11_ISOLATION_OPTIONS.md": {
+      "file": "security--F11_ISOLATION_OPTIONS.md.txt",
+      "sha256": "58b4d829c703ad8fdc4e60264307ac51d92842f2b8675d006cc3f2eab87aef32"
+    },
+    "security/F11_NATIVE_TRACE_PLAN.md": {
+      "file": "security--F11_NATIVE_TRACE_PLAN.md.txt",
+      "sha256": "4b641c5bb1ef8405c1f84ce77d7f850bbdf8b45dfd754b47ff3e156c428b7423"
+    },
+    "security/WINDOWS_TEST_CANDIDATE_PL.md": {
+      "file": "security--WINDOWS_TEST_CANDIDATE_PL.md.txt",
+      "sha256": "a109611c2ffda2be594a152d0af665671fd65629f266fe0d00c43ced93739f45"
+    },
+    "security/windows-validation-scenarios.md": {
+      "file": "security--windows-validation-scenarios.md.txt",
+      "sha256": "27751e692a2c1e79f7d2afe3d19d1d34e4652aef1ddc8ddc4b456fcb2ac4267e"
+    },
+    "Instructions/GUI_UPDATE_TEST_CHECKLIST.md": {
+      "file": "Instructions--GUI_UPDATE_TEST_CHECKLIST.md.txt",
+      "sha256": "3aad8d34623553a7c8600d898f18ef48f9e91b096ec0639174375b51d63f1412",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_PACKAGE_B_TEST_CHECKLIST.md": {
+      "file": "Instructions--GUI_PACKAGE_B_TEST_CHECKLIST.md.txt",
+      "sha256": "bef8dddd49ded68146d5606031793d301895a90a3e149e2456fcef89357b3b72",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_TERMINOLOGY_APPROVAL.md": {
+      "file": "Instructions--GUI_TERMINOLOGY_APPROVAL.md.txt",
+      "sha256": "619333d740b021e63e385ba86642dc53a8acc18f821e95ec2a83036b410277e3",
+      "original_prefix": ""
+    },
+    "Instructions/INSTALLER_ACCEPTANCE.md": {
+      "file": "Instructions--INSTALLER_ACCEPTANCE.md.txt",
+      "sha256": "c53f43bdd5ceea78254a271e12e085492de5b1692dab1842f7411d539c6247cf",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_PREVIEW_TEST_PLAN.md": {
+      "file": "Instructions--GUI_PREVIEW_TEST_PLAN.md.txt",
+      "sha256": "50771815a9e3dd7e898190b996fbe82cd41161b1e513ffe7ea8f3b48b40c6a10",
+      "original_prefix": ""
+    },
+    "Instructions/UI_LANGUAGE_REVIEW.md": {
+      "file": "Instructions--UI_LANGUAGE_REVIEW.md.txt",
+      "sha256": "a8a3075d5417ec379161c88fdfff8d15e3884e5da025adc285afbd76219341c3",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_WINDOWS_REFRESH_RETEST.md": {
+      "file": "Instructions--GUI_WINDOWS_REFRESH_RETEST.md.txt",
+      "sha256": "9c32dd88077894a9d36a49602aef05f062f784f34faf543bdb40f0d836820824",
+      "original_prefix": ""
+    },
+    "Instructions/INSTALLER_QUALIFICATION_PLAN.md": {
+      "file": "Instructions--INSTALLER_QUALIFICATION_PLAN.md.txt",
+      "sha256": "035a0d69ad4596a1b60ff7bf95c3e370abd49898ecd4660b44d2d4e291b48d7e",
+      "original_prefix": ""
+    },
+    "Instructions/MODEL_PREFLIGHT_SELECTION_RETEST_PL.md": {
+      "file": "Instructions--MODEL_PREFLIGHT_SELECTION_RETEST_PL.md.txt",
+      "sha256": "fa57ec10af37451cf8d3efda45e306e8a33ef6c5a004d60b085f6d76fc8bbfdc",
+      "original_prefix": ""
+    },
+    "Instructions/LOCAL_ASR_INSTALLER_RETEST_PL.md": {
+      "file": "Instructions--LOCAL_ASR_INSTALLER_RETEST_PL.md.txt",
+      "sha256": "798d18713ff3003fbe53e20f20162b3cfa7fa3d5a93a9ac492db2b0b3224dbd5",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_PACKAGE_A_RETEST.md": {
+      "file": "Instructions--GUI_PACKAGE_A_RETEST.md.txt",
+      "sha256": "76586553c88265d3265b1cac99292189284d905e774654240962014c10c1ffaa",
+      "original_prefix": ""
+    },
+    "Instructions/GUI_PACKAGE_A_TEST_CHECKLIST.md": {
+      "file": "Instructions--GUI_PACKAGE_A_TEST_CHECKLIST.md.txt",
+      "sha256": "0dfd46ed6bc4a05902e0bdd21c18242f892cea16197ee9a9ab02cff181c86642",
+      "original_prefix": ""
+    },
+    "WSL config/RUN_V03_LOCAL_LLM_BENCHMARK.md": {
+      "file": "WSL-config--RUN_V03_LOCAL_LLM_BENCHMARK.md.txt",
+      "sha256": "40a21334ed512929167a384b0dbfceb190626ebd0056662e763f1334f3b946a3",
+      "original_prefix": ""
+    },
+    "WSL config/FEEDBACK_FOR_V2.md": {
+      "file": "WSL-config--FEEDBACK_FOR_V2.md.txt",
+      "sha256": "9484a7d7c380ae2b0bbbdb4e97197b1bcc242a0e4a551d86d9534e39670a72d1",
+      "original_prefix": ""
+    },
+    "99-roadmap-v2.md": {
+      "file": "99-roadmap-v2.md.txt",
+      "sha256": "202c85b5dc7dd5e54d1bcd5a019226ec30aa87a06d864f6d2887d3d139b9aa67"
+    }
+  }
+}

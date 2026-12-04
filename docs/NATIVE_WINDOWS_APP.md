@@ -1,10 +1,8 @@
 # Windows application interface and lifetime
 
-Owner authorization: 2026-11-26; first target0.25.0. Preserve the approved HTML/CSS/JS workflow
-inside a native WPF Windows window using WebView2. The app has its own icon/process/taskbar identity,
-no PowerShell console and one window per installation/user. CLI/browser mode stays explicit. New native-only wording is paired in [EN/PL copy](desktop-ui-en-pl.csv);
-the approved application and installer workbooks are unchanged.
-A full rewrite of the approved editors as WPF controls is outside this implementation.
+The Windows application hosts the shared interface in a WPF window using WebView2, with its own
+icon/taskbar identity and one window per installation/user. It launches without a PowerShell
+console. Explicit browser/CLI modes remain available.
 
 ## Ownership and closing
 
@@ -34,7 +32,7 @@ creation-identity and OS-mutex recovery handles abandoned metadata at next start
 
 ## Packaging and runtime
 
-### Window preferences (0.25.1)
+### Window preferences
 
 Persist the Win32 normal rectangle and maximized state atomically before HWND destruction and
 after a short geometry debounce. Minimized windows retain their normal/maximized restore state.
@@ -58,7 +56,7 @@ Microsoft references checked 2026-11-26:
 [window placement](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowplacement),
 [DWM attributes](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute).
 
-### Startup and closing surfaces (0.26.1)
+### Startup and closing surfaces
 
 Resolve the first blank window from Windows app theme; thereafter use the cached application
 preference, preserving explicit light/dark versus system. Legacy appearance records retain their
@@ -73,31 +71,28 @@ Both Windows single-file executables compress their embedded .NET payloads. The 
 contains the native app and pinned runtime; ML/model dependencies remain explicit online downloads.
 No unsupported assembly trimming or new system runtime prerequisite is introduced.
 
-### Snapped geometry and AMD qualification (0.26.0)
+### Snapped geometry
 
 GetWindowPlacement may retain pre-Snap normal bounds. Normal windows now save GetWindowRect screen
 coordinates with an explicit marker, and restore them with SetWindowPos. Legacy workspace records
 and maximized normal rectangles retain SetWindowPlacement behavior; unavailable displays fall back
 safely. Debounced saves observe actual geometry immediately, retaining it through minimization.
-Minimum width480 permits half-screen use on smaller displays. A saved record wins on1080p too;
+Minimum width480 permits half-screen use on smaller displays. A saved record wins on 1080p too;
 without one, the centered default is bounded by the current work area. After updating, position or
 snap once and close to replace incomplete pre0.26.0 records.
 
-Native run45892474997 verifies real Win+Left and full process restart, all five desktop lifecycle
-cycles, accepted Personalization/closing/sidebar behavior and actual AMD DLL import without models.
 AMD ASR runs in a private HIP process owned by the native job; alignment/diarization use CPU.
-See [AMD scope and limits](AMD_EXPERIMENTAL.md) and [evidence](checkpoints/2026-11-26-snap-amd-evidence.json).
-No physical AMD inference qualification is implied.
+See [AMD scope and limits](AMD_EXPERIMENTAL.md).
 
 ### Build and dependencies
 
-Use the existing pinned.NET10 WPF toolchain and exact stable WebView2 SDK1.0.4370.26. Ship the
-SDK's actual license with existing.NET/uv notices; retain all owner-reviewed project/legal prose.
+Use the existing pinned .NET 10 WPF toolchain and exact stable WebView2 SDK 1.0.4370.26. Ship the
+SDK's actual license with existing .NET/uv notices; retain the project and upstream license notices.
 Use the shared Evergreen WebView2 Runtime. Check before launching Python; if unavailable, show
 an actionable native error and Microsoft's runtime page. No silent browser fallback or audio upload.
 Install/update copies the host and registers a direct desktop shortcut. Legacy rollback chooses
 browser launch when that retained version lacks desktop support. Removal accounts for the host
-and waits for the window to release files. No public release/signing/model downloads in this stage.
+and waits for the window to release files. Model downloads remain a separate explicit installation step.
 
 Sources checked 2026-11-26:
 
@@ -107,33 +102,13 @@ Sources checked 2026-11-26:
 
 ## Verification boundary
 
-Use model-free backend/JS lifecycle tests and real native WPF/WebView2/child-process tests. Verify
-restart recovery, file selection, no implicit queue start, save failure, busy decisions, focus,
-blocked external resources and absence of descendants after close/crash/removal. GPU/provider
-inference is not requalified by these tests. Existing owner passes and exact cloud spend remain.
-First public release and AMD research remain after native app delivery/qualification.
+Model-free backend/renderer and actual native WPF/process tests cover different boundaries.
+Native tests exercise recovery, file selection, paused queues, save failure, busy decisions,
+window focus, blocked page resources and owned-process cleanup. They do not prove GPU inference,
+provider retention or complete absence of network traffic. Dated results are in the
+[security review](security/2026-12-03-security-privacy-review-EN-v20.md).
 
-
-## Delivered qualification — 0.25.0
-
-Source9b8da316fc0a87fceebaf824f0342dc43788f004, native run45811242398 PASS. All four actual
-window cycles, real process/console checks, native close controls/bounds, renderer download/origin
-checks and restart/maintenance behavior pass with synthetic media.1201 local tests and17 integrations
-pass;65 previews reviewed. See [evidence](checkpoints/2026-11-26-native-windows-app-evidence.json).
-This qualifies the host/lifetime without repeating GPU/provider inference. Owner desktop review
-is the next boundary; first publication and AMD research remain later.
-
-## Delivered follow-up — 0.25.1
-
-Source1a665b33b24772f93c8c8aa7ec22c5a83a0aad08, Windows45885593097 PASS: four actual desktop
-cycles, saved normal/maximized bounds, off-screen/invalid fallback, minimized-instance activation,
-DWM setter results and16 exact caption-pixel comparisons from full-window captures. Shared browser
-preferences/player pass62 checks; local1205 tests and17 integrations pass. Centered opposite-theme
-shutdown cards preserve safe-save and worker lifetime.105 native previews reviewed; see
-[evidence](checkpoints/2026-11-26-window-personalization-evidence.json). Owner focused review follows;
-AMD(experimental), remaining release work and first public release stay after interface closure.
-
-## Native privacy controls in the0.26.3 test candidate
+## Native privacy controls
 
 The embedded window creates WebView2 with supported custom crash reporting enabled, stopping default
 Microsoft crash uploads, and disables reputation requests for its loopback-only content. External
@@ -148,7 +123,7 @@ Page-resource filtering is not a firewall for native browser/update services. Th
 test sampler now follows owned child processes outside the installation directory and still has
 sampling/UDP/service limitations. See the archived native inventory and prepared Windows test guide.
 
-The0.26.5 private native status also records the owning host PID and WebView2 BrowserProcessId,
-so a sampled process tree can be correlated with the actual embedded browser. This is diagnostic
-attribution metadata, not network filtering or evidence of packet contents. WebView2-originated
-HTTPS was observed on the owner's0.26.4 machine; purpose/instance attribution remains under review.
+Content-free native status records the owning host PID and WebView2 BrowserProcessId for
+attributing process observations. This is diagnostic metadata, not network filtering. The
+optional [main-browser filter](security/F11_FILTER_INTEGRATION.md) has its own narrower boundary;
+helpers, Python and OS services remain outside that control.

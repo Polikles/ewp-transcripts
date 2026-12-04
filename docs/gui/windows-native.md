@@ -16,7 +16,7 @@ geometry it uses the centered default. Windows brings an off-screen saved positi
 an available display. Personalization in Settings & About → User profile controls the title bar.
 Saving and shutdown progress appears centered in the opposite theme for contrast.
 
-Since0.25.0 the managed shortcut opens a dedicated EwP Transcripts window without PowerShell
+The managed shortcut opens a dedicated EwP Transcripts window without PowerShell
 or a separate browser. Opening the shortcut again brings that window forward. Closing saves pending
 files, workspace state and transcript edits before stopping the application. During active work choose
 Keep working, Wait and close, or Stop and close. Save failure keeps the window open. Restart restores
@@ -28,10 +28,10 @@ Microsoft's runtime page. .NET libraries are included. Window preferences and th
 live under `%LOCALAPPDATA%\EwPTranscriptsState\desktop`; work-state keeps its existing location.
 Explicit browser mode remains available through `launch.ps1 -Browser`; closing that browser leaves
 the server running, so stop it with Ctrl+C in its terminal. Restoring a retained version older
-than0.25.0 uses its browser launch mode.
+than 0.25.0 uses its browser launch mode.
 
 
-This page covers source-checkout setup/repair. For the new managed wizard and terminal bundles, use [Installation and updates](installation.md). Managed private FFmpeg is below its installation root, not the separate source-checkout default. The application workflow was owner-tested on Windows 11; new managed installation acceptance is recorded separately.
+For managed wizard/terminal packages, use [Installation and updates](installation.md). The following commands cover source-checkout setup/repair; its private FFmpeg location differs from a managed installation.
 
 1. Follow [Installation and updates](installation.md) for Git, uv, the NVIDIA Windows driver and Microsoft Visual C++ x64 runtime.
 2. In a separate Windows checkout, run `powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1 -Install`.
@@ -51,7 +51,7 @@ The source commands above otherwise describe the NVIDIA baseline. See the
 At first launch the blank startup window follows Windows light/dark appearance. Later launches
 use the saved application theme; system selection continues following Windows. Loading and empty
 closing surfaces use that same background, while the centered save/shutdown popup keeps its
-contrasting theme. Left and right half-screen Snap restoration is owner-confirmed.
+contrasting theme. The saved position includes left and right half-screen Snap placements.
 
 ## Repair
 
@@ -66,20 +66,19 @@ This restores locked TorchCodec/pyannote packages and the private FFmpeg runtime
 
 Models normally live below `%USERPROFILE%\.cache\huggingface`. Native paths such as `C:\Users\name\Podcast files\Żółć.wav` remain native; use ordinary user directories. System directories and symlink/junction targets are blocked. Portable profiles do not copy recordings: move output/media trees separately and check missing paths.
 
-If older model setup reports `Blocked import of regex`, update and rerun the same model command. Current language-data setup uses an isolated child outside the checkout; no disabling of NLTK import security is needed. Native install, local/cloud workflow and restart checks have passed owner tests on Windows 11 x64/RTX 3090; this does not qualify every machine.
+If older model setup reports `Blocked import of regex`, update and rerun the same model command. Current language-data setup uses an isolated child outside the checkout; no disabling of NLTK import security is needed. The tested reference is Windows 11 with RTX 3090; other configurations may behave differently.
 
 ## Experimental main-window privacy filter
 
 In Settings and information > Privacy and telemetry, the Windows window has a switch to
-block non-loopback connections from its main browser process. This test candidate starts
-disabled. Changes require administrator permission from the SAME Windows account. After
+block non-loopback connections from its main browser process. The filter is disabled by default. Changes require administrator permission from the SAME Windows account. After
 enabling, save your work and restart EwP; disabling removes the owned outbound block first.
 Use Refresh filter status to check configuration, or Try disabling the filter if its state
 cannot be confirmed. The browser edition has no such switch.
 
 The setting applies to matching EwP windows on this computer. Helper processes, Windows
 services and Python/cloud transport are outside its scope; it is not a guarantee of zero
-network traffic. This candidate requires Windows11 24H2+ and compatible built-in security
+network traffic. The filter requires Windows 11 24H2+ and compatible built-in security
 components/settings. It keeps the regular profile and Evergreen updates. Updates/repair
 preserve the preference. Uninstall and rollback to a version without this feature clean up
 the owned filter first and can request same-account UAC. A cancelled/failed cleanup stops

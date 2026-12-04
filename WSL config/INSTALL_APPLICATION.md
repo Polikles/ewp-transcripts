@@ -1,8 +1,8 @@
-# Install the internal preview
+# Install from a source checkout
 
 For the current guided setup and normal updates, use [Installation and updates](../docs/gui/installation.md) ([PL](../docs/gui/pl/installation.md)). The manual locked-environment equivalent below remains available.
 
-The supported installation is a source checkout synchronized from the committed
+This procedure creates a source checkout synchronized from the committed
 `uv.lock`. Installation does not download transcription models.
 
 ## 1. Clone into the Linux filesystem
@@ -14,8 +14,8 @@ git clone https://github.com/Polikles/ewp-transcripts.git ewp-transcripts
 cd ewp-transcripts
 ```
 
-The repository is public but `0.22.2` is an internal beta. No public version
-tag or hosted release exists; use the intended commit on `main`.
+Use a reviewed release tag for a fixed published version, or main for current development.
+Published installer packages are available separately in GitHub Releases.
 
 ## 2. Install the locked environment
 
@@ -26,7 +26,7 @@ uv run --locked transcriber --version
 uv run --locked transcriber --help
 ```
 
-Expected application version: `0.22.2`. Help must list `gui`, `doctor`, `inspect`, `dry-run`,
+The printed version must match the selected source/tag. Help lists `gui`, `doctor`, `inspect`, `dry-run`,
 `transcribe`, `export`, `revise`, `translate`, `dictionary`, `benchmark`, and `clean`.
 
 ## 3. Check the machine before model setup

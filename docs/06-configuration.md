@@ -87,12 +87,11 @@ defaults are deliberately conservative:
 
 Individual `detect_*` switches may disable a warning, and `analyze = false` disables all
 four. Diagnostics never normalize, repair, or otherwise modify input audio. These
-thresholds are an initial operational baseline and must be recalibrated on the future
-larger dataset.
+thresholds are conservative diagnostics, not calibrated recognition-quality guarantees.
 
 ## 4. `accurate` preset
 
-The MVP preset is optimized for an RTX 3090 and prioritizes quality. It should define:
+The MVP preset is optimized for an RTX 3090 and prioritizes quality. It defines:
 
 - `large-v2` by default, selected through ADR-0007's initial project benchmark;
 - CUDA `float16`;

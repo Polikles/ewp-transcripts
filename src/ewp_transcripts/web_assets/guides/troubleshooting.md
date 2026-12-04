@@ -47,3 +47,12 @@ Playback needs all unchanged source tracks. Reload recording audio after restori
 ## Terminal messages
 
 The ONNX `/sys/class/drm` device-discovery warning can appear in WSL even when CUDA is working; use doctor and actual task results to distinguish a failure. Wav2Vec2 `masked_spec_embed` initialization text is a model-loader warning and is not by itself proof that the transcription failed; do not train a model just to silence it. If a task fails, inspect its actual failure code and speech-runtime details. Normal browser audio seeking/closing can abort an HTTP stream; routine disconnects are handled without treating them as an ASR failure. A new unhandled traceback should be reported with its operation and code, without private payloads.
+
+## Profile import and save conflicts
+
+Version 0.27.0 can report `GUI_WORKSPACE_NAME_EXISTS` when closing after a profile import.
+In Saved work, explicitly select the intended saved workspace and save current work there
+instead of Save as new. Do not select or overwrite a different record merely to dismiss the error.
+Repeat import after editing/saving can also report `GUI_PROFILE_INVALID` and create duplicate
+names. Keep separate backups and avoid repeated import as a recovery method; these defects are
+listed in the release notes. Do not delete the only saved copy to force another import.

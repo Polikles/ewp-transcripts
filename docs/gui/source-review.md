@@ -18,7 +18,7 @@ The recording whose transcript is open has a strong outline in both the left rec
 
 Set display names and check each block's speaker assignment. Add speaker creates an editable identity for this revision; it is not automatic voice recognition or a new ASR run. Reassign an in-use speaker's blocks before removing it.
 
-Choose a YTT color profile. Example default is the initial choice; EwP Brand® is the owner's podcast identity preset. Preview displays the selected colors, Apply uses them for this recording and Save creates a reusable custom profile. Existing per-speaker overrides are retained. Colors affect future YTT exports; files already exported remain unchanged. SRT does not carry the YTT palette.
+Choose a YTT color profile. Example default is the initial choice; EwP Brand® is the EwP visual identity preset. Preview displays the selected colors, Apply uses them for this recording and Save creates a reusable custom profile. Existing per-speaker overrides are retained. Colors affect future YTT exports; files already exported remain unchanged. SRT does not carry the YTT palette.
 
 ## 3. Review transcript and listen
 

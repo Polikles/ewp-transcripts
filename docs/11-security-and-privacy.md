@@ -1,13 +1,10 @@
-# Security and Privacy
+# Security and privacy
 
-This is the technical security/privacy contract. The owner accepted EN v19 and its remaining
-limitations on 2026-12-03. The final self-contained [EN report](security/2026-12-03-security-privacy-review-EN-v20.md)
-and [PL report](security/2026-12-03-security-privacy-review-PL-v20.md) retain findings, remediation,
-tests and accepted boundaries. User policies ([EN TXT](security/privacy-policy-EN-v2.txt),
-[PL TXT](security/privacy-policy-PL-v2.txt)) are owner-approved. Their effective date is the first
-public policy publication, independent of the application release; later changes carry revision
-dates. Approval is complete; public publication has not occurred.
-Framework applicability/mapping follows separately. No public release or attestation is implied.
+This document specifies the application's data and trust boundaries. Public privacy policies
+are available in [EN](security/privacy-policy-EN-v2.txt) and [PL](security/privacy-policy-PL-v2.txt),
+effective since 2026-12-03. The dated self-contained review records findings, remediation and
+test limitations: [EN](security/2026-12-03-security-privacy-review-EN-v20.md) /
+[PL](security/2026-12-03-security-privacy-review-PL-v20.md).
 
 ## 1. Threat model
 
@@ -105,35 +102,22 @@ Early public releases may be unsigned under [release policy](RELEASE_POLICY.md).
 attestations are prioritized but not implemented by this documentation task; they establish
 verifiable provenance, not a Windows trusted signature or an absence of vulnerabilities.
 
-## 6. Policy and review status
+## 6. Published policy and controls
 
-The approved EN/PL policies describe actual data locations/content, retention/deletion after
-success/failure/crash/uninstall, plaintext files and OS protections, source-path metadata, optional
-transfers/routing, downloads, consent/credentials, native runtime connections, support sharing and
-contact. PRIV-01 approval is complete, as are the general report and residual-risk review. The
-policy becomes effective on first public policy publication and records later modification dates;
-no calendar publication date, provider guarantee or legal-role/framework result is invented.
-Publication remains separate.
-
-## 7. Internal review and current hardening
-
-The original [v1](security/archive/2026-11-28-security-privacy-review-EN-v1.md) and subsequent
-intermediate reports remain immutable. Each report has a separate local commit. The owner accepted
-[v19](security/archive/2026-12-03-security-privacy-review-EN-v19.md) and limitations; final EN/PL v20
-consolidates the full first-to-current comparison without requiring archive navigation. The old
-[EN v1 policy](security/privacy-policy-draft-EN-v1.txt) remains a historical draft; use the updated
-approved v2 policies for current wording. The report/policy approval prerequisite is complete;
-attestations/release work is next in the plan. This editing task does not publish or run workflows.
+The privacy policy describes stored/transferred data, plaintext files and OS protections,
+source-path metadata, retention/deletion, optional cloud routing, downloads, consent, credentials,
+native runtime connections and support sharing. Its effective date is independent of the app
+release date. Revisions retain their own publication dates and corresponding EN/PL text.
 
 Known dependency telemetry is disabled through supported process-scoped opt-outs at package startup and in installer/setup children. Settings/CLI can verify and restore controls without ML imports or network I/O; queue/job checks record unexpected reactivation as `TELEMETRY_REACTIVATED_DISABLED`. This validates known configuration, not all third-party behavior or prior packets. pyannote documents opting out explicitly, including in the [pinned 4.0.7 README](https://github.com/pyannote/pyannote-audio/blob/4.0.7/README.md#telemetry); [HF](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables) and [Xet](https://huggingface.co/docs/hub/main/en/xet/telemetry) support the corresponding opt-outs. No global OS preferences or other applications' telemetry settings are changed.
 
 Provider correction/translation/readiness transports reject redirects and cap actual response reads. Loopback text APIs bypass inherited proxies. Local is a trust boundary, not permission to disclose paths or text unnecessarily; dynamic filenames use text nodes, default worker logs avoid recording identifiers, and owned state uses private atomic files. [Windows scenarios](security/windows-validation-scenarios.md) cover remaining host/egress verification.
 
-Owner deployment scope is a trusted single-user physical machine; no app multi-account service or broader API-authentication feature is requested. OS credentials remain per OS user. Loopback is not per-user API authentication; do not expose the GUI publicly. This tradeoff preserves the desktop workflow and does not claim resistance to malware already executing on the trusted host.
+The deployment scope is a trusted single-user physical machine, not a multi-account service. OS credentials remain per OS user. Loopback is not per-user API authentication; do not expose the GUI publicly. This tradeoff preserves the desktop workflow and does not claim resistance to malware already executing on the trusted host.
 
-All OpenRouter payloads now request `data_collection=deny` with no weaker-policy fallback. Owner chose deny-only, not mandatory ZDR. The ASR endpoint does not support per-request provider pinning: variable routing remains explicitly accepted to preserve cloud ASR, with a warning. Costs are bounded against all catalog routes rather than a falsely assumed provider allowlist. Provider declarations/retention remain outside independently verifiable app control. Text correction/translation now require an explicit model-bound downstream provider selection. The request uses only/order with that slug, no provider fallback, and deny. Changing model invalidates the selection; route changes invalidate exact persisted consent and resume fingerprints. Provider lists are fetched only by an explicit unauthenticated metadata action. `allow_fallbacks=false` alone never constituted a provider selection.
+All OpenRouter payloads now request `data_collection=deny` with no weaker-policy fallback. ZDR is not mandatory. The ASR endpoint does not support per-request provider pinning: the actual downstream provider may change, and the interface warns about that limit. Costs are bounded against all catalog routes rather than a falsely assumed provider allowlist. Provider declarations/retention remain outside independently verifiable app control. Text correction/translation now require an explicit model-bound downstream provider selection. The request uses only/order with that slug, no provider fallback, and deny. Changing model invalidates the selection; route changes invalidate exact persisted consent and resume fingerprints. Provider lists are fetched only by an explicit unauthenticated metadata action. `allow_fallbacks=false` alone never constituted a provider selection.
 
-Third-party media/ML/network/native code is an explicit boundary. Our code/configuration/tests cannot establish its implementation quality or universal safety. Checkpoints are trusted-code inputs: inspected pyannote loading uses `weights_only=False` and Lightning loading. Dependency advisory relevance must name the actual function/path, not equate a scan count with confirmed exploits. Pins remain unchanged in this batch; compatible updates need separate runtime qualification.
+Third-party media/ML/network/native code is an explicit boundary. Application code, configuration and tests cannot establish its implementation quality or universal safety. Checkpoints are trusted-code inputs: inspected pyannote loading uses `weights_only=False` and Lightning loading. Dependency advisory relevance must name the actual function/path, not equate a scan count with confirmed exploits. Dependency updates require compatible-runtime qualification.
 
 For CLI correction, choose `--openrouter-provider <slug>` with `--model <model>` or configure:
 
@@ -153,7 +137,7 @@ Neither selection nor deny independently verifies the provider's actual storage 
 We cannot guarantee fully offline operation or the absence of all external connections. Supported
 opt-outs, explicit model/language preparation, cache-only adapters, synthetic offline model checks
 and native controls limit known dependency network paths. A complete disconnected GUI workflow
-was not performed; the owner accepted this disclosed limit on 2026-12-03, not a new test PASS.
+has not been qualified; configuration checks do not prove absence of all network traffic.
 
 Actual private traces identified runtime component-update traffic and Microsoft account-profile/
 image requests with authentication/account metadata. This did not demonstrate an audio/transcript
@@ -164,6 +148,5 @@ The Windows experimental filter is optional/default OFF. It covers the measured 
 selector across matching EwP copies on the computer; five measured helpers, Python/cloud clients
 and OS brokers remain outside. Same-account UAC/restart and partial/full verification semantics
 apply. Finite suppression observations and normal UI/repair/uninstall PASS are not direct WFP
-packet-denial or comprehensive isolation proof. The owner accepted these residual limits; the
-historical F11 finding remains recorded. Do not silently enable the filter or promise silent OS/
+packet-denial or comprehensive isolation proof. The dated review records these residual limits and the original F11 finding. Do not silently enable the filter or promise silent OS/
 vendor behavior. Recheck components and compatibility at each functional batch/release.

@@ -1,12 +1,5 @@
 # Definition of Done — MVP
 
-Owner scope update (2026-11-20): the current [roadmap scope](99-roadmap-v2.md#owner-scope-and-current-status--2026-11-20)
-controls required work. The old comparative correction/translation/public-corpus/general-dictionary/model/hardware benchmark
-programs are removed from the active plan by the owner revision2026-11-27. Existing tooling/evidence
-remains; annotated-quality deferrals remain unscheduled, not project completion gates. Existing
-unit/integration, security, data-lineage and packaging checks remain required; preserve all accepted
-historical evidence. This is a practical podcast/recording workflow tool.
-
 The MVP is complete when the following conditions are met.
 
 ## Functionality
@@ -47,7 +40,7 @@ review, iterative cue-readability evidence, and final hashes are recorded in
 
 ## Security and reliability
 
-- [x] Offline tests perform no network requests.
+- [x] Scoped offline-adapter/worker checks reject known runtime downloads and Python network access. Full native/OS offline behavior is not guaranteed.
 - [x] Tokens do not occur in logs or results.
 - [x] Failed jobs do not create final results JSON files.
 - [x] Existing files are never overwritten.

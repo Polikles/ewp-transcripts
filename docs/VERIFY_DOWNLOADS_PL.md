@@ -25,7 +25,7 @@ skryptów pobierania lub ZIP-ów, których chcesz użyć. Sprawdź wersję, comm
 w manifeście. Aby dodatkowo sprawdzić repozytorium obecnie używające tej nazwy, powtórz test
 bez `--bundle`, korzystając z zapytania do GitHub. Lokalna attestacja potwierdza tożsamość
 z momentu wystawienia i nie wykrywa późniejszych zmian nazw repozytorium. Weryfikacja może
-wymagać pobrania danych zaufania lub uwierzytelnienia w API; nie gwarantujemy pracy offline.
+wymagać pobrania danych zaufania lub uwierzytelnienia w API; nie gwarantuję pracy offline.
 Nie wpisuj tu kluczy API/HF i nie wyłączaj zabezpieczeń systemu, aby uruchomić instalator.
 
 Jeśli masz kompletny katalog kandydata i sprawdzone źródła, Python 3.12 i GitHub CLI pozwolą

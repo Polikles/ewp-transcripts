@@ -11,30 +11,29 @@ and selected models are already downloaded explicitly during installation.
 |0.26.0, native desktop |216719416 |206.68 |76366433 |
 |0.26.1 qualified internal delivery |142183758 |135.60 |76733622 |
 
-The0.26.0 bundle's largest compressed members are desktop EXE59371920bytes, uv15226897bytes,
-mono font733741bytes and Montserrat216013bytes. The whole unpacked bundle is177675372bytes;
-the desktop executable accounts for141220088bytes. No venv/cache, audio/transcripts, model
+The0.26.0 bundle's largest compressed members are desktop EXE59371920 bytes, uv15226897 bytes,
+mono font733741 bytes and Montserrat216013 bytes. The whole unpacked bundle is177675372 bytes;
+the desktop executable accounts for 141220088 bytes. No venv/cache, audio/transcripts, model
 snapshots or torch/ROCm wheels are embedded. The outer wizard also carries its own .NET runtime.
 
 EnableCompressionInSingleFile on both self-contained Windows executables reduces the final
-installer by34.39% against0.26.0. The desktop EXE alone drops to65419679bytes. Outer ZIP compression
+installer by34.39% against0.26.0. The desktop EXE alone drops to 65419679 bytes. Outer ZIP compression
 already worked well, so its size barely changes; the main saving is the outer wizard's runtime.
 No framework update, system .NET prerequisite, unsupported WPF trimming, deleted license or
 removed application feature is required. Compression can add startup decompression work; actual
 Windows startup/lifecycle qualification passed:47 installer groups,18 filesystem cases and six
 desktop cycles in run45899926602. No physical GPU inference is implied.
 
-## Further slimming — closed
+## Compression tradeoff
 
-Owner2026-11-27 accepts the compressed self-contained installer at this size. No minimal downloader,
-shared-runtime restructuring or further slimming is planned. A downloader would add another trusted
-network/retry/recovery step before application dependency preparation, without changing the total
-necessary payload. Keep current package integrity, runtime independence and online dependency/model
-setup. This conclusion closes the earlier evaluation; it is not a pending release decision.
+The self-contained package avoids requiring a separate .NET installation. A smaller downloader
+would add an earlier trusted network/retry/recovery step before dependency preparation without
+removing the total runtime payload. Compression reduces download size at the cost of startup
+decompression. Models and ML dependencies are downloaded explicitly during setup.
 
-Exact measured inventories and final qualification status are in
-[installer-size evidence](checkpoints/2026-11-26-installer-size-evidence.json). Preserve all prior
-installer bytes. Early public artifacts may be unsigned under the revised release policy. Later signing procedure/keys remain outside Git.
+These measurements describe the dated versions in the table, not a byte-size promise for later
+releases. Exact inventories are in [the dated evidence](checkpoints/2026-11-26-installer-size-evidence.json);
+current release sizes are recorded in their release metadata.
 
 Primary implementation reference:
 [.NET single-file compression](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview#compress-assemblies-in-single-file-apps).

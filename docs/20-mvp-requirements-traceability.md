@@ -1,10 +1,8 @@
 # MVP requirements traceability
 
-Current scope is governed by the [current owner roadmap](99-roadmap-v2.md). The old broad research/benchmark
-programs are removed; annotated-quality deferrals remain unscheduled. GTX1070/telemetry is cancelled. Preserve
-accepted Windows/WSL/local/cloud, recovery, native UI/lifecycle and installer passes. Full profile
-exchange remains provisionally accepted; physical AMD and other-card inference are not qualified.
-The [documentation audit](DOCUMENTATION_AUDIT.md) reconciles these rows with current code/evidence.
+This matrix maps requirements to implementation and evidence. [Product scope](01-product-scope.md)
+and [the roadmap](99-roadmap-v2.md) distinguish current behavior from planned work. Profile
+saved-work import has known conflicts; physical AMD/other-GPU inference remains unqualified.
 
 This matrix audits every normative requirement against production code, automated
 tests, and accepted external evidence. It is a release-control document, not a claim
@@ -135,14 +133,14 @@ not a blanket claim of physical GPU or every platform/input quality.
 | --- | --- | --- |
 | FR-L00, FR-L01, FR-L02, FR-L13, FR-L16 | implemented | Shared web application services, bundled assets, loopback API/version checks; native WPF host embeds the same frontend. `test_web_server.py`, `test_desktop_windows.py`, native checkpoints. |
 | FR-L03, FR-L17, NFR-020 | verified | Safe filesystem/picker guards, Host/Origin/CSRF/CSP, escaping and verified export-download identity are delivered. `web_downloads.py`, `test_web_downloads.py`, `test_web_filesystem.py`; accepted package A/B evidence. |
-| FR-L04, FR-L05 | implemented | Inspect/dry-run/staging, explicit single-worker start, cancellation and durable pending-media/workspace restoration. `cancellation.py`, `web_recovery.py`, `test_web_recovery.py`, workspace and native lifecycle tests; owner recovery acceptance retained. |
-| FR-L06, FR-L07 | implemented | Anchored immutable source reviews/exports and saved drafts/recovery use existing revision services. Current owner workflow passes retained; full profile exchange remains provisional. |
+| FR-L04, FR-L05 | implemented | Inspect/dry-run/staging, explicit single-worker start, cancellation and durable pending-media/workspace restoration. `cancellation.py`, `web_recovery.py`, `test_web_recovery.py`, workspace and native lifecycle tests; recovery regression evidence retained. |
+| FR-L06, FR-L07 | implemented | Anchored immutable source reviews/exports and saved drafts/recovery use existing revision services. Profile saved-work import has known conflicts; see current release notes. |
 | FR-L08, FR-L09 | verified | Non-final correction/translation candidates, exact-lineage manual review/audit/export; retain prior external qualification without a new paid pilot. |
 | FR-L10 | verified | Dictionary identity/version/provenance, proposal review and immutable project publication are delivered. |
 | FR-L11, FR-L12 | implemented | Coded failures, scoped disclosure/consent, no artifact/browser-secret persistence; optional OS credential save/read/delete and saved-key connection check are delivered in `credentials.py` and focused tests. |
 | FR-L14, FR-L15, NFR-018 | implemented | About/license/version, responsive keyboard/palette/theme, mixed playback/seeking/speed and native Personalization. Playback highlighting is removed. Actual200% browser zoom and full profile transfer are upcoming-release scenarios; record results/exceptions, not assumed passes. |
-| FR-L18 | implemented | Per-job language/speakers/model and explicit planning/staging, pending selections and paused recovery; current owner workflow/restart passes retained. |
-| NFR-017, NFR-019 | implemented | Shared web/service/offline assets, Windows/WSL owner evidence and native lifecycle regression. Docker is not a retained qualification gate; offline local operation requires explicitly installed models. |
+| FR-L18 | implemented | Per-job language/speakers/model and explicit planning/staging, pending selections and paused recovery; workflow/restart regressions retained. |
+| NFR-017, NFR-019 | implemented | Shared web/service/offline assets, Windows/WSL execution evidence and native lifecycle regression. Bundled GUI assets and prepared cache-only resources are checked; complete native/OS offline behavior is not guaranteed. |
 
 ## Current managed hardware preflight
 

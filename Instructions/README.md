@@ -5,12 +5,12 @@
 For the numbered GUI workflow, use the [per-stage guides](../docs/gui/README.md); full guides
 are also bundled in the application for offline reading.
 
-This is the current operator entry point for the internal command-line application. It
-covers every shipped command. The application is not yet a public release.
+This runbook covers advanced CLI operations. Published packages are available from GitHub Releases;
+the installed application retains terminal access.
 
 ## 1. Install and prepare the machine
 
-Use the maintained [installation guide](../docs/gui/installation.md) for Windows 11 x64 or WSL2 Ubuntu 24.04/26.04, explicit pinned-model setup and ordinary updates. The complete GUI manuals are available in [English](../docs/gui/README.md) and [Polish](../docs/gui/pl/README.md), including offline help. This file covers advanced terminal operations; its CLI prepare/preview/apply names are not the GUI's button sequence.
+Use the maintained [installation guide](../docs/gui/installation.md) for Windows 11 or WSL2 Ubuntu 24.04/26.04, explicit pinned-model setup and ordinary updates. The complete GUI manuals are available in [English](../docs/gui/README.md) and [Polish](../docs/gui/pl/README.md), including offline help. This file covers advanced terminal operations; its CLI prepare/preview/apply names are not the GUI's button sequence.
 
 From the transcriber checkout:
 
@@ -24,7 +24,9 @@ uv run --locked transcriber revise COMMAND --help
 
 The GUI plans every unqueued selection, supports grouped tracks, local/cloud ASR, optional LLM correction/translation and manual review. It no longer has a separate Inspect step or redundant preparation button. Use [the current per-stage guides](../docs/gui/README.md) for its exact actions. Terminal `inspect` remains available. Closing the browser does not stop a running job; save work before stopping the server.
 
-RTX3090/24GB is the tested reference. Fully local ASR is recommended with a compatible NVIDIA GPU and12GB+ VRAM; smaller configurations may work but are untested/unguaranteed and should use cloud ASR. See [exact CUDA/architecture/driver policy](../docs/HARDWARE.md). Broad benchmarks/hardware studies are optional; the historical private benchmark procedures linked later are research tools, not installation or normal workflow gates.
+For fully local ASR, I recommend NVIDIA RTX 30xx or newer with 12+ GB VRAM, 32 GB RAM,
+a CPU with at least 8 cores and an SSD with at least 25 GB free plus media/model/output space.
+Below 12 GB VRAM, I recommend cloud transcription. See [hardware and driver guidance](../docs/HARDWARE.md).
 
 For detailed WSL setup/maintenance references, see [system requirements](../WSL%20config/SYSTEM_REQUIREMENTS.md), [WSL installation](../WSL%20config/INSTALL_WSL.md), [tools](../WSL%20config/INSTALL_TOOLS.md), [CUDA](../WSL%20config/CUDA_SETUP.md), [application setup](../WSL%20config/INSTALL_APPLICATION.md), [Hugging Face access](../WSL%20config/HUGGING_FACE_TOKEN.md), [model preparation](../WSL%20config/MODEL_SETUP.md) and [offline mode](../WSL%20config/OFFLINE_MODE.md).
 

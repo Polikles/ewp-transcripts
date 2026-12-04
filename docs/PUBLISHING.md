@@ -8,41 +8,29 @@ is false. Pushes, pull requests, schedules, tags and dispatch by other actors ca
 Reruns also require the triggering actor to be the owner. Concurrency never cancels a publication
 already in progress. This explicit action is the maintainer's release decision under the policy.
 
-The connected GitHub tools used for development can read runs/artifacts but do not expose Release
-creation or binary asset upload. The developer VM's SSH Deploy Key is not a REST API token. This
-manual workflow provides the needed capability without putting a PAT or signing key on the VM.
+The publisher uses a repository-scoped ephemeral workflow token. SSH source/tag access is a
+separate mechanism; an SSH Deploy Key is not an API token.
 
 ## Review and trigger
 
-Current0.27.0 is **published and independently verified**; owner run47182537792 succeeded.
-See [publication/verification](../releases/0.27.0/post-publication-verification.json). The live
-index now has status=published, so the candidate publisher refuses it. Do not dispatch it again
-for that version; preserve the immutable assets/tag. The instructions below apply to the next
-fresh reviewed candidate. Website deployment is separate: [Pages](PAGES.md).
+Use a fresh reviewed candidate. The publisher refuses a version whose index is already marked
+published or whose Release/draft already exists. Never republish or overwrite an earlier version.
+Website deployment is separate: [Pages](PAGES.md).
 
-1. Review `releases/<version>/CHECKLIST.md`, the exact candidate/source/verification results,
-   unsigned status and known limits. `RELEASE_BODY.md` is the proposed public EN/PL description.
-   The approved security report/privacy policy do not need another approval.
-2. Explicitly approve the public0.27.0 release/tag after reviewing the candidate. The maintainer
-   agent then creates/pushes `v0.27.0` at the attested source through the existing SSH Deploy Key;
-   no force update and no API credential. The workflow requires that exact tag already to exist.
-3. Log in as **Polikles** and open [Publish reviewed release](https://github.com/Polikles/ewp-transcripts/actions/workflows/release.yml).
-4. Choose **Run workflow**, branch **main**, the reviewed version (initially **0.27.0**), and
-   explicitly check **approve_publication**. Running without that check skips publication.
-5. Choose **Run workflow** to authorize the actual public Release and exact reviewed assets.
-   This is a real publication operation, not a test or a draft-only request.
-6. After success, retain the receipt and complete independent anonymous public downloads,
-   bootstrap URL checks, repository publication metadata and then Pages. A successful authenticated
-   draft download is not the final anonymous-download check.
+1. Review releases/<version>/CHECKLIST.md, candidate/source/verification results, actual signing
+   status and known limits. RELEASE_BODY.md is the proposed public description.
+2. Obtain publication approval and push the exact source tag v<version> before the manual job.
+   Tag the attested application source, not a later tooling/publication commit. Never force-move it.
+3. As the repository owner, open [Publish reviewed release](https://github.com/Polikles/ewp-transcripts/actions/workflows/release.yml).
+4. Choose Run workflow on main, enter the exact reviewed version and check approve_publication.
+   The checked-in default is not permission to republish that version.
+5. Run the workflow to authorize public publication of the exact reviewed assets.
+6. Retain the receipt and independently check anonymous downloads, bootstrap URLs and metadata.
+   An authenticated draft download does not substitute for the final public check. Update Pages.
 
-For0.27.0 the attested source is `a441d46d94b8818de5ae603a239ed2a1748e83b3`, original successful
-build run `47139470806`. The publication workflow itself lives in a later documentation/tooling
-commit; **do not tag its HEAD instead of the attested application source**. Its checked-in index
-selects the exact build source/run/hashes. No source SHA supplied by a downloaded file alone is trusted.
-
-The seven-day CI candidate expires on **2026-12-10**. Exact bytes and provenance also survive in
-the maintainer's VM delivery archive. If staging expires before publication, stop and arrange
-reviewed restaging of those same bytes; do not silently rebuild under the handed-over version.
+Keep exact candidate/provenance copies beyond temporary CI retention. If staging expires before
+publication, arrange reviewed restaging of those same bytes, rather than rebuilding under an
+already assigned version.
 
 ## Enforced sequence
 
@@ -69,8 +57,7 @@ or blind retry follows a failure.
 After the final API switch, publication may already have happened even if a subsequent response,
 receipt write or artifact upload fails. **Inspect the actual Release/tag before retrying.** The
 workflow refuses an existing release rather than repairing or overwriting it automatically.
-Live mutation behavior is first exercised by the owner's publication dispatch; local tests and
-read-only candidate verification do not claim that a real publication already occurred.
+Local/read-only verification does not itself publish a release; inspect actual remote state after the manual operation.
 
 ## Permissions, cost and trust
 
@@ -78,7 +65,7 @@ Only this explicitly dispatched job gets `contents: write` and `actions: read`. 
 attestation-write, account-wide PAT, developer certificate or persistent Git credentials. Its
 ephemeral GitHub token is repository-scoped and is not placed in manifests, command arguments or
 the receipt. Referenced Actions are pinned. The job uses a standard public Ubuntu runner,
-20-minute timeout and7-day receipt retention; paid budgets stay zero. It uploads/downloads the
+20-minute timeout and 7-day receipt retention; paid budgets stay zero. It uploads/downloads the
 existing distribution, with no ML inference, models, new signing service or paid provider call.
 Keep the final assets/provenance independently of temporary CI retention.
 
@@ -103,8 +90,8 @@ Official interfaces checked2026-12-03:
 The official [Release API](https://docs.github.com/en/rest/releases/releases#create-a-release)
 requires Workflows-write when an explicit target has different workflow files relative to the
 default branch. `GITHUB_TOKEN` cannot be granted that permission. The [update endpoint](https://docs.github.com/en/rest/releases/releases#update-a-release)
-has the same constraint. This matters because the attested app source predates the new publisher
-workflow; do not broaden credentials or silently tag the newer main commit.
+has the same constraint. The attested app source can predate a publisher workflow change; do not silently tag a newer
+main commit or broaden credentials to bypass that source binding.
 
 Therefore tag creation is an owner-approved SSH step BEFORE the manual job. The publisher checks
 that tag's exact commit, leaves the Release API's unused `target_commitish` at its default, and

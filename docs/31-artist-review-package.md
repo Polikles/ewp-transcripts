@@ -1,7 +1,7 @@
 # Frontend-only artist review package
 
-The owner requested this package for the artist who supplied the interface artwork.
-It is a private visual reference, not a transcription application release.
+This tool builds a synthetic visual reference for interface/artwork review, not a transcription
+application release.
 
 Unzip the complete package and open `ewp-gui-review/index.html` in Chrome or Edge. No Python,
 server, transcription runtime, account, API key, model or network connection is required. Keep
@@ -20,7 +20,7 @@ Open `icon-inventory.html` for previews and `icon-inventory.json` for the machin
 
 - Custom: EwP logo, animated gear and light/dark background patterns.
 - Third-party: seven Lucide 1.71.0 SVGs, with each file and interface use listed. The unused split
-  SVG is identified as a reserved handoff asset, not falsely claimed to be a visible control.
+  SVG is listed separately from visible controls.
 - Generic/CSS/text: workflow pending/complete/error/skipped states, status glyphs, selection
   markers, numbered stages, speaker dots, connection lights and language-information indicator.
 - Browser/OS native: audio play/pause/volume/seek/menu, selects, checkboxes, number steppers,
@@ -30,11 +30,11 @@ Open `icon-inventory.html` for previews and `icon-inventory.json` for the machin
 The artist should provide named SVG files, suitable viewBox sizes, light/dark and semantic-state
 variants, animated and reduced-motion gear behavior, a contact sheet and attribution/license
 notes. Preserve readable small sizes, keyboard/focus semantics and a text equivalent for every
-state. Custom assets will be integrated as a separate task when supplied.
+state.
 
 Code is AGPL-3.0-only. Identity artwork retains `assets/brand/LICENSE-ASSETS.txt` restrictions;
 no new public redistribution license is granted. Original credits and Lucide ISC/font OFL notices
-are included. The owner authorized sharing this reference with the artist; it is not published.
+are included. Review these license restrictions before sharing or redistributing the demo.
 
 ## Rebuild
 
@@ -53,6 +53,4 @@ unchanged by this package.
 The optional Playwright check is `tools/check_artist_review.py --package /unpacked/ewp-gui-review
 --output /dedicated/mktemp/check`. It verifies the manifest and offline interactions while blocking
 HTTP(S). `SOURCE-COMMIT.txt` identifies the checkout used to create the package; the ZIP SHA is
-recorded in the delivery checkpoint. This package does not send artwork or messages to the artist.
-
-Current local ZIP and SHA-256 are recorded in [the delivery checkpoint](checkpoints/2026-11-19-artist-review-package.md).
+recorded in the delivery checkpoint.

@@ -1,0 +1,2489 @@
+{
+  "schema": "ewp-public-documentation-review-v1",
+  "date": "2026-12-04",
+  "base_commit": "1ed41db3edc75fef3fea070ac7a636d2b3fa4956",
+  "owner_input_sha256": "eaa65e66a54e876f4a8e718c469069f730dffa04a7a479119b4ece299ee7601b",
+  "current_markdown_documents_checked": 133,
+  "local_links_checked": 518,
+  "local_anchors_checked": 5,
+  "broken_links_or_anchors": [],
+  "preserved_dated_or_legal_records": 269,
+  "preserved_records_match": true,
+  "requirement_ids_preserved_and_traced": 153,
+  "guide_pairs_byte_identical": 30,
+  "repository_overview_pages": 2,
+  "runtime_and_release_files_unchanged": true,
+  "readme_preview_sha256": "b5932aa9d8f6ebde2a1b84fcb63fc7c8d459aeed8a28be08c5f8bef819024c44",
+  "readme_bytes": 6345,
+  "readme_owner_edits_preserved": true,
+  "inventory": [
+    {
+      "path": "docs/00-development-handoff.md",
+      "role": "current-documentation",
+      "bytes": 592,
+      "sha256": "f542d5d9f941dd0498a2e5d5be4ba78773e043ead8a96e8f138b4e8113ba276c"
+    },
+    {
+      "path": "docs/01-product-scope.md",
+      "role": "current-documentation",
+      "bytes": 3050,
+      "sha256": "257c861a6f7160e618ccc8e1d7be66b389c683ae4d32e60cb4d7a2a764a5ca0c"
+    },
+    {
+      "path": "docs/02-requirements.md",
+      "role": "current-documentation",
+      "bytes": 23146,
+      "sha256": "aee40417aca7318041c3ba3db882f21316c0682df10a2f95ab7cf2202bb7389e"
+    },
+    {
+      "path": "docs/03-architecture.md",
+      "role": "current-documentation",
+      "bytes": 5758,
+      "sha256": "5ef64edf13109712794baae53500da2017d4784a1e94c8b7a0efd246a8bf9cd0"
+    },
+    {
+      "path": "docs/04-input-and-grouping.md",
+      "role": "current-documentation",
+      "bytes": 12599,
+      "sha256": "97290e4a6d50e32187deda3ca4f1d9169cfdb7abc9331c51afa3def169087df8"
+    },
+    {
+      "path": "docs/05-cli-specification.md",
+      "role": "current-documentation",
+      "bytes": 17370,
+      "sha256": "bda9c9f12e9ac17d677317c1b3d1d0dad7706d4e81edaafa5f941fb13b8646cc"
+    },
+    {
+      "path": "docs/06-configuration.md",
+      "role": "current-documentation",
+      "bytes": 11713,
+      "sha256": "c817ea4b7c2da8faea6af6777910a38fce8852ec8644d1fc6f7146b841d09b1f"
+    },
+    {
+      "path": "docs/07-results-data-model.md",
+      "role": "current-documentation",
+      "bytes": 4123,
+      "sha256": "0f428a317c97b0e34b5e8926203054ba1ea11373bc25379316bff2a52b2bd72d"
+    },
+    {
+      "path": "docs/08-export-formats.md",
+      "role": "current-documentation",
+      "bytes": 8418,
+      "sha256": "faaacc2d45ca949fd5078fcdd98e3f9f362517f997d7ee096f64546b188d0746"
+    },
+    {
+      "path": "docs/09-state-errors-and-logging.md",
+      "role": "current-documentation",
+      "bytes": 8745,
+      "sha256": "50c37fa7144ad81cc7f662390fe9d40211738cc5a54bb07f27d94046cf0047f4"
+    },
+    {
+      "path": "docs/10-wsl2-installation.md",
+      "role": "current-documentation",
+      "bytes": 3557,
+      "sha256": "3f455b00a505e6eac7319aa4000845c5da61a209f55a807fbc4d19956044c485"
+    },
+    {
+      "path": "docs/11-security-and-privacy.md",
+      "role": "current-documentation",
+      "bytes": 11444,
+      "sha256": "0aa0850447db286f00a277fcc6571532ea99ae0bd019705c4342509f72abbe41"
+    },
+    {
+      "path": "docs/12-testing-and-acceptance.md",
+      "role": "current-documentation",
+      "bytes": 9735,
+      "sha256": "eaa5b5dcb598e93048c257aacc44d48484e963b234255786f463b88f60e5ea39"
+    },
+    {
+      "path": "docs/13-transcript-revisions.md",
+      "role": "current-documentation",
+      "bytes": 18065,
+      "sha256": "e72f1ef4502474952521b229a14c94e6737bac3e8f1c054a0486b385692d811e"
+    },
+    {
+      "path": "docs/14-dependency-baseline.md",
+      "role": "current-documentation",
+      "bytes": 2094,
+      "sha256": "ccaddded3b290cd97577f061eabea4a80094b4b2c640f567c54b8e8655c060a1"
+    },
+    {
+      "path": "docs/15-glossary.md",
+      "role": "current-documentation",
+      "bytes": 2891,
+      "sha256": "dc66329c0ff57d0ae7e009f9b60bb8ac4815dab49afd73d981632af763d8f6de"
+    },
+    {
+      "path": "docs/16-risk-register.md",
+      "role": "current-documentation",
+      "bytes": 1986,
+      "sha256": "7de3da70e3222326757a586f6c9aa1e2706cc88fd4a98e8e735b9d2623812aba"
+    },
+    {
+      "path": "docs/17-definition-of-done-mvp.md",
+      "role": "current-documentation",
+      "bytes": 2874,
+      "sha256": "a063a4c2f3d6bdb560cb28def4f297e36036674b1faa4e8c9f76d18d2b61932b"
+    },
+    {
+      "path": "docs/18-quality-evaluation.md",
+      "role": "current-documentation",
+      "bytes": 6584,
+      "sha256": "a1fcc88193132991d6299996942f721aaf75d3b8e51c07947d44d995def36c0e"
+    },
+    {
+      "path": "docs/20-mvp-requirements-traceability.md",
+      "role": "current-documentation",
+      "bytes": 16051,
+      "sha256": "da9a5ee920f20ca66883a17c10ac0805446ecf019b0d8a1468cd6e010b83c444"
+    },
+    {
+      "path": "docs/21-v0.2.0-transcript-revision-plan.md",
+      "role": "current-documentation",
+      "bytes": 24046,
+      "sha256": "dfa015580fc0edba5bc75f085f3d1131df1b91af8c2c9234f9b7552c370a1a26"
+    },
+    {
+      "path": "docs/22-v0.3-automated-correction.md",
+      "role": "current-documentation",
+      "bytes": 11502,
+      "sha256": "b883c9d3dcd7bb969ebba253bcaecfacc5f56e92c628cc2a7acc8620762e40d9"
+    },
+    {
+      "path": "docs/23-v0.4-translation-contract.md",
+      "role": "current-documentation",
+      "bytes": 7779,
+      "sha256": "70374cd8617e0bf8a6b24024ea63749702262188c4d986ed9ad9591785dfec5c"
+    },
+    {
+      "path": "docs/24-v0.4-timed-event-semantics.md",
+      "role": "current-documentation",
+      "bytes": 2226,
+      "sha256": "067b0572602da99c6eb0e51837a4b115e1afb0f8bb0098ccbb7e160d914c7175"
+    },
+    {
+      "path": "docs/25-warning-error-catalog.md",
+      "role": "current-documentation",
+      "bytes": 42505,
+      "sha256": "106ed9b09d1446057f3a6609ecc056f8dec19408aba5ae7336b3e93cdc62d6bc"
+    },
+    {
+      "path": "docs/26-local-web-gui-contract.md",
+      "role": "current-documentation",
+      "bytes": 31444,
+      "sha256": "3623ab664f619a746fa7bbb516b7fe09a0542c734a4c38160ebcc98305c46384"
+    },
+    {
+      "path": "docs/27-gui-34a-verification.md",
+      "role": "current-documentation",
+      "bytes": 3766,
+      "sha256": "4fcaf4725f7496b82641d8e0ab628dec9f16e1777afae59ede63c89ddce426d7"
+    },
+    {
+      "path": "docs/28-integrated-gui-preview.md",
+      "role": "current-documentation",
+      "bytes": 1126,
+      "sha256": "85d9e362b7c4418fd6eeb6aea0c4904b3f75fa072ca758b8e756cdcc82561489"
+    },
+    {
+      "path": "docs/29-guided-workflow-and-prototype.md",
+      "role": "current-documentation",
+      "bytes": 1569,
+      "sha256": "613c0c608920fbb566979f98a8f3d8558715d121cabced9b11d540ef07e61e88"
+    },
+    {
+      "path": "docs/30-queue-progress-and-eta.md",
+      "role": "current-documentation",
+      "bytes": 5808,
+      "sha256": "382272ff12e582916e34a7fa8b93b6905d5bc13281f3ab50fb3125af25607699"
+    },
+    {
+      "path": "docs/31-artist-review-package.md",
+      "role": "current-documentation",
+      "bytes": 3470,
+      "sha256": "3da7684c98d28061c8467a12b36abd6fac1f29a6674e1422da4bd79b24add279"
+    },
+    {
+      "path": "docs/32-runtime-log-notes.md",
+      "role": "current-documentation",
+      "bytes": 3576,
+      "sha256": "c708a2196942fc8d52d8a33b5a1b5037d64872b9cafc615d2d59c63b96744375"
+    },
+    {
+      "path": "docs/99-roadmap-v2.md",
+      "role": "planning",
+      "bytes": 9942,
+      "sha256": "e869f2001e6ea38af90ab825129eb353e6c1b39813ddb873ca474af1fed12602"
+    },
+    {
+      "path": "docs/AMD_EXPERIMENTAL.md",
+      "role": "current-documentation",
+      "bytes": 6715,
+      "sha256": "ae0fdf3d6bfda60d41096b3b9759ee4860e92c3930481f2ed7fdeafd5d7649f7"
+    },
+    {
+      "path": "docs/ARCHITECTURE_AND_CODING_RULES.md",
+      "role": "current-documentation",
+      "bytes": 10753,
+      "sha256": "ae1a2a12744113db685ca255f27222433aa8645762977c1b5c81a7e9091b2595"
+    },
+    {
+      "path": "docs/ATTESTATION_WORKFLOW.md",
+      "role": "current-documentation",
+      "bytes": 9016,
+      "sha256": "6eb17c0af01e500536e2e6ce019d08aef72b5ca8841e88dd4e92c3f06040b78e"
+    },
+    {
+      "path": "docs/COMPONENT_MAINTENANCE.md",
+      "role": "current-documentation",
+      "bytes": 5446,
+      "sha256": "77c17f8316523ae91765483ff865fa3cc89d36d99849efd0356a0c852692030f"
+    },
+    {
+      "path": "docs/DISTRIBUTION_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 3247,
+      "sha256": "09c491568d9fdc4bbaf6f74c40399b1d6b867d36caf0ea9aa9be1fb969d0efeb"
+    },
+    {
+      "path": "docs/DOCUMENTATION_AUDIT.md",
+      "role": "current-documentation",
+      "bytes": 3034,
+      "sha256": "ba6ea9ec90a6ec267e9dd023056e1770b77f9f31703368d61db235b69a7f63b4"
+    },
+    {
+      "path": "docs/DOCUMENTATION_STYLE.md",
+      "role": "current-documentation",
+      "bytes": 2919,
+      "sha256": "5f6a3e0401dac7862345486ce138ae467a967a4cfa619985ef15f3265b2c7f6c"
+    },
+    {
+      "path": "docs/EXECUTION_ORDER.md",
+      "role": "current-documentation",
+      "bytes": 592,
+      "sha256": "f542d5d9f941dd0498a2e5d5be4ba78773e043ead8a96e8f138b4e8113ba276c"
+    },
+    {
+      "path": "docs/GITHUB_ACTIONS.md",
+      "role": "current-documentation",
+      "bytes": 3979,
+      "sha256": "3bd584c8f39dfb8a313686512c3355cc80cafa5b66eefac20eac2a5864f8ec0c"
+    },
+    {
+      "path": "docs/HARDWARE.md",
+      "role": "current-documentation",
+      "bytes": 4463,
+      "sha256": "03f377a27ec5fa16ccff8641b50045311f1871f1201f4dad1c237534855d56b8"
+    },
+    {
+      "path": "docs/INSTALLER_SIZE.md",
+      "role": "current-documentation",
+      "bytes": 2547,
+      "sha256": "8b02e8abda1bdab1359edce99063e3b52456f18a98c085bc0b428d78b847fa54"
+    },
+    {
+      "path": "docs/MSIX_STORE_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 4640,
+      "sha256": "4a9d3222226de634727081284db24846f11a23c1a8ac5f3c74eb951f8ef05174"
+    },
+    {
+      "path": "docs/NATIVE_WINDOWS_APP.md",
+      "role": "current-documentation",
+      "bytes": 8974,
+      "sha256": "42291eee6724453000661e668718337f3c8f9b6a9db752c20bd78f05e197a262"
+    },
+    {
+      "path": "docs/PAGES.md",
+      "role": "current-documentation",
+      "bytes": 2941,
+      "sha256": "282918b6045455b718c300810b4962176e10457aa7dc5bf71ee92f9b18477191"
+    },
+    {
+      "path": "docs/PUBLISHING.md",
+      "role": "current-documentation",
+      "bytes": 7398,
+      "sha256": "57f9acb2cfdcf38f0d5c5d682b3685d9428fe6eb76835cca6b9177d69bb3efae"
+    },
+    {
+      "path": "docs/README.md",
+      "role": "current-documentation",
+      "bytes": 6874,
+      "sha256": "55690149d2d527d9de5efba1dbf5fd3e0005f799f2d0cb4a9bb0929f63b8b062"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md",
+      "role": "current-documentation",
+      "bytes": 5206,
+      "sha256": "699897b150d72576c77c65370e3e5a3e8ec7ae8e39db3060f18bddeb6659912b"
+    },
+    {
+      "path": "docs/RELEASE_POLICY.md",
+      "role": "current-documentation",
+      "bytes": 4776,
+      "sha256": "3331ec5a2ededbb44ae745dbad80ba7a6bd1ced24a5831a460f7079409f835d4"
+    },
+    {
+      "path": "docs/SECURITY_REVIEW_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 3008,
+      "sha256": "14b97a37a07b15e20bc88464ebfc396344ed0bed35bbdd422bac6811b4ba0346"
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "role": "current-documentation",
+      "bytes": 2870,
+      "sha256": "d6b0a0689cb69711bc9ef7661ab5e98733c3508d1585ff9ad1447ba227e67f97"
+    },
+    {
+      "path": "docs/TESTING_STRATEGY.md",
+      "role": "current-documentation",
+      "bytes": 13201,
+      "sha256": "72538e1cd2ef8a13bcbef3851040fc073c9ae7d46a1ffd03232c421a217f493b"
+    },
+    {
+      "path": "docs/VERIFY_DOWNLOADS.md",
+      "role": "current-documentation",
+      "bytes": 3095,
+      "sha256": "c5cb658b30d5ad61ce34027068eed91f47d7fec2449f0b45aff76e6a7645c8d5"
+    },
+    {
+      "path": "docs/VERIFY_DOWNLOADS_PL.md",
+      "role": "current-documentation",
+      "bytes": 3229,
+      "sha256": "f670152e0258f618174c291f1d1557b06ee1edea992c716d3385c89f6c2a0d6a"
+    },
+    {
+      "path": "docs/VERSIONING.md",
+      "role": "current-documentation",
+      "bytes": 1978,
+      "sha256": "defe07c63ff69dd22cb8388d329267c490834b92bbf9644b3cef68e70e12b967"
+    },
+    {
+      "path": "docs/adr/0001-wsl2-reference-environment.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1026,
+      "sha256": "1d0fad69b85ace8244d8c0d4e784f3aa6db0ccc463aed5b63a07a43cd550f991"
+    },
+    {
+      "path": "docs/adr/0002-canonical-results-json.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7750,
+      "sha256": "05b80c638e8e8d7acda70b93a90883ef85e5ad82a61967d04fd5658f67c92410"
+    },
+    {
+      "path": "docs/adr/0003-channel-classification.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6582,
+      "sha256": "fc95131a5858a9b0bcd3bc3c9f82d2b0e46fa92aee7d45dbf520fabc3f8df9c3"
+    },
+    {
+      "path": "docs/adr/0004-hashing-and-versioning.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 14261,
+      "sha256": "e057d5395e2aaea958c83bc1c25ccb5a7f749eefa0c1f059a7997eac7760b61d"
+    },
+    {
+      "path": "docs/adr/0005-no-audio-repair-in-mvp.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2171,
+      "sha256": "7b219b79a2f753b065594197cc516ca42edca241d6160356a1e9db9015de1f6b"
+    },
+    {
+      "path": "docs/adr/0006-interface-independent-core.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 430,
+      "sha256": "533e5dac10b25d85579d770485437e15a3d710368d9671f8e021a5c2f8549c9a"
+    },
+    {
+      "path": "docs/adr/0007-accurate-preset-asr-model.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 13765,
+      "sha256": "08ca257b915d840841dde69b53c48c18e265949a5f844192ab8136f9295638cb"
+    },
+    {
+      "path": "docs/adr/0008-mixed-source-diarization.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5258,
+      "sha256": "d6d8a01674de7804659b199f1ef37b0871acc4780a5e300d65a8ae47459f13bf"
+    },
+    {
+      "path": "docs/adr/0009-long-duration-operational-baseline.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7535,
+      "sha256": "6939177d53dcafa86a0d9247de0e8d7dbf623f21eac60fed7f98e12333520bd2"
+    },
+    {
+      "path": "docs/adr/0010-isolated-wheel-installation.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6855,
+      "sha256": "be3bc11254fc8b8b17dc1ba93992fd4a43f805b5adfb87fe1acd20b1fd317d60"
+    },
+    {
+      "path": "docs/adr/0011-multilingual-alignment-selection.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2656,
+      "sha256": "27ad4dcfe7c69a83784ea2cd749bbb632474cb630c5c4871e916af699a08a73a"
+    },
+    {
+      "path": "docs/adr/0012-explicit-group-contract.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2937,
+      "sha256": "e0a2193477ec2c4d3621c1077486e2d1b6907dee828f9866d739ef39d5e41840"
+    },
+    {
+      "path": "docs/adr/0013-release-observability-and-speaker-order.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2683,
+      "sha256": "0570eb42e798d1a426b71d8ac1219160f656797ced4727060d40480eec543d0b"
+    },
+    {
+      "path": "docs/adr/0014-dataset-dependent-quality-gates.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3409,
+      "sha256": "587c51eb3545c285bb21b416ff843193e4380cefba65a06eb0cbf7c9a7cc2ec9"
+    },
+    {
+      "path": "docs/adr/0015-input-format-matrix.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2581,
+      "sha256": "f68502b1fab1257e6f2a7177f4d5ad2484a04b5fcf1143460d46caf32ea22139"
+    },
+    {
+      "path": "docs/adr/0016-subtitle-readability-and-correction-boundary.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 15737,
+      "sha256": "c2b0a2797d0c8d2f95cd765b3c00b0cd51df7142a83a994c582c9fe064e2efc0"
+    },
+    {
+      "path": "docs/adr/0017-content-aware-directory-discovery.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1791,
+      "sha256": "b4db1810dc45886263ecbe5eb378426dd3dcd0c4cf8c53e0e3800209991feabf"
+    },
+    {
+      "path": "docs/adr/0018-fast-noisy-audio-acceptance.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2984,
+      "sha256": "60b30c606bb4f54a911f7a88c5c36304cf1a996c1481b75b81f2f20073514c58"
+    },
+    {
+      "path": "docs/adr/0019-fresh-wsl-installation.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4866,
+      "sha256": "1647ba87e5f6d2919ad99f9e6393c0865b24e22a654782b0b940f0753f727c7a"
+    },
+    {
+      "path": "docs/adr/0020-versioned-transcript-revisions.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6040,
+      "sha256": "7341f8e6bd0b0b88491ce4d4ec40de4b649c365ede36c8b5494ce230b299288b"
+    },
+    {
+      "path": "docs/adr/0021-local-browser-gui.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3586,
+      "sha256": "849b4e074237d4abda91f795b23d81f7425ef0dedafb2a8f89589d72fdeccbcb"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-18-gui-dependency-repair.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6360,
+      "sha256": "2b22615b997394f520f1cc217fb13e967826f4e604144a5405c5606af7b2ff6a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-18-gui-launch.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4933,
+      "sha256": "12d1649ee28c426e62efa61e79623f4b001ec66a0c1b451195c2bceafb4b88cf"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-18-gui-localization-and-recovery.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6684,
+      "sha256": "647f9a2d267a211e7411f7e543cd86b95bc9c24da5ea4a755c23b2d6f1db3c04"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-18-gui-workflow-polish.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6066,
+      "sha256": "34ab7984347f1532300d6c5f60b0e35009bf7818e4be59e5aba0c07719bac14c"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-18-guided-workflow.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8685,
+      "sha256": "9da92043ca8ddd75ead2ddc2f0aab9b1cddb53a0d28d61deac91e6b6e0c55c96"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-19-artist-review-package.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2180,
+      "sha256": "63505afdcbdf74bf701cabda56bd451990d8cb1b6b863edc52e0029934b79870"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-19-gui-review-and-brand-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5463,
+      "sha256": "b9b12449cc17744cf0c903f50f3b735e0a622eb3417d5972efc95ad83dd828b0"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-19-playback-video-progress.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6090,
+      "sha256": "a121bb52a8aabbb794e8a9a34165f633058e4dbadf26b01f91b568a388d5ffb4"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-19-review-mix-progress-artist.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8246,
+      "sha256": "1482f5920cd25d226c23355475fee6f28ad0df98910c1c9779ed9338b49937a6"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-20-batch-sentences-profiles.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7303,
+      "sha256": "c01f40b809d60a2f2435df925e41a363197adf98a353022f0d6ff55f59247585"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-20-package-a-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6679,
+      "sha256": "33a1ce486fccd8fdbbe8de8086753251fdc32ea75a88cb80834cee6ba67df569"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-20-package-a.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7761,
+      "sha256": "0384aa19a70f2cf448e89f6f5aecfe13dca46033e2c4f02aa28a7b3234a340f7"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-20-package-sequencing.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3564,
+      "sha256": "2ff1e7efddee2b0f98fe867be5a305b17d0a2c0595e3b656cf09a225f67e0ae7"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-20-scope-and-summary-polish.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6460,
+      "sha256": "c2ac37723047b58bb63024057ac1264cddf37a4c7327b5eb76126c676106458a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b-restore-consent-layout.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6890,
+      "sha256": "363ec32a88de5e1b73b075902c838f7e0e4cfee27c5a80c2073501fe91cf5cf2"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b-workflow-state-polish.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7894,
+      "sha256": "f354cdd1e97210f316014a463c3da02231adf5c33993ca9226696265e1e4cb32"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b5-windows.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3256,
+      "sha256": "f243ff6719a7ed7dd1cce7e936a54e36b669e709e1751096fa7d24d01b4e58ec"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b6-credentials.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1839,
+      "sha256": "635a78fde9f3e881de8bbc7f6443b45a651f1af97fe2ba389ae227bdd3d26a59"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b7-projects.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2358,
+      "sha256": "de962b3c3e0dcb5082b919d8c6c312698b80efb1f3d063b99f2169b6f68b30b7"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b8-media.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2463,
+      "sha256": "ab23e80d3e135c9ac3543cd53d0d3d207246f70c14ce6ce4299ad90b859aca70"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b8a-cloud-asr.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3115,
+      "sha256": "e8b02022187c3606e894fe236a8d611f10e50d7f61313d722e740f50ea3424c3"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-b9-verification.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3553,
+      "sha256": "591785a744eead6dbae8cc221e1c9995233e0e4c670a9429541078033f2ee7b4"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-cloud-chunking.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4139,
+      "sha256": "bd5a0e5711d4cf768d7bb5a4074fc96c57ec03ee50d3430403be0d3df29f6e34"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-owner-b-test-handoff.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1846,
+      "sha256": "15bb5ca273863fd20d7e807819d2e7153ec7d617c886a1cb727884761733f112"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-package-a-closure.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3195,
+      "sha256": "46bf61c2a7a6e714af8feacc62055c935f48ccc15a0bd9ad172402f00778957e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-package-b-execution.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2098,
+      "sha256": "dbeae2bd68c60ff3e391d60c2f5bcda2ce2f3d6029491e8d17f2d8bc00831fbf"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-package-b-plan.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 10112,
+      "sha256": "8872a64e41ab753031e6bb24a3def5747535e83395b168e71d48d461b13eaf35"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-windows-model-setup-nltk.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2755,
+      "sha256": "c6f226d5c3db499254c134525d18b74e1a1ca4791bbbdd9e497238a16709d508"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-21-windows-queue-gui-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6781,
+      "sha256": "709e2603dded38ee5554accf9a7be6ec2043ce97a7172af8e65b3700c58f451b"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-b-locations-key-preflight.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4128,
+      "sha256": "ebc029bdf3af12e968daf3902a0541a0ea1a9986371542f5cc727ec72cbfce60"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-b-recovery-cloud-timing.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 11226,
+      "sha256": "37758b7498a1b980c0036244da0a095596e9b8016833d8bfb5904b0f8701b6e9"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-terminology-application.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4060,
+      "sha256": "007753aab8c290f0ecad97854a16e2dda33414c78f5b1ad4713512bf087fb256"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-terminology-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4223,
+      "sha256": "8f279f46d65b426543d8158289de84b9d49988c316c57a299af0d379d139de23"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-user-documentation.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5500,
+      "sha256": "d93a445e7046e87cb70204669515e7c189b130cdc65c090e680df106e4d35c59"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-22-windows-startup-refresh.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5017,
+      "sha256": "758df82c9fa38336b650a03b1015691ce9edbead9faa1183f0e01d94567bb252"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-distribution-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1581,
+      "sha256": "c5d872a36764218e419c43667b4416af3028d70507333ddffee55041c5ff800a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-distribution-execution.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8083,
+      "sha256": "771ac16e95dae1c045a57044321bfc99423c08f2c5a2169ae114520f1b3844de"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-distribution-plan.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4014,
+      "sha256": "41ad8d0e1716228e5c68dba41cf58a2426b422543c147ba80e192b6cbfe0d68b"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-installer-location-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3182,
+      "sha256": "d1736d00be54a67b10d7a5256abe3f7424787d62f6a8b086c1f9180c247c0782"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-installer-location-state.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7116,
+      "sha256": "ed034a05094ce3663f8ebf31f651a2c14e6cf0410ae8bef95c5f81b9e6bd7926"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-installer-wizard-feedback-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2242,
+      "sha256": "9098f9bc934b02b05cec5a6f281fb2660f4ce5f6bc6336961ec7808e2b461a16"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-installer-wizard-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6780,
+      "sha256": "3c383b6849d85c938e036bfcb5412ddf792ed13ecb14faf202a7a96e5c73fb62"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-23-native-installer-ci.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1276,
+      "sha256": "67ccaa1757bb86d889fd93be053347c45abe56f6fcd6c80bec216a4a7231b0bb"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-installer-lifecycle-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2936,
+      "sha256": "c297785b6a470720d32920c4cd319dfbabe240ee366dfb67d35c4fca552211e2"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-installer-lifecycle-startup.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6632,
+      "sha256": "9ecf94fca7640ad9755753c0f25fe8060e7b208d1f36a9dca9ab9bb3917cdfb9"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-runtime-wizard-autosave-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4367,
+      "sha256": "cd7a9639ec2b9e91a4f55b56697a5266fa9c584f3eb5039e1473f0f882a03b15"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-runtime-wizard-autosave.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7276,
+      "sha256": "3c64f94556de8f4091b1c039008783ce8edd63fa728a9cca6ec9f6a1782c129a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-session-handoff.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 16290,
+      "sha256": "2dcad88eb1a387245e2c91e1993a8f75d08ff07b72bc23ac1c8f855cbb3b0b9e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-workspace-uninstall-followup-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3428,
+      "sha256": "da5b6e5cc686b12b57a87aa44b31978efd2ab943aae7db5e969f5cc3197ee52c"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-24-workspace-uninstall-followup.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5618,
+      "sha256": "70b3d8978395b49fbe4f652efa2cbe1bf40628b5e14173745d1dcaec45669f63"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-automatic-host-checks.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4685,
+      "sha256": "5fc7a35e895cb8b5eb696b75db4db59d449818ec68880e10c3c0451a1a1d4dd6"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-automatic-host-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2631,
+      "sha256": "817d656a566d887c4def1c6e44cfda5721d5ea680ab3c730b166a141fe63412d"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-installer-copy-table.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5366,
+      "sha256": "d6b9f2a94d681534239d9e6436c07c78dc7a779d443cd9db39d15a6d5da9af95"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-local-asr-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2936,
+      "sha256": "daa42775b8de1cecde87ac63227ae6e26114ff721362728678225d91410f3c50"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-local-asr-installer.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5980,
+      "sha256": "6cae31c43aa5c9004a6f5a65ad111c4948d52ed8627218efc0689386d457787f"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-model-preflight-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2891,
+      "sha256": "fce8789182b0f62c9f0e1aa104983fc7be574314c457e9c2facbfde2d265702e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-25-model-preflight-selection.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5112,
+      "sha256": "cd63af92f27e40775508fb93e01984cc61b3490ac7e4fc6b3ac16f988e3f0f61"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-actions-costs-plan.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1664,
+      "sha256": "0642519bc16cd508f950a36cf90ebc8f6a887a987ced586ab0d968fe814740d2"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-amd-docs-plan.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3254,
+      "sha256": "abda7e08360bc54ae2a33caa8daa88bdaf375a0a71b702343e21aa20b780156a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-install-preflight-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3191,
+      "sha256": "2ac75adcd3f1a0b527b9f09cf64aba0ba6b6ebb7771a748cddc73d85c0605029"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-install-preflight.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5541,
+      "sha256": "1f582aef57bb0de434550ef540bac8944c65c34fea8136173b64eaffdc430950"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-installer-copy-integration-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3691,
+      "sha256": "45b9d695c66a6e5890c58215d0783ebe1457c5e040b83b18443a94d6fb751b86"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-installer-reviewed-copy.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5712,
+      "sha256": "93f706390e56b0b5490f0bd96cf3dec7e52148e1c7aa18840ca5b40bd0188103"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-installer-size-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5885,
+      "sha256": "400ddd5e25a543d666566fa75ac4b7919300a1b180e21a7ba2cffbf58cf9bc06"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-native-windows-app-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4827,
+      "sha256": "334f496af336a132fe5bda7c29744d2ce7d4b71892b5b71ba37f4e44b07058f4"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-native-windows-app.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7914,
+      "sha256": "5915df64940a2ba424b8b0d8b03995252862eee6a0a11c23b36227389dc0288f"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-release-readiness-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8607,
+      "sha256": "24bf0339fab1ae8d2dd55e346f1c38f422b3b519f763db8eb59808d84e0a43e7"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-release-readiness.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5483,
+      "sha256": "7335b9666d534dfbc752402903dfd831f3bc6691afbb69ccc2c41615d96a5749"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-snap-amd-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6302,
+      "sha256": "65f4768d37c4d18b470861b7a63dc8765a27c9977890043b874c268eff07196e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-snap-amd.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5479,
+      "sha256": "b084dae01c6532a48e479fda7f3764e01b7ac3d81d2d5aac2d9ac79ce44f954a"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-window-personalization-browser.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5454,
+      "sha256": "e07f0e58030085d6b8f3d3b1b84368a9fc996af153a12532d962a9fcc81bf416"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-window-personalization-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6027,
+      "sha256": "19ef7ad0c95d2e2129f7b5254f7bea3e062588bc45328a3fd4c3eefe06efc9dc"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-26-window-personalization.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5986,
+      "sha256": "e064ec30d50c60ff02685bcb046b53b701602325b3c33a54af711d3bfb16cd6f"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-documentation-audit-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 81956,
+      "sha256": "ca5403f4fa6292c012e7778af3e8bef26745e73926f529c5bff4d7df42161e7e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-execution-order-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 875,
+      "sha256": "90e2353f7da996387081068414e556a73ccf800d55d45294537f19dbbe266103"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-execution-order.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2995,
+      "sha256": "cca240eb466cdc5f02ba04d9a08c22ce7b36a9519b19950f6e8242cd58430bc0"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-nvidia-docs-audit-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 9722,
+      "sha256": "a5af059e665f3c5675fa070efb7966e8abb91ea0bbbc7f44106a48462b5e3724"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-nvidia-docs-audit.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5812,
+      "sha256": "c54c999092f2f7eb7566574b64a01cbc4d174f9d5c50831d5ba4dd10b682512f"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-owner-release-decisions-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 920,
+      "sha256": "418dee7016ae8c900b975e3cf43534c270ff7f7136b6e78cfcf855b65267748e"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-owner-release-decisions.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3564,
+      "sha256": "8585bd5ea0752917c3462fef92b15ae042693c82ca767c4dd4e755e3542b2aa1"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-release-plan-revision-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2387,
+      "sha256": "e8064ce5cd637f4f7f194269b91c7f6bc4dfa06d24b15c1ba53fa2b0d857a994"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-release-plan-revision.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4717,
+      "sha256": "2b1426bd31a4ee77b7782601634212e5fe22feb3fc657fe6ec352cea5b4bcc88"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-27-security-review-local.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1797,
+      "sha256": "442f644b71460826eaa472cbd145c0801e88e48e560237d0c1eee3e508e3c7f1"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-28-native-security-test-candidate-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8596,
+      "sha256": "21959bfe3601ebf8188aaaf8f180f09a444c7e81269c1fee4132647a89769b7c"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-28-native-security-test-candidate.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6128,
+      "sha256": "908c87e690ceac123f390843ba93b53df59f67f23e3386aa8e6c8df543c4faaf"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-28-offline-readiness-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 9182,
+      "sha256": "f63cbe43ebea5fca37bb5385d682c2d091e81fc37f03edafe91d3ca7e413e2a1"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-28-security-hardening-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7576,
+      "sha256": "883c5fb5ff72919e94fef5a1c611aaf41f1d34d5b13f2c0c2b5787283169b324"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-28-security-hardening.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5163,
+      "sha256": "56546c9108c13f1b3f57e7f890aac894f60eaf66a7f39cb5fc9b7c1bddda5231"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-29-windows-security-feedback-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6003,
+      "sha256": "5d221e5b48a96ae1162db2225abcd88d39d1137604e55c840272d4806fd46416"
+    },
+    {
+      "path": "docs/checkpoints/2026-11-29-windows-security-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4855,
+      "sha256": "2601a3c167aaa7b15b712c0e8959c4679b62fc407e23893b6bc6935f9e961162"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-broker-selftest-attributed-webview-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5733,
+      "sha256": "32cce3bab028de75ee43a20a79edbcd6593689c6f4550a1c1310c2142da19c58"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-broker-selftest-attributed-webview.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3627,
+      "sha256": "b3b25321a866ce5111fa8523d00c947d9a824c2c72d7502307593c9772defd06"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-etl-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5943,
+      "sha256": "f66aeddd59b22dd39d44eebac8f50c97110b789e89ede99240f351cd1ea893f4"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-etl-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7455,
+      "sha256": "980bd235431efc2b8d4cc3c3edf1681daf1e6679a8f96687d5227ccdcbac9316"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-hardening-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1361,
+      "sha256": "d417e349bc95d8c6b2cdd78bda09fa33557dea2e55a38cb8e5db60613e257934"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-hardening-probe-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1681,
+      "sha256": "e0731e701ecccd7fd0a210f646651ce0f8baeba951c980f3be5efba6a78b1f5a"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-hardening-probe.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5635,
+      "sha256": "b69bc8a7b14eedae25e5e8a7389b748fb6aa5edd0c8a0a5cc970c7e6dd10f262"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-metadata-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4143,
+      "sha256": "4946332e587fb4c5c0254aa824f12a6b5df9fb78d71386329cf5f31b6c01cd98"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-metadata-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2601,
+      "sha256": "0f96dd981988e043fbb2de9c0d283211f32bd0d933eb86a4de7c86273032f229"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-native-collector-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4122,
+      "sha256": "d9c07302c41400fd99b481f40e983778471ebf4da745d2669bb4db1854e369ab"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-native-collector.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5935,
+      "sha256": "8f2789548cd540a0c6c77298d4fc0c4ccaafd24754d9ccf29ac65a0b6b902540"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-native-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 857,
+      "sha256": "41a10c45bbab3fff9f14be664bef38c3715e1f703d07e1cced48405eee47d575"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-native-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 12464,
+      "sha256": "b0a4c8b7dace8d0aa52bd47e5f2725f65cc857d7d4cdf416a4a94dc412391c07"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-native-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6377,
+      "sha256": "6062f75578f2aebaa987cc1308f340fe07969caed5a6480025e60ff63a7dfccf"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-raw-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3816,
+      "sha256": "af3fd849b5aea10116073d0d4c3771a0ee6731a16cb8481b7ffdebc89bb78b2d"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-raw-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2745,
+      "sha256": "27fd4fc37448e2f16ef38e9a7010f696a1001db4cac13361e8ed1265440e956e"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-trace-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3559,
+      "sha256": "11e73c2d401699c3643053c1b8cada2b540324d17f599e32675f353629d19fe7"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-f11-trace.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2990,
+      "sha256": "3bf22b7217f575922420ca18886b581dfa48a374d55199a937d98185a6c838ea"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-installer-selftest-model-cache-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1891,
+      "sha256": "a5eb542d6e745e814946d73d4caa2468ca397b5e5cfd83cca5fc9c10151d0f27"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-installer-selftest-model-cache.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3550,
+      "sha256": "278d0729822a6d5f8284f3d7289262c1a9ae0de4f0d20f05647ef092b051d147"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-save-close-network-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7371,
+      "sha256": "aaf981678133cd723012d47f9d7877cf07df948d95deb5062a3632aba69ebbca"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-save-close-network.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6098,
+      "sha256": "e4ebeff6cee57335ae2a4b1cb91b1c876a28289e72e87429317304e0f328809f"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-windows-selftest-pass-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2955,
+      "sha256": "835039c8699df7e6ff3b3805bba9be82cbf36ab252d490a8e585e0f075754902"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-windows-selftest-pass.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2162,
+      "sha256": "de90c53dce4063b5e7d702fb76af5d9e8f8481ba24a5f0dd44f843a5f89e9a06"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-windows-workflow-confirmation-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2508,
+      "sha256": "a02ca0f92e6d7072ea8dc95ee7289882600ef9a681867c309154ffef1b9e9940"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-01-windows-workflow-confirmation.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4112,
+      "sha256": "187d5958cb53c817238d390aabbaf4366834e19f83c734078b79eb027d856ad4"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1186,
+      "sha256": "8c0fa15eea28eb0b9552656753f23a53bad22672e070e589c0256ddd2943bf88"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-readiness-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1910,
+      "sha256": "3fe065fa0eca0c0f2784df059735d110a1852b3165a32a5259b8456f405eb100"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-readiness.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5640,
+      "sha256": "cf376c049d3a5c70349779393bb8b5d51e15ac0809a28b463d25aa850209efc6"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-compiler-fix-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3091,
+      "sha256": "ae70d3e6cddbceccfa09865006a17f966f88859d959339d657a85400e6fedee5"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-compiler-fix.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6494,
+      "sha256": "4955814c343c88f6f6699e65ab0335bf2119f181e8d30fb075104a9797de9ab0"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3023,
+      "sha256": "6b7b30dfb591dd4f65076444781ab6e4d5a14369f7f25ef764b1147b48ccc8dd"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-empty-poll-fix-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2614,
+      "sha256": "5da4678781091a6f045408334313c3d13fadb3d58a0c35c326d956aa6ad6c051"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-empty-poll-fix.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4972,
+      "sha256": "d796d4b77d6068118207665634b0d2ce2bdea54571f9952df6aabec86d431f30"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3864,
+      "sha256": "d840bd9e67b504d33d321f9d0839e8b7812673a059e7a14de142e099b344634e"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2560,
+      "sha256": "de1abbe53717daeceb73c1f6108c605a28f9990cd59dc2f085377b4cad36825f"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8434,
+      "sha256": "7567af7300527ac492fb4d75018c04da91e012238597875116150443c993f9c6"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-target-fix-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2787,
+      "sha256": "696eab773412fd3b16c6629eeab43b24897d8f4c2b485bf591ffac26c5246d97"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-target-fix.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5703,
+      "sha256": "1adedf3d4268199082a4508b230bba1b7710c3261a64e3bf2a8c07a9e112b091"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-v2-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3037,
+      "sha256": "0a3d7486cb4430e4ac40c0fc183854bf406bb308ebfa793d971dcc9cea152f26"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-v3-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3037,
+      "sha256": "5f7dd8ba83fb1224d8b817376d935a5a10afc0743fc1c5297b593c6b7726f28d"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags-v4-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3037,
+      "sha256": "603c355e796f35a13f7a66fd2a96e200ce2fe1e663ce57fdaaa37b91a2ece6f9"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-appid-tags.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 11817,
+      "sha256": "a2d3068aee3a32c35f4b149ef8071c1db10fb6f31cb7fc37910fb4e6105379cc"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2517,
+      "sha256": "11a160c9bc4b0ce81bfda06cd08e60f1279b59d0395a2b447a277e50899f204b"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-integration-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4714,
+      "sha256": "51db4304ab31b805e6e19e32cfb0ecabad2f821b9169dc3ca3a6adfb6a020673"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-integration.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 15558,
+      "sha256": "63c9d32f7ffbecf8da9aa99cd627ea8b455d93b981cea659dcabc8e0d4e6729e"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-ui-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2396,
+      "sha256": "fe6bfae1d3adbc5dd34bf51957ba7eb22c3dc116a70e27adf1327b68de8595a7"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-ui-feedback-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5584,
+      "sha256": "1ea12c73b9fa46a188503eb11b45568bee46a8777c8915d044fddc659e393406"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-ui-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5946,
+      "sha256": "5f53630396231c8e9b01207300d5c0370877ca1764ddeb9d3da24431b6af01e9"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-ui-pass-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1096,
+      "sha256": "b0bd1b0cc83979b45c0222b2733ebc49172dd84b836e2a62c968d3048ed7ed66"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-filter-ui-pass.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3146,
+      "sha256": "dfaa99c997fce62bb031abf5d327954a44c669d397c3cb02c2b7bcf095a749db"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-hardening-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5007,
+      "sha256": "3a7789348d1a414f105b1e5ee109d590c8c6c62328e06e671cb4dfbd64e30586"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-hardening-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5531,
+      "sha256": "f7adabb9b90f87ca5bbd2f8d3210e079c74bc265cad3fcda2dc839b31d4313bc"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-isolation-options-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1583,
+      "sha256": "f48c31452722694da0b048fc841a3981da669c4b8f022198957b9fca845c3c47"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-isolation-options.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3505,
+      "sha256": "303ba84c92e6ec6c8a7af3c352e35a966c06013ca53a84e1c6b9964550572caa"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4732,
+      "sha256": "69f5e85915c8887b450c90903540fc3a284cbad687a05e0b8db602b831addfff"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-package-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2405,
+      "sha256": "3ab861464e85135f552289166ec0d2b50f16bc78cfc23c29ac60f980f813a268"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-package.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6180,
+      "sha256": "2c2443927ff3f55917e790a189286de77327fa61c5d12851e6ac099d3b7c7fb5"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3740,
+      "sha256": "945590b0c6426932ec7955f2cfd14a4ccab5d170b6ad8ed6f3fbdac4995248ed"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7572,
+      "sha256": "1124662839ca41b9b1a949585afd1442cd52c3352d92e26eafdc8c779fc7d9c5"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-source-trace-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2648,
+      "sha256": "2d46fb1edc894c2e5b5fde53f2f70eb1cf432b56544770f642f936f0bd456014"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-source-trace.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5748,
+      "sha256": "306bedbbca9a68d15d1a3de54168b1f376b9295f182cdd5c6c34d1f93a6c7997"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-v2-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5221,
+      "sha256": "87addee96dc01276a39488a6b6f8dbf2a0b8f4c3505e6b7e8d858c4c13f797cd"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-v3-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5906,
+      "sha256": "fa6037944f616fc0ed576095735d57cefe4cc5bbfd5a05b494a1e04408fa43bf"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-v4-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6590,
+      "sha256": "81f3d84f5ca6dddacb4aac1e0038bc8ba5aa9b66ae108cb02a67e0008a531e72"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-writer-fix-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2374,
+      "sha256": "f2b40d118bb2c5a73ab6b0f7b1ef86141501c928b37fc45aa4bf62276f212511"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-main-filter-writer-fix.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6011,
+      "sha256": "dae99d2033b25cf2d1a62e13c32a9411fffd2a1ffbe527797c0a7ea55b703cb6"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-native-filter-feedback-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5825,
+      "sha256": "045126743a594fb6a49f5855fd9de15167b0a8863cd5c3a07f9436c5f53640ee"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-native-filter-feedback.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6062,
+      "sha256": "debf9afd9462412afcfe5bbdf3631dcc078b1de039e07a641f9e70c539ad102c"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-native-filter-read-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1293,
+      "sha256": "f3b463c5e38139f7d2034ece6a90f426ee0bde7c07d3d2ba257e95f7c0c2948e"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-policy-permission-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2629,
+      "sha256": "2d91d26a13418864e7dd07373a9fa9ec6b77bd2c10dd236f753524bd48ae2b1c"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-policy-read-permission-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3210,
+      "sha256": "3630119120250d6da41ec0d0f00e287be8b787e3f941a51d2ab15e334badbdc2"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-policy-read-permission.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6837,
+      "sha256": "9c1d4326dceea891580c9474407b7c81ee4b70f95359371266c16430db603b01"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-repair-uninstall-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2122,
+      "sha256": "db0a05815ff514b215a223eb0eb1150c4e57c4a90ef3f9280947c85d487a1616"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-repair-uninstall-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 835,
+      "sha256": "f158814e7fdd3c696e5e86779ef62e4359c326bc6af9ab5f6ecbe2f1b914a8c8"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-repair-uninstall-kit.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 8699,
+      "sha256": "277d4db927009d3dfe7ee5cf6aa3b77cea030345988a6af9c835611df85244ee"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-wfp-log-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2617,
+      "sha256": "1f95151931b677cc5785e54a1e64321e6231dd2e42412a42a18ab95403f5b4a2"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-wfp-log-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2468,
+      "sha256": "fc4adfb95b86b6f64bbea548c7f9d64e49ef7b95bf355482c58d3bc7c8cf9fd7"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-02-f11-wfp-log-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4698,
+      "sha256": "ebf0c4d62fc5fcbc4284fe9f0cf498541a050abef313b6cb1a667dc13ed64df0"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-f11-maintenance-review-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6705,
+      "sha256": "0ffe3624f2df6d2493038a9a9c455690a5b3e6ae34b43f0fe74bb07f9c5e887d"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-f11-maintenance-review.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5368,
+      "sha256": "58f5ee52fa5c808864f04c41553855439611512be8e91db4d085dcc76b813c53"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-first-public-release.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1074,
+      "sha256": "115e96093341aad8cd8e7b14110910f9e24f5f5eb96a1029dc011a9cfdb6a4c4"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-first-public-release.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7169,
+      "sha256": "ecac23313c117b32272bedb10bc280f1ae4070ac1a7a09baceedff03fae8f580"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-pages-artifact-visibility.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1997,
+      "sha256": "368de3ea491d584f1a099c30c050a2b1e5cf1b0b169384d902c9d412ba444f19"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-pages-artifact-visibility.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4557,
+      "sha256": "cef53745420025ef15249b13f96b14e51201a80d58154cbbb3be94131b553f02"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-pages-live.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3531,
+      "sha256": "7ce5dc98d50ef90f50dcb92ab9b2bc71e59be9bd1524873fa02c650426652699"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-pages-live.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3255,
+      "sha256": "e8467bc1ae206b89a69c362b3f133ecc7c4679ad6273d08d565e4ac58a540c90"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-post-release-review-queue.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4246,
+      "sha256": "27e3b31bc9c27c6d2bce3a43db3e9caf9903addbc5b12243316c2e8b93c7c056"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-profile-transfer-smoke.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2873,
+      "sha256": "c7f4757819efda49f82991b9509f75e7304bfce0f69d0ca5812dcc2f0a8d821a"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-profile-transfer-smoke.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5137,
+      "sha256": "b820f7e2db068c0c3491fd21495d8bf883ee41456451a8c9ca456b5a71ae3e68"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-profile-workspace-conflicts.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 980,
+      "sha256": "748502526819efffdcb0b003eb9d8147543a1879a5b7016ffc1c33bdb259915b"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-profile-workspace-conflicts.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6311,
+      "sha256": "69e3dee8fd3a7283e780bbcee8758afc878b329c19c4a5ea5e66f31e8d6bc174"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-publication-decision.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3207,
+      "sha256": "216c02f599b8d3859707daad5ab08bef6bed50ef717c9d3a012e548573baebae"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-publication-decision.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4904,
+      "sha256": "865f34e30b4dd33bb1b1e09574aaf09545669b39be3477b5962fd9ccba7e82a1"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-release-provenance.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 7343,
+      "sha256": "504e8dfbdad85c2274b036c71819ae1cbd32618fbd1b3dfcf0398e04c851b8fb"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-release-provenance.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 24427,
+      "sha256": "b6bba4ba94cc44ca3aa9a54a28a7d600101a3a58d666a54db7ce253f8c80933a"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-release-tag.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1453,
+      "sha256": "85e007683e7a6afca20a86626bb17b7ae61f9caa5ae43dfe7b4390ee5bd06582"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-release-tag.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3904,
+      "sha256": "f8dfc869fcc3c707796ae409ed1c32bd29ad9349087cfb0a61aa4d065218209f"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-finalization-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1720,
+      "sha256": "eefd37ea11e0a7e7455893d8a2efd6f9e6cac481e5b9628f6be2962c5cc929a2"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-finalization-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2189,
+      "sha256": "7f80051ba5431cb72bfd71b4cdded96faf9040203cc7ed349503034352d99eef"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-finalization.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5151,
+      "sha256": "076071660397f914aebd2ae22e900e791da057f615d1934d051b2332c0d48dfa"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-owner-alignment-delivery.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1886,
+      "sha256": "3cd83192210618fd10769a444cb27863fa468a789d148112a199fad067564959"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-owner-alignment-evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2695,
+      "sha256": "664afa7b5f9749d93b2172d19176122ce8ef3a23a5284d54f1832fc996d8193f"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-03-security-owner-alignment.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4689,
+      "sha256": "7f1119e8cd9594b8b2f3257a9dabb85cd32b8d43a7d54b2b07336f839e0ea390"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-package-readme.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1423,
+      "sha256": "833809adc7e342e2826fe2251a8c0036f9cd689558bea655a2b6fdcd103f7bb6"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-package-readme.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4679,
+      "sha256": "68359d1c747d411ea83ca7d8481a9160400d087a9ccb6a795d589f229d8a9d42"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-web02-integration.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4956,
+      "sha256": "943eb116960cfc3ec7a0620ff6bb2e92f427b32b34bc543c2e5d6be84bcc890f"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-web02-integration.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 6084,
+      "sha256": "15268db53b9d8af0a295aea5d478ac2cfcdf76c5002ac56762eceed3ecaaf2a0"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-web02-live.evidence.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 5184,
+      "sha256": "73d2446564386e5d2a9be2b97e5e0c3870e8ddd9df049506411148609ded9d51"
+    },
+    {
+      "path": "docs/checkpoints/2026-12-04-web02-live.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3158,
+      "sha256": "f1092bef4352dc5e2575209b76be9a13b75e02c97a8f5830d30a6df05e1d1258"
+    },
+    {
+      "path": "docs/desktop-ui-en-pl.csv",
+      "role": "data-or-copy-catalog",
+      "bytes": 4577,
+      "sha256": "86eb66ee12822aa17dd0f6a0429800a45f303ffadc03e5d2a5597e92be8c6470"
+    },
+    {
+      "path": "docs/evidence/2026-11-21-b-restore-consent-layout.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3404,
+      "sha256": "51c2c3ce14b8608c67bd42f66de32eac08cd165b1bdf5d5c3e502d271bb31f31"
+    },
+    {
+      "path": "docs/evidence/2026-11-21-b-workflow-state-polish.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2734,
+      "sha256": "16ccb2ac6674428ed6443f3a13860ad6ee0583c2407eb7eb8930a5e10fd6a003"
+    },
+    {
+      "path": "docs/evidence/2026-11-21-cloud-chunking.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2272,
+      "sha256": "9fd8145c11c46e2bbdc43ef55b14afca7bc1fc9657e90c5a0cf6bbca8d4fe856"
+    },
+    {
+      "path": "docs/evidence/2026-11-21-package-b.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3898,
+      "sha256": "1a34147b23b9af13464f7130fb3492f8c23a1b8879b4bb04cf55860aa97975af"
+    },
+    {
+      "path": "docs/evidence/2026-11-21-windows-queue-gui-feedback.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3116,
+      "sha256": "38029370fc80532bcdeede646bec8d2fc7844ab9cbecbf2d111a1a41fb6cd6f8"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-b-locations-key-preflight.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3958,
+      "sha256": "dcacf3848e6eeca74549f6caa8700e38fc4d8267d71ee8b812f01606de24f10d"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-b-recovery-cloud-timing.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 4532,
+      "sha256": "ae6e308f43272e775f304516c443fc4464480549ec93a01d9f2f6d6494aa2349"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-terminology-application.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3161,
+      "sha256": "c905230a18e232213464c0fbd1ef47a8f19967826d3a7466f4f8f692725c2206"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-terminology-review.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 2963,
+      "sha256": "10a1050ea827d6624237d4dcf6d2cf91198114a9807a55382122d48f94c91b7a"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-user-documentation.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3918,
+      "sha256": "efd7d4c52bd30cd5d36e8b1c17850860b99d18c440c240cd9b1035f749a8c195"
+    },
+    {
+      "path": "docs/evidence/2026-11-22-windows-startup-refresh.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 3504,
+      "sha256": "50256d91f8e526e6c3d5fc0d4db1384ca49c97a7179f780d664e57bbbc0d7060"
+    },
+    {
+      "path": "docs/evidence/2026-11-26-actions-cost-audit.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 23842,
+      "sha256": "cfd8e9faf506fc5d69e35b834fd7bb7d86d8ea660969b00949c18052294f4091"
+    },
+    {
+      "path": "docs/gui/README.md",
+      "role": "current-documentation",
+      "bytes": 3607,
+      "sha256": "b32176f5d4409495b5c51e7cec4b87b862770169b7951f119d73f13c03a13330"
+    },
+    {
+      "path": "docs/gui/cli.md",
+      "role": "current-documentation",
+      "bytes": 5125,
+      "sha256": "cccf61400577c3c218d565e5355065bde38752ca4ef97382d3c24cb2bea07ae4"
+    },
+    {
+      "path": "docs/gui/dictionaries.md",
+      "role": "current-documentation",
+      "bytes": 3162,
+      "sha256": "6e418b4ffef7ef089905ca6813d75e4738e1b71f50860cb26356c2df233a1308"
+    },
+    {
+      "path": "docs/gui/installation.md",
+      "role": "current-documentation",
+      "bytes": 18778,
+      "sha256": "41797d11e99a28302639c4e48d332251d9998c5b41baa92ebc8671a0cdc54d54"
+    },
+    {
+      "path": "docs/gui/optional-correction.md",
+      "role": "current-documentation",
+      "bytes": 2667,
+      "sha256": "675d57a748d878282b3a84979e79e40e4d2211f391737fc58dc875adc8bd3e81"
+    },
+    {
+      "path": "docs/gui/optional-translation.md",
+      "role": "current-documentation",
+      "bytes": 2546,
+      "sha256": "8b04eceba91362046cd2e1820a137ded1150e1044aca6ca5a5965a4d57de0451"
+    },
+    {
+      "path": "docs/gui/outputs.md",
+      "role": "current-documentation",
+      "bytes": 3390,
+      "sha256": "2d41c0856405c25ab3722cbb376c0732e84d8315519ac040b0854c88a8e04777"
+    },
+    {
+      "path": "docs/gui/pl/README.md",
+      "role": "current-documentation",
+      "bytes": 4038,
+      "sha256": "689d377fab1f17bc269c203744410c8e6f04bb032fb1d70341933f7cb54f75e4"
+    },
+    {
+      "path": "docs/gui/pl/cli.md",
+      "role": "current-documentation",
+      "bytes": 5892,
+      "sha256": "df7551862b630f8b91d629dbcbf08a5e61deed498baddb2d5d30ba9046d8db25"
+    },
+    {
+      "path": "docs/gui/pl/dictionaries.md",
+      "role": "current-documentation",
+      "bytes": 3133,
+      "sha256": "1f37dcff1b4926f4f1b9246f2eac1ac47825cd3d657e51835037cb1c2ba03579"
+    },
+    {
+      "path": "docs/gui/pl/installation.md",
+      "role": "current-documentation",
+      "bytes": 19896,
+      "sha256": "4824c8028cd60e07983b0281f7e868d6d282633c08d973e152e6b3fd424124bf"
+    },
+    {
+      "path": "docs/gui/pl/optional-correction.md",
+      "role": "current-documentation",
+      "bytes": 2786,
+      "sha256": "098778a08b5cc3599bf2e22d3c9d6d338838a710aaa64699db640ad5d558b378"
+    },
+    {
+      "path": "docs/gui/pl/optional-translation.md",
+      "role": "current-documentation",
+      "bytes": 2631,
+      "sha256": "159221ac6e2d320c0bc52be56f8c359fe02b3a79eff99875aba241c83e70cb22"
+    },
+    {
+      "path": "docs/gui/pl/outputs.md",
+      "role": "current-documentation",
+      "bytes": 3544,
+      "sha256": "b0b121c004d5ceb141de4af40a7cea507cb74c47a98c1f557a80703679d343fc"
+    },
+    {
+      "path": "docs/gui/pl/saved-work.md",
+      "role": "current-documentation",
+      "bytes": 8169,
+      "sha256": "108d4d48b478907a04d85bc60c477e13e2fb1007cd8fef7e157acb1136749c20"
+    },
+    {
+      "path": "docs/gui/pl/settings.md",
+      "role": "current-documentation",
+      "bytes": 9413,
+      "sha256": "bd88095be50cf933cabf728facc605b854062556f53e47b2b02d38ccb65571f5"
+    },
+    {
+      "path": "docs/gui/pl/source-review.md",
+      "role": "current-documentation",
+      "bytes": 5390,
+      "sha256": "a53676de18151f3282fa92af5ea273e3932788888f4b0329fca0e7a4124d937d"
+    },
+    {
+      "path": "docs/gui/pl/transcribe.md",
+      "role": "current-documentation",
+      "bytes": 7540,
+      "sha256": "9ae162e68b8bc99f0d81483fde8e76d3fd18e1f5a56d5c556729bbe8903aa433"
+    },
+    {
+      "path": "docs/gui/pl/translation-review.md",
+      "role": "current-documentation",
+      "bytes": 3589,
+      "sha256": "0c78be0e6a7a7b7f02457268a76856dcfb6eb2f3470dcc0222cbaae340c90d44"
+    },
+    {
+      "path": "docs/gui/pl/troubleshooting.md",
+      "role": "current-documentation",
+      "bytes": 7033,
+      "sha256": "cacf7fc8179e2d909ca52bad2a15498802bea9530cbaf518fca352eca26220fe"
+    },
+    {
+      "path": "docs/gui/pl/ubuntu-upgrade.md",
+      "role": "current-documentation",
+      "bytes": 1854,
+      "sha256": "383cb8371f158a567f843afc086076a757f4ffec4830fae2915e2fa5270a784a"
+    },
+    {
+      "path": "docs/gui/pl/windows-native.md",
+      "role": "current-documentation",
+      "bytes": 8138,
+      "sha256": "62443526219558e029ed140279d30a14284c70648ee316bafb44d60d9827249c"
+    },
+    {
+      "path": "docs/gui/saved-work.md",
+      "role": "current-documentation",
+      "bytes": 7765,
+      "sha256": "c250034e6e7c1c482cb9a7f8cfdcd2b36f4aa704a891bc91bc3428a9156d553c"
+    },
+    {
+      "path": "docs/gui/settings.md",
+      "role": "current-documentation",
+      "bytes": 8938,
+      "sha256": "b5afd924dbdfb4fe1acd65beeada27ebfba2a4f900fbe28301969e04b3c37294"
+    },
+    {
+      "path": "docs/gui/source-review.md",
+      "role": "current-documentation",
+      "bytes": 5024,
+      "sha256": "3868bb3966690be1298bf87bfd1c1e63f0745d417eb75f72d7e702bb74c1cbdb"
+    },
+    {
+      "path": "docs/gui/transcribe.md",
+      "role": "current-documentation",
+      "bytes": 6922,
+      "sha256": "204b1c3c509742c31d3b931566f21e24beca82b142a52e78c90d9df958e73837"
+    },
+    {
+      "path": "docs/gui/translation-review.md",
+      "role": "current-documentation",
+      "bytes": 3252,
+      "sha256": "7f68bfcf0b01ed9a80722b21d3ad3cb5281abbcdd3a87eda683b6c8a67c05a24"
+    },
+    {
+      "path": "docs/gui/troubleshooting.md",
+      "role": "current-documentation",
+      "bytes": 6647,
+      "sha256": "06891da85c699a6de1f7968fc03a1a4787fda32bd3b004ae5f21be10973d0e2e"
+    },
+    {
+      "path": "docs/gui/ubuntu-upgrade.md",
+      "role": "current-documentation",
+      "bytes": 1853,
+      "sha256": "d231623c4ba0b2e57df8547241c87695f7496d1d40f2a05ffac9a2a49b5d5fc2"
+    },
+    {
+      "path": "docs/gui/windows-native.md",
+      "role": "current-documentation",
+      "bytes": 7403,
+      "sha256": "5ace4200d89852a152cd031fe1b5a9a4a8c79e2bbf3b71c0139463226163da70"
+    },
+    {
+      "path": "docs/hardware-ui-en-pl.csv",
+      "role": "data-or-copy-catalog",
+      "bytes": 3781,
+      "sha256": "ceda96fbbf6afbafacacc8424cc03186511920b19e6fffd2de51cb25b1e4a8a6"
+    },
+    {
+      "path": "docs/installer-copy-review/EwP-instalator-EN-PL-do-korekty-2026-11-25.xlsx",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 319119,
+      "sha256": "7b6448a8d0eab3ab13452b4576e38303c1b2eaf083da715e90ad88f4d97ec440"
+    },
+    {
+      "path": "docs/installer-copy-review/EwP-instalator-EN-PL-do-korekty.csv",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1002422,
+      "sha256": "e83e674f61570f4616e0ffec56cf92b620fd3f1638b25f327027217e4ee0edd0"
+    },
+    {
+      "path": "docs/installer-copy-review/README.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 941,
+      "sha256": "113e0a09df52e57976c38f94c8cb31c924b641c0842c8c457352bb1203a4d77f"
+    },
+    {
+      "path": "docs/installer-copy-review/approved-2026-11-26.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1163220,
+      "sha256": "5381812f36dcba27d695c3a105eea784a7f987e82280d9e81904498c603262df"
+    },
+    {
+      "path": "docs/installer-copy-review/coverage.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 251343,
+      "sha256": "1215be6f4ad9368f80c50ccb4400b6ef46cc6463b73452f09bf0529acd082926"
+    },
+    {
+      "path": "docs/installer-copy-review/templates.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 17567,
+      "sha256": "fb369d9bf5244dae9095b1720ae6e6e431ced83db390ca083f4c8ebb1353af35"
+    },
+    {
+      "path": "docs/installer-copy-review/verification.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 774,
+      "sha256": "bd612237a14f3fc7a074114d00c41a60fbfefa28e492e0f28dcf2b6ad0a3577f"
+    },
+    {
+      "path": "docs/security/2026-12-03-security-privacy-review-EN-v20.md",
+      "role": "versioned-security-record",
+      "bytes": 85096,
+      "sha256": "2b045ea6ebc1bacb54c636607d43ea7814d2ff25405a24856d6a15b14892284e"
+    },
+    {
+      "path": "docs/security/2026-12-03-security-privacy-review-PL-v20.md",
+      "role": "versioned-security-record",
+      "bytes": 94401,
+      "sha256": "a917f4630144a71ae5224e5d0f73f49667bbefbee521da35320e80097c63620b"
+    },
+    {
+      "path": "docs/security/F11_APPID_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 860,
+      "sha256": "94672dbd33d6f83d3c9dca527a323f865ef209e3c112f7419d1bc135c4317413"
+    },
+    {
+      "path": "docs/security/F11_DIAGNOSTICS.md",
+      "role": "current-documentation",
+      "bytes": 918,
+      "sha256": "f680153f5242c0bd98e5d3f4e88e7daf6312c77772feaef205a80f4c4a604c7d"
+    },
+    {
+      "path": "docs/security/F11_FILTER_INTEGRATION.md",
+      "role": "current-documentation",
+      "bytes": 7594,
+      "sha256": "58a487b82a470b3213e591e120abe5eee061909c364a85e491574fb1fed0ae83"
+    },
+    {
+      "path": "docs/security/F11_HARDENING.md",
+      "role": "current-documentation",
+      "bytes": 853,
+      "sha256": "fb171a336633cce8cdf351e830698b854d7c43838617fec390f6b0358c51f266"
+    },
+    {
+      "path": "docs/security/F11_ISOLATION_OPTIONS.md",
+      "role": "current-documentation",
+      "bytes": 930,
+      "sha256": "f5998f9636181ddceb44716c585be3c61eba14155c9bbc329c19bd3baf334632"
+    },
+    {
+      "path": "docs/security/F11_NATIVE_TRACE_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 1005,
+      "sha256": "05c0b79cc8137849db3fe8708d18a7693b4499dbc9d1f4ac35e5d4979f036412"
+    },
+    {
+      "path": "docs/security/LOCAL_OFFLINE_READINESS.md",
+      "role": "current-documentation",
+      "bytes": 8745,
+      "sha256": "f5abc34c1e255bac7b6e8e2531f5d69245ac2687791a9d54c2cc94fc0ba4b456"
+    },
+    {
+      "path": "docs/security/README.md",
+      "role": "current-documentation",
+      "bytes": 969,
+      "sha256": "439696f72c09ee52a6c3d27fd399dff498aeacc6ef7da927e9205357d04d185e"
+    },
+    {
+      "path": "docs/security/WINDOWS_TEST_CANDIDATE_PL.md",
+      "role": "current-documentation",
+      "bytes": 779,
+      "sha256": "7901d0cf6be163d1e7a1c756747bb7a08d690e78fc1eb49b34c0f0b4dfd41251"
+    },
+    {
+      "path": "docs/security/archive/2026-11-28-native-component-inventory-EN.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 15093,
+      "sha256": "54317ae429d9cfe7824250bdb71d5e7a179f4e09570dc4522ec39d24eb361ad9"
+    },
+    {
+      "path": "docs/security/archive/2026-11-28-security-privacy-review-EN-v1.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 56863,
+      "sha256": "ca1a0fa9d9bee2ec77aa72fbe17a18e60cd9cf88e33aec6482da37f808682e83"
+    },
+    {
+      "path": "docs/security/archive/2026-11-28-security-privacy-review-EN-v2.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 89018,
+      "sha256": "677a20a705290c2579f3135cc23e20a6c1b091008d7739919be07e3a2cc89d88"
+    },
+    {
+      "path": "docs/security/archive/2026-11-28-security-privacy-review-EN-v3.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 68261,
+      "sha256": "923626ff8315f1a5c3ef7b50ec425f0545d557fae3b351cf43f994ad53c91ddc"
+    },
+    {
+      "path": "docs/security/archive/2026-11-29-security-privacy-review-EN-v4.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 62398,
+      "sha256": "cbfe3edc71151a17b34fcd5acdeb4635da577bd2796d0deb4fa3fadbc0767b3d"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v10.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 84616,
+      "sha256": "f5b6a49f9a500cd2d610dbcd64b9a8515b958fa60bc6d11372c88454f93dbb11"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v11.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 94258,
+      "sha256": "19a6489c7de060cfab536f61b9ce8de19d546d642568eb222662d72426916742"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v5.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 60939,
+      "sha256": "9f1090deba475e0dd2db59af8e34116043a27da423d4a3afc81f8e08506eb41f"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v6.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 61821,
+      "sha256": "e004d9250b277b3a8044c012d6df23eee499d6df9a015f07846fe78394bcd305"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v7.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 64911,
+      "sha256": "b8c58ba53a0bb526e00d7dfb74656adb81f9f12426079fc0e2879fe61f4032dc"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v8.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 71539,
+      "sha256": "7318f25e16a655b661f3e1ae9aa3c85f4b77758879872836debc226fc4c2ffe2"
+    },
+    {
+      "path": "docs/security/archive/2026-12-01-security-privacy-review-EN-v9.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 76410,
+      "sha256": "765c84aee14771b70ec51fe155762e4d661e41e95a5755081abf91feea39ec7d"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v12.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 101960,
+      "sha256": "b8fceaeaaa6eea8473d65b01850be39ff8534e4f484e86ca7df4315f9578e7e5"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v13.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 108249,
+      "sha256": "4cdfef2f726c429e8d8261b12def52d8946670ce00ea228a9a6bb144b42ae768"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v14.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 118746,
+      "sha256": "04daee501630b9682f5b12a5a27d6df05301718d618a675ba1293930feeefa1a"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v15.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 123471,
+      "sha256": "0dacc058212c422b272fdd3af69a46b18cf736377a673f11290939075c658a5e"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v16.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 132116,
+      "sha256": "7ec7d2ca1f2236554806079574f667434a99dad960918ddb28b11f3a60bb785e"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v17.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 140349,
+      "sha256": "8296194eee48a9bb80d5a8c22f3a0a276f193462f0c5768a55978e73b0aebfd6"
+    },
+    {
+      "path": "docs/security/archive/2026-12-02-security-privacy-review-EN-v18.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 148328,
+      "sha256": "9f7ab852a13c62d2e9ed16c138bf17231d853cf67d10a9af9831141c15976655"
+    },
+    {
+      "path": "docs/security/archive/2026-12-03-security-privacy-review-EN-v19.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 163232,
+      "sha256": "fdb380875b9f90dc50c61f02cbe23cc291d3afb829bc19f84ca44faa0786a894"
+    },
+    {
+      "path": "docs/security/privacy-policy-EN-v2.txt",
+      "role": "versioned-security-record",
+      "bytes": 12726,
+      "sha256": "e6764503d02039bf0b1789a2624c353e7742d201ce73ac8f7cefe1414884fadf"
+    },
+    {
+      "path": "docs/security/privacy-policy-PL-v2.txt",
+      "role": "versioned-security-record",
+      "bytes": 13590,
+      "sha256": "6111ffa7524baa2c1b83d4df9a0982c17b5c522c776be01a7d80d709ce0c1d6d"
+    },
+    {
+      "path": "docs/security/privacy-policy-draft-EN-v1.txt",
+      "role": "versioned-security-record",
+      "bytes": 8238,
+      "sha256": "9f09eeb9835d46ddf7245323097462f6ca1a3d6882471c36aa5b0fee923665bb"
+    },
+    {
+      "path": "docs/security/windows-validation-scenarios.md",
+      "role": "current-documentation",
+      "bytes": 1530,
+      "sha256": "fb8bdfca74ff50a2aff930ecc615cbd30c3e6f8bb28e8990d5bee2a1871fc214"
+    },
+    {
+      "path": "docs/ui-language/README.md",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 1075,
+      "sha256": "b99e403326c84eb5a299debfb4fe9f99fcd7b9c2279d46d82aaf25ad592bf5aa"
+    },
+    {
+      "path": "docs/ui-language/en-pl.csv",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 557753,
+      "sha256": "0e819533469b5d2399be9a71db57db5412effe557da07d989cb96a7711c239fb"
+    },
+    {
+      "path": "docs/ui-language/ewp-ui-en-pl-review-2026-11-22.xlsx",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 398371,
+      "sha256": "9dd6a5bacdb2ad94fdcf35f0951c14dd6bd0d26fc00b85a1287375833bd8c17b"
+    },
+    {
+      "path": "docs/ui-language/integration.json",
+      "role": "dated-record-or-copy-catalog",
+      "bytes": 78144,
+      "sha256": "1bdb26075fdec4f0d7f448b43d46f504e0192fba4c5aff3beb3c359303257f51"
+    },
+    {
+      "path": "Instructions/GUI_PACKAGE_A_RETEST.md",
+      "role": "current-documentation",
+      "bytes": 455,
+      "sha256": "660b2b2cdc630954188b03c9423185ab546e2f46f11820bd4e12bb163cc94951"
+    },
+    {
+      "path": "Instructions/GUI_PACKAGE_A_TEST_CHECKLIST.md",
+      "role": "current-documentation",
+      "bytes": 463,
+      "sha256": "49e15a38525a35f0b4930c0dd071809ae6dbc43bf54f785264af70751e6f948b"
+    },
+    {
+      "path": "Instructions/GUI_PACKAGE_B_TEST_CHECKLIST.md",
+      "role": "current-documentation",
+      "bytes": 463,
+      "sha256": "b8417c537311ed376b17f6c633a8f623f1f83448f8b8a0177a570a2c8d64f799"
+    },
+    {
+      "path": "Instructions/GUI_PREVIEW_TEST_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 456,
+      "sha256": "7d6b7c032b536a5b0eae9323dc6ca01de47639a4752f5b8c45b9e14e86f806d9"
+    },
+    {
+      "path": "Instructions/GUI_QUICKSTART.md",
+      "role": "current-documentation",
+      "bytes": 1759,
+      "sha256": "7f29945defb5f252f2b4d45b578881975352d7eec68c5df0a8aa5a4b6b7ae826"
+    },
+    {
+      "path": "Instructions/GUI_TERMINOLOGY_APPROVAL.md",
+      "role": "current-documentation",
+      "bytes": 459,
+      "sha256": "b3fccec4a9e090e421a094d9ed37e7fd0ad21089b4ee2620cc560e066c4dbb97"
+    },
+    {
+      "path": "Instructions/GUI_UPDATE_TEST_CHECKLIST.md",
+      "role": "current-documentation",
+      "bytes": 460,
+      "sha256": "e1b6dce4583240d72bf0115e8f16b653ad6eeea4f11080730b577d365ec3b73a"
+    },
+    {
+      "path": "Instructions/GUI_WINDOWS_REFRESH_RETEST.md",
+      "role": "current-documentation",
+      "bytes": 461,
+      "sha256": "fc4d6a38c095b9b7ed87f325452ffe7ed0df2a3ae4604cd76306a7b03583d817"
+    },
+    {
+      "path": "Instructions/HUGGINGFACE_ACCESS.md",
+      "role": "current-documentation",
+      "bytes": 2624,
+      "sha256": "cab5ae8a8e48af50a17ce742e40b92b19fb3862f51df5997cecadcb961a435f1"
+    },
+    {
+      "path": "Instructions/HUGGINGFACE_ACCESS_PL.md",
+      "role": "current-documentation",
+      "bytes": 2711,
+      "sha256": "81c2494759a51794e3d8d5fbd289e8269009f13852e6a9ce4b52302c19d6c932"
+    },
+    {
+      "path": "Instructions/INSTALLER_ACCEPTANCE.md",
+      "role": "current-documentation",
+      "bytes": 455,
+      "sha256": "c855ec75ed9e6d3a1c325d3dce4cc9ecdfe73b0b24760c656c8b1d9a342895fc"
+    },
+    {
+      "path": "Instructions/INSTALLER_QUALIFICATION_PLAN.md",
+      "role": "current-documentation",
+      "bytes": 463,
+      "sha256": "cbc5e60324ab06ef2d0deadd1f256ebde233b1f77600a0df983800151f09702f"
+    },
+    {
+      "path": "Instructions/LOCAL_ASR_INSTALLER_RETEST_PL.md",
+      "role": "current-documentation",
+      "bytes": 464,
+      "sha256": "3cd5105b69f96bb5ba03b22069f59a98118bbc3e545d0a59f484c407b202c21f"
+    },
+    {
+      "path": "Instructions/MODEL_PREFLIGHT_SELECTION_RETEST_PL.md",
+      "role": "current-documentation",
+      "bytes": 470,
+      "sha256": "03aec004d04c68715311eccdbc48ac8af9e249973dc60fe493d03f2d9f0fd78f"
+    },
+    {
+      "path": "Instructions/README.md",
+      "role": "current-documentation",
+      "bytes": 37537,
+      "sha256": "4c494dfbdc68d118d3da40dbcd5de77b4e38e437f4bed5ac7bb61ec4bb3050ee"
+    },
+    {
+      "path": "Instructions/UI_LANGUAGE_REVIEW.md",
+      "role": "current-documentation",
+      "bytes": 453,
+      "sha256": "3d788031913ac6d101db561053a88c78d5ccc027dda5d393c9941540d509c027"
+    },
+    {
+      "path": "Instructions/WINDOWS_NATIVE.md",
+      "role": "current-documentation",
+      "bytes": 277,
+      "sha256": "3578826edfe3f55c3242525e248caa40aecfc0137665f9058b2d94cac950399e"
+    },
+    {
+      "path": "WSL config/CUDA_SETUP.md",
+      "role": "current-documentation",
+      "bytes": 1050,
+      "sha256": "093e8a7828f6b2e9cd9ebe3ce4a13621f9d16a85426e00648c85f26344979856"
+    },
+    {
+      "path": "WSL config/FEEDBACK_FOR_V2.md",
+      "role": "current-documentation",
+      "bytes": 533,
+      "sha256": "d1b21d8b6411e59adab461a3c07c93bbe1a0292746ba787947461985f6b60637"
+    },
+    {
+      "path": "WSL config/HUGGING_FACE_TOKEN.md",
+      "role": "current-documentation",
+      "bytes": 4553,
+      "sha256": "03b043e295631b900a5078affffea6e79c824858dd68be1de311fe5f8a8e8049"
+    },
+    {
+      "path": "WSL config/INSTALL_APPLICATION.md",
+      "role": "current-documentation",
+      "bytes": 1717,
+      "sha256": "083b9a86cadf8b19c045ee4240afd55820bc382ec537663fabd433b104089457"
+    },
+    {
+      "path": "WSL config/INSTALL_TOOLS.md",
+      "role": "current-documentation",
+      "bytes": 2213,
+      "sha256": "5c9e8214a37a3352066ee9d420aadae9813b571897c46a042ad472bcefeb62e8"
+    },
+    {
+      "path": "WSL config/INSTALL_WSL.md",
+      "role": "current-documentation",
+      "bytes": 1633,
+      "sha256": "4b5f3c8942d3531ad500f87b09e3eda839d06a89b32a8eaa25a1d653917b217e"
+    },
+    {
+      "path": "WSL config/MODEL_SETUP.md",
+      "role": "current-documentation",
+      "bytes": 3260,
+      "sha256": "ba35a1b524a9486f6980aebfb79639196afcc894058f1742f92ca16627ad6d90"
+    },
+    {
+      "path": "WSL config/OFFLINE_MODE.md",
+      "role": "current-documentation",
+      "bytes": 1119,
+      "sha256": "82005fb90746feafbca95c77223959beb5fd8d081947f8a23e6892c673d1f4a5"
+    },
+    {
+      "path": "WSL config/README.md",
+      "role": "current-documentation",
+      "bytes": 2934,
+      "sha256": "597074ee2639146a68477601666a69f79a809a98c008df65dabd79cba6754217"
+    },
+    {
+      "path": "WSL config/REVISE_TRANSCRIPTS.md",
+      "role": "current-documentation",
+      "bytes": 12639,
+      "sha256": "8a313e610452fbaa118739a86525f693277248f34293e8b1e6baa6bd8c9b3cd9"
+    },
+    {
+      "path": "WSL config/RUN_RELEASE_FRESH_WSL_INSTALL.md",
+      "role": "current-documentation",
+      "bytes": 6634,
+      "sha256": "77410e1f7b831bcf232b1aa9e1c6a5c6eb123fc7ff31946f42a66dc0a482b7ff"
+    },
+    {
+      "path": "WSL config/RUN_V03_LOCAL_LLM_BENCHMARK.md",
+      "role": "current-documentation",
+      "bytes": 400,
+      "sha256": "fbb5603daea91fb76fd4aa6b1ba74df6cfac4e3214b7e83c2aeb6a52a4bfc7c4"
+    },
+    {
+      "path": "WSL config/SYSTEM_REQUIREMENTS.md",
+      "role": "current-documentation",
+      "bytes": 1680,
+      "sha256": "589233735e167d97fd23ba12c30b033ee1ce83dfa81a4109b789a0b6c87e3f8a"
+    },
+    {
+      "path": "WSL config/TRANSLATE_TRANSCRIPTS.md",
+      "role": "current-documentation",
+      "bytes": 13682,
+      "sha256": "2970f3f322df38835ce1482bd2d6c3ad2c50f05a6ba97584eb5adc00227bdf93"
+    },
+    {
+      "path": "WSL config/TROUBLESHOOTING.md",
+      "role": "current-documentation",
+      "bytes": 4538,
+      "sha256": "7ba017b9dc7e9d9bb27b1986efa1cef694cf8f4fdf946e70180a7766cda709e7"
+    },
+    {
+      "path": "WSL config/UBUNTU_UPGRADE.md",
+      "role": "current-documentation",
+      "bytes": 288,
+      "sha256": "1c10c26ef8d9cc992b0920eb36c1dc8b9a97d1b96b5c9d6a2be05d1eeb45d067"
+    },
+    {
+      "path": "WSL config/USE_CURRENT_MVP.md",
+      "role": "current-documentation",
+      "bytes": 5642,
+      "sha256": "f22476a6fcd403c5be08ebe5fb23397426bdce075c0351797aef8313c195cd24"
+    },
+    {
+      "path": "WSL config/VERIFY_ENVIRONMENT.md",
+      "role": "current-documentation",
+      "bytes": 2000,
+      "sha256": "e61cc34e9939ddb9d78a2fcd3b7c16e8917388f86365764e75686f5d900e8c95"
+    }
+  ],
+  "historical_narratives_preserved": 28,
+  "historical_snapshots_match_source": true,
+  "gate": {
+    "passed": 1424,
+    "skipped": 20,
+    "known_warnings": 2,
+    "lint_format_files": 330,
+    "mypy_source_files": 127,
+    "restricted_retry": "Two socket PermissionErrors; complete unchanged gate passed with permitted loopback access."
+  },
+  "targeted_checks": {
+    "passed": 11,
+    "scope": "Pages, CLI documentation and local documentation navigation"
+  },
+  "pages": {
+    "build": "PASS",
+    "deployment": "pending-new-owner-main-run",
+    "scope": "recommendation copy only; no new browser/live qualification"
+  },
+  "billing_reference": {
+    "checked_on": "2026-12-04",
+    "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "scope": "official compute/storage boundary; no account billing audit/settings change"
+  },
+  "excluded_inventory_paths": [
+    "docs/checkpoints/2026-12-04-public-documentation-review.md",
+    "docs/checkpoints/2026-12-04-public-documentation-review.evidence.json"
+  ],
+  "auxiliary_files": [
+    {
+      "path": "README.md",
+      "sha256": "f028f8832f304e6f40e35373214c20ca0b7b1e79429fd914e433a7a197a1412a",
+      "bytes": 11252
+    },
+    {
+      "path": "installer/README.txt.in",
+      "sha256": "4280818ba74269142876a99258a4c191a1f8371483c2b6cf620ec75021f925cf",
+      "bytes": 6402
+    },
+    {
+      "path": "site/en.html",
+      "sha256": "6b5f4d6db75b307b3c83b6bdba3b432533cc3dbfd7823219f36d463759e7c207",
+      "bytes": 8208
+    },
+    {
+      "path": "site/pl.html",
+      "sha256": "c99297c752d95488117e2c0afb06bf3ac5180fa91f15096611664d06ec212c54",
+      "bytes": 8645
+    }
+  ]
+}

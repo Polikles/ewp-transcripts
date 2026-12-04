@@ -1,7 +1,7 @@
 # AMD acceleration (experimental)
 
-AMD support is experimental and has not been tested on a physical AMD card. The first adapter
-targets Windows x64 and the official CTranslate2 ROCm/HIP backend. Local ASR uses the same pinned
+AMD support is experimental and has not been tested on a physical AMD card. The adapter
+targets Windows and the official CTranslate2 ROCm/HIP backend. Local ASR uses the same pinned
 large-v2, optional large-v3 and large-v3-turbo snapshots as the NVIDIA path. Word alignment and
 speaker diarization run on CPU using the existing pinned models/PyTorch. This can make those stages
 slower than the NVIDIA profile. AMD ASR uses serial float16 decoding and ordinary Whisper segment/
@@ -52,8 +52,8 @@ does not prove inference, performance, model quality, or support for every Radeo
 
 ## Runtime identity and downloads
 
-The separate overlay installs official CTranslate2 ROCm4.9.1 for CPython3.12 and AMD SDK7.2.0.dev0
-core/libraries packages. The compressed download is about1.33GB; extracted libraries use about3.71GB.
+The separate overlay installs official CTranslate2 ROCm 4.9.1 for CPython 3.12 and AMD SDK 7.2.0.dev0
+core/libraries packages. The compressed download is about 1.33 GB; extracted libraries use about 3.71 GB.
 It does not require the development/compiler SDK or a system HIP installer. These are application
 dependencies, not model downloads. Base NVIDIA dependencies and all model revisions remain unchanged.
 The downloaded wheels preserve their upstream license files; no new GPU driver is installed silently.
@@ -85,12 +85,11 @@ NPUs, DirectML or arbitrary ROCm/PyTorch combinations. NVIDIA remains the unchan
 Unit tests cover engine selection, CPU stages, offline decode/timestamps, missing runtime/failure,
 configuration precedence, PCI vendor detection and acknowledgement before filesystem mutation.
 Native Windows checks exercise warning controls and real verified DLL imports without models.
-Import success does not establish physical AMD GPU execution. No physical AMD card is available;
-that inference/performance qualification remains explicitly unperformed. No paid API campaign is used.
+Import success does not establish physical AMD GPU execution. Physical AMD inference/performance tests have not been performed.
 
 Primary references checked2026-11-26:
 
 - [CTranslate2 hardware support](https://opennmt.net/CTranslate2/hardware_support.html)
 - [Official ROCm Windows build/runtime notes](https://opennmt.net/CTranslate2/building_rocm_windows.html)
-- [CTranslate2 ROCm4.9.1 release](https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.1)
-- [AMD's SDK7.2 distribution](https://repo.radeon.com/rocm/windows/rocm-rel-7.2/)
+- [CTranslate2 ROCm 4.9.1 release](https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.1)
+- [AMD's SDK 7.2 distribution](https://repo.radeon.com/rocm/windows/rocm-rel-7.2/)

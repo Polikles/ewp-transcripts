@@ -1,18 +1,20 @@
-# Current — DOC-REL-01 README source/preview complete, 2026-12-04
+# Current — public documentation review complete, 2026-12-04
 
-Package README now uses installer/README.txt.in: complete EN then complete PL, UTF-8,
-automatic build-version substitution. Standalone version-tagged help/privacy/verification
-links, unsigned/hardware/cloud/offline/backup guidance reviewed; exact app support unchanged.
-Actual final writer statements + future-version text substitution PASS;14 URL route checks,
-9 unique docs exist at public tag. Gate1424PASS/20SKIP/2known warnings; integration19PASS/4deselected.
-Checkpoint docs/checkpoints/2026-12-04-package-readme.md + evidence. Owner preview in parent
-README-PACZKI-EN-PL.txt and deliveries/ewp-package-readme-2026-12-04-v1. Uses0.27.0 as preview
-only; released README/hash/assets/tag/attestations/report/policy untouched. Next package uses
-new template; no version bump/build/Actions/release mutation or owner test required now.
-WEB-02 live run47306271732 verified17 files + installer link. Further visual feedback possible.
-NEXT suggested product batch: GUI-PROFILE-01/02/03 → GUI-ZOOM-01 → quick update/hardware →
-CLI/docs or separately selected research. Later exact order remains proposed, not newly approved.
-No substantive feature work starts as part of this README task; no new owner decision needed.
+Active product/user/maintainer docs reviewed and reorganized; planning stays in TODO/roadmap,
+dated research/work narratives archived with exact base-source hashes. Public instructions no
+longer copy private conversation/task/artist/signing chronology. Owner README edits integrated.
+Advice consistent: CPU 8+ cores,32 GB RAM, NVIDIA RTX 30xx+ / 12+ GB VRAM, SSD 25 GB+; cloud below 12 GB.
+Windows 11 prose omits redundant architecture; exact filenames/keys and actual runtime support
+unchanged. PL maintainer voice singular. Stale beta/version/lock-hash/provider-routing text fixed.
+All 30 EN/PL help pairs synchronized.153 requirement IDs preserved/traced;133 current Markdown
+files checked,518 local links/5anchors PASS;269 dated/security/legal records match original hashes.
+Full gate1424PASS/20SKIP/2known warnings. Checkpoint docs/checkpoints/2026-12-04-public-documentation-review.md
+and paired inventory. Current README preview in parent README-PACZKI-EN-PL.txt; portable review
+summary in parent PRZEGLAD-DOKUMENTACJI-2026-12-04.txt. Old releases/tag/attestations unchanged.
+Next package uses updated docs/help; no app rebuild/Windows retest needed for this prose-only work.
+Website recommendation copy also updated in source; NEW owner Pages run on main required to make
+that copy live. No new app Release or workflow dispatch performed. Later feature order remains
+proposed: profile fixes → zoom indicator → quick update/hardware → CLI/docs or selected research.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
@@ -656,6 +658,11 @@ Mandatory boundaries:
 - Model downloads must be explicit. Installation and normal transcription must not silently download gated models.
 
 ## 6. Coding standards
+
+Documentation must follow docs/DOCUMENTATION_STYLE.md: keep current product instructions free
+of private conversation/work-status notes, separate TODO/roadmap and dated evidence, use singular
+Polish author voice and canonical hardware advice, preserve exact commands/IDs/legal originals,
+and synchronize docs/gui with packaged guides. Wording changes do not alter hardware support.
 
 - Target Python 3.12 for the MVP.
 - Use a `src/` layout.

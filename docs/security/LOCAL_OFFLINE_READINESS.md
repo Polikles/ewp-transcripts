@@ -1,21 +1,11 @@
 # Local processing: explicit preparation and offline readiness
 
-Current review status, 2026-12-03: known controls below are implemented and selected Windows model/
-maintenance checks pass. **Fully offline operation cannot be guaranteed.** We have taken steps to
-limit dependencies' external connections, but native runtime/helpers/OS services are separate.
-The owner accepted this limitation; a complete disconnected app workflow remains unperformed,
-not a PASS or a renewed immediate test gate. See the self-contained
-[EN review](2026-12-03-security-privacy-review-EN-v20.md) and
-[PL review](2026-12-03-security-privacy-review-PL-v20.md).
-
-
-Status: internal test candidate0.26.3, 2026-11-28; Windows/GPU acceptance pending. This behavior
-is not in the immutable0.26.2 installer.
-
-Local transcription is intended to work without external connectivity once its selected models,
-language data and native dependencies have been prepared. A missing resource is an explicit repair
-condition; the queue is not permission to fetch model files. Cloud ASR/correction/translation remain
-separate, consented online operations. These controls do not prevent the user from choosing them.
+Local setup prepares models and language resources to reduce downloads during processing.
+Known telemetry settings, cache-only adapters and synthetic worker checks limit specific network
+paths. **Fully offline application operation cannot be guaranteed**: native runtime, helpers,
+third-party code and OS services remain separate boundaries. A complete disconnected GUI workflow
+has not been qualified. See the [EN review](2026-12-03-security-privacy-review-EN-v20.md) and
+[PL review](2026-12-03-security-privacy-review-PL-v20.md) for dated results and limitations.
 
 ## Installation and maintenance
 
@@ -104,7 +94,7 @@ traffic or cloud functions. It also applies to the diagnostic AMD worker. These 
 cache-only controls and a Python-level test boundary, **not an OS firewall**: native code, subprocesses,
 unknown telemetry implementations, already-compromised dependencies or future library changes are
 not universally constrained or certified by them. A full disconnected workstation scenario remains
-unperformed and deferred by the owner; selected bounded egress observations do not establish
+unperformed; selected bounded egress observations do not establish
 comprehensive isolation. Third-party code remains a security boundary.
 
 NLTK language data uses upstream's explicit downloader and data index, not an immutable project

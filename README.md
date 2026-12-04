@@ -1,4 +1,4 @@
-# EWP Transcriber
+# EwP Transcripts
 
 Local-first transcript workflow for podcasts and similar recordings: local GPU or optional cloud ASR, human correction, optional translation and verified subtitle exports. The executable is `transcriber`; the GUI is served locally, with a dedicated Windows window for managed installations.
 
@@ -6,52 +6,47 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-**First public release: [0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), published2026-12-03.**
+**First public release: [0.27.0](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), published 2026-12-03.**
 [Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.0/EwP-Setup-0.27.0.exe) ·
 [All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0) ·
 [Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website](https://polikles.github.io/ewp-transcripts/) · [Strona PL](https://polikles.github.io/ewp-transcripts/pl/).
-The11 public assets and nine attested subjects were independently downloaded and checked after
+The 11 public assets and nine attested subjects were independently downloaded and checked after
 publication; [evidence](docs/checkpoints/2026-12-03-first-public-release.md).
 
 The installer is unsigned. Known profile-transfer defects can affect saved-work close/reimport
-and create duplicate entries; personalization imports correctly. These corrections are planned
-after the first release. Keep separate copies of valuable saved work. Native zoom works at an
-unmeasured percentage. Local ASR/recovery/filter/maintenance acceptance remains separately recorded;
-full disconnected operation, other hardware and all failure paths are not qualified. The approved
-EN/PL security review and privacy policy are public; policy effective2026-12-03.
+and create duplicate entries; personalization imports correctly. Keep separate copies of valuable saved work. The privacy policy and dated security review describe stored/transferred data and known limits.
 
-The previously accepted 0.26.2 packages remain unchanged. The project includes managed installation/update/removal, a standalone Windows wizard and a dedicated Windows application window. Installer and desktop qualification are recorded separately from GPU inference. The owner has accepted the current GUI, EN/PL interface copy and focused Windows workflow fixes. Native Windows 11 x64 and WSL2 Ubuntu 24.04/26.04 are the current paths; the reference GPU is RTX 3090 with 24 GB VRAM. Recommendations and older-card limits are stated below; VRAM alone does not establish compatibility. Profile personalization passes; saved-work transfer has known post-release corrections, as described in the release notes. Windows AMD ASR is available as **experimental**, with CPU word alignment/diarization and no physical AMD inference qualification; see [AMD implementation and limits](docs/AMD_EXPERIMENTAL.md).
+Windows 11 and Ubuntu 24.04/26.04, including WSL2, provide native Windows, browser and terminal
+workflows. The installed distribution retains CLI access. Windows AMD ASR is **experimental**,
+with CPU alignment/diarization and no physical AMD GPU qualification; see [AMD support](docs/AMD_EXPERIMENTAL.md).
 
-The workflow supports PL/EN/automatic source language, audio and video, synchronized speaker tracks, explicit cancellation/retry, work checkpoints, dictionaries and portable preferences. Recognition and translation quality still require human checking. Latest cloud qualification used short Polish samples; no representative English sample was supplied. Broad comparative research/benchmark programs are removed from the active plan; annotated-quality limits remain explicit. See the [scope and roadmap](docs/99-roadmap-v2.md).
+The workflow supports PL/EN/automatic source language, audio/video, synchronized speaker tracks,
+a mixed-model queue, cancellation/retry, saved work, dictionaries and portable preferences.
+Recognition and translation still require human review. See [product scope](docs/01-product-scope.md)
+and [user instructions](docs/gui/README.md).
 
 ## Recommended hardware
 
-For fully local transcription, use a compatible **NVIDIA GPU with 12 GB VRAM or more**, **32 GB RAM**, a
-multicore x64 CPU and SSD. The tested reference remains **RTX 3090/24 GB**.12 GB is approximate guidance.
-Smaller configurations may work, but have not been tested and are not guaranteed; **cloud ASR is
-recommended below 12 GB VRAM**.
+For fully local transcription, I recommend an **NVIDIA RTX 30xx-series GPU or newer with
+12+ GB VRAM**, **32 GB RAM**, a CPU with **at least 8 cores** and an SSD with **at least 25 GB
+free**, plus space for additional models, recordings and results. The tested reference is
+**RTX 3090/24 GB**. Smaller VRAM configurations may work, but have not been tested;
+**below 12 GB VRAM, I recommend cloud transcription**.
 
-The locked stack uses CUDA 12.8 Update 1 (runtime 12.8.90) and requires a supported **Compute Capability
-7.0+** architecture: Volta, or Turing and later for common GeForce (RTX 20xx/GTX 16xx onward).
-The project driver baseline is **Windows/WSL 572.61 / native Linux 570.124.06**. Maxwell/Pascal, including GTX 1070,
-cannot use this local pipeline. No separate system CUDA Toolkit is needed. Installer host checks
-explain unsupported hardware and low VRAM; preflight does not guarantee inference/performance.
-See [exact hardware/library compatibility](docs/HARDWARE.md).
-
-Allow 25 GB for a fresh install plus optional models, recordings and outputs. Cloud ASR/result review
-need no local NVIDIA GPU. AMD Windows remains [experimental](docs/AMD_EXPERIMENTAL.md), with CPU
-alignment/diarization and no physical-card qualification.
+Cloud transcription and reviewing existing results do not require an NVIDIA GPU. AMD ASR on
+Windows is experimental. GPU/driver compatibility is separate from memory capacity; see
+[full hardware requirements](docs/HARDWARE.md).
 
 ## Install and launch
 
-The current candidate includes explicit model/language preparation followed by an offline synthetic
-readiness test; ordinary local processing must not fetch missing resources. See
-[local offline readiness and its limits](docs/security/LOCAL_OFFLINE_READINESS.md). This change is
-not included in the immutable 0.26.2 packages. Use GitHub Releases for published packages; before publication use the reviewed candidate
-provided in the maintainer handoff.
+Use the standalone Windows wizard `EwP-Setup-0.27.0.exe` from the
+[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.27.0), or the terminal
+packages below. [Verify downloaded files](docs/VERIFY_DOWNLOADS.md) before installation.
+No manual repository clone or preinstalled Python/uv is needed.
 
-Use the standalone Windows wizard `EwP-Setup-0.27.0.exe`, or the terminal packages below.
-The reviewed build/Windows/attestation workflow prepares a verifiable candidate; actual qualification is tracked in the [checkpoint](docs/checkpoints/2026-12-03-release-provenance.md). Earlier acceptance builds are retained separately. Public release downloads/online launchers remain pending the deliberate first public release. The test EXE is unsigned; the first several public releases may also be unsigned. [Release policy](docs/RELEASE_POLICY.md) tracks early provenance attestations, per-version verification and deferred signing. No manual repository clone or preinstalled Python/uv is needed for these packages.
+Installation prepares model/language resources and runs a synthetic local workflow check to
+reduce later downloads. Fully offline operation cannot be guaranteed; see
+[offline preparation and limits](docs/security/LOCAL_OFFLINE_READINESS.md).
 
 Windows PowerShell, after downloading `EwP-0.27.0-windows-x64.zip`:
 
@@ -114,7 +109,7 @@ Run `make check` for lint, formatting, typing and model-free tests. Relevant med
 
 Copyright © 2025–2026 Damian Szczech.
 
-EWP Transcriber is free software licensed under the
+EwP Transcripts is free software licensed under the
 [GNU Affero General Public License v3.0 only](LICENSE)
 (`AGPL-3.0-only`).
 
@@ -128,17 +123,17 @@ AGPL. Alternative licensing terms may be available directly from the copyright h
 
 ## Privacy and reviewed limits
 
-We cannot guarantee fully offline operation or the absence of all outbound connections. We have
+I cannot guarantee fully offline operation or the absence of all outbound connections. I have
 taken steps to limit dependencies' connections to external services: supported telemetry opt-outs,
 explicit resource preparation, cache-only local adapters, synthetic offline checks and native controls.
 Runtime/helpers/OS services remain separate boundaries. See the self-contained
 [EN security/privacy report](docs/security/2026-12-03-security-privacy-review-EN-v20.md),
-[raport PL](docs/security/2026-12-03-security-privacy-review-PL-v20.md), and approved privacy policies
+[raport PL](docs/security/2026-12-03-security-privacy-review-PL-v20.md), and privacy policies
 [EN](docs/security/privacy-policy-EN-v2.txt) / [PL](docs/security/privacy-policy-PL-v2.txt). The policy
 takes effect on its first public publication independently of the application release; later
 changes are identified by their revision dates. First public publication and effective date: **2026-12-03**.
 
-Windows native 0.26.9 test candidate: Settings > Privacy and telemetry includes an optional
+In Windows, Settings > Privacy and telemetry includes an optional
 experimental filter for the main EwP browser process. It starts OFF and requires same-account
 UAC to change, plus an EwP restart after enabling. It applies to matching EwP windows on the
 computer; helper processes and Python/cloud traffic are outside its scope. It is not a zero-egress

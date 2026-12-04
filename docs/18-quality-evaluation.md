@@ -1,12 +1,5 @@
 # Corpus lexical quality evaluation
 
-Owner scope update (2026-11-20): the current [roadmap scope](99-roadmap-v2.md#owner-scope-and-current-status--2026-11-20)
-controls required work. The old comparative correction/translation/public-corpus/general-dictionary/model/hardware benchmark
-programs are removed from the active plan by the owner revision2026-11-27. Existing tooling/evidence
-remains; annotated-quality deferrals remain unscheduled, not project completion gates. Existing
-unit/integration, security, data-lineage and packaging checks remain required; preserve all accepted
-historical evidence. This is a practical podcast/recording workflow tool.
-
 ## 1. Purpose
 
 `tools/evaluate_corpus.py` compares generated hypotheses with independently, manually
@@ -118,31 +111,15 @@ volume, cost, and retry outcomes remain required before provider acceptance.
 Optional provider-annotation precision/recall is reported only for providers that expose
 annotations; annotations never replace the local change list.
 
-## 6. Private translation pipeline corpus
+## 6. Reference suitability
 
-The current private Polish corpus has undergone grammar and readability editing beyond
-word-for-word speech correction. It remains a valid accepted target for comparing LLM
-correction candidates and is the preferred source for translation, but it no longer
-supports ASR-accuracy claims against audio.
+A speech transcript edited for grammar/readability may be useful for correction or translation,
+but is not automatically a faithful reference for ASR accuracy. Translated text needs its own
+exact source/direction/lineage and a semantic assessment policy; copied review headers do not
+establish translation provenance. A single lexical distance score cannot establish semantic
+translation accuracy. Separate structural validation, readability, terminology and meaning.
 
-The English corpus currently contains artistically translated legacy `EWP-REVIEW` files.
-Their copied headers are not valid translation lineage, and the permitted artistic freedom
-makes a single reference-distance score misleading. Until a narrower quality-reference
-contract exists, translation evaluation is structural: exact prepare/apply lineage,
-complete targets, audit reconstruction, TXT/SRT/VTT generation, chronology, syntax,
-quotation preservation, absence of unspoken citations, and manual readability review.
-
-## 7. Historical public benchmark proposal — no longer scheduled
-
-After functional requirements and private-corpus evaluation, qualify public datasets in
-separate, versioned manifests. Initial candidates are BIGOS, Google FLEURS, Mozilla
-Common Voice, and Multilingual LibriSpeech for lexical/multilingual evaluation, plus
-VoxConverse and AMI Meeting Corpus for diarization settings. Dataset licenses, official
-splits, preparation hashes, normalization, exclusions, and metric policies must be
-recorded per corpus rather than assumed interchangeable.
-
-Any general Polish dictionary derived from BIGOS must use a training partition disjoint
-from the held-out WER partition and remain an optional, separately versioned artifact.
-Reports retain a no-dictionary baseline and compare datasets in a table without collapsing
-them into one score. A later supplementary three-or-more-speaker YouTube podcast tier
-requires independently verified references and explicit permission/licensing review.
+For any external dataset, record licensing, official splits, preparation hashes, normalization,
+exclusions and metric policy. Keep dictionary/training material disjoint from held-out evaluation
+references and retain a no-dictionary baseline. Tool availability does not imply a scheduled
+benchmark campaign; research priorities are maintained in the roadmap.

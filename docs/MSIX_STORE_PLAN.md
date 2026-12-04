@@ -1,9 +1,8 @@
 # Independent MSIX / Microsoft Store channel — post-release research plan
 
 STORE-01 is research/planning AFTER first public EXE release, not a completed package or Store
-submission. EXE distribution continues independently. Owner is a solo developer/natural person
-seeking an Individual account; validate account/category/country/identity and current eligibility
-with Microsoft rather than assume approval or submit personal data on the owner's behalf.
+submission. EXE distribution continues independently. The proposed channel targets an Individual developer account. Eligibility and packaging rules
+require review before implementation.
 
 ## Intended path and feasibility work
 
@@ -15,7 +14,7 @@ with Microsoft rather than assume approval or submit personal data on the owner'
    documents Store signing/hosting/updates for MSIX, unlike publisher-managed EXE/MSI submissions.
    A directly downloaded standalone MSIX is a separate trust/update path; Store signing is not
    a promise that an arbitrary unsigned sideloaded MSIX installs or auto-updates.
-3. Owner-confirmed initial Store package has NO speech models: cloud ASR and optional cloud
+3. The proposed initial Store package has NO speech models: cloud ASR and optional cloud
    correction are available first, with user-provided keys/consent. A Settings wizard can add local
    models on qualifying hardware. This does not remove existing review/export functions. Store
    listing separately states cloud-mode and fully local hardware/network/disk requirements.
@@ -34,17 +33,17 @@ with Microsoft rather than assume approval or submit personal data on the owner'
 8. Prototype/build validation, Store certification checklist and user scenarios; release/update
    delivery and version migration tests. No automated Store submission or account creation here.
 
-## Agreed shared EXE / Store hardware policy — implementation pending
+## Hardware and model setup
 
-The owner explicitly applies one classification to BOTH EXE and Store/model wizard. See the
-canonical decision table in [hardware guidance](HARDWARE.md#agreed-next-hardware-policy--exe-and-store).
-Compatible6–<8 GB cards and older compatible NVIDIA (e.g. RTX20xx) are experimental. Exactly12 GB
-RTX30xx+ is in the expected category. AMD remains experimental. Unsupported actual runtime/driver
-or architecture is not rescued by VRAM capacity; cloud mode remains available independently.
+The Store listing and optional local-model wizard must use the same public
+[hardware recommendations](HARDWARE.md#recommended-configuration) as the EXE channel:
+8+ CPU cores, 32 GB RAM, NVIDIA RTX 30xx or newer with 12+ GB VRAM for recommended local use,
+and cloud guidance below that memory. AMD remains experimental. Capacity is separate from
+actual architecture, driver and runtime compatibility. Unknown or ambiguous device information
+must stay unverified; separate GPUs' memory is not combined.
 
-HWPOL-01 implements this later; current0.26.2 installer behavior and pin set have not changed.
-No physical qualification is claimed. Unknown metadata and multiple-card selection must retain
-explicit unverified handling; do not sum VRAM or infer support from a model-name substring alone.
+No Store package or model wizard is currently shipped. Implementation and acceptance criteria
+are tracked under STORE-01/HWPOL-01 in the roadmap.
 
 ## Deliverables
 

@@ -1,15 +1,14 @@
 # Installation and updates
 
-Since0.25.0 managed Windows installations open a dedicated window without PowerShell or a separate
+Managed Windows installations open a dedicated window without PowerShell or a separate
 browser. The shortcut brings the same window forward. Closing saves work; active tasks can finish
 or be stopped. See [Launch and shutdown](windows-native.md). Microsoft WebView2 Evergreen Runtime
 is required; a missing-runtime message links to Microsoft. The .NET runtime is bundled.
 
-The wizard includes owner-reviewed EN/PL copy and the application light pattern behind its body.
+The wizard is available in English and Polish.
 Newer-installer prompts link to the [releases folder](https://github.com/Polikles/ewp-transcripts/tree/main/releases).
 Versioned entries there link to installer assets in GitHub Releases.
-The smaller $2 comment below the OpenRouter instruction describes previous tests, not a cost
-guarantee. Project notices follow the selected language; original AGPL/vendor licenses and
+The OpenRouter cost example is not a spending guarantee. Project notices follow the selected language; original AGPL/vendor licenses and
 technical logs/reports retain their original English.
 
 New installation checks for an existing registered/managed installation at step 2 before diagnostics
@@ -20,37 +19,39 @@ The check is repeated before preparation; cached complete models still do not re
 
 ## Recommended hardware
 
-Fully local transcription is recommended with a compatible **NVIDIA GPU and12 GB VRAM or more**,
-**32 GB RAM** and SSD. Reference tested: **RTX 3090/24 GB**.12 GB is approximate guidance; smaller
-configurations may work, but have not been tested or guaranteed. **Cloud ASR is recommended below 12 GB.**
-The locked CUDA 12.8 Update 1 pipeline needs supported Compute Capability 7.0+ hardware (Volta;
-common GeForce Turing/RTX 20xx/GTX 16xx or later), with project driver baseline Windows/WSL 572.61 or
-native Linux 570.124.06. Maxwell/Pascal, including GTX 1070, is unsupported. No separate CUDA Toolkit is
-required. Host checks explain unsupported architecture/driver or low VRAM; low-memory local use
-remains a deliberate unqualified choice. A cloud-only install/app-only update remains available.
-Allow 25 GB plus extra models/media/outputs. AMD is experimental with CPU alignment/diarization.
-[Full hardware/library policy](https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md).
+For fully local transcription, I recommend an **NVIDIA RTX 30xx-series GPU or newer with
+12+ GB VRAM**, **32 GB RAM**, a CPU with **at least 8 cores** and an SSD with **at least 25 GB
+free**, plus space for additional models, recordings and results. The tested reference is
+**RTX 3090/24 GB**. Smaller VRAM configurations may work, but have not been tested;
+**below 12 GB VRAM, I recommend cloud transcription**.
+
+Cloud transcription and reviewing existing results do not require an NVIDIA GPU. AMD ASR on
+Windows is experimental and untested on a physical AMD GPU. Compatible drivers and libraries
+are required for local processing; see [hardware and driver compatibility](https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md).
 
 ## Choose installation mode
 
-1. For the Windows graphical installer, run `EwP-Setup-0.26.2.exe` and follow the wizard below.
+1. For the Windows graphical installer, run `EwP-Setup-0.27.0.exe` and follow the wizard below.
 2. For terminal installation, download the Windows ZIP or Ubuntu tar.gz/ZIP and run the short commands below. No manual repository checkout or preinstalled Python/uv is required.
 3. Keep an existing source checkout if that is how you develop/run the app; use the source-update section instead of treating it as a managed installation.
 
-Managed installation was introduced in0.22.0;0.25.0 adds the Windows application window. Current test artifacts are provided with the owner handoff and by the repository's Installer build and Windows startup Actions workflow. Public online bootstrap URLs are activated only when the matching versioned release is published. Do not try a guessed download URL. The GUI EXE is currently unsigned; no code-signing certificate has been supplied.
+Download published packages from [GitHub Releases](https://github.com/Polikles/ewp-transcripts/releases).
+The Windows installer is unsigned; see [download verification](../VERIFY_DOWNLOADS.md).
 
-Current targets are Windows 11 x64 and Ubuntu 24.04/26.04, including WSL2. Existing application workflow tests on Windows/WSL remain accepted. The new managed lifecycle has real Ubuntu VM evidence; native Windows 11 installation/removal acceptance is separate from compiling or launching the wizard on a Windows CI runner. Reference GPU: RTX 3090 24 GB. 12 GB+ is approximate local guidance; smaller compatible cards are untested/unguaranteed and should use cloud ASR.
+
+Supported paths are Windows 11 and Ubuntu 24.04/26.04, including WSL2.
+
 
 ## AMD on Windows (experimental)
 
-Since0.26.0, AMD-only Windows hosts can use the ROCm/HIP ASR adapter. Word alignment and speaker
+On AMD-only Windows hosts can use the ROCm/HIP ASR adapter. Word alignment and speaker
 diarization run on CPU. Physical AMD inference/performance has not been tested. During Install
 or Update, detecting an AMD display adapter opens **AMD GPU support is experimental and has not
 been tested.** Choose **I understand, continue** to proceed; closing the dialog leaves Next blocked.
 Mixed NVIDIA/AMD hosts also show the warning but retain NVIDIA by default on a new installation.
 An AMD processor alone does not trigger it. Install the appropriate GPU driver separately.
 
-The verified AMD dependency overlay adds about1.33GB download /3.71GB extracted, without changing
+The verified AMD dependency overlay adds about 1.33 GB download /3.71 GB extracted, without changing
 model snapshots. Automatic doctor checks the HIP device and float16 support; unsupported hardware
 or drivers fail diagnostics. Terminal installation acknowledges this with `-AcceptExperimentalAmd`.
 See [implementation and limits](https://github.com/Polikles/ewp-transcripts/blob/main/docs/AMD_EXPERIMENTAL.md)
@@ -58,14 +59,14 @@ and [Windows setup/repair](windows-native.md). This adapter does not enable AMD 
 
 ## Windows wizard
 
-Run `EwP-Setup-0.26.2.exe` from a normal user account. It embeds the application bundle,
+Run `EwP-Setup-0.27.0.exe` from a normal user account. It embeds the application bundle,
 its own graphical runtime and the centered framed EwP icon, not multi-GB model data.
 
 1. **Action and language.** Select English/Polski and one radio action: Install, Update, Repair,
    Add local models, Restore previous version or Uninstall. The next screen follows that choice.
 2. **Location and checks.** For Install, choose **Program installation folder**, separate from
    recordings and the old Git checkout. Free space on that volume is checked automatically;
-   Next is blocked below **25 GB** (20 GB installation plus5 GB free margin). Required computer
+   Next is blocked below **25 GB** (20 GB installation plus 5 GB free margin). Required computer
    checks start automatically on entering this page with a valid folder, for Install and Update
    as well as Repair and Add local models. Changing the folder rechecks disk space while retaining
    CPU, OS, GPU and runtime results. **Check this computer** can repeat the full diagnostic. Results use
@@ -74,8 +75,8 @@ its own graphical runtime and the centered framed EwP icon, not multi-GB model d
    Microsoft's instructions only after a missing or inconclusive runtime result; it does not trigger a direct executable download. Install a missing
    NVIDIA or AMD driver, as applicable, separately. Host tests prepare a small private Python runtime if needed.
 3. **Local models and HF token.** Select **Use local models on my GPU…** to show the fixed checked
-   baseline model list and required space (about8.4 GB before cache reuse, plus sentence data).
-   Optional unchecked Whisper Large v3 (about3.1 GB) and Large v3 Turbo (about1.6 GB) can be added. Existing
+   baseline model list and required space (about 8.4 GB before cache reuse, plus sentence data).
+   Optional unchecked Whisper Large v3 (about 3.1 GB) and Large v3 Turbo (about 1.6 GB) can be added. Existing
    exact files are reused; the model-cache volume is checked separately. Use **Enter Hugging Face
    token** to open a masked dialog. Pasting checks automatically; **Check token** repeats it and
    **OK** accepts a valid result. The main page then shows Token valid and enables the separate
@@ -115,7 +116,7 @@ Public models need no HF token; the HF control appears only for a selected missi
 Add local models also starts diagnostics automatically and never asks for an OpenRouter key.
 Disk results distinguish the full 20 GB program/basic-model budget from additional free space.
 
-The larger left-aligned gear, current stage, activity and elapsed time remain visible during
+The left-aligned gear, current stage, activity and elapsed time remain visible during
 installation. Model-file and FFmpeg downloads show measured bytes, rate and approximate remaining
 time when available; dependency stages without a measurable total use an activity bar. Saved
 reports contain timestamps and propose a unique dated filename.
@@ -148,8 +149,8 @@ or key is written to a profile, report or plaintext fallback. See [Settings](set
 Windows PowerShell, from the directory containing the downloaded ZIP:
 
 ```powershell
-Expand-Archive .\EwP-0.26.2-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.26.2-windows-x64.zip
+Expand-Archive .\EwP-0.27.0-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.27.0-windows-x64.zip
 ```
 
 Add `-Local -AcceptModelTerms` after accepting the upstream gated-model terms to prepare local models. The token prompt is hidden; blank can reuse complete models. Add `-SaveOpenRouterKey` only if you want a separate hidden prompt and explicit OS-store save. `-Root 'D:\Apps\EwP'` chooses a custom empty location. The execution-policy override applies to this invocation only. Keep filenames/paths quoted when they contain spaces.
@@ -158,13 +159,13 @@ Ubuntu 24.04/26.04, from the downloaded tar.gz directory:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.26.2-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.27.0-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip"
 ```
 
 Add `--local --accept-model-terms` for local models, `--save-openrouter-key` for an optional hidden OR prompt, or `--root "$HOME/Apps/EwP"` for a custom directory. Missing Ubuntu prerequisites can be installed with an explicit sudo prompt. Do not install a Linux display driver inside WSL; the Windows NVIDIA driver provides WSL CUDA. A bare-metal Ubuntu compatibility claim requires actual execution evidence, not inference from WSL alone.
 
-Use the accompanying SHA256SUMS file to check downloaded artifacts. Online entry scripts `Install-EwP-0.26.2.ps1` and `.sh` are generated with exact payload hashes for the corresponding release; they cannot download an unpublished release. These scripts and the GUI share the same lifecycle manager, dependency lock and model rules.
+Use the accompanying SHA256SUMS file to check downloaded artifacts. Online entry scripts `Install-EwP-0.27.0.ps1` and `.sh` are generated with exact payload hashes for the corresponding release; they cannot download an unpublished release. These scripts and the GUI share the same lifecycle manager, dependency lock and model rules.
 
 ## Managed update and rollback
 
@@ -240,7 +241,7 @@ uv run --locked transcriber gui
 
 Do not reinstall everything or redownload models on every update. Use [Windows repair](windows-native.md) or [Ubuntu upgrade recovery](ubuntu-upgrade.md) after relevant diagnostics. Launch prints the local URL, normally `http://127.0.0.1:8765/`; `gui --no-open-browser` and `gui --port 8766` are available. Closing the browser does not stop processing. See [Saved work](saved-work.md), [Files/exports](outputs.md) and [Troubleshooting](troubleshooting.md) before moving or deleting project files.
 
-Internal0.26.4 maintenance retains the active runtime and one genuine previous version for rollback.
+Managed maintenance retains the active runtime and one genuine previous version for rollback.
 Same-version repair keeps that older version. Older owned application environments/wizards are
 removed after successful activation; user-added files and models stay. The Windows size estimate
 counts hardlinked files once, excludes outputs/work-state and is refreshed after cleanup; it

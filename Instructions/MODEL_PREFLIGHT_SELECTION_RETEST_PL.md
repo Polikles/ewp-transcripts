@@ -1,20 +1,7 @@
-# Retest 0.24.1 — brak modelu i aktywne nagranie
+# Historical validation reference
 
-Zaktualizuj0.24.0 przez EwP-Setup-0.24.1.exe. Nie trzeba pobierać ponownie modeli ani powtarzać
-zaakceptowanej transkrypcji kolejki mieszanej. Wersje i konfiguracje modeli pozostają bez zmian.
+This version-specific checklist is [archived](../archive/project-status/documentation-history-2026-12-04/Instructions--MODEL_PREFLIGHT_SELECTION_RETEST_PL.md.txt).
+It is not a recurring installation or user-workflow requirement.
 
-1. Jeśli masz model oznaczony jako niezainstalowany, wybierz go i kliknij Zaplanuj przetwarzanie.
-   Ma pojawić się komunikat: Wybrany model nie został zainstalowany. Doinstaluj model, zrestartuj
-   program i spróbuj ponownie. Planowanie ma się zatrzymać przed dodaniem zadania do kolejki.
-   Nie usuwaj działającego modelu wyłącznie na potrzeby tego testu; ten scenariusz sprawdzono
-   automatycznie na małych, syntetycznych plikach.
-2. W tabeli kolejki nazwa ASR powinna mieć osobny wiersz i odstęp od nazwy odcinka i ustawień.
-3. Otwórz istniejące wyniki kilku odcinków. W Weryfikacja i eksport źródła wybieraj kolejno różne
-   nagrania. Otwarta transkrypcja ma wskazywać to samo nagranie obwódką w kolejce po lewej i na
-   liście1. Wybierz nagranie. Poprzedni odcinek traci zaznaczenie. Sprawdź jasny i ciemny motyw.
-   Oznaczenie ma pozostać po odświeżeniu kolejki. Nie trzeba transkrybować ponownie ani używać API.
-
-Kontrola modeli jest lokalna i lekka: obecność/rozmiary plików, bez ładowania bibliotek ML,
-hashowania dużych plików czy pobierania. Napraw → Sprawdź modele nadal służy do weryfikacji SHA.
-Przy starcie kolejki model jest sprawdzany ponownie; jeśli zniknął po zapisaniu planu lub po
-odtworzeniu starej kolejki, zadania pozostają oczekujące zamiast rozpoczynać przygotowanie.
+Use the current [EN manual](../docs/gui/README.md), [PL manual](../docs/gui/pl/README.md),
+[installation guide](../docs/gui/installation.md) and [maintainer testing strategy](../docs/TESTING_STRATEGY.md).

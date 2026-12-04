@@ -1,8 +1,8 @@
 # Build provenance and release preparation
 
-Implemented for internal candidate 0.26.10, 2026-12-03. Live qualification is recorded in
-[the task checkpoint](checkpoints/2026-12-03-release-provenance.md). A local unit-test PASS
-does not mean that GitHub has issued or verified a real attestation.
+The build workflow creates final-byte attestations and verifies their expected source/workflow
+identity. A parsed JSON bundle or local unit test is not cryptographic verification. Use
+[the download guide](VERIFY_DOWNLOADS.md) for user-facing verification.
 
 ## Jobs and authority
 
@@ -106,7 +106,7 @@ Record actual duration and bytes from the real run rather than inventing a cost 
 The pinned attestation action is Node24-based. Review action/CLI/runner security and compatibility
 updates during feature/release work under [component maintenance](COMPONENT_MAINTENANCE.md).
 The GitHub-hosted runner supplies Python and GitHub CLI; the CLI version is logged and required
-features must pass the actual trial. The verifier rejects versions before2.102.0 because of
+features must pass the actual trial. The verifier rejects versions before 2.102.0 because of
 known exact-workflow/ref policy bugs; current2.106.0 is recommended. See the checkpoint for
 reachability of the newer CLI advisories. It is not a pinned, independently reproducible VM image.
 Changing actions/verifier/source requires a fresh attested candidate and focused regression.

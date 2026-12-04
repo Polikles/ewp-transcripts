@@ -14,7 +14,7 @@ The words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are normative.
 - **FR-A07** The application MUST normalize Windows and WSL paths.
 - **FR-A08** The application MUST NOT follow symbolic links by default.
 - **FR-A08.1** No, --force nor any other command MUST NOT make symlink to be followed.
-- **FR-A08.2** Symlinks found during batch processing MUST be omitted and result in warning. 
+- **FR-A08.2** Symlinks found during batch processing MUST be omitted and result in warning.
 - **FR-A08.3** Symlinks pointing to one singular file MUST result in error.
 
 ### B. Episode grouping
@@ -170,8 +170,8 @@ The words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are normative.
 
 ### M. Managed hardware preflight and cloud fallback
 
-- **FR-M00** Install/Update host checks MUST distinguish the pinned NVIDIA architecture/driver compatibility boundary from VRAM capacity. Maxwell/Pascal are unsupported by the current local pipeline; unknown metadata MUST NOT be certified as supported.
-- **FR-M01** Compatible GPUs below the approximate12GB VRAM recommendation MUST receive an explicit probable-failure/untested/no-guarantee warning and cloud-ASR recommendation. A deliberate local choice MAY remain; memory from separate GPUs MUST NOT be summed.
+- **FR-M00** Install/Update host checks MUST distinguish the pinned NVIDIA architecture/driver compatibility boundary from VRAM capacity. Unsupported architectures and unknown metadata MUST NOT be certified as supported.
+- **FR-M01** Compatible GPUs below the approximate 12 GB VRAM recommendation MUST receive an explicit probable-failure/untested/no-guarantee warning and cloud-ASR recommendation. A deliberate local choice MAY remain; memory from separate GPUs MUST NOT be summed.
 - **FR-M02** Unsupported/unverified local hardware MUST NOT prevent cloud-only installation or app-only maintenance. Newly requested local preparation MUST fail before model/download mutations when compatibility is not established.
 - **FR-M03** Preflight MUST use driver metadata without loading speech models. Runtime doctor and physical inference qualification remain separate; system CUDA Toolkit installation MUST NOT be implied when packages supply the runtime.
 - **FR-M04** Existing AMD experimental detection/acknowledgement, CPU alignment/diarization and explicit diagnostic boundaries MUST remain intact. New NVIDIA policy MUST NOT silently replace the AMD profile or model/runtime pins.
@@ -187,7 +187,7 @@ The words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are normative.
 - **NFR-003 Stability:** a 60-minute file must complete without OOM on an RTX 3090 using the `accurate` preset.
 - **NFR-004 Atomicity:** the application must not leave a final result with an incomplete status.
 - **NFR-005 Operational determinism:** identical sources and configuration must produce identical grouping, versioning, and export decisions.
-- **NFR-006 Extensibility:** the core must be independent of the CLI and reusable by a future GUI.
+- **NFR-006 Extensibility:** the core must be independent of the CLI and reusable by the GUI and other adapters.
 - **NFR-007 Testability:** FFmpeg, ASR, alignment, and diarization adapters must support test doubles.
 - **NFR-008 Observability:** structured logs, warning codes, batch summaries, and time/VRAM metrics are required.
 - **NFR-009 Security:** tokens MUST NEVER appear in logs, JSON, or exception output.
@@ -196,10 +196,10 @@ The words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are normative.
 - **NFR-012 Documentation and compatibility:** a JSON schema change requires a `schema_version` update and either migration support or a compatible reader.
 
 - **NFR-013 Revision determinism:** for the same base result, review content, configuration, and alignment-strategy version, revision mapping and preview classification must be deterministic.
-- **NFR-014 Revision extensibility:** the manual revision core must be reusable by future LLM and GUI adapters without introducing another corrected transcript model.
+- **NFR-014 Revision extensibility:** the manual revision core must be reusable by LLM and GUI adapters without introducing another corrected transcript model.
 - **NFR-015 Correction determinism:** identical selected input, chunk configuration, prompt, and deterministic provider responses MUST produce identical chunk ownership, alignment classification, and audit content apart from allocated identity and creation time.
 - **NFR-016 Correction privacy:** no transcript content or credential may cross a provider boundary until endpoint classification and applicable consent have succeeded.
 - **NFR-017 GUI deployment parity:** automated acceptance MUST run the same frontend/API behavior against WSL2-compatible and native Linux service configurations; Docker is outside selected scope; if separately authorized later, it MUST reuse that application rather than fork it.
 - **NFR-018 GUI accessibility:** the interface MUST support keyboard navigation, visible focus, semantic labels, sufficient contrast, browser zoom, and status communication that does not depend on color alone.
-- **NFR-019 GUI offline operation:** all local GUI workflows MUST remain functional without network access once explicitly selected models and application assets are installed.
+- **NFR-019 GUI local resources:** the local GUI MUST use bundled frontend assets and cache-only prepared model/language resources. Missing resources MUST give explicit setup guidance rather than silently downloading during processing. These application controls do not guarantee that native dependencies or OS services remain offline.
 - **NFR-020 GUI security:** filesystem exposure, browser-origin controls, credential handling, and rendered untrusted text MUST be covered by automated negative tests before GPU or provider workflows are exposed.

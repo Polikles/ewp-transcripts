@@ -1,26 +1,7 @@
-# Testing Strategy
+# Testing strategy
 
-Owner update2026-12-03: native0.27.0 zoom PASS at an unknown percentage; do not record actual
-browser200% from that feedback. The bounded [profile transfer smoke test](checkpoints/2026-12-03-profile-transfer-smoke.md)
-result: Windows personalization PASS, saved-work close/reimport FAIL; corrections are deferred
-AFTER release per owner decision. See the [failure reproduction](checkpoints/2026-12-03-profile-workspace-conflicts.md).
-The unmodified-record checks do not qualify import→save/close→reimport.
-Broader cross-platform GUI/media migration remains untested. Lowercase HEX palette repeat-import
-conflict is reproduced and deferred; canonical export-form testing does not erase that finding.
-
-Owner revision2026-11-27: [current roadmap](99-roadmap-v2.md) and [release checklist](RELEASE_CHECKLIST.md)
-override older research proposals below. Comparative/human-vs-machine, translation/public-corpus/
-universal-dictionary/model/hardware benchmark programs are removed from the active plan. Existing
-tools/evidence remain; no new campaign is implied. Full profile transfer and actual browser200%
-zoom enter upcoming-release scenarios. Physical AMD/other NVIDIA tests are unavailable/unplanned;
-annotated-corpus quality is deferred without date. Screenshots await artist integration/interface tests.
-
-Owner scope update (2026-11-20): the current [roadmap scope](99-roadmap-v2.md#owner-scope-and-current-status--2026-11-20)
-controls required work. The old comparative correction/translation/public-corpus/general-dictionary/model/hardware benchmark
-programs are removed from the active plan by the owner revision2026-11-27. Existing tooling/evidence
-remains; annotated-quality deferrals remain unscheduled, not project completion gates. Existing
-unit/integration, security, data-lineage and packaging checks remain required; preserve all accepted
-historical evidence. This is a practical podcast/recording workflow tool.
+This document defines test types, environments and change-specific checks. Dated results belong
+in release evidence; planned test campaigns belong in the roadmap.
 
 ## 1. Goals
 
@@ -29,13 +10,12 @@ The testing system must validate four distinct concerns:
 1. software correctness independent of ML quality;
 2. integration with the local operating environment and FFmpeg;
 3. functional correctness of the complete GPU pipeline;
-4. retain existing quality evidence and explicit annotated-material deferrals; a new public-dataset
-   benchmark program is not in the current owner plan.
+4. assess recognition/translation quality with references suitable for the specific claim.
 
-Local quality checks and the documented standard public GitHub Actions Windows packaging/lifecycle checks have distinct roles; see GITHUB_ACTIONS.md. Final-artifact attestations and verification are implemented and qualified for0.27.0. The
-separate owner-only publisher completed the first public0.27.0 release; actual anonymous
-post-publication download checks passed. Pages owner run47191576323 and independent live resource/download-link checks pass;
-website copy/appearance reservations remain a separate owner-deferred review.
+Local checks, native packaging/lifecycle tests and physical GPU workflows have distinct scopes.
+See [Actions](GITHUB_ACTIONS.md) and the [release checklist](RELEASE_CHECKLIST.md). Report exact
+versions/material, expected outcomes, observed failures and unperformed branches; do not infer
+an offline/network or accuracy guarantee from a configuration-only or model-free test.
 
 ## 2. Test environments
 
@@ -319,9 +299,9 @@ make test-long
 
 These tests are not part of the normal edit-run loop.
 
-## 4. External public dataset
+## 4. External reference material
 
-The dataset should be maintained outside the application repository and made available publicly under a clear license.
+Keep authorized reference material outside the application repository. Public redistribution requires an appropriate license and privacy review; private data is not automatically publishable.
 
 The application test suite locates it through:
 
@@ -359,7 +339,7 @@ The manifest should describe for each case:
 
 The test suite must not depend on arbitrary filename discovery inside the dataset. It should read the manifest.
 
-Once multiple manually verified transcripts exist, add a corpus comparison runner to the local test suite. It should execute selected presets against manifest cases, apply the documented normalization policy, produce machine-readable per-case and aggregate WER/CER, and retain a human-readable word-diff report for error review. Candidate output must always be compared with an independent manually verified reference, never with another model's uncorrected transcript.
+The corpus evaluation tools compare manifest cases using documented normalization and produce machine-readable per-case/aggregate WER/CER plus a private human-readable word diff. Candidate output must always be compared with an independent manually verified reference, never with another model's uncorrected transcript.
 
 The manifest-driven lexical evaluator is documented in
 [`18-quality-evaluation.md`](18-quality-evaluation.md). Its JSON report records strict

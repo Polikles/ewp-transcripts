@@ -1,45 +1,33 @@
-# System requirements
+# WSL system requirements
 
-## Required for the MVP reference environment
+## Recommended local configuration
 
-| Component | Requirement |
-|---|---|
-| Host | Windows 11 with virtualization enabled |
-| WSL | Current stable WSL, distribution running as WSL2 |
-| Distribution | Ubuntu 24.04 LTS or Ubuntu 26.04 LTS |
-| GPU | Compatible NVIDIA CC7.0+;12GB+ VRAM recommended; tested RTX3090/24GB |
-| Driver | Windows NVIDIA572.61+ with WSL support; CUDA12.8 Update1 project baseline |
-| Python | 3.12 |
-| Package manager | `uv`; dependencies are reproduced from the committed lockfile |
-| Media tools | System FFmpeg/ffprobe; compatible private FFmpeg 7 audio libraries when TorchCodec cannot use the system ABI |
-| Text search | ripgrep (`rg`) from Ubuntu packages, used by documented verification checks |
-| Storage | Linux-filesystem space for source checkout, environments, models, and work files |
-| Network | Required during initial package and model setup; not required for normal offline transcription |
+- Windows 11 with virtualization enabled and current WSL2.
+- Ubuntu 24.04 or 26.04; Ubuntu 26.04 is recommended for new installations.
+- NVIDIA RTX 30xx or newer with 12+ GB VRAM, 32 GB RAM and a CPU with at least 8 cores.
+- SSD storage with at least 25 GB free plus extra models, recordings and outputs.
+- Windows host GPU driver meeting the [library compatibility baseline](../docs/HARDWARE.md).
 
-## Capacity guidance
+The tested reference is RTX 3090/24 GB. Smaller VRAM configurations may work, but have not been
+tested; below 12 GB, cloud transcription is recommended. Cloud/review mode does not require NVIDIA.
+No Linux display driver or separate system CUDA Toolkit is required inside WSL.
 
-Ubuntu 26.04 is an accepted development/WSL baseline. Its FFmpeg 8 executable can work
-while TorchCodec 0.7 lacks compatible native libraries. The fresh-install script prepares
-these automatically; an existing installation can run `bash scripts/repair-dependencies.sh`.
-See [troubleshooting](TROUBLESHOOTING.md). This preserves locked CUDA/ML versions and models.
+## Software and storage
 
-Reserve enough Linux-filesystem space for the Git checkout, Python environment, model
-snapshots, working audio, retained failure artifacts, and archive outputs. The accepted
-151-minute test peaked near 4.14 GiB process RAM and 14.6 GiB sampled total GPU use on the
-24 GiB reference GPU, but these observations are not minimum hardware guarantees.
+Use Python 3.12, uv with the committed lockfile, FFmpeg/ffprobe and compatible FFmpeg 7 audio
+libraries for TorchCodec. Ubuntu's FFmpeg 8 executable may run while its libraries cannot be
+loaded by TorchCodec 0.7; the setup/repair scripts prepare compatible private audio libraries.
+See [troubleshooting](TROUBLESHOOTING.md).
 
-Validation was performed on an NVIDIA GeForce RTX 3090 with 24 GB VRAM. Other NVIDIA
-Smaller compatible GPUs may work, but have not been tested and are not guaranteed. Below12GB
-VRAM use cloud ASR. Pascal/Maxwell cannot run the current local library stack; no GTX1070 tests or
-legacy profile are planned. See [current hardware/library policy](../docs/HARDWARE.md). No separate
-system CUDA Toolkit or Linux display driver inside WSL is required by that policy.
+Internet access is required for installation and explicit model preparation. Cache-only adapters
+and known telemetry opt-outs reduce processing-time downloads, but complete offline behavior of
+the app, dependencies and OS cannot be guaranteed. See [offline controls](OFFLINE_MODE.md).
 
-## Expected paths
+Keep the checkout, environments, caches, temporary audio and active work on the Linux filesystem
+for performance. Recordings can be read from Windows drives. Typical locations are:
 
 ```text
 /home/<user>/transkrypcje/ewp-transcripts
 /home/<user>/.cache/ewp-transcripts
 /home/<user>/.cache/huggingface
 ```
-
-Source recordings may be read from Windows drives, but temporary audio, environments, caches, and active development files should remain in the Linux filesystem for performance.

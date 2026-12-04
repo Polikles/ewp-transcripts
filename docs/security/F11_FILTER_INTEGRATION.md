@@ -1,21 +1,9 @@
 # Experimental native main-browser filter: integration contract
 
-Current Windows feedback, 2026-12-03: 0.26.9 UI steps 1–4 and the scoped enabled-filter
-repair/uninstall series PASS. The reviewed cumulative metadata has four stages/19 passing checks;
-repair preserves owned identity/configuration and publishes a new same-version runtime. Uninstall
-removes exact owned rule/policy/control/app artifacts while preserving 106 model/22 work files by
-presence/size. Two setup reports corroborate diagnostics and cleanup; owner confirms program files
-removed before wizard close. [Maintenance review](../checkpoints/2026-12-03-f11-maintenance-review.md).
-This adds no network-denial proof. On 2026-12-03 the owner accepted the documented remaining
-limits, explicitly including no full offline guarantee despite dependency-network hardening.
-Manual/OFF remains; no default-on change follows. Final self-contained reports and approved EN/PL
-privacy policies record this decision. Report/policy approval is complete; public policy publication
-and attestations/release implementation remain separate subsequent actions.
-Current update/pre-public rollback trials are excluded; first public release is the future baseline.
-
-2026-12-02. Owner authorizes integration after ENv15, with a Settings toggle. Owner explicitly
-chooses MANUAL enablement in the first test package. This is a candidate for Windows tests,
-not acceptance of F11 residual risk or qualification of all application egress.
+The Windows application offers an optional filter for non-loopback connections from its marked
+main WebView2 browser process. It is manual and OFF by default. Configuration checks and finite
+traffic observations do not prove complete isolation. The dated [security review](2026-12-03-security-privacy-review-EN-v20.md)
+records findings, remediation, tests and remaining boundaries.
 
 ## Boundary and user behavior
 
@@ -51,7 +39,7 @@ then validate PersistentStore and traced ActiveStore. Any failed enable removes 
 before policy cleanup and retains an honest recoverable ledger. Disable leaves the inert tag
 policy for inexpensive re-enable; uninstall explicitly removes the owned rule BEFORE tag policy,
 verifies absence, and retains recovery information on error. No destructive unlink/permission
-fallback or reboot request. Require Windows11 24H2+ for this initial candidate and actual built-in
+fallback or reboot request. Require Windows 11 24H2+ for this initial candidate and actual built-in
 ConfigCI/CiTool/PolicyAppId/profile capabilities; earlier/missing/managed-blocked configurations
 are unavailable, without preventing normal unfiltered use of EwP.
 
@@ -80,20 +68,14 @@ and release. Own-runtime fallback keeps its separately documented servicing/size
 
 Local validation must execute actual state transitions with mock OS boundaries, real atomic IO,
 negative ownership/shape/scope cases, source/bridge/locale tests and locked native cross-build.
-These do not qualify Windows AppControl/firewall/elevation. Basic toggle/configuration and
-progress UI have owner Windows passes through0.26.9. Current owner-authorized follow-up is ONLY
-repair and confirmed uninstall with filter ON, preserved selected work/models and exact-owned
-cleanup verification; these normal branches now PASS on the owner workstation. No current update/rollback/legacy-version trial; future transition tests
-use the FIRST PUBLIC RELEASE as their reference. Existing code/negative cleanup tests remain,
-but these excluded Windows branches are not claimed qualified or made a pre-release test gate.
-Cloud stays Python-owned; use synthetic/no-spend transport checks. Direct own-rule denial proof
-remains absent; no global audit/logging change is part of this integration. Do not repeat W02/W04,
-model installation or a full offline campaign merely to test maintenance. See
-[the scoped maintenance kit](../checkpoints/2026-12-02-f11-repair-uninstall-kit.md).
+Synthetic checks do not qualify Windows AppControl/firewall/elevation. Dated Windows UI and
+repair/uninstall results are in [the maintenance record](../checkpoints/2026-12-03-f11-maintenance-review.md).
+Direct own-rule packet-denial proof and comprehensive isolation are not established. Synthetic
+transport checks must not incur provider charges or require enabling global network auditing.
 
 Primary references rechecked2026-12-02:
 
-- [CiTool and Windows11 22H2+ availability](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/citool-commands)
+- [CiTool and Windows 11 22H2+ availability](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/citool-commands)
 - [Unsigned removal/restart differences](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies)
 - [AppId tag availability/scope](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appidtagging/appcontrol-appid-tagging-guide)
 - [New processes need restart for tags](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/appidtagging/debugging-operational-guide-appid-tagging-policies)
@@ -106,17 +88,10 @@ change, attestations, push, Actions or publication is implied by that approval.
 Emergency recovery without GUI/backend: the current native executable accepts
 `--network-filter-disable` (remove block, retain inert tag) and `--network-filter-remove`
 (full owned cleanup). Both use the same guarded same-account UAC path; neither starts the
-backend/profile. Do not send these flags to retained versions older than0.26.7.
+backend/profile. Do not send these flags to retained versions older than 0.26.7.
 
 ## Active-policy inventory privilege cost (0.26.8)
 
-The first owner ordinary-reader measurement returns native E_ACCESSDENIED, not a missing or
-inactive policy. The normal state checks owned PersistentStore/ActiveStore rule shape and all
-profile/compiled-file safeguards FIRST. Only the exact native -lp/-json access-denied exit is
-mapped to the limited policy-check-required state. It is not configured=true or a packet verdict.
-Explicit Verify policy requires same-account consent; the worker reads with RequirePolicy and
-cannot downgrade a permission error to success. It invokes no policy/rule writer. Cancellation
-preserves the prior preference/status. Its last-action metadata includes UTC and is separate
-from later ordinary reads. No helper service, scheduled task, system ACL relaxation or automatic
-UAC startup was introduced. This costs an optional UAC round trip to fully inspect configuration.
-Ownership, active IsEnforced guard, ranges/selector and update/cleanup obligations remain.
+Ordinary users may receive E_ACCESSDENIED when enumerating active policies. That does not
+establish absence of a configured filter; offer an explicit same-account elevated read check.
+Local guard checks, full policy verification and traffic measurement have separate meanings.

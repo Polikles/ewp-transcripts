@@ -17,7 +17,7 @@ flowchart TD
     D --> E[Existing result lookup]
     E -->|skip| Z[Batch summary]
     E -->|process| F[Channel classification]
-    F --> G[Basic audio quality analysis - TODO]
+    F --> G[Basic audio quality analysis]
     G --> H[Create WSL workdir]
     H --> I[Extract/decode working audio]
     I --> J{Source topology}

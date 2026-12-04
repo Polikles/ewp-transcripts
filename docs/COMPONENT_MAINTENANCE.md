@@ -1,9 +1,7 @@
 # Component updates and maintenance cost
 
-Owner instruction2026-12-02. Mandatory during ongoing feature development and before versioned
-deliveries, including an independently maintained browser runtime IF adopted. This is a
-maintainer process, not a new network check in the installed app or local processing queue.
-Early releases may remain unsigned; no new paid service, signing requirement or Actions run.
+This maintainer process covers functional development and versioned deliveries. It does not
+perform dependency checks during the installed application's local processing queue.
 
 ## Required review during feature work
 
@@ -22,7 +20,7 @@ version when it matters; its vendor-managed servicing is separate from applicati
 For each candidate: assess the reachable advisory/behavior change, compatibility of the set,
 privacy controls and required workflow. Apply authorized compatible updates with the relevant
 checks; record a justified deferral and recheck condition for incompatible/unsupported options.
-Bring material workflow/security/maintenance tradeoffs to the owner rather than silently accepting
+Bring material workflow/security/maintenance tradeoffs to the maintainer rather than silently accepting
 them. No new broad model/hardware/benchmark campaign or paid provider test follows automatically.
 No claim of recent advisory coverage is allowed without dated sources/actual checks.
 
@@ -46,7 +44,7 @@ This requirement is recorded before adoption; no separate runtime is shipped by 
 
 | Cost | AppId / finer-filtering route | Dedicated-runtime fallback |
 |---|---|---|
-| Package/disk/download | Small scripts/policy metadata for this readiness stage; final integration overhead not measured | Complete runtime files exceed250MB per Microsoft; compressed installer/download delta must be measured, not equated with that figure |
+| Package/disk/download | Small scripts/policy metadata for this readiness stage; final integration overhead not measured | Complete runtime files exceed250 MB per Microsoft; compressed installer/download delta must be measured, not equated with that figure |
 | Windows operations | Capability differences, parent/child scope, elevation, policy lifecycle, possible activation/restart and owned rollback | Scoped executable rules, installation/update/repair/removal and version/path transitions |
 | Engineering | Prove effective tags/denial before browser traffic and no impact on other WebViews/cloud/storage | Same network/workflow proof plus independent runtime verification and servicing |
 | Continuing security | Recheck OS/runtime behavior and selector compatibility after component changes | Maintain runtime security patches in addition to those OS/selector checks |
@@ -54,7 +52,7 @@ This requirement is recorded before adoption; no separate runtime is shipped by 
 
 These are cost categories, not an assertion that AppId is proven cheaper overall or that either
 route works. No invented hourly/dollar estimate or accepted production tradeoff. If successful,
-record actual size/download/running requirements, maintenance burden and owner decision in the
+record actual size/download/running requirements, maintenance burden and maintainer decision in the
 technical design/report and release notes where relevant. Preserve their failure/limitation
 history; cost comparisons can be revisited alongside other isolation options.
 
@@ -64,6 +62,6 @@ Runtime-size reference: [official distribution guidance](https://learn.microsoft
 
 Use the active checkpoint/evidence, with fields: date; component/version in use; authoritative
 upstream release/advisory/source/date; reachable effect; compatibility checks; update or justified
-deferral; residual/cost/owner decision if needed; next trigger. Before publication verify that
+deferral; residual/cost/maintainer decision if needed; next trigger. Before publication verify that
 inventory/licences/notices/README/help reflect actual final package, per the release checklist.
 This policy does not claim that every third-party component is safe or independently audited.

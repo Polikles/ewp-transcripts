@@ -196,7 +196,7 @@ Both MUST perform the same parse/alignment/validation path and MUST NOT write a 
 derived export.
 
 Preview SHOULD expose a human-readable summary and MAY expose a structured JSON outcome
-for tooling. The application layer returns typed preview data so a future GUI does not
+for tooling. The application layer returns typed preview data so the GUI does not
 need to invoke the CLI.
 
 ## 12. External editor workflow
@@ -430,7 +430,7 @@ review file is secondary to hash verification.
 
 The revision feature participates in normal configuration precedence.
 
-Initial planned keys:
+Configuration keys:
 
 ```toml
 [revision]
@@ -451,28 +451,27 @@ canonical timing.
 `editor = ""` means use the normal environment fallback (`VISUAL`, then `EDITOR`) or fail
 with actionable guidance when `revise edit` cannot identify an editor.
 
-## 25. Compatibility with future automated correction
+## 25. Automated correction compatibility
 
-Automated correction is the next major correction milestone after manual v0.2.0.
-It MUST produce input for the same alignment and revision materialization path rather than
+Automated correction MUST produce input for the same alignment and revision materialization path rather than
 creating a second corrected data model.
 
-LLM chunking will be configurable in TOML and CLI. Overlap is read-only context: every
+LLM chunking is configurable in TOML and CLI. Overlap is read-only context: every
 editable source range belongs to exactly one chunk.
 
 The LLM does not receive audio and does not author authoritative word timestamps.
 
-## 26. Compatibility with future translation
+## 26. Translation compatibility
 
-Translation is a separate pipeline and its schema is deliberately deferred.
+Translation has a separate pipeline, schema and immutable artifact; see [the translation contract](23-v0.4-translation-contract.md).
 
-The future translation pipeline must be able to select either:
+The translation pipeline can select either:
 
 - raw canonical transcript (`--source raw`); or
 - a selected corrected revision.
 
-Translation mapping is sentence-level rather than word-level. A future immutable
-translation artifact will preserve source identity, sentence mapping, and inherited time
+Translation mapping is sentence-level rather than word-level. The immutable
+translation artifact preserves source identity, sentence mapping, and inherited time
 spans so translated TXT/SRT/VTT/HTML can be regenerated from one structured artifact.
 
 The first translation contract supports `pl -> en` and `en -> pl` through the same
@@ -484,11 +483,9 @@ sentence lineage.
 
 The preferred translation source is the latest manually verified compatible transcript
 revision. Selecting raw ASR or an automated-correction candidate must be explicit and is
-primarily retained for controlled comparisons. Local translation models are benchmarked
-independently from local correction models because their relative quality is not assumed
-to transfer between tasks.
+primarily retained for controlled comparisons. Correction and translation quality are assessed separately; results from one task do not establish quality in the other.
 
-Manual translation precedes automated translation for benchmark purposes.
+Evaluation references require independent human review.
 
 ## 27. Acceptance criteria
 

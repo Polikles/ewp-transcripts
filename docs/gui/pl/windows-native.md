@@ -16,7 +16,7 @@ domyślnego położenia na środku. Windows przenosi zapisaną pozycję spoza do
 na dostępny monitor. Kolor belki zmienia Personalizacja w Ustawieniach i informacjach → Profil
 użytkownika. Postęp zapisu i zamykania pojawia się na środku, w przeciwnym motywie dla kontrastu.
 
-Od wersji0.25.0 skrót instalacji zarządzanej otwiera własne okno EwP Transcripts, bez terminala
+Skrót instalacji zarządzanej otwiera własne okno EwP Transcripts, bez terminala
 PowerShell i bez osobnej przeglądarki. Ponowne kliknięcie skrótu przywołuje istniejące okno.
 Zamknięcie zapisuje dodane pliki, stan pracy i edycję transkrypcji przed zatrzymaniem programu.
 Podczas aktywnej pracy wybierz kontynuowanie, oczekiwanie na zakończenie albo zatrzymanie i zamknięcie.
@@ -32,7 +32,7 @@ przeglądarki pozostawia serwer włączony i zatrzymuje się go przez Ctrl+C w t
 Powrót do zachowanej wersji sprzed0.25.0 korzysta z jej trybu przeglądarkowego.
 
 
-Ta strona opisuje instalację i naprawę z repozytorium. Nowy kreator i paczki zarządzane opisuje [Instalacja i aktualizacja](installation.md). Ich prywatny FFmpeg jest pod katalogiem instalacji, a nie w osobnej domyślnej lokalizacji checkoutu. Program był sprawdzony przez właściciela na Windows 11; nowa instalacja zarządzana ma osobne zatwierdzenie.
+Dla kreatora i paczek zarządzanych korzystaj z [Instalacji i aktualizacji](installation.md). Poniższe polecenia opisują instalację i naprawę z repozytorium; jej prywatny FFmpeg ma inną lokalizację niż w instalacji zarządzanej.
 
 1. Wykonaj [Instalację i aktualizację](installation.md): Git, uv, sterownik NVIDIA Windows i Microsoft Visual C++ x64.
 2. W osobnym repozytorium Windows uruchom `powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1 -Install`.
@@ -67,7 +67,7 @@ Przywraca to przypięte TorchCodec i pyannote oraz prywatny FFmpeg. Przy błęda
 
 Modele zwykle są w `%USERPROFILE%\.cache\huggingface`. Ścieżki typu `C:\Users\name\Podcast files\Żółć.wav` pozostają natywne. Wybieraj zwykłe katalogi użytkownika; katalogi systemowe i cele dowiązań są blokowane. Profil nie kopiuje nagrań: przenoś katalogi mediów i wyników osobno i sprawdzaj brakujące ścieżki.
 
-Przy błędzie starego przygotowania modeli `Blocked import of regex` zaktualizuj kod i powtórz to samo polecenie. Obecny etap danych językowych działa w izolowanym procesie poza repozytorium. Nie trzeba wyłączać zabezpieczeń NLTK. Właściciel przetestował instalację, pracę lokalną i chmurową oraz ponowne uruchomienie na Windows 11 x64 z RTX 3090. To nie jest kwalifikacja każdego komputera.
+Przy błędzie starego przygotowania modeli `Blocked import of regex` zaktualizuj kod i powtórz to samo polecenie. Obecny etap danych językowych działa w izolowanym procesie poza repozytorium. Nie trzeba wyłączać zabezpieczeń NLTK. Konfiguracja odniesienia to Windows 11 z RTX 3090; inne konfiguracje mogą zachowywać się inaczej.
 
 ## Eksperymentalny filtr prywatności głównego okna
 
@@ -80,7 +80,7 @@ Spróbuj wyłączyć filtr. Wersja przeglądarkowa nie ma tego przełącznika.
 
 Ustawienie dotyczy pasujących okien EwP na tym komputerze. Procesy pomocnicze, usługi Windows
 i połączenia Pythona/chmury pozostają poza zakresem; to nie gwarancja zerowego ruchu sieciowego.
-Kandydat wymaga Windows11 24H2+ i zgodnych składników oraz ustawień zabezpieczeń systemu.
+Kandydat wymaga Windows 11 24H2+ i zgodnych składników oraz ustawień zabezpieczeń systemu.
 Zachowuje zwykły profil oraz aktualizacje Evergreen. Aktualizacja i naprawa zachowują ustawienie.
 Odinstalowanie oraz przywrócenie wersji bez tej funkcji najpierw usuwają własny filtr i mogą
 prosić o UAC z tego samego konta. Anulowana lub nieudana procedura zatrzymuje usuwanie przed

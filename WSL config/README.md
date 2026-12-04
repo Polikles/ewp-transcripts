@@ -1,9 +1,9 @@
 # EWP-transcripts operator guide
 
-**GUI preview:** [Update and launch in WSL](../Instructions/GUI_QUICKSTART.md) · [Consolidated manual test plan](../Instructions/GUI_PREVIEW_TEST_PLAN.md).
+**GUI:** [Update and launch in WSL](../Instructions/GUI_QUICKSTART.md).
 
-This directory contains only current instructions for installing and using the internal
-beta and for collecting feedback needed for later versions.
+This directory provides source-checkout setup, maintenance and terminal workflow instructions
+for Ubuntu under WSL2. For packaged installation, use the user manual.
 
 For one complete command-oriented entry point, start with
 [`../Instructions/README.md`](../Instructions/README.md). The files below provide the
@@ -29,14 +29,7 @@ and [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) when a check fails. The complete
 clean-distribution acceptance procedure is retained as
 [`RUN_RELEASE_FRESH_WSL_INSTALL.md`](RUN_RELEASE_FRESH_WSL_INSTALL.md).
 
-## v0.3 local correction benchmark
-
-[`RUN_V03_LOCAL_LLM_BENCHMARK.md`](RUN_V03_LOCAL_LLM_BENCHMARK.md) is the current
-private-corpus operator procedure. It generates Qwen/LM Studio correction candidates in a
-private run directory, requires a short/medium/long pilot before the full corpus, and
-records resume, permission, timing, and hash evidence. It does not authorize cloud calls.
-
-## Use the current MVP
+## Use the application
 
 - [`USE_CURRENT_MVP.md`](USE_CURRENT_MVP.md) — inspect, plan, transcribe, export,
   version, and clean jobs safely.
@@ -45,9 +38,7 @@ records resume, permission, timing, and hash evidence. It does not authorize clo
 - [`TRANSLATE_TRANSCRIPTS.md`](TRANSLATE_TRANSCRIPTS.md) — migrate legacy English
   review copies into exact-lineage translation reviews, then preview, apply, audit, and
   export English TXT/SRT/VTT.
-- [`FEEDBACK_FOR_V2.md`](FEEDBACK_FOR_V2.md) — run the first archive pilot and retain
-  correction, performance, subtitle, and workflow evidence without modifying canonical
-  results.
+
 
 ## Historical validation material
 

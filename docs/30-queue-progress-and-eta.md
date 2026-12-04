@@ -1,13 +1,7 @@
 # Queue percentage and ETA
 
-Owner decision (2026-11-20): no further accuracy-calibration campaign is required. Approximate
-percentage, actual elapsed time and visible activity are sufficient to show that transcription
-continues. Keep the current opt-in ETA and its conservative fallbacks; the research proposals
-below remain optional rather than an open delivery gate.
-
-Status: first implementation delivered after the 2026-11-19 assessment and owner's request for
-an approximate indicator. It makes activity visible without changing inference or model pins.
-Synthetic tests validate behavior; prediction accuracy on real target hardware remains to qualify.
+Progress is approximate; elapsed time and activity show that processing is continuing. Optional
+ETA uses local timing history and conservative fallbacks, not an engine-native completion count.
 
 ## What the GUI displays
 
@@ -44,7 +38,7 @@ cannot restart a job or synthesize phase completion. Failed/interrupted runs kee
 queue diagnostics/restart behavior and do not contribute successful timing measurements.
 
 Pinned adapters still call WhisperX/pyannote as before. Model loading inside the first inference
-call is included in that phase's real timing. This increment does not consume engine-native chunk
+call is included in that phase's real timing. The tracker does not consume engine-native chunk
 callbacks or change CUDA/model settings. Finer native callbacks can improve cold-run progress
 later, subject to actual GPU/E2E qualification.
 
@@ -84,9 +78,3 @@ monotonic percent, incomplete/failed runs, observer failure and true completion.
 live snapshots while the service is blocked and terminal state after it returns. Real FFmpeg with
 fake engines verifies event order through publication/exports/cleanup, including observer failures.
 Browser checks cover EN/PL labels and narrow queue cells. These tests do not calibrate GPU speed.
-
-Optional future research checks (not scheduled): mono, mixed-speaker/diarization, grouped/split-channel, PL/EN, cold/warm
-load and video extraction on RTX 3090/WSL and a slower supported machine. Compare each predicted
-remaining range with actual remaining wall time at phase boundaries; record error/spread privately
-without transcript data. Use that evidence to tune weights/ranges and decide on finer engine-native
-callbacks. Do not infer quality or runtime accuracy from the synthetic artist-package simulation.

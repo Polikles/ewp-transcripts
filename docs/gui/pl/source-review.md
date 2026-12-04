@@ -18,7 +18,7 @@ Nagranie, którego transkrypcja jest otwarta, ma wyraźną obwódkę w kolejce n
 
 Ustaw wyświetlane imiona i sprawdź przypisanie mówcy w każdym bloku. Dodaj mówcę tworzy edytowalną tożsamość w tej rewizji; nie rozpoznaje automatycznie głosu i nie uruchamia ASR. Przed usunięciem używanego mówcy przypisz jego bloki do innych osób.
 
-Wybierz profil kolorów YTT. Example default jest początkowym wyborem, a EwP Brand® to profil identyfikacji podkastu właściciela. Podgląd pokazuje kolory profilu, Zastosuj używa ich dla nagrania, a Zapisz zachowuje własny profil do ponownego użycia. Indywidualne nadpisania kolorów mówców pozostają zachowane. Kolory dotyczą przyszłych eksportów YTT; wcześniej zapisane pliki się nie zmieniają. SRT nie zawiera palety YTT.
+Wybierz profil kolorów YTT. Example default jest początkowym wyborem, a EwP Brand® to profil identyfikacji EwP. Podgląd pokazuje kolory profilu, Zastosuj używa ich dla nagrania, a Zapisz zachowuje własny profil do ponownego użycia. Indywidualne nadpisania kolorów mówców pozostają zachowane. Kolory dotyczą przyszłych eksportów YTT; wcześniej zapisane pliki się nie zmieniają. SRT nie zawiera palety YTT.
 
 ## 3. Sprawdź transkrypcję i odsłuchaj
 

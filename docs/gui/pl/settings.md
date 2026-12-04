@@ -24,6 +24,10 @@ Zapisz profil przechowuje lokalny snapshot, a wczytanie go przywraca. Eksport pr
 
 Profil nie zawiera mediów, transkrypcji, aktywnych zadań, kluczy, zgód ani kalibracji czasu. Nie zastępuje zapisu szkiców i obszarów ani kopii ich plików. Import scala katalogi bez usuwania istniejących zapisów i słowników oraz bez uruchamiania kolejki. Dołączone słowniki zachowują treść i hash w prywatnym magazynie według treści. Obce lub brakujące ścieżki pozostają widocznie niedostępne. Limit profilu to 16 MiB.
 
+Znany problem wersji 0.27.0: odwołania do zapisanej pracy po imporcie profilu mogą powodować
+konflikt zapisu/zamykania albo duplikaty przy ponownym imporcie. Przed importem zachowaj osobną
+kopię pracy; zobacz [rozwiązywanie problemu](troubleshooting.md#konflikt-zapisu-po-imporcie-profilu).
+
 ## Wspólny klucz OpenRouter
 
 Zarządzanie kluczem otwiera wspólne okno ASR, korekty i tłumaczeń. Wpisany klucz można ustawić tylko na sesję. Zapisz klucz jawnie umieszcza go w magazynie systemowym. Użyj zapisanego klucza od razu aktywuje go w obecnej sesji serwera. Przycisk ustawienia tylko na sesję jest nieaktywny przy pustym polu i nie trzeba go klikać po użyciu zapisanego klucza. Sprawdź klucz API sprawdza wpisany klucz bez aktywowania albo aktywny klucz przy pustym polu. Wynik pojawia się obok przycisku. Test nie wysyła audio ani transkrypcji.
@@ -56,6 +60,6 @@ Informacje pokazują wersję programu i API, zakres przetwarzania, licencje i au
 
 Telemetria znanych zależności (pyannote, Hugging Face/Transformers, hf_xet i OpenTelemetry) jest domyślnie wyłączona dla procesów EwP i ich procesów potomnych przez oficjalnie obsługiwane ustawienia. **Sprawdź ustawienia telemetrii** w Ustawieniach i informacjach sprawdza i przywraca te ustawienia bez ładowania modeli ani połączenia z usługą. Kontrola odbywa się też przed uruchomieniem kolejki i przed każdym przetwarzaniem. Nieoczekiwana zmiana powoduje ostrzeżenie `TELEMETRY_REACTIVATED_DISABLED` w raporcie przetwarzania oraz komunikat bez treści nagrania. Nie jest to dowód braku wcześniejszego ruchu ani przegląd nieznanego kodu zewnętrznego. Program nie zmienia globalnych ustawień innych aplikacji.
 
-Żądania OpenRouter wymagają `data_collection=deny`. Zgodnie z decyzją właściciela projektu zachowujemy chmurowe ASR mimo braku obsługi stałego dostawcy przez ten endpoint. Nie oznacza to ZDR ani niezależnie potwierdzonej retencji. Brak lokalnych danych tokenizera kończy się prośbą o jawną naprawę; program nie pobiera ich samoczynnie podczas przetwarzania.
+Żądania OpenRouter wymagają `data_collection=deny`. Endpoint chmurowego ASR nie obsługuje przypięcia stałego dostawcy; dostawca realizujący żądanie może się zmieniać. Nie oznacza to ZDR ani niezależnie potwierdzonej retencji. Brak lokalnych danych tokenizera kończy się prośbą o jawną naprawę; program nie pobiera ich samoczynnie podczas przetwarzania.
 
 Korekta i tłumaczenie tekstu wymagają użycia **Wczytaj dostawców tego modelu**, jawnego wyboru dostawcy i potwierdzenia przekazania danych. Program nie wybiera dostawcy automatycznie. Zmiana modelu unieważnia wybór. Powiązanie modelu i trasy trafia do ustawień obszaru/profilu oraz provenance; klucze i zgody nadal są wykluczone z tych zapisów. Odświeżenie listy wysyła tylko ID modelu, bez klucza ani transkrypcji. Jeśli nie da się spełnić deny lub wybranej trasy, żądanie kończy się błędem zamiast osłabienia polityki.

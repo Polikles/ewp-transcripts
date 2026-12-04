@@ -24,6 +24,10 @@ Save profile stores a local snapshot; Load saved profile restores it. Export pro
 
 A profile does not contain media, transcripts, active jobs, API keys, confirmations or timing cache. It does not replace saving drafts/workspaces or backing up their files. Import merges catalogs without deleting existing workspaces/dictionaries or running the queue. Embedded dictionaries retain exact content/hash in private content-addressed storage. Foreign/missing paths remain visibly unavailable. The profile size limit is 16 MiB.
 
+Known 0.27.0 limitation: imported saved-work references can cause close/save conflicts or
+conflicting duplicate entries on reimport. Keep a separate backup before importing and read
+[the troubleshooting guidance](troubleshooting.md#profile-import-and-save-conflicts).
+
 ## Shared OpenRouter key
 
 Manage OpenRouter key opens one dialog for cloud ASR, correction and translation. A typed key can be set with Set session only. Save key deliberately stores it in the OS credential store; Use saved key immediately activates the stored entry for the current server. Set session only is disabled when input is empty; it is unnecessary after Use saved key. Check API key verifies typed input without activating it, or checks the active key if input is empty. If neither session nor environment supplies a key, this explicit check loads the saved OS key and activates it only after a successful connection check. Its result is shown beside the button. It sends no audio/transcript.
@@ -56,6 +60,6 @@ About shows application/API version, processing scope, licenses and artwork noti
 
 Known dependency telemetry (pyannote, Hugging Face/Transformers, hf_xet and OpenTelemetry) is disabled by default for EwP processes and their children using supported opt-outs. **Check telemetry settings** in Settings & About verifies/restores those controls without loading models or contacting a service. Controls are checked at queue start and again before each processing job. Unexpected changes produce `TELEMETRY_REACTIVATED_DISABLED` in the processing report and a content-free warning. This cannot establish that no earlier traffic occurred or audit unknown third-party code. The app does not change other programs' global preferences.
 
-OpenRouter calls require `data_collection=deny`. The owner chose to retain cloud ASR despite its endpoint not supporting a fixed downstream provider. No ZDR or independently verified retention guarantee is implied. Missing local sentence-tokenizer data fails with an explicit repair message; it is not silently downloaded during processing.
+OpenRouter calls require `data_collection=deny`. The cloud ASR endpoint does not support a fixed downstream provider; the provider handling a request may change. No ZDR or independently verified retention guarantee is implied. Missing local sentence-tokenizer data fails with an explicit repair message; it is not silently downloaded during processing.
 
 Text correction/translation requires **Load providers for this model**, then an explicit downstream-provider choice and fresh disclosure confirmation. No provider is automatically chosen. Changing model invalidates the selection. The chosen model/route is saved with workspace/profile settings and recorded in provenance; API keys/consent are still excluded. Provider catalog refresh sends only the model ID, without a key or transcript. If deny or the selected route cannot be satisfied, the request fails instead of silently relaxing the policy.
