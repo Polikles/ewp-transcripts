@@ -2,7 +2,7 @@
   "baseline": "fbc4edd",
   "candidate": "0.27.1",
   "before": "Five added regressions fail: HEX repeat, edited save/reimport, same-name distinction, legacy identity, partial publication rollback. 21 existing profile cases pass.",
-  "profile_unit_cases": 30,
+  "profile_unit_cases": 31,
   "browser": {
     "status": "PASS",
     "cases": [
@@ -10,6 +10,7 @@
       "selection-and-save-as-new-do-not-redirect-close",
       "explicit-save-restart-and-reimport-preserve-one-record",
       "unplanned-media-survives-import-close-and-restart",
+      "real-gui-export-current-fields-and-repeat-reimport",
       "default-catalog-stays-active-after-destination-change-and-restart",
       "custom-catalog-stays-active-after-destination-change-and-restart",
       "in-flight-autosave-retains-new-selection"
@@ -28,11 +29,12 @@
     "deselected": 4
   },
   "gate": {
-    "passed": 1433,
+    "passed": 1434,
     "skipped": 20,
     "warnings": 2,
     "notes": "Known fork warnings; full check includes lint, format, mypy and tests. Socket tests run outside restricted sandbox."
   },
   "windows": "PENDING candidate build and focused owner test",
-  "privacy": "No real media/provider keys/services; synthetic WAV only. Existing consent/key exclusions retained."
+  "privacy": "No real media/provider keys/services; synthetic WAV only. Existing consent/key exclusions retained.",
+  "additional_regression": "Full GUI export includes current fields plus an earlier settings snapshot; do not generate a second conflicting synthetic snapshot of that identity. Added failing regression then corrected; eight complete browser cases PASS."
 }

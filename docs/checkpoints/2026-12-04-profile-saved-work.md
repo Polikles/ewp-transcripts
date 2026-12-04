@@ -31,13 +31,13 @@ writes; native close waits for profile and explicit-save operations. No queue st
 ## Validation
 
 [Aggregate evidence](2026-12-04-profile-saved-work.evidence.json) records the before/after scope.
-Five initial regression cases failed on baseline; 30 profile unit cases now pass, including
+Five initial regression cases failed on baseline; a further full-export regression caught a duplicate generated settings snapshot and was corrected before candidate delivery; 31 profile unit cases now pass, including
 concurrent imports, ambiguous snapshots, symlink rejection and rollback. Disposable Chromium
-passes seven cases: repeated import; selected-unavailable/Save-as-new close; explicit save/restart/
-reimport; unplanned selected media; default catalog; custom catalog; in-flight selection changes.
+passes eight cases: repeated import; selected-unavailable/Save-as-new close; explicit save/restart/
+reimport; unplanned selected media; default catalog; custom catalog; in-flight selection changes; full GUI export/current-fields snapshot followed by repeated import.
 All use full frontend, actual local backend, synthetic data and native lifecycle-message adapter.
 Seven earlier deleted/missing/damaged-record save-close checks pass; integration19PASS/4deselected.
-Full quality gate1433PASS/20SKIP/2known fork warnings; lint/format/mypy clean.
+Full quality gate1434PASS/20SKIP/2known fork warnings; lint/format/mypy clean.
 Windows candidate qualification is recorded separately when completed.
 No actual Windows/ML/whole-migration claim follows from Chromium/synthetic tests.
 

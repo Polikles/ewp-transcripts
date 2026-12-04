@@ -135,6 +135,22 @@ def main() -> None:
         assert snapshot()["media"] == selected_media == 1
         cases.append("unplanned-media-survives-import-close-and-restart")
 
+        # Actual GUI exports include current fields and any earlier settings snapshot.
+        for _ in range(2):
+            exported = page.evaluate("async()=> (await saveUserProfile()).profile")
+            imported(exported)
+            imported(profile)
+        names_before = page.evaluate(
+            "()=>[...workspaceList.options].map(o=>o.dataset.name).filter(Boolean)"
+        )
+        exported = page.evaluate("async()=> (await saveUserProfile()).profile")
+        imported(exported)
+        assert page.evaluate(
+            "()=>[...workspaceList.options].map(o=>o.dataset.name).filter(Boolean).sort()"
+        ) == sorted(names_before)
+        close_ready("repeated-real-export-import")
+        cases.append("real-gui-export-current-fields-and-repeat-reimport")
+
         for catalog in ("default", "custom"):
             storage = "" if catalog == "default" else str(root / "custom-saved")
             active = page.evaluate(

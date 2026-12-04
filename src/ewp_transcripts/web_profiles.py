@@ -382,10 +382,14 @@ class GuiProfileController:
             UUID(source)
             UUID(target)
         snapshots = [*profile.workspaces]
-        if profile.fields:
+        settings_id = str(uuid5(NAMESPACE_URL, "ewp-profile-settings:" + profile.name))
+        add_settings = bool(profile.fields) and not any(
+            item.workspace_id == settings_id for item in snapshots
+        )
+        if add_settings:
             snapshots.append(
                 GuiWorkspaceDocument(
-                    workspace_id=str(uuid5(NAMESPACE_URL, "ewp-profile-settings:" + profile.name)),
+                    workspace_id=settings_id,
                     name=profile.name[:80] + " · settings",
                     saved_at=profile.saved_at,
                     current_step="workspace-heading",
@@ -399,7 +403,7 @@ class GuiProfileController:
         imported: dict[str, GuiWorkspaceDocument] = {}
         incoming: dict[str, GuiWorkspaceDocument] = {}
         preserved = renamed = 0
-        for index, workspace in enumerate(snapshots):
+        for workspace in snapshots:
             sanitized = _without_runtime(workspace)
             source_id = sanitized.workspace_id
             if source_id in incoming:
@@ -412,7 +416,7 @@ class GuiProfileController:
             if not previous.exists() and source_id not in aliases:
                 # Recognize the content-derived IDs used by releases through 0.27.0.
                 legacy = sanitized.model_dump(mode="json")
-                if profile.fields and index == len(snapshots) - 1:
+                if add_settings and source_id == settings_id:
                     legacy["workspace_id"] = str(uuid5(NAMESPACE_URL, "ewp-profile-current-fields"))
                 legacy_id = str(
                     uuid5(NAMESPACE_URL, json.dumps(legacy, sort_keys=True, ensure_ascii=False))

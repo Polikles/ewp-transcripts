@@ -4,8 +4,8 @@ GUI-PROFILE-01/02/03 implemented: canonical HEX, source UUID/legacy alias, prese
 merge with distinct names and IO rollback, active autosave name/catalog separate from selection,
 serialized profile/save/close and selection-race guards. No queue auto-start or silent work overwrite.
 Checkpoint docs/checkpoints/2026-12-04-profile-saved-work.md + evidence/components review.
-Profile unit30PASS, Chromium7PASS (incl unplanned media/close/restart/default/custom), previous
-missing/damaged-record7PASS, integration19PASS/4deselected. Full gate1433PASS/20SKIP/2knownwarnings.
+Profile unit31PASS, Chromium8PASS (incl unplanned media/close/restart/default/custom), previous
+missing/damaged-record7PASS, integration19PASS/4deselected. Full gate1434PASS/20SKIP/2knownwarnings.
 Windows qualification PENDING; next push runs existing public build/Windows/attestation workflow.
 0.27.1 source version + concise EN release body/changelog prepared, no app Release/tag approved.
 README/manuals remain EN then PL. Existing0.27.0 binaries/tag/report/policy stay immutable.

@@ -443,3 +443,21 @@ def test_concurrent_repeat_imports_publish_one_complete_workspace(tmp_path):
     assert len(service.workspaces.documents()) == 1
     assert all(result["imported_workspaces"] == 1 for result in results)
     assert not list(tmp_path.rglob(".profile-*"))
+
+
+def test_exported_profile_with_current_fields_can_be_reimported_repeatedly(tmp_path):
+    service = controller(tmp_path)
+    document = owner_profile()
+    document["fields"] = {"workflow-language": "pl"}
+    service.restore(document)
+    first = service.workspaces.documents()
+    for _ in range(3):
+        exported = service.capture(
+            name=document["name"],
+            preferences={},
+            fields={"workflow-language": "en"},
+            workspaces=service.workspaces.documents(),
+            dictionary_paths=[],
+        )
+        service.restore(exported.model_dump(mode="json"))
+    assert service.workspaces.documents() == first
