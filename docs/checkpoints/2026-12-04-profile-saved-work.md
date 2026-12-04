@@ -1,6 +1,7 @@
 # Profile and saved-work corrections — 2026-12-04
 
-Status: implemented and locally verified; 0.27.1 candidate preparation, native/owner checks pending.
+Status: implemented, automatically qualified and delivered as unpublished0.27.1 candidate.
+Focused owner Windows profile trial pending.
 Requirements GUI-PROFILE-01/02/03. Baseline fbc4edd.
 
 ## Findings and correction
@@ -38,7 +39,7 @@ reimport; unplanned selected media; default catalog; custom catalog; in-flight s
 All use full frontend, actual local backend, synthetic data and native lifecycle-message adapter.
 Seven earlier deleted/missing/damaged-record save-close checks pass; integration19PASS/4deselected.
 Full quality gate1434PASS/20SKIP/2known fork warnings; lint/format/mypy clean.
-Windows candidate qualification is recorded separately when completed.
+Native Windows qualification and independent provenance are recorded below.
 No actual Windows/ML/whole-migration claim follows from Chromium/synthetic tests.
 
 ## Component/security review
@@ -82,3 +83,27 @@ injects the same invalid name into the tracked active identity to retain the rea
 keep-window-alive check. It restores the original active name before recovery/close tests.
 This changes the isolated self-test only; its existing owned-test-installation guard remains.
 The failed artifact is not a deliverable and has no attestations. A corrected native run is required.
+
+## Final candidate and owner action
+
+Corrected run[47327920895](https://github.com/Polikles/ewp-transcripts/actions/runs/47327920895)
+on source18f4ece00719abe2ea46572f9ced3f798197df1d is SUCCESS. Actual installer50 checks,
+filesystem18cases, six desktop phases (72/75/73/73/76/73 checks) and AMD library import PASS.
+No physical GPU inference or complete Windows/WSL media migration qualification.
+
+Independent VM gh2.106.1 verifies all nine final subjects, exact repository/workflow/source/ref
+and hosted-runner policy, without PAT or inherited GitHub CLI credentials. The official verifier
+archive checksum was checked. All496 application/control Git blobs match the candidate source;
+eight upstream license files match the approved baseline; README is versioned UTF-8/EN then PL.
+Exact bytes and content-free receipt: [delivery evidence](2026-12-04-profile-delivery.evidence.json).
+Existing Evergreen was exercised by CI; no new runtime version inventory was captured here.
+
+Owner ZIP: `deliveries/ewp-0.27.1-profile-fix/EwP-test-profilu-0.27.1.zip` relative to the project
+parent. Size136333809B/SHA2567a79423523768c14a271bcd0ae26f7b15ab5c278db35cfd5413a7b3123cc14e3;
+six exact members, CRC and EXE equality PASS. Full candidate archive, provenance and native evidence
+are retained outside Git in `deliveries/ewp-release-candidate-0.27.1-18f4ece`.
+
+Next: update0.27.0 and complete the [six UI steps](../../tests/manual/profile-saved-work-v2/INSTRUKCJA-PL.txt).
+No private data transfer or unrelated ASR/filter/repair repeat. Return PASS/FAIL before release
+approval/tag/publication; future publication follows the existing manual process. Public0.27.0
+and its assets/report/policy stay unchanged. Earlier failed candidates were not distributed.

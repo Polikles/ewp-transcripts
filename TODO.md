@@ -610,27 +610,19 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
 - [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
       Owner confirms0.27.0 native zoom works; exact tested percentage is unknown without an indicator.
-- GUI-PROFILE-01/02/03 implementation complete in candidate0.27.1; local unit/browser/IO
-  regressions PASS. Windows candidate/focused owner qualification pending; keep the rows below
-  open for that final step. See [checkpoint](docs/checkpoints/2026-12-04-profile-saved-work.md).
-  Next Release page: concise English changes + instructions link; README stays EN then PL.
-- [ ] **GUI-PROFILE-01:** Normalize palette color case during profile collision comparison.
-      Valid lowercase HEX input can create a redundant palette and a workspace conflict on repeat
-      import. Reproduced locally2026-12-03; ordinary exporter uses uppercase. Fix AFTER release.
-      Canonical Windows smoke test later confirms additional saved-work bugs below, independent
-      of HEX case. Keep this separate normalization finding open.
-
-- [ ] **GUI-PROFILE-02 — AFTER FIRST RELEASE:** Fix profile-import selection/name versus active
-      autosave identity/catalog mismatch. Owner0.27.0 close can fail GUI_WORKSPACE_NAME_EXISTS;
-      explicit save into the selected imported record allows close. Preserve current work and
-      do not silently load/overwrite another record when merely selecting it. Add close/restart,
-      save-as-new/existing selection and default/custom catalog regressions.
-- [ ] **GUI-PROFILE-03 — AFTER FIRST RELEASE:** Reconcile imported snapshots after ordinary save.
-      Owner0.27.0 reimport fails GUI_PROFILE_INVALID and duplicate names appear. Local controllers
-      reproduce modified-record conflict and export→import duplication. Preserve edited work,
-      avoid ambiguous duplicate identities and partial imports; offer clear conflict handling.
-      Cover original-profile and synthetic backup restore after save/restart. Preferences PASS;
-      full saved-work transfer is FAIL/deferred. No new owner test requested before release.
+- [x] **GUI-PROFILE-01:** Normalize palette HEX before collision comparison. Repeated lowercase
+      import preserves one palette and workspace identity; unit regression PASS in candidate0.27.1.
+- [ ] **GUI-PROFILE-02:** Implementation and automated qualification PASS in0.27.1. Active saved-work
+      name/UUID/catalog no longer depend on list selection or Save as new. Native draft-name/actual
+      save-failure controls PASS; eight Chromium cases cover close/restart/default/custom/selection
+      races and pending media. Remaining: focused owner Windows trial, then publication decision.
+- [ ] **GUI-PROFILE-03:** Implementation and automated qualification PASS in0.27.1. Stable source IDs,
+      legacy aliases, preserving local editions, unique same-name records and IO rollback. Full GUI
+      export with current fields can be reimported repeatedly. Remaining: same focused owner trial.
+      See [checkpoint](docs/checkpoints/2026-12-04-profile-saved-work.md) and delivery evidence.
+      No blanket Windows/WSL/media-migration qualification or automatic old-duplicate deletion.
+- Next release0.27.1: concise English changes + instructions link; README stays complete EN then PL.
+  Candidate built/Windows-tested/attested/retained; owner trial and public approval pending.
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download

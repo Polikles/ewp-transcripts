@@ -1,0 +1,47 @@
+{
+  "version": "0.27.1",
+  "source_commit": "18f4ece00719abe2ea46572f9ced3f798197df1d",
+  "run_id": 47327920895,
+  "run_conclusion": "success",
+  "candidate_artifact": {
+    "id": 15838606182,
+    "size": 267806827,
+    "sha256": "386ed468e99114d6379e06e2dc68171a3c20f97ae7f782531af20810c95bd4c8"
+  },
+  "exe": {
+    "size": 142417230,
+    "sha256": "5fd54e21345e7bf518357739e1d15e94ec08cc9b956b3d74100dd79334deefe2"
+  },
+  "owner_zip": {
+    "name": "EwP-test-profilu-0.27.1.zip",
+    "size": 136333809,
+    "sha256": "7a79423523768c14a271bcd0ae26f7b15ab5c278db35cfd5413a7b3123cc14e3",
+    "members": 6,
+    "crc": "PASS",
+    "exe_bytes_match": "PASS"
+  },
+  "native_evidence_sha256": "df12fa6008f5e410f0378cb48dca22a5049c9c8ed110318f4ca9f2e72bb95183",
+  "crypto_verifier": "gh2.106.1; official tool archive checksum1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d; isolated config/no PAT",
+  "verified_subjects": 9,
+  "source_git_blobs_exact": 496,
+  "upstream_licenses_equal_approved_baseline": 8,
+  "actual_Windows": {
+    "installer_checks": 50,
+    "filesystem_cases": 18,
+    "desktop_phases": 6,
+    "desktop_checks": [
+      72,
+      75,
+      73,
+      73,
+      76,
+      73
+    ],
+    "AMD_library_import": "PASS; no GPU inference or physical-card qualification"
+  },
+  "scope_limits": "Focused owner profile trial pending; no new ML/offline/full Windows-WSL migration/200% zoom qualification",
+  "signing": "unsigned",
+  "publication_approved": false,
+  "public_release_created": false,
+  "generated_at": "2026-12-04T11:57:57.933733+00:00"
+}
