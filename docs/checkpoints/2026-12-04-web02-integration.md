@@ -71,6 +71,9 @@ the script, font notices and Actions under COMPONENT_MAINTENANCE.md.
 - Integration: **19 passed,4 deselected**, with loopback permission outside the sandbox.
 - Pages tests: **7 passed**, covering verified-only metadata, local asset/font/license copying
   and existing least-privilege/manual/two-job workflow guards.
+- After documentation updates, Pages and documentation-navigation checks: **9 passed**.
+  Diff whitespace checking passes with the supplied Tinos OFL notice excluded. That preserved
+  upstream text contains one trailing space on line21; it is not application or page code.
 - Chromium159.0.8154.6: **16 rendering cases passed**, EN/PL × light/dark ×320/390/768/1440px.
   No horizontal overflow before/after expanded checksum; controls/font loading pass. Theme
   survives reload and language changes; system mode, blocked-storage fallback and keyboard
