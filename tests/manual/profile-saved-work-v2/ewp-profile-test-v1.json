@@ -1,0 +1,54 @@
+{
+  "profile_version": 1,
+  "name": "EwP TEST profilu v1",
+  "saved_at": "2026-12-03T00:00:00Z",
+  "preferences": {
+    "locale": "pl",
+    "theme": "dark",
+    "defaultPalette": "EwP TEST profilu v1",
+    "titleBarMode": "application",
+    "titleBarColor": "#24485c",
+    "showEta": true,
+    "playbackSpeed": 1.5,
+    "reviewLayout": "one",
+    "translationLayout": "few",
+    "dictionaryDirectory": "/ewp-profile-test-v1"
+  },
+  "fields": {},
+  "workspaces": [
+    {
+      "workspace_version": 3,
+      "workspace_id": "e62e2d79-e6c9-4c0f-b35c-cec72c26e293",
+      "name": "EwP TEST - brak nagrania",
+      "saved_at": "2026-12-03T00:00:00Z",
+      "current_step": "workspace-heading",
+      "fields": {
+        "input-path": "/ewp-profile-test-v1/missing.wav",
+        "correction-dictionary": "/ewp-profile-test-v1/dictionary.json",
+        "gui-palette-profile": "EwP TEST profilu v1"
+      },
+      "staged_jobs": [],
+      "terminal_jobs": [],
+      "pending_media": []
+    }
+  ],
+  "dictionaries": [
+    {
+      "source_path": "/ewp-profile-test-v1/dictionary.json",
+      "sha256": "9c6ae9865264adaf7db58366e618a2d4bca21bcebf236684f92656f810299961",
+      "payload": "{\n  \"dictionary_version\": \"1.1\",\n  \"dictionary_id\": \"ewp-profile-test-v1\",\n  \"project_id\": \"ewp-profile-test\",\n  \"language\": \"pl\",\n  \"job_ids\": [\n    \"synthetic\"\n  ],\n  \"proposal_sha256\": \"3906814a33a6b268f29eecbd74fc161436653f4f22c7697607b7cb8624caeea9\",\n  \"entries\": [\n    {\n      \"source\": \"EwP test\",\n      \"target\": \"EwP test OK\",\n      \"status\": \"approved\"\n    }\n  ]\n}\n",
+      "hidden": false
+    }
+  ],
+  "palettes": {
+    "EwP TEST profilu v1": [
+      "#006699",
+      "#CC5500"
+    ]
+  },
+  "projects": {
+    "version": 1,
+    "locations": [],
+    "recent": []
+  }
+}

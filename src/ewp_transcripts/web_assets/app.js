@@ -1078,19 +1078,28 @@ workspaceSecondary.append(workspaceRefreshButton,workspaceRemoval);workspaceActi
 
 let lastWorkspaceStep = "workspace-heading";
 let activeWorkspaceId = "";
+let activeWorkspaceName = "";
+let workspaceExplicitSaveBusy = false;
+let userProfileBusy = false;
 let activeWorkspaceStorageDirectory = "";
 let activeWorkspaceKey = "";
 let lastWorkspaceFingerprint = "";
 let workspaceAutosaveBusy = false;
+async function waitForWorkspaceAutosave() {
+  const deadline = Date.now() + 30000;
+  while (workspaceAutosaveBusy && Date.now() < deadline)
+    await new Promise(resolve => setTimeout(resolve, 50));
+  if (workspaceAutosaveBusy) throw new Error("GUI_WORKSPACE_BUSY: Wait for the current save to finish and try again.");
+}
 function collectWorkspaceFields() { checkpointGuiWorkspaceFields(); const fields = {}; for (const id of workspaceFieldIds) { const element = document.getElementById(id); if (!element) continue; fields[id] = element.type === "checkbox" ? element.checked : element.value; } return fields; }
-function workspaceFingerprint() { return JSON.stringify({name: workspaceName.value, storage_directory: workspaceStorageDirectory(), current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:collectPendingGuiMedia(), queue: guiQueueJobs.map(job => [job.job_id, job.status, job.updated_at, job.result_path, job.workflow_errors, job.workflow_skips])}); }
+function workspaceFingerprint() { return JSON.stringify({current_step: lastWorkspaceStep, fields: collectWorkspaceFields(), pending_media:collectPendingGuiMedia(), queue: guiQueueJobs.map(job => [job.job_id, job.status, job.updated_at, job.result_path, job.workflow_errors, job.workflow_skips])}); }
 function workspaceKey(workspaceId, storageDirectory) { return JSON.stringify([storageDirectory || "", workspaceId]); }
 function selectedWorkspaceReference() {
   const option = workspaceList.selectedOptions[0];
   if (!option?.dataset.workspaceId) return null;
   return {workspaceId: option.dataset.workspaceId, storageDirectory: option.dataset.storageDirectory || "", key: option.value, queueCount:Number(option.dataset.queueCount || 0)};
 }
-function activateWorkspace(workspace, storageDirectory) { automaticRecoveryReady = true; activeWorkspaceId = workspace.workspace_id; activeWorkspaceStorageDirectory = storageDirectory || ""; activeWorkspaceKey = workspaceKey(activeWorkspaceId, activeWorkspaceStorageDirectory); workspaceAutosave.disabled = false; workspaceAutosave.checked = true; lastWorkspaceFingerprint = workspaceFingerprint(); workspaceAutosaveStatus.textContent = workspaceAutosave.checked ? "Auto-save active. Changes are saved within a few seconds." : "Auto-save is off for this active workspace."; }
+function activateWorkspace(workspace, storageDirectory) { automaticRecoveryReady = true; activeWorkspaceId = workspace.workspace_id; activeWorkspaceName = workspace.name; activeWorkspaceStorageDirectory = storageDirectory || ""; activeWorkspaceKey = workspaceKey(activeWorkspaceId, activeWorkspaceStorageDirectory); workspaceAutosave.disabled = false; workspaceAutosave.checked = true; lastWorkspaceFingerprint = workspaceFingerprint(); workspaceAutosaveStatus.textContent = workspaceAutosave.checked ? "Auto-save active. Changes are saved within a few seconds." : "Auto-save is off for this active workspace."; }
 function showWorkspacePendingState() { if (activeWorkspaceId && workspaceAutosave.checked && !workspaceAutosave.disabled && workspaceFingerprint() !== lastWorkspaceFingerprint) workspaceAutosaveStatus.textContent = "Changes pending for auto-save. They will be validated within a few seconds."; }
 for (const section of document.querySelectorAll("main > section")) { if (section === workspaceSection) continue; section.addEventListener("focusin", () => { lastWorkspaceStep = section.getAttribute("aria-labelledby") || lastWorkspaceStep; showWorkspacePendingState(); }); section.addEventListener("click", () => { lastWorkspaceStep = section.getAttribute("aria-labelledby") || lastWorkspaceStep; showWorkspacePendingState(); }); }
 for (const id of workspaceFieldIds) { const element = document.getElementById(id); element?.addEventListener("input", showWorkspacePendingState); element?.addEventListener("change", showWorkspacePendingState); }
@@ -1184,18 +1193,23 @@ cleanupManagedSourcesButton.addEventListener("click", async () => {
     managedSourcesStatus.textContent = `${payload.removed.length} unreferenced managed source cop${payload.removed.length === 1 ? "y" : "ies"} permanently deleted. Publication artifacts were not changed.`;
   } catch (error) { managedSourcesStatus.textContent = error.message; }
 });
-function updateWorkspaceSelectionControls(resetName = false) { const selectedWorkspace = selectedWorkspaceReference(); workspaceName.readOnly=Boolean(selectedWorkspace) && !/^(Recovery|task|zadanie) \d{4}-/.test(workspaceList.selectedOptions[0]?.dataset.name || "");if(selectedWorkspace){if(resetName || workspaceName.readOnly || selectedWorkspace.key !== activeWorkspaceKey || !workspaceName.value.trim())displayWorkspaceName(workspaceList.selectedOptions[0].dataset.name || workspaceName.value);clearWorkspaceNameError();showWorkspaceFile(workspaceList.selectedOptions[0].dataset.workspaceFile);}else showWorkspaceFile(""); const available = selectedWorkspace && workspaceList.selectedOptions[0]?.dataset.available === "true"; loadWorkspaceButton.disabled = !available; loadWorkspaceButton.title = selectedWorkspace && !available ? "This saved workspace references unavailable paths. It can be removed or overwritten." : ""; deleteWorkspaceButton.disabled = !selectedWorkspace; workspaceAutosave.disabled = !available || workspaceList.value !== activeWorkspaceKey; if (workspaceAutosave.disabled) workspaceAutosaveStatus.textContent = "Auto-save inactive: load an available workspace first."; }
-async function refreshWorkspaces(selectedKey = "", options = {}) { const request=++workspaceListRequest,revision=workspaceSelectionRevision;const payload = await workspacePost("/api/v1/workspaces/list", {}, options);if(request!==workspaceListRequest)return;if(revision!==workspaceSelectionRevision)selectedKey=workspaceList.value;workspaceList.innerHTML = '<option value="">Save as a new workspace</option>'; for (const item of payload.workspaces) { const option = document.createElement("option"); option.value = workspaceKey(item.workspace_id, item.storage_directory); option.dataset.workspaceId = item.workspace_id; option.dataset.name=item.name;option.dataset.savedAt=item.saved_at;option.dataset.workspaceFile=item.workspace_file || ""; option.dataset.storageDirectory = item.storage_directory || ""; option.dataset.available = String(item.available); option.dataset.queueCount = String(item.queue_count || 0); option.textContent = `${item.name} · ${item.catalog} catalog · ${item.available ? "available" : "paths unavailable"} · ${new Date(item.saved_at).toLocaleString()}`; option.title = item.storage_directory || "Private default workspace catalog"; option.selected = option.value === selectedKey; workspaceList.append(option); } updateWorkspaceSelectionControls(); }
+function updateWorkspaceSelectionControls(resetName = false) { const selectedWorkspace = selectedWorkspaceReference(); workspaceName.readOnly=Boolean(selectedWorkspace) && !/^(Recovery|task|zadanie) \d{4}-/.test(workspaceList.selectedOptions[0]?.dataset.name || "");if(selectedWorkspace){if(resetName || workspaceName.readOnly || selectedWorkspace.key !== activeWorkspaceKey || !workspaceName.value.trim())displayWorkspaceName(workspaceList.selectedOptions[0].dataset.name || workspaceName.value);clearWorkspaceNameError();showWorkspaceFile(workspaceList.selectedOptions[0].dataset.workspaceFile);}else showWorkspaceFile(""); const available = selectedWorkspace && workspaceList.selectedOptions[0]?.dataset.available === "true"; loadWorkspaceButton.disabled = !available; loadWorkspaceButton.title = selectedWorkspace && !available ? "This saved workspace references unavailable paths. It can be removed or overwritten." : ""; deleteWorkspaceButton.disabled = !selectedWorkspace; workspaceAutosave.disabled = !automaticRecoveryReady && !activeWorkspaceId; }
+async function refreshWorkspaces(selectedKey = workspaceList.value, options = {}) { const request=++workspaceListRequest,revision=workspaceSelectionRevision;const payload = await workspacePost("/api/v1/workspaces/list", {}, options);if(request!==workspaceListRequest)return;if(revision!==workspaceSelectionRevision)selectedKey=workspaceList.value;workspaceList.innerHTML = '<option value="">Save as a new workspace</option>'; for (const item of payload.workspaces) { const option = document.createElement("option"); option.value = workspaceKey(item.workspace_id, item.storage_directory); option.dataset.workspaceId = item.workspace_id; option.dataset.name=item.name;option.dataset.savedAt=item.saved_at;option.dataset.workspaceFile=item.workspace_file || ""; option.dataset.storageDirectory = item.storage_directory || ""; option.dataset.available = String(item.available); option.dataset.queueCount = String(item.queue_count || 0); option.textContent = `${item.name} · ${item.catalog} catalog · ${item.available ? "available" : "paths unavailable"} · ${new Date(item.saved_at).toLocaleString()}`; option.title = item.storage_directory || "Private default workspace catalog"; option.selected = option.value === selectedKey; workspaceList.append(option); } updateWorkspaceSelectionControls(); }
 document.querySelector("#refresh-workspaces").addEventListener("click", async () => { try { await refreshWorkspaces(workspaceList.value); workspaceStatus.textContent = "Saved workspace list refreshed."; } catch (error) { workspaceStatus.textContent = error.message; } });
 document.querySelector("#save-workspace").addEventListener("click", async () => {
   if(workspaceName.value.trim().length>100) {
     workspaceName.classList.add("field-error");workspaceName.setAttribute("aria-invalid","true");workspaceName.setAttribute("aria-describedby","workspace-status");
     workspaceStatus.textContent="GUI_WORKSPACE_REQUEST_INVALID: Workspace name must contain 1 to 100 characters";workspaceName.focus({preventScroll:true});return;
   }
+  if (workspaceExplicitSaveBusy || workspaceRestoreBusy || userProfileBusy) return;
+  workspaceExplicitSaveBusy = true;
+  const fingerprint = workspaceFingerprint();
+  const selectionRevision = workspaceSelectionRevision;
   const requestedWorkspace=selectedWorkspaceReference(),requestedName=workspaceName.value.trim() || defaultWorkspaceName();
   const pendingMedia = collectPendingGuiMedia();
   workspaceStatus.textContent = "Saving current work…";
   try {
+    await waitForWorkspaceAutosave();
     if (reviewDocument && reviewDirty) await saveReviewDraft();
     if (translationReview && translationReviewDirty && !(await saveEnhancedTranslationReview())) {
       throw new Error("GUI_WORKSPACE_REVIEW_SAVE_FAILED: The open translation draft could not be saved.");
@@ -1211,12 +1225,15 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
     adoptSavedGuiMedia(saved.pending_media || [], pendingMedia);
     for (const [id, value] of Object.entries(saved.fields)) {
       const element = document.getElementById(id);
-      if (value === "" && element && element.type !== "checkbox") element.value = "";
+      if (value === "" && element && element.type !== "checkbox" && fingerprint === workspaceFingerprint()) element.value = "";
     }
     const savedKey = workspaceKey(saved.workspace_id, targetStorageDirectory);
-    await refreshWorkspaces(savedKey, {feedback: false});
-    displayWorkspaceName(saved.name);
+    const unchanged = fingerprint === workspaceFingerprint();
+    const selectionUnchanged = selectionRevision === workspaceSelectionRevision;
+    await refreshWorkspaces(selectionUnchanged ? savedKey : workspaceList.value, {feedback: false});
+    if (selectionUnchanged) displayWorkspaceName(saved.name);
     activateWorkspace(saved, targetStorageDirectory);
+    lastWorkspaceFingerprint = unchanged ? workspaceFingerprint() : fingerprint;
     const temporaryOmitted = payload.temporary_jobs_omitted || 0;
     const unavailableJobsOmitted = payload.unavailable_jobs_omitted || 0;
     const unavailableFieldsOmitted = payload.unavailable_fields_omitted || 0;
@@ -1231,11 +1248,11 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
     if(error.message.includes("GUI_WORKSPACE_NAME_EXISTS")) {
       workspaceName.classList.add("field-error");workspaceName.setAttribute("aria-invalid","true");workspaceName.setAttribute("aria-describedby","workspace-status");workspaceName.focus({preventScroll:true});
     }
-  }
+  } finally { workspaceExplicitSaveBusy = false; scheduleAutomaticWorkspaceSave(); }
 });
 document.querySelector("#load-workspace").addEventListener("click", loadSelectedWorkspace);
 importWorkspaceInput.addEventListener("change", async () => { const file = importWorkspaceInput.files?.[0]; importWorkspaceInput.value = ""; if (!file) return; try { const targetStorageDirectory = workspaceStorageDirectory(); const payload = await postSelectedFile("/api/v1/import-workspace-file", file, importWorkspaceButton, {"X-EWP-Workspace-Directory": encodeURIComponent(targetStorageDirectory)}); workspaceName.value = payload.workspace.name; await refreshWorkspaces(workspaceKey(payload.workspace.workspace_id, targetStorageDirectory), {feedback: false}); workspaceStatus.textContent = `Saved work state file imported: ${payload.workspace.name}.`; } catch (error) { workspaceStatus.textContent = error.message; } });
-deleteWorkspaceButton.addEventListener("click", async () => { const selectedWorkspace = selectedWorkspaceReference(); if (!selectedWorkspace) { workspaceStatus.textContent = "GUI_WORKSPACE_SELECTION_REQUIRED: Select a saved workspace first."; return; } const selected = workspaceList.selectedOptions[0]?.textContent || "this saved work state"; if (!window.confirm(`Remove ${selected}? This deletes only its saved workspace JSON, not transcripts, reviews, exports, or dictionaries.`)) return; try { await workspacePost("/api/v1/workspaces/delete", {workspace_id: selectedWorkspace.workspaceId}, {storageDirectory: selectedWorkspace.storageDirectory}); activeWorkspaceId = ""; activeWorkspaceStorageDirectory = ""; activeWorkspaceKey = ""; workspaceAutosave.disabled = true; workspaceName.value = ""; await refreshWorkspaces("", {feedback: false}); workspaceStatus.textContent = "Saved work state removed."; workspaceAutosaveStatus.textContent = "Auto-save inactive: save or load a workspace first."; } catch (error) { workspaceStatus.textContent = error.message; } });
+deleteWorkspaceButton.addEventListener("click", async () => { const selectedWorkspace = selectedWorkspaceReference(); if (!selectedWorkspace) { workspaceStatus.textContent = "GUI_WORKSPACE_SELECTION_REQUIRED: Select a saved workspace first."; return; } const selected = workspaceList.selectedOptions[0]?.textContent || "this saved work state"; if (!window.confirm(`Remove ${selected}? This deletes only its saved workspace JSON, not transcripts, reviews, exports, or dictionaries.`)) return; try { await workspacePost("/api/v1/workspaces/delete", {workspace_id: selectedWorkspace.workspaceId}, {storageDirectory: selectedWorkspace.storageDirectory}); if (selectedWorkspace.key === activeWorkspaceKey) { activeWorkspaceId = ""; activeWorkspaceName = ""; activeWorkspaceStorageDirectory = ""; activeWorkspaceKey = ""; } workspaceName.value = ""; await refreshWorkspaces("", {feedback: false}); workspaceStatus.textContent = "Saved work state removed."; workspaceAutosaveStatus.textContent = "Auto-save inactive: save or load a workspace first."; } catch (error) { workspaceStatus.textContent = error.message; } });
 clearCurrentStateButton.addEventListener("click", async () => {
   if (!window.confirm("Clear the current queue and unsaved browser work, then start with a blank slate? Saved work states, transcripts, reviews, revisions, exports, and dictionaries will not be deleted. Active transcription must finish first.")) return;
   try {
@@ -1257,7 +1274,7 @@ clearCurrentStateButton.addEventListener("click", async () => {
     window.location.reload();
   } catch (error) { workspaceStatus.textContent = error.message; }
 });
-workspaceList.addEventListener("change", updateWorkspaceSelectionControls);
+workspaceList.addEventListener("change", () => updateWorkspaceSelectionControls(true));
 workspaceAutosave.addEventListener("change", () => { workspaceAutosaveStatus.textContent = workspaceAutosave.checked ? "Auto-save active. Changes are saved within a few seconds." : "Auto-save is off for this active workspace."; });
 // Automatic persistence is initialized after local locations and the complete GUI adapters.
 

@@ -15,6 +15,11 @@ Instalacja zarządzana domyślnie wypełnia katalog wyników folderem `outputs` 
 
 ## 2. Zapisz bieżący stan pracy
 
+Zaznaczenie pozycji na liście wybiera cel jawnego zapisu lub wczytania. Nie zmienia aktywnego
+obszaru pracy. Autozapis i zapis przy zamykaniu nadal używają jego nazwy oraz katalogu,
+aż jawnie zapiszesz lub wczytasz inny obszar. Dotyczy to też opcji „Zapisz jako nowy obszar pracy”.
+Zmiana proponowanej nazwy zaczyna obowiązywać po użyciu „Zapisz bieżący stan pracy”.
+
 Pozostaw proponowaną nazwę `zadanie + data i czas` albo wprowadź własną, unikalną nazwę i zapisz bieżący stan. Zmienione szkice źródła i tłumaczenia są najpierw zapisywane. Nowe nazwy plików zaczynają się nazwą i kończą `--<UUID>.workspace.json`. Znaki niedozwolone w nazwach Windows są zastępowane; polskie litery mogą pozostać. Nie trzeba rozpoznawać zapisu po samym UUID.
 
 Własna nazwa wczytanego obszaru wypełnia się automatycznie i jest chroniona przed przypadkową zmianą. Nazwa domyślna jest wyszarzona i można ją zastąpić. Aktualizacja zapisuje ten sam obszar. Zapisz jako nowy obszar wymaga innej nazwy i zachowuje oryginał. Powtórzona nazwa w znanych katalogach jest odrzucana. Wielkość liter, spacje na brzegach i równoważne zapisy Unicode nie tworzą odrębnych nazw. Puste pole używa nazwy domyślnej; zajęta własna nazwa podświetla pole.

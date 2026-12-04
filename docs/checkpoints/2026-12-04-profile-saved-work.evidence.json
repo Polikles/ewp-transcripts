@@ -1,0 +1,38 @@
+{
+  "baseline": "fbc4edd",
+  "candidate": "0.27.1",
+  "before": "Five added regressions fail: HEX repeat, edited save/reimport, same-name distinction, legacy identity, partial publication rollback. 21 existing profile cases pass.",
+  "profile_unit_cases": 30,
+  "browser": {
+    "status": "PASS",
+    "cases": [
+      "repeat-import-preserves-active-work-and-close",
+      "selection-and-save-as-new-do-not-redirect-close",
+      "explicit-save-restart-and-reimport-preserve-one-record",
+      "unplanned-media-survives-import-close-and-restart",
+      "default-catalog-stays-active-after-destination-change-and-restart",
+      "custom-catalog-stays-active-after-destination-change-and-restart",
+      "in-flight-autosave-retains-new-selection"
+    ],
+    "page_errors": 0,
+    "external_requests": 0,
+    "scope": "Disposable Chromium, synthetic data and native lifecycle-message adapter; no Windows/ML qualification."
+  },
+  "missing_workspace_regression": {
+    "status": "PASS",
+    "cases": 7,
+    "actual_Windows_WPF_execution": false
+  },
+  "integration": {
+    "passed": 19,
+    "deselected": 4
+  },
+  "gate": {
+    "passed": 1433,
+    "skipped": 20,
+    "warnings": 2,
+    "notes": "Known fork warnings; full check includes lint, format, mypy and tests. Socket tests run outside restricted sandbox."
+  },
+  "windows": "PENDING candidate build and focused owner test",
+  "privacy": "No real media/provider keys/services; synthetic WAV only. Existing consent/key exclusions retained."
+}

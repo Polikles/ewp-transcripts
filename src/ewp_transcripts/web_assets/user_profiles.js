@@ -43,32 +43,56 @@ async function applyUserProfile(payload) {
   document.querySelector("#library-directory").value = preferences.dictionaryDirectory;
   document.querySelector("#user-profile-name").value = profile.name;
   saveGuiPreferences(); translateGui();
-  await refreshWorkspaces();
+  await refreshWorkspaces(workspaceList.value, {feedback:false});
   if (typeof refreshProjectCatalog === "function") await refreshProjectCatalog();
   await loadGuiColorProfiles();
   document.querySelector("#library-refresh").click();
   jobsSignature = ""; await refreshJobs();
   userProfileStatus.textContent = "Profile loaded. Open Saved work & cleanup to select a restored workspace. Missing recordings or outputs must be restored before loading that workspace. The active queue and editor are unchanged.";
+  for (const [count, text] of [
+    [payload.preserved_workspaces, "Existing saved work was preserved."],
+    [payload.renamed_workspaces, "Distinct workspaces with the same name received a unique name."]
+  ]) {
+    if (count) { const note=document.createElement("span"); note.textContent=text; userProfileStatus.append(" ",note); }
+  }
+}
+async function withUserProfileOperation(operation) {
+  if (userProfileBusy) return;
+  userProfileBusy = true;
+  const buttons = [...userProfilePanel.querySelectorAll("button")];
+  buttons.forEach(button => { button.disabled = true; });
+  try {
+    const deadline = Date.now() + 30000;
+    while ((workspaceAutosaveBusy || workspaceExplicitSaveBusy || workspaceRestoreBusy) && Date.now() < deadline)
+      await new Promise(resolve => setTimeout(resolve, 50));
+    if (workspaceAutosaveBusy || workspaceExplicitSaveBusy || workspaceRestoreBusy)
+      throw new Error("GUI_PROFILE_BUSY: Wait for the saved-work operation to finish and try again.");
+    await operation();
+  } catch (error) { userProfileStatus.textContent = error.message; }
+  finally {
+    userProfileBusy = false;
+    buttons.forEach(button => { button.disabled = false; });
+    scheduleAutomaticWorkspaceSave();
+  }
 }
 for (const action of ["save", "load", "export"]) {
-  document.querySelector(`#user-profile-${action}`).addEventListener("click", async event => {
-    const button = event.currentTarget; button.disabled = true;
-    try {
+  document.querySelector(`#user-profile-${action}`).addEventListener("click", event => {
+    const button = event.currentTarget;
+    void withUserProfileOperation(async () => {
       const payload = action === "load" ? await queuePost("/api/v1/profile/load", {}, {trigger:button}) : await saveUserProfile(button);
       if (action === "load") await applyUserProfile(payload);
       else if (action === "export") { downloadGuiFile("ewp-user-profile.json", JSON.stringify(payload.profile, null, 2) + "\n"); userProfileStatus.textContent = "Profile saved and exported as one JSON file."; }
       else userProfileStatus.textContent = "Profile saved on this computer.";
-    } catch (error) { userProfileStatus.textContent = error.message; }
-    finally { button.disabled = false; }
+    });
   });
 }
 document.querySelector("#user-profile-import").addEventListener("click", () => document.querySelector("#user-profile-file").click());
-document.querySelector("#user-profile-file").addEventListener("change", async event => {
+document.querySelector("#user-profile-file").addEventListener("change", event => {
   const file = event.target.files?.[0]; event.target.value = ""; if (!file) return;
-  try {
+  void withUserProfileOperation(async () => {
     if (file.size > 16 * 1024 * 1024) throw new Error("GUI_PROFILE_INVALID: User profile exceeds the 16 MiB limit");
     await applyUserProfile(await queuePost("/api/v1/profile/import", {profile:JSON.parse(await file.text())}, {trigger:document.querySelector("#user-profile-import")}));
-  } catch (error) { userProfileStatus.textContent = error.message; }
+  });
 });
 // Display choices persist immediately in the browser; portable profile snapshots are explicit.
 document.querySelector("#library-directory").value = guiPreferences.dictionaryDirectory || "dictionaries";

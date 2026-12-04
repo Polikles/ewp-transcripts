@@ -1,0 +1,32 @@
+EwP 0.27.1 — krótki test profilu i zapisanej pracy (ok. 5 minut)
+
+Wymagany kandydat 0.27.1. Nie trzeba ponawiać ASR, testów filtra ani odinstalowania.
+Zachowaj własną kopię profilu i plików zapisanej pracy przed próbą. Eksport profilu nie
+zawiera nagrań/wyników ani sekretów; nie zastępuje kopii tych plików.
+
+1. Zainstaluj aktualizację, uruchom program i dodaj krótki plik audio do listy, bez
+   „Zaplanuj przetwarzanie”. Poczekaj na autozapis. Zapamiętaj nazwę bieżącej pracy.
+2. W Ustawienia i informacje zaimportuj dołączony ewp-profile-test-v1.json.
+   Motyw powinien zmienić się na ciemny, język na polski. Plik na liście wejściowej
+   powinien zostać. Import nie powinien uruchomić planowania ani transkrypcji.
+3. W Zapisanej pracy zaznacz „EwP TEST - brak nagrania”, BEZ klikania Wczytaj ani Zapisz.
+   Ten syntetyczny zapis jest niedostępny — to zamierzone. Zamknij program normalnie.
+   Zamknięcie powinno się udać. Otwórz ponownie: bieżąca praca i dodany plik mają wrócić,
+   bez planowania/transkrypcji. Obcy syntetyczny zapis ma pozostać nietknięty.
+4. Zaznacz „Zapisz jako nowy obszar pracy”, ale nie klikaj Zapisz. Zamknij i uruchom
+   program ponownie. Bieżąca praca powinna się zapisać bez błędu nazwy/duplikatu.
+5. Jawnie wybierz „EwP TEST - brak nagrania” i kliknij „Zapisz bieżący stan pracy”.
+   Ten krok świadomie zastępuje TYLKO dołączony pusty zapis syntetyczny bieżącą pracą.
+   Nigdy nie wybieraj w tym kroku innego, własnego zapisu. Ponownie importuj ten sam
+   profil: zapis ma zostać zachowany bez duplikatu i błędu GUI_PROFILE_INVALID.
+   Komunikat powinien potwierdzić zachowanie istniejącej pracy. Zamknij/otwórz i ponów
+   import jeszcze raz. Plik wejściowy ma pozostać, kolejka nie powinna ruszyć sama.
+6. Wyeksportuj profil (kopię po teście), zaimportuj go i ponów import oryginalnego
+   syntetycznego profilu. Brak nowych duplikatów, błędów oraz utraty bieżącej pracy.
+   Przywróć własne preferencje przez import kopii sprzed próby. Import scala dane,
+   więc testowy zapis/słownik/paleta mogą pozostać — nie usuwaj własnej pracy.
+
+Odpowiedz w czacie: wersja i PASS/FAIL dla punktów 1–6. Przy FAIL podaj numer punktu,
+komunikat i faktyczne zachowanie. Nie przesyłaj własnego profilu, audio, kluczy ani
+zapisanej pracy. Raport instalacji jest opcjonalny. Dawne duplikaty z 0.27.0 nie są
+usuwane automatycznie; sama ich obecność nie oznacza nowego duplikatu po tej próbie.

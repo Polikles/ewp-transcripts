@@ -1,0 +1,167 @@
+{
+  "reviewed_at": "2026-12-04T11:21:14.883634+00:00",
+  "latest": [
+    {
+      "name": "ctranslate2",
+      "in_use": "4.8.1",
+      "latest": "4.9.1",
+      "source": "https://pypi.org/pypi/ctranslate2/json",
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "faster-whisper",
+      "in_use": "1.2.1",
+      "latest": "1.2.1",
+      "source": "https://pypi.org/pypi/faster-whisper/json",
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "huggingface-hub",
+      "in_use": "0.36.2",
+      "latest": "2.5.0",
+      "source": "https://pypi.org/pypi/huggingface-hub/json",
+      "requires_python": ">=3.10.0"
+    },
+    {
+      "name": "numpy",
+      "in_use": "2.5.1",
+      "latest": "2.5.5",
+      "source": "https://pypi.org/pypi/numpy/json",
+      "requires_python": ">=3.12"
+    },
+    {
+      "name": "pyannote-audio",
+      "in_use": "4.0.7",
+      "latest": "4.2.0",
+      "source": "https://pypi.org/pypi/pyannote-audio/json",
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "pydantic",
+      "in_use": "2.13.4",
+      "latest": "2.14.4",
+      "source": "https://pypi.org/pypi/pydantic/json",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "pydantic-core",
+      "in_use": "2.46.4",
+      "latest": "2.50.5",
+      "source": "https://pypi.org/pypi/pydantic-core/json",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "requests",
+      "in_use": "2.34.2",
+      "latest": "2.34.2",
+      "source": "https://pypi.org/pypi/requests/json",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "torch",
+      "in_use": "2.8.0+cu128",
+      "latest": "2.15.0",
+      "source": "https://pypi.org/pypi/torch/json",
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "torchaudio",
+      "in_use": "2.8.0+cu128",
+      "latest": "2.11.1",
+      "source": "https://pypi.org/pypi/torchaudio/json",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "torchcodec",
+      "in_use": "0.7.0",
+      "latest": "1.0.0",
+      "source": "https://pypi.org/pypi/torchcodec/json",
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "torchvision",
+      "in_use": "0.23.0+cu128",
+      "latest": "0.29.2",
+      "source": "https://pypi.org/pypi/torchvision/json",
+      "requires_python": "!=3.14.1,>=3.10"
+    },
+    {
+      "name": "transformers",
+      "in_use": "4.57.6",
+      "latest": "5.26.0",
+      "source": "https://pypi.org/pypi/transformers/json",
+      "requires_python": ">=3.11.0"
+    },
+    {
+      "name": "urllib3",
+      "in_use": "2.8.0",
+      "latest": "2.8.0",
+      "source": "https://pypi.org/pypi/urllib3/json",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "whisperx",
+      "in_use": "3.8.6",
+      "latest": "3.8.6",
+      "source": "https://pypi.org/pypi/whisperx/json",
+      "requires_python": "<3.14,>=3.10"
+    }
+  ],
+  "osv_source": "https://api.osv.dev/v1/querybatch",
+  "osv_packages": 154,
+  "osv_matches": [
+    {
+      "name": "torch",
+      "version": "2.8.0+cu128",
+      "advisories": [
+        "GHSA-63cw-57p8-fm3p",
+        "GHSA-qfhq-4f3w-5fph",
+        "GHSA-rrmf-rvhw-rf47",
+        "GHSA-vgrw-7cvw-pwgx",
+        "PYSEC-2025-203",
+        "PYSEC-2025-204",
+        "PYSEC-2025-206",
+        "PYSEC-2026-139",
+        "PYSEC-2026-2286"
+      ]
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.6",
+      "advisories": [
+        "GHSA-29pf-2h5f-8g72",
+        "GHSA-69w3-r845-3855",
+        "GHSA-fgcw-684q-jj6r",
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w",
+        "PYSEC-2025-217",
+        "PYSEC-2026-2288",
+        "PYSEC-2026-2289",
+        "PYSEC-2026-2290",
+        "PYSEC-2026-3929",
+        "PYSEC-2026-4174"
+      ]
+    }
+  ],
+  "dotnet": {
+    "latest-sdk": "10.0.404",
+    "latest-runtime": "10.0.15",
+    "latest-release": "10.0.15",
+    "support-phase": "active",
+    "eol-date": "2028-11-14"
+  },
+  "webview_sdk_latest_stable": "1.0.4370.26",
+  "uv_latest": "0.13.12",
+  "decision": "Retain pinned dependency set for this saved-work patch. Profile defects are application logic, not missing library functionality. No new advisory IDs versus approved v20; ML/native compatibility boundaries unchanged.",
+  "native_and_resources": {
+    "python": "installer 3.12.16; source VM 3.12.13",
+    "dotnet": "SDK 10.0.404 / self-contained runtime 10.0.15; current official 10.0 metadata",
+    "webview2": "SDK 1.0.4370.26; Evergreen independently serviced, actual Windows version to CI evidence",
+    "ffmpeg": "7.1.5 LGPL shared; preserve TorchCodec-compatible ABI; do not jump to 9.1",
+    "amd": "Experimental CT2 4.9.1 / ROCm 7.2.0.dev0 pins unchanged; no physical AMD qualification",
+    "models": "All revision/digest pins unchanged",
+    "uv": "0.13.10 shipped; 0.13.12 available, defer unrelated installer solver/tool change; revisit before next dependency batch",
+    "pydantic": "2.13.4/core2.46.4 retained; 2.14.4/core2.50.5 available; no matching advisory in exact-lock scan or profile-specific fix requiring an update"
+  },
+  "limits": "Exact locked PyPI versions queried (154 entries); not a fresh native/CUDA/ROCm CVE audit or proof of vendor behavior. Approved v20 native/ML applicability assessment retained. No paid calls, audio or credentials sent. Current browser/toolchain support release metadata reviewed; no dedicated runtime shipped."
+}

@@ -50,9 +50,12 @@ The ONNX `/sys/class/drm` device-discovery warning can appear in WSL even when C
 
 ## Profile import and save conflicts
 
-Version 0.27.0 can report `GUI_WORKSPACE_NAME_EXISTS` when closing after a profile import.
-In Saved work, explicitly select the intended saved workspace and save current work there
-instead of Save as new. Do not select or overwrite a different record merely to dismiss the error.
-Repeat import after editing/saving can also report `GUI_PROFILE_INVALID` and create duplicate
-names. Keep separate backups and avoid repeated import as a recovery method; these defects are
-listed in the release notes. Do not delete the only saved copy to force another import.
+Version 0.27.1 fixes autosave conflicts after profile import and reimport after editing saved
+work. Updating preserves existing records. Earlier duplicate records remain untouched: compare
+them before deleting any copy.
+
+If you still use 0.27.0 and close reports `GUI_WORKSPACE_NAME_EXISTS`, select the intended saved
+record in Saved work and explicitly save current work there. Do not overwrite another record
+just to dismiss the error. Keep a separate backup of your profile and saved-work files.
+Reimport in 0.27.0 can report `GUI_PROFILE_INVALID`; update the application rather than delete
+the only surviving copy of your work.

@@ -7,6 +7,9 @@ import json
 import os
 import re
 import tempfile
+import threading
+import unicodedata
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -93,7 +96,7 @@ def _portable_fields(fields: dict[str, Any]) -> None:
 def _portable_workspace(workspace: GuiWorkspaceDocument) -> None:
     """Validate structure now; normal workspace Load still validates every live path/hash."""
     UUID(workspace.workspace_id)
-    if not 1 <= len(workspace.name) <= 100 or len(workspace.current_step) > 100:
+    if not 1 <= len(workspace.name.strip()) <= 100 or len(workspace.current_step) > 100:
         raise ValueError("Profile workspace identity is invalid")
     _portable_fields(workspace.fields)
     if len(workspace.staged_jobs) > 50 or len(workspace.terminal_jobs) > 50:
@@ -181,6 +184,7 @@ class GuiProfileController:
         self.path = state_directory / "user-profile.json"
         self.workspaces, self.library = workspaces, library
         self.projects = projects
+        self._lock = threading.RLock()
 
     @staticmethod
     def validate(document: dict[str, Any]) -> GuiUserProfile:
@@ -213,10 +217,32 @@ class GuiProfileController:
                     for key, value in profile.fields.items()
                 },
                 "workspaces": tuple(_without_runtime(item) for item in profile.workspaces),
+                "palettes": {
+                    name: [color.upper() for color in colors]
+                    for name, colors in profile.palettes.items()
+                },
             }
         )
 
     def capture(
+        self,
+        *,
+        name: str,
+        preferences: dict[str, Any],
+        fields: dict[str, Any],
+        workspaces: tuple[GuiWorkspaceDocument, ...],
+        dictionary_paths: list[str],
+    ) -> GuiUserProfile:
+        with self._lock, self.workspaces._publication_lock, self.library._lock:
+            return self._capture(
+                name=name,
+                preferences=preferences,
+                fields=fields,
+                workspaces=workspaces,
+                dictionary_paths=dictionary_paths,
+            )
+
+    def _capture(
         self,
         *,
         name: str,
@@ -268,8 +294,30 @@ class GuiProfileController:
 
     def restore(self, document: dict[str, Any]) -> dict[str, Any]:
         profile = self.validate(document)
+        # Shared publication locks also protect against ordinary workspace/library writers.
+        with ExitStack() as locks:
+            locks.enter_context(self._lock)
+            locks.enter_context(self.workspaces._publication_lock)
+            locks.enter_context(self.library._lock)
+            if self.projects is not None:
+                locks.enter_context(self.projects._lock)
+            return self._restore(profile)
+
+    def _restore(self, profile: GuiUserProfile) -> dict[str, Any]:
+        writes: dict[Path, bytes] = {}
+
+        def plan(path: Path, document: dict[str, Any]) -> None:
+            writes[path] = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode()
+
+        for path in (self.path, self.library._state):
+            _check_import_path(path)
         if self.projects is not None:
-            self.projects.merge(profile.projects)
+            _check_import_path(self.projects.path)
+            plan(
+                self.projects.path,
+                self.projects.merged_catalog(profile.projects).model_dump(mode="json"),
+            )
+        library = self.library._read()
         palette_names: dict[str, str] = {}
         existing = {item["id"]: item for item in self.library.profiles()["profiles"]}
         for name, colors in profile.palettes.items():
@@ -284,20 +332,31 @@ class GuiProfileController:
             self.library.validate_profile(name=target, colors=colors)
             palette_names[name] = target
             existing[target] = {"custom": True, "colors": colors}
+            library["profiles"][target] = colors
 
         paths: dict[str, str] = {}
-        # Content-addressed destination directories preserve all original dictionary bytes,
-        # even if a different edition with the same ID already exists on this computer.
         for item in profile.dictionaries:
-            root = self.directory / "profile-dictionaries" / item.sha256
-            opened = self.library.import_dictionary(payload=item.payload, directory=str(root))
-            paths[item.source_path] = opened["path"]
-            self.library.visibility(
-                path=opened["path"], digest=item.sha256, visible=not item.hidden
+            identifier, _ = self.library.dictionary_identity(item.payload)
+            _check_import_path(
+                self.directory / "profile-dictionaries" / item.sha256 / f"{identifier}.json"
             )
-
-        for original, target in palette_names.items():
-            self.library.save_profile(name=target, colors=profile.palettes[original])
+            root = self.library._resolve(
+                str(self.directory / "profile-dictionaries" / item.sha256), directory=True
+            )
+            destination = root / f"{identifier}.json"
+            _check_import_path(destination)
+            raw = item.payload.encode("utf-8")
+            if destination.exists():
+                if destination.read_bytes() != raw:
+                    raise ValueError("Imported dictionary conflicts with existing bytes")
+            else:
+                writes[destination] = raw
+            paths[item.source_path] = str(destination)
+            hidden_key = [str(destination), item.sha256]
+            library["hidden"] = [entry for entry in library["hidden"] if entry != hidden_key]
+            if item.hidden:
+                library["hidden"].append(hidden_key)
+        plan(self.library._state, library)
 
         def remap(fields: dict[str, str | bool | int]) -> dict[str, str | bool | int]:
             result = dict(fields)
@@ -310,40 +369,88 @@ class GuiProfileController:
                 result["gui-palette-profile"] = palette_names.get(value, value)
             return result
 
-        imported = []
+        aliases_path = self.directory / "profile-workspaces.json"
+        _check_import_path(aliases_path)
+        aliases = (
+            json.loads(aliases_path.read_text(encoding="utf-8")) if aliases_path.exists() else {}
+        )
+        if not isinstance(aliases, dict) or len(aliases) > 10000:
+            raise ValueError("Imported workspace identity catalog is invalid")
+        for source, target in aliases.items():
+            if not isinstance(source, str) or not isinstance(target, str):
+                raise ValueError("Imported workspace identity catalog is invalid")
+            UUID(source)
+            UUID(target)
         snapshots = [*profile.workspaces]
         if profile.fields:
             snapshots.append(
                 GuiWorkspaceDocument(
-                    workspace_id=str(uuid5(NAMESPACE_URL, "ewp-profile-current-fields")),
+                    workspace_id=str(uuid5(NAMESPACE_URL, "ewp-profile-settings:" + profile.name)),
                     name=profile.name[:80] + " · settings",
                     saved_at=profile.saved_at,
                     current_step="workspace-heading",
                     fields=profile.fields,
                 )
             )
-        for workspace in snapshots:
+        existing_work = self.workspaces.documents()
+        used_names = {
+            unicodedata.normalize("NFC", item.name.strip()).casefold() for item in existing_work
+        }
+        imported: dict[str, GuiWorkspaceDocument] = {}
+        incoming: dict[str, GuiWorkspaceDocument] = {}
+        preserved = renamed = 0
+        for index, workspace in enumerate(snapshots):
             sanitized = _without_runtime(workspace)
-            serialized = sanitized.model_dump(mode="json")
-            identifier = str(
-                uuid5(NAMESPACE_URL, json.dumps(serialized, sort_keys=True, ensure_ascii=False))
-            )
-            imported_workspace = sanitized.model_copy(
+            source_id = sanitized.workspace_id
+            if source_id in incoming:
+                if incoming[source_id] != sanitized:
+                    raise ValueError("Profile contains conflicting snapshots of one workspace")
+                continue
+            incoming[source_id] = sanitized
+            identifier = aliases.get(source_id, source_id)
+            previous = self.workspaces.document_path(identifier)
+            if not previous.exists() and source_id not in aliases:
+                # Recognize the content-derived IDs used by releases through 0.27.0.
+                legacy = sanitized.model_dump(mode="json")
+                if profile.fields and index == len(snapshots) - 1:
+                    legacy["workspace_id"] = str(uuid5(NAMESPACE_URL, "ewp-profile-current-fields"))
+                legacy_id = str(
+                    uuid5(NAMESPACE_URL, json.dumps(legacy, sort_keys=True, ensure_ascii=False))
+                )
+                legacy_path = self.workspaces.document_path(legacy_id)
+                if legacy_path.exists():
+                    identifier, previous = legacy_id, legacy_path
+                    aliases[source_id] = identifier
+            _check_import_path(previous)
+            candidate = sanitized.model_copy(
                 update={"workspace_id": identifier, "fields": remap(sanitized.fields)}
             )
-            destination = self.workspaces.state_directory / workspace_filename(
-                imported_workspace.name, identifier
-            )
-            if destination.is_symlink():
-                raise ValueError("Imported workspace destination cannot be a symlink")
-            if destination.exists():
-                if json.loads(destination.read_text()) != imported_workspace.model_dump(
-                    mode="json"
-                ):
-                    raise ValueError("Imported workspace conflicts with an existing saved record")
-            else:
-                self._write(destination, imported_workspace.model_dump(mode="json"))
-            imported.append(identifier)
+            if previous.exists():
+                current = self.workspaces._read(previous)
+                if current.workspace_id != identifier:
+                    raise ValueError("Saved workspace identity does not match its file")
+                if current != candidate:
+                    preserved += 1
+                imported[identifier] = current
+                continue  # Local edits, names and timestamps always win a merge.
+            name = candidate.name.strip()
+            counter = 0
+            while unicodedata.normalize("NFC", name).casefold() in used_names:
+                counter += 1
+                name = f"{candidate.name[:72].strip()} · {identifier[:8]}" + (
+                    f"-{counter}" if counter > 1 else ""
+                )
+            renamed += name != candidate.name
+            used_names.add(unicodedata.normalize("NFC", name).casefold())
+            candidate = candidate.model_copy(update={"name": name})
+            destination = self.workspaces.state_directory / workspace_filename(name, identifier)
+            _check_import_path(destination)
+            if destination.exists() or destination in writes:
+                raise ValueError("Imported workspace destination is already occupied")
+            plan(destination, candidate.model_dump(mode="json"))
+            imported[identifier] = candidate
+        if aliases:
+            plan(aliases_path, aliases)
         preferences = profile.preferences.model_dump()
         preferences["defaultPalette"] = palette_names.get(
             profile.preferences.defaultPalette, profile.preferences.defaultPalette
@@ -351,15 +458,16 @@ class GuiProfileController:
         if profile.dictionaries:
             preferences["dictionaryDirectory"] = str(self.directory / "profile-dictionaries")
         restored = profile.model_copy(
-            update={
-                "preferences": GuiPreferences.model_validate(preferences),
-            }
+            update={"preferences": GuiPreferences.model_validate(preferences)}
         )
-        self._write(self.path, restored.model_dump(mode="json"))
+        plan(self.path, restored.model_dump(mode="json"))
+        _publish_import(writes)
         return {
             "profile": restored.model_dump(mode="json"),
             "imported_workspaces": len(imported),
             "imported_dictionaries": len(paths),
+            "preserved_workspaces": preserved,
+            "renamed_workspaces": renamed,
         }
 
     @staticmethod
@@ -378,3 +486,68 @@ class GuiProfileController:
             os.replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
+
+
+def _check_import_path(path: Path) -> None:
+    if any(parent.is_symlink() for parent in (path, *path.parents)):
+        raise ValueError("Profile destination cannot be a symlink")
+    if path.exists() and not path.is_file():
+        raise ValueError("Profile destination is not a regular file")
+
+
+def _publish_import(writes: dict[Path, bytes]) -> None:
+    """Stage all files before publication; roll back completed writes on an IO failure.
+
+    Each replacement is atomic. This is not a power-loss-atomic multi-file filesystem.
+    Caller holds the workspace, library and project publication locks throughout.
+    """
+    staged: dict[Path, Path] = {}
+    backups: dict[Path, Path] = {}
+    committed: list[Path] = []
+    keep_backups = False
+
+    def stage(path: Path, raw: bytes) -> Path:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        descriptor, name = tempfile.mkstemp(dir=path.parent, prefix=".profile-")
+        temporary = Path(name)
+        try:
+            with os.fdopen(descriptor, "wb") as handle:
+                handle.write(raw)
+                handle.flush()
+                os.fsync(handle.fileno())
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+        return temporary
+
+    try:
+        for path, raw in writes.items():
+            _check_import_path(path)
+            if path.exists():
+                previous = path.read_bytes()
+                if previous == raw:
+                    continue
+                backups[path] = stage(path, previous)
+            staged[path] = stage(path, raw)
+        for path, temporary in staged.items():
+            os.replace(temporary, path)
+            committed.append(path)
+    except BaseException:
+        try:
+            for path in reversed(committed):
+                if path in backups:
+                    os.replace(backups[path], path)
+                else:
+                    path.unlink()
+        except OSError:
+            keep_backups = True
+            raise OSError(
+                "Profile import rollback failed; preserve .profile- backup files before retrying"
+            ) from None
+        raise
+    finally:
+        for temporary in staged.values():
+            temporary.unlink(missing_ok=True)
+        if not keep_backups:
+            for temporary in backups.values():
+                temporary.unlink(missing_ok=True)

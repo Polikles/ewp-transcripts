@@ -58,6 +58,11 @@ class GuiProjects:
     def merge(self, incoming: ProjectCatalog) -> None:
         """Import references without granting path authority or touching those locations."""
         with self._lock:
+            self._write(self.merged_catalog(incoming))
+
+    def merged_catalog(self, incoming: ProjectCatalog) -> ProjectCatalog:
+        """Plan an import without publishing it, including for profile transactions."""
+        with self._lock:
             current = self.catalog()
             locations = {(x.kind, x.name): x for x in current.locations}
             for item in incoming.locations:
@@ -70,13 +75,11 @@ class GuiProjects:
                 locations[(item.kind, item.name)] = item
             recent = {item.id: item for item in current.recent}
             recent.update({item.id: item for item in incoming.recent})
-            self._write(
-                ProjectCatalog(
-                    locations=tuple(locations.values())[:50],
-                    recent=tuple(sorted(recent.values(), key=lambda x: x.updated_at, reverse=True))[
-                        :30
-                    ],
-                )
+            return ProjectCatalog(
+                locations=tuple(locations.values())[:50],
+                recent=tuple(sorted(recent.values(), key=lambda x: x.updated_at, reverse=True))[
+                    :30
+                ],
             )
 
     def listing(self) -> dict[str, Any]:

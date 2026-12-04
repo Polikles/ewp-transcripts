@@ -18,7 +18,8 @@ published or whose Release/draft already exists. Never republish or overwrite an
 Website deployment is separate: [Pages](PAGES.md).
 
 1. Review releases/<version>/CHECKLIST.md, candidate/source/verification results, actual signing
-   status and known limits. RELEASE_BODY.md is the proposed public description.
+   status and known limits. RELEASE_BODY.md is the proposed public description: concise English
+   changelog and instructions link, with only essential caveats. Full manuals are linked.
 2. Obtain publication approval and push the exact source tag v<version> before the manual job.
    Tag the attested application source, not a later tooling/publication commit. Never force-move it.
 3. As the repository owner, open [Publish reviewed release](https://github.com/Polikles/ewp-transcripts/actions/workflows/release.yml).

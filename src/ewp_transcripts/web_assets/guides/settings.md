@@ -24,9 +24,11 @@ Save profile stores a local snapshot; Load saved profile restores it. Export pro
 
 A profile does not contain media, transcripts, active jobs, API keys, confirmations or timing cache. It does not replace saving drafts/workspaces or backing up their files. Import merges catalogs without deleting existing workspaces/dictionaries or running the queue. Embedded dictionaries retain exact content/hash in private content-addressed storage. Foreign/missing paths remain visibly unavailable. The profile size limit is 16 MiB.
 
-Known 0.27.0 limitation: imported saved-work references can cause close/save conflicts or
-conflicting duplicate entries on reimport. Keep a separate backup before importing and read
-[the troubleshooting guidance](troubleshooting.md#profile-import-and-save-conflicts).
+Import preserves saved-work identity. Reimporting the same profile does not create another
+entry or replace a locally edited record with an older copy. A message confirms that existing
+work was preserved. Independent records with the same name receive a distinguishing suffix.
+Import does not load a workspace automatically; select it and click Load to open it.
+A profile backup merges data rather than reverting the entire device to the export's state.
 
 ## Shared OpenRouter key
 

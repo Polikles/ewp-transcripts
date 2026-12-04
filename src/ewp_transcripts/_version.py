@@ -1,3 +1,3 @@
 """Single source for application/package/installer release identity."""
 
-__version__ = "0.27.0"
+__version__ = "0.27.1"

@@ -2571,3 +2571,11 @@ for (const [en, pl] of [
 ]) guiPolish.set(en, pl);
 
 guiPolishErrorDescriptions.set("GUI_LOCAL_ASR_MODEL_REQUIRED", "Wybrany model nie został zainstalowany. Doinstaluj model, zrestartuj program i spróbuj ponownie.");
+
+for (const [en,pl] of [
+  ["Existing saved work was preserved.", "Zachowano istniejącą zapisaną pracę."],
+  ["Distinct workspaces with the same name received a unique name.", "Niezależne zapisy o tej samej nazwie otrzymały unikalną nazwę."]
+]) guiPolish.set(en,pl);
+guiPolishErrorDescriptions.set("GUI_PROFILE_BUSY", "Poczekaj na zakończenie zapisu lub wczytywania pracy i spróbuj ponownie.");
+
+guiPolishErrorDescriptions.set("GUI_WORKSPACE_BUSY", "Poczekaj na zakończenie bieżącego zapisu i spróbuj ponownie.");

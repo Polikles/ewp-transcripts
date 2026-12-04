@@ -34,7 +34,7 @@ if (window.chrome?.webview) {
   const desktopStatus = () => ({
     ...appearance(),
     ready: automaticRecoveryReady && !workspaceRestoreBusy,
-    busy: guiBatchBusy || guiQueueStarting || workspaceRestoreBusy || guiMediaImportBusy || guiResultImportBusy ||
+    busy: guiBatchBusy || guiQueueStarting || workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy || guiMediaImportBusy || guiResultImportBusy ||
       guiQueueJobs.some(job => ["queued", "running", "cancel_requested"].includes(job.status)) ||
       Boolean(document.querySelector('[data-generation-busy="true"], button[aria-busy="true"]')),
     dirty: reviewDirty || translationReviewDirty || workspaceFingerprint() !== lastWorkspaceFingerprint,
@@ -50,9 +50,9 @@ if (window.chrome?.webview) {
     let ok = true;
     if (message.type === "prepare-close") {
       const deadline = Date.now() + 30000;
-      while ((!automaticRecoveryReady || workspaceRestoreBusy || workspaceAutosaveBusy || guiBatchBusy || guiQueueStarting || guiMediaImportBusy || guiResultImportBusy) && Date.now() < deadline)
+      while ((!automaticRecoveryReady || workspaceRestoreBusy || workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || guiBatchBusy || guiQueueStarting || guiMediaImportBusy || guiResultImportBusy) && Date.now() < deadline)
         await new Promise(resolve => setTimeout(resolve, 100));
-      ok = automaticRecoveryReady && !workspaceRestoreBusy && !workspaceAutosaveBusy && !guiBatchBusy && !guiQueueStarting && !guiMediaImportBusy && !guiResultImportBusy;
+      ok = automaticRecoveryReady && !workspaceRestoreBusy && !workspaceAutosaveBusy && !workspaceExplicitSaveBusy && !userProfileBusy && !guiBatchBusy && !guiQueueStarting && !guiMediaImportBusy && !guiResultImportBusy;
       if (ok) {
         ok = false;
         for (let attempt = 0; attempt < 3; attempt += 1) {

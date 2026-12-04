@@ -50,9 +50,12 @@ Ostrzeżenie ONNX o wykrywaniu urządzeń `/sys/class/drm` może wystąpić w WS
 
 ## Konflikt zapisu po imporcie profilu
 
-Wersja 0.27.0 może pokazać `GUI_WORKSPACE_NAME_EXISTS` przy zamykaniu po imporcie profilu.
-W Zapisanej pracy wybierz jawnie właściwy zapisany obszar i zapisz tam bieżącą pracę zamiast
-używać Zapisz jako nowy. Nie wybieraj ani nie nadpisuj innego zapisu tylko po to, aby zamknąć okno.
-Ponowny import po edycji/zapisie może też pokazać `GUI_PROFILE_INVALID` i utworzyć duplikaty nazw.
-Rób osobne kopie i unikaj kolejnych importów jako metody naprawy; te błędy są wymienione w opisie
-wydania. Nie usuwaj jedynej kopii zapisu, aby wymusić kolejny import.
+Wersja 0.27.1 poprawia konflikt autozapisu po imporcie profilu i ponowny import po edycji
+zapisanej pracy. Aktualizacja zachowuje istniejące zapisy. Wcześniejsze duplikaty pozostają
+nietknięte: porównaj je przed usunięciem jakiejkolwiek kopii.
+
+Jeśli nadal używasz 0.27.0 i przy zamykaniu pojawia się `GUI_WORKSPACE_NAME_EXISTS`, w sekcji
+Zapisana praca wybierz właściwy zapis i jawnie zapisz w nim bieżącą pracę. Nie zastępuj innego
+zapisu tylko po to, aby pozbyć się błędu. Zachowaj osobną kopię profilu i plików stanu pracy.
+Ponowny import w 0.27.0 może powodować `GUI_PROFILE_INVALID`; zaktualizuj aplikację zamiast
+usuwać jedyną zachowaną kopię pracy.

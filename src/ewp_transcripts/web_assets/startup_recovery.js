@@ -64,9 +64,12 @@ async function initializeAutomaticRecovery() {
 }
 
 async function saveAutomaticWorkspace(force = false, closing = false) {
-  if (!csrfToken || workspaceRestoreBusy || workspaceAutosaveBusy || guiBatchBusy || guiQueueStarting ||
+  if (!csrfToken || workspaceRestoreBusy || workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || guiBatchBusy || guiQueueStarting ||
       (!closing && (!workspaceAutosave.checked || workspaceAutosave.disabled)) || (!force && !automaticRecoveryReady)) return false;
   const fingerprint = workspaceFingerprint();
+  const previousSelection = workspaceList.value;
+  const selectionRevision = workspaceSelectionRevision;
+  const hadActiveWorkspace = Boolean(activeWorkspaceId);
   const autosaveEnabled = workspaceAutosave.checked;
   if (!force && fingerprint === lastWorkspaceFingerprint && !reviewDirty && !translationReviewDirty) return true;
   workspaceAutosaveBusy = true;
@@ -75,8 +78,8 @@ async function saveAutomaticWorkspace(force = false, closing = false) {
     if (reviewDocument && reviewDirty) await saveReviewDraft();
     if (translationReview && translationReviewDirty && !(await saveEnhancedTranslationReview()))
       throw new Error("GUI_WORKSPACE_REVIEW_SAVE_FAILED: The open translation draft could not be saved.");
-    const storage = activeWorkspaceStorageDirectory || workspaceStorageDirectory();
-    const name = workspaceName.value.trim() || defaultWorkspaceName();
+    const storage = activeWorkspaceId ? activeWorkspaceStorageDirectory : workspaceStorageDirectory();
+    const name = activeWorkspaceId && activeWorkspaceName ? activeWorkspaceName : defaultWorkspaceName();
     const media = collectPendingGuiMedia();
     const fields = collectWorkspaceFields();
     const payload = await workspacePost("/api/v1/workspaces/save", {
@@ -93,11 +96,13 @@ async function saveAutomaticWorkspace(force = false, closing = false) {
       if (value === "" && element && element.type !== "checkbox" && element.value === fields[id])
         element.value = "";
     }
-    if (unchanged) displayWorkspaceName(saved.name);
+    if (unchanged && selectionRevision === workspaceSelectionRevision &&
+        (!hadActiveWorkspace || previousSelection === activeWorkspaceKey)) displayWorkspaceName(saved.name);
     activateWorkspace(saved, storage);
     lastWorkspaceFingerprint = unchanged ? workspaceFingerprint() : fingerprint;
     showWorkspaceFile(payload.workspace_file);
-    await refreshWorkspaces(activeWorkspaceKey, {feedback:false});
+    await refreshWorkspaces(selectionRevision !== workspaceSelectionRevision ? workspaceList.value :
+      (hadActiveWorkspace ? previousSelection : activeWorkspaceKey), {feedback:false});
     workspaceAutosaveStatus.textContent = "Auto-save completed. No credential, confirmation, or editor text was stored.";
     saveSucceeded = true;
   } catch (error) {
@@ -123,7 +128,7 @@ workspaceAutosave.addEventListener("change", () => {
   void workspacePost("/api/v1/workspaces/recovery", {enabled:workspaceAutosave.checked}, {feedback:false, storageDirectory:""});
 });
 window.addEventListener("beforeunload", event => {
-  if (workspaceAutosaveBusy || workspaceAutosave.checked && workspaceFingerprint() !== lastWorkspaceFingerprint ||
+  if (workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || workspaceAutosave.checked && workspaceFingerprint() !== lastWorkspaceFingerprint ||
       guiQueueJobs.some(job => ["queued", "running", "cancel_requested"].includes(job.status))) {
     event.preventDefault(); event.returnValue = "";
   }

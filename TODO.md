@@ -610,6 +610,10 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
 - [ ] **GUI-ZOOM-01:** Show current interface zoom percentage at the bottom of the screen and
       provide one-click reset to100%. Cover native Windows and browser GUI where available.
       Owner confirms0.27.0 native zoom works; exact tested percentage is unknown without an indicator.
+- GUI-PROFILE-01/02/03 implementation complete in candidate0.27.1; local unit/browser/IO
+  regressions PASS. Windows candidate/focused owner qualification pending; keep the rows below
+  open for that final step. See [checkpoint](docs/checkpoints/2026-12-04-profile-saved-work.md).
+  Next Release page: concise English changes + instructions link; README stays EN then PL.
 - [ ] **GUI-PROFILE-01:** Normalize palette color case during profile collision comparison.
       Valid lowercase HEX input can create a redundant palette and a workspace conflict on repeat
       import. Reproduced locally2026-12-03; ordinary exporter uses uppercase. Fix AFTER release.

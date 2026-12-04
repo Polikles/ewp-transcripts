@@ -15,6 +15,11 @@ Managed installations prefill the output folder with `outputs` beside the progra
 
 ## 2. Save current work state
 
+Selecting a list entry chooses the target for explicit Save or Load; it does not change the active
+workspace. Autosave and save-on-close keep using the active workspace's name and catalog until
+you explicitly save or load another one. This also applies when Save as a new workspace is selected.
+A changed proposed name takes effect when you click Save current work state.
+
 Leave the suggested `task + date/time` name or enter your own unique name, then Save current work state. Dirty source/translation drafts are checkpointed first. New filenames begin with the name and end with `--<UUID>.workspace.json`. Windows-forbidden filename characters are replaced; Polish letters can remain. Do not identify a workspace only by its UUID.
 
 A custom loaded name is filled automatically and locked against accidental renaming. The suggested default appears in gray and can be replaced. Updating it saves the same workspace. Save as a new workspace requires another name and keeps the original. A duplicate name in known catalogs is rejected; case, surrounding whitespace and equivalent Unicode spellings do not create distinct names. An empty field uses the suggested name; a duplicate custom name highlights the field.

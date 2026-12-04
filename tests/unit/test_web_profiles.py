@@ -291,3 +291,155 @@ def test_portable_profile_keeps_pending_media_references_without_media_or_approv
     assert restored.workspace_version == 3 and not restored.staged_jobs
     assert target.workspaces.list()[0].available is False
     assert not list((tmp_path / "second").rglob("*.wav"))
+
+
+def owner_profile():
+    return json.loads(
+        (ROOT / "tests/manual/profile-transfer-v1/ewp-profile-test-v1.json").read_text()
+    )
+
+
+def test_lowercase_palette_repeat_import_uses_one_identity(tmp_path):
+    service = controller(tmp_path)
+    document = owner_profile()
+    document["palettes"] = {
+        name: [color.lower() for color in colors] for name, colors in document["palettes"].items()
+    }
+    service.restore(document)
+    before = service.workspaces.documents()
+    service.restore(document)
+    assert service.workspaces.documents() == before
+    custom = [item for item in service.library.profiles()["profiles"] if item["custom"]]
+    assert len(custom) == 1
+    assert custom[0]["colors"] == ["#006699", "#CC5500"]
+
+
+def test_import_save_restart_export_reimport_preserves_edited_work(tmp_path):
+    service = controller(tmp_path)
+    document = owner_profile()
+    service.restore(document)
+    original = service.workspaces.documents()[0]
+    edited = service.workspaces.save(
+        workspace_id=original.workspace_id,
+        name=original.name,
+        current_step="workspace-heading",
+        fields={"workflow-language": "en"},
+    )
+    saved_bytes = service.workspaces.document_path(edited.workspace_id).read_bytes()
+    service = controller(tmp_path)
+    result = service.restore(document)
+    assert result["preserved_workspaces"] == 1
+    assert service.workspaces.document_path(edited.workspace_id).read_bytes() == saved_bytes
+    exported = service.capture(
+        name="Backup",
+        preferences={},
+        fields={},
+        workspaces=service.workspaces.documents(),
+        dictionary_paths=[],
+    )
+    service.restore(exported.model_dump(mode="json"))
+    service.load()
+    assert service.workspaces.documents() == (edited,)
+
+
+def test_distinct_workspaces_with_same_name_get_stable_distinct_names(tmp_path):
+    service = controller(tmp_path)
+    document = owner_profile()
+    service.restore(document)
+    document["workspaces"][0]["workspace_id"] = str(uuid4())
+    document["workspaces"][0]["fields"]["workflow-language"] = "en"
+    service.restore(document)
+    before = service.workspaces.documents()
+    service.restore(document)
+    assert service.workspaces.documents() == before
+    assert len(before) == 2 and len({item.name.casefold() for item in before}) == 2
+
+
+def test_legacy_content_identity_is_reused_after_local_save(tmp_path):
+    from uuid import NAMESPACE_URL, uuid5
+
+    service = controller(tmp_path)
+    document = owner_profile()
+    workspace = service.validate(document).workspaces[0]
+    legacy_id = str(
+        uuid5(
+            NAMESPACE_URL,
+            json.dumps(workspace.model_dump(mode="json"), sort_keys=True, ensure_ascii=False),
+        )
+    )
+    edited = service.workspaces.save(
+        workspace_id=legacy_id,
+        name=workspace.name,
+        current_step="workspace-heading",
+        fields={"workflow-language": "en"},
+    )
+    service.restore(document)
+    document["workspaces"][0]["saved_at"] = "2026-12-04T00:00:00Z"
+    service = controller(tmp_path)
+    service.restore(document)
+    assert service.workspaces.documents() == (edited,)
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_import_failure_does_not_publish_partial_work_or_preferences(
+    tmp_path, monkeypatch, existing
+):
+    import ewp_transcripts.web_profiles as profiles
+
+    service = controller(tmp_path)
+    document = owner_profile()
+    if existing:
+        service.restore(document)
+    before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    document["workspaces"][0]["workspace_id"] = str(uuid4())
+    document["palettes"]["Other"] = ["#ABCDEF"]
+    document["preferences"]["theme"] = "light"
+    replace = profiles.os.replace
+    failed = False
+
+    def fail_profile_commit(source, destination):
+        nonlocal failed
+        if Path(destination) == service.path and not failed:
+            failed = True
+            raise OSError("synthetic publication failure")
+        return replace(source, destination)
+
+    monkeypatch.setattr(profiles.os, "replace", fail_profile_commit)
+    with pytest.raises(OSError, match="synthetic publication"):
+        service.restore(document)
+    after = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    assert failed and after == before
+
+
+def test_ambiguous_snapshot_is_rejected_without_partial_catalog_changes(tmp_path):
+    service = controller(tmp_path)
+    document = owner_profile()
+    document["workspaces"].append({**document["workspaces"][0], "name": "Different snapshot"})
+    with pytest.raises(ValueError, match="conflicting snapshots"):
+        service.restore(document)
+    assert not list(tmp_path.rglob("*.json"))
+
+
+def test_symlinked_destination_is_rejected_before_publication(tmp_path):
+    service = controller(tmp_path / "state")
+    elsewhere = tmp_path / "outside"
+    elsewhere.mkdir()
+    service.directory.mkdir()
+    (service.directory / "profile-dictionaries").symlink_to(elsewhere, target_is_directory=True)
+    with pytest.raises(ValueError):
+        service.restore(owner_profile())
+    assert not list(elsewhere.iterdir())
+    assert not list(service.directory.glob("*.json"))
+
+
+def test_concurrent_repeat_imports_publish_one_complete_workspace(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    document = owner_profile()
+    # Distinct controllers represent concurrent local HTTP clients sharing a catalog.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: controller(tmp_path).restore(document), range(8)))
+    service = controller(tmp_path)
+    assert len(service.workspaces.documents()) == 1
+    assert all(result["imported_workspaces"] == 1 for result in results)
+    assert not list(tmp_path.rglob(".profile-*"))

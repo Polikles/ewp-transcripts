@@ -24,9 +24,11 @@ Zapisz profil przechowuje lokalny snapshot, a wczytanie go przywraca. Eksport pr
 
 Profil nie zawiera mediów, transkrypcji, aktywnych zadań, kluczy, zgód ani kalibracji czasu. Nie zastępuje zapisu szkiców i obszarów ani kopii ich plików. Import scala katalogi bez usuwania istniejących zapisów i słowników oraz bez uruchamiania kolejki. Dołączone słowniki zachowują treść i hash w prywatnym magazynie według treści. Obce lub brakujące ścieżki pozostają widocznie niedostępne. Limit profilu to 16 MiB.
 
-Znany problem wersji 0.27.0: odwołania do zapisanej pracy po imporcie profilu mogą powodować
-konflikt zapisu/zamykania albo duplikaty przy ponownym imporcie. Przed importem zachowaj osobną
-kopię pracy; zobacz [rozwiązywanie problemu](troubleshooting.md#konflikt-zapisu-po-imporcie-profilu).
+Import zachowuje tożsamość zapisanej pracy. Ponowny import tego samego profilu nie tworzy
+kolejnego wpisu ani nie zastępuje lokalnie zmienionego zapisu starszą kopią. Komunikat potwierdza
+zachowanie istniejącej pracy. Niezależne zapisy o tej samej nazwie otrzymują rozróżniający przyrostek.
+Import nie wczytuje automatycznie zapisanej pracy; wybierz ją i kliknij Wczytaj, gdy chcesz ją otworzyć.
+Kopia profilu scala dane, a nie cofa całego stanu komputera do chwili eksportu.
 
 ## Wspólny klucz OpenRouter
 

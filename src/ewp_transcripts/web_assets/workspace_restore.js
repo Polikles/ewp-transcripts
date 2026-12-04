@@ -10,7 +10,7 @@ document.body.append(workspaceRestoreDialog);
 let workspaceRestoreBusy = false;
 
 async function loadSelectedWorkspace() {
-  if (workspaceRestoreBusy) return;
+  if (workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy) return;
   const selected = selectedWorkspaceReference();
   if (!selected) { workspaceStatus.textContent = "GUI_WORKSPACE_SELECTION_REQUIRED: Select a saved workspace first."; return; }
   if(typeof resetGuiCloudConsent==="function")resetGuiCloudConsent();
@@ -31,6 +31,7 @@ async function loadSelectedWorkspace() {
     finally { polling = false; }
   };
   try {
+    await waitForWorkspaceAutosave();
     if (reviewDocument && reviewDirty) await saveReviewDraft();
     if (translationReview && translationReviewDirty && !(await saveEnhancedTranslationReview())) return;
     update(0, selected.queueCount);

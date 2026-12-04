@@ -273,15 +273,16 @@ class GuiWorkspaceController:
     def documents(self) -> tuple[GuiWorkspaceDocument, ...]:
         """Return readable workspace records without requiring every referenced path to exist."""
 
-        if not self._state_directory.is_dir() or self._state_directory.is_symlink():
-            return ()
-        documents: list[GuiWorkspaceDocument] = []
-        for path in sorted(self._state_directory.glob("*.json")):
-            try:
-                documents.append(self._read(path))
-            except ValueError:
-                continue
-        return tuple(documents)
+        with self._publication_lock:
+            if not self._state_directory.is_dir() or self._state_directory.is_symlink():
+                return ()
+            documents: list[GuiWorkspaceDocument] = []
+            for path in sorted(self._state_directory.glob("*.json")):
+                try:
+                    documents.append(self._read(path))
+                except ValueError:
+                    continue
+            return tuple(documents)
 
     def save(
         self,
@@ -406,10 +407,11 @@ class GuiWorkspaceController:
     def delete(self, workspace_id: str) -> None:
         """Delete one exact workspace record without touching its referenced artifacts."""
 
-        path = self._workspace_path(workspace_id)
-        if path.is_symlink() or not path.is_file():
-            raise ValueError("Saved workspace does not exist")
-        path.unlink()
+        with self._publication_lock:
+            path = self._workspace_path(workspace_id)
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Saved workspace does not exist")
+            path.unlink()
 
     def import_file(self, path: Path) -> GuiWorkspaceDocument:
         """Validate one selected workspace document and save it in this workspace catalog."""
