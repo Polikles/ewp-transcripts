@@ -1,16 +1,17 @@
-# Current — NEXT website review + release README EN→PL blocks, 2026-12-03
+# Current — WEB-02 integrated; NEW Pages deployment next, 2026-12-04
 
-App0.27.0 and Pages are PUBLIC/verified; no activation, publication approval or app test pending.
-Owner now selects nearest review batch:1 WEB-02 site copy/appearance EN/PL;2 DOC-REL-01 package/
-Release README.txt, one complete EN block then one complete PL block. Source identified in
-tools/build_setup.py;0.27.0 README currently alternates languages. Review/next-version source
-change, not in-place replacement of attested released bytes. No site/packaging change in this task.
-Suggested later order, NOT previously approved total ordering: profile save/import fixes → zoom
-indicator/reset → quick update + shared hardware policy → CLI/docs or separate framework/Store
-research → selected feature backlog. Earlier portable plan explicitly treated later order as proposals.
-Artist integration/screenshots and signing remain conditional/later; no removed benchmark/GPU tasks.
-Checkpoint: docs/checkpoints/2026-12-03-post-release-review-queue.md. Existing PLAN-EwP-AKTUALNY.txt
-updated for owner use. Publication/live-site proof and immutable reports/assets remain unchanged.
+Owner-supplied web-02 ZIP is integrated: shorter EN/PL copy/layout, local licensed fonts,
+system/light/dark preference. Owner confirms hardware wording is recommendations ONLY;
+no app support/runtime/installer change. Restore unsigned notice and variable ASR-provider detail.
+Original artwork bytes/credits retained; comparison to existing brand tokens, not the absent
+complete0.4.0 brandbook. Full gate1424PASS/20SKIP/2known warnings; integration19PASS/4deselected;
+16 Chromium EN/PL/theme/width cases and preference/storage/keyboard checks PASS. No page-external
+requests/JS errors. Checkpoint docs/checkpoints/2026-12-04-web02-integration.md + paired evidence.
+NEXT OWNER: NEW Publish project website run on main; keep Pages settings. Prior live run47191576323
+serves old design. Return new run URL for actual live verification; WEB-02 final owner visual
+review remains open. Next separate task DOC-REL-01: package README complete EN then PL, next
+release only. Public0.27.0 bytes/tag/attestations/report/policy unchanged. Later order remains
+proposed: profile fixes → zoom indicator → quick update/hardware → CLI/docs or other research.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

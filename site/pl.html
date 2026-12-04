@@ -1,22 +1,139 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Przepisuj podkasty i rozmowy, sprawdzaj tekst oraz mówców i eksportuj wynik. Wybierz własną kartę graficzną albo transkrypcję chmurową.">
-<title>EwP Transcripts — Od nagrania do sprawdzonych napisów.</title>
-<link rel="stylesheet" href="../assets/style.css"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Zamień rozmowę lub podcast w tekst i napisy. Transkrybuj na własnym komputerze lub w chmurze, a potem sprawdź wynik z odsłuchem.">
+  <title>EwP Transcripts — Zamień nagranie w tekst i napisy</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
-<a class="skip" href="#content">Przejdź do treści</a>
-<header class="top"><a class="brand" href="../"><img src="../assets/logo.svg" width="58" height="48" alt=""><span>EwP <strong>Transcripts</strong></span></a><nav aria-label="Menu główne"><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/gui/pl/README.md">Instrukcja</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-PL-v2.txt">Prywatność</a><a class="language" lang="en" href="../">English</a></nav></header>
-<main id="content">
-<section class="hero"><div class="hero-inner"><p class="eyebrow">Wydanie publiczne <strong>{{VERSION}}</strong></p><h1>Od nagrania do sprawdzonych napisów.</h1><p class="lead">Przepisuj podkasty i rozmowy, sprawdzaj tekst oraz mówców i eksportuj wynik. Wybierz własną kartę graficzną albo transkrypcję chmurową.</p><div class="actions"><a class="download" href="{{INSTALLER_URL}}">Pobierz dla Windows</a><a class="all" href="{{RELEASE_URL}}">Wszystkie pliki</a></div><p class="download-note">Windows x64 · Instalacja online · Instalator niepodpisany</p></div></section>
-<section class="section"><h2>Zachowaj kontrolę nad treścią.</h2><ol class="workflow"><li><h3>Transkrybuj</h3><p>Wybierz lokalny ASR na obsługiwanym sprzęcie albo jawnie prześlij wybrane nagrania do transkrypcji chmurowej.</p></li><li><h3>Sprawdź</h3><p>Zweryfikuj tekst i mówców z odsłuchem nagrania. Opcjonalna korekta i tłumaczenie uzupełniają ręczny przegląd.</p></li><li><h3>Eksportuj</h3><p>Przygotuj sprawdzone napisy i pliki tekstowe. Interfejs terminalowy pozostaje dostępny dla skryptów i pipeline’ów.</p></li></ol></section>
-<section class="section"><h2>Wybierz sposób pracy.</h2><div class="modes"><article><h3>Transkrypcja lokalna</h3><p>Zalecane: zgodna karta NVIDIA z co najmniej 12 GB VRAM, 32 GB RAM, wielordzeniowy procesor x64 i SSD. Instalacja wymaga co najmniej 25 GB wolnego miejsca, z dodatkowym zapasem na modele i nagrania.</p><p>Mniej niż 12 GB VRAM może wystarczyć, ale nie było testowane i nie jest gwarantowane. Zalecamy chmurowy ASR. GTX 10xx/Pascal nie jest obsługiwany przez obecne biblioteki lokalne; obsługa AMD jest eksperymentalna i nieprzetestowana na fizycznej karcie.</p></article><article><h3>Transkrypcja chmurowa</h3><p>Obsługiwany komputer Windows x64, połączenie z internetem i klucz OpenRouter. Chmurowy ASR oraz przegląd istniejących wyników nie wymagają lokalnej karty NVIDIA. Korzystanie z usług chmurowych może być płatne.</p><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md">Pełne wymagania sprzętowe i sterowniki</a></article></div></section>
-<section class="section boundaries"><h2>Wiedz, co opuszcza komputer.</h2><p>Przetwarzanie lokalne korzysta z przygotowanych zasobów modeli i wyłącza znane opcjonalne mechanizmy telemetrii. Nie można zagwarantować pełnej pracy offline ani braku połączeń zależności i systemu z usługami zewnętrznymi. Operacje chmurowe wymagają jawnej zgody; polityki dostawców pozostają granicą zaufania.</p><div class="text-links"><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-PL-v2.txt">Polityka prywatności aplikacji</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/2026-12-03-security-privacy-review-PL-v20.md">Przegląd bezpieczeństwa i prywatności</a></div></section>
-<section class="section release"><aside class="known"><h2>Znany problem transferu profilu</h2><p>Personalizacja importuje się poprawnie, ale zapis lub zamknięcie po imporcie profilu mogą się nie powieść. Ponowny import zmienionej pracy może powodować konflikty lub duplikaty. Poprawki są zaplanowane po tym wydaniu. Zachowuj osobne kopie ważnej pracy; profil nie jest pełną kopią nagrań i wyników.</p></aside><p>Instalator jest niepodpisany. Attestacje GitHub wiążą jego bajty z procesem budowania; nie są certyfikatem podpisu Windows ani gwarancją bezpieczeństwa.</p><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/VERIFY_DOWNLOADS_PL.md">Sprawdź pobrane pliki</a><details><summary>SHA-256 instalatora</summary><code>{{INSTALLER_SHA256}}</code></details></section>
-</main>
-<footer><div><a href="https://github.com/Polikles/ewp-transcripts">Kod źródłowy i wydania</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/LICENSE">Licencja programu</a><a href="../assets/LICENSE-ASSETS.txt">Warunki użycia grafik</a></div><p>Autor grafik: Cyryl. Właściciel praw: Damian Szczęch / Etyka w Pętli.</p><a href="https://etykawpetli.pl/">Etyka w Pętli</a><p>Statyczna strona w GitHub Pages. Projekt nie dodaje analityki, cookies, zewnętrznych fontów ani skryptów przeglądarkowych.</p></footer>
+  <a class="skip" href="#content">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark"><img src="../assets/logo.svg" width="38" height="31" alt=""></span>
+        <span>EwP <strong>Transcripts</strong></span>
+      </a>
+      <nav class="navigation" aria-label="Menu główne">
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/gui/pl/README.md">Instrukcja</a>
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-PL-v2.txt">Prywatność</a>
+        <a class="language" lang="en" hreflang="en" href="../">English</a>
+      </nav>
+      <label class="theme-control" hidden>
+        <span>Motyw</span>
+        <select id="site-theme" autocomplete="off">
+          <option value="system">Systemowy</option>
+          <option value="light">Jasny</option>
+          <option value="dark">Ciemny</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="version">Wersja <span>{{VERSION}}</span></p>
+          <h1 id="page-title">Zamień nagranie w&nbsp;tekst i&nbsp;napisy</h1>
+          <p class="lead prose">Dodaj nagranie rozmowy lub podcastu. Program przygotuje transkrypcję. Odsłuchaj nagranie, popraw tekst i&nbsp;zapisz wynik jako napisy lub plik tekstowy.</p>
+          <div class="actions">
+            <a class="download" href="{{INSTALLER_URL}}">Pobierz dla Windows</a>
+            <a class="all-files" href="{{RELEASE_URL}}">Wszystkie pliki wydania</a>
+          </div>
+          <p class="installation-note">Windows 11. Instalacja wymaga dostępu do internetu.</p>
+        </div>
+        <div class="hero-pattern" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Jak to działa</h2>
+      <ol class="workflow">
+        <li>
+          <h3>Dodaj nagranie</h3>
+          <p class="prose">Wybierz plik audio. Transkrybuj na swoim komputerze lub w&nbsp;chmurze.</p>
+        </li>
+        <li>
+          <h3>Sprawdź tekst</h3>
+          <p class="prose">Odsłuchaj fragmenty i&nbsp;popraw słowa oraz oznaczenia mówców. W&nbsp;razie potrzeby skorzystaj z&nbsp;automatycznej korekty lub tłumaczenia przez LLM.</p>
+        </li>
+        <li>
+          <h3>Zapisz wynik</h3>
+          <p class="prose">Zapisz tekst jako TXT albo wyeksportuj napisy w&nbsp;formacie SRT lub VTT. Dla ułatwienia automatyzacji możesz użyć wersji terminalowej (CLI).</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="container section" aria-labelledby="modes-title">
+      <h2 id="modes-title">Na komputerze czy w&nbsp;chmurze?</h2>
+      <div class="modes pattern-backdrop">
+        <article class="panel mode">
+          <h3>Na własnym komputerze</h3>
+          <p class="prose">Zalecam kartę NVIDIA z&nbsp;co najmniej <strong>12&nbsp;GB VRAM</strong>, <strong>32&nbsp;GB RAM</strong>, 8-rdzeniowy procesor i&nbsp;SSD (co najmniej 25GB).</p>
+          <p class="prose">Poniżej 12&nbsp;GB VRAM polecam chmurę. Do trybu lokalnego zalecam kartę RTX serii 20xx lub nowszą. Obsługa kart AMD jest eksperymentalna i&nbsp;nie była testowana.</p>
+        </article>
+        <article class="panel mode">
+          <h3>W chmurze</h3>
+          <p class="prose">Zalecam Windows&nbsp;11 lub Ubuntu&nbsp;26. Potrzebujesz internetu i&nbsp;klucza OpenRouter. Transkrypcja w&nbsp;chmurze wiąże się z&nbsp;opłatami.</p>
+          <p class="prose">Transkrypcja w&nbsp;chmurze i&nbsp;praca na gotowych transkrypcjach nie potrzebują karty NVIDIA.</p>
+        </article>
+      </div>
+      <a class="section-followup" href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md">Pełne wymagania sprzętowe i&nbsp;sterowniki</a>
+    </section>
+
+    <section class="container section privacy-section pattern-backdrop" aria-labelledby="privacy-title">
+      <div class="panel privacy">
+        <h2 id="privacy-title">Nagrania, chmura i&nbsp;prywatność</h2>
+        <p class="prose">Przy pracy lokalnej program używa modeli pobranych przy instalacji i&nbsp;wyłącza znane mechanizmy telemetrii. System operacyjny i&nbsp;biblioteki zewnętrznych dostawców mogą nadal łączyć się z&nbsp;internetem, więc pełna praca offline nie jest gwarantowana.</p>
+        <p class="prose">Transkrypcja w&nbsp;chmurze wysyła nagrania przez OpenRouter po Twojej zgodzie; dostawca realizujący transkrypcję może się zmieniać. Korekta i&nbsp;tłumaczenie wymagają zgody na wysłanie tekstu do wybranego dostawcy. Przy wysyłaniu danych obowiązują zasady dostawcy.</p>
+        <p class="prose">Program nie ma wbudowanej analityki i&nbsp;nie wysyła żadnych danych do jego twórcy. Dołożyłem starań aby zablokować znane mechanizmy telemetrii w&nbsp;zależnościach programu, ale nie mogę zagwarantować, że komponenty firm trzecich nie zbierają żadnych danych.</p>
+        <div class="text-links">
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-PL-v2.txt">Polityka prywatności aplikacji</a>
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/2026-12-03-security-privacy-review-PL-v20.md">Przegląd bezpieczeństwa i&nbsp;prywatności</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section release" aria-labelledby="release-title">
+      <h2 id="release-title">Przed instalacją</h2>
+      <div class="release-grid pattern-backdrop">
+        <article class="panel verification">
+          <h3>Sprawdź pobrany plik</h3>
+          <p class="prose">Instalator nie jest podpisany. Po pobraniu możesz porównać jego sumę SHA‑256 z&nbsp;wartością poniżej. Atestacja GitHuba pozwala sprawdzić pochodzenie i&nbsp;integralność pliku.</p>
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/VERIFY_DOWNLOADS_PL.md">Instrukcja weryfikacji pobranych plików</a>
+          <details>
+            <summary>SHA‑256 instalatora</summary>
+            <code>{{INSTALLER_SHA256}}</code>
+          </details>
+        </article>
+        <aside class="panel known" aria-labelledby="known-title">
+          <div class="warning-title">
+            <span class="warning-icon" aria-hidden="true">⚠︎</span>
+            <h3 id="known-title">Znany problem z&nbsp;importem profili</h3>
+          </div>
+          <p class="prose">Ustawienia przenoszą się poprawnie, ale po imporcie mogą wystąpić problemy z&nbsp;zapisem pracy lub zamknięciem programu. Jeśli zmienisz pracę i&nbsp;zaimportujesz ją ponownie, mogą pojawić się konflikty lub duplikaty.</p>
+          <p class="prose">Poprawki są w&nbsp;drodze. Zawsze rób kopie zapasowe nagrań i&nbsp;wyników pracy. Profil programu nie jest pełnoprawną kopią zapasową.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="text-links">
+        <a href="https://github.com/Polikles/ewp-transcripts">Kod źródłowy i&nbsp;wydania</a>
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/LICENSE">Licencja programu</a>
+        <a href="../assets/LICENSE-ASSETS.txt">Warunki użycia grafik</a>
+        <a href="https://etykawpetli.pl/">Etyka w&nbsp;Pętli</a>
+      </div>
+      <p>Autor grafik: Cyryl. Właściciel praw: Damian Szczęch / Etyka w&nbsp;Pętli.</p>
+      <p>Strona działa w&nbsp;GitHub Pages. Projekt nie dodaje analityki ani cookies. Fonty wczytują się z&nbsp;tej samej strony, a&nbsp;wybór motywu zapisuje się w&nbsp;przeglądarce.</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,22 +1,139 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Transcribe podcasts and conversations, review the words and speakers, and export the result. Use your GPU or choose cloud transcription.">
-<title>EwP Transcripts — From recording to reviewed subtitles.</title>
-<link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Turn conversations and podcasts into text and subtitles. Transcribe on your computer or in the cloud, then review the result against the recording.">
+  <title>EwP Transcripts — Turn recordings into text and subtitles</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="top"><a class="brand" href="./"><img src="assets/logo.svg" width="58" height="48" alt=""><span>EwP <strong>Transcripts</strong></span></a><nav aria-label="Main navigation"><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/gui/README.md">User manual</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-EN-v2.txt">Privacy</a><a class="language" lang="pl" href="pl/">Polski</a></nav></header>
-<main id="content">
-<section class="hero"><div class="hero-inner"><p class="eyebrow">Public release <strong>{{VERSION}}</strong></p><h1>From recording to reviewed subtitles.</h1><p class="lead">Transcribe podcasts and conversations, review the words and speakers, and export the result. Use your GPU or choose cloud transcription.</p><div class="actions"><a class="download" href="{{INSTALLER_URL}}">Download for Windows</a><a class="all" href="{{RELEASE_URL}}">All downloads</a></div><p class="download-note">Windows x64 · Online installation · Unsigned installer</p></div></section>
-<section class="section"><h2>Keep the review in your hands.</h2><ol class="workflow"><li><h3>Transcribe</h3><p>Choose local ASR on supported hardware or explicitly send selected recordings to cloud ASR.</p></li><li><h3>Review</h3><p>Check the text and speakers with audio playback. Optional correction and translation fit around your review.</p></li><li><h3>Export</h3><p>Create verified subtitles and text outputs. The terminal workflow remains available for scripts and pipelines.</p></li></ol></section>
-<section class="section"><h2>Choose how to run it.</h2><div class="modes"><article><h3>Local transcription</h3><p>Recommended: compatible NVIDIA GPU with 12 GB VRAM or more, 32 GB RAM, multicore x64 CPU and SSD. Install on a volume with at least 25 GB free, with additional room for optional models and recordings.</p><p>Less than 12 GB VRAM may work, but is untested and not guaranteed. Cloud ASR is recommended. GTX 10xx/Pascal is unsupported by the current local stack; AMD support is experimental and physically untested.</p></article><article><h3>Cloud transcription</h3><p>A supported Windows x64 computer, an internet connection and an OpenRouter key. A local NVIDIA GPU is not required for cloud ASR or reviewing existing results. Cloud services may charge for use.</p><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md">Full hardware and driver requirements</a></article></div></section>
-<section class="section boundaries"><h2>Know what leaves your computer.</h2><p>Local processing uses prepared model resources and disables known optional telemetry controls. Fully offline operation and the absence of third-party or system connections cannot be guaranteed. Cloud operations require explicit consent; provider policies remain a trust boundary.</p><div class="text-links"><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-EN-v2.txt">Application privacy policy</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/2026-12-03-security-privacy-review-EN-v20.md">Security and privacy review</a></div></section>
-<section class="section release"><aside class="known"><h2>Known profile-transfer issue</h2><p>Personalization imports correctly, but saving or closing after profile import can fail; reimporting edited saved work can conflict or create duplicate entries. Corrections are planned after this release. Keep separate copies of valuable saved work; a profile is not a full backup of recordings and results.</p></aside><p>The installer is unsigned. GitHub attestations link its bytes to the build; they are not a Windows code-signing certificate or a security guarantee.</p><a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/VERIFY_DOWNLOADS.md">Verify downloads</a><details><summary>Installer SHA-256</summary><code>{{INSTALLER_SHA256}}</code></details></section>
-</main>
-<footer><div><a href="https://github.com/Polikles/ewp-transcripts">Source and releases</a><a href="https://github.com/Polikles/ewp-transcripts/blob/main/LICENSE">Software license</a><a href="assets/LICENSE-ASSETS.txt">Asset terms</a></div><p>Brand artwork: Cyryl. Rights holder: Damian Szczęch / Etyka w Pętli.</p><a href="https://etykawpetli.pl/">Etyka w Pętli</a><p>Static site hosted by GitHub Pages. No analytics, cookies, external fonts or browser scripts are added by the project.</p></footer>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark"><img src="assets/logo.svg" width="38" height="31" alt=""></span>
+        <span>EwP <strong>Transcripts</strong></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/gui/README.md">User manual</a>
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-EN-v2.txt">Privacy</a>
+        <a class="language" lang="pl" hreflang="pl" href="pl/">Polski</a>
+      </nav>
+      <label class="theme-control" hidden>
+        <span>Theme</span>
+        <select id="site-theme" autocomplete="off">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="version">Version <span>{{VERSION}}</span></p>
+          <h1 id="page-title">Turn recordings into text and subtitles</h1>
+          <p class="lead prose">Add a conversation or podcast recording. The app drafts the transcript. Listen back, edit the text and save the result as subtitles or a text file.</p>
+          <div class="actions">
+            <a class="download" href="{{INSTALLER_URL}}">Download for Windows</a>
+            <a class="all-files" href="{{RELEASE_URL}}">See all release files</a>
+          </div>
+          <p class="installation-note">Windows 11. Installation requires internet access.</p>
+        </div>
+        <div class="hero-pattern" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">How it works</h2>
+      <ol class="workflow">
+        <li>
+          <h3>Add a recording</h3>
+          <p class="prose">Choose an audio file. Transcribe it on your computer or in the cloud.</p>
+        </li>
+        <li>
+          <h3>Review the text</h3>
+          <p class="prose">Listen back to excerpts and correct the words and speaker labels. If needed, use automated proofreading or translation with an LLM.</p>
+        </li>
+        <li>
+          <h3>Save the result</h3>
+          <p class="prose">Save the text as TXT or export subtitles in SRT or VTT format. To make automation easier, you can use the command-line interface (CLI).</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="container section" aria-labelledby="modes-title">
+      <h2 id="modes-title">On your computer or in the cloud?</h2>
+      <div class="modes pattern-backdrop">
+        <article class="panel mode">
+          <h3>On your computer</h3>
+          <p class="prose">I recommend an NVIDIA card with at least <strong>12&nbsp;GB of VRAM</strong>, <strong>32&nbsp;GB of RAM</strong>, an 8-core processor and an SSD with at least 25&nbsp;GB of free space.</p>
+          <p class="prose">I recommend cloud transcription below 12&nbsp;GB of VRAM. I recommend an RTX 20xx-series card or newer for local transcription. AMD card support is experimental and untested.</p>
+        </article>
+        <article class="panel mode">
+          <h3>In the cloud</h3>
+          <p class="prose">I recommend Windows&nbsp;11 or Ubuntu&nbsp;26. You need an internet connection and an OpenRouter key. Cloud transcription incurs charges.</p>
+          <p class="prose">You don't need an NVIDIA card to transcribe in the cloud or work with existing transcripts.</p>
+        </article>
+      </div>
+      <a class="section-followup" href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/HARDWARE.md">Full hardware and driver requirements</a>
+    </section>
+
+    <section class="container section privacy-section pattern-backdrop" aria-labelledby="privacy-title">
+      <div class="panel privacy">
+        <h2 id="privacy-title">Recordings, cloud services and privacy</h2>
+        <p class="prose">When you work locally, the app uses models downloaded during installation and disables known telemetry mechanisms. Your operating system and third-party libraries can still connect to the internet, so fully offline use isn't guaranteed.</p>
+        <p class="prose">Cloud transcription sends recordings through OpenRouter after your approval; the underlying provider may change. Cloud proofreading and translation need your permission to send text to your chosen provider. The provider's terms apply when data is sent.</p>
+        <p class="prose">The app has no built-in analytics and sends no data to me. I've taken steps to block known telemetry mechanisms in its dependencies, but I can't rule out data collection by third-party components.</p>
+        <div class="text-links">
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/privacy-policy-EN-v2.txt">App privacy policy</a>
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/security/2026-12-03-security-privacy-review-EN-v20.md">Security and privacy review</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section release" aria-labelledby="release-title">
+      <h2 id="release-title">Before you install</h2>
+      <div class="release-grid pattern-backdrop">
+        <article class="panel verification">
+          <h3>Check your download</h3>
+          <p class="prose">The installer is unsigned. After downloading, you can compare its SHA‑256 checksum with the value below. The GitHub attestation lets you verify the file's origin and integrity.</p>
+          <a href="https://github.com/Polikles/ewp-transcripts/blob/main/docs/VERIFY_DOWNLOADS.md">How to verify your downloads</a>
+          <details>
+            <summary>Installer SHA‑256</summary>
+            <code>{{INSTALLER_SHA256}}</code>
+          </details>
+        </article>
+        <aside class="panel known" aria-labelledby="known-title">
+          <div class="warning-title">
+            <span class="warning-icon" aria-hidden="true">⚠︎</span>
+            <h3 id="known-title">Known issue with profile import</h3>
+          </div>
+          <p class="prose">Your preferences import correctly, but saving work or closing the app can fail afterwards. If you change your work and import it again, you may get conflicts or duplicates.</p>
+          <p class="prose">Fixes are on the way. Always back up your recordings and results. An app profile is not a complete backup.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="text-links">
+        <a href="https://github.com/Polikles/ewp-transcripts">Source and releases</a>
+        <a href="https://github.com/Polikles/ewp-transcripts/blob/main/LICENSE">Software licence</a>
+        <a href="assets/LICENSE-ASSETS.txt">Artwork terms</a>
+        <a href="https://etykawpetli.pl/">Etyka w Pętli</a>
+      </div>
+      <p>Artwork by Cyryl. Rights holder: Damian Szczech / Ethics in the Loop.</p>
+      <p>This site runs on GitHub Pages. The project adds no analytics or cookies. Fonts are served with the site, and your theme preference is stored in your browser.</p>
+    </div>
+  </footer>
 </body>
 </html>

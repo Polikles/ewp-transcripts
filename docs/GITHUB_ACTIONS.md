@@ -172,3 +172,8 @@ with GITHUB_TOKEN. No PAT/admin token is introduced. Component choices and Node2
 [first release checkpoint](checkpoints/2026-12-03-first-public-release.md).
 
 Actual first Pages run/correction: [artifact visibility](checkpoints/2026-12-03-pages-artifact-visibility.md).
+
+WEB-02 source update2026-12-04 adds locally served fonts/OFL notices and one first-party theme
+script; it does not add npm/build downloads, analytics or a new workflow. Theme localStorage and
+scoped local browser qualification are described in [PAGES](PAGES.md) and its integration
+checkpoint. Existing Pages settings stay; publishing new source requires a NEW owner run on main.

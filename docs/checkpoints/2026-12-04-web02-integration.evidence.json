@@ -1,0 +1,196 @@
+{
+  "schema": "ewp-web02-integration-evidence-v1",
+  "date": "2026-12-04",
+  "input_zip_sha256": "7e1561cdd09cf2ebac949fe41de5139483af18540e746984c9785aa2bc226d95",
+  "deployment": "pending-new-owner-main-run",
+  "hardware_scope": "recommendations only; no application support change",
+  "gate": {
+    "passed": 1424,
+    "skipped": 20,
+    "known_warnings": 2
+  },
+  "integration": {
+    "passed": 19,
+    "deselected": 4
+  },
+  "pages_tests": 7,
+  "static_files_excluding_nojekyll": 17,
+  "fonts": {
+    "Tinos-Bold.woff2": {
+      "bytes": 201616,
+      "sha256": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a"
+    },
+    "Tinos-Regular.woff2": {
+      "bytes": 181660,
+      "sha256": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5"
+    },
+    "mono.woff2": {
+      "bytes": 734492,
+      "sha256": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721"
+    },
+    "montserrat.woff2": {
+      "bytes": 215980,
+      "sha256": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c"
+    }
+  },
+  "font_bytes": 1333748,
+  "tinos_notice_sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+  "browser_qa": {
+    "schema": "ewp-web02-browser-qa-v1",
+    "browser": "159.0.8154.6",
+    "cases": [
+      {
+        "language": "en",
+        "theme": "light",
+        "width": 1440,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "light",
+        "width": 768,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "light",
+        "width": 390,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "light",
+        "width": 320,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "dark",
+        "width": 1440,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "dark",
+        "width": 768,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "dark",
+        "width": 390,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "en",
+        "theme": "dark",
+        "width": 320,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "light",
+        "width": 1440,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "light",
+        "width": 768,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "light",
+        "width": 390,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "light",
+        "width": 320,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "dark",
+        "width": 1440,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "dark",
+        "width": 768,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "dark",
+        "width": 390,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      },
+      {
+        "language": "pl",
+        "theme": "dark",
+        "width": 320,
+        "overflow": false,
+        "fonts": "PASS",
+        "theme_picker": "PASS",
+        "hash_details": "PASS"
+      }
+    ],
+    "theme_reload_and_language_persistence": "PASS",
+    "system_theme_tracking": "PASS",
+    "blocked_storage_fallback": "PASS",
+    "keyboard_skip_link": "PASS",
+    "page_errors": [],
+    "page_external_requests": [],
+    "bad_http": [],
+    "scope": "Local Chromium rendering and page-origin requests only; not full system egress measurement or WCAG certification."
+  }
+}

@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,10 +23,13 @@ class Links(HTMLParser):
         super().__init__()
         self.urls = []
         self.tags = []
+        self.scripts = []
 
     def handle_starttag(self, tag, attrs):
         self.tags.append(tag)
         self.urls.extend(value for key, value in attrs if key in {"href", "src"} and value)
+        if tag == "script":
+            self.scripts.append(dict(attrs).get("src"))
 
 
 def test_built_pages_use_verified_release_and_only_local_browser_resources(tmp_path):
@@ -33,13 +37,17 @@ def test_built_pages_use_verified_release_and_only_local_browser_resources(tmp_p
     values = pages.build(output)
     latest = json.loads((ROOT / "releases/latest.json").read_text())
     for path in (output / "index.html", output / "pl/index.html"):
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         parsed = Links()
         parsed.feed(text)
         assert "{{" not in text and latest["installer_url"] in parsed.urls
         assert latest["installer_sha256"] in text
-        assert "script" not in parsed.tags and "iframe" not in parsed.tags
+        prefix = "../" if path.parent.name == "pl" else ""
+        assert parsed.scripts == [f"{prefix}assets/theme.js"]
+        assert "iframe" not in parsed.tags
         assert "default-src 'none'" in text
+        assert "font-src 'self'" in text
+        assert "script-src 'self'" in text
         for url in parsed.urls:
             if not urlsplit(url).scheme and not url.startswith("#"):
                 target = path.parent / url
@@ -49,6 +57,7 @@ def test_built_pages_use_verified_release_and_only_local_browser_resources(tmp_p
     assert (output / "assets/logo.svg").read_bytes() == (
         ROOT / "src/ewp_transcripts/web_assets/brand/logo.svg"
     ).read_bytes()
+    assert (output / "assets/theme.js").read_bytes() == (ROOT / "site/theme.js").read_bytes()
     assert {p.name for p in output.iterdir()} == {
         "index.html",
         "pl",
@@ -56,6 +65,33 @@ def test_built_pages_use_verified_release_and_only_local_browser_resources(tmp_p
         ".nojekyll",
         "release.json",
     }
+
+
+def test_built_pages_package_local_fonts_and_licenses(tmp_path):
+    output = tmp_path / "website"
+    pages.build(output)
+    assets = output / "assets"
+    brand = ROOT / "src/ewp_transcripts/web_assets/brand"
+    fonts_and_notices = {
+        "montserrat.woff2": brand,
+        "Montserrat-OFL.txt": brand,
+        "mono.woff2": brand,
+        "NotoSansMono-OFL.txt": brand,
+        "Tinos-Regular.woff2": ROOT / "site/fonts",
+        "Tinos-Bold.woff2": ROOT / "site/fonts",
+        "Tinos-OFL.txt": ROOT / "site/fonts",
+    }
+    css = (assets / "style.css").read_text(encoding="utf-8")
+    css_urls = re.findall(r'url\("([^"]+)"\)', css)
+    assert css_urls
+    for url in css_urls:
+        assert Path(url).name == url
+        assert (assets / url).is_file()
+    assert {url for url in css_urls if url.endswith(".woff2")} == {
+        name for name in fonts_and_notices if name.endswith(".woff2")
+    }
+    for name, folder in fonts_and_notices.items():
+        assert (assets / name).read_bytes() == (folder / name).read_bytes()
 
 
 @pytest.mark.parametrize("mutation", ["unpublished", "unverified", "foreign-installer"])

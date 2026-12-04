@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Integrate the maintainer's revised EN/PL website copy and layout, local licensed typography
+  and a saved system/light/dark theme. Clarify variable cloud-ASR providers and the unsigned
+  installer. Hardware wording is recommendations only; application support is unchanged.
+  Local browser checks pass; a new manual Pages deployment is required.
+
 - Prioritize website copy/appearance and release README review. The next package README must
   contain a complete English block followed by a complete Polish block. Record later task
   ordering as a proposal; this planning update changes no published assets or site content.
