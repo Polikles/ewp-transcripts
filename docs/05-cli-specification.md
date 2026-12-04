@@ -11,7 +11,7 @@ Working command name: `transcriber`.
   logging is selected through configuration.
 - Secrets are never printed.
 
-Managed installations from0.28.0 expose `transcriber.ps1`/`transcriber.cmd` on Windows and
+Managed installations from 0.28.0 expose `transcriber.ps1`/`transcriber.cmd` on Windows and
 `transcriber` on Ubuntu. They select the active managed version, preserve arguments, caller
 working directory, stdio and exit status, and use isolated Python imports. Close the GUI/other
 maintenance first; the installation lock is shared. See [installed examples](gui/cli.md).

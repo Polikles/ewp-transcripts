@@ -23,7 +23,7 @@ D:/podcast/season01
 
 Creates jobs from files directly inside the directory. Subdirectories are ignored unless `--recursive` is used.
 
-From0.28.0 discovery uses ffprobe content inspection, including unfamiliar/missing extensions.
+From 0.28.0 discovery uses ffprobe content inspection, including unfamiliar/missing extensions.
 Non-audio siblings are structured `non-media` skips. Successful probes are reused within inspection
 and invalidated when the source changes. The configured suffix list preserves error handling for
 damaged known media, rather than excluding valid recordings solely by their names.

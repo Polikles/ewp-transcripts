@@ -1,10 +1,10 @@
 # Obsługa z terminala
 
-1. Użyj opisanego niżej skryptu instalacji albo poleceń z repozytorium. Ścieżki ze spacjami obejmuj cudzysłowami.
+1. Użyj opisanego niżej skryptu zainstalowanego programu albo poleceń z repozytorium. Ścieżki ze spacjami obejmuj cudzysłowami.
 2. Użyj `uv run --locked transcriber --help`, a potem `--help` wybranego polecenia przed użyciem opcji.
 3. Zachowuj canonical JSON bez zmian. Podgląd CLI i przycisk GUI o zatwierdzonej nazwie mogą mieć różne znaczenie zapisu końcowego; czytaj pomoc konkretnego polecenia.
 
-## Terminal zainstalowanego programu (od0.28.0)
+## Terminal zainstalowanego programu (od 0.28.0)
 
 Zamknij GUI przed użyciem zarządzanego CLI. Skrypt wybiera aktywną zainstalowaną wersję; nie
 potrzebujesz repozytorium ani ścieżki do Pythona konkretnego wydania. Argumenty i ścieżki względne
@@ -23,8 +23,8 @@ $LASTEXITCODE
 Ubuntu/WSL:
 
 ```bash
-"$HOME/.local/share/EwPTranscripts/transcriber" --version
-"$HOME/.local/share/EwPTranscripts/transcriber" inspect "recordings" --json-output > inspection.json
+"$HOME/.local/share/ewp-transcripts/installation/transcriber" --version
+"$HOME/.local/share/ewp-transcripts/installation/transcriber" inspect "recordings" --json-output > inspection.json
 ```
 
 Użyj własnej lokalizacji instalacji. Skrypt Ubuntu działa offline i korzysta z przygotowanego

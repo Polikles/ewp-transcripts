@@ -1,9 +1,8 @@
 # Settings & About
 
-
 ## Interface scale
 
-The bottom-right controls show the current interface scale. Click the percentage to reset to100%;
+The bottom-right controls show the current interface scale. Click the percentage to reset to 100%;
 use −/+ or Ctrl+−/Ctrl++ to adjust it, and Ctrl+0 to reset. The Windows window reports actual
 WebView2 zoom, including Ctrl+mouse-wheel changes. In browser mode these controls scale the EwP
 page; zoom selected in the browser's own menu is independent.

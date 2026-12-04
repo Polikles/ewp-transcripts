@@ -6,13 +6,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## 0.28.0 — 2026-12-04
 
-- Add a persistent bottom interface-scale indicator with one-click100% reset and scale controls.
+- Add a persistent bottom interface-scale indicator with one-click 100% reset and scale controls.
   Windows reflects actual WebView2 zoom; browser mode controls application scale independently
-  of browser-menu zoom. Native and browser200% regression checks cover reset and localization.
+  of browser-menu zoom. Native and browser 200% regression checks cover reset and localization.
 - Offer version-aware Quick update, Repair/reinstall or Download newer installer when an existing
   installation is detected. Other actions retains the full wizard; preflight/consent guards remain.
-- Apply shared local-hardware tiers: incompatible runtime or known VRAM below6GB unavailable;
-  compatible lower-memory/older NVIDIA and AMD experimental; modern compatible NVIDIA with12GB+
+- Apply shared local-hardware tiers: incompatible runtime or known VRAM below 6 GB unavailable;
+  compatible lower-memory/older NVIDIA and AMD experimental; modern compatible NVIDIA with 12 GB+
   recommended. Report CPU-core/RAM recommendations separately; never combine GPU memory.
 - Discover directory media by content, including unfamiliar or missing extensions. Report ordinary
   non-media siblings as structured skips and reuse successful probes within an inspection,

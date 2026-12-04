@@ -27,7 +27,7 @@ sealed partial class Wizard
                 gpu["context"]!["local_supported"] = usable;
                 gpu["context"]!["minimum_driver"] = "572.61";
                 string gpuName = state == "unsupported_architecture" ? "NVIDIA GeForce GTX 1070" : state == "low_vram" ? "NVIDIA GeForce RTX 3070" : "NVIDIA GeForce RTX 3090";
-                long? memory = state == "memory_unknown" ? null : state is "low_vram" or "unsupported_architecture" ? 8589934592L : 25769803776L;
+                long? memory = state == "memory_unknown" ? null : state == "insufficient_vram" ? 4294967296L : state is "low_vram" or "unsupported_architecture" ? 8589934592L : 25769803776L;
                 var device = JsonSerializer.SerializeToNode(new { name = gpuName, driver = state == "driver_too_old" ? "570.65" : "580.00", compute_capability = state == "unsupported_architecture" ? "6.1" : state == "unknown" ? "N/A" : "8.6", vram_bytes = memory });
                 gpu["context"]!["selected_device"] = device;
                 gpu["context"]!["devices"] = new JsonArray(device!.DeepClone());

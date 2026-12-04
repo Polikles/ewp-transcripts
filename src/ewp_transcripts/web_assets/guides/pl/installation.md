@@ -88,7 +88,7 @@ lub sterownik kończy się błędem diagnostyki. W terminalu potwierdzenie ma po
 `-AcceptExperimentalAmd`. [Opis implementacji i ograniczeń](https://github.com/Polikles/ewp-transcripts/blob/main/docs/AMD_EXPERIMENTAL.md)
 oraz [uruchamianie i naprawa Windows](windows-native.md). Ten adapter nie włącza AMD w Ubuntu/WSL.
 
-### Wykryta instalacja: szybki wybór (od0.28.0)
+### Wykryta instalacja: szybki wybór (od 0.28.0)
 
 Po uruchomieniu kreator pokazuje wykrytą ścieżkę/wersję i dwa działania. Starsza instalacja
 udostępnia **Szybką aktualizację**, taka sama wersja — **Napraw / zainstaluj ponownie**, a nowsza

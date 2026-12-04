@@ -1,9 +1,8 @@
 # Ustawienia i informacje
 
-
 ## Powiększenie interfejsu
 
-Przyciski w prawym dolnym rogu pokazują bieżące powiększenie. Kliknij procent, aby wrócić do100%;
+Przyciski w prawym dolnym rogu pokazują bieżące powiększenie. Kliknij procent, aby wrócić do 100%;
 zmieniaj skalę przez −/+ lub Ctrl+−/Ctrl++, a resetuj przez Ctrl+0. Okno Windows pokazuje rzeczywiste
 powiększenie, także po Ctrl+kółko myszy. W wersji przeglądarkowej przyciski skalują stronę EwP;
 powiększenie wybrane w menu samej przeglądarki działa niezależnie.

@@ -23,8 +23,8 @@ $LASTEXITCODE
 Ubuntu/WSL:
 
 ```bash
-"$HOME/.local/share/EwPTranscripts/transcriber" --version
-"$HOME/.local/share/EwPTranscripts/transcriber" inspect "recordings" --json-output > inspection.json
+"$HOME/.local/share/ewp-transcripts/installation/transcriber" --version
+"$HOME/.local/share/ewp-transcripts/installation/transcriber" inspect "recordings" --json-output > inspection.json
 ```
 
 Use your actual installation location. The Ubuntu launcher is offline and reuses managed Python.

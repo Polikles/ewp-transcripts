@@ -45,18 +45,18 @@ device below 12 GB VRAM receives a warning; a deliberate local choice may remain
 The classification below separates compatibility, minimum memory and recommendations.
 Automatic post-install diagnostics test the prepared runtime separately.
 
-From0.28.0 the installer/model-preparation gate uses these shared tiers:
+From 0.28.0 the installer/model-preparation gate uses these shared tiers:
 
 | Result | Local-model preparation |
 | --- | --- |
-| Unsupported runtime/driver or known dedicated VRAM below6GB | Unavailable; cloud ASR remains available. |
-| Compatible lower-memory or older NVIDIA | Experimental; below12GB cloud ASR is recommended. |
-| AMD, including8GB+ | Experimental and physically untested. Unknown dedicated memory is unverified. |
-| Compatible NVIDIA Ampere or newer (GeForce RTX30xx+) with12GB+ | Recommended capacity; actual diagnostics still apply, no blanket performance guarantee. |
+| Unsupported runtime/driver or known dedicated VRAM below 6 GB | Unavailable; cloud ASR remains available. |
+| Compatible lower-memory or older NVIDIA | Experimental; below 12 GB cloud ASR is recommended. |
+| AMD, including 8 GB+ | Experimental and physically untested. Unknown dedicated memory is unverified. |
+| Compatible NVIDIA Ampere or newer (GeForce RTX 30xx+) with 12 GB+ | Recommended capacity; actual diagnostics still apply, no blanket performance guarantee. |
 
 Unknown memory never becomes a recommendation. AMD dedicated memory is read through DXGI when
-it can be matched unambiguously, rather than the legacy32-bit AdapterRAM value; multiple cards'
-VRAM is not summed. CPU physical-core/RAM inventory is compared with8+ cores/32GB as advice,
+it can be matched unambiguously, rather than the legacy 32-bit AdapterRAM value; multiple cards'
+VRAM is not summed. CPU physical-core/RAM inventory is compared with 8+ cores / 32 GB as advice,
 not a cloud-installation blocker. The cloud path does not require the fully local recommendation.
 
 VRAM from separate GPUs is not added. The check respects an explicit `CUDA_VISIBLE_DEVICES`
