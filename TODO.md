@@ -633,8 +633,10 @@ order is a proposal, not a previously owner-approved total queue. [Queue record]
   Concise English release description + instructions link; package README complete EN then PL.
   Keep0.27.1 artifacts/index immutable. Owner publisher47355619666 SUCCESS;11 anonymous downloads,
   nine crypto subjects/bootstrap/source checks PASS. Latest/README select0.27.2. EN/PL site output
-  uses0.27.2 and removes resolved warning; only NEW owner Pages dispatch/live-byte checks remain.
-  [Release follow-up](docs/checkpoints/2026-12-04-release-0272-published.md).
+  uses0.27.2 and removes resolved warning. Pages47358351034 SUCCESS; all17 live resources and
+  version/tag/download/hash PASS. Release/site publication COMPLETE; no remaining owner action.
+  [Release follow-up](docs/checkpoints/2026-12-04-release-0272-published.md),
+  [live site](docs/checkpoints/2026-12-04-release-0272-pages-live.md).
 
 - [ ] **INST-01 — AFTER FIRST RELEASE:** Implement startup discovery and quick-update/other-actions entry screen.
       Older installed version → Quick update; same → Repair/reinstall; newer → linked Download

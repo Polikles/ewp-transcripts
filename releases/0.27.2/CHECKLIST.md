@@ -13,6 +13,6 @@ Status: published at2026-12-04T14:37:46Z by owner run [47355619666](https://gith
 | Owner plan trial | PASS steps1–3 on0.27.2, repeated close/reopen/file additions with one/two planned episodes. One self-clearing GUI_API_UNAVAILABLE recorded as an observation; no further diagnosis requested. |
 | Signing | Unsigned, disclosed. Attestations are provenance, not Authenticode/safety verdict. |
 | Public release | COMPLETE: owner publisher SUCCESS;11 anonymous downloads, nine crypto subjects, receipt/body/source/bootstrap targets PASS. GitHub latest and repository latest metadata/README select0.27.2. |
-| Website | EN/PL render removes resolved profile warning and shows verified0.27.2 tag/download/hash with backup/format guidance.78 publication/Pages/navigation checks PASS. PENDING NEW owner Pages dispatch on main and live-byte verification. |
+| Website | COMPLETE: owner Pages47358351034 SUCCESS; all17 live resources byte/hash match rendered source. EN/PL show0.27.2 tag/download/hash, resolved warning removed, backup/format advice retained; installer HEAD200/142422862B. [Live verification](../../docs/checkpoints/2026-12-04-release-0272-pages-live.md). |
 
 Evidence: [plan recovery](../../docs/checkpoints/2026-12-04-plan-recovery.md), [delivery receipt](../../docs/checkpoints/2026-12-04-plan-delivery.evidence.json).

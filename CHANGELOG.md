@@ -4,8 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
-- Replace the website's old profile-import warning with backup and saved-plan format guidance
-  for the corrected release. Website download links follow independently verified public assets.
+## Website — 2026-12-04
+
+- Update the EN/PL website to the independently verified 0.27.2 release, including download,
+  tag and checksum links. Replace the resolved profile-import warning with backup and
+  saved-plan format guidance. This website deployment does not change application binaries.
 
 ## 0.27.2 — 2026-12-04
 

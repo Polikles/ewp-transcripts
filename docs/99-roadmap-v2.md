@@ -23,10 +23,11 @@ are not replaced. Site recommendation copy is deployed/verified in
 ## Proposed next product order
 
 Documentation review is complete. Profile corrections passed the owner Windows trial in0.27.1. A separate pre-queue-plan
-persistence exception is corrected in candidate0.27.2; automated/native/provenance qualification passed.
+persistence exception is corrected in public0.27.2; automated/native/provenance qualification passed.
 Owner0.27.2 plan trial steps1–3 passed, including repeated close/reopen/addition with one/two
 planned episodes. Release0.27.2 is public and independently verified; latest metadata/README are updated.
-Only the NEW owner Pages dispatch and live verification remain for the already approved website update.
+Pages47358351034 and all17 live resource/version/tag/download/hash checks passed; the release and
+website update are complete. No publication action remains.
 Later feature order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,

@@ -41,3 +41,8 @@ downloads and nine attestations independently verified. [Receipt](publication-re
 [follow-up](../../docs/checkpoints/2026-12-04-release-0272-published.md). The historical staged
 sentinel explanation above now applies to candidate-index.json; release.json records actual
 publication. The remaining website workflow is separate; no further approval is pending.
+
+Website execution also completed: owner Pages47358351034 succeeded; all17 live resources,
+EN/PL0.27.2 links/hash and resolved-warning removal independently verified.
+[Live evidence](../../docs/checkpoints/2026-12-04-release-0272-pages-live.md). No remaining
+publication action for this version.

@@ -1,0 +1,168 @@
+{
+  "schema": "ewp-pages-live-verification-v1",
+  "version": "0.27.2",
+  "result": "PASS",
+  "public_resource_count": 17,
+  "resources": [
+    {
+      "path": "release.json",
+      "url": "https://polikles.github.io/ewp-transcripts/release.json",
+      "http_status": 200,
+      "bytes": 479,
+      "sha256": "1d48f8f526cd7380abd280f7e4d7c56e0f764906fa8e8d4b67c9545859ecaa99",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://polikles.github.io/ewp-transcripts/",
+      "http_status": 200,
+      "bytes": 8223,
+      "sha256": "6db4847dd5ba625007f02b68e608a5be4a46e5dacc5bf1606d7abeeb682e6b4c",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/Tinos-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-OFL.txt",
+      "http_status": 200,
+      "bytes": 4383,
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/Tinos-Bold.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-Bold.woff2",
+      "http_status": 200,
+      "bytes": 201616,
+      "sha256": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/Tinos-Regular.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-Regular.woff2",
+      "http_status": 200,
+      "bytes": 181660,
+      "sha256": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/NotoSansMono-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/NotoSansMono-OFL.txt",
+      "http_status": 200,
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/mono.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/mono.woff2",
+      "http_status": 200,
+      "bytes": 734492,
+      "sha256": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/Montserrat-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Montserrat-OFL.txt",
+      "http_status": 200,
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/montserrat.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/montserrat.woff2",
+      "http_status": 200,
+      "bytes": 215980,
+      "sha256": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/LICENSE-ASSETS.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/LICENSE-ASSETS.txt",
+      "http_status": 200,
+      "bytes": 1379,
+      "sha256": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/web-pattern-light.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/web-pattern-light.svg",
+      "http_status": 200,
+      "bytes": 98407,
+      "sha256": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/web-pattern-dark.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/web-pattern-dark.svg",
+      "http_status": 200,
+      "bytes": 98429,
+      "sha256": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/favicon.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/favicon.svg",
+      "http_status": 200,
+      "bytes": 8316,
+      "sha256": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/logo.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/logo.svg",
+      "http_status": 200,
+      "bytes": 8575,
+      "sha256": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/theme.js",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/theme.js",
+      "http_status": 200,
+      "bytes": 836,
+      "sha256": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "assets/style.css",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/style.css",
+      "http_status": 200,
+      "bytes": 9467,
+      "sha256": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+      "matches_rendered_source": true
+    },
+    {
+      "path": "pl/index.html",
+      "url": "https://polikles.github.io/ewp-transcripts/pl/",
+      "http_status": 200,
+      "bytes": 8618,
+      "sha256": "5be9ba6262535eab4b217fd818fc0f7a92c8ccd2a7e743b99eea4dc5b72c67f5",
+      "matches_rendered_source": true
+    }
+  ],
+  "both_languages": {
+    "version_tag_download_hash": "PASS",
+    "resolved_profile_warning_removed": "PASS",
+    "backup_format_guidance": "PASS"
+  },
+  "installer_link": {
+    "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.27.2/EwP-Setup-0.27.2.exe",
+    "http_status": 200,
+    "bytes": 142422862,
+    "method": "HEAD",
+    "full_bytes_and_nine_provenance_subjects": "Previously independently verified; unchanged published URL/hash."
+  },
+  "limits": "HTTP byte/content/link verification, not a new browser visual audit, application/GPU/offline/whole-system network qualification.",
+  "date": "2026-12-04",
+  "deployment_run_id": 47358351034,
+  "deployment_result": "success",
+  "source_commit": "8f7d325ed40e38887c0a8bc4c808007cd250f0ab",
+  "run_attempt": 1,
+  "actor": "Polikles",
+  "triggering_actor": "Polikles",
+  "build_job_id": 145128836533,
+  "deploy_job_id": 145128961843,
+  "run_started_at": "2026-12-04T14:51:12Z",
+  "run_updated_at": "2026-12-04T14:51:47Z"
+}

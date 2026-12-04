@@ -59,3 +59,10 @@ approved update, not another approval request. Connected tools cannot dispatch t
 workflow. Send the run URL; then independently compare all17 live EN/PL resources with the
 rendered bytes, verify download/tag/hash and warning removal, and close this release's website
 update. No new app test or publication approval is needed.
+
+## Website deployment completed
+
+Owner Pages47358351034 succeeded on source8f7d325. All17 live EN/PL resources match rendered
+bytes/hashes;0.27.2 version/tag/download/hash and resolved-warning removal PASS, installer
+HEAD200/142422862B. [Live verification](2026-12-04-release-0272-pages-live.md) closes the remaining
+publication action. No further owner execution or approval is pending for0.27.2.

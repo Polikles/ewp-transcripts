@@ -45,4 +45,5 @@ link change only after verified release metadata is committed and a new Pages wo
 Local browser checks, live-byte checks and whole-system traffic checks have different scopes.
 Dated publication evidence: [first site](checkpoints/2026-12-03-pages-live.md) and
 [reviewed revision](checkpoints/2026-12-04-web02-live.md), and
-[documentation-aligned copy](checkpoints/2026-12-04-docs-site-live.md).
+[documentation-aligned copy](checkpoints/2026-12-04-docs-site-live.md), and
+[0.27.2 release update](checkpoints/2026-12-04-release-0272-pages-live.md).

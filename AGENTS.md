@@ -1,27 +1,25 @@
-# Current — 0.27.2 published/verified; NEW owner Pages dispatch next, 2026-12-04
+# Current — 0.27.2 release AND live website COMPLETE, 2026-12-04
 
-Owner publication47355619666 SUCCESS: Release469281434, public2026-12-04T14:37:46Z.
-GitHub latest=v0.27.2. Exact app source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16/tag object
-79e04dd35bda0e8860cf472e48a999eaeab446de unchanged; publisher source7faae33f7f9c98f209a36d4060f736ee756f168b.
+Owner Release47355619666 SUCCESS: Release469281434/public2026-12-04T14:37:46Z.
 All11 anonymous public assets/receipt/digests/body/bootstrap targets PASS; nine public-byte
-crypto subjects independently verified with official checksum-verified gh2.106.1/no PAT.
-No rebuild/overwrite/new app test. Profile0.27.1 steps1–6 and plan0.27.2 steps1–3 accepted;
-GUI-PROFILE-01/02/03 and GUI-PLAN-01 COMPLETE. One self-clearing GUI_API_UNAVAILABLE observation
-remains comment only, no diagnosis requested. Native/gate/component limits retain earlier scope.
-Original staged index retained as releases/0.27.2/candidate-index.json; release.json now published/
-approved/public-download-verified. Latest/release listing/repository README point to0.27.2.
-Earlier reports/policy0.27.0/0.27.1/candidate payload/provenance remain immutable. No publisher retry.
-EN/PL site source removes resolved profile warning; backup/workspace4 advice retained. Rendered
-site uses verified0.27.2 version/tag/download/EXE hash.78 focused tests and17-resource build PASS.
-NEXT OWNER: NEW Publish project website workflow on main (pages.yml), NOT rerun of an old run.
-Already approved; only execution required, connected tools cannot dispatch. No Settings/version
-input/new credentials. On result agent verifies all17 public resources/links/hash/warning removal.
-Live site still old until deployment; release workflow does not deploy Pages. No app reapproval.
-Active checkpoint docs/checkpoints/2026-12-04-release-0272-published.md + paired evidence;
-release receipts/public-byte verification under releases/0.27.2. Durable small proofs/site preview:
-deliveries/ewp-0.27.2-public-release-verified. Original candidate9bd5e09 retained separately.
-After live verification choose next feature (zoom indicator, installer/hardware, CLI/analyses)
-from existing proposed queue; no unrelated feature or new manual campaign started here.
+crypto subjects independently verified with gh2.106.1/no PAT. GitHub latest=v0.27.2.
+App source9bd5e093aaaf38d1102e65fef2143eb9a0dc1b16 and tag object79e04dd35bda0e8860cf472e48a999eaeab446de
+unchanged. No rebuild/overwrite/new app test. Candidate-index preserves original staged metadata;
+release index/latest/README record actual publication. Prior deliveries/reports/policy unchanged.
+Owner Pages47358351034 SUCCESS, main/source8f7d325ed40e38887c0a8bc4c808007cd250f0ab.
+All17 live resources exact-byte/SHA256 match rendered/pre-deployment output. Both EN/PL show
+0.27.2 version/tag/download/EXE hash; resolved profile warning absent, backup/format4 advice kept.
+Installer HEAD200/142422862B; prior full download/provenance verification retained, not repeated.
+Publication and website update CLOSED. No pending workflow dispatch/approval/manual app trial.
+Profile0.27.1 steps1–6, plan0.27.2 steps1–3 accepted; GUI-PROFILE-01/02/03 and GUI-PLAN-01 COMPLETE.
+One self-clearing GUI_API_UNAVAILABLE observation remains comment only, no diagnosis requested.
+Gate1444PASS/20SKIP/2knownwarnings, integration19PASS/4deselected, native six phases/installer50/
+filesystem18/AMD import qualification retained. No fresh browser visual/GPU/offline/egress claim.
+Active checkpoint docs/checkpoints/2026-12-04-release-0272-pages-live.md + paired evidence;
+prior release proof under releases/0.27.2. Durable small proofs/site preview/live hashes under
+parent deliveries/ewp-0.27.2-public-release-verified. Original candidate9bd5e09 retained separately.
+Next proposed feature GUI-ZOOM-01 percentage/reset, then installer/hardware and CLI/analyses
+per TODO/roadmap; no feature change or automatic new campaign started by publication verification.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
