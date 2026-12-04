@@ -59,3 +59,18 @@ and [release metadata](https://pypi.org/pypi/pydantic/json) checked2026-12-04 (l
 Retain locked2.13.4/core2.46.4; no upgrade needed for this correction. Earlier same-day OSV154
 inventory and approved third-party/ML/native applicability remain the baseline, not a fresh
 universal vulnerability guarantee. No runtime/model/hardware support change.
+
+## Native trial follow-up
+
+Run47342794624/source1b31146 passed build/installer/filesystem and the first desktop save phase.
+The restore phase failed the synthetic Wait assertion while the backend/UI stayed responsive.
+The self-test stops/drains active polling before injecting artificial busy state; a DispatcherTimer
+callback may already be queued while the in-flight flag is still false. That path can observe the
+real idle backend and cancel the synthetic waiting state. The earlier guard did not drain queued ticks.
+
+The isolated harness now drains the dispatcher at ApplicationIdle priority before checking its
+in-flight flag and injecting busy state. Assertions and production Poll/close behavior are unchanged.
+Fixed-state diagnostics are extended for any repeat failure. This addresses the identified queue
+race; actual corrected Windows results remain required before delivery, not inferred from VM tests.
+Failed artifact SHA2564615ad461043250d9ff45b48633f8195cf26209035d2e7df3538058aae45eb57;
+no attestations/delivery/publication from that failed run. Focused source tests103PASS/1WindowsSKIP.

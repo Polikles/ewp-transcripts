@@ -53,5 +53,12 @@
     "external_requests": 0,
     "scope": "Disposable Chromium, synthetic data and native lifecycle-message adapter; no Windows/ML qualification."
   },
-  "windows": "PENDING native candidate build; owner profile1\u20136 already accepted, only new plan trial remains"
+  "windows": "PENDING native candidate build; owner profile1\u20136 already accepted, only new plan trial remains",
+  "native_first_run": {
+    "run_id": 47342794624,
+    "source_commit": "1b31146cb0d3834928338a6144fbc77f9de05e17",
+    "result": "FAIL restore-phase synthetic Wait assertion after save-phase PASS",
+    "artifact_sha256": "4615ad461043250d9ff45b48633f8195cf26209035d2e7df3538058aae45eb57",
+    "next": "Drain queued DispatcherTimer ticks as well as in-flight polls before injecting artificial busy; assertions retained, no production close change. Corrected Windows run required."
+  }
 }

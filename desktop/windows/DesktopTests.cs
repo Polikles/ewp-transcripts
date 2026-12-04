@@ -31,6 +31,9 @@ sealed partial class DesktopWindow
     async Task PauseTestPolling()
     {
         poll.Stop();
+        // A timer tick can already be queued while ticking is still false. Drain the
+        // dispatcher before checking in-flight polls and injecting synthetic busy state.
+        await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         // Stop prevents future ticks; a previous async Poll may still be awaiting its reply.
         // Drain it before the test injects artificial busy state that the real backend lacks.
         await Until(() => Task.FromResult(!ticking));
@@ -40,6 +43,7 @@ sealed partial class DesktopWindow
         string detail = error.Message + "\n" + backend.Diagnostic;
         if (isolatedTest)
         {
+            detail += "\n" + JsonSerializer.Serialize(new { waiting, closing, ticking, closed, testBusy, notice = message.Text });
             try
             {
                 await CaptureUi("failure");
