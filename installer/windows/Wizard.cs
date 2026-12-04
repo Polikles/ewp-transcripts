@@ -592,7 +592,7 @@ sealed partial class Wizard : Window
         {
             string status = row.GetProperty("status").GetString()!;
             string code = row.GetProperty("code").GetString()!;
-            // Successful dependency checks stay in the technical report. Failures stay actionable.
+            // Successful dependency checks stay in structured diagnostics. Failures stay actionable.
             if (status == "pass" && (code is "vc_runtime" or "media")) continue;
             var grid = new Grid { Margin = new Thickness(0, 5, 0, 5) }; grid.ColumnDefinitions.Add(new ColumnDefinition()); grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(100) });
             var description = new StackPanel { Margin = new Thickness(0, 0, 14, 0) };
