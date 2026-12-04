@@ -216,7 +216,40 @@
     "external_requests": [],
     "synthetic_recordings": 4
   },
-  "native": "PENDING",
+  "native": {
+    "windows-self-test.json": {
+      "result": "PASS",
+      "checks": 52
+    },
+    "desktop-evidence/amd-interface.json": {
+      "result": "PASS",
+      "checks": 89
+    },
+    "desktop-evidence/crash.json": {
+      "result": "PASS",
+      "checks": 86
+    },
+    "desktop-evidence/light-restart.json": {
+      "result": "PASS",
+      "checks": 86
+    },
+    "desktop-evidence/maintenance.json": {
+      "result": "PASS",
+      "checks": 86
+    },
+    "desktop-evidence/restore.json": {
+      "result": "PASS",
+      "checks": 88
+    },
+    "desktop-evidence/save.json": {
+      "result": "PASS",
+      "checks": 85
+    },
+    "amd-evidence/windows-import.json": {
+      "result": "PASS",
+      "checks": 0
+    }
+  },
   "unchanged_pins": {
     "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
     "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
@@ -225,5 +258,33 @@
   },
   "component_review": "same-day154-entry2026-12-04-profile-components.evidence.json reused; no new scan",
   "public_release_approved": false,
-  "public_site_changed": false
+  "public_site_changed": false,
+  "status": "ready; owner scroll check pending",
+  "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "run_id": 47403886771,
+  "crypto_subjects": 9,
+  "delivery_evidence": "2026-12-04-0282-delivery.evidence.json",
+  "ci_summary": {
+    "run_id": 47403886771,
+    "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+    "jobs": {
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "native_job_id": 145289926161,
+    "actual_native_test_summaries": [
+      "19 passed in 43.71s",
+      "1 passed in 66.37s (0:01:06)",
+      "1 passed in 51.63s"
+    ],
+    "candidate_artifact_id": 15878243015,
+    "native_artifact_id": 15879181659,
+    "metadata_release_documentation_tests": 73,
+    "final_local_gate_passed": 1464,
+    "source_blobs_exact": 502,
+    "unchanged_upstream_license_files": 8,
+    "public_release_created": false,
+    "public_website_changed": false
+  }
 }

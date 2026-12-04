@@ -1,14 +1,25 @@
-# Current — 0.28.1 owner1–2 PASS; 0.28.2 scroll boundary, 2026-12-04
+# Current — 0.28.2 scroll candidate READY, owner0.28.1 PASS, 2026-12-04
 
-Owner accepts0.28.1 hardware summary/RAM and fixed-size zoom controls. New GUI-ZOOM-03:
-from175% inclusive, sidebar/recording context/workflow navigation remain in normal page flow
-and scroll away; below175% restore existing responsive sticky behavior. Full/half viewports;
-zoom control stays fixed, player stays in its column. Prior200% acceptance did not cover scrolling.
-No repeat hardware/CLI/ASR/filter campaign. Old0.28.1/0.28.0 assets stay immutable. Public0.27.2/
-latest/site/security unchanged; no0.28.x publication approval. Ollama/all other topics stay later.
-Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md. Scratch /tmp/ewp-0282.GHHRgS.
-Next full local/browser actual-scroll and Windows boundary tests, verified candidate delivery.
-Website content approval rule remains binding; no website edits authorized.
+Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
+recording context/task panels and workflow steps scroll away in normal document flow. Below175%
+restore existing responsive sticky rules. Fixed-size zoom control and left player retained.
+Prior200% acceptance did not cover scrolling; new checks explicitly measure displacement.
+Local1464PASS/21SKIP/2knownwarnings,30guides exact; browser20 cases with four synthetic records,
+actual keyboard170/180/200/500 and modelled-host174/175/full-half geometry PASS,0 JS errors/external page requests.
+Source5575e7a43a9be662205bdb28ab05856655875673, CI47403886771 SUCCESS. Windows52 installer/19 filesystem/six desktop phases with
+actual174/175/200% scrolling/full-half viewports/restore PASS; AMD library import PASS only.
+Nine final-byte crypto subjects independently verified with hashed gh2.106.1/no PAT;502 source
+blobs/eight upstream licenses and README EN then PL exact. Shipped pins unchanged; same-day
+component baseline reused, no new scan/physical GPU/ML/whole-offline claim. Prior integration20
+retained, not repeated: no production media/filesystem change. Fixture wait/reset/CSP corrected,
+no guard weakened. Old0.28.1/0.28.0 archives/index remain immutable.
+Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.2-zoom-scroll/EwP-przewijanie-0.28.2.zip
+ZIP136352680B SHA2567f128bbba9a823eaef01942c84e214cf71be4bc848c0f9a9384ff4bfbd3cf6b9. Instruction parent TEST-PRZEWIJANIA-0.28.2.txt.
+NEXT owner ONLY focused scrolling check at175/200%, full/half, then below175%; no repeat
+hardware/CLI/ASR/filter campaign. GUI-ZOOM-03 owner UI acceptance pending. Public0.27.2/latest/
+site/security unchanged; no0.28.x publication approval/tag/publisher/Pages action. Website rule
+binding. Ollama/all other topics stay later. Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md
+and paired delivery evidence. Disposable server stopped; owned scratch removed after persistence.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 
