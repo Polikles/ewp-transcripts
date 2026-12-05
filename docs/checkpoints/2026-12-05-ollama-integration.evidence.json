@@ -101,5 +101,19 @@
   },
   "native_windows": "PENDING actual CI; includes missing-Ollama GUI state and actual PowerShell wrapper scenarios",
   "real_ollama_inference": "PENDING owner Windows first-install trial",
-  "component_review": "2026-12-05-ollama-components.evidence.json"
+  "component_review": "2026-12-05-ollama-components.evidence.json",
+  "wrapper_core_qualification": {
+    "tool": "PowerShell7.6.10 Linux; disposable; not shipped",
+    "selftest": "PASS",
+    "branches": [
+      "workflow",
+      "metadata",
+      "unavailable",
+      "cloud",
+      "cli-error",
+      "http-error"
+    ],
+    "results": "6PASS; synthetic launcher/server only",
+    "windows_framework": "PENDING new actual CI"
+  }
 }

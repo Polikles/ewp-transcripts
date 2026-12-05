@@ -15,7 +15,9 @@ pytestmark = pytest.mark.skipif(os.name != "nt", reason="Windows PowerShell 5.1 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("mode", ["workflow", "metadata", "unavailable", "cloud", "cli-error"])
+@pytest.mark.parametrize(
+    "mode", ["workflow", "metadata", "unavailable", "cloud", "cli-error", "http-error"]
+)
 def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     calls = []
 
@@ -32,6 +34,11 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
 
         def do_GET(self):
             calls.append(self.path)
+            if mode == "http-error":
+                self.send_response(403)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             self.send_document(
                 {"version": "0.40.21"}
                 if self.path == "/api/version"
@@ -88,11 +95,11 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     ]
     if mode == "metadata":
         args.append("-CheckOnly")
-    if mode == "unavailable":
+    if mode in {"unavailable", "http-error"}:
         args.append("-ExpectUnavailable")
     try:
         process = subprocess.run(args, env=environment, capture_output=True, timeout=60)
-        expected = 1 if mode in {"cloud", "cli-error"} else 0
+        expected = 1 if mode in {"cloud", "cli-error", "http-error"} else 0
         assert process.returncode == expected, process.stdout + process.stderr
         archives = list(isolated.rglob("metadata.zip"))
         assert len(archives) == 1

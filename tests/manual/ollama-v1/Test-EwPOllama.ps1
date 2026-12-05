@@ -15,16 +15,27 @@ $OutputEncoding=[Console]::OutputEncoding
 $ewpVersion='0.29.0'
 
 function Test-EwPEndpoint([string]$Value){
-    $ewpUri=$null
-    if(-not [Uri]::TryCreate($Value,[UriKind]::Absolute,[ref]$ewpUri)){return $false}
-    return ($ewpUri.Scheme -eq 'http' -and $ewpUri.Host -in @('127.0.0.1','localhost','[::1]','::1') -and
-        -not $ewpUri.UserInfo -and -not $ewpUri.Query -and -not $ewpUri.Fragment -and $ewpUri.AbsolutePath -eq '/')
+    # This bounded tester accepts only three literal loopback roots. Avoid differing
+    # Windows Framework/Core Uri overload/path normalization in this syntax guard.
+    $ewpMatch=[regex]::Match($Value,'\Ahttp://(?:127\.0\.0\.1|localhost|\[::1\])(?::([1-9][0-9]{0,4}))?/?\z',[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if(-not $ewpMatch.Success){return $false}
+    return (-not $ewpMatch.Groups[1].Success -or [int]$ewpMatch.Groups[1].Value -le 65535)
 }
 function Get-EwPField($Value,[string]$Name){
     if($null -eq $Value){return $null}
     $ewpProperty=$Value.PSObject.Properties[$Name]
     if($null -ne $ewpProperty){return $ewpProperty.Value}
     return $null
+}
+function Test-EwPConnectionRefused([Exception]$Failure){
+    # Core wraps socket failures differently from Windows Framework. Do not treat
+    # timeout, HTTP rejection, bad JSON or an arbitrary exception as an absent server.
+    for($ewpDepth=0;$null -ne $Failure -and $ewpDepth -lt 8;$ewpDepth++){
+        if($Failure -is [Net.WebException] -and $Failure.Status -in @([Net.WebExceptionStatus]::ConnectFailure,[Net.WebExceptionStatus]::NameResolutionFailure)){return $true}
+        if($Failure -is [Net.Sockets.SocketException] -and $Failure.SocketErrorCode -in @([Net.Sockets.SocketError]::ConnectionRefused,[Net.Sockets.SocketError]::HostNotFound)){return $true}
+        $Failure=$Failure.InnerException
+    }
+    return $false
 }
 function Invoke-EwPMetadata([string]$Path,$Body=$null){
     $ewpRequest=[Net.HttpWebRequest]::Create($Endpoint.TrimEnd('/')+$Path)
@@ -74,12 +85,16 @@ if($SelfTest){
     [void][IO.Directory]::CreateDirectory($ewpTest)
     try{
         foreach($ewpAddress in @('http://127.0.0.1:11434','http://localhost:11434/','http://[::1]:11434')){
-            if(-not(Test-EwPEndpoint $ewpAddress)){throw 'SELFTEST_VALID_ENDPOINT'}
+            if(-not(Test-EwPEndpoint $ewpAddress)){throw ('SELFTEST_VALID_ENDPOINT: '+$ewpAddress)}
         }
-        foreach($ewpAddress in @('https://ollama.com','http://192.0.2.1:11434','http://127.0.0.1/api','http://a:b@localhost','http://localhost/?key=secret','http://localhost/#fragment')){
+        foreach($ewpAddress in @('https://ollama.com','http://192.0.2.1:11434','http://127.0.0.1/api','http://a:b@localhost','http://localhost/?key=secret','http://localhost/#fragment','http://localhost:0','http://localhost:65536')){
             if(Test-EwPEndpoint $ewpAddress){throw 'SELFTEST_ENDPOINT_BOUNDARY'}
         }
         if($null -ne (Get-EwPField ([pscustomobject]@{}) 'missing')){throw 'SELFTEST_MISSING_PROPERTY'}
+        $ewpRefused=[Net.Sockets.SocketException]::new([int][Net.Sockets.SocketError]::ConnectionRefused)
+        if(-not(Test-EwPConnectionRefused ([Exception]::new('synthetic',$ewpRefused)))){throw 'SELFTEST_REFUSAL_CHAIN'}
+        if(Test-EwPConnectionRefused ([Net.WebException]::new('synthetic',[Net.WebExceptionStatus]::Timeout))){throw 'SELFTEST_TIMEOUT_NOT_ABSENCE'}
+        if(Test-EwPConnectionRefused ([Exception]::new('synthetic'))){throw 'SELFTEST_UNKNOWN_NOT_ABSENCE'}
         $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';server_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
         [IO.File]::WriteAllText((Join-Path $ewpTest 'private.txt'),'DO_NOT_EXPORT')
         $ewpZip=Write-EwPMetadataZip $ewpFake $ewpTest
@@ -120,9 +135,7 @@ try{
     $ewpReport.stage='metadata'
     if($ExpectUnavailable){
         $ewpUnavailable=$false
-        try{[void](Invoke-EwPMetadata '/api/version')}catch [Net.WebException]{
-            $ewpUnavailable=$_.Exception.Status -in @([Net.WebExceptionStatus]::ConnectFailure,[Net.WebExceptionStatus]::NameResolutionFailure)
-        }
+        try{[void](Invoke-EwPMetadata '/api/version')}catch{$ewpUnavailable=Test-EwPConnectionRefused $_.Exception}
         if(-not $ewpUnavailable){throw 'SERVER_NOT_CONFIRMED_ABSENT'}
         $ewpReport.checks+=@{name='server_connection_refused';result='PASS'}
     }else{

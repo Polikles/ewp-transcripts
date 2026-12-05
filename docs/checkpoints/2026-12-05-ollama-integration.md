@@ -91,3 +91,20 @@ href. Product route was correct. Assert same-origin exact pathname plus allowed 
 and add exact EN/PL localized href to the browser check. No app guard or help behavior changed.
 The wrapper step moves before desktop so independent PowerShell scenarios run even if a later
 desktop assertion fails. Attestation was correctly skipped; failed bytes will not be delivered.
+
+## Wrapper qualification refinement
+
+Run47515603797: build/wizard/filesystem PASS; Windows PowerShell5.1 SelfTest rejected
+a valid synthetic endpoint with the original Uri guard. The exact failed field was not
+recorded; do not infer a production network failure. Replace that test-only syntax guard
+with an anchored grammar of three literal HTTP loopback roots and explicit1..65535ports.
+Credentials/query/fragment/path/remote/scheme/port0/65536 remain rejected.
+
+Disposable official PowerShell7.6.10 Linux archive SHA256
+e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d verified. Core SelfTest
+and six actual wrapper branches PASS against a synthetic launcher/local HTTP server. This
+revealed a distinct wrapped socket-error shape: absence detection now walks only bounded
+exception types/codes, distinguishes connection refusal from timeout/HTTP403/unknown errors,
+and has synthetic negative checks. No logs/messages are used to classify absence. This
+Core result does not qualify Windows Framework; new Windows CI remains required.
+No shipped dependency/tool/runtime pin or application transport changed in these refinements.
