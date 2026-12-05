@@ -9,6 +9,9 @@ on:
       - 'desktop/**'
       - 'tests/unit/test_desktop_windows.py'
       - 'tests/unit/test_amd*.py'
+      - 'tests/unit/test_ollama*.py'
+      - 'tests/manual/ollama-v1/**'
+      - 'src/ewp_transcripts/ollama*.py'
       - 'tools/build_desktop.py'
       - 'tests/unit/test_distribution*.py'
       - 'tests/unit/test_nvidia_preflight.py'
@@ -161,6 +164,13 @@ jobs:
           $env:UV_PYTHON_PREFERENCE='only-managed'
           & .\installers\extracted\tools\uv.exe run --no-project --python 3.12 --with pytest==9.1.1 python -m pytest -q tests/unit/test_desktop_windows.py
           if($LASTEXITCODE -ne 0){throw 'Native desktop lifecycle regression failed'}
+      - name: Windows PowerShell Ollama owner-test wrapper
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/manual/ollama-v1/Test-EwPOllama.ps1 -SelfTest
+          if($LASTEXITCODE -ne 0){throw 'Ollama wrapper self-test failed'}
+          & .\installers\extracted\tools\uv.exe run --no-project --python 3.12 --with pytest==9.1.1 python -m pytest -q tests/unit/test_ollama_windows.py
+          if($LASTEXITCODE -ne 0){throw 'Ollama wrapper Windows modes failed'}
       - name: Verify experimental AMD ROCm libraries without GPU inference or models
         shell: pwsh
         run: |

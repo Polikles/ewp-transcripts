@@ -16,6 +16,7 @@ from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.domain.automated_translation import AutomatedTranslationProvider
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.translation import Language, TranslationStyle
+from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaTranslationProvider
 from ewp_transcripts.provider_http import open_provider, read_provider_response
 from ewp_transcripts.provider_routing import selected_route
 from ewp_transcripts.translation_dictionary import load_project_translation_dictionary
@@ -222,7 +223,7 @@ class GuiTranslationController:
         api_key: str,
         provider_route: str = "",
     ) -> tuple[AutomatedTranslationProvider, Mapping[str, str] | None]:
-        if provider_name not in {"lm-studio", "openrouter"}:
+        if provider_name not in {"lm-studio", "ollama", "openrouter"}:
             raise GuiTranslationError(
                 "GUI_TRANSLATION_PROVIDER_INVALID", "Unknown translation provider."
             )
@@ -236,6 +237,18 @@ class GuiTranslationController:
                 "Reasoning-token budget must be a non-negative integer.",
             )
         normalized_mode = cast(Literal["json-schema", "json-text", "plain-text"], output_mode)
+        if provider_name == "ollama":
+            return (
+                OllamaTranslationProvider(
+                    OllamaConfig(
+                        model_id=model.strip(),
+                        endpoint=endpoint.strip(),
+                        allow_remote_endpoint=allow_remote_endpoint,
+                        output_mode=normalized_mode,
+                    )
+                ),
+                None,
+            )
         if provider_name == "lm-studio":
             return (
                 LmStudioTranslationProvider(
@@ -270,7 +283,7 @@ class GuiTranslationController:
 def _preflight_provider(provider: Any, environment: Mapping[str, str] | None = None) -> None:
     """Fail before source transfer unless the selected backend and model are usable."""
 
-    if isinstance(provider, LmStudioTranslationProvider):
+    if isinstance(provider, (LmStudioTranslationProvider, OllamaTranslationProvider)):
         provider.preflight(timeout_seconds=3.0)
         return
     source = environment if environment is not None else os.environ

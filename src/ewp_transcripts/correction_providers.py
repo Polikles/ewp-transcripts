@@ -11,6 +11,7 @@ from ewp_transcripts.lm_studio_adapter import (
     LmStudioAdapterConfig,
     LmStudioCorrectionProvider,
 )
+from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaCorrectionProvider
 from ewp_transcripts.openrouter_adapter import (
     OpenRouterAdapterConfig,
     OpenRouterCorrectionProvider,
@@ -23,6 +24,19 @@ def create_correction_provider(
     """Construct only an explicitly configured provider without making an API call."""
 
     correction = config.correction
+    if correction.provider == "ollama":
+        try:
+            return OllamaCorrectionProvider(
+                OllamaConfig(
+                    model_id=correction.model,
+                    endpoint=correction.ollama_endpoint,
+                    allow_remote_endpoint=correction.allow_remote_endpoint,
+                    output_mode=correction.output_mode,
+                    temperature=correction.temperature,
+                )
+            )
+        except ValueError as error:
+            raise InvalidConfigurationError("Invalid Ollama correction configuration") from error
     if correction.provider == "lm-studio":
         try:
             adapter_config = LmStudioAdapterConfig(

@@ -22,6 +22,8 @@ The shortest local workflow is Transcribe → Source review & export. Correction
 - [Troubleshooting](troubleshooting.md), [Windows setup](windows-native.md) and [Ubuntu upgrade recovery](ubuntu-upgrade.md).
 - [Command-line reference](cli.md): configuration, command families and safe terminal examples.
 
+- [Ollama: install and use local text models](ollama.md), including standalone chat/CLI use.
+
 ## Recommended hardware
 
 For fully local transcription, I recommend an **NVIDIA RTX 30xx-series GPU or newer with

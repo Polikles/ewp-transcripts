@@ -92,6 +92,7 @@ from ewp_transcripts.domain.errors import (
 )
 from ewp_transcripts.domain.translation import TranscriptTranslation, TranslationStyle
 from ewp_transcripts.lm_studio_adapter import is_loopback_endpoint
+from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaTranslationProvider
 from ewp_transcripts.provider_routing import consent_route
 from ewp_transcripts.revision_editor import open_review_in_editor, require_review_change
 from ewp_transcripts.translation_benchmark import (
@@ -602,12 +603,14 @@ class RequestedCorrectionConsent(StrEnum):
 
 class RequestedCorrectionProvider(StrEnum):
     LM_STUDIO = "lm-studio"
+    OLLAMA = "ollama"
     OPENROUTER = "openrouter"
 
 
 class RequestedTranslationProvider(StrEnum):
     MOCK = "mock"
     LM_STUDIO = "lm-studio"
+    OLLAMA = "ollama"
 
 
 class RequestedTranslationOutputMode(StrEnum):
@@ -749,24 +752,24 @@ def translate_automate_command(
         typer.Option("--provider", help="Automated translation provider."),
     ] = RequestedTranslationProvider.MOCK,
     model: Annotated[
-        str | None, typer.Option("--model", help="Exact LM Studio model identifier.")
+        str | None, typer.Option("--model", help="Exact installed local model identifier.")
     ] = None,
     endpoint: Annotated[
-        str,
-        typer.Option("--endpoint", help="Exact LM Studio OpenAI-compatible API root."),
-    ] = "http://127.0.0.1:1234/v1",
+        str | None,
+        typer.Option("--endpoint", help="Local API address; defaults to the selected provider."),
+    ] = None,
     allow_remote_endpoint: Annotated[
         bool,
         typer.Option(
             "--allow-remote-endpoint",
-            help="Explicitly allow a non-loopback LM Studio HTTP(S) endpoint.",
+            help="Explicitly allow a non-loopback local HTTP(S) API endpoint.",
         ),
     ] = False,
     output_mode: Annotated[
         RequestedTranslationOutputMode,
         typer.Option(
             "--output-mode",
-            help="LM Studio output mode: json-schema, json-text, or plain-text.",
+            help="Local provider output mode: json-schema, json-text, or plain-text.",
         ),
     ] = RequestedTranslationOutputMode.JSON_SCHEMA,
     context_units: Annotated[
@@ -846,15 +849,25 @@ def translate_automate_command(
             provider = DeterministicMockTranslationProvider()
         else:
             if model is None:
-                raise ValueError("LM Studio automated translation requires --model")
-            provider = LmStudioTranslationProvider(
-                LmStudioTranslationConfig(
-                    model_id=model,
-                    endpoint=endpoint,
-                    allow_remote_endpoint=allow_remote_endpoint,
-                    output_mode=output_mode.value,
+                raise ValueError("Local automated translation requires --model")
+            if requested_provider is RequestedTranslationProvider.OLLAMA:
+                provider = OllamaTranslationProvider(
+                    OllamaConfig(
+                        model_id=model,
+                        endpoint=endpoint or "http://127.0.0.1:11434",
+                        allow_remote_endpoint=allow_remote_endpoint,
+                        output_mode=output_mode.value,
+                    )
                 )
-            )
+            else:
+                provider = LmStudioTranslationProvider(
+                    LmStudioTranslationConfig(
+                        model_id=model,
+                        endpoint=endpoint or "http://127.0.0.1:1234/v1",
+                        allow_remote_endpoint=allow_remote_endpoint,
+                        output_mode=output_mode.value,
+                    )
+                )
         consent_choice = _translation_consent_choice(config, provider, consent)
         if isinstance(provider, LmStudioTranslationProvider):
             provider.preflight()
@@ -1670,7 +1683,9 @@ def revise_correct_command(
     ] = None,
     provider_name: Annotated[
         RequestedCorrectionProvider,
-        typer.Option("--provider", help="Correction API provider: lm-studio or openrouter."),
+        typer.Option(
+            "--provider", help="Correction API provider: lm-studio, ollama or openrouter."
+        ),
     ] = RequestedCorrectionProvider.LM_STUDIO,
     model: Annotated[
         str | None,
@@ -1684,7 +1699,7 @@ def revise_correct_command(
         bool,
         typer.Option(
             "--allow-remote-endpoint",
-            help="Explicitly allow a non-loopback LM Studio HTTP(S) endpoint.",
+            help="Explicitly allow a non-loopback local HTTP(S) API endpoint.",
         ),
     ] = False,
     allow_cloud: Annotated[
@@ -1756,6 +1771,8 @@ def revise_correct_command(
             endpoint_key = (
                 "openrouter_endpoint"
                 if provider_name is RequestedCorrectionProvider.OPENROUTER
+                else "ollama_endpoint"
+                if provider_name is RequestedCorrectionProvider.OLLAMA
                 else "endpoint"
             )
             overrides[endpoint_key] = endpoint

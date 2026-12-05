@@ -17,7 +17,7 @@ The source language selects PL → EN or EN → PL. A direction change needs exp
 
 ## 3. Generate candidate
 
-For assistance, select OpenRouter or a separately hosted LM Studio endpoint and its exact model. Check readiness, expand the optional project translation dictionary if needed, and read the disclosure. The shared OpenRouter key serves ASR/correction/translation, but each operation has its own data and consent scope.
+For assistance, select OpenRouter or a separately hosted LM Studio or Ollama endpoint and its exact model. For Ollama, start with the [installation and local-model guide](ollama.md). Check readiness, expand the optional project translation dictionary if needed, and read the disclosure. The shared OpenRouter key serves ASR/correction/translation, but each operation has its own data and consent scope.
 
 After explicit consent, Generate translation candidate sends source text, not audio, in this stage. OpenRouter may bill the request. A project dictionary supplies approved terms/conventions for the selected direction; it does not guarantee meaning or fluency. Missing consent highlights its checkbox. Success records the candidate in the queue and disables accidental duplicate generation for that state.
 

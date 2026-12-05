@@ -768,3 +768,10 @@ authorization during project benchmarking.
 
 For later benchmark feedback, use
 [`../WSL config/FEEDBACK_FOR_V2.md`](../WSL%20config/FEEDBACK_FOR_V2.md).
+
+### Ollama local correction and translation
+
+The installed CLI supports `--provider ollama` for `revise correct` and `translate automate`.
+Use an exact downloaded local tag and scoped consent. The default native server address is
+`http://127.0.0.1:11434`; `--endpoint` and deliberate remote opt-in are available. No key or
+automatic model pull is involved. [Installation, standalone chat/CLI and full EwP examples](../docs/gui/ollama.md).

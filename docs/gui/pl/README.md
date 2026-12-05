@@ -22,6 +22,8 @@ Najkrótsza lokalna ścieżka to Transkrypcja → Weryfikacja i eksport źródł
 - [Rozwiązywanie problemów](troubleshooting.md), [instalacja Windows](windows-native.md) i [naprawa po aktualizacji Ubuntu](ubuntu-upgrade.md).
 - [Obsługa z terminala](cli.md): konfiguracja, grupy poleceń i przykłady bezpiecznego użycia.
 
+- [Ollama: instalacja i lokalne modele tekstowe](ollama.md), także do samodzielnego czatu i pracy w terminalu.
+
 ## Zalecany sprzęt
 
 Do w pełni lokalnej transkrypcji zalecam **kartę NVIDIA RTX serii 30xx lub nowszą z co

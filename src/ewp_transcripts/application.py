@@ -695,6 +695,9 @@ def _authorize_correction_provider(
     )
     if decision.persist_scope is not None:
         persist_correction_consent(config.correction.consent_store, decision.persist_scope)
+    prepare = getattr(provider, "prepare_operation", None)
+    if callable(prepare):
+        prepare()
 
 
 def apply_mock_correction(
@@ -1151,6 +1154,9 @@ def _authorize_translation_provider(
     )
     if decision.persist_scope is not None:
         persist_translation_consent(store, decision.persist_scope)
+    prepare = getattr(provider, "prepare_operation", None)
+    if callable(prepare):
+        prepare()
 
 
 def process_automated_translation_batch(

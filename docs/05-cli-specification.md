@@ -268,7 +268,7 @@ transcriber revise correct RESULTS_JSON [OPTIONS]
 parent revision. Without `--revision`, it creates a base-relative revision. With an
 explicit revision JSON, correction starts from that effective text and publishes a
 complete standalone child snapshot with exact parent ID, number, and SHA-256. It supports
-explicitly configured LM Studio and OpenRouter providers. Loopback is the local default;
+explicitly configured LM Studio, Ollama and OpenRouter providers. Loopback is the local default;
 remote or cloud use requires the corresponding separate opt-in.
 
 ```text
@@ -459,3 +459,14 @@ outside the MVP and requires separate confirmation.
 A prompt is allowed only when stdin and stderr are TTYs. MVP decisions should have a deterministic default or require a flag.
 
 In non-interactive mode, a missing required decision fails the affected job instead of blocking the process.
+
+## Ollama local text provider
+
+`revise correct` and `translate automate` accept `--provider ollama --model EXACT_LOCAL_TAG`.
+The default endpoint is `http://127.0.0.1:11434`; `--endpoint` overrides it. No API key is read.
+Normal API consent applies before operation preparation. Native `/api/tags` and `/api/show`
+metadata bind the advertised local digest before any text request. Changed digests invalidate
+resume/prompt identity. `/api/chat` uses non-streaming output, explicit schema/mode, disabled
+thinking/tools and no silent input truncation; source/revision/translation contracts are unchanged.
+No model pull or automatic provider fallback occurs.
+See the [installation and usage guide](gui/ollama.md).

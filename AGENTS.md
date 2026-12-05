@@ -8,33 +8,25 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — 0.28.2 Release AND Pages COMPLETE, 2026-12-05
+# Current — E05 Ollama integration AUTHORIZED, 2026-12-05
 
-Owner publisher47506043220 SUCCESS at source836d7b3adc3164c3ace91371ca5601a0b434aa4c.
-Release470199895 / v0.28.2 published2026-12-05T09:49:31Z; GitHub latest selects0.28.2.
-Attested app source5575e7a43a9be662205bdb28ab05856655875673; annotated tag827ab36614bdd916b24f1e32863497b6f3214ed8 unchanged.
-Receipt15925939785 matches API, owner, run/source and eleven digests. Eleven full anonymous
-public downloads + nine exact-source/ref/workflow/hosted-runner crypto subjects and bootstrap
-URL/hash checks PASS. Original staged index preserved as releases/0.28.2/candidate-index.json.
-README/latest/versioned index select0.28.2. Do NOT rerun the publisher for this published version.
-Owner Pages47507104219 SUCCESS on sourceba2b3fb6cea13810b5893491e06597f995b2d406;
-build145633801984/deploy145633857216 succeeded. All17 live public resources returned200 and
-match rendered bytes/hashes. EN/PL show0.28.2, exact release/download URLs and EXE digest;
-anonymous installer HEAD200/142448462B. Approved source/layout/assets and historical rollback
-advice before0.27.2 unchanged. Release, README/index/latest and live site now agree.
-No remaining owner publication action/approval/installer download or manual regression.
-No need to deploy the closing documentation commit; rendered content is unchanged.
+Owner authorizes optional Ollama local correction/translation integration and complete EN/PL
+installation/startup/use instructions, including standalone usage outside EwP. Owner currently
+has no Ollama installed on the Windows workstation: prepare a clean-install scenario and
+synthetic connection/correction/translation checks, then a qualified Windows test candidate.
+Use existing faithful repair/translation/review/provenance/consent contracts and installed CLI;
+no ASR adapter or automatic server/model installation/pull, no paid/cloud call. Loopback default,
+explicit remote boundary only, reject advertised remote/cloud models before transcript transfer.
+Research current official API/structured output/local-only configuration; review components.
+Next: design/tests -> implementation -> synchronized docs/packaged guides -> local/browser/native
+qualification -> immutable owner package/instructions. New candidate planned0.29.0. No public
+publication authorization for this new version. Website copy/layout remains frozen.
+No subagents authorized. Current task checkpoint docs/checkpoints/2026-12-05-ollama-integration.md.
 
-Owner0.28.0 steps1–4,0.28.1 steps1–2 and0.28.2 scrolling correction PASS; batch complete.
-Tooling gate1470PASS/21SKIP/2knownwarnings retained; focused86PASS. Existing bounded Windows,
-browser and integration evidence remains separate; no new native/GPU/offline/egress/visual claim.
-No installer rebuild, binary replacement, source-tag move, report/policy or shipped-pin change.
-Small public proofs retained in parent deliveries/ewp-0.28.2-public-release-verified.
-Website content rule binding. Ollama, SEC-02, Store and other retained topics remain later;
-next feature/research scope is not selected by this verification. Do not start a new batch.
-Checkpoint docs/checkpoints/2026-12-05-release-0282-pages-live.md and paired evidence.
-Parent PAGES-0.28.2-DLA-WLASCICIELA.txt and PLAN-EwP-AKTUALNY.txt record closure.
-Earlier snapshots below are historical.
+Public0.28.2 Release470199895 publisher47506043220 and Pages47507104219 are COMPLETE; all11
+public assets/nine crypto subjects/17 live resources verified. Preserve original bytes/tag/receipts,
+security report/policy and model/runtime pins. Later SEC-02/Store/audio/artwork/signing stay later.
+Earlier snapshots below are historical; this new owner scope supersedes the old stop-after-release.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

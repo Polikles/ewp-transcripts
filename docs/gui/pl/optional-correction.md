@@ -13,9 +13,11 @@ Wybierz nagranie z ukończonym ASR. Pola wyboru służą do zbiorczych operacji 
 
 ## 2. Wybierz dostawcę i słownik
 
-Wybierz OpenRouter ze wspólnym kluczem albo osobno uruchomiony serwer LM Studio z dokładnym adresem i modelem. Instalator programu nie instaluje LM Studio ani jego modeli. Zgodna odpowiedź nie dowodzi dobrej jakości modelu. Dotychczas sprawdzone modele lokalne nadal wymagają dokładnej weryfikacji.
+Wybierz OpenRouter ze wspólnym kluczem albo osobno uruchomiony serwer LM Studio lub Ollama z dokładnym adresem i modelem. Instalator programu nie instaluje serwera tekstowego ani jego modeli. Zgodna odpowiedź nie dowodzi dobrej jakości modelu. Dotychczas sprawdzone modele lokalne nadal wymagają dokładnej weryfikacji.
 
 Przed generowaniem sprawdź gotowość. Test nie wysyła transkrypcji. Zdalny punkt końcowy wymaga osobnej świadomej decyzji o przekazaniu danych. Opcjonalny słownik korekty wybierz według konkretnej wersji; jego ustawienia rozwijaj w razie potrzeby. Słownik korekty dotyczy terminów języka źródłowego, a nie kierunku tłumaczenia.
+
+Dla Ollama wykonaj [instalację i konfigurację](ollama.md), wczytaj listę modeli lokalnych i wybierz zainstalowany model tekstowy.
 
 ## 3. Wygeneruj wstępną korektę
 

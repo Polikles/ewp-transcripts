@@ -1910,3 +1910,59 @@ def test_provider_catalog_requires_csrf_before_any_external_lookup(monkeypatch, 
     response = handler._write_response.call_args.args[0]
     assert response.status == (200 if token == "expected" else 403)
     assert lookup.call_count == (1 if token == "expected" else 0)
+
+
+@pytest.mark.parametrize("token", ["expected", "wrong"])
+def test_ollama_model_list_requires_csrf_and_reads_only_metadata(monkeypatch, token):
+    client = Mock()
+    client.models.return_value = [{"id": "synthetic:local", "digest": "a" * 64, "bytes": 500}]
+    factory = Mock(return_value=client)
+    monkeypatch.setattr("ewp_transcripts.web_server.OllamaClient", factory)
+    body = b'{"endpoint":"http://127.0.0.1:11434","allow_remote_endpoint":false}'
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(server_port=8765, gui_csrf_token="expected")
+    handler.path = "/api/v1/ollama/models"
+    handler.headers = Message()
+    for name, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": str(len(body)),
+        "X-EWP-CSRF": token,
+    }.items():
+        handler.headers[name] = value
+    handler.rfile = BytesIO(body)
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == (200 if token == "expected" else 403)
+    assert factory.call_count == (1 if token == "expected" else 0)
+    if token == "expected":
+        factory.assert_called_once_with("http://127.0.0.1:11434", allow_remote=False)
+        client.models.assert_called_once_with()
+        assert json.loads(response.body)["provider"] == "ollama"
+
+
+@pytest.mark.parametrize("operation", ["corrections", "translations"])
+def test_ollama_generation_keeps_local_gpu_busy_guard(operation):
+    body = b'{"provider":"ollama"}'
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(
+        server_port=8765,
+        gui_csrf_token="expected",
+        gui_transcriptions=SimpleNamespace(jobs=lambda: [SimpleNamespace(status="queued")]),
+    )
+    handler.path = f"/api/v1/{operation}/generate"
+    handler.headers = Message()
+    for name, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": str(len(body)),
+        "X-EWP-CSRF": "expected",
+    }.items():
+        handler.headers[name] = value
+    handler.rfile = BytesIO(body)
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == 400
+    assert json.loads(response.body)["error"]["code"] == "GUI_GPU_BUSY"

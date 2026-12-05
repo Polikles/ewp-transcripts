@@ -66,7 +66,7 @@ class GuiCorrectionController:
     ) -> dict[str, Any]:
         """Check the exact configured backend and model without sending transcript text."""
 
-        if provider_name not in {"lm-studio", "openrouter"}:
+        if provider_name not in {"lm-studio", "ollama", "openrouter"}:
             raise GuiCorrectionError("GUI_CORRECTION_PROVIDER_INVALID", "Unknown provider")
         if not model.strip():
             raise GuiCorrectionError("GUI_CORRECTION_MODEL_REQUIRED", "Model is required")
@@ -75,8 +75,10 @@ class GuiCorrectionController:
             "model": model.strip(),
             "allow_remote_endpoint": allow_remote_endpoint,
         }
-        if provider_name == "lm-studio":
-            updates["endpoint"] = endpoint.strip()
+        if provider_name in {"lm-studio", "ollama"}:
+            updates["ollama_endpoint" if provider_name == "ollama" else "endpoint"] = (
+                endpoint.strip()
+            )
         else:
             updates["openrouter_routes"] = {
                 model.strip(): selected_route(model.strip(), provider_route)
@@ -170,7 +172,7 @@ class GuiCorrectionController:
                 "GUI_CORRECTION_CONFIRMATION_REQUIRED",
                 "Confirm provider disclosure and non-final candidate review requirements.",
             )
-        if provider_name not in {"lm-studio", "openrouter"}:
+        if provider_name not in {"lm-studio", "ollama", "openrouter"}:
             raise GuiCorrectionError("GUI_CORRECTION_PROVIDER_INVALID", "Unknown provider")
         if not model.strip():
             raise GuiCorrectionError("GUI_CORRECTION_MODEL_REQUIRED", "Model is required")
@@ -208,8 +210,10 @@ class GuiCorrectionController:
             "model": model.strip(),
             "allow_remote_endpoint": allow_remote_endpoint,
         }
-        if provider_name == "lm-studio":
-            correction_updates["endpoint"] = endpoint.strip()
+        if provider_name in {"lm-studio", "ollama"}:
+            correction_updates["ollama_endpoint" if provider_name == "ollama" else "endpoint"] = (
+                endpoint.strip()
+            )
         else:
             correction_updates["openrouter_routes"] = {
                 model.strip(): selected_route(model.strip(), provider_route)
@@ -274,6 +278,9 @@ def _preflight_provider(
 ) -> None:
     """Fail quickly when credentials, backend, or exact model are unavailable."""
 
+    if provider.provider_id == "ollama":
+        provider.preflight(timeout_seconds=3.0)
+        return
     headers = {"Accept": "application/json"}
     if provider.provider_id == "openrouter":
         source = environment if environment is not None else os.environ

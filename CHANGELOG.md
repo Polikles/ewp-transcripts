@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.0 — 2026-12-05
+
+- Add optional local Ollama correction and translation with metadata-only model discovery, exact model selection, scoped consent, local-model checks and digest-bound resume/provenance. Reuse faithful response validation without model downloads or cloud fallback.
+- Add bilingual Ollama installation, standalone usage and EwP GUI/CLI instructions. Restore provider selections before dependent model/endpoint fields.
+
 - Fix publication of concise release descriptions without requiring a signing-status keyword; preserve candidate identity, provenance, source-tag and draft readback checks.
 
 ## 0.28.2 — 2026-12-04

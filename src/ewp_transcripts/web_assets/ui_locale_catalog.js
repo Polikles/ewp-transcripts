@@ -2585,3 +2585,78 @@ for(const [en,pl] of [
  ["Some recordings have no current plan. Plan the remaining recordings before adding jobs.","Niektóre nagrania nie mają aktualnego planu. Zaplanuj je przed dodaniem zadań do kolejki."]
 ]) guiPolish.set(en,pl);
 guiPolishErrorDescriptions.set("GUI_PLAN_CHANGED_REVIEW_REQUIRED","Zapisany plan nie jest już aktualny. Zaplanuj to nagranie ponownie i sprawdź nowy plan.");
+
+// Ollama setup/discovery copy; model IDs and server content are never translated.
+for (const [en, pl] of [
+  [
+    "Ollama (local)",
+    "Ollama (lokalny)"
+  ],
+  [
+    "Exact Ollama model ID",
+    "Dokładny identyfikator modelu Ollama"
+  ],
+  [
+    "Ollama server address",
+    "Adres serwera Ollama"
+  ],
+  [
+    "Installed Ollama models",
+    "Zainstalowane modele Ollama"
+  ],
+  [
+    "Load local models",
+    "Wczytaj modele lokalne"
+  ],
+  [
+    "Choose an installed local model",
+    "Wybierz zainstalowany model lokalny"
+  ],
+  [
+    "Local model list not loaded",
+    "Lista modeli lokalnych nie została wczytana"
+  ],
+  [
+    "Reading local model metadata",
+    "Odczytywanie metadanych modeli lokalnych"
+  ],
+  [
+    "Local model list loaded; choose a model and check connection",
+    "Lista modeli lokalnych wczytana. Wybierz model i sprawdź połączenie"
+  ],
+  [
+    "No local models found. Download a text model in Ollama, then reload this list.",
+    "Nie znaleziono modeli lokalnych. Pobierz model tekstowy w Ollama, a następnie odśwież tę listę."
+  ],
+  [
+    "Install and configure Ollama",
+    "Zainstaluj i skonfiguruj Ollama"
+  ],
+  [
+    "Allow a non-loopback local API endpoint.",
+    "Zezwól na adres lokalnego API poza tym komputerem."
+  ],
+  [
+    "Ollama must be installed and running separately. This check reads model metadata only; it sends no transcript and downloads no model.",
+    "Ollama musi być osobno zainstalowane i uruchomione. Ten test odczytuje tylko metadane modeli; nie wysyła transkrypcji ani nie pobiera modeli."
+  ],
+  [
+    " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the correction.",
+    " Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować korektę."
+  ],
+  [
+    " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the translation.",
+    " Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować tłumaczenie."
+  ]
+]) guiPolish.set(en, pl);
+guiPolishErrorDescriptions.set("OLLAMA_UNAVAILABLE", "Uruchom Ollama i sprawdź adres serwera.");
+guiPolishErrorDescriptions.set("OLLAMA_MODEL_MISSING", "Wybrany model nie jest zainstalowany. Pobierz go w Ollama i sprawdź ponownie.");
+guiPolishErrorDescriptions.set("OLLAMA_CLOUD_MODEL", "Wybierz pobrany lokalnie model Ollama. Ten adapter nie obsługuje modeli chmurowych.");
+guiPolishErrorDescriptions.set("OLLAMA_MODEL_INVALID", "Sprawdź model. Wymagany jest zainstalowany model generujący tekst.");
+guiPolishErrorDescriptions.set("OLLAMA_MODEL_CHANGED", "Model zmienił się podczas pracy. Rozpocznij operację ponownie.");
+guiPolishErrorDescriptions.set("OLLAMA_RESPONSE_TRUNCATED", "Ollama nie zakończyło odpowiedzi. Wynik nie został przyjęty.");
+guiPolishErrorDescriptions.set("OLLAMA_RESPONSE_INVALID", "Ollama zwróciło nieprawidłową odpowiedź.");
+guiPolishErrorDescriptions.set("OLLAMA_TIMEOUT", "Upłynął czas oczekiwania na odpowiedź Ollama.");
+guiPolishErrorDescriptions.set("OLLAMA_PREFLIGHT_REQUIRED", "Sprawdź połączenie i model lokalny przed rozpoczęciem operacji.");
+guiPolishErrorDescriptions.set("OLLAMA_HTTP_REJECTED", "Ollama odrzuciło żądanie. Sprawdź model i konfigurację.");
+guiPolishErrorDescriptions.set("GUI_OLLAMA_ENDPOINT_INVALID", "Nieprawidłowy adres serwera Ollama.");

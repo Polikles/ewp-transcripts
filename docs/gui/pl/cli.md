@@ -98,3 +98,9 @@ uv run --locked transcriber translate export "translations" --format srt --forma
 ```
 
 Pomoc dostawcy uruchamia `revise correct` lub `translate automate`. Przed płatnym wywołaniem przeczytaj ich `--help`, warunki przekazania danych i jawne opcje chmurowe. GUI prowadzi przez wspólny klucz i zgody zadań. Powyższy przykład lokalny nie wymaga klucza API.
+
+## Operacje tekstowe przez Ollama
+
+Dla `revise correct` i `translate automate` użyj `--provider ollama --model DOKLADNY_TAG_LOKALNY`.
+Domyślny serwer to `http://127.0.0.1:11434`; klucz API nie jest potrzebny, a pobieranie modeli jest ręczne.
+Zobacz [instalację, samodzielne użycie i przykłady CLI](ollama.md).

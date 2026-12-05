@@ -43,7 +43,9 @@ The combined batch and its presentation corrections are accepted. Release 0.28.2
 on 2026-12-05; public downloads and attestations passed independent verification. Repository
 metadata and the live EN/PL website agree on 0.28.2. Pages 47507104219 and all 17 live
 resource/version/link/hash checks passed; this release has no remaining publication action.
-Ollama and all other retained topics remain later.
+Ollama integration is the current authorized batch: optional correction/translation, separate
+installation instructions and a fresh-install Windows trial. Candidate0.29.0 qualification is
+tracked in [the checkpoint](checkpoints/2026-12-05-ollama-integration.md). Other retained topics remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
 
@@ -81,7 +83,7 @@ combined owner testing passed. Future Store integration reuses the same policy.
 | STORE-01: MSIX / Microsoft Store | Independent distribution in addition to EXE; solo individual account, Store signing/update delivery, optional local-model wizard and separate cloud/local hardware listing. [Research plan](MSIX_STORE_PLAN.md); no Store publication yet. |
 | HWPOL-01: shared hardware policy | Reconcile EXE/Store diagnostics with current documented recommendations: 8+ cores, 32 GB RAM, RTX 30xx+ and 12+ GB VRAM. Keep actual architecture/driver/runtime checks distinct from advice; no physical qualification claim. |
 | INST-01: quick update | Version-aware quick update / repair-reinstall / newer-installer entry; Other actions opens the full wizard. |
-| Ollama/local API adapters | Retain optional Ollama expansion. LM Studio/OpenRouter already exist. |
+| Ollama/local API adapters | E05 in progress: native local text API, EN/PL setup and owner first-install trial. LM Studio/OpenRouter remain available. |
 | Alignment/timing | Focused improvements only; no manual timing override editor. |
 | Core CLI directory discovery | FR-A05/ADR-0017: content-based ffprobe discovery, safe non-media skips/probe reuse. Follow with documentation/CLI pipeline review. The installed app must continue to expose CLI usage. |
 | Advanced channels | Crosstalk/deduplication, explicit channel/speaker topology and surround; preserve legitimate repetitions and sources. |
@@ -147,7 +149,7 @@ R07/R09/R10 retained within bounded channels/audio/subtitle work; R11 authoring 
 delivered, bilingual removed; R12 native delivered; R13 distribution and public0.27.0 delivered,
 Store research added, Docker removed; R14 selected cleanup/aliases delivered, extra scheduling removed;
 R15 artist independent, GH Pages now required. E01/E02/E06/E09 delivered; E03/E04/E07 outside scope;
-E05 Ollama later; E08/E10 removed; E11 timing retained; E12 separate reader stage removed; E13 highlighting removed.
+E05 Ollama implementation/trial in progress; E08/E10 removed; E11 timing retained; E12 separate reader stage removed; E13 highlighting removed.
 
 ## Historical scope records
 

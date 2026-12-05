@@ -25,6 +25,7 @@ GUIDE_FILES = {
         "cli",
         "ubuntu-upgrade",
         "windows-native",
+        "ollama",
     )
 }
 

@@ -1,0 +1,74 @@
+EwP 0.29.0 — Ollama: pierwsza instalacja i próba integracji
+
+Cel: połączyć osobno zainstalowane Ollama z korektą i tłumaczeniem EwP.
+Nie trzeba ponawiać ASR, testów filtra ani deinstalacji. Ta paczka jest kandydatem
+testowym; publikacja nowego wydania będzie osobną decyzją po wyniku próby.
+
+Skrypt nie instaluje programów/modeli, nie zmienia zapory ani ustawień systemu,
+nie wymaga UAC i nie czyta Twoich nagrań, transkrypcji ani kluczy. Działa tylko
+z serwerem HTTP loopback. W trybie generowania wysyła do niego dołączony, krótki
+syntetyczny tekst EN i tworzy wstępną korektę oraz tłumaczenie EN → PL.
+PASS oznacza wykonanie operacji i walidację pochodzenia/formatu, a nie ocenę
+jakości językowej, całego ruchu sieciowego ani pełnej prywatności kodu Ollama.
+
+0. Zachowaj własną kopię zapisanej pracy. Zaktualizuj EwP do dołączonej wersji
+   0.29.0, a następnie zamknij EwP przed poleceniami skryptu. CLI i GUI używają
+   wspólnej blokady aplikacji. W przykładach zmień tylko ścieżkę instalacji.
+   W PowerShell przejdź do katalogu z tą instrukcją i skryptem.
+
+1. Sprawdź skrypt i stan przed pierwszą instalacją Ollama:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -SelfTest
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts' -ExpectUnavailable
+
+   Oczekiwane: PASS w obu poleceniach. Jeśli Ollama jest już uruchomione,
+   pomiń -ExpectUnavailable; nie wyłączaj innej usługi tylko dla tego testu.
+   W EwP wybór Ollama i próba wczytania modeli przed jego instalacją powinny
+   pokazać czytelny błąd braku połączenia, bez zawieszenia i pobierania modeli.
+   Ponownie zamknij EwP przed kolejnymi poleceniami testowymi.
+
+2. Wykonaj instrukcję „Ollama: instalacja, uruchomienie i lokalne modele tekstowe”
+   dołączoną do paczki jako Ollama-PL.md (wersja EN: Ollama-EN.md).
+   Ta sama instrukcja jest w pomocy EwP pod przyciskiem konfiguracji Ollama.
+   Obejmuje ręczne pobranie Ollama, OLLAMA_NO_CLOUD=1, ponowne uruchomienie
+   serwera i pobranie przykładowego qwen3:8b. Lokalny model nie wymaga konta.
+   Sprawdź samodzielny czat poleceniem z instrukcji. Potem zamknij sam czat;
+   serwer Ollama pozostaw uruchomiony. Pobieranie i generowanie mogą potrwać.
+
+3. Przy zamkniętym EwP sprawdź metadane, a potem wykonaj syntetyczne operacje:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts' -CheckOnly
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts'
+
+   Oczekiwane: PASS. Pierwsze polecenie nie generuje tekstu. Drugie korzysta
+   wyłącznie z results.synthetic.json, tworzy propozycje, sprawdza ich dostawcę
+   i sumę modelu oraz zachowanie źródła i jednorazową zgodę. Nie zatwierdza
+   automatycznie korekty ani tłumaczenia. Gdy model nie przestrzega formatu,
+   test ma prawo zwrócić FAIL; to wynik do przeglądu, nie powód do reinstalacji.
+   Każde wywołanie zapisuje osobny metadata ZIP z datą na Pulpicie.
+
+4. Uruchom EwP i na wcześniej ukończonym, krótkim nagraniu sprawdź GUI:
+   a) W opcjonalnej korekcie wybierz Ollama, wczytaj listę modeli, wybierz
+      qwen3:8b i sprawdź połączenie. Nie powinno być pytania o klucz API.
+   b) Wyraź zgodę i wygeneruj wstępną korektę. Sprawdź, czy otwiera się
+      w zwykłym przeglądzie i nie staje się sama ręcznie zatwierdzonym wynikiem.
+   c) W opcjonalnym tłumaczeniu wybierz Ollama i ten sam model, sprawdź
+      połączenie, ustaw przeciwny język PL/EN i wygeneruj propozycję po zgodzie.
+      Otwórz ją w przeglądzie tłumaczenia. Oceń także sens odpowiedzi.
+   d) Zapisz pracę i uruchom EwP ponownie. Dostawca, adres i model powinny
+      zostać zachowane w obu formularzach; potwierdzenie przekazania danych
+      powinno wymagać ponownego zaznaczenia. Import/otwarcie nie uruchamia
+      samo generowania ani pobierania. Lista modeli może wymagać odświeżenia.
+
+   Nie uruchamiaj równolegle lokalnego ASR. Ollama może zajmować VRAM także
+   po odpowiedzi; „ollama stop qwen3:8b” zwalnia model bez usuwania plików.
+
+Wynik: podaj w czacie wersję Ollama i PASS/FAIL dla 1–4 (przy 4: a–d).
+Przy FAIL podaj numer punktu, kod błędu i zachowanie. Prześlij tylko utworzone
+metadata ZIP do incoming/0.29.0-ollama. Nie przesyłaj nagrań, własnych wyników,
+profilu, kluczy ani plików z PRIVATE w nazwie. Prywatne syntetyczne logi zostają
+w lokalnym katalogu EwPTranscriptsState\OllamaTests-*; można je później usunąć.
+
+Skrypt sprawdza wartość zmiennej użytkownika OLLAMA_NO_CLOUD, ale nie potrafi
+potwierdzić, czy działający proces serwera ją odziedziczył. Uruchom Ollama
+ponownie po ustawieniu zmiennej zgodnie z instrukcją.

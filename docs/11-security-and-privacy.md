@@ -150,3 +150,21 @@ and OS brokers remain outside. Same-account UAC/restart and partial/full verific
 apply. Finite suppression observations and normal UI/repair/uninstall PASS are not direct WFP
 packet-denial or comprehensive isolation proof. The dated review records these residual limits and the original F11 finding. Do not silently enable the filter or promise silent OS/
 vendor behavior. Recheck components and compatibility at each functional batch/release.
+
+## Optional Ollama local API
+
+Ollama is installed independently, with loopback as the default. EwP uses only metadata
+`GET /api/tags`, `POST /api/show` and non-streaming `POST /api/chat`; it sends no audio,
+credentials, tool definitions or model-management requests. Explicit UI metadata checks need
+no transcript. Application operation consent is checked before provider preparation and text.
+Known remote/cloud tags and advertised remote aliases are refused before transcript transfer.
+Checks run before each text request and reject mid-operation digest changes. API responses are
+bounded, redirects refused, loopback proxies bypassed and untrusted error bodies suppressed.
+
+Configure `OLLAMA_NO_CLOUD=1` in the server environment and restart it. This is separate from
+EwP's offline flag and does not disable vendor updates/downloads or guarantee unknown server
+behavior. Advertised metadata is a third-party trust boundary, not weight-file verification.
+The unauthenticated service must not be exposed publicly; a deliberately selected remote server
+is a separate network transfer. Server logs/model management and other local clients remain
+outside EwP's controls. The published dated security review/policy are not retroactively rewritten
+by this extension. [Installation and controls](gui/ollama.md).

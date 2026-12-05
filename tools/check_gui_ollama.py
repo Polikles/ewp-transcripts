@@ -1,0 +1,197 @@
+"""Explicit synthetic-loopback browser checks; no LLM inference or user media."""
+
+import argparse
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--endpoint", required=True)
+    parser.add_argument("--model", default="synthetic:local")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    assert urlsplit(args.url).hostname == urlsplit(args.endpoint).hostname == "127.0.0.1"
+    assert args.model == "synthetic:local", "Use the owned synthetic fixture, not a user's server"
+    args.output.mkdir(parents=True, exist_ok=True)
+    errors, external, requests, cases = [], [], [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1920, "height": 1080})
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("request", lambda r: requests.append(r.url))
+        page.route(
+            "**/*",
+            lambda r: (
+                r.continue_()
+                if urlsplit(r.request.url).hostname == "127.0.0.1"
+                else (external.append(r.request.url), r.abort())
+            ),
+        )
+        page.goto(args.url)
+        page.wait_for_function("()=>automaticRecoveryReady&&!workspaceRestoreBusy")
+        page.evaluate("()=>{clearInterval(guiQueuePollingTimer);guiQueuePollingTimer=null;}")
+        assert not any("/ollama/models" in url for url in requests)
+        for locale, theme in [("en", "light"), ("pl", "dark")]:
+            page.evaluate(
+                """s=>{for(const [id,value] of [['gui-locale',s[0]],['gui-theme',s[1]]]){
+              const e=document.getElementById(id);e.value=value;
+              e.dispatchEvent(new Event('change'));}}""",
+                [locale, theme],
+            )
+            for width in [1920, 960]:
+                page.set_viewport_size({"width": width, "height": 1080})
+                for prefix in ["correction", "translation"]:
+                    stage = "correction" if prefix == "correction" else "translation"
+                    page.evaluate(
+                        """s=>{showGuiStage(s);const d=s==='correction'
+                        ?correctionProviderSettings:translationProviderSettings;d.open=true;}""",
+                        stage,
+                    )
+                    before = sum("/ollama/models" in url for url in requests)
+                    page.locator(f"#{prefix}-provider").select_option("ollama")
+                    assert (
+                        page.locator(f"#{prefix}-endpoint").input_value()
+                        == "http://127.0.0.1:11434"
+                    )
+                    assert page.locator(f"#{prefix}-ollama-model-controls").is_visible()
+                    assert page.locator(f"#{prefix}-check-provider").is_visible()
+                    assert before == sum("/ollama/models" in url for url in requests)
+                    page.locator(f"#{prefix}-endpoint").fill(args.endpoint)
+                    page.locator(f"#{prefix}-ollama-refresh").click()
+                    page.wait_for_function(
+                        "p=>document.getElementById(p+'-ollama-models').options.length===2",
+                        arg=prefix,
+                    )
+                    page.locator(f"#{prefix}-ollama-models").select_option(args.model)
+                    assert page.locator(f"#{prefix}-model").input_value() == args.model
+                    page.locator(f"#{prefix}-check-provider").click()
+                    page.wait_for_function(
+                        "p=>(p==='correction'?providerCheckLight:translationCheckLight).classList.contains('connection-ok')",
+                        arg=prefix,
+                    )
+                    # Model/endpoint choices require fresh confirmation; no generation follows.
+                    page.evaluate(
+                        "p=>{const f=document.querySelector('#'+p+'-workflow');"
+                        "f.querySelector('[name=confirmed]').checked=true;}",
+                        prefix,
+                    )
+                    page.locator(f"#{prefix}-model").fill(args.model)
+                    assert not page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
+                    # Saved dictionaries/profile JSON may put the provider after dependent fields.
+                    page.evaluate(
+                        """async a=>{await applyWorkspaceFields({
+                      [a.p+'-model']:a.model,[a.p+'-endpoint']:a.endpoint,
+                      [a.p+'-provider']:'ollama'});} """,
+                        {"p": prefix, "model": args.model, "endpoint": args.endpoint},
+                    )
+                    assert page.locator(f"#{prefix}-endpoint").input_value() == args.endpoint
+                    assert page.locator(f"#{prefix}-model").input_value() == args.model
+                    assert not page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
+                    label = "Wczytaj modele lokalne" if locale == "pl" else "Load local models"
+                    page.wait_for_function(
+                        "a=>document.getElementById(a.p+'-ollama-refresh').textContent===a.label",
+                        arg={"p": prefix, "label": label},
+                    )
+                    page.screenshot(path=str(args.output / f"{prefix}-{locale}-{width}.png"))
+                    cases.append(
+                        {
+                            "provider": prefix,
+                            "locale": locale,
+                            "theme": theme,
+                            "width": width,
+                            "metadata_list_and_readiness": "PASS",
+                            "provider_first_restore": "PASS",
+                            "fresh_consent": "PASS",
+                        }
+                    )
+        # A server-provided ID must remain data, including a string equal to a translated label.
+        route_pattern = "**/api/v1/ollama/models"
+        page.route(
+            route_pattern,
+            lambda r: r.fulfill(
+                json={
+                    "provider": "ollama",
+                    "models": [{"id": "Provider"}, {"id": "<img src=x onerror=alert(1)>"}],
+                }
+            ),
+        )
+        page.evaluate("()=>{showGuiStage('correction');correctionProviderSettings.open=true;}")
+        page.locator("#correction-ollama-refresh").click()
+        page.wait_for_function(
+            "()=>document.querySelector('#correction-ollama-models').options.length===3"
+        )
+        assert page.locator("#correction-ollama-models option").all_text_contents()[1:] == [
+            "Provider",
+            "<img src=x onerror=alert(1)>",
+        ]
+        assert page.locator("#correction-ollama-model-controls img").count() == 0
+        page.unroute(route_pattern)
+        cases.append({"model_id_rendering": "PASS; literal, untranslated and inert"})
+        # Check both old provider choices still have their original defaults and key visibility.
+        for selected, endpoint in [
+            ("lm-studio", "http://127.0.0.1:1234/v1"),
+            ("openrouter", "https://openrouter.ai/api/v1"),
+        ]:
+            page.locator("#correction-provider").select_option(selected)
+            assert page.locator("#correction-endpoint").input_value() == endpoint
+            assert not page.locator("#correction-ollama-model-controls").is_visible()
+        cases.append({"existing_provider_defaults": "PASS"})
+        # Save both local choices through real workspace IO, reload, and require no auto lookup.
+        fields = {
+            f"{p}-{key}": value
+            for p in ["correction", "translation"]
+            for key, value in [
+                ("model", args.model),
+                ("endpoint", args.endpoint),
+                ("provider", "ollama"),
+            ]
+        }
+        page.evaluate("async f=>{await applyWorkspaceFields(f)}", fields)
+        page.wait_for_function("()=>!!activeWorkspaceId&&!workspaceAutosaveBusy")
+        page.evaluate(
+            "()=>{workspaceList.value=activeWorkspaceKey;workspaceName.value=activeWorkspaceName;}"
+        )
+        with page.expect_response("**/api/v1/workspaces/save") as saved:
+            page.evaluate("()=>document.querySelector('#save-workspace').click()")
+        assert saved.value.status == 200
+        page.wait_for_function("()=>!workspaceExplicitSaveBusy")
+        before = sum("/ollama/models" in url for url in requests)
+        page.reload()
+        page.wait_for_function("()=>automaticRecoveryReady&&!workspaceRestoreBusy")
+        for prefix in ["correction", "translation"]:
+            assert page.locator(f"#{prefix}-provider").input_value() == "ollama"
+            assert page.locator(f"#{prefix}-model").input_value() == args.model
+            assert page.locator(f"#{prefix}-endpoint").input_value() == args.endpoint
+            assert not page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
+        assert before == sum("/ollama/models" in url for url in requests)
+        assert not any("/generate" in url for url in requests)
+        cases.append(
+            {
+                "actual_save_reload": (
+                    "PASS; provider/model/address retained; no auto lookup/generation or consent"
+                )
+            }
+        )
+        browser.close()
+    report = {
+        "result": "PASS" if not errors and not external else "FAIL",
+        "cases": cases,
+        "javascript_errors": errors,
+        "external_page_requests": external,
+        "scope": (
+            "Synthetic model metadata/readiness/UI/save-reload only; "
+            "no real inference or whole-process egress qualification."
+        ),
+    }
+    (args.output / "browser-evidence.json").write_text(json.dumps(report, indent=2) + "\n")
+    assert report["result"] == "PASS", report
+    print(f"PASS: {len(cases)} browser scenarios; zero JavaScript errors/external page requests")
+
+
+if __name__ == "__main__":
+    main()

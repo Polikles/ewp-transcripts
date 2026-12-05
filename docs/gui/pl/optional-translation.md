@@ -17,7 +17,7 @@ Język źródła ustawia PL → EN albo EN → PL. Zmiana kierunku wymaga jawneg
 
 ## 3. Wygeneruj propozycję tłumaczenia
 
-Do pomocy wybierz OpenRouter albo osobno uruchomiony LM Studio oraz dokładny model. Sprawdź gotowość, w razie potrzeby rozwiń słownik tłumaczenia i przeczytaj warunki przekazania danych. Wspólny klucz OpenRouter działa dla ASR, korekty i tłumaczeń, ale każda operacja ma osobny zakres danych i zgody.
+Do pomocy wybierz OpenRouter albo osobno uruchomiony LM Studio lub Ollama oraz dokładny model. Dla Ollama zacznij od [instalacji i wyboru modelu lokalnego](ollama.md). Sprawdź gotowość, w razie potrzeby rozwiń słownik tłumaczenia i przeczytaj warunki przekazania danych. Wspólny klucz OpenRouter działa dla ASR, korekty i tłumaczeń, ale każda operacja ma osobny zakres danych i zgody.
 
 Po jawnej zgodzie Wygeneruj propozycję tłumaczenia wysyła tekst źródłowy, nie audio. OpenRouter może naliczyć opłatę. Słownik projektu dostarcza zatwierdzone terminy i konwencje właściwego kierunku; nie gwarantuje sensu ani płynności. Brak zgody podświetla checkbox. Udane generowanie zapisuje propozycję w kolejce i blokuje przypadkowe powtórzenie generowania w tym stanie.
 

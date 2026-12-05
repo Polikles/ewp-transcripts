@@ -95,3 +95,9 @@ uv run --locked transcriber translate export "translations" --format srt --forma
 ```
 
 Provider assistance uses `revise correct` or `translate automate`. Read their `--help`, readiness/disclosure and cloud opt-in options before making a paid call; the GUI is the guided path for shared-key and per-job consent management. No API key is needed for the local example.
+
+## Ollama text operations
+
+Use `--provider ollama --model EXACT_LOCAL_TAG` for `revise correct` and `translate automate`.
+The default server is `http://127.0.0.1:11434`; no API key or automatic model download.
+See [complete installation, standalone use and CLI examples](ollama.md).

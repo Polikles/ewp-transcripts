@@ -1,0 +1,105 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "provider": "correction",
+      "locale": "en",
+      "theme": "light",
+      "width": 1920,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "translation",
+      "locale": "en",
+      "theme": "light",
+      "width": 1920,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "correction",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "translation",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "correction",
+      "locale": "pl",
+      "theme": "dark",
+      "width": 1920,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "translation",
+      "locale": "pl",
+      "theme": "dark",
+      "width": 1920,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "correction",
+      "locale": "pl",
+      "theme": "dark",
+      "width": 960,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "provider": "translation",
+      "locale": "pl",
+      "theme": "dark",
+      "width": 960,
+      "metadata_list_and_readiness": "PASS",
+      "provider_first_restore": "PASS",
+      "fresh_consent": "PASS"
+    },
+    {
+      "model_id_rendering": "PASS; literal, untranslated and inert"
+    },
+    {
+      "existing_provider_defaults": "PASS"
+    },
+    {
+      "actual_save_reload": "PASS; provider/model/address retained; no auto lookup/generation or consent"
+    }
+  ],
+  "javascript_errors": [],
+  "external_page_requests": [],
+  "scope": "Synthetic model metadata/readiness/UI/save-reload only; no real inference or whole-process egress qualification.",
+  "checked_at": "2026-12-05",
+  "local_gate": {
+    "passed": 1514,
+    "skipped": 26,
+    "warnings": "two existing Python fork deprecation warnings",
+    "ruff": "PASS",
+    "format": "PASS",
+    "mypy": "PASS"
+  },
+  "integration": {
+    "passed": 20,
+    "deselected": 4
+  },
+  "native_windows": "PENDING actual CI; includes missing-Ollama GUI state and actual PowerShell wrapper scenarios",
+  "real_ollama_inference": "PENDING owner Windows first-install trial",
+  "component_review": "2026-12-05-ollama-components.evidence.json"
+}

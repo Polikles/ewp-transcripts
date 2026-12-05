@@ -6,7 +6,7 @@ translationProviderLabel.textContent = "Provider";
 const translationProvider = document.createElement("select");
 translationProvider.id = "translation-provider";
 translationProvider.name = "provider";
-translationProvider.innerHTML = '<option value="openrouter">OpenRouter (cloud)</option><option value="lm-studio">LM Studio (local)</option>';
+translationProvider.innerHTML = '<option value="openrouter">OpenRouter (cloud)</option><option value="lm-studio">LM Studio (local)</option><option value="ollama">Ollama (local)</option>';
 translationProviderLabel.append(translationProvider);
 
 const translationCloudOptions = document.createElement("div");
@@ -67,8 +67,9 @@ function setTranslationCheckState(state, message) {
 
 function updateTranslationProviderControls() {
   const cloud = translationProvider.value === "openrouter";
-  translationModelLabel.firstChild.textContent = cloud ? "Exact OpenRouter model ID" : "Exact LM Studio model ID";
-  translationEndpointLabel.firstChild.textContent = cloud ? "OpenRouter API endpoint" : "LM Studio API endpoint";
+  const ollama = translationProvider.value === "ollama";
+  translationModelLabel.firstChild.textContent = cloud ? "Exact OpenRouter model ID" : ollama ? "Exact Ollama model ID" : "Exact LM Studio model ID";
+  translationEndpointLabel.firstChild.textContent = cloud ? "OpenRouter API endpoint" : ollama ? "Ollama server address" : "LM Studio API endpoint";
   translationRemoteLabel.hidden = cloud;
   translationCloudOptions.hidden = !cloud;
   if (cloud) {
@@ -78,6 +79,11 @@ function updateTranslationProviderControls() {
     translationForm.elements.namedItem("endpoint").value = "https://openrouter.ai/api/v1";
     translationForm.elements.namedItem("output_mode").value = "json-schema";
     translationDisclosure.lastChild.textContent = " I understand that OpenRouter is a separately operated cloud API: transcript text leaves this application, and EWP Transcriber cannot control how the provider logs, retains, uses, or forwards it. The translation remains non-final and requires semantic manual review.";
+  } else if (ollama) {
+    translationModelInput.value = "";
+    translationEndpointInput.value = "http://127.0.0.1:11434";
+    translationOutputMode.value = "json-schema";
+    translationDisclosure.lastChild.textContent = " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the translation.";
   } else {
     if (!translationForm.elements.namedItem("model").value.trim() || translationForm.elements.namedItem("model").value === "google/gemini-2.5-flash") {
       translationForm.elements.namedItem("model").value = "bielik-11b-v3.0-instruct";

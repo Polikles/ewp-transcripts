@@ -174,9 +174,10 @@ The first v0.3 correction slice defines:
 
 ```toml
 [correction]
-provider = "" # disabled; set explicitly to "lm-studio" or "openrouter"
+provider = "" # disabled; set explicitly to "lm-studio", "ollama" or "openrouter"
 model = "" # exact identifier reported by the selected provider
 endpoint = "http://127.0.0.1:1234/v1"
+ollama_endpoint = "http://127.0.0.1:11434"
 openrouter_endpoint = "https://openrouter.ai/api/v1"
 openrouter_api_key_env = "OPENROUTER_API_KEY"
 # openrouter_reasoning_max_tokens = 0
@@ -236,3 +237,12 @@ from `/models`; rates are mutable external evidence, not configuration or a cost
 disable thinking on supported models such as Gemini 2.5, or use a positive explicit budget
 for a separately identified benchmark run. The value participates in prompt/resume identity
 and non-secret provenance; omitting it preserves the provider/model default.
+
+### Ollama
+
+`correction.provider = "ollama"` selects the native local text adapter and uses
+`correction.ollama_endpoint`, leaving the separate LM Studio endpoint unchanged. Set the exact
+installed tag in `correction.model`. Ollama requires no OpenRouter/Ollama API key in this
+integration. The existing remote-endpoint opt-in, scoped consent, output mode and timeout apply.
+Ollama must be installed/configured independently; no external Python SDK or model is bundled.
+Metadata-only checks do not infer faithful output quality. See [setup and standalone usage](gui/ollama.md).

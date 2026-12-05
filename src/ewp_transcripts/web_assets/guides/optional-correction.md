@@ -13,7 +13,9 @@ Choose an ASR-completed recording. Batch checkboxes select separate recordings f
 
 ## 2. Choose provider and dictionary
 
-Select OpenRouter with the shared key, or a separately running LM Studio server with the exact endpoint/model. LM Studio installation and model hosting are outside this application's installer; a compatible response does not establish model quality. Local models tested so far still require thorough review.
+Select OpenRouter with the shared key, or a separately running LM Studio or Ollama server with the exact endpoint/model. Local text-server installation and model hosting are outside this application's installer; a compatible response does not establish model quality. Local models tested so far still require thorough review.
+
+For Ollama, follow the [installation and standalone-use guide](ollama.md), load the local model list and select an installed text model.
 
 Use the readiness check before generation. It does not send the transcript. A remote endpoint is a separate disclosure choice. Select an optional project correction dictionary by exact edition; expand its controls only when needed. Correction dictionaries repair source-language terminology, not translation direction.
 

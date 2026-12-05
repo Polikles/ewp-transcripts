@@ -265,9 +265,10 @@ class RevisionConfig(StrictConfigModel):
 
 
 class CorrectionConfig(StrictConfigModel):
-    provider: Literal["", "lm-studio", "openrouter"] = ""
+    provider: Literal["", "lm-studio", "ollama", "openrouter"] = ""
     model: str = ""
     endpoint: str = "http://127.0.0.1:1234/v1"
+    ollama_endpoint: str = "http://127.0.0.1:11434"
     openrouter_endpoint: str = "https://openrouter.ai/api/v1"
     openrouter_routes: dict[str, str] = Field(default_factory=dict)
     openrouter_api_key_env: str = "OPENROUTER_API_KEY"

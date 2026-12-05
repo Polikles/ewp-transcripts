@@ -28,6 +28,26 @@ def test_disabled_provider_cannot_be_inferred() -> None:
         create_correction_provider(ApplicationConfig())
 
 
+def test_ollama_uses_its_own_default_endpoint_without_a_key_or_network():
+    provider = create_correction_provider(
+        ApplicationConfig(correction=CorrectionConfig(provider="ollama", model="qwen3:8b"))
+    )
+    assert provider.provider_id == "ollama"
+    assert provider.endpoint_identity == "http://127.0.0.1:11434"
+    assert provider.endpoint_kind == "local"
+
+
+def test_ollama_custom_endpoint_does_not_change_lm_studio_configuration():
+    config = ApplicationConfig(
+        correction=CorrectionConfig(
+            provider="ollama", model="qwen3:8b", ollama_endpoint="http://localhost:11435/api"
+        )
+    )
+    provider = create_correction_provider(config)
+    assert provider.endpoint_identity == "http://localhost:11435"
+    assert config.correction.endpoint == "http://127.0.0.1:1234/v1"
+
+
 def test_remote_lm_studio_endpoint_is_rejected_as_configuration_error() -> None:
     config = ApplicationConfig(
         correction=CorrectionConfig(

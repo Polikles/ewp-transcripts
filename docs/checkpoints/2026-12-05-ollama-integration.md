@@ -1,0 +1,84 @@
+# E05: Ollama integration — 2026-12-05
+
+## Authorized scope and acceptance
+
+Optional local Ollama correction and translation, native/browser/CLI access, metadata-only
+connection/model discovery, explicit local API consent and original review/provenance rules.
+EN/PL guide covers first Windows install, model download, local-only settings, standalone CLI
+use, EwP setup, troubleshooting, model storage/unloading and Linux/WSL notes. Owner will test
+a fresh Ollama installation; no automatic installation or model pull in EwP.
+
+## Implemented design
+
+Use the native API to inspect local model metadata and format structured chat output, reusing
+existing faithful prompts/response validation. Loopback default; no cloud credentials or implicit
+provider fallback. Reject known remote models before text transfer. Third-party-server behavior
+remains outside the application guarantee. Preserve cloud and LM Studio functionality.
+
+Candidate planned 0.29.0; public release approval remains separate. Current public 0.28.2
+artifacts/site/copy, approved policy/report and model/runtime pins remain unchanged.
+
+## Qualification boundaries
+
+Official API and component review, normal/failure/security tests, full local gate, browser
+interaction, native Windows qualification, exact-byte/provenance verification and owner kit.
+No synthetic test will be reported as a real model/hardware/Windows first-install PASS.
+
+## Implementation progress
+
+Native API client/adapters, separate provider IDs/endpoints, config/CLI/GUI wiring and
+metadata-only model discovery implemented. No SDK added. Tags and show checks reject remote
+aliases/non-text/missing/invalid models. Each text request rechecks advertised digest; provenance
+and prompt/resume identity bind it. Consent precedes the provider preparation hook; constructors
+make no requests. Thinking/tools, streaming and silent prompt truncation/context shift disabled.
+Existing faithful parsers and non-final/manual-review rules are reused.
+
+Core synthetic tests pass; real loopback application rejection/CLI correction/CLI translation/
+redirect refusal 4 PASS (outside sandbox because sockets are denied inside). Earlier integration
+fixtures exposed consent-scope provenance access before digest binding; metadata can now be
+read locally as unknown during scope construction, while prompt identity requires explicit
+preparation after authorization. No network request follows rejection. No guard was weakened.
+GUI provider fields restore before dependent model/endpoint values; explicit model refresh uses
+textContent and excludes translated IDs. Shared correction readiness is moved outside cloud-only
+key controls. Browser/native qualification is pending.
+
+Complete EN/PL Ollama guide and existing help/CLI/security/configuration updates are written;
+32 packaged guide mirrors synchronized. Documentation/server/model/factory subset190 PASS.
+Component review154 exact-lock PyPI entries has no new IDs versus prior approved baseline;
+Ollama v0.40.21 separately queried. Nine coarse Go OSV records lack fixed-version ranges;
+source GitHub advisory ranges are older (<=0.3.x/0.5.11/0.9.6/0.13.5/0.20.2). Per-case
+reachability/residual assessment remains to be finalized, especially unauthenticated service
+exposure. Do not equate absence from stated ranges with a proven vendor fix.
+
+Disposable root /tmp/ewp-ollama-g3x58tz5 contains review JSON, isolated Playwright1.56/Chromium141
+Ubuntu24 fallback on Ubuntu26, and the synthetic GUI/native-API fixture. Background server
+session71248; endpoints.json gives ports. State/output/config/temp roots are isolated there.
+No real Ollama/model installed or physical inference qualified. Public0.28.2 site unchanged.
+Next: browser/model/restore/locale/error checks, finish advisories, full gate/integration, native
+Windows CI and first-install owner kit. Public release approval remains separate.
+
+## Source qualification before Windows build
+
+Final current-source gate: Ruff/format/mypy PASS;1514 tests PASS,26 native/platform skips,
+2 existing fork warnings. Integration20PASS/4deselected. Version metadata was refreshed after
+bumping0.29.0; initial stale editable0.28.2 and restricted-socket failures are resolved by
+synchronization and the normal unrestricted-loopback gate, not by weakening assertions.
+
+Playwright11scenarios PASS: both operations, EN/light and PL/dark, full1920/half960width,
+explicit metadata and readiness, fresh consent, provider-first reload and actual workspace
+save/reopen, inert untranslated model identifiers, prior-provider defaults. Zero JS errors and
+zero external PAGE requests in this synthetic run; not a whole-process traffic verdict.
+Browser testing exposed translation readiness nested in cloud-only controls; both shared
+readiness areas now remain available to local providers. Paired JSON records scope/results.
+
+All32 EN/PL guide mirrors match. Separate component checkpoint finalizes nine external Go
+findings; no added SDK, model, runtime or changed pins. Website/public0.28.2 assets/approved
+security report/privacy policy unchanged. No public0.29.0 tag or Release is authorized.
+
+Windows CI will compile/test the native controls and actual Windows PowerShell5.1 wrapper:
+SelfTest plus workflow/metadata/unavailable/cloud-rejection/CLI-failure synthetic scenarios.
+The wrapper uses only the supplied canonical example and independently verifies candidate
+provider/model/digest and once-consent/source preservation. One allowlisted metadata JSON
+is exported; synthetic CLI logs/results stay private. It neither installs/pulls nor changes
+policy. Real standalone Ollama install/model/generation/quality remains the owner's next trial.
+Owner instructions and permanent fixture live in tests/manual/ollama-v1.

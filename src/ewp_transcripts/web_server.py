@@ -35,6 +35,7 @@ from ewp_transcripts.domain.models import JobStateRecord
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.native_picker import select_native_file
+from ewp_transcripts.ollama_api import OllamaClient
 from ewp_transcripts.platform_runtime import background_creation_flags
 from ewp_transcripts.provider_routing import available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
@@ -422,6 +423,7 @@ def _asset_response(name: str, content_type: str) -> WebResponse:
         body += b"\n" + assets.joinpath("review_editor_display.js").read_bytes()
         body += b"\n" + assets.joinpath("translation_review_editor.js").read_bytes()
         body += b"\n" + assets.joinpath("translation_provider_controls.js").read_bytes()
+        body += b"\n" + assets.joinpath("ollama_controls.js").read_bytes()
         body += b"\n" + assets.joinpath("ui_locale.js").read_bytes()
         body += b"\n" + assets.joinpath("ui_locale_catalog.js").read_bytes()
         body += b"\n" + assets.joinpath("review_feedback.js").read_bytes()
@@ -1919,6 +1921,51 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             self._write_response(_json_response(HTTPStatus.OK, payload))
             return
+        if path == "/api/v1/ollama/models":
+            if not secrets.compare_digest(
+                self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
+            ):
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.FORBIDDEN,
+                        {
+                            "error": {
+                                "code": "GUI_CSRF_REJECTED",
+                                "message": "Active session required.",
+                            }
+                        },
+                    )
+                )
+                return
+            try:
+                client = OllamaClient(
+                    str(document.get("endpoint", "")),
+                    allow_remote=document.get("allow_remote_endpoint") is True,
+                )
+                payload = {"provider": "ollama", "models": client.models()}
+            except ApplicationError as error:
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": {"code": error.code, "message": str(error)}},
+                    )
+                )
+                return
+            except ValueError:
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.BAD_REQUEST,
+                        {
+                            "error": {
+                                "code": "GUI_OLLAMA_ENDPOINT_INVALID",
+                                "message": "Invalid Ollama server address.",
+                            }
+                        },
+                    )
+                )
+                return
+            self._write_response(_json_response(HTTPStatus.OK, payload))
+            return
         if path in {
             "/api/v1/corrections/check",
             "/api/v1/corrections/generate",
@@ -1939,9 +1986,13 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
             try:
-                if document.get("provider") == "lm-studio" and any(
-                    job.status in {"queued", "running", "cancel_requested"}
-                    for job in self.server.gui_transcriptions.jobs()
+                if (
+                    path == "/api/v1/corrections/generate"
+                    and document.get("provider") in {"lm-studio", "ollama"}
+                    and any(
+                        job.status in {"queued", "running", "cancel_requested"}
+                        for job in self.server.gui_transcriptions.jobs()
+                    )
                 ):
                     raise GuiCorrectionError(
                         "GUI_GPU_BUSY",
@@ -2036,7 +2087,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             try:
                 if (
                     path == "/api/v1/translations/generate"
-                    and document.get("provider") == "lm-studio"
+                    and document.get("provider") in {"lm-studio", "ollama"}
                     and any(
                         job.status in {"queued", "running", "cancel_requested"}
                         for job in self.server.gui_transcriptions.jobs()
