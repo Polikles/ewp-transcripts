@@ -39,8 +39,9 @@ Windows test candidate, with CLI/pipeline docs. Candidate implementation/local/n
 qualification is complete; owner combined0.28.0 steps1–4 PASS. Two presentation follow-ups
 (constant-size zoom controls and concise hardware/RAM units) passed owner0.28.1 steps1–2.
 The separate scroll-layout follow-up from 175% passed the owner trial in 0.28.2.
-The combined batch and its presentation corrections are accepted; publication of 0.28.2 awaits
-an explicit decision. Ollama and all other retained topics remain later.
+The combined batch and its presentation corrections are accepted. Publication of 0.28.2 and
+the website release-metadata update were approved on 2026-12-05; owner workflow execution
+and independent public verification remain. Ollama and all other retained topics remain later.
 The later feature/research order remains a proposal:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,

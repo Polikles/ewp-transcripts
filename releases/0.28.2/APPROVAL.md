@@ -1,0 +1,32 @@
+# 0.28.2 maintainer publication approval
+
+On **2026-12-05**, repository owner **Polikles** explicitly approved publication of the
+reviewed **0.28.2** candidate and the website update. The combined 0.28.0 trial and the
+0.28.1/0.28.2 presentation corrections have passed owner testing. No further approval
+in conversation is needed.
+
+- Attested application source: `5575e7a43a9be662205bdb28ab05856655875673`.
+- Successful build: [47403886771](https://github.com/Polikles/ewp-transcripts/actions/runs/47403886771).
+- Approved concise English [Release body](RELEASE_BODY.md), SHA256
+  `85f23f4b6167728e30f1f80fca096d186d0d66db1714391229a79b4b1a363b30`.
+- Installer SHA256: `ca4fedcc3e9ff8c75defec68a08e71b6c55d52ef150d5e8bc6e8a91e533aee61`.
+- Annotated tag `v0.28.2`: `827ab36614bdd916b24f1e32863497b6f3214ed8`, independently
+  verified through GitHub to target the exact attested source.
+
+The source tag has been pushed without force or rebuilding. Creating the tag does not
+publish the installer. The owner must execute [Publish reviewed release](https://github.com/Polikles/ewp-transcripts/actions/workflows/release.yml)
+on **main**, version **0.28.2**, **approve_publication=true**. This is the execution of the
+approved decision, not a request for another conversation approval. No new API credential
+or workflow permission is introduced.
+
+The staged `release.json` and checksums remain identical to the downloaded CI candidate.
+Its `unpublished-candidate`/`publication_approved=false` sentinel is required by the publisher;
+this separate approval record captures the actual decision. Publication metadata will be
+recorded after the operation and independent public downloads.
+
+After public-byte verification, update latest metadata and deploy a **new** Pages run on
+main. Preserve all approved website copy and layout; only release version, links and the
+existing generated installer checksum follow the verified release metadata. Do not deploy
+before that metadata is updated, or rerun an older Pages revision.
+
+[Publication preparation and evidence](../../docs/checkpoints/2026-12-05-release-0282-publication.md).

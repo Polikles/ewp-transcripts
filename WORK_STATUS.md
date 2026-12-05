@@ -1,4 +1,4 @@
-# Current — 0.28.2 owner scrolling PASS; publication decision next, 2026-12-04
+# Current — 0.28.2 publication APPROVED; owner execution next, 2026-12-05
 
 Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
 recording context/task panels and workflow steps scroll away in normal document flow. Below175%
@@ -17,9 +17,15 @@ Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.2-zoom-scroll/EwP-przewij
 ZIP136352680B SHA2567f128bbba9a823eaef01942c84e214cf71be4bc848c0f9a9384ff4bfbd3cf6b9. Instruction parent TEST-PRZEWIJANIA-0.28.2.txt.
 Owner confirmed the 0.28.2 scrolling correction PASS on 2026-12-04; GUI-ZOOM-03 closed.
 All agreed owner checks for the combined batch and presentation follow-ups are accepted.
-No repeated hardware/CLI/ASR/filter campaign or rebuild. NEXT: explicit publication decision
-for the existing qualified 0.28.2 candidate. Public0.27.2/latest/site/security unchanged;
-no0.28.x publication approval/tag/publisher/Pages action. Website rule
+Owner explicitly approved publication and the website update on 2026-12-05.
+Annotated tag v0.28.2 (827ab36614bdd916b24f1e32863497b6f3214ed8) is pushed and independently
+verified to target the exact source above. Ten candidate asset hashes/index/checksums match.
+NEXT: owner manually runs release.yml on main with version=0.28.2, approve_publication=true.
+Connected tools cannot dispatch; SSH is not an API token. No further conversation approval.
+After run: independent public downloads/provenance, latest metadata, then NEW owner Pages run.
+Preserve website copy/layout. Public0.27.2/latest/site/security unchanged until actual publication.
+No repeated functional campaign/rebuild. Approval/checkpoint: releases/0.28.2/APPROVAL.md and
+docs/checkpoints/2026-12-05-release-0282-publication.md. Website rule
 binding. Ollama/all other topics stay later. Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md
 and paired delivery evidence. Disposable server stopped; owned scratch removed after persistence.
 

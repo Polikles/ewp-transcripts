@@ -1,0 +1,71 @@
+{
+  "schema": "ewp-owner-approved-tag-v1",
+  "date": "2026-12-05",
+  "version": "0.28.2",
+  "approval": {
+    "owner": "Polikles",
+    "decision": "Explicit approval to publish reviewed 0.28.2 and update the website. Scope: existing release body and tested bytes; website version/download metadata only, preserve approved copy.",
+    "release_body_sha256": "85f23f4b6167728e30f1f80fca096d186d0d66db1714391229a79b4b1a363b30"
+  },
+  "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "tag": {
+    "ref": "refs/tags/v0.28.2",
+    "object_sha": "827ab36614bdd916b24f1e32863497b6f3214ed8",
+    "type": "tag",
+    "peeled_type": "commit",
+    "peeled_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+    "tagger_date": "2026-12-05T09:33:32Z",
+    "remote_verified": true,
+    "force_update": false
+  },
+  "build_run_id": 47403886771,
+  "build_conclusion": "success",
+  "candidate_artifact_id": 15878243015,
+  "candidate_expires_at": "2026-12-11T19:07:15Z",
+  "candidate_artifact_expired": false,
+  "candidate_assets_hash_checked": 10,
+  "candidate_index_unchanged": true,
+  "installer_sha256": "ca4fedcc3e9ff8c75defec68a08e71b6c55d52ef150d5e8bc6e8a91e533aee61",
+  "workflow_dispatch": "PENDING_OWNER_EXECUTION",
+  "release_published": false,
+  "installer_rebuilt": false,
+  "api_credential_added": false,
+  "website": {
+    "deployment_pending": true,
+    "requires_verified_public_release": true,
+    "latest_still_public_version": "0.27.2",
+    "source_copy_changed": false,
+    "scope": "Version and links; existing generated installer checksum follows verified package identity, no manual content edits.",
+    "approved_source_hashes": {
+      "site/en.html": "21faffe34003a43f7b170b4be8386172e09846d18b96580bb031c1dbe731fdfa",
+      "site/pl.html": "dc39e26a7410d99025ef69cea261878dbdf3912b49c6c5c6fa729115f798ef57",
+      "site/style.css": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+      "site/theme.js": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005"
+    }
+  },
+  "release_inventory_before_publication": [
+    {
+      "id": 469281434,
+      "tag_name": "v0.27.2",
+      "draft": false,
+      "published_at": "2026-12-04T14:37:46Z"
+    },
+    {
+      "id": 468223364,
+      "tag_name": "v0.27.0",
+      "draft": false,
+      "published_at": "2026-12-03T19:15:11Z"
+    }
+  ],
+  "verification_scope": "Ten local asset hashes and unchanged candidate index/checksums; existing nine-subject crypto PASS retained; current API run success/artifact retention/tag target verified; no repeated ML/native/security campaign.",
+  "focused_tests": {
+    "passed": 80,
+    "failed": 0,
+    "scope": "Existing documentation navigation, packaging, release artifact/publication and Pages tests; bookkeeping only, no new functional qualification."
+  },
+  "current_site_static_build": {
+    "version": "0.27.2",
+    "files": 18,
+    "result": "PASS; still current public 0.27.2, not deployed"
+  }
+}
