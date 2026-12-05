@@ -8,6 +8,21 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
+# Current — E05 diagnostic v2 inventory fix; Windows qualification pending, 2026-12-05
+
+Owner v1 SelfTest PASS but preflight INVALID_INSTALLATION_INVENTORY. Confirmed script bug:
+regex matched only slash; installer Windows inventory uses backslash. New regression reproduces
+v1 rejection and v2 success on the same valid inventory. No owner inventory/model request needed.
+v2 normalizes only separators, shares validator with SelfTest and preserves kind/root/path guards;
+reports fixed per-field failure codes. Helper identical except probe_version2; installed0.29.2.
+Local gate1562PASS/29SKIP/2known warnings; integration20PASS/4deselected; new18actual PowerShell
+cases PASS on Linux7.6.10. Separate public read-only5min Windows5.1 CI next, no EXE/build/publish.
+NEXT AGENT: inspect actual CI, preserve proofs and qualify new v2 owner ZIP; then return two
+commands. NEXT OWNER PENDING that ZIP, not v1 rerun/reinstall. Six synthetic model requests still
+needed; actual correction cause OPEN. App/site/report/policy/pins/old deliveries untouched.
+Prior Unreleased model-list/batch fixes retained; advanced prompts TODO unchanged. No subagents.
+Checkpoint docs/checkpoints/2026-12-05-ollama-inventory-v2.md. Earlier blocks retain history.
+
 # Current — E05 correction diagnostic v1 READY; source fixes Unreleased, 2026-12-05
 
 Owner0.29.2 fresh GUI response confirms2new API replies but0edits; later2-source batch fails

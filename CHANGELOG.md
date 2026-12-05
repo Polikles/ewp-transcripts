@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix Windows backslash path validation in the standalone Ollama diagnostic and cover it in its self-test and real PowerShell regression checks.
+
 - Refresh a restored local provider's model list when its settings are opened, preserving a valid selected model and consent. Keep remote discovery explicit.
 - Apply the new-attempt option to every selected correction batch item and retain per-item technical results, including safe Ollama HTTP/incomplete-response failures.
 

@@ -1,0 +1,35 @@
+name: Ollama diagnostic script checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ollama-diagnostic.yml'
+      - 'tests/manual/ollama-diagnostic-v2/**'
+      - 'tests/unit/test_probe_inventory.py'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-powershell:
+    # Standard public-repository runner only; no EXE build or app publication.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test Windows inventory and isolated helper execution
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+          if($LASTEXITCODE -ne 0){throw 'Windows PowerShell version check failed'}
+          python --version
+          if($LASTEXITCODE -ne 0){throw 'Python version check failed'}
+          python -m pip install --disable-pip-version-check pytest==9.1.1
+          if($LASTEXITCODE -ne 0){throw 'Pinned test tool preparation failed'}
+          python -m pytest -q tests/unit/test_probe_inventory.py
+          if($LASTEXITCODE -ne 0){throw 'Diagnostic Windows inventory checks failed'}
