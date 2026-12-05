@@ -7,15 +7,18 @@ third-party Actions remain external build-service dependencies.
 
 ## Build and native validation
 
-The Installer build and Windows startup workflow has three jobs:
+The Installer build and Windows startup workflow has four jobs:
 
 | Job | Runner | Scope | Timeout |
 | --- | --- | --- | --- |
+| windows-ollama-wrapper | windows-latest | PowerShell5.1 SelfTest and six synthetic wrapper cases; no app/model installation | 5 minutes |
 | build | ubuntu-latest | Pinned tooling, filesystem tests and versioned bundles/Windows EXE | 25 minutes |
 | windows-startup | windows-latest | Exact downloaded payload, WPF wizard/desktop, filesystem/process checks and AMD DLL import without GPU inference | 10 minutes |
 | attest | ubuntu-latest | After both jobs: final-byte attestations, identity/digest verification and candidate index | 15 minutes |
 
-Build/native jobs have contents-read only. The final job alone receives id-token-write and
+The wrapper runs before build so a diagnostic-script failure does not waste an EXE build. It adds a small standard Windows job; it installs only the pinned test tool, with no paid service or model inference.
+
+Build/native/wrapper jobs have contents-read only. The final job alone receives id-token-write and
 attestations-write. Full commit pins bind Actions; checkout does not persist Git credentials.
 Public-repository guards, per-ref concurrency and seven-day artifact retention bound execution.
 The workflow does not use GPU/larger runners, Actions cache, custom VM images or model/provider

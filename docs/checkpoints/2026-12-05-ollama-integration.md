@@ -108,3 +108,11 @@ exception types/codes, distinguishes connection refusal from timeout/HTTP403/unk
 and has synthetic negative checks. No logs/messages are used to classify absence. This
 Core result does not qualify Windows Framework; new Windows CI remains required.
 No shipped dependency/tool/runtime pin or application transport changed in these refinements.
+
+Run47516250968: Windows5.1 SelfTest PASS, five wrapper cases PASS; positive synthetic
+workflow FAIL with a generic exception. No qualified artifact/attestation issued. Add only
+exception type/source line and fixed sub-stage to metadata, never exception messages, and
+print the allowlisted report on a synthetic CI failure. Move these small wrapper tests
+before build in a five-minute standard public Windows job to avoid repeating costly EXE
+builds for a standalone tester failure. Attestation still depends on completed build/native
+checks, transitively requiring the wrapper. Four-job flow and cost are documented.

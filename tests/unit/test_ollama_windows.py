@@ -100,13 +100,16 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     try:
         process = subprocess.run(args, env=environment, capture_output=True, timeout=60)
         expected = 1 if mode in {"cloud", "cli-error", "http-error"} else 0
-        assert process.returncode == expected, process.stdout + process.stderr
         archives = list(isolated.rglob("metadata.zip"))
         assert len(archives) == 1
         with zipfile.ZipFile(archives[0]) as archive:
             assert archive.namelist() == ["results.json"]
             raw = archive.read("results.json")
             report = json.loads(raw)
+        if process.returncode != expected:
+            print(json.dumps(report, indent=2))
+            print(process.stdout.decode(errors="replace"))
+        assert process.returncode == expected, process.stdout + process.stderr
         assert report["result"] == ("PASS" if expected == 0 else "FAIL")
         assert not any(
             value in raw

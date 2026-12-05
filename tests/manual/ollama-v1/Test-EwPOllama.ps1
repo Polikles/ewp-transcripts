@@ -72,6 +72,7 @@ function Write-EwPMetadataZip($Report,[string]$Directory){
         schema=1;candidate=$ewpVersion;created_utc=[DateTime]::UtcNow.ToString('o')
         result=$Report.result;stage=$Report.stage;mode=$Report.mode;checks=@($Report.checks)
         error_code=$Report.error_code;server_version=$Report.server_version
+        error_type=$Report.error_type;error_line=$Report.error_line
         user_no_cloud_setting=$Report.user_no_cloud_setting
     }
     $ewpJson=Join-Path $Directory 'results.json'
@@ -95,7 +96,7 @@ if($SelfTest){
         if(-not(Test-EwPConnectionRefused ([Exception]::new('synthetic',$ewpRefused)))){throw 'SELFTEST_REFUSAL_CHAIN'}
         if(Test-EwPConnectionRefused ([Net.WebException]::new('synthetic',[Net.WebExceptionStatus]::Timeout))){throw 'SELFTEST_TIMEOUT_NOT_ABSENCE'}
         if(Test-EwPConnectionRefused ([Exception]::new('synthetic'))){throw 'SELFTEST_UNKNOWN_NOT_ABSENCE'}
-        $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';server_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
+        $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
         [IO.File]::WriteAllText((Join-Path $ewpTest 'private.txt'),'DO_NOT_EXPORT')
         $ewpZip=Write-EwPMetadataZip $ewpFake $ewpTest
         Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -117,7 +118,7 @@ if($ExpectUnavailable -and $CheckOnly){throw 'Choose only one test mode.'}
 $ewpMode=if($ExpectUnavailable){'unavailable'}elseif($CheckOnly){'metadata'}else{'synthetic-workflow'}
 $ewpRun=Join-Path $env:LOCALAPPDATA ('EwPTranscriptsState\OllamaTests-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'-'+[Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($ewpRun)
-$ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';server_version='';user_no_cloud_setting='unknown'}
+$ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown'}
 function Invoke-EwPCli([string[]]$EwpArguments,[string]$Label){
     # The installed CLI owns its normal application lock. Close EwP before this test.
     $ewpLines=& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ewpLauncher @EwpArguments 2>(Join-Path $ewpRun ($Label+'-PRIVATE-stderr.txt'))
@@ -158,20 +159,23 @@ try{
         if(@(Get-EwPField $ewpShow 'capabilities') -notcontains 'completion'){throw 'MODEL_NOT_TEXT_CAPABLE'}
         $ewpReport.checks+=@{name='advertised_local_text_model';result='PASS'}
         if(-not $CheckOnly){
-            $ewpReport.stage='synthetic-workflow'
+            $ewpReport.stage='synthetic-fixture'
             $ewpFixture=Join-Path $PSScriptRoot 'results.synthetic.json'
             if(-not(Test-Path -LiteralPath $ewpFixture -PathType Leaf)){throw 'SYNTHETIC_FIXTURE_MISSING'}
             $ewpOriginalHash=(Get-FileHash -LiteralPath $ewpFixture -Algorithm SHA256).Hash
+            $ewpReport.stage='synthetic-config'
             $ewpConfig=Join-Path $ewpRun 'PRIVATE-config.toml'
             $ewpConsent=(Join-Path $ewpRun 'PRIVATE-consent.json').Replace('\','/')
             [IO.File]::WriteAllText($ewpConfig,"[general]`ninteractive = false`n[correction]`ntimeout_seconds = 300`nconsent_store = `"$ewpConsent`"`n",[Text.UTF8Encoding]::new($false))
             foreach($ewpOperation in @('correction','translation')){
+                $ewpReport.stage=$ewpOperation+'-cli'
                 Write-Host ('Running synthetic '+$ewpOperation+' with the local model; first load may take several minutes.')
                 $ewpOutput=Join-Path $ewpRun ('PRIVATE-'+$ewpOperation)
                 $ewpCommands=if($ewpOperation -eq 'correction'){@('revise','correct')}else{@('translate','automate')}
                 $ewpArguments=@($ewpCommands)+@($ewpFixture,'--provider','ollama','--model',$Model,'--endpoint',$Endpoint,'--consent','once','--config',$ewpConfig,'--output-dir',$ewpOutput,'--resume-dir',(Join-Path $ewpRun ('PRIVATE-resume-'+$ewpOperation)))
                 if($ewpOperation -eq 'translation'){$ewpArguments+=@('--target-language','pl')}
                 [void](Invoke-EwPCli $ewpArguments $ewpOperation)
+                $ewpReport.stage=$ewpOperation+'-candidate'
                 $ewpFiles=@(Get-ChildItem -LiteralPath $ewpOutput -Filter '*.json' -File)
                 if($ewpFiles.Count -ne 1){throw 'CANDIDATE_OUTPUT_MISSING'}
                 $ewpCandidate=Get-Content -LiteralPath $ewpFiles[0].FullName -Raw -Encoding UTF8|ConvertFrom-Json
@@ -186,6 +190,8 @@ try{
     }
     $ewpReport.stage='complete';$ewpReport.result='PASS'
 }catch{
+    $ewpReport.error_type=$_.Exception.GetType().FullName
+    $ewpReport.error_line=$_.InvocationInfo.ScriptLineNumber
     $ewpSafeCode=$_.Exception.Message.Split(':')[0]
     $ewpReport.error_code=if($ewpSafeCode -match '^[A-Z_]{1,80}$'){$ewpSafeCode}else{'CHECK_FAILED'}
 }finally{
