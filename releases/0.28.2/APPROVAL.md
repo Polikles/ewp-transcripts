@@ -47,3 +47,10 @@ confirm all eleven downloads and nine attestations. The original build-stage sen
 now retained in candidate-index.json; release.json records actual publication. Do not rerun
 the publisher. The website update remains approved and awaits a new owner Pages run on main.
 [Current handoff](../../docs/checkpoints/2026-12-05-release-0282-published.md).
+
+## Website completed
+
+Owner Pages run 47507104219 succeeded on 2026-12-05. All 17 live resources and both
+language routes match the reviewed output, including 0.28.2 version/tag/download/hash.
+[Live verification](../../docs/checkpoints/2026-12-05-release-0282-pages-live.md) closes
+this publication. No further owner action or approval is required.

@@ -1,30 +1,30 @@
-# Current — 0.28.2 PUBLIC and verified; NEW owner Pages run next, 2026-12-05
+# Current — 0.28.2 Release AND Pages COMPLETE, 2026-12-05
 
 Owner publisher47506043220 SUCCESS at source836d7b3adc3164c3ace91371ca5601a0b434aa4c.
 Release470199895 / v0.28.2 published2026-12-05T09:49:31Z; GitHub latest selects0.28.2.
 Attested app source5575e7a43a9be662205bdb28ab05856655875673; annotated tag827ab36614bdd916b24f1e32863497b6f3214ed8 unchanged.
 Receipt15925939785 matches API, owner, run/source and eleven digests. Eleven full anonymous
 public downloads + nine exact-source/ref/workflow/hosted-runner crypto subjects and bootstrap
-URL/hash checks PASS. Official SHA-verified gh2.106.1, isolated/no PAT. No executable run,
-new ML/GPU/offline/egress claim or installer rebuild. Small proofs retained in parent deliveries/
-ewp-0.28.2-public-release-verified; original candidates/receipts and earlier versions unchanged.
-Original staged index preserved as releases/0.28.2/candidate-index.json. Versioned release index,
-latest.json and README now published/verified0.28.2. Do NOT rerun the publisher for this version.
-Owner0.28.0 steps1–4,0.28.1 steps1–2 and0.28.2 scrolling correction PASS; batch complete.
-Local tooling gate1470PASS/21SKIP/2knownwarnings retained; current focused86PASS. Native installer52,
-filesystem19/six desktop phases, browser20 and prior integration20 retain their bounded scope.
+URL/hash checks PASS. Original staged index preserved as releases/0.28.2/candidate-index.json.
+README/latest/versioned index select0.28.2. Do NOT rerun the publisher for this published version.
+Owner Pages47507104219 SUCCESS on sourceba2b3fb6cea13810b5893491e06597f995b2d406;
+build145633801984/deploy145633857216 succeeded. All17 live public resources returned200 and
+match rendered bytes/hashes. EN/PL show0.28.2, exact release/download URLs and EXE digest;
+anonymous installer HEAD200/142448462B. Approved source/layout/assets and historical rollback
+advice before0.27.2 unchanged. Release, README/index/latest and live site now agree.
+No remaining owner publication action/approval/installer download or manual regression.
+No need to deploy the closing documentation commit; rendered content is unchanged.
 
-NEXT OWNER: NEW pages.yml Run workflow on latest main. No version input, no reapproval.
-Connected tools cannot dispatch the owner-only workflow; SSH is not an API token.
-Current live site remains0.27.2 until that deployment; local EN/PL output selects0.28.2.
-All17 generated public resource hashes recorded. Approved site source/layout/assets unchanged;
-only dynamic version, release/download URLs and exact EXE digest differ. Historical rollback
-advice still names0.27.2. After owner run, verify all17 live resources, versions/URLs/hash.
-Website content rule binding; security report/policy and all shipped dependency/model pins unchanged.
-No further manual app test. Ollama/all other topics remain later; do not start a new feature batch.
-Checkpoint docs/checkpoints/2026-12-05-release-0282-published.md and paired evidence.
-Owner instruction parent PAGES-0.28.2-DLA-WLASCICIELA.txt. Original publisher failure47505449558
-is resolved; its old run must not be rerun. Earlier snapshots below are historical.
+Owner0.28.0 steps1–4,0.28.1 steps1–2 and0.28.2 scrolling correction PASS; batch complete.
+Tooling gate1470PASS/21SKIP/2knownwarnings retained; focused86PASS. Existing bounded Windows,
+browser and integration evidence remains separate; no new native/GPU/offline/egress/visual claim.
+No installer rebuild, binary replacement, source-tag move, report/policy or shipped-pin change.
+Small public proofs retained in parent deliveries/ewp-0.28.2-public-release-verified.
+Website content rule binding. Ollama, SEC-02, Store and other retained topics remain later;
+next feature/research scope is not selected by this verification. Do not start a new batch.
+Checkpoint docs/checkpoints/2026-12-05-release-0282-pages-live.md and paired evidence.
+Parent PAGES-0.28.2-DLA-WLASCICIELA.txt and PLAN-EwP-AKTUALNY.txt record closure.
+Earlier snapshots below are historical.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

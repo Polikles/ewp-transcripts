@@ -75,3 +75,11 @@ cannot dispatch it and SSH source access is not an API token. Send the run URL. 
 this release's website update. No app testing or publisher rerun is needed. The current live site
 remains at 0.27.2 until that deployment; Ollama and other backlog topics remain later.
 Polish instructions: `PAGES-0.28.2-DLA-WLASCICIELA.txt` in the parent workspace.
+
+## Website deployment completed
+
+Owner Pages 47507104219 succeeded on source ba2b3fb6cea13810b5893491e06597f995b2d406.
+All 17 live resources, both language routes, 0.28.2 version/tag/download/hash and installer
+HEAD checks PASS. Approved copy/layout and historical 0.27.2 rollback advice are preserved.
+[Live verification and closure](2026-12-05-release-0282-pages-live.md). No remaining owner
+publication action; do not rerun either publisher or Pages for the closing evidence commit.

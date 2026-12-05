@@ -41,8 +41,9 @@ qualification is complete; owner combined0.28.0 steps1–4 PASS. Two presentatio
 The separate scroll-layout follow-up from 175% passed the owner trial in 0.28.2.
 The combined batch and its presentation corrections are accepted. Release 0.28.2 was published
 on 2026-12-05; public downloads and attestations passed independent verification. Repository
-metadata is current; the website awaits a new owner Pages run on main. Ollama and all other
-retained topics remain later.
+metadata and the live EN/PL website agree on 0.28.2. Pages 47507104219 and all 17 live
+resource/version/link/hash checks passed; this release has no remaining publication action.
+Ollama and all other retained topics remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
 
