@@ -185,9 +185,9 @@ def publish(directory: Path, expected: dict[str, Any], receipt: Path) -> None:
         "Owner-approved tag at the attested source is required before publication",
     )
     body = release.regular(ROOT / "releases" / version / "RELEASE_BODY.md", 65536).read_text()
-    release.require(
-        version in body and "unsigned" in body.lower(), "Reviewed release body required"
-    )
+    # Signing status is checked in the candidate index, verified manifest and package README.
+    # The reviewed changelog need not repeat a signing keyword in its free-form prose.
+    release.require(version in body, "Reviewed release body required")
     hashes = {name: release.digest(path) for name, path in files.items()}
     release.require(tag_source(tag) == expected["source_commit"], "Verified tag changed")
     print("Stage: create-draft")

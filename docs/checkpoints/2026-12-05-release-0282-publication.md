@@ -61,3 +61,10 @@ Preparation verification: 80 documentation/packaging/release/Pages tests PASS; d
 The static site builds successfully against current public 0.27.2 metadata (18 files including `.nojekyll`), without
 deployment. Approved website source hashes are retained for the post-release comparison.
 No site source, shipped component pin, privacy policy or security report was edited.
+
+## First attempt and corrected publisher
+
+Owner run 47505449558 failed before creating a draft due to the obsolete signing-keyword
+check in free-form release notes. The [publisher correction](2026-12-05-release-0282-publisher-fix.md)
+records the exact failure, regression and next execution. No new approval, candidate rebuild
+or changed Release text; start a new workflow on updated main.

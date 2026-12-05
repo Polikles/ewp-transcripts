@@ -14,3 +14,7 @@ Status: owner testing complete; publication and website update approved on 2026-
 [Owner acceptance](../../docs/checkpoints/2026-12-04-0282-owner-acceptance.evidence.json).
 
 [Publication approval](APPROVAL.md) · [Execution instructions](../../docs/checkpoints/2026-12-05-release-0282-publication.md).
+
+First owner publication attempt 47505449558 stopped before draft creation. Publisher
+keyword check corrected, actual-copy regression and full local gate 1470 PASS / 21 skipped.
+Candidate/body/tag unchanged; [new main-run instructions](../../docs/checkpoints/2026-12-05-release-0282-publisher-fix.md).

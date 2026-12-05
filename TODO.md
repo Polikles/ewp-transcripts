@@ -1,4 +1,4 @@
-# Current — 0.28.2 publication APPROVED; owner execution next, 2026-12-05
+# Current — 0.28.2 publisher corrected; NEW owner run next, 2026-12-05
 
 Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
 recording context/task panels and workflow steps scroll away in normal document flow. Below175%
@@ -20,7 +20,11 @@ All agreed owner checks for the combined batch and presentation follow-ups are a
 Owner explicitly approved publication and the website update on 2026-12-05.
 Annotated tag v0.28.2 (827ab36614bdd916b24f1e32863497b6f3214ed8) is pushed and independently
 verified to target the exact source above. Ten candidate asset hashes/index/checksums match.
-NEXT: owner manually runs release.yml on main with version=0.28.2, approve_publication=true.
+Owner run47505449558 failed before create-draft: obsolete unsigned keyword requirement
+in Release prose. Corrected publisher only; approved text/payload/tag remain unchanged.
+Actual-body regression reproduced failure then PASS; full local1470PASS/21SKIP/2knownwarnings.
+NEXT: owner starts a NEW release.yml run on latest main, version=0.28.2, approve_publication=true.
+Do NOT Re-run jobs on old40328ba. Checkpoint docs/checkpoints/2026-12-05-release-0282-publisher-fix.md.
 Connected tools cannot dispatch; SSH is not an API token. No further conversation approval.
 After run: independent public downloads/provenance, latest metadata, then NEW owner Pages run.
 Preserve website copy/layout. Public0.27.2/latest/site/security unchanged until actual publication.

@@ -101,6 +101,8 @@ def reviewed(tmp_path, monkeypatch):
         ("source_ref", "refs/heads/other"),
         ("run_id", "0"),
         ("repository", "other/repo"),
+        ("signing", "signed"),
+        ("signing", ""),
     ],
 )
 def test_unreviewed_or_published_index_fails_before_network(reviewed, field, value):
@@ -257,6 +259,36 @@ def test_publish_requires_exact_server_bytes_and_crypto_before_releasing(
     assert result["source_commit"] == SOURCE and result["draft_readback_verified"] is True
     assert result["approved_by"] == "Polikles" and len(result["assets"]) == 11
     assert sum(patch for _, _, patch in operations) == 1
+
+
+def test_approved_concise_0282_body_publishes_without_a_signing_keyword(
+    reviewed, tmp_path, monkeypatch
+):
+    body = (ROOT / "releases/0.28.2/RELEASE_BODY.md").read_text()
+    assert "unsigned" not in body.lower()
+    # Exercise the actual approved copy through the synthetic draft/readback sequence.
+    # The fixture has its own version and never performs a real GitHub operation.
+    (reviewed[3] / "RELEASE_BODY.md").write_text(body.replace("0.28.2", VERSION))
+    directory, meta, operations = simulation(reviewed, monkeypatch)
+    receipt = tmp_path / "publication.json"
+    publisher.publish(directory, meta, receipt)
+    draft = next(data for endpoint, data, _ in operations if endpoint == "releases")
+    assert draft["body"] == body.replace("0.28.2", VERSION)
+    assert json.loads(receipt.read_text())["signing"] == "unsigned"
+    assert sum(patch for _, _, patch in operations) == 1
+
+
+@pytest.mark.parametrize("body", ["", "  \n", "EwP 9.99.99; unsigned; different version"])
+def test_missing_or_wrong_version_body_stops_before_draft_creation(
+    reviewed, tmp_path, monkeypatch, body
+):
+    (reviewed[3] / "RELEASE_BODY.md").write_text(body)
+    directory, meta, operations = simulation(reviewed, monkeypatch)
+    receipt = tmp_path / "publication.json"
+    with pytest.raises(release.ReleaseError, match="Reviewed release body required"):
+        publisher.publish(directory, meta, receipt)
+    assert not any(endpoint == "releases" or patch for endpoint, _, patch in operations)
+    assert not receipt.exists()
 
 
 def test_missing_tag_stops_before_creating_any_public_ref_or_draft(reviewed, tmp_path, monkeypatch):

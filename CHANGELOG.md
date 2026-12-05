@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Fix publication of concise release descriptions without requiring a signing-status keyword; preserve candidate identity, provenance, source-tag and draft readback checks.
+
 ## 0.28.2 — 2026-12-04
 
 - At 175% interface scale or higher, let recording/navigation panels scroll away with the page instead of covering the workspace. Restore the existing layout below 175%; keep the zoom control fixed and the audio player in its column.

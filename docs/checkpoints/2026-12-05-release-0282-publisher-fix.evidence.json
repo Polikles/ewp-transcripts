@@ -1,0 +1,70 @@
+{
+  "schema": "ewp-publisher-failure-review-v1",
+  "date": "2026-12-05",
+  "version": "0.28.2",
+  "failed_run": {
+    "id": 47505449558,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47505449558",
+    "attempt": 1,
+    "source_commit": "40328bab1b0ede37353039a18b788731e4c4da6a",
+    "conclusion": "failure",
+    "actor": "Polikles",
+    "job_id": 145628578243,
+    "failed_step": "Verify, create draft, upload, read back and publish exact reviewed bytes"
+  },
+  "log_excerpt": [
+    "2026-12-05T09:41:13.4693108Z Stage: verify-candidate",
+    "2026-12-05T09:41:13.4694840Z FAIL: Reviewed release body required. No overwrite or automatic retry is permitted."
+  ],
+  "failure": "Obsolete publisher required literal unsigned in the approved free-form Release description.",
+  "stopped_before_create_draft": true,
+  "run_created_release_or_draft": false,
+  "assets_uploaded_by_run": false,
+  "release_inventory_after_attempt": [
+    {
+      "id": 469281434,
+      "tag_name": "v0.27.2",
+      "draft": false,
+      "published_at": "2026-12-04T14:37:46Z"
+    },
+    {
+      "id": 468223364,
+      "tag_name": "v0.27.0",
+      "draft": false,
+      "published_at": "2026-12-03T19:15:11Z"
+    }
+  ],
+  "correction": "Remove the prose signing-keyword requirement; retain body version/size check and candidate index/manifest/README signing verification. No change to reviewed Release text.",
+  "tests": {
+    "regression_before_fix": "FAIL with Reviewed release body required, reproducing the run",
+    "regression_after_fix": "PASS; actual approved 0.28.2 copy used in synthetic draft/readback publication",
+    "added_cases": 6,
+    "full_local_gate": {
+      "passed": 1470,
+      "skipped": 21,
+      "warnings": 2,
+      "ruff": "PASS",
+      "format": "PASS",
+      "mypy": "PASS"
+    },
+    "scope": "Synthetic publication tests do not publish or prove a successful live rerun.",
+    "focused_post_documentation": {
+      "passed": 86,
+      "failed": 0
+    }
+  },
+  "candidate_source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "release_body_sha256": "85f23f4b6167728e30f1f80fca096d186d0d66db1714391229a79b4b1a363b30",
+  "candidate_rebuilt": false,
+  "tag_moved": false,
+  "release_body_changed": false,
+  "website_changed": false,
+  "approval_still_valid": true,
+  "next": "Owner starts a NEW release.yml workflow on latest main, version=0.28.2, approve_publication=true; do not Re-run jobs on old source40328ba. Inspect actual outcome before any later retry.",
+  "unchanged_identity_recheck": {
+    "candidate_assets": 10,
+    "candidate_index": "exact",
+    "release_body": "exact approved SHA256",
+    "website_source_files": 4
+  }
+}

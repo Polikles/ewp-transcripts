@@ -30,3 +30,11 @@ existing generated installer checksum follow the verified release metadata. Do n
 before that metadata is updated, or rerun an older Pages revision.
 
 [Publication preparation and evidence](../../docs/checkpoints/2026-12-05-release-0282-publication.md).
+
+## Publisher correction
+
+The first owner run 47505449558 stopped before draft creation because of an obsolete
+keyword requirement in the publisher. The approved Release description and all candidate
+bytes remain unchanged. [Correction and qualified next execution](../../docs/checkpoints/2026-12-05-release-0282-publisher-fix.md).
+Existing approval still applies; start a new workflow on updated main rather than rerunning
+the old publisher commit.
