@@ -7,31 +7,47 @@ Instalator EwP nie instaluje Ollama i nie pobiera jego modeli językowych.
 
 ## Pierwsza instalacja w Windows
 
-1. Pobierz instalator ze strony [Ollama dla Windows](https://ollama.com/download/windows).
-   Wybierz stabilną wersję. Integrację opracowano na podstawie natywnego API wersji 0.40.21.
-2. Przed podaniem jakiegokolwiek tekstu wyłącz funkcje chmurowe Ollama. W PowerShell na komputerze z Windows, na którym działa Ollama (nie w Bash ani na osobnej VM), ustaw
-   zmienną środowiskową użytkownika oraz zmienną bieżącego terminala:
+Polecenia wykonuj w **PowerShell na komputerze z Windows, na którym będzie działać Ollama**.
+[Oficjalna strona pobierania](https://ollama.com/download/windows) udostępnia instalację terminalową:
+
+```powershell
+irm https://ollama.com/install.ps1 | iex
+```
+
+Możesz też pobrać [klasyczny instalator Windows](https://ollama.com/download/windows).
+Wybierz stabilną wersję; integrację opracowano na podstawie natywnego API0.40.21.
+Lokalny model nie wymaga konta Ollama ani klucza OpenRouter.
+
+### Wyłącz chmurę przed podaniem tekstu
+
+Wybierz jedną z metod:
+
+- **Ustawienia Ollama:** kliknij prawym przyciskiem ikonę w zasobniku Windows, otwórz
+  **Settings → Cloud** i wyłącz funkcje chmurowe.
+- **PowerShell:** ustaw zmienną użytkownika oraz zmienną bieżącego terminala:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("OLLAMA_NO_CLOUD", "1", "User")
 $env:OLLAMA_NO_CLOUD = "1"
 ```
 
-3. Uruchom pobrany instalator. Otwórz Ollama z menu Start. Jeśli program działał już podczas
-   zmiany zmiennej, zamknij go przez ikonę w zasobniku systemowym i uruchom ponownie. Lokalny
-   model nie wymaga konta Ollama ani klucza OpenRouter.
-4. Otwórz nowe okno PowerShell i sprawdź instalację:
+Zmienne możesz ustawić przed uruchomieniem instalatora terminalowego. Jeśli Ollama już
+pracuje, po zmianie ustawienia zamknij je przez ikonę w zasobniku i uruchom ponownie z menu Start.
+Dostawca dokumentuje też `disable_ollama_cloud: true` w konfiguracji serwera.
+Zobacz [konfigurację lokalną](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features).
+Ustawienie wyłącza obsługiwane funkcje chmurowe; nie blokuje wszystkich aktualizacji,
+pobrań ani nieznanych połączeń zewnętrznych.
+
+Otwórz nowe okno PowerShell i sprawdź instalację:
 
 ```powershell
 ollama --version
 Invoke-RestMethod -Uri http://127.0.0.1:11434/api/version
 ```
 
-Jeśli API nie odpowiada, uruchom Ollama. Przy samodzielnym CLI polecenie `ollama serve`
-uruchamia serwer w bieżącym terminalu. Błąd zajętego adresu zwykle oznacza, że serwer już działa;
-nie uruchamiaj drugiego na innym porcie tylko po to, aby ominąć ten komunikat.
-Zobacz oficjalną [instrukcję Windows](https://docs.ollama.com/windows) i
-[FAQ konfiguracji lokalnej](https://docs.ollama.com/faq).
+Jeśli API nie odpowiada, uruchom Ollama. Polecenie `ollama serve` uruchamia serwer w bieżącym
+terminalu. Błąd zajętego adresu zwykle oznacza, że inna instancja już działa.
+Zobacz [instrukcję Windows](https://docs.ollama.com/windows).
 
 ## Pobranie modelu i użycie bez EwP
 
@@ -141,3 +157,7 @@ i [opis natywnego API](https://docs.ollama.com/api/chat).
 ## Wynik korekty bez zmian
 
 Domyślny prompt dopuszcza tylko minimalne, pewne poprawki błędów rozpoznawania lub pisowni. Nie poprawia stylu ani gramatyki wypowiedzi. Przy niepewności model ma zachować źródło, dlatego propozycja może mieć zero zmian i ostrzeżeń. To nie jest ocena poprawności tekstu; nadal sprawdź wynik ręcznie.
+
+## Zapisane odpowiedzi i nowa próba korekty
+
+EwP może wznowić korektę z zatwierdzonych technicznie, zapisanych odpowiedzi bez kolejnego wywołania modelu. Wynik pokazuje liczbę nowych odpowiedzi API i informuje o użyciu wyłącznie zapisanych danych. Aby zapytać Ollama ponownie, przed generowaniem zaznacz **Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu**. Poprzednie wyniki pozostają zachowane; ponowienie po przerwaniu wznawia wybraną próbę, o ile nie zażądasz kolejnej nowej. Opcja resetuje się po użyciu i nie jest zapisywana w profilu. Więcej odpowiedzi API nie gwarantuje większej liczby zmian ani lepszej jakości.

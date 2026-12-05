@@ -328,3 +328,65 @@ def test_gui_correction_derives_project_id_from_dictionary(tmp_path: Path) -> No
     )
 
     assert outcome["dictionary"]["project_id"] == "ethics-in-the-loop"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        b"{}",
+        b'{"schema":true,"namespace":"run-00000000000000000000000000000000"}',
+        b'{"schema":1,"namespace":"../outside"}',
+        b"x" * 4097,
+    ],
+)
+def test_fresh_run_pointer_fails_closed_and_can_be_replaced(tmp_path, bad):
+    from ewp_transcripts.web_corrections import _ollama_resume_directory
+
+    source = tmp_path / "source"
+    source.write_text("synthetic")
+    provider = SimpleNamespace(
+        provider_id="ollama",
+        model_id="synthetic",
+        endpoint_identity="http://127.0.0.1:11434",
+        prompt_sha256=lambda _: "a" * 64,
+    )
+    kwargs = dict(
+        source=source, config=ApplicationConfig(), provider=provider, dictionary_sha256=None
+    )
+    base = tmp_path / "state"
+    first = _ollama_resume_directory(base, **kwargs, fresh=True)
+    marker = next((base / ".gui-runs").glob("*.json"))
+    marker.write_bytes(bad)
+    with pytest.raises(GuiCorrectionError, match="Saved correction attempt"):
+        _ollama_resume_directory(base, **kwargs, fresh=False)
+    second = _ollama_resume_directory(base, **kwargs, fresh=True)
+    assert first.is_dir() and second.is_dir() and first != second
+    assert _ollama_resume_directory(base, **kwargs, fresh=False) == second
+
+
+def test_fresh_run_rejects_symlinked_namespace(tmp_path):
+    from ewp_transcripts.web_corrections import _ollama_resume_directory
+
+    source = tmp_path / "source"
+    source.write_text("synthetic")
+    provider = SimpleNamespace(
+        provider_id="ollama",
+        model_id="synthetic",
+        endpoint_identity="http://127.0.0.1:11434",
+        prompt_sha256=lambda _: "a" * 64,
+    )
+    base = tmp_path / "state"
+    base.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (base / ".gui-runs").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(GuiCorrectionError):
+        _ollama_resume_directory(
+            base,
+            source=source,
+            config=ApplicationConfig(),
+            provider=provider,
+            dictionary_sha256=None,
+            fresh=True,
+        )
+    assert not list(outside.iterdir())

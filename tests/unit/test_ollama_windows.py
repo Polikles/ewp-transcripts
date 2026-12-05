@@ -17,7 +17,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.mark.parametrize(
     "mode",
-    ["workflow", "stderr-success", "metadata", "unavailable", "cloud", "cli-error", "http-error"],
+    [
+        "workflow",
+        "stderr-success",
+        "old-version",
+        "metadata",
+        "unavailable",
+        "cloud",
+        "cli-error",
+        "http-error",
+    ],
 )
 def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     calls = []
@@ -67,7 +76,13 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     install.mkdir()
     launcher = install / "transcriber.ps1"
     launcher.write_text(
-        "if($args[0] -eq '--version'){Write-Output '0.29.1';exit 0}\n"
+        (
+            "if($args[0] -eq '--version'){Write-Output '0.29.2';exit 0}\n".replace(
+                "0.29.2", "0.29.0"
+            )
+            if mode == "old-version"
+            else "if($args[0] -eq '--version'){Write-Output '0.29.2';exit 0}\n"
+        )
         + ("Write-Error 'PRIVATE_ERROR';exit 5\n" if mode == "cli-error" else "")
         + (
             '[Console]::Error.WriteLine("SYNTHETIC_NON_FINAL_WARNING")\n'
@@ -105,7 +120,7 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         args.append("-ExpectUnavailable")
     try:
         process = subprocess.run(args, env=environment, capture_output=True, timeout=60)
-        expected = 1 if mode in {"cloud", "cli-error", "http-error"} else 0
+        expected = 1 if mode in {"cloud", "cli-error", "http-error", "old-version"} else 0
         archives = list(isolated.rglob("metadata.zip"))
         assert len(archives) == 1
         with zipfile.ZipFile(archives[0]) as archive:
@@ -121,6 +136,8 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
             value in raw
             for value in [b"PRIVATE_ERROR", str(install).encode(), b"synthetic:local", b"aaaaaaaa"]
         )
+        if mode == "old-version":
+            assert report["installed_cli_version"] == "0.29.0"
         if mode in {"workflow", "stderr-success"}:
             assert len(report["checks"]) == 5
         assert b"SYNTHETIC_NON_FINAL_WARNING" not in raw
@@ -129,7 +146,7 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         for line in process.stdout.decode(errors="replace").splitlines():
             if line.startswith("Send ONLY metadata ZIP: "):
                 copied = Path(line.removeprefix("Send ONLY metadata ZIP: "))
-                if copied.name.startswith("EwP-Ollama-results-0.29.1-"):
+                if copied.name.startswith("EwP-Ollama-results-0.29.2-"):
                     copied.unlink(missing_ok=True)
     finally:
         if mode != "unavailable":

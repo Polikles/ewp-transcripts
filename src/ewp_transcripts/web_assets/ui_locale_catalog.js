@@ -2669,3 +2669,10 @@ for (const [en,pl] of [
   ["The model returned the text unchanged; manual review is still required.", "Model zwrócił tekst bez zmian. Nadal wymaga on ręcznego sprawdzenia."]
 ]) guiPolish.set(en, pl);
 guiPolishErrorDescriptions.set("GUI_LOCAL_ENDPOINT_INVALID", "Nieprawidłowy adres lokalnego serwera modeli.");
+
+for (const [en,pl] of [
+  ["Start a new correction attempt without saved model responses.", "Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu."],
+  ["Saved model responses were reused; no new model response was requested. Select a new correction attempt to call the model again.", "Użyto zapisanych odpowiedzi — nie wywołano modelu ponownie. Zaznacz nową próbę korekty, aby ponownie wysłać tekst do modelu."],
+  ["New API responses", "Nowe odpowiedzi API"]
+]) guiPolish.set(en, pl);
+guiPolishErrorDescriptions.set("GUI_CORRECTION_STATE_INVALID", "Nieprawidłowy zapis próby korekty. Rozpocznij nową próbę.");

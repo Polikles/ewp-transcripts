@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-05",
+  "candidate": "0.29.2",
+  "received": [
+    {
+      "file": "EwP-Ollama-results-0.29.1-20261205-150450-566-04837c93.zip",
+      "bytes": 386,
+      "sha256": "d88f14a24a7b6268841f97c6a16c7c27763734149c1cf3bf0d41e26c5ab0bac7",
+      "result": "FAIL",
+      "stage": "cli-version",
+      "error_code": "WRONG_CANDIDATE_VERSION",
+      "checks": []
+    },
+    {
+      "file": "EwP-Ollama-results-0.29.1-20261205-150453-437-6a38a94f.zip",
+      "bytes": 391,
+      "sha256": "86e95d2341711a4ed07ff0f62d41374f9e1cd14c10672c2ea2426771ed9fe059",
+      "result": "FAIL",
+      "stage": "cli-version",
+      "error_code": "WRONG_CANDIDATE_VERSION",
+      "checks": []
+    },
+    {
+      "file": "EwP-Ollama-results-0.29.1-20261205-152850-224-dbc19ffa.zip",
+      "bytes": 444,
+      "sha256": "66bc7fbb6b9228723d0060b495404ff0849e1f02d236dcbbb151d7caa8e83998",
+      "result": "PASS",
+      "stage": "complete",
+      "error_code": "",
+      "checks": [
+        {
+          "result": "PASS",
+          "name": "installed_cli_version"
+        },
+        {
+          "result": "PASS",
+          "name": "advertised_local_text_model"
+        },
+        {
+          "result": "PASS",
+          "name": "correction_candidate_digest"
+        },
+        {
+          "result": "PASS",
+          "name": "translation_candidate_digest"
+        },
+        {
+          "result": "PASS",
+          "name": "synthetic_source_unchanged_once_consent"
+        }
+      ]
+    }
+  ],
+  "version_bytes_decoded": "0.29.0",
+  "owner_cli_rerun": "PASS on0.29.1 with0.40.21; user NO_CLOUD configured",
+  "gate": {
+    "pass": 1525,
+    "skip": 29,
+    "warnings": 2
+  },
+  "integration": {
+    "pass": 20,
+    "deselected": 4
+  },
+  "browser": {
+    "result": "PASS",
+    "cases": [
+      {
+        "provider": "correction",
+        "locale": "en",
+        "theme": "light",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "en",
+        "theme": "light",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "model_id_rendering": "PASS; literal, untranslated and inert"
+      },
+      {
+        "lm_studio_automatic_catalog": "PASS; both forms, local label"
+      },
+      {
+        "existing_provider_defaults": "PASS"
+      },
+      {
+        "actual_save_reload": "PASS; provider/model/address retained; no auto lookup/generation or consent"
+      },
+      {
+        "cached_and_fresh_form": "PASS; exact PL statuses, fresh flag one-shot and excluded from workspace"
+      }
+    ],
+    "javascript_errors": [],
+    "external_page_requests": [],
+    "scope": "Synthetic model metadata/readiness/UI/save-reload only; no real inference or whole-process egress qualification."
+  },
+  "windows": "PENDING",
+  "public_release_approved": false,
+  "original_owner_media_read": false
+}

@@ -16,6 +16,19 @@ translationProvider.addEventListener("change", updateTranslationKeyVisibility);
 updateTranslationKeyVisibility();
 const correctionApiDisclosure = correctionForm.elements.namedItem("confirmed").closest("label");
 const originalCorrectionDisclosure = correctionApiDisclosure.lastChild.textContent;
+const freshCorrectionLabel = document.createElement("label");
+freshCorrectionLabel.className = "confirmation";
+const freshCorrection = document.createElement("input");
+freshCorrection.type = "checkbox";
+freshCorrection.name = "fresh_generation";
+freshCorrectionLabel.append(freshCorrection, document.createTextNode(" Start a new correction attempt without saved model responses."));
+document.getElementById("generate-correction").before(freshCorrectionLabel);
+function resetFreshCorrection() {
+  freshCorrection.checked = false;
+  freshCorrectionLabel.hidden = correctionForm.elements.namedItem("provider").value !== "ollama";
+}
+correctionForm.elements.namedItem("provider").addEventListener("change", resetFreshCorrection);
+resetFreshCorrection();
 correctionForm.elements.namedItem("provider").addEventListener("change", () => {
   correctionApiDisclosure.lastChild.textContent = correctionForm.elements.namedItem("provider").value === "ollama"
     ? " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the correction."

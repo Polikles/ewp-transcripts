@@ -11,7 +11,7 @@ The Installer build and Windows startup workflow has four jobs:
 
 | Job | Runner | Scope | Timeout |
 | --- | --- | --- | --- |
-| windows-ollama-wrapper | windows-latest | PowerShell5.1 SelfTest and seven synthetic wrapper cases; no app/model installation | 5 minutes |
+| windows-ollama-wrapper | windows-latest | PowerShell5.1 SelfTest and eight synthetic wrapper cases; no app/model installation | 5 minutes |
 | build | ubuntu-latest | Pinned tooling, filesystem tests and versioned bundles/Windows EXE | 25 minutes |
 | windows-startup | windows-latest | Exact downloaded payload, WPF wizard/desktop, filesystem/process checks and AMD DLL import without GPU inference | 10 minutes |
 | attest | ubuntu-latest | After required checks: final-byte attestations, identity/digest verification and candidate index | 15 minutes |

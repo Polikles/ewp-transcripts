@@ -12,7 +12,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Console]::OutputEncoding
-$ewpVersion='0.29.1'
+$ewpVersion='0.29.2'
 
 function Test-EwPEndpoint([string]$Value){
     # This bounded tester accepts only three literal loopback roots. Avoid differing
@@ -78,7 +78,7 @@ function Write-EwPMetadataZip($Report,[string]$Directory){
         schema=1;candidate=$ewpVersion;created_utc=[DateTime]::UtcNow.ToString('o')
         result=$Report.result;stage=$Report.stage;mode=$Report.mode;checks=@($Report.checks)
         error_code=$Report.error_code;server_version=$Report.server_version
-        error_type=$Report.error_type;error_line=$Report.error_line
+        error_type=$Report.error_type;error_line=$Report.error_line;installed_cli_version=$Report.installed_cli_version
         user_no_cloud_setting=$Report.user_no_cloud_setting
     }
     $ewpJson=Join-Path $Directory 'results.json'
@@ -102,7 +102,7 @@ if($SelfTest){
         if(-not(Test-EwPConnectionRefused ([Exception]::new('synthetic',$ewpRefused)))){throw 'SELFTEST_REFUSAL_CHAIN'}
         if(Test-EwPConnectionRefused ([Net.WebException]::new('synthetic',[Net.WebExceptionStatus]::Timeout))){throw 'SELFTEST_TIMEOUT_NOT_ABSENCE'}
         if(Test-EwPConnectionRefused ([Exception]::new('synthetic'))){throw 'SELFTEST_UNKNOWN_NOT_ABSENCE'}
-        $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
+        $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';error_type='';error_line=0;server_version='';installed_cli_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
         [IO.File]::WriteAllText((Join-Path $ewpTest 'private.txt'),'DO_NOT_EXPORT')
         if((Get-EwPFileHash (Join-Path $ewpTest 'private.txt')).Length -ne 64){throw 'SELFTEST_FILE_HASH'}
         $ewpZip=Write-EwPMetadataZip $ewpFake $ewpTest
@@ -125,7 +125,7 @@ if($ExpectUnavailable -and $CheckOnly){throw 'Choose only one test mode.'}
 $ewpMode=if($ExpectUnavailable){'unavailable'}elseif($CheckOnly){'metadata'}else{'synthetic-workflow'}
 $ewpRun=Join-Path $env:LOCALAPPDATA ('EwPTranscriptsState\OllamaTests-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'-'+[Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($ewpRun)
-$ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown'}
+$ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';error_type='';error_line=0;server_version='';installed_cli_version='';user_no_cloud_setting='unknown'}
 function Invoke-EwPCli([string[]]$EwpArguments,[string]$Label){
     # The installed CLI owns its normal application lock. Close EwP before this test.
     # Windows PowerShell wraps native stderr as RemoteException records even for
@@ -144,7 +144,12 @@ function Invoke-EwPCli([string[]]$EwpArguments,[string]$Label){
 try{
     $ewpLauncher=Join-Path ([IO.Path]::GetFullPath($InstallRoot)) 'transcriber.ps1'
     if(-not(Test-Path -LiteralPath $ewpLauncher -PathType Leaf)){throw 'INSTALLED_CLI_MISSING'}
-    if((Invoke-EwPCli @('--version') 'version').Trim() -ne $ewpVersion){throw 'WRONG_CANDIDATE_VERSION'}
+    $ewpActualVersion=(Invoke-EwPCli @('--version') 'version').Trim()
+    $ewpReport.installed_cli_version=if($ewpActualVersion -match '^\d+\.\d+\.\d+$'){$ewpActualVersion}else{'unrecognized'}
+    if($ewpActualVersion -ne $ewpVersion){
+        Write-Host ('Expected CLI version: '+$ewpVersion+'; installed: '+$ewpReport.installed_cli_version)
+        throw 'WRONG_CANDIDATE_VERSION'
+    }
     $ewpReport.checks+=@{name='installed_cli_version';result='PASS'}
     $ewpReport.stage='metadata'
     if($ExpectUnavailable){

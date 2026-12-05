@@ -7,20 +7,37 @@ a terminal. Installing EwP does not install Ollama or download its language mode
 
 ## First installation on Windows
 
-1. Download the installer from [Ollama for Windows](https://ollama.com/download/windows).
-   Use the stable version. The integration was developed against the native API of 0.40.21.
-2. Before supplying any text, disable Ollama cloud features. In PowerShell on the Windows computer running Ollama (not Bash or a separate VM), set the user
-   environment variable and the current terminal variable:
+Run these commands in **PowerShell on the Windows computer where Ollama will run**.
+The [official download page](https://ollama.com/download/windows) provides terminal installation:
+
+```powershell
+irm https://ollama.com/install.ps1 | iex
+```
+
+A [manual Windows installer](https://ollama.com/download/windows) is also available.
+Use the stable version; the integration was developed against the native API of0.40.21.
+A local model needs no Ollama account or OpenRouter key.
+
+### Disable cloud features before supplying text
+
+Choose either method:
+
+- **Ollama settings:** right-click its Windows tray icon, open **Settings → Cloud** and turn
+  off cloud features.
+- **PowerShell:** set the user variable and the current terminal variable:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("OLLAMA_NO_CLOUD", "1", "User")
 $env:OLLAMA_NO_CLOUD = "1"
 ```
 
-3. Run the downloaded installer. Open Ollama from Start. If it was already running when you
-   changed the variable, quit its tray application and start it again. A local model does
-   not require an Ollama account or an OpenRouter key.
-4. Open a new PowerShell window and check the installation:
+You can set these variables before running the terminal installer. If Ollama is already
+running, quit it from its tray icon and start it again from Start after changing the setting.
+The vendor also documents `disable_ollama_cloud: true` in its server configuration.
+See [local-only configuration](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features).
+This setting disables supported cloud features, not every update/download or unknown network path.
+
+Open a new PowerShell window and check the installation:
 
 ```powershell
 ollama --version
@@ -29,9 +46,7 @@ Invoke-RestMethod -Uri http://127.0.0.1:11434/api/version
 
 If the API is unavailable, start Ollama. With the standalone CLI, `ollama serve` runs the
 server in the current terminal. An address-in-use error normally means another instance is
-already running; do not start a second server on another port just to bypass that message.
-See the official [Windows instructions](https://docs.ollama.com/windows) and
-[local configuration FAQ](https://docs.ollama.com/faq).
+already running. See the [Windows instructions](https://docs.ollama.com/windows).
 
 ## Download a model and try it outside EwP
 
@@ -139,3 +154,7 @@ and the [native API reference](https://docs.ollama.com/api/chat).
 ## A correction with no changes
 
 The default prompt allows only minimal, high-confidence recognition or spelling repairs. It preserves the speaker’s grammar and style, and asks the model to keep uncertain text unchanged. A candidate may therefore contain zero edits and warnings. This does not certify the text as correct; manual review is still required.
+
+## Saved correction replies and a fresh attempt
+
+EwP can resume a correction from validated saved replies without calling the model again. The result shows the number of new validated API responses and identifies saved-only results. To ask Ollama again, tick **Start a new correction attempt without saved model responses** before generating. This keeps previous results and selects a separate attempt; retrying after interruption resumes that attempt unless you request another fresh one. The option resets after use and is not saved with your profile. More API responses do not guarantee more edits or better quality.

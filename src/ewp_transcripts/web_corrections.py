@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
+import secrets
 import threading
 import urllib.error
 import urllib.request
@@ -17,9 +20,12 @@ from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.correction_dictionary import load_project_correction_dictionary
 from ewp_transcripts.correction_providers import create_correction_provider
 from ewp_transcripts.domain.errors import ApplicationError
+from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.ollama_adapter import OllamaCorrectionProvider
 from ewp_transcripts.provider_http import open_provider, read_provider_response
 from ewp_transcripts.provider_routing import selected_route
 from ewp_transcripts.web_workflows import require_completed_canonical_result
+from ewp_transcripts.web_workspaces import _write_private_json
 
 
 class GuiCorrectionError(ApplicationError):
@@ -166,11 +172,17 @@ class GuiCorrectionController:
         confirmed: bool,
         api_key: str = "",
         provider_route: str = "",
+        fresh_generation: bool = False,
     ) -> dict[str, Any]:
         if not confirmed:
             raise GuiCorrectionError(
                 "GUI_CORRECTION_CONFIRMATION_REQUIRED",
                 "Confirm provider disclosure and non-final candidate review requirements.",
+            )
+        if fresh_generation and provider_name != "ollama":
+            raise GuiCorrectionError(
+                "GUI_CORRECTION_REQUEST_INVALID",
+                "Fresh generation is supported here for Ollama only.",
             )
         if provider_name not in {"lm-studio", "ollama", "openrouter"}:
             raise GuiCorrectionError("GUI_CORRECTION_PROVIDER_INVALID", "Unknown provider")
@@ -238,13 +250,25 @@ class GuiCorrectionController:
                 "GUI_CORRECTION_BUSY", "Another GUI correction is already running."
             )
         try:
+            run_resume_path = (
+                _ollama_resume_directory(
+                    resume_path,
+                    source=result_path,
+                    config=config,
+                    provider=provider,
+                    dictionary_sha256=dictionary_sha256,
+                    fresh=fresh_generation,
+                )
+                if provider_name == "ollama"
+                else resume_path
+            )
             outcome = self._runner(
                 result_path,
                 config=config,
                 provider=provider,
                 consent_choice="accept_once",
                 output_directory=output_path,
-                resume_directory=resume_path,
+                resume_directory=run_resume_path,
                 dictionary=dictionary,
                 dictionary_sha256=dictionary_sha256,
                 dictionary_project_id=project_id or None,
@@ -268,7 +292,89 @@ class GuiCorrectionController:
                 else None
             ),
             "final": False,
+            **(
+                {
+                    "execution": {
+                        "new_api_responses": provider.completed_responses,
+                        "saved_responses_only": provider.completed_responses == 0,
+                        "fresh_generation": fresh_generation,
+                    }
+                }
+                if isinstance(provider, OllamaCorrectionProvider)
+                else {}
+            ),
         }
+
+
+def _ollama_resume_directory(
+    base: Path,
+    *,
+    source: Path,
+    config: ApplicationConfig,
+    provider: Any,
+    dictionary_sha256: str | None,
+    fresh: bool,
+) -> Path:
+    """Keep old replies immutable; a private scoped pointer selects the current attempt."""
+    runs = base / ".gui-runs"
+    if not fresh and not runs.exists() and not runs.is_symlink():
+        return base
+    try:
+        if runs.is_symlink() or runs.is_junction() or (runs.exists() and not runs.is_dir()):
+            raise ValueError("Invalid run directory")
+        identity = {
+            "source_sha256": sha256_file(source),
+            "provider": provider.provider_id,
+            "model": provider.model_id,
+            "endpoint": provider.endpoint_identity,
+            "prompt_sha256": provider.prompt_sha256(config.correction.prompt_id),
+            "dictionary_sha256": dictionary_sha256,
+            "chunking": [
+                config.correction.target_tokens,
+                config.correction.max_tokens,
+                config.correction.context_tokens,
+            ],
+        }
+        scope = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+        marker = runs / f"{scope}.json"
+        if marker.is_symlink():
+            raise ValueError("Linked run marker")
+        if not fresh and not marker.exists():
+            return base
+        if fresh:
+            runs.mkdir(parents=True, mode=0o700, exist_ok=True)
+            namespace = "run-" + secrets.token_hex(16)
+            target = runs / namespace
+            target.mkdir(mode=0o700)
+            _write_private_json(marker, {"schema": 1, "namespace": namespace})
+            return target
+        if not marker.is_file():
+            raise ValueError("Invalid run marker")
+        with marker.open("rb") as stream:
+            raw = stream.read(4097)
+        if len(raw) > 4096:
+            raise ValueError("Oversized run marker")
+        data = json.loads(raw)
+        if (
+            not isinstance(data, dict)
+            or set(data) != {"schema", "namespace"}
+            or type(data["schema"]) is not int
+            or data["schema"] != 1
+        ):
+            raise ValueError("Invalid run marker schema")
+        namespace = data["namespace"]
+        if not isinstance(namespace, str) or not re.fullmatch(r"run-[a-f0-9]{32}", namespace):
+            raise ValueError("Invalid run namespace")
+        target = runs / namespace
+        if target.is_symlink() or target.is_junction() or (target.exists() and not target.is_dir()):
+            raise ValueError("Linked or invalid run namespace")
+        target.mkdir(mode=0o700, exist_ok=True)
+        return target
+    except (OSError, ValueError, RecursionError):
+        raise GuiCorrectionError(
+            "GUI_CORRECTION_STATE_INVALID",
+            "Saved correction attempt is invalid. Start a new attempt.",
+        ) from None
 
 
 def _preflight_provider(

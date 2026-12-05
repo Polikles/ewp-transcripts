@@ -4,6 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.2 — 2026-12-05
+
+- Identify correction results reused from saved Ollama responses and show the number of new validated API responses. Offer an explicit fresh correction attempt while preserving prior replies and interrupted-attempt recovery.
+- Show actual/expected CLI versions in the Windows test and document terminal installation plus GUI/PowerShell cloud opt-out for Ollama.
+
 ## 0.29.1 — 2026-12-05
 
 - Refresh local model lists when a local provider is selected, select the first alphabetical model when no valid selection exists, and preserve restored model choices without background discovery. Support discovery for LM Studio as well as Ollama.

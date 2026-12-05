@@ -227,6 +227,65 @@ def main():
                 )
             }
         )
+        # Synthetic submit responses exercise only the real form/labels/one-shot flag.
+        generated = []
+
+        def generation_response(route):
+            fresh = route.request.post_data_json.get("fresh_generation") is True
+            generated.append(fresh)
+            route.fulfill(
+                json={
+                    "candidate_path": "/synthetic/revision.json",
+                    "result_path": "/synthetic/results.json",
+                    "job_id": "synthetic",
+                    "revision_number": 1,
+                    "provider": "ollama",
+                    "model": args.model,
+                    "endpoint_kind": "local",
+                    "dictionary": None,
+                    "final": False,
+                    "warnings": [],
+                    "statistics": {
+                        "source_tokens": 1,
+                        "revision_tokens": 1,
+                        "unchanged": 1,
+                        "substitutions": 0,
+                    },
+                    "execution": {
+                        "new_api_responses": 1 if fresh else 0,
+                        "saved_responses_only": not fresh,
+                        "fresh_generation": fresh,
+                    },
+                }
+            )
+
+        page.route("**/api/v1/corrections/generate", generation_response)
+        page.evaluate("""()=>{showGuiStage('correction');
+            correctionForm.elements.namedItem('result_path').value='/synthetic/results.json';
+            correctionForm.elements.namedItem('confirmed').checked=true;
+            document.getElementById('generate-correction').disabled=false;}""")
+        page.locator("#generate-correction").click()
+        page.wait_for_function(
+            "()=>document.getElementById('correction-status').textContent"
+            ".includes('Użyto zapisanych odpowiedzi')"
+        )
+        assert generated == [False]
+        fresh_box = page.locator("#correction-workflow [name=fresh_generation]")
+        assert "nową próbę" in fresh_box.locator("..").inner_text()
+        fresh_box.check()
+        page.evaluate("()=>document.getElementById('generate-correction').disabled=false")
+        page.locator("#generate-correction").click()
+        page.wait_for_function(
+            "()=>document.getElementById('correction-status').textContent"
+            ".includes('Model zwrócił tekst bez zmian')"
+        )
+        assert generated == [False, True]
+        assert not fresh_box.is_checked()
+        assert "fresh_generation" not in page.evaluate(
+            "()=>JSON.stringify(collectWorkspaceFields())"
+        )
+        page.screenshot(path=str(args.output / "correction-cache-fresh-pl.png"))
+        cases.append({"cached_and_fresh_form": "PASS; PL statuses and transient fresh flag"})
         browser.close()
     report = {
         "result": "PASS" if not errors and not external else "FAIL",

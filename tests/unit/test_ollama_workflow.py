@@ -49,7 +49,9 @@ def local_server():
                 self.respond({"capabilities": ["completion"]})
                 return
             assert self.path == "/api/chat"
-            if settings["redirect_chat"]:
+            if settings["redirect_chat"] or settings.get("redirect_chat_at") == sum(
+                path == "/api/chat" for _, path, _, _ in calls
+            ):
                 self.send_response(307)
                 self.send_header("Location", "/must-not-receive-text")
                 self.send_header("Content-Length", "0")
@@ -219,3 +221,104 @@ def test_resume_reuses_only_the_same_advertised_model_digest(tmp_path, local_ser
     assert old_llm.parameters["model_digest"] == "a" * 64
     assert new_llm.parameters["model_digest"] == "b" * 64
     assert old_llm.prompt_sha256 != new_llm.prompt_sha256
+
+
+def test_gui_saved_zero_result_then_explicit_fresh_and_restart(tmp_path, local_server):
+    from ewp_transcripts.web_corrections import GuiCorrectionController
+
+    endpoint, calls, settings = local_server
+    source = tmp_path / "episode_results.json"
+    source.write_text(
+        (ROOT / "examples/results.example.json").read_text().replace("Welcome", "Welcom")
+    )
+    settings.update(source_word="Welcom", replace_welcome="Welcom")
+    config = ApplicationConfig(correction=CorrectionConfig(consent_store=tmp_path / "consent"))
+
+    def service():
+        return GuiCorrectionController(config=config, resolve_path=lambda raw, **_: Path(raw))
+
+    request = dict(
+        result=str(source),
+        output_directory=str(tmp_path / "candidates"),
+        resume_directory=str(tmp_path / "state"),
+        provider_name="ollama",
+        model=MODEL,
+        endpoint=endpoint,
+        allow_remote_endpoint=False,
+        allow_cloud=False,
+        reasoning_max_tokens=None,
+        dictionary_path="",
+        project_id="",
+        confirmed=True,
+    )
+    first = service().generate(**request)
+    second = service().generate(**request)
+    assert first["execution"]["new_api_responses"] > 0
+    assert second["execution"]["saved_responses_only"] is True
+    assert second["execution"]["new_api_responses"] == 0
+    assert second["statistics"]["substitutions"] == 0
+    old = {p.name: p.read_bytes() for p in (tmp_path / "state").glob("*.json")}
+    settings["replace_welcome"] = "Welcome"
+    fresh = service().generate(**request, fresh_generation=True)
+    assert fresh["execution"]["new_api_responses"] > 0
+    assert fresh["statistics"]["substitutions"] == 1
+    restarted = service().generate(**request)
+    assert restarted["execution"]["new_api_responses"] == 0
+    assert restarted["statistics"]["substitutions"] == 1
+    assert old == {p.name: p.read_bytes() for p in (tmp_path / "state").glob("*.json")}
+    assert (
+        len(
+            {
+                first["candidate_path"],
+                second["candidate_path"],
+                fresh["candidate_path"],
+                restarted["candidate_path"],
+            }
+        )
+        == 4
+    )
+    assert source.read_text().count("Welcom") == 2
+
+
+def test_failed_fresh_attempt_reuses_its_partial_chunks_on_retry(tmp_path, local_server):
+    from ewp_transcripts.web_corrections import GuiCorrectionController
+
+    endpoint, calls, settings = local_server
+    source = tmp_path / "episode_results.json"
+    source.write_text(
+        (ROOT / "examples/results.example.json").read_text().replace("Welcome", "Welcom")
+    )
+    settings.update(source_word="Welcom", replace_welcome="Welcom")
+    config = ApplicationConfig(
+        correction=CorrectionConfig(
+            consent_store=tmp_path / "consent", target_tokens=4, max_tokens=4, context_tokens=0
+        )
+    )
+    controller = GuiCorrectionController(config=config, resolve_path=lambda raw, **_: Path(raw))
+    request = dict(
+        result=str(source),
+        output_directory=str(tmp_path / "out"),
+        resume_directory=str(tmp_path / "state"),
+        provider_name="ollama",
+        model=MODEL,
+        endpoint=endpoint,
+        allow_remote_endpoint=False,
+        allow_cloud=False,
+        reasoning_max_tokens=None,
+        dictionary_path="",
+        project_id="",
+        confirmed=True,
+    )
+    controller.generate(**request)
+    previous_calls = sum(path == "/api/chat" for _, path, _, _ in calls)
+    settings.update(replace_welcome="Welcome", redirect_chat_at=previous_calls + 2)
+    from ewp_transcripts.domain.errors import ApplicationError
+
+    with pytest.raises(ApplicationError):
+        controller.generate(**request, fresh_generation=True)
+    del settings["redirect_chat_at"]
+    before = sum(path == "/api/chat" for _, path, _, _ in calls)
+    retried = controller.generate(**request)
+    assert retried["statistics"]["substitutions"] == 1
+    assert sum(path == "/api/chat" for _, path, _, _ in calls) - before == 1
+    assert retried["execution"]["new_api_responses"] == 1

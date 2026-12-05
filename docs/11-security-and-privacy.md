@@ -167,3 +167,9 @@ behavior. Advertised metadata is a third-party trust boundary, not weight-file v
 The unauthenticated service must not be exposed publicly; a deliberately selected remote server
 is a separate network transfer. Server logs/model management and other local clients remain
 outside EwP's controls. [Installation and controls](gui/ollama.md).
+
+GUI Ollama correction can reuse validated saved responses. A fresh attempt keeps older
+responses and uses a separate private run namespace; its scoped marker stores only schema
+and a generated run identifier, not transcript text. New API response counts distinguish
+completed adapter replies from saved-only results; they do not prove vendor-internal
+computation or absence of other traffic.

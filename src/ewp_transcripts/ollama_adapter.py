@@ -118,6 +118,7 @@ class OllamaCorrectionProvider(_OllamaProvider):
         if config.output_mode == "plain-text":
             raise ValueError("Ollama correction requires JSON schema or JSON text")
         super().__init__(config, transport=transport)
+        self.completed_responses = 0
         self._wire = LmStudioAdapterConfig(
             model_id=config.model_id,
             output_mode=config.output_mode,
@@ -145,9 +146,11 @@ class OllamaCorrectionProvider(_OllamaProvider):
                 else PermanentCorrectionProviderError
             )
             raise error_type(str(error)) from None
-        return correction_response(
+        response = correction_response(
             document, request, output_mode=self._wire.output_mode, provider_label="Ollama"
         )
+        self.completed_responses += 1
+        return response
 
 
 class OllamaTranslationProvider(_OllamaProvider):

@@ -2035,6 +2035,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         result=str(document.get("result_path", "")),
                         output_directory=str(document.get("output_directory", "")),
                         resume_directory=str(document.get("resume_directory", "")),
+                        fresh_generation=document.get("fresh_generation") is True,
                         allow_cloud=document.get("allow_cloud") is True,
                         dictionary_path=str(document.get("dictionary_path", "")),
                         project_id=str(document.get("project_id", "")),

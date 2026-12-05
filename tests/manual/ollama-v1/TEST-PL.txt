@@ -1,50 +1,31 @@
-EwP 0.29.1 — poprawki Ollama: krótka próba
+EwP 0.29.2 — nowa próba korekty i zapisane odpowiedzi
 
-Zachowaj kopię zapisanej pracy. Zaktualizuj EwP do dołączonej wersji 0.29.1.
-Wykorzystaj już zainstalowane Ollama 0.40.21 i qwen3:8b. Poprzednia instalacja,
-model, samodzielny czat i test braku serwera są już sprawdzone.
+Pełny test CLI korekty/tłumaczenia0.29.1 ma PASS. Nie trzeba go powtarzać,
+ponownie instalować Ollama/modelu ani wykonywać ASR/testów filtra/deinstalacji.
+Instrukcja Ollama-PL.md/EN.md obejmuje teraz instalację terminalową i wyłączenie
+chmury przez Settings → Cloud albo PowerShell. Ustawienie chmury już wykonane.
 
-1. Po ustawieniu OLLAMA_NO_CLOUD=1 w PowerShell na komputerze z Windows zamknij
-   Ollama przez ikonę w zasobniku i uruchom je ponownie z menu Start. Dołączone
-   Ollama-PL.md/EN.md opisuje te ustawienia oraz samodzielną pracę.
+1. Zaktualizuj EwP do dołączonej wersji0.29.2 i uruchom je ponownie.
+   Użyj tego samego nagrania, na którym korekta pojawiała się po sekundzie.
+   Wybierz Ollama/qwen3:8b i wygeneruj propozycję po wyrażeniu zgody.
+   Jeżeli są zapisane odpowiedzi, komunikat powinien wyraźnie mówić o ich użyciu,
+   a „Nowe odpowiedzi API” powinno wynosić0. Poprzednia propozycja nadal istnieje.
 
-2. Zamknij EwP przed testem CLI. W PowerShell przejdź do rozpakowanego folderu
-   tej paczki. W poleceniach dopasuj wyłącznie ścieżkę instalacji:
+2. Zaznacz „Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu”
+   i ponownie wygeneruj korektę. W razie potrzeby ponownie otwórz korektę nagrania.
+   Oczekiwane: „Nowe odpowiedzi API” >0. Zaznaczenie nowej próby resetuje się po
+   użyciu. Porównaj propozycję w zwykłym przeglądzie; wcześniejsze rewizje mają
+   pozostać. Zero zmian nadal jest możliwe — domyślny prompt pozostaje zachowawczy.
+   Ważne jest teraz odróżnienie rzeczywistej odpowiedzi API od odczytu poprzedniej.
 
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -SelfTest
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts' -CheckOnly
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts'
+3. Zapisz pracę i uruchom EwP ponownie. Model/adres powinny zostać zachowane,
+   a zgoda i żądanie nowej próby mają być niezaznaczone. Ponowienie zwykłej próby
+   powinno korzystać z ostatnio wybranego zapisu, bez powrotu do starszej propozycji.
+   Po przerwaniu próby jej ponowienie bez zaznaczania nowej próby może wznowić
+   już odebrane fragmenty. Nie przerywaj celowo pracy tylko dla tego testu.
 
-   Oczekiwane: PASS. Ostatnie polecenie wysyła wyłącznie dołączony syntetyczny
-   tekst do lokalnego modelu i sprawdza powstanie korekty oraz tłumaczenia.
-   Ostrzeżenie CLI o ręcznej weryfikacji nie powinno przerywać skryptu.
-   PASS potwierdza wykonanie/format/pochodzenie, a nie jakość językową modelu.
-   Skrypt niczego nie instaluje, nie pobiera modeli i nie zmienia zapory.
-
-3. Uruchom EwP. W ustawieniach dostawcy korekty i tłumaczenia sprawdź:
-   - Etykietę LM Studio (lokalny), bez instalowania dodatkowego serwera.
-   - Po wybraniu Ollama lista sama się odświeża, a qwen3:8b wybiera się sam.
-   - Przycisk „Odśwież listę modeli” ma odstęp od aktywnego pola wyboru.
-     Ponowne odświeżenie zachowuje poprawny wybór. Przy kilku modelach nowy
-     wybór dostawcy ustawia pierwszy model alfabetycznie.
-   - Checkbox zgody w obu formularzach jest po polsku.
-
-4. Na krótkim, zakończonym nagraniu wygeneruj wstępną korektę i tłumaczenie
-   w przeciwnym kierunku PL/EN. Wyraź zgodę osobno dla obu operacji, sprawdź
-   propozycje w zwykłym przeglądzie i oceń ich sens. Zero zmian w korekcie
-   jest dopuszczalne: wtedy komunikat powinien mówić, że model zwrócił tekst
-   bez zmian. Domyślny prompt dopuszcza tylko pewne, minimalne naprawy ASR
-   i pisowni; nie zmienia stylu ani gramatyki wypowiedzi.
-   Zapisz pracę i uruchom EwP ponownie: dostawca/adres/model mają pozostać,
-   a zgoda ma wymagać ponownego zaznaczenia. Odtworzenie pracy nie powinno
-   samo pobierać listy, zmieniać modelu ani rozpoczynać generowania.
-
-Podaj PASS/FAIL dla 1–4 (przy 2 dla wszystkich trzech poleceń). Prześlij tylko
-metadata ZIP ze skryptu do incoming/0.29.1-ollama. Przy FAIL podaj numer punktu,
-kod i zachowanie. Prywatne logi i wyniki syntetyczne zostają w lokalnym katalogu
-EwPTranscriptsState\OllamaTests-*. Nie przesyłaj własnych nagrań/wyników ani kluczy.
-
-Wartość zmiennej użytkownika nie potwierdza samodzielnie konfiguracji działającego
-procesu ani całego ruchu sieciowego. Wymagany jest restart Ollama po jej zmianie.
-Testów ASR, filtra i deinstalacji nie trzeba ponawiać. Przed lokalnym ASR można
-zwolnić model tekstowy poleceniem „ollama stop qwen3:8b”.
+Podaj PASS/FAIL dla1–3. Dla punktu2 wystarczą liczniki zmian, ostrzeżeń i nowych
+odpowiedzi API oraz odczuwalny czas. Możesz wkleić techniczny JSON z GUI; nie
+przesyłaj tekstu transkrypcji, źródeł, zapisów odpowiedzi modelu ani kluczy.
+Syntetyczny skrypt nadal jest w paczce jako opcjonalna diagnostyka; teraz przy
+niezgodnej wersji pokaże dokładnie wersję oczekiwaną i wykrytą.
