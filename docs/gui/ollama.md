@@ -100,6 +100,11 @@ folder and is not removed by EwP's uninstaller.
 
 The model must support text generation. JSON schema is the default output mode. A model that
 cannot follow the requested format may fail validation; there is no automatic cloud fallback.
+Long correction requests are divided into smaller parts, with speaker-labelled read-only
+context. If the server rejects an oversized request or cuts off a response, EwP tries smaller
+parts within bounded time/request limits. Source text is never silently discarded. A failed
+attempt does not produce a successful empty correction. Shorter requests can increase the
+number of local model calls; context/VRAM settings are not automatically increased.
 Saved work keeps the provider, endpoint and model, while transfer confirmations are reset.
 Model changes during an operation stop it. A changed advertised model digest also changes
 the operation's resume identity; do not mix old resumable state with updated weights.

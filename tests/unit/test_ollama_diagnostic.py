@@ -81,14 +81,15 @@ def test_synthetic_cases_validate_edits_and_export_no_text(fake_server, case):
     _, calls = fake_server
     result = probe.run_case(case, "http://127.0.0.1:11434", "synthetic:local")
     assert result["result"] == "VALID_RESPONSE"
-    assert result["http_status"] == 200 and result["chat_attempts"] == 1
+    requests = 3 if "long" in case else 1
+    assert result["http_status"] == 200 and result["chat_attempts"] == requests
     assert result["known_typo_repaired"] is (None if case == "pl-clean" else True)
     assert result["changes"] == (0 if case == "pl-clean" else 1)
     assert result["editable_words"] == (
         600 if "long" in case else len(probe.request_for(case).editable_tokens)
     )
     assert result["context_words"] == (160 if "long" in case else 0)
-    assert len(calls) == 3
+    assert len(calls) == 3 * requests
     exported = json.dumps(result)
     for private in (
         "synthetic:local",
@@ -158,7 +159,7 @@ def test_complete_helper_exports_six_cases_and_version_only(tmp_path, monkeypatc
     report = json.loads(out.read_text())
     assert report["server_version"] == "0.40.21"
     assert len(report["cases"]) == 6
-    assert len(fake_server[1]) == 19
+    assert len(fake_server[1]) == 31
     assert all(row["result"] == "VALID_RESPONSE" for row in report["cases"])
     for private in (str(tmp_path), "synthetic:local", "transkrypcja", "http://"):
         assert private not in out.read_text()

@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[2]
         "cloud",
         "cli-error",
         "http-error",
+        "correction-only",
+        "correction-no-edit",
     ],
 )
 def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
@@ -77,11 +79,11 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     launcher = install / "transcriber.ps1"
     launcher.write_text(
         (
-            "if($args[0] -eq '--version'){Write-Output '0.29.2';exit 0}\n".replace(
-                "0.29.2", "0.29.0"
+            "if($args[0] -eq '--version'){Write-Output '0.29.3';exit 0}\n".replace(
+                "0.29.3", "0.29.0"
             )
             if mode == "old-version"
-            else "if($args[0] -eq '--version'){Write-Output '0.29.2';exit 0}\n"
+            else "if($args[0] -eq '--version'){Write-Output '0.29.3';exit 0}\n"
         )
         + ("Write-Error 'PRIVATE_ERROR';exit 5\n" if mode == "cli-error" else "")
         + (
@@ -92,7 +94,9 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         + "$out=$args[[Array]::IndexOf($args,'--output-dir')+1]\n"
         "$model=$args[[Array]::IndexOf($args,'--model')+1]\n"
         "[void][IO.Directory]::CreateDirectory($out)\n"
-        "@{provenance=@{llm=@{provider='ollama';model=$model;endpoint_kind='local';"
+        "@{transcript=@{tokens=@(@{text='"
+        + ("transkrypcjaa" if mode == "correction-no-edit" else "transkrypcja")
+        + "'})};provenance=@{llm=@{provider='ollama';model=$model;endpoint_kind='local';"
         "parameters=@{model_digest=('a'*64)}}}}|ConvertTo-Json -Depth 6|"
         "Set-Content -LiteralPath (Join-Path $out 'synthetic.json') -Encoding UTF8\n",
         encoding="ascii",
@@ -118,9 +122,15 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         args.append("-CheckOnly")
     if mode in {"unavailable", "http-error"}:
         args.append("-ExpectUnavailable")
+    if mode.startswith("correction-"):
+        args.append("-CorrectionOnly")
     try:
         process = subprocess.run(args, env=environment, capture_output=True, timeout=60)
-        expected = 1 if mode in {"cloud", "cli-error", "http-error", "old-version"} else 0
+        expected = (
+            1
+            if mode in {"cloud", "cli-error", "http-error", "old-version", "correction-no-edit"}
+            else 0
+        )
         archives = list(isolated.rglob("metadata.zip"))
         assert len(archives) == 1
         with zipfile.ZipFile(archives[0]) as archive:
@@ -146,7 +156,7 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         for line in process.stdout.decode(errors="replace").splitlines():
             if line.startswith("Send ONLY metadata ZIP: "):
                 copied = Path(line.removeprefix("Send ONLY metadata ZIP: "))
-                if copied.name.startswith("EwP-Ollama-results-0.29.2-"):
+                if copied.name.startswith("EwP-Ollama-results-0.29.3-"):
                     copied.unlink(missing_ok=True)
     finally:
         if mode != "unavailable":

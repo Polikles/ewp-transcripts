@@ -1,31 +1,34 @@
-EwP 0.29.2 — nowa próba korekty i zapisane odpowiedzi
+EwP 0.29.3 — korekta Ollama, lista modeli i długie zapytania
 
-Pełny test CLI korekty/tłumaczenia0.29.1 ma PASS. Nie trzeba go powtarzać,
-ponownie instalować Ollama/modelu ani wykonywać ASR/testów filtra/deinstalacji.
-Instrukcja Ollama-PL.md/EN.md obejmuje teraz instalację terminalową i wyłączenie
-chmury przez Settings → Cloud albo PowerShell. Ustawienie chmury już wykonane.
+Użyj istniejącej Ollama z qwen3:8b i wyłączoną chmurą. Zachowaj swoje wyniki.
+Nie trzeba ponawiać ASR, tłumaczenia, instalacji modeli ani testów filtra.
 
-1. Zaktualizuj EwP do dołączonej wersji0.29.2 i uruchom je ponownie.
-   Użyj tego samego nagrania, na którym korekta pojawiała się po sekundzie.
-   Wybierz Ollama/qwen3:8b i wygeneruj propozycję po wyrażeniu zgody.
-   Jeżeli są zapisane odpowiedzi, komunikat powinien wyraźnie mówić o ich użyciu,
-   a „Nowe odpowiedzi API” powinno wynosić0. Poprzednia propozycja nadal istnieje.
+1. Zaktualizuj EwP do dołączonej wersji 0.29.3 i otwórz je ponownie.
+   W korekcie i tłumaczeniu otwórz „Ustawienia dostawcy”. Lista lokalnych modeli
+   powinna wczytać się bez naciskania „Odśwież”; zapisany qwen3:8b powinien pozostać
+   wybrany. Automatyczny odczyt dotyczy serwera na tym komputerze.
 
-2. Zaznacz „Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu”
-   i ponownie wygeneruj korektę. W razie potrzeby ponownie otwórz korektę nagrania.
-   Oczekiwane: „Nowe odpowiedzi API” >0. Zaznaczenie nowej próby resetuje się po
-   użyciu. Porównaj propozycję w zwykłym przeglądzie; wcześniejsze rewizje mają
-   pozostać. Zero zmian nadal jest możliwe — domyślny prompt pozostaje zachowawczy.
-   Ważne jest teraz odróżnienie rzeczywistej odpowiedzi API od odczytu poprzedniej.
+2. Zamknij EwP. W PowerShell w folderze rozpakowanej paczki wykonaj:
 
-3. Zapisz pracę i uruchom EwP ponownie. Model/adres powinny zostać zachowane,
-   a zgoda i żądanie nowej próby mają być niezaznaczone. Ponowienie zwykłej próby
-   powinno korzystać z ostatnio wybranego zapisu, bez powrotu do starszej propozycji.
-   Po przerwaniu próby jej ponowienie bez zaznaczania nowej próby może wznowić
-   już odebrane fragmenty. Nie przerywaj celowo pracy tylko dla tego testu.
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -SelfTest
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllama.ps1 -InstallRoot 'D:\EwP_Transcripts' -CorrectionOnly
 
-Podaj PASS/FAIL dla1–3. Dla punktu2 wystarczą liczniki zmian, ostrzeżeń i nowych
-odpowiedzi API oraz odczuwalny czas. Możesz wkleić techniczny JSON z GUI; nie
-przesyłaj tekstu transkrypcji, źródeł, zapisów odpowiedzi modelu ani kluczy.
-Syntetyczny skrypt nadal jest w paczce jako opcjonalna diagnostyka; teraz przy
-niezgodnej wersji pokaże dokładnie wersję oczekiwaną i wykrytą.
+   Ten nowy test wykonuje tylko korektę sztucznego polskiego zdania, z celową
+   literówką „transkrypcjaa”. PASS wymaga poprawienia jej na „transkrypcja”,
+   poprawnej tożsamości modelu i zachowania źródła. Nie wystarczy odpowiedź bez zmian.
+   Nie odczytuje Twoich nagrań/zapisanej pracy ani nie wykonuje tłumaczenia.
+   Wskaże jeden ZIP z metadanymi na Pulpicie — tylko ten ZIP prześlij do incoming.
+
+3. Otwórz EwP i ponów korektę dwóch wyników, które wcześniej zakończyły się
+   CORRECTION_PROVIDER_PERMANENT. Zaznacz „Rozpocznij nową próbę korekty”.
+   Oczekiwane: powstają propozycje, a szczegóły techniczne zawierają wynik dla
+   każdego nagrania, liczbę nowych odpowiedzi API i ewentualny konkretny błąd.
+   Większe zapytania są dzielone automatycznie; wymagany jest ręczny przegląd.
+   Zero zmian w rzeczywistym tekście nadal jest możliwe, jeśli model nie znalazł
+   pewnych błędów. Test z punktu 2 osobno sprawdza poprawienie znanej literówki.
+
+Podaj PASS/FAIL dla 1–3. Przy błędzie wystarczy kod i techniczny JSON z GUI.
+Nie przesyłaj transkrypcji, nagrań, pełnych odpowiedzi/logów modelu ani sekretów.
+Poprzednie rewizje i odpowiedzi pozostają zachowane; nowa instrukcja ma odrębną
+tożsamość wznawiania. Wersje diagnostyczne v1/v2 były przeznaczone dla 0.29.2;
+do tej próby użyj skryptu dołączonego tutaj.

@@ -23,6 +23,8 @@ _SAFE_PERMANENT_FAILURE = re.compile(
     r"|Select an OpenRouter downstream provider for this exact model first\."
     r"|OLLAMA_HTTP_REJECTED: Ollama rejected the request \(HTTP [1-5][0-9]{2}\)\."
     r"|OLLAMA_RESPONSE_TRUNCATED: Ollama did not complete the response\."
+    r"|OLLAMA_CONTEXT_LIMIT: Ollama input exceeds the local context limit\."
+    r"|OLLAMA_CORRECTION_LIMIT: Ollama correction exceeded its bounded request budget\."
 )
 
 

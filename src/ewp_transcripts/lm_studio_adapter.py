@@ -8,6 +8,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from itertools import groupby
 from typing import Any, Literal
 from urllib.parse import urlsplit, urlunsplit
 
@@ -18,6 +19,7 @@ from ewp_transcripts.domain.correction import (
     CorrectionChange,
     CorrectionRequest,
     CorrectionResponse,
+    CorrectionToken,
     CorrectionUsage,
 )
 from ewp_transcripts.domain.errors import (
@@ -200,18 +202,32 @@ class LmStudioCorrectionProvider:
         return _parse_chat_response(document, request, output_mode=self._config.output_mode)
 
 
-def _chat_request(config: LmStudioAdapterConfig, request: CorrectionRequest) -> JsonObject:
+def _chat_request(
+    config: LmStudioAdapterConfig,
+    request: CorrectionRequest,
+    *,
+    system_prompt: str = FAITHFUL_CORRECTION_SYSTEM_PROMPT,
+    compact_context: bool = False,
+) -> JsonObject:
     editable_blocks = _speaker_blocks(request)
     transcript = {
         "operation_id": request.operation_id,
         "language": request.language,
         "output_contract": "return the same ordered speaker blocks with corrected text only",
-        "preceding_read_only_context": [token.model_dump() for token in request.preceding_context],
+        "preceding_read_only_context": (
+            _context_blocks(request.preceding_context)
+            if compact_context
+            else [token.model_dump() for token in request.preceding_context]
+        ),
         "editable_speaker_blocks": [
             {"speaker_id": speaker_id, "text": text}
             for speaker_id, _start, _end, text in editable_blocks
         ],
-        "following_read_only_context": [token.model_dump() for token in request.following_context],
+        "following_read_only_context": (
+            _context_blocks(request.following_context)
+            if compact_context
+            else [token.model_dump() for token in request.following_context]
+        ),
         "approved_project_dictionary": {
             "dictionary_id": request.dictionary_id,
             "sha256": request.dictionary_sha256,
@@ -224,7 +240,6 @@ def _chat_request(config: LmStudioAdapterConfig, request: CorrectionRequest) -> 
         if request.dictionary_id is not None
         else None,
     }
-    system_prompt = FAITHFUL_CORRECTION_SYSTEM_PROMPT
     user_content = json.dumps(transcript, ensure_ascii=False)
     if config.output_mode == "json-text":
         template = {
@@ -259,6 +274,13 @@ def _chat_request(config: LmStudioAdapterConfig, request: CorrectionRequest) -> 
             },
         }
     return payload
+
+
+def _context_blocks(tokens: tuple[CorrectionToken, ...]) -> list[JsonObject]:
+    return [
+        {"speaker_id": speaker, "text": " ".join(token.text for token in group)}
+        for speaker, group in groupby(tokens, key=lambda token: token.speaker_id)
+    ]
 
 
 def _parse_chat_response(

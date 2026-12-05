@@ -8,6 +8,26 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
+# Current — E05 Ollama0.29.3 context/prompt fix; distribution qualification next, 2026-12-05
+
+Owner diagnostic v2 received:0.29.2/server0.40.21; current prompt misses PL/EN typo, exact concise
+prompt repairs PL; both600word/160context/50speaker-block probes HTTP400context-limit. No private
+transcript/response read. Windows inventory blocker resolved. Root mechanisms reproduced; actual
+private episode raw errors remain unavailable. New0.29.3 adopts exact concise Ollama-only prompt,
+compact lossless context,200word native parts and bounded halving on context/truncation.16calls/
+attempt/shared timeout; no context/VRAM increase/truncation/cloud fallback. Whole-parent validation,
+usage/offset aggregation and changed prompt/contract/budget provenance invalidate old resume identity.
+Prior list-on-settings-open, batch fresh forwarding and per-item technical JSON fixes included.
+Local gate1558PASS/49SKIP/2known warnings; integration20PASS/4deselected; browser16PASS; loopbackCLI
+synthetic PL typo1edit/8words PASS. Windows wrapper now10modes incl correction-only typo/no-edit.
+No real-model0.29.3 verdict yet. Owner kit adds PL synthetic fixture and -CorrectionOnly; earlier
+CLI/translation/ASR/privacy/filter/uninstall qualification retained, no unrelated repeats.
+NEXT AGENT: commit/push controlled distributionCI, qualify native/artifact9crypto/Git blobs,
+assemble unique0.29.3 owner kit. NEXT OWNER awaits qualified kit: lists +CorrectionOnly +old2source
+fresh batch. No public Release/tag/Pages authorization. Public0.28.2/reports/policies/pins/oldZIPs
+unchanged. Checkpoint docs/checkpoints/2026-12-05-ollama-context-fix.md + evidence. Advanced prompt
+editor/profile/export/reset remains TODO. No subagents. Older blocks retain history.
+
 # Current — E05 diagnostic v2 READY; actual Windows script tests18PASS, 2026-12-05
 
 Owner v1 preflight failure confirmed: regex slash-only rejected valid Windows backslash inventory;

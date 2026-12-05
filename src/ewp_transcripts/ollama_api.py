@@ -207,6 +207,10 @@ def _http_transport(
             )
         document = json.loads(data)
     except urllib.error.HTTPError as error:
+        if _is_context_limit(error):
+            raise OllamaError(
+                "OLLAMA_CONTEXT_LIMIT", "Ollama input exceeds the local context limit."
+            ) from None
         raise OllamaError(
             "OLLAMA_HTTP_REJECTED",
             f"Ollama rejected the request (HTTP {error.code}).",
@@ -223,3 +227,26 @@ def _http_transport(
     if not isinstance(document, dict):
         raise OllamaError("OLLAMA_RESPONSE_INVALID", "Ollama returned an invalid response.")
     return document
+
+
+def _is_context_limit(error: urllib.error.HTTPError) -> bool:
+    try:
+        if error.code not in {400, 413}:
+            return False
+        document = json.loads(read_provider_response(error, limit=16_384))
+        message = document.get("error") if isinstance(document, dict) else None
+        return isinstance(message, str) and any(
+            fragment in message.lower()
+            for fragment in (
+                "input length exceeds",
+                "context length",
+                "context window",
+                "too many tokens",
+                "prompt is too long",
+                "input is too long",
+            )
+        )
+    except (OSError, ValueError, UnicodeError):
+        return False
+    finally:
+        error.close()

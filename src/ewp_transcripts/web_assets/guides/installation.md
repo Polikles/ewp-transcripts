@@ -31,7 +31,7 @@ are required for local processing; see [hardware and driver compatibility](https
 
 ## Choose installation mode
 
-1. For the Windows graphical installer, run `EwP-Setup-0.29.2.exe` and follow the wizard below.
+1. For the Windows graphical installer, run `EwP-Setup-0.29.3.exe` and follow the wizard below.
 2. For terminal installation, download the Windows ZIP or Ubuntu tar.gz/ZIP and run the short commands below. No manual repository checkout or preinstalled Python/uv is required.
 3. Keep an existing source checkout if that is how you develop/run the app; use the source-update section instead of treating it as a managed installation.
 
@@ -68,7 +68,7 @@ installation. Uninstall/maintenance entry points keep their restricted operation
 
 ## Windows wizard
 
-Run `EwP-Setup-0.29.2.exe` from a normal user account. It embeds the application bundle,
+Run `EwP-Setup-0.29.3.exe` from a normal user account. It embeds the application bundle,
 its own graphical runtime and the centered framed EwP icon, not multi-GB model data.
 
 1. **Action and language.** Select English/Polski and one radio action: Install, Update, Repair,

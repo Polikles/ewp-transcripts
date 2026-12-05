@@ -169,7 +169,7 @@ def test_correction_uses_native_schema_faithful_prompt_usage_and_provenance():
     assert timeout <= 9 and wire["stream"] is False and wire["think"] is False
     assert wire["options"]["temperature"] == 0
     assert wire["format"]["type"] == "object" and wire["tools"] == []
-    assert "Never insert or delete words" in wire["messages"][0]["content"]
+    assert "Never paraphrase, polish, translate or add facts." in wire["messages"][0]["content"]
     assert result.corrected_text == "Test." and result.usage.input_tokens == 11
     assert provider.provenance_parameters["api_contract"] == "ollama-native-chat-v1"
     assert len(provider.prompt_sha256("faithful-correction-v11")) == 64

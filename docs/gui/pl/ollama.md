@@ -107,6 +107,12 @@ przekazania danych. Zmiana modelu podczas operacji ją zatrzymuje. Zmiana deklar
 kontrolnej modelu zmienia również tożsamość wznawianej operacji; nie łącz starego zapisu
 wznawiania z nowymi wagami.
 
+Dłuższe zapytania korekty są dzielone na mniejsze części, z kontekstem przypisanym do mówców.
+Jeśli serwer odrzuci zbyt duże zapytanie albo utnie odpowiedź, EwP próbuje mniejszych części
+w ramach limitów czasu i liczby prób. Tekst źródłowy nigdy nie jest po cichu pomijany. Błąd
+nie kończy się pozornym sukcesem z pustą korektą. Krótsze części mogą zwiększyć liczbę wywołań
+lokalnego modelu; ustawienia kontekstu i wymagania VRAM nie są automatycznie podnoszone.
+
 ## CLI zainstalowanego EwP
 
 W katalogu instalacji EwP podmień nazwę pliku na własny wynik canonical JSON:

@@ -11,9 +11,37 @@ from typer.testing import CliRunner
 from ewp_transcripts.application import preview_correction
 from ewp_transcripts.cli import app
 from ewp_transcripts.config import ApplicationConfig, CorrectionConfig
+from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionToken
 from ewp_transcripts.domain.errors import CorrectionConsentError
 from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaCorrectionProvider
 from ewp_transcripts.ollama_api import OllamaClient, OllamaError
+
+
+def test_native_http_context_rejection_splits_without_losing_source(local_server):
+    endpoint, calls, settings = local_server
+    settings.update(context_word_limit=100, source_word="Welcom", replace_welcome="Welcome")
+    request = CorrectionRequest(
+        operation_id="synthetic-long",
+        prompt_id="faithful",
+        prompt_sha256="0" * 64,
+        language="en",
+        editable_tokens=tuple(
+            CorrectionToken(
+                local_index=i,
+                token_id=f"word_{i:06d}",
+                text="Welcom" if i % 199 == 0 else "tekst",
+                speaker_id=f"speaker_{i // 12 % 2:03d}",
+            )
+            for i in range(600)
+        ),
+    )
+    provider = OllamaCorrectionProvider(OllamaConfig(model_id=MODEL, endpoint=endpoint))
+    result = provider.correct(request, timeout_seconds=30)
+    assert len(result.corrected_text.split()) == 600
+    assert [c.start_index for c in result.proposed_changes] == [0, 199, 398, 597]
+    assert provider.completed_responses == 6
+    assert sum(path == "/api/chat" for _, path, _, _ in calls) == 9
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "synthetic:local"
@@ -28,9 +56,9 @@ def local_server():
         def log_message(self, *args):
             pass
 
-        def respond(self, document):
+        def respond(self, document, status=200):
             raw = json.dumps(document).encode()
-            self.send_response(200)
+            self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
@@ -59,6 +87,13 @@ def local_server():
                 return
             task = json.loads(data["messages"][1]["content"])
             if "editable_speaker_blocks" in task:
+                if sum(
+                    len(b["text"].split()) for b in task["editable_speaker_blocks"]
+                ) > settings.get("context_word_limit", 10000):
+                    self.respond(
+                        {"error": "input length exceeds context window SYNTHETIC_PRIVATE"}, 400
+                    )
+                    return
                 content = {
                     "operation_id": task["operation_id"],
                     "speaker_blocks": [

@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.3 — 2026-12-05
+
+- Use a shorter faithful correction instruction for Ollama and compact speaker-labelled context. Divide large requests into bounded parts and retry smaller parts after context-limit rejection or incomplete output; preserve every source word, speaker and correction span without raising context/VRAM settings.
+- Bind the changed correction contract and subdivision limits into provenance/resume identity; retain prior responses and fail explicitly when bounded retries cannot finish.
+- Add a correction-only Windows check with a deliberate synthetic Polish typo; unchanged output now fails this targeted check instead of being mistaken for correction success.
+
 - Fix Windows backslash path validation in the standalone Ollama diagnostic and cover it in its self-test and real PowerShell regression checks.
 
 - Refresh a restored local provider's model list when its settings are opened, preserving a valid selected model and consent. Keep remote discovery explicit.

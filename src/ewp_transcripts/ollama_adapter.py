@@ -7,26 +7,19 @@ import json
 from dataclasses import dataclass
 from typing import Literal
 
+from ewp_transcripts import ollama_correction
 from ewp_transcripts.domain.automated_translation import (
     AutomatedTranslationRequest,
     AutomatedTranslationResponse,
 )
 from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionResponse
 from ewp_transcripts.domain.errors import (
-    PermanentCorrectionProviderError,
     PermanentTranslationProviderError,
-    RetryableCorrectionProviderError,
     RetryableTranslationProviderError,
 )
 from ewp_transcripts.lm_studio_adapter import (
     LmStudioAdapterConfig,
     LmStudioCorrectionProvider,
-)
-from ewp_transcripts.lm_studio_adapter import (
-    _chat_request as correction_request,
-)
-from ewp_transcripts.lm_studio_adapter import (
-    _parse_chat_response as correction_response,
 )
 from ewp_transcripts.ollama_api import DEFAULT_ENDPOINT, OllamaClient, OllamaError, Transport
 from ewp_transcripts.translation_lm_studio import (
@@ -114,6 +107,18 @@ class _OllamaProvider:
 
 
 class OllamaCorrectionProvider(_OllamaProvider):
+    @property
+    def provenance_parameters(self) -> dict[str, str | int | float | bool | None]:
+        return {
+            **super().provenance_parameters,
+            "correction_request_contract": ollama_correction.REQUEST_CONTRACT,
+            "correction_system_sha256": hashlib.sha256(
+                ollama_correction.SYSTEM_PROMPT.encode()
+            ).hexdigest(),
+            "max_editable_words_per_request": ollama_correction.MAX_EDITABLE_WORDS,
+            "max_requests_per_attempt": ollama_correction.MAX_CALLS,
+        }
+
     def __init__(self, config: OllamaConfig, *, transport: Transport | None = None) -> None:
         if config.output_mode == "plain-text":
             raise ValueError("Ollama correction requires JSON schema or JSON text")
@@ -133,24 +138,16 @@ class OllamaCorrectionProvider(_OllamaProvider):
     ) -> CorrectionResponse:
         if timeout_seconds is None or timeout_seconds <= 0:
             raise ValueError("Ollama calls require a positive timeout")
-        try:
-            document = self._client.chat(
-                self.model_id,
-                correction_request(self._wire, request),
-                timeout_seconds=timeout_seconds,
-            )
-        except OllamaError as error:
-            error_type = (
-                RetryableCorrectionProviderError
-                if error.retryable
-                else PermanentCorrectionProviderError
-            )
-            raise error_type(str(error)) from None
-        response = correction_response(
-            document, request, output_mode=self._wire.output_mode, provider_label="Ollama"
+        return ollama_correction.correct(
+            self._client,
+            self._wire,
+            request,
+            timeout_seconds=timeout_seconds,
+            completed=self._completed,
         )
+
+    def _completed(self) -> None:
         self.completed_responses += 1
-        return response
 
 
 class OllamaTranslationProvider(_OllamaProvider):

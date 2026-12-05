@@ -5,14 +5,15 @@ param(
     [string]$Endpoint='http://127.0.0.1:11434',
     [switch]$SelfTest,
     [switch]$ExpectUnavailable,
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [switch]$CorrectionOnly
 )
 # ASCII source: Windows PowerShell 5.1 can read it without a BOM.
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Console]::OutputEncoding
-$ewpVersion='0.29.2'
+$ewpVersion='0.29.3'
 
 function Test-EwPEndpoint([string]$Value){
     # This bounded tester accepts only three literal loopback roots. Avoid differing
@@ -121,8 +122,8 @@ if($SelfTest){
 }
 if(-not $InstallRoot){throw 'Supply -InstallRoot, or use -SelfTest.'}
 if(-not(Test-EwPEndpoint $Endpoint)){throw 'This test requires an HTTP loopback root endpoint without credentials, query or fragment.'}
-if($ExpectUnavailable -and $CheckOnly){throw 'Choose only one test mode.'}
-$ewpMode=if($ExpectUnavailable){'unavailable'}elseif($CheckOnly){'metadata'}else{'synthetic-workflow'}
+if(($ExpectUnavailable -and $CheckOnly) -or ($CorrectionOnly -and ($ExpectUnavailable -or $CheckOnly))){throw 'Choose only one test mode.'}
+$ewpMode=if($ExpectUnavailable){'unavailable'}elseif($CheckOnly){'metadata'}elseif($CorrectionOnly){'synthetic-correction'}else{'synthetic-workflow'}
 $ewpRun=Join-Path $env:LOCALAPPDATA ('EwPTranscriptsState\OllamaTests-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'-'+[Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($ewpRun)
 $ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';error_type='';error_line=0;server_version='';installed_cli_version='';user_no_cloud_setting='unknown'}
@@ -178,14 +179,15 @@ try{
         $ewpReport.checks+=@{name='advertised_local_text_model';result='PASS'}
         if(-not $CheckOnly){
             $ewpReport.stage='synthetic-fixture'
-            $ewpFixture=Join-Path $PSScriptRoot 'results.synthetic.json'
+            $ewpFixture=Join-Path $PSScriptRoot $(if($CorrectionOnly){'results.synthetic-correction-pl.json'}else{'results.synthetic.json'})
             if(-not(Test-Path -LiteralPath $ewpFixture -PathType Leaf)){throw 'SYNTHETIC_FIXTURE_MISSING'}
             $ewpOriginalHash=Get-EwPFileHash $ewpFixture
             $ewpReport.stage='synthetic-config'
             $ewpConfig=Join-Path $ewpRun 'PRIVATE-config.toml'
             $ewpConsent=(Join-Path $ewpRun 'PRIVATE-consent.json').Replace('\','/')
             [IO.File]::WriteAllText($ewpConfig,"[general]`ninteractive = false`n[correction]`ntimeout_seconds = 300`nconsent_store = `"$ewpConsent`"`n",[Text.UTF8Encoding]::new($false))
-            foreach($ewpOperation in @('correction','translation')){
+            $ewpOperations=if($CorrectionOnly){@('correction')}else{@('correction','translation')}
+            foreach($ewpOperation in $ewpOperations){
                 $ewpReport.stage=$ewpOperation+'-cli'
                 Write-Host ('Running synthetic '+$ewpOperation+' with the local model; first load may take several minutes.')
                 $ewpOutput=Join-Path $ewpRun ('PRIVATE-'+$ewpOperation)
@@ -200,6 +202,11 @@ try{
                 $ewpLlm=$ewpCandidate.provenance.llm
                 if($ewpLlm.provider -ne 'ollama' -or $ewpLlm.model -cne $Model -or $ewpLlm.endpoint_kind -ne 'local' -or $ewpLlm.parameters.model_digest -cne $ewpDigest.Replace('sha256:','')){throw 'CANDIDATE_PROVENANCE_MISMATCH'}
                 $ewpReport.checks+=@{name=($ewpOperation+'_candidate_digest');result='PASS'}
+                if($CorrectionOnly){
+                    $ewpTokens=@($ewpCandidate.transcript.tokens|ForEach-Object {$_.text})
+                    if($ewpTokens -cnotcontains 'transkrypcja' -or $ewpTokens -ccontains 'transkrypcjaa'){throw 'SYNTHETIC_TYPO_NOT_REPAIRED'}
+                    $ewpReport.checks+=@{name='synthetic_typo_repaired';result='PASS'}
+                }
             }
             if((Get-EwPFileHash $ewpFixture) -ne $ewpOriginalHash){throw 'SOURCE_CHANGED'}
             if(Test-Path -LiteralPath (Join-Path $ewpRun 'PRIVATE-consent.json')){throw 'ONCE_CONSENT_PERSISTED'}
