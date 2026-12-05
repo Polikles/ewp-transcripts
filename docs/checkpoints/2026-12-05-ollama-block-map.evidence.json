@@ -65,10 +65,53 @@
   },
   "wrapper_cases": 20,
   "whole_probe_fixture": "PASS; four synthetic cases/one metadata JSON; real model pending",
-  "Windows": "PENDING standalone script job",
+  "Windows": "PASS;20cases actual Windows PowerShell5.1",
   "component_baseline": "same-day complete review; four hashes unchanged; Ollama current0.40.21; no new dependencies",
   "public_version_unchanged": "0.28.2",
   "app_installer_unchanged": "0.29.3/source5f294c0",
   "next_app_candidate": "0.29.4 after actual model map trial",
-  "publication_approved": false
+  "publication_approved": false,
+  "ci": {
+    "run_id": 47561026226,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47561026226",
+    "source": "fac9f9055090140484dc45d93da2cb837228ec1b",
+    "conclusion": "success",
+    "ref": "main",
+    "event": "push",
+    "job_id": 145802089628,
+    "job_conclusion": "success",
+    "labels": [
+      "windows-latest"
+    ],
+    "windows_cases": 20,
+    "powershell": "5.1.26100.33822",
+    "python": "3.12.10",
+    "duration": "10.64",
+    "scope": "Actual Windows PowerShell; synthetic inventories/stdlib helper/bytecode guard; no model/app build or policy operation"
+  },
+  "delivery": {
+    "schema": 1,
+    "source": "fac9f9055090140484dc45d93da2cb837228ec1b",
+    "archive": "EwP-Ollama-correction-diagnostic-v3.zip",
+    "bytes": 24109,
+    "sha256": "ee1156501a5e8895c23ae8a7b8d37f2754f565c7a39ede3b802abc7bcd821257",
+    "member_count": 7,
+    "CRC_Git_blobs_source_hashes_readback": "PASS",
+    "application_installer": false,
+    "probe_v3": true,
+    "local": {
+      "gate_passed": 1598,
+      "skipped": 31,
+      "known_warnings": 2,
+      "integration_passed": 20,
+      "integration_deselected": 4,
+      "powershell_cases": 20,
+      "whole_wrapper_helper_fixture": "PASS;4cases/oneJSON export/known synthetic typo/alias restoration"
+    },
+    "real_model_v3": "PENDING owner",
+    "public_release_approved": false,
+    "public_version_unchanged": "0.28.2",
+    "delivered_installer_unchanged": "0.29.3/source5f294c0"
+  },
+  "real_model_v3": "PENDING owner four-case trial"
 }

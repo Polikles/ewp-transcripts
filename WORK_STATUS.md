@@ -1,25 +1,28 @@
-# Current — E05 owned block-map trial v3; source Unreleased, 2026-12-05
+# Current — E05 block-map probe v3 READY, Windows20PASS; source Unreleased, 2026-12-05
 
-Owner0.29.3 SelfTest/-CorrectionOnly real model PASS. Both supplied full canonical sources FAIL
-INVALID_CORRECTION_RESPONSE/speaker-block count. Canonicals valid; repeated2speakers across5/6
-turns in200word parts. Raw model replies unavailable: do not infer exact wrong count/merge cause.
-New Ollama-only owned-block-map-v1: required generated turn IDs, exact object keys, no duplicates/
-extras/missing values; local speaker ownership; existing full fidelity/drift/parent validation.
-New contract/system SHA invalidates old resume identity.200word/bounded fallback remains.
-Full supplied sources in-memory echo replay:2125/1983words allpreserved,12/10validreplies, unchanged
-checksums. Private metadata receipt outside Git; no raw text/network/model/output/resume write.
-Local gate1598PASS/31SKIP/2known warnings; integration20PASS/4deselected; new mapping/probe tests PASS.
-v3 whole wrapper/helper/localHTTP fixture PASS; four synthetic cases. Python-I-B, manifest module
-SHA and process-only adapter overlay; installed files/workspaces/cache untouched. Windows20case
-script CI next. No new installer; actual0.29.3 stays as delivered. Real qwen3:8b map trial PENDING.
-NEXT AGENT: qualify20Windows cases in separate public read-only5min script job, assemble smallv3
-source kit from exact Git blobs (incl module/LICENSE); owner uses installed0.29.3/currentserver.
-NEXT OWNER awaits kit, then SelfTest+InstallRoot with EwP closed; return ONLY metadata ZIP. No
-new install/model download/ASR/translation/filter/uninstall repeat. After real map PASS, unique
-0.29.4 app candidate needs full native/build/9crypto checks before delivery. No silent app patch.
-All prior beta bytes/pins/report/policy/public0.28.2/site immutable; no Release/tag/Pages.
-Checkpoint docs/checkpoints/2026-12-05-ollama-block-map.md + evidence. Advanced prompt TODO retained.
-No subagents. Older headers are dated history; only content-free evidence committed.
+Owner0.29.3 known typo/Credentialless local model check PASS; two full sources still fail returned
+speaker-block count. Canonicals valid: repeated2speakers across5/6turns in200word parts. Raw model
+reply unavailable; do not infer exact collapse/count. New owned-block-map-v1 uses required IDs,
+exact keys/values, duplicate rejection, local speaker binding and full faithful/parent validation.
+Model-free full-source replay preserves all2125/1983words; private hashes/receipt outside Git.
+New system/contract hash separates old resume;200word/bounded fallback and prior fixes retained.
+Local gate1598PASS/31SKIP/2known warnings; integration20PASS/4deselected; repeated-turn/schema/privacy/
+overlay tests PASS. Whole v3 wrapper/helper/localHTTP fixture PASS; no real inference on VM.
+Windows run47561026226/sourcefac9f9055090140484dc45d93da2cb837228ec1b all SUCCESS;20actual Windows
+PowerShell5.1.26100.33822/Python3.12.10 cases in10.64s incl v3-I-B/isolated child/inventory guards.
+ZIP deliveries/ewp-ollama-correction-diagnostic-v3/EwP-Ollama-correction-diagnostic-v3.zip,24109B,
+SHA256ee1156501a5e8895c23ae8a7b8d37f2754f565c7a39ede3b802abc7bcd821257;7members/Git/CRC/hash PASS.
+Source-only process-local overlay, module SHA guard, no installed source/config/cache/workspace
+replacement. Includes original LICENSE, no owner canonical/text/keys. App binary remains0.29.3.
+NEXT OWNER: extract entire v3, close EwP, leave Ollama/cloud-off, run SelfTest+InstallRoot on
+installed0.29.3; return ONLY metadata ZIP.4synthetic cases: typo,5/6turns,600words/50turns.
+NEXT AGENT: interpret real qwen map results, then unique0.29.4 app candidate and full native/
+build/9crypto checks before delivery; real-source GUI acceptance remains pending. No new install/
+model/ASR/translation/privacy/filter/uninstall campaign now. No silently repaired/missing blocks.
+Checkpoint docs/checkpoints/2026-12-05-ollama-block-map.md + evidence; proof next to kit; private
+input replay outside Git. Source Unreleased, four pins unchanged/current external0.40.21. Public
+0.28.2/site/report/policy/oldZIPs immutable; no app Release/tag/Pages. Advanced prompts TODO retained.
+No subagents; own temporary state removed after durable proof. Earlier headers are history.
 
 # Current — E05 Ollama0.29.3 READY for focused correction trial, 2026-12-05
 

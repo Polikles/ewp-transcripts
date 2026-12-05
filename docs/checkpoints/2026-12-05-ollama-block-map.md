@@ -61,7 +61,8 @@ is retained from the same-day component review; refresh before final delivery.
 - Complete wrapper+helper+HTTP fixture execution PASS on Linux PowerShell7.6.10; one JSON ZIP,
   four validated cases and restored original module alias. Windows wrapper reuses the previously
   qualified inventory guards; v3 adds Python -B and progress labels. Its positive native-process
-  test verifies disabled bytecode writes. Windows20case qualification initially PENDING.
+  test verifies disabled bytecode writes. Windows20case qualification COMPLETE: run47561026226/job145802089628,
+  Windows PowerShell5.1.26100.33822/Python3.12.10,20PASS in10.64s.
 - Local full gate **1598PASS/31SKIP/2known fork warnings**, Ruff/format/mypy clean;
   integration **20PASS/4deselected**. Record the actual Windows CI result before delivery.
 
@@ -89,3 +90,23 @@ build: full Windows/native/crypto checks remain required before any next install
 short public standard Windows script-only job qualifies the probe, with no EXE/model/publication.
 All prior candidate bytes/pins/report/policy/public0.28.2/site remain unchanged. No Release/tag/
 Pages authorization; advanced prompt editing/export/profile/reset remains later. No subagents.
+
+## Qualified source-only owner kit
+
+Source `fac9f9055090140484dc45d93da2cb837228ec1b`; [Windows script run](https://github.com/Polikles/ewp-transcripts/actions/runs/47561026226)
+SUCCESS, standard public/read-only/no EXE/model/artifact upload. Twenty cases include a real
+isolated v3 Python child with bytecode writes disabled and the preserved inventory guards.
+
+ZIP `deliveries/ewp-ollama-correction-diagnostic-v3/EwP-Ollama-correction-diagnostic-v3.zip`,
+24109B, SHA256`ee1156501a5e8895c23ae8a7b8d37f2754f565c7a39ede3b802abc7bcd821257`.
+Seven members: wrapper, helper, reviewed correction-module source, PL instruction, unchanged
+project LICENSE, manifest and checksums. Every source member matches its exact Git blob;
+CRC/hash/readback PASS. Receipt/CI/whole-helper fixture proof retained alongside the ZIP.
+No owner canonical/transcript is in the kit or public evidence. Private input hash/replay
+receipt stays outside Git under private benchmark/ollama-block-map-v3.
+
+NEXT OWNER: use installed0.29.3, extract full v3 kit separately, close EwP, leave local Ollama
+running/cloud-disabled, execute SelfTest then InstallRoot; return only metadata ZIP. Four
+synthetic cases must validate and the known typo must be repaired for overall PASS. This is
+not a real-transcript quality or whole-network verdict. The next installer0.29.4 remains
+pending this model trial and its own full distribution/native/crypto qualification.
