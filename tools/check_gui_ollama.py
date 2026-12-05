@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -30,6 +31,15 @@ def main():
                 r.continue_()
                 if urlsplit(r.request.url).hostname == "127.0.0.1"
                 else (external.append(r.request.url), r.abort())
+            ),
+        )
+        page.route(
+            re.compile(r"/api/v1/(ollama/models|local-models)$"),
+            lambda r: r.fulfill(
+                json={
+                    "provider": r.request.post_data_json.get("provider", "ollama"),
+                    "models": [{"id": "zeta"}, {"id": args.model}, {"id": "alpha"}],
+                }
             ),
         )
         page.goto(args.url)
@@ -64,11 +74,23 @@ def main():
                         == f"/help/ollama?lang={locale}"
                     )
                     assert page.locator(f"#{prefix}-check-provider").is_visible()
-                    assert before == sum("/ollama/models" in url for url in requests)
+                    page.wait_for_function(
+                        "p=>document.getElementById(p+'-model').value==='alpha'", arg=prefix
+                    )
+                    assert before + 1 == sum("/ollama/models" in url for url in requests)
+                    disclosure = page.locator(f"#{prefix}-workflow [name=confirmed]").locator("..")
+                    if locale == "pl":
+                        page.wait_for_function(
+                            "p=>document.querySelector('#'+p+'-workflow [name=confirmed]')"
+                            ".closest('label').textContent.includes('serwera Ollama')",
+                            arg=prefix,
+                        )
+                        assert "I understand" not in disclosure.inner_text()
+                    page.locator(f"#{prefix}-model").fill(args.model)
                     page.locator(f"#{prefix}-endpoint").fill(args.endpoint)
                     page.locator(f"#{prefix}-ollama-refresh").click()
                     page.wait_for_function(
-                        "p=>document.getElementById(p+'-ollama-models').options.length===2",
+                        "p=>document.getElementById(p+'-ollama-models').options.length===4",
                         arg=prefix,
                     )
                     page.locator(f"#{prefix}-ollama-models").select_option(args.model)
@@ -96,7 +118,11 @@ def main():
                     assert page.locator(f"#{prefix}-endpoint").input_value() == args.endpoint
                     assert page.locator(f"#{prefix}-model").input_value() == args.model
                     assert not page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
-                    label = "Wczytaj modele lokalne" if locale == "pl" else "Load local models"
+                    label = "Odśwież listę modeli" if locale == "pl" else "Refresh model list"
+                    page.locator(f"#{prefix}-ollama-models").focus()
+                    select_box = page.locator(f"#{prefix}-ollama-models").bounding_box()
+                    button_box = page.locator(f"#{prefix}-ollama-refresh").bounding_box()
+                    assert button_box["y"] - (select_box["y"] + select_box["height"]) >= 6
                     page.wait_for_function(
                         "a=>document.getElementById(a.p+'-ollama-refresh').textContent===a.label",
                         arg={"p": prefix, "label": label},
@@ -108,7 +134,9 @@ def main():
                             "locale": locale,
                             "theme": theme,
                             "width": width,
+                            "automatic_catalog_first_model_and_spacing": "PASS",
                             "metadata_list_and_readiness": "PASS",
+                            "localized_disclosure": "PASS",
                             "provider_first_restore": "PASS",
                             "fresh_consent": "PASS",
                         }
@@ -130,12 +158,28 @@ def main():
             "()=>document.querySelector('#correction-ollama-models').options.length===3"
         )
         assert page.locator("#correction-ollama-models option").all_text_contents()[1:] == [
-            "Provider",
             "<img src=x onerror=alert(1)>",
+            "Provider",
         ]
         assert page.locator("#correction-ollama-model-controls img").count() == 0
         page.unroute(route_pattern)
         cases.append({"model_id_rendering": "PASS; literal, untranslated and inert"})
+        # LM Studio uses the same automatic metadata-only picker.
+        for prefix in ["correction", "translation"]:
+            page.evaluate(
+                "p=>{showGuiStage(p);(p==='correction'?correctionProviderSettings:translationProviderSettings).open=true;}",
+                prefix,
+            )
+            page.locator(f"#{prefix}-provider").select_option("lm-studio")
+            page.wait_for_function(
+                "p=>document.getElementById(p+'-model').value==='alpha'", arg=prefix
+            )
+            assert (
+                page.locator(f"#{prefix}-provider option:checked").inner_text()
+                == "LM Studio (lokalny)"
+            )
+        cases.append({"lm_studio_automatic_catalog": "PASS; both forms, local label"})
+        page.evaluate("()=>{showGuiStage('correction');correctionProviderSettings.open=true;}")
         # Check both old provider choices still have their original defaults and key visibility.
         for selected, endpoint in [
             ("lm-studio", "http://127.0.0.1:1234/v1"),
@@ -143,7 +187,9 @@ def main():
         ]:
             page.locator("#correction-provider").select_option(selected)
             assert page.locator("#correction-endpoint").input_value() == endpoint
-            assert not page.locator("#correction-ollama-model-controls").is_visible()
+            assert page.locator("#correction-ollama-model-controls").is_visible() == (
+                selected == "lm-studio"
+            )
         cases.append({"existing_provider_defaults": "PASS"})
         # Save both local choices through real workspace IO, reload, and require no auto lookup.
         fields = {

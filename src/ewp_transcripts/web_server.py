@@ -40,6 +40,7 @@ from ewp_transcripts.platform_runtime import background_creation_flags
 from ewp_transcripts.provider_routing import available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
 from ewp_transcripts.telemetry import enforce_telemetry_policy
+from ewp_transcripts.translation_lm_studio import available_lm_studio_models
 from ewp_transcripts.web_corrections import GuiCorrectionController, GuiCorrectionError
 from ewp_transcripts.web_desktop import DesktopLifecycle
 from ewp_transcripts.web_dictionaries import GuiDictionaryController
@@ -1921,7 +1922,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             self._write_response(_json_response(HTTPStatus.OK, payload))
             return
-        if path == "/api/v1/ollama/models":
+        if path in {"/api/v1/ollama/models", "/api/v1/local-models"}:
             if not secrets.compare_digest(
                 self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
             ):
@@ -1938,11 +1939,16 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
             try:
-                client = OllamaClient(
-                    str(document.get("endpoint", "")),
-                    allow_remote=document.get("allow_remote_endpoint") is True,
-                )
-                payload = {"provider": "ollama", "models": client.models()}
+                provider = "ollama" if path == "/api/v1/ollama/models" else document.get("provider")
+                endpoint = str(document.get("endpoint", ""))
+                remote = document.get("allow_remote_endpoint") is True
+                if provider == "ollama":
+                    models = OllamaClient(endpoint, allow_remote=remote).models()
+                elif provider == "lm-studio":
+                    models = available_lm_studio_models(endpoint, allow_remote=remote)
+                else:
+                    raise ValueError("Unsupported local provider")
+                payload = {"provider": provider, "models": models}
             except ApplicationError as error:
                 self._write_response(
                     _json_response(
@@ -1957,8 +1963,8 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         HTTPStatus.BAD_REQUEST,
                         {
                             "error": {
-                                "code": "GUI_OLLAMA_ENDPOINT_INVALID",
-                                "message": "Invalid Ollama server address.",
+                                "code": "GUI_LOCAL_ENDPOINT_INVALID",
+                                "message": "Invalid local model server address.",
                             }
                         },
                     )

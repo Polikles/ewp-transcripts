@@ -84,6 +84,7 @@ combined owner testing passed. Future Store integration reuses the same policy.
 | HWPOL-01: shared hardware policy | Reconcile EXE/Store diagnostics with current documented recommendations: 8+ cores, 32 GB RAM, RTX 30xx+ and 12+ GB VRAM. Keep actual architecture/driver/runtime checks distinct from advice; no physical qualification claim. |
 | INST-01: quick update | Version-aware quick update / repair-reinstall / newer-installer entry; Other actions opens the full wizard. |
 | Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner first-install/quality trial pending. LM Studio/OpenRouter remain available. |
+| Advanced local model settings | Optional advanced-settings toggle; editable/exportable/profile-persisted correction/translation prompts with reset to preserved defaults and provenance/resume binding. |
 | Alignment/timing | Focused improvements only; no manual timing override editor. |
 | Core CLI directory discovery | FR-A05/ADR-0017: content-based ffprobe discovery, safe non-media skips/probe reuse. Follow with documentation/CLI pipeline review. The installed app must continue to expose CLI usage. |
 | Advanced channels | Crosstalk/deduplication, explicit channel/speaker topology and surround; preserve legitimate repetitions and sources. |

@@ -9,7 +9,7 @@ a terminal. Installing EwP does not install Ollama or download its language mode
 
 1. Download the installer from [Ollama for Windows](https://ollama.com/download/windows).
    Use the stable version. The integration was developed against the native API of 0.40.21.
-2. Before supplying any text, disable Ollama cloud features. In PowerShell, set the user
+2. Before supplying any text, disable Ollama cloud features. In PowerShell on the Windows computer running Ollama (not Bash or a separate VM), set the user
    environment variable and the current terminal variable:
 
 ```powershell
@@ -49,7 +49,8 @@ ollama run qwen3:8b "Reply with one short sentence about testing a local applica
 Wait for the download to finish. Do not select a `:cloud` tag or a remote-model alias for
 this integration. `ollama run qwen3:8b` without a question starts interactive chat; `/bye`
 leaves the conversation. Ollama can fetch a missing model when you request it through its
-own CLI. EwP never performs a pull or silently switches to another model.
+own CLI. After a one-shot question the terminal returns directly to PowerShell; do not enter
+`/bye` there. EwP never performs a pull or silently switches to another model.
 
 Useful standalone commands:
 
@@ -71,7 +72,9 @@ folder and is not removed by EwP's uninstaller.
 1. Open optional correction or translation and expand **Provider settings**.
 2. Select **Ollama (local)**. Keep the default server address `http://127.0.0.1:11434` for
    a server on the same computer. No API key is needed.
-3. Click **Load local models**, choose the exact downloaded tag, then **Check connection**.
+3. Selecting the local provider automatically refreshes its model list. If no valid model is
+   selected, the first alphabetical entry is selected. **Refresh model list** repeats discovery
+   while preserving a valid choice. Select the intended tag, then **Check connection**.
    These actions read metadata; they do not send a transcript, generate text or pull a model.
 4. Choose the source recording, read and tick the API disclosure, then generate the candidate.
    EwP sends transcript text and selected dictionary/context data, never source audio in this stage.
@@ -132,3 +135,7 @@ provides a separate server-side control. Neither is a guarantee about unknown th
 code, dishonest metadata, server logs, updates or all network traffic. Do not share server
 logs without reviewing them for private text. See [Ollama local-only configuration](https://docs.ollama.com/faq)
 and the [native API reference](https://docs.ollama.com/api/chat).
+
+## A correction with no changes
+
+The default prompt allows only minimal, high-confidence recognition or spelling repairs. It preserves the speaker’s grammar and style, and asks the model to keep uncertain text unchanged. A candidate may therefore contain zero edits and warnings. This does not certify the text as correct; manual review is still required.

@@ -1,0 +1,154 @@
+{
+  "reviewed_at": "2026-12-05",
+  "owner_version": "0.29.0",
+  "candidate": "0.29.1",
+  "inputs": [
+    {
+      "file": "EwP-Ollama-results-0.29.0-20261205-135638-639-47c2e73b.zip",
+      "sha256": "81840b6338a45cad236425893d740d517a491931071601c4493c7c065bac037b",
+      "bytes": 377,
+      "result": "PASS",
+      "stage": "complete",
+      "error_type": "",
+      "error_line": 0
+    },
+    {
+      "file": "EwP-Ollama-results-0.29.0-20261205-141320-300-1b56aaaf.zip",
+      "sha256": "abd05e7b479acdee36d6f41854a470637ad54b0c1303a93f8ecf85336150a52b",
+      "bytes": 388,
+      "result": "PASS",
+      "stage": "complete",
+      "error_type": "",
+      "error_line": 0
+    },
+    {
+      "file": "EwP-Ollama-results-0.29.0-20261205-141328-943-fd7e4101.zip",
+      "sha256": "eda3f7f6837ffda55fe6ee711dfc6251a535151649c62ae51794421baa4516ce",
+      "bytes": 451,
+      "result": "FAIL",
+      "stage": "correction-cli",
+      "error_type": "System.Management.Automation.RemoteException",
+      "error_line": 131
+    }
+  ],
+  "scope": "Single-JSON metadata only; no private logs/audio/transcripts read",
+  "gate": {
+    "pass": 1518,
+    "skip": 28,
+    "warnings": 2
+  },
+  "integration": {
+    "pass": 20,
+    "deselected": 4
+  },
+  "browser": {
+    "result": "PASS",
+    "cases": [
+      {
+        "provider": "correction",
+        "locale": "en",
+        "theme": "light",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "en",
+        "theme": "light",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 1920,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "correction",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "provider": "translation",
+        "locale": "pl",
+        "theme": "dark",
+        "width": 960,
+        "automatic_catalog_first_model_and_spacing": "PASS",
+        "metadata_list_and_readiness": "PASS",
+        "localized_disclosure": "PASS",
+        "provider_first_restore": "PASS",
+        "fresh_consent": "PASS"
+      },
+      {
+        "model_id_rendering": "PASS; literal, untranslated and inert"
+      },
+      {
+        "lm_studio_automatic_catalog": "PASS; both forms, local label"
+      },
+      {
+        "existing_provider_defaults": "PASS"
+      },
+      {
+        "actual_save_reload": "PASS; provider/model/address retained; no auto lookup/generation or consent"
+      }
+    ],
+    "javascript_errors": [],
+    "external_page_requests": [],
+    "scope": "Synthetic model metadata/readiness/UI/save-reload only; no real inference or whole-process egress qualification."
+  },
+  "windows": "PENDING",
+  "public_release_approved": false
+}

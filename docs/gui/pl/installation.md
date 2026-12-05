@@ -62,7 +62,7 @@ wymaga zgodnych sterowników i bibliotek; zobacz [szczegółową zgodność](htt
 
 ## Wybierz sposób instalacji
 
-1. W Windows uruchom kreator `EwP-Setup-0.29.0.exe` i wykonaj opisane niżej kroki.
+1. W Windows uruchom kreator `EwP-Setup-0.29.1.exe` i wykonaj opisane niżej kroki.
 2. Do instalacji terminalowej pobierz ZIP Windows albo tar.gz/ZIP Ubuntu i użyj krótkich poleceń poniżej. Nie trzeba ręcznie klonować repozytorium ani wcześniej instalować Python i uv.
 3. Jeśli pracujesz z repozytorium jako programista lub dotychczasowy użytkownik, zachowaj ten sposób i korzystaj z sekcji aktualizacji checkoutu. To nie jest instalacja zarządzana.
 
@@ -99,7 +99,7 @@ przez Inne działania. Wejście z deinstalatora nadal ma ograniczony zestaw dzia
 
 ## Kreator Windows
 
-Uruchom `EwP-Setup-0.29.0.exe` na zwykłym koncie użytkownika. Paczka zawiera program,
+Uruchom `EwP-Setup-0.29.1.exe` na zwykłym koncie użytkownika. Paczka zawiera program,
 środowisko graficzne i wyśrodkowane logo EwP w ramce; nie zawiera wielogigabajtowych modeli.
 
 1. **Działanie i język.** Wybierz English/Polski oraz jedno działanie: Zainstaluj, Aktualizuj,

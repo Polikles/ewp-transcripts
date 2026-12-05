@@ -157,3 +157,23 @@ policy covers separately operated local/remote API; technical controls/setup doc
 without rewriting dated approved reports. New public0.29.0 release/tag/Pages approval is absent.
 No paid model/provider service, PAT, budget change or signing key. Additional small standard
 Windows wrapper job/cost/servicing are documented. Other roadmap topics retain their place.
+
+## Owner0.29.0 trial and authorized follow-up
+
+Owner confirms installed Ollama0.40.21/qwen3:8b, standalone generation on GPU and metadata
+PASS. Three single-JSON returned archives reviewed, no private CLI logs/media requested.
+Workflow FAIL is RemoteException at native stderr capture; actual CLI deliberately emits a
+non-final warning. Fix by capturing stderr with non-terminating native-error handling while
+retaining exit-code failure; add a Windows stderr-success regression. Owner initially had
+no local-only user setting; supplied explicit Windows PowerShell instructions and restart.
+
+Owner requests local LM Studio label, selection-triggered local-only metadata refresh, safe
+first alphabetical selection/preservation, refresh spacing/name and PL consent. Programmatic
+profile/workspace restoration must preserve identity without background queries. Add advanced
+profile/exportable/resettable prompts to TODO only; do not loosen current faithful prompt.
+Zero-change owner candidate is valid-format, not evidence alone of model/pipeline failure.
+Verify a nonzero synthetic generated edit traverses the actual adapter/revision pipeline, and
+explain unchanged results in GUI/docs without inventing model-quality warnings or edits.
+Candidate0.29.1 pending qualification; original0.29.0 bytes and public0.28.2 immutable.
+Same E05 dependency batch: review2026-12-05 remains applicable; no added packages/pins,
+owner actually confirms reviewed server0.40.21. Existing bounded LM Studio GET transport reused.

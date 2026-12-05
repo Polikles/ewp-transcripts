@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize(
-    "mode", ["workflow", "metadata", "unavailable", "cloud", "cli-error", "http-error"]
+    "mode",
+    ["workflow", "stderr-success", "metadata", "unavailable", "cloud", "cli-error", "http-error"],
 )
 def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     calls = []
@@ -66,8 +67,13 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     install.mkdir()
     launcher = install / "transcriber.ps1"
     launcher.write_text(
-        "if($args[0] -eq '--version'){Write-Output '0.29.0';exit 0}\n"
+        "if($args[0] -eq '--version'){Write-Output '0.29.1';exit 0}\n"
         + ("Write-Error 'PRIVATE_ERROR';exit 5\n" if mode == "cli-error" else "")
+        + (
+            '[Console]::Error.WriteLine("SYNTHETIC_NON_FINAL_WARNING")\n'
+            if mode == "stderr-success"
+            else ""
+        )
         + "$out=$args[[Array]::IndexOf($args,'--output-dir')+1]\n"
         "$model=$args[[Array]::IndexOf($args,'--model')+1]\n"
         "[void][IO.Directory]::CreateDirectory($out)\n"
@@ -115,14 +121,15 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
             value in raw
             for value in [b"PRIVATE_ERROR", str(install).encode(), b"synthetic:local", b"aaaaaaaa"]
         )
-        if mode == "workflow":
+        if mode in {"workflow", "stderr-success"}:
             assert len(report["checks"]) == 5
+        assert b"SYNTHETIC_NON_FINAL_WARNING" not in raw
         assert all(path in {"/api/version", "/api/tags", "/api/show"} for path in calls)
         # Delete only the exact metadata copy created by this synthetic test.
         for line in process.stdout.decode(errors="replace").splitlines():
             if line.startswith("Send ONLY metadata ZIP: "):
                 copied = Path(line.removeprefix("Send ONLY metadata ZIP: "))
-                if copied.name.startswith("EwP-Ollama-results-0.29.0-"):
+                if copied.name.startswith("EwP-Ollama-results-0.29.1-"):
                     copied.unlink(missing_ok=True)
     finally:
         if mode != "unavailable":

@@ -2641,12 +2641,12 @@ for (const [en, pl] of [
     "Ollama musi być osobno zainstalowane i uruchomione. Ten test odczytuje tylko metadane modeli; nie wysyła transkrypcji ani nie pobiera modeli."
   ],
   [
-    " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the correction.",
-    " Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować korektę."
+    "I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the correction.",
+    "Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować korektę."
   ],
   [
-    " I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the translation.",
-    " Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować tłumaczenie."
+    "I understand that transcript text is sent to a separately operated Ollama server. I must review its privacy settings and manually verify the translation.",
+    "Rozumiem, że tekst transkrypcji trafia do osobno uruchomionego serwera Ollama. Muszę sprawdzić jego ustawienia prywatności i ręcznie zweryfikować tłumaczenie."
   ]
 ]) guiPolish.set(en, pl);
 guiPolishErrorDescriptions.set("OLLAMA_UNAVAILABLE", "Uruchom Ollama i sprawdź adres serwera.");
@@ -2660,3 +2660,12 @@ guiPolishErrorDescriptions.set("OLLAMA_TIMEOUT", "Upłynął czas oczekiwania na
 guiPolishErrorDescriptions.set("OLLAMA_PREFLIGHT_REQUIRED", "Sprawdź połączenie i model lokalny przed rozpoczęciem operacji.");
 guiPolishErrorDescriptions.set("OLLAMA_HTTP_REJECTED", "Ollama odrzuciło żądanie. Sprawdź model i konfigurację.");
 guiPolishErrorDescriptions.set("GUI_OLLAMA_ENDPOINT_INVALID", "Nieprawidłowy adres serwera Ollama.");
+
+for (const [en,pl] of [
+  ["Available local models", "Dostępne modele lokalne"],
+  ["Refresh model list", "Odśwież listę modeli"],
+  ["Local model list loaded; check connection", "Lista modeli wczytana. Sprawdź połączenie"],
+  ["No local models found. Install or load a text model in the selected server, then refresh this list.", "Brak modeli lokalnych. Zainstaluj lub wczytaj model tekstowy w wybranym serwerze i odśwież listę."],
+  ["The model returned the text unchanged; manual review is still required.", "Model zwrócił tekst bez zmian. Nadal wymaga on ręcznego sprawdzenia."]
+]) guiPolish.set(en, pl);
+guiPolishErrorDescriptions.set("GUI_LOCAL_ENDPOINT_INVALID", "Nieprawidłowy adres lokalnego serwera modeli.");

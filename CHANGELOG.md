@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.1 — 2026-12-05
+
+- Refresh local model lists when a local provider is selected, select the first alphabetical model when no valid selection exists, and preserve restored model choices without background discovery. Support discovery for LM Studio as well as Ollama.
+- Label LM Studio as local, space the refresh control, translate local-server consent, and explain unchanged correction results.
+- Capture successful CLI warnings without aborting the Windows Ollama test; clarify standalone versus interactive Ollama usage. Keep faithful prompts and manual-review requirements unchanged.
+
 ## 0.29.0 — 2026-12-05
 
 - Add optional local Ollama correction and translation with metadata-only model discovery, exact model selection, scoped consent, local-model checks and digest-bound resume/provenance. Reuse faithful response validation without model downloads or cloud fallback.

@@ -12,7 +12,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Console]::OutputEncoding
-$ewpVersion='0.29.0'
+$ewpVersion='0.29.1'
 
 function Test-EwPEndpoint([string]$Value){
     # This bounded tester accepts only three literal loopback roots. Avoid differing
@@ -128,8 +128,14 @@ $ewpRun=Join-Path $env:LOCALAPPDATA ('EwPTranscriptsState\OllamaTests-'+(Get-Dat
 $ewpReport=@{result='FAIL';stage='cli-version';mode=$ewpMode;checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown'}
 function Invoke-EwPCli([string[]]$EwpArguments,[string]$Label){
     # The installed CLI owns its normal application lock. Close EwP before this test.
-    $ewpLines=& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ewpLauncher @EwpArguments 2>(Join-Path $ewpRun ($Label+'-PRIVATE-stderr.txt'))
-    $ewpCode=$LASTEXITCODE
+    # Windows PowerShell wraps native stderr as RemoteException records even for
+    # a successful CLI warning. Capture it privately and use the actual exit code.
+    $ewpPreviousPreference=$ErrorActionPreference
+    try{
+        $ErrorActionPreference='Continue'
+        $ewpLines=& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ewpLauncher @EwpArguments 2>(Join-Path $ewpRun ($Label+'-PRIVATE-stderr.txt'))
+        $ewpCode=$LASTEXITCODE
+    }finally{$ErrorActionPreference=$ewpPreviousPreference}
     $ewpText=$ewpLines -join "`n"
     [IO.File]::WriteAllText((Join-Path $ewpRun ($Label+'-PRIVATE-stdout.txt')),$ewpText,[Text.UTF8Encoding]::new($false))
     if($ewpCode -ne 0){throw 'CLI_COMMAND_FAILED'}

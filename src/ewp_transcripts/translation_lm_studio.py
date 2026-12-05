@@ -407,6 +407,20 @@ def _urllib_transport(
     return document
 
 
+def available_lm_studio_models(endpoint: str, *, allow_remote: bool = False) -> list[JsonObject]:
+    """Read advertised model IDs only; do not load, download or generate."""
+    root = _normalized_endpoint(endpoint, allow_remote=allow_remote)
+    records = _urllib_get_transport(f"{root}/models", 3.0).get("data")
+    if not isinstance(records, list):
+        raise TranslationProviderUnavailableError("LM Studio availability response is invalid")
+    identifiers = {
+        item["id"]
+        for item in records
+        if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"].strip()
+    }
+    return [{"id": name} for name in sorted(identifiers)]
+
+
 def _urllib_get_transport(url: str, timeout: float) -> JsonObject:
     request = urllib.request.Request(url, method="GET")
     try:

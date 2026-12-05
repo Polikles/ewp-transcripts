@@ -60,7 +60,13 @@ def local_server():
                 content = {
                     "operation_id": task["operation_id"],
                     "speaker_blocks": [
-                        {"speaker_id": b["speaker_id"], "corrected_text": b["text"]}
+                        {
+                            "speaker_id": b["speaker_id"],
+                            "corrected_text": b["text"].replace(
+                                settings.get("source_word", "Welcome"),
+                                settings.get("replace_welcome", "Welcome"),
+                            ),
+                        }
                         for b in task["editable_speaker_blocks"]
                     ],
                 }
@@ -163,6 +169,29 @@ def test_generation_redirect_is_rejected_without_second_text_transfer(local_serv
             MODEL, {"messages": [{"role": "user", "content": "SYNTHETIC-TEXT"}]}, timeout_seconds=5
         )
     assert [path for _, path, _, _ in calls] == ["/api/tags", "/api/show", "/api/chat"]
+
+
+def test_generated_lexical_change_reaches_revision_and_source_stays_immutable(
+    tmp_path, local_server
+):
+    endpoint, calls, settings = local_server
+    settings["source_word"] = "Welcom"
+    source = tmp_path / "synthetic_results.json"
+    source.write_text(
+        (ROOT / "examples/results.example.json").read_text().replace("Welcome", "Welcom")
+    )
+    original = source.read_bytes()
+    outcome = preview_correction(
+        source,
+        config=ApplicationConfig(correction=CorrectionConfig(consent_store=tmp_path / "consent")),
+        provider=OllamaCorrectionProvider(OllamaConfig(model_id=MODEL, endpoint=endpoint)),
+        consent_choice="accept_once",
+        resume_directory=tmp_path / "state",
+    )
+    assert outcome.revision.statistics.substitutions == 1
+    assert any(t.text == "Welcome" for t in outcome.revision.transcript.tokens)
+    assert source.read_bytes() == original
+    assert any(path == "/api/chat" for _, path, _, _ in calls)
 
 
 def test_resume_reuses_only_the_same_advertised_model_digest(tmp_path, local_server):

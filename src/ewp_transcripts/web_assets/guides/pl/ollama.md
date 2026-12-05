@@ -9,7 +9,7 @@ Instalator EwP nie instaluje Ollama i nie pobiera jego modeli językowych.
 
 1. Pobierz instalator ze strony [Ollama dla Windows](https://ollama.com/download/windows).
    Wybierz stabilną wersję. Integrację opracowano na podstawie natywnego API wersji 0.40.21.
-2. Przed podaniem jakiegokolwiek tekstu wyłącz funkcje chmurowe Ollama. W PowerShell ustaw
+2. Przed podaniem jakiegokolwiek tekstu wyłącz funkcje chmurowe Ollama. W PowerShell na komputerze z Windows, na którym działa Ollama (nie w Bash ani na osobnej VM), ustaw
    zmienną środowiskową użytkownika oraz zmienną bieżącego terminala:
 
 ```powershell
@@ -49,6 +49,7 @@ ollama run qwen3:8b "Odpowiedz jednym krótkim zdaniem o testowaniu lokalnego pr
 Poczekaj na zakończenie pobierania. Do tej integracji nie wybieraj tagu `:cloud` ani aliasu
 modelu zdalnego. `ollama run qwen3:8b` bez pytania uruchamia czat interaktywny; `/bye`
 kończy rozmowę. Ollama może pobrać brakujący model po jego wybraniu we własnym CLI.
+Po jednorazowym pytaniu terminal wraca od razu do PowerShell — wtedy nie wpisuj `/bye`.
 EwP nigdy nie uruchamia pobierania i nie zmienia samoczynnie wybranego modelu.
 
 Przydatne polecenia do samodzielnej pracy:
@@ -71,7 +72,9 @@ niezależny od modeli ASR EwP; deinstalator EwP go nie usuwa.
 1. Otwórz opcjonalną korektę lub tłumaczenie i rozwiń **Ustawienia dostawcy**.
 2. Wybierz **Ollama (lokalny)**. Dla serwera na tym komputerze pozostaw domyślny adres
    `http://127.0.0.1:11434`. Klucz API nie jest potrzebny.
-3. Kliknij **Wczytaj modele lokalne**, wybierz dokładny pobrany tag, a potem **Sprawdź połączenie**.
+3. Po wybraniu dostawcy lista lokalna odświeża się automatycznie. Jeśli nie ma wybranego modelu,
+   zaznaczany jest pierwszy w kolejności alfabetycznej. **Odśwież listę modeli** ponawia odczyt,
+   zachowując poprawny wybór. Wybierz właściwy tag i kliknij **Sprawdź połączenie**.
    Te działania odczytują metadane. Nie wysyłają transkrypcji, nie generują tekstu i nie pobierają modelu.
 4. Wybierz nagranie źródłowe, przeczytaj i zaznacz potwierdzenie przekazania danych do API,
    a następnie wygeneruj propozycję. EwP wysyła tekst transkrypcji i wybrane dane słownika/kontekstu,
@@ -134,3 +137,7 @@ osobną kontrolę po stronie serwera. Nie daje to gwarancji dotyczącej nieznane
 nieprawdziwych metadanych, dzienników, aktualizacji ani całego ruchu sieciowego. Przed udostępnieniem
 dzienników sprawdź, czy nie zawierają prywatnego tekstu. Zobacz [konfigurację lokalną Ollama](https://docs.ollama.com/faq)
 i [opis natywnego API](https://docs.ollama.com/api/chat).
+
+## Wynik korekty bez zmian
+
+Domyślny prompt dopuszcza tylko minimalne, pewne poprawki błędów rozpoznawania lub pisowni. Nie poprawia stylu ani gramatyki wypowiedzi. Przy niepewności model ma zachować źródło, dlatego propozycja może mieć zero zmian i ostrzeżeń. To nie jest ocena poprawności tekstu; nadal sprawdź wynik ręcznie.

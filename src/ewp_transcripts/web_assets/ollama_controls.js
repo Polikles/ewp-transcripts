@@ -1,4 +1,4 @@
-/* Explicit local-model discovery. No startup/model-change network requests or model pulls. */
+/* Metadata discovery on explicit local-provider selection or refresh; no model pulls. */
 // Readiness is shared by local and cloud providers; only the key control is cloud-only.
 correctionProviderSettings.append(providerActions, providerCheckResult);
 translationProviderSettings.append(translationProviderActions, translationCheckResult);
@@ -33,13 +33,13 @@ function installOllamaControls(form, prefix) {
   box.id = `${prefix}-ollama-model-controls`;
   const label = document.createElement("label");
   label.htmlFor = `${prefix}-ollama-models`;
-  label.textContent = "Installed Ollama models";
+  label.textContent = "Available local models";
   const select = document.createElement("select");
   select.id = label.htmlFor;
   const refresh = document.createElement("button");
   refresh.type = "button";
   refresh.id = `${prefix}-ollama-refresh`;
-  refresh.textContent = "Load local models";
+  refresh.textContent = "Refresh model list";
   const status = document.createElement("p");
   status.id = `${prefix}-ollama-status`;
   status.setAttribute("role", "status");
@@ -62,7 +62,9 @@ function installOllamaControls(form, prefix) {
     empty.textContent = "Choose an installed local model";
     select.append(empty);
     status.textContent = "Local model list not loaded";
-    box.hidden = provider.value !== "ollama";
+    box.hidden = !["ollama", "lm-studio"].includes(provider.value);
+    refresh.disabled = false;
+    hint.hidden = guide.hidden = provider.value !== "ollama";
     confirmation.checked = false;
   }
   for (const node of [provider, endpoint, remote]) {
@@ -79,36 +81,56 @@ function installOllamaControls(form, prefix) {
     model.dispatchEvent(new Event("input", {bubbles: true}));
     model.dispatchEvent(new Event("change", {bubbles: true}));
   });
-  refresh.addEventListener("click", async () => {
+  async function loadModels() {
+    if (!["ollama", "lm-studio"].includes(provider.value)) return;
     const current = ++generation;
+    const selectedProvider = provider.value;
     const address = endpoint.value.trim();
     const allowRemote = remote.checked;
     refresh.disabled = true;
     status.textContent = "Reading local model metadata";
     try {
-      const result = await queuePost("/api/v1/ollama/models", {
-        endpoint: address, allow_remote_endpoint: allowRemote,
+      const result = await queuePost(selectedProvider === "ollama" ? "/api/v1/ollama/models" : "/api/v1/local-models", {
+        provider: selectedProvider, endpoint: address, allow_remote_endpoint: allowRemote,
       });
-      if (current !== generation || provider.value !== "ollama" || endpoint.value.trim() !== address || remote.checked !== allowRemote) return;
+      if (current !== generation || provider.value !== selectedProvider || endpoint.value.trim() !== address || remote.checked !== allowRemote) return;
       select.replaceChildren();
       const empty = document.createElement("option");
       empty.value = "";
       empty.textContent = "Choose an installed local model";
       select.append(empty);
-      for (const item of result.models) {
+      const models = [...result.models].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      for (const item of models) {
         const option = document.createElement("option");
         option.value = item.id;
         option.textContent = item.id;
         option.setAttribute("data-gui-content", "");
         select.append(option);
       }
-      select.value = model.value;
-      status.textContent = result.models.length ? "Local model list loaded; choose a model and check connection" : "No local models found. Download a text model in Ollama, then reload this list.";
+      const selected = models.find(item => item.id === model.value) || models[0];
+      select.value = selected?.id || "";
+      if (selected) select.dispatchEvent(new Event("change", {bubbles:true}));
+      status.textContent = models.length ? "Local model list loaded; check connection" : "No local models found. Install or load a text model in the selected server, then refresh this list.";
     } catch (error) {
       if (current === generation) status.textContent = error.message;
     } finally {
-      refresh.disabled = false;
+      if (current === generation) refresh.disabled = false;
     }
+  }
+  refresh.addEventListener("click", loadModels);
+  provider.addEventListener("change", () => {
+    // Programmatic workspace/profile restoration must preserve its model/address
+    // without initiating a server request or choosing a different model.
+    if (localModelRestoreDepth || !["ollama", "lm-studio"].includes(provider.value)) return;
+    model.value = "";
+    const expected = generation;
+    setTimeout(() => {
+      if (expected !== generation || localModelRestoreDepth) return;
+      try {
+        const address = new URL(endpoint.value);
+        if (["127.0.0.1", "localhost", "[::1]"].includes(address.hostname)) loadModels();
+      } catch (_) { /* Invalid addresses are reported by explicit refresh/check. */ }
+    }, 0);
   });
   reset();
 }

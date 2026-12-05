@@ -287,3 +287,23 @@ def test_adapter_sanitizes_invalid_response_without_content() -> None:
         provider.translate(request, timeout_seconds=1)
 
     assert secret not in str(captured.value)
+
+
+def test_local_model_catalog_is_metadata_only_sorted_and_deduplicated(monkeypatch):
+    from ewp_transcripts import translation_lm_studio as module
+
+    calls = []
+
+    def metadata(url, timeout):
+        calls.append((url, timeout))
+        return {"data": [{"id": "zeta"}, {"id": "alpha"}, {"id": "alpha"}, {"id": ""}, {}]}
+
+    monkeypatch.setattr(module, "_urllib_get_transport", metadata)
+    assert module.available_lm_studio_models("http://127.0.0.1:1234/v1") == [
+        {"id": "alpha"},
+        {"id": "zeta"},
+    ]
+    assert calls == [("http://127.0.0.1:1234/v1/models", 3.0)]
+    with pytest.raises(ValueError):
+        module.available_lm_studio_models("http://remote.invalid/v1")
+    assert len(calls) == 1
