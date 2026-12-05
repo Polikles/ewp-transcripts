@@ -35,3 +35,26 @@ pins. Primary Windows/CLI/FAQ instructions rechecked2026-12-05; owner confirms t
 server version. Owner has now executed the user/current Windows environment settings for
 OLLAMA_NO_CLOUD; actual server restart/egress is not asserted. Approved policy/report/site
 remain unchanged. Product guides clarify Windows versus Bash and one-shot versus /bye chat.
+
+## Qualified0.29.1 and focused handoff
+
+Sourcefe1173a3e43e775e404712aeeb5092961f7a3601, run47527057226: all4jobs SUCCESS.
+Windows5.1 SelfTest+7cases PASS, including successful stderr; wizard52checks/filesystem19/
+desktop6phases/AMD import PASS. Nine final subjects independently verified with official
+SHA-checked gh2.106.1 against exact source/main/workflow/hosted-runner constraints.512Git
+source/control blobs and8upstream license files match. README exact EN-then-PL template,
+guides match packaged help, model/runtime pins unchanged. No real model-quality claim.
+
+EXE142467406B/SHA256f73dc40bf588a0e762f38523170cff3eb14129e6b0b9ce2e55fef265cd2df1be.
+Owner kit `deliveries/ewp-ollama-0.29.1/EwP-Ollama-0.29.1.zip`,136398996B,
+SHA256633b5fc424446df9bfe3ae11f5d03714b0053986412076d13849bca805fbf5dd.
+Eleven exact members/CRC/hash checks PASS. Focused TEST-PL reuses existing Ollama/qwen;
+no reinstall/pull/ASR/filter/uninstall repeat. Next owner closes GUI for CLI SelfTest/metadata/
+workflow, checks automatic local model selection/refresh/PL consent/unchanged-result status,
+then actual GUI correction+translation/review and persistence. ONLY metadataZIP+PASS/FAIL to
+incoming/0.29.1-ollama. Owner has set NO_CLOUD; actual restart/egress remains unasserted.
+
+Original0.29.0 artifacts/deliveries and public0.28.2/site/release metadata/report/policy
+unchanged. No public release/tag/Pages authorization. Runtime/model/library pins unchanged.
+Durable candidate/proofs/methods retained under deliveries/ewp-ollama-candidate-0.29.1-fe1173a.
+Synthetic server stopped; disposable profile/tool/browser directory cleaned after handoff.
