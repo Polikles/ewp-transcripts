@@ -17,6 +17,12 @@ identities explicit. Stable ML-family compatibility constraints stay binding; do
 upgrade one member or assume newest equals compatible/safe. Check the installed Evergreen
 version when it matters; its vendor-managed servicing is separate from application dependencies.
 
+For optional separately installed text servers such as Ollama, record the reviewed API/server
+version and relevant advisories without treating them as bundled dependencies. The user services
+that server and its models independently. Recheck adapter compatibility and local-only controls
+when its API changes; document vendor logs, network behavior and model-management boundaries.
+Do not silently install, update, pull models or substitute a cloud provider.
+
 For each candidate: assess the reachable advisory/behavior change, compatibility of the set,
 privacy controls and required workflow. Apply authorized compatible updates with the relevant
 checks; record a justified deferral and recheck condition for incompatible/unsupported options.

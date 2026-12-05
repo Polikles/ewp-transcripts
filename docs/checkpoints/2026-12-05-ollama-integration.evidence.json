@@ -89,7 +89,7 @@
   "checked_at": "2026-12-05",
   "local_gate": {
     "passed": 1514,
-    "skipped": 26,
+    "skipped": 27,
     "warnings": "two existing Python fork deprecation warnings",
     "ruff": "PASS",
     "format": "PASS",
@@ -99,8 +99,41 @@
     "passed": 20,
     "deselected": 4
   },
-  "native_windows": "PENDING actual CI; includes missing-Ollama GUI state and actual PowerShell wrapper scenarios",
-  "real_ollama_inference": "PENDING owner Windows first-install trial",
+  "native_windows": {
+    "windows-self-test.json": {
+      "result": "PASS",
+      "checks": 52
+    },
+    "desktop-evidence/amd-interface.json": {
+      "result": "PASS",
+      "checks": 95
+    },
+    "desktop-evidence/crash.json": {
+      "result": "PASS",
+      "checks": 92
+    },
+    "desktop-evidence/light-restart.json": {
+      "result": "PASS",
+      "checks": 92
+    },
+    "desktop-evidence/maintenance.json": {
+      "result": "PASS",
+      "checks": 92
+    },
+    "desktop-evidence/restore.json": {
+      "result": "PASS",
+      "checks": 94
+    },
+    "desktop-evidence/save.json": {
+      "result": "PASS",
+      "checks": 91
+    },
+    "amd-evidence/windows-import.json": {
+      "result": "PASS",
+      "checks": 0
+    }
+  },
+  "real_ollama_inference": "PENDING owner first-install trial",
   "component_review": "2026-12-05-ollama-components.evidence.json",
   "wrapper_core_qualification": {
     "tool": "PowerShell7.6.10 Linux; disposable; not shipped",
@@ -114,6 +147,44 @@
       "http-error"
     ],
     "results": "6PASS; synthetic launcher/server only",
-    "windows_framework": "PENDING new actual CI"
-  }
+    "windows_framework": "PASS; actual Windows PowerShell5.1 SelfTest plus six modes in run47519614382"
+  },
+  "source_commit": "55d0f70b0bddeb83837451b1e4f3e0caa0872015",
+  "run_id": 47519614382,
+  "jobs": {
+    "windows-ollama-wrapper": "success",
+    "build": "success",
+    "windows-startup": "success",
+    "attest": "success"
+  },
+  "windows_wrapper": "Windows PowerShell5.1 SelfTest PASS;6passed in8.96s; synthetic launcher/server only",
+  "crypto": {
+    "result": "PASS",
+    "subjects": 9,
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced"
+  },
+  "comparison": {
+    "windows": {
+      "source_blobs": 256,
+      "unchanged_upstream_licenses": 6,
+      "Ollama_guides_exact": "PASS"
+    },
+    "ubuntu": {
+      "source_blobs": 256,
+      "unchanged_upstream_licenses": 2,
+      "Ollama_guides_exact": "PASS"
+    }
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.0/EwP-Ollama-0.29.0.zip",
+    "bytes": 136397781,
+    "sha256": "bd8be49dfd872e5101a4b052e11e32b966d3795417b3058ccb3869598e20a01f",
+    "members": 11,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "publication_approved": false,
+  "public_version": "0.28.2",
+  "owner_trial": "PENDING",
+  "actual_evergreen_version": "Not recorded by standard native report; SDK/channel separately reviewed."
 }

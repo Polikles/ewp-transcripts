@@ -14,7 +14,7 @@ The Installer build and Windows startup workflow has four jobs:
 | windows-ollama-wrapper | windows-latest | PowerShell5.1 SelfTest and six synthetic wrapper cases; no app/model installation | 5 minutes |
 | build | ubuntu-latest | Pinned tooling, filesystem tests and versioned bundles/Windows EXE | 25 minutes |
 | windows-startup | windows-latest | Exact downloaded payload, WPF wizard/desktop, filesystem/process checks and AMD DLL import without GPU inference | 10 minutes |
-| attest | ubuntu-latest | After both jobs: final-byte attestations, identity/digest verification and candidate index | 15 minutes |
+| attest | ubuntu-latest | After required checks: final-byte attestations, identity/digest verification and candidate index | 15 minutes |
 
 The wrapper runs before build so a diagnostic-script failure does not waste an EXE build. It adds a small standard Windows job; it installs only the pinned test tool, with no paid service or model inference.
 

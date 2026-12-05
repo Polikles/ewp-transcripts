@@ -121,3 +121,39 @@ Fast run47519485786 identifies the exact positive-path failure: CommandNotFoundE
 at Get-FileHash, before CLI generation. Replace that optional cmdlet dependency with streamed
 .NET SHA256, available in Framework/Core, and exercise actual hashing in SelfTest. No source
 preservation assertion is removed. Build/native/attestation correctly skipped after failure.
+
+## Qualified immutable candidate and owner handoff
+
+Final source55d0f70b0bddeb83837451b1e4f3e0caa0872015/run47519614382: all four jobs SUCCESS.
+Actual Windows PowerShell5.1 SelfTest and6 synthetic modes PASS; wizard52checks, filesystem19
+cases, desktop6phases(91–95checks), AMD DLL import PASS. No real GPU inference in CI. Native
+report does not capture an exact Evergreen version; its SDK/channel review is separate.
+Final local gate1514PASS/27SKIP/2existing warnings, Ruff/format/mypy clean; integration20PASS/
+4deselected. Browser11scenarios including exact localized help links PASS. Server stopped.
+
+Independent VM qualification: official SHA-verified gh2.106.1 verifies all9final-byte subjects
+with exact repository/workflow/main/source/hosted-runner policy. Both platform bundles match
+512Git source/control blobs;8upstream licenses unchanged. README is exact EN-then-PL template
+with0.29.0; both Ollama guides exactly match packaged help. All model/runtime pins unchanged.
+EXE142465870bytes/SHA256cca39d864348fb2316447316ace0b94715f30a0abd64d74ea49ef9b5dc95891f.
+Durable candidate/provenance/native/browser/independent receipts retained outside Git:
+`deliveries/ewp-ollama-candidate-0.29.0-55d0f70` under the parent workspace.
+
+Owner kit `deliveries/ewp-ollama-0.29.0/EwP-Ollama-0.29.0.zip`,136397781bytes,
+SHA256bd8be49dfd872e5101a4b052e11e32b966d3795417b3058ccb3869598e20a01f.
+All11members/CRC/exact-source/verified-EXE hashes PASS. Contains installer, TEST-PL.txt,
+ASCII Windows5.1-compatible script, synthetic canonical example, EN/PL standalone/EwP guides,
+original release README, manifest/checksums and provenance. Relative standalone guide links
+point to exact public source commit; no nonexistent release tag is implied.
+
+Owner now follows TEST-PL1–4: closed-GUI CLI baseline; manual first Ollama install/local-only
+setup/model pull/standalone chat; synthetic correction+translation; actual GUI generation/review
+and provider/model/endpoint save/reopen with fresh confirmation. Return only metadataZIP and
+PASS/FAIL to incoming/0.29.0-ollama. No own media/keys/profile/private logs requested, no repeated
+ASR/filter/uninstall campaign. Real model inference, first install and quality remain PENDING.
+
+Public0.28.2 website/assets/index/tag, report/policy and original licenses are unchanged. Existing
+policy covers separately operated local/remote API; technical controls/setup docs are extended
+without rewriting dated approved reports. New public0.29.0 release/tag/Pages approval is absent.
+No paid model/provider service, PAT, budget change or signing key. Additional small standard
+Windows wrapper job/cost/servicing are documented. Other roadmap topics retain their place.

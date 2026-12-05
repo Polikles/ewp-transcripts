@@ -1,22 +1,34 @@
-# Current — E05 Ollama integration AUTHORIZED, 2026-12-05
+# Current — E05 Ollama0.29.0 READY for owner trial, 2026-12-05
 
-Owner authorizes optional Ollama local correction/translation integration and complete EN/PL
-installation/startup/use instructions, including standalone usage outside EwP. Owner currently
-has no Ollama installed on the Windows workstation: prepare a clean-install scenario and
-synthetic connection/correction/translation checks, then a qualified Windows test candidate.
-Use existing faithful repair/translation/review/provenance/consent contracts and installed CLI;
-no ASR adapter or automatic server/model installation/pull, no paid/cloud call. Loopback default,
-explicit remote boundary only, reject advertised remote/cloud models before transcript transfer.
-Research current official API/structured output/local-only configuration; review components.
-Next: design/tests -> implementation -> synchronized docs/packaged guides -> local/browser/native
-qualification -> immutable owner package/instructions. New candidate planned0.29.0. No public
-publication authorization for this new version. Website copy/layout remains frozen.
-No subagents authorized. Current task checkpoint docs/checkpoints/2026-12-05-ollama-integration.md.
+Owner-authorized optional local Ollama correction/translation integration is implemented.
+Native API metadata-only discovery/readiness; exact local tag, capability and digest checks;
+no automatic server/model install/pull, cloud fallback, audio or credentials. Existing faithful
+review/consent/provenance/resume and installed CLI contracts retained. EN/PL instructions cover
+first Windows install, supported local-only configuration, standalone chat/CLI, EwP, memory,
+model storage/unloading and Ubuntu/WSL. No subagents were used/authorized.
 
-Public0.28.2 Release470199895 publisher47506043220 and Pages47507104219 are COMPLETE; all11
-public assets/nine crypto subjects/17 live resources verified. Preserve original bytes/tag/receipts,
-security report/policy and model/runtime pins. Later SEC-02/Store/audio/artwork/signing stay later.
-Earlier snapshots below are historical; this new owner scope supersedes the old stop-after-release.
+Candidate0.29.0 source55d0f70b0bddeb83837451b1e4f3e0caa0872015; run47519614382 all4jobs SUCCESS.
+Windows wizard52checks/filesystem19cases/native6phases/AMD import PASS. Windows PowerShell5.1
+SelfTest+6 synthetic wrapper modes PASS; previous test-only failures/fixes preserved in checkpoint.
+Final gate1514PASS/27SKIP/2existing warnings; Ruff/format/mypy clean; integration20PASS/4deselected;
+browser11synthetic scenarios PASS. Nine final subjects independently verified with official
+SHA-checked gh2.106.1;512 Git source/control blobs and8 unchanged upstream licenses checked.
+EXE142465870B/SHA256cca39d864348fb2316447316ace0b94715f30a0abd64d74ea49ef9b5dc95891f.
+
+Owner ZIP: deliveries/ewp-ollama-0.29.0/EwP-Ollama-0.29.0.zip,136397781B,
+SHA256bd8be49dfd872e5101a4b052e11e32b966d3795417b3058ccb3869598e20a01f.
+Eleven exact members/CRC/hashes PASS. TEST-PL.txt, Ollama-EN.md/PL.md, fixture and script included.
+NEXT OWNER: follow TEST-PL1–4 with fresh Ollama/model install, standalone/CLI/GUI generation and
+save/reopen; return ONLY metadataZIP + PASS/FAIL to incoming/0.29.0-ollama. Close EwP for CLI.
+No repeated ASR/filter/uninstall test needed. Actual Ollama inference/quality/hardware PENDING;
+synthetic metadata/config checks are not whole-egress/full-offline/vendor-code guarantees.
+
+Public0.28.2/site/current release indexes, approved report/policy and model/runtime pins unchanged.
+No public0.29.0 tag/Release/Pages publication authorized. Exact candidate retained under
+ deliveries/ewp-ollama-candidate-0.29.0-55d0f70; source/scripts/proofs in checkpoint
+ docs/checkpoints/2026-12-05-ollama-integration.md + paired evidence. Component review retained.
+Website content/layout remains frozen except separately approved version/release-link changes.
+Earlier snapshots below are historical; this active block governs current E05 owner handoff.
 
 # Current — four-feature0.28.0 candidate READY for one owner trial, 2026-12-04
 
@@ -715,7 +727,7 @@ qualification complete; owner 0.28.0 steps 1–4 PASS, with presentation follow-
       compatible RTX 30xx+ 8–<12 GB experimental, 12+ GB expected. Test metadata/boundaries/cloud fallback
       without claiming physical qualification. Implemented in0.28.0 with shared tiers, DXGI best-effort
       dedicated memory and separate physical-core/RAM advice; owner0.28.0 steps1–4 PASS; presentation follow-up tracked above.
-- [ ] **E05 — Ollama:** implementation, EN/PL standalone/EwP setup, synthetic/browser/native qualification and owner first-install trial. Candidate0.29.0; acceptance/public release pending. Existing LM Studio/OpenRouter remain delivered. [Checkpoint](docs/checkpoints/2026-12-05-ollama-integration.md).
+- [ ] **E05 — Ollama:** implementation, EN/PL standalone/EwP setup and synthetic/browser/native/provenance qualification COMPLETE. Owner first-install/quality trial PENDING with candidate0.29.0; public release remains separate. Existing LM Studio/OpenRouter remain delivered. [Checkpoint](docs/checkpoints/2026-12-05-ollama-integration.md).
 - [ ] Alignment/timing refinements; no manual timing editor.
 - [x] Core CLI content-aware directory discovery (FR-A05/ADR-0017), followed by a mandatory CLI/
       pipeline documentation review. Installed distribution MUST retain usable CLI entry points.

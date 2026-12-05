@@ -166,5 +166,4 @@ EwP's offline flag and does not disable vendor updates/downloads or guarantee un
 behavior. Advertised metadata is a third-party trust boundary, not weight-file verification.
 The unauthenticated service must not be exposed publicly; a deliberately selected remote server
 is a separate network transfer. Server logs/model management and other local clients remain
-outside EwP's controls. The published dated security review/policy are not retroactively rewritten
-by this extension. [Installation and controls](gui/ollama.md).
+outside EwP's controls. [Installation and controls](gui/ollama.md).
