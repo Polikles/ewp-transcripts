@@ -1,6 +1,6 @@
 # 0.28.2 candidate checklist
 
-Status: owner testing complete; publication and website update approved on 2026-12-05. Owner workflow execution pending. Public 0.27.2 remains current.
+Status: public 0.28.2 published and independently verified on 2026-12-05. New owner Pages execution pending.
 
 - Owner0.28.0 steps1–4 and0.28.1 steps1–2 PASS; no repeated hardware/CLI/ASR/filter campaign.
 - Local1464PASS/21SKIP/2knownfork warnings;30guide mirrors exact. Existing integration20 retained, not repeated for CSS/JS-only production change.
@@ -18,3 +18,13 @@ Status: owner testing complete; publication and website update approved on 2026-
 First owner publication attempt 47505449558 stopped before draft creation. Publisher
 keyword check corrected, actual-copy regression and full local gate 1470 PASS / 21 skipped.
 Candidate/body/tag unchanged; [new main-run instructions](../../docs/checkpoints/2026-12-05-release-0282-publisher-fix.md).
+
+## Publication completed
+
+Owner run 47506043220 SUCCESS; Release 470199895 published 2026-12-05T09:49:31Z.
+Eleven anonymous public downloads, nine cryptographic subjects, receipt and bootstrap
+URLs/hashes PASS. Latest metadata and README select 0.28.2. Source tag and all accepted
+binaries remain unchanged; original stage index retained as candidate-index.json.
+Only new Pages execution remains; approved source copy/layout/assets are unchanged.
+[Public verification](post-publication-verification.json) · [Receipt](publication-receipt.json) ·
+[Pages handoff](../../docs/checkpoints/2026-12-05-release-0282-published.md).

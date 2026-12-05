@@ -38,3 +38,12 @@ keyword requirement in the publisher. The approved Release description and all c
 bytes remain unchanged. [Correction and qualified next execution](../../docs/checkpoints/2026-12-05-release-0282-publisher-fix.md).
 Existing approval still applies; start a new workflow on updated main rather than rerunning
 the old publisher commit.
+
+## Publication completed
+
+Owner run 47506043220 published Release 470199895 at 2026-12-05T09:49:31Z.
+[Receipt](publication-receipt.json) and [independent public verification](post-publication-verification.json)
+confirm all eleven downloads and nine attestations. The original build-stage sentinel is
+now retained in candidate-index.json; release.json records actual publication. Do not rerun
+the publisher. The website update remains approved and awaits a new owner Pages run on main.
+[Current handoff](../../docs/checkpoints/2026-12-05-release-0282-published.md).

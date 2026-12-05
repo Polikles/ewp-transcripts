@@ -1,0 +1,194 @@
+{
+  "schema": "ewp-postpublication-verification-v1",
+  "version": "0.28.2",
+  "published_at": "2026-12-05T09:49:31Z",
+  "release_id": 470199895,
+  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.28.2",
+  "publication_run_id": "47506043220",
+  "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "release_body_sha256": "85f23f4b6167728e30f1f80fca096d186d0d66db1714391229a79b4b1a363b30",
+  "workflow_result": "success",
+  "receipt_matches_api_and_reviewed_digests": true,
+  "anonymous_downloads": {
+    "schema": "ewp-anonymous-release-downloads-v1",
+    "version": "0.28.2",
+    "files": [
+      {
+        "name": "attestation.sigstore.json",
+        "bytes": 13109,
+        "sha256": "8e7ab29106a4021985973d925f5ceb1e14b84ea778f618f9597b199e553f3576",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "EwP-0.28.2-ubuntu-x64.tar.gz",
+        "bytes": 35667817,
+        "sha256": "91417ce1b3e21f7fbb8ae67612619c216b192f6cbbe9b144fc077c73098b2f8c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "EwP-0.28.2-ubuntu-x64.zip",
+        "bytes": 18811641,
+        "sha256": "dcf9a358c08d675cb0a84b2831f3171c369a36e96a67f5254ad3be76a59ed805",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "EwP-0.28.2-windows-x64.zip",
+        "bytes": 76965167,
+        "sha256": "fa6286ebd13f41b2696ded8e42eed71afb2a63ed120546ec44b1a5ba3664198c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "EwP-Setup-0.28.2.exe",
+        "bytes": 142448462,
+        "sha256": "ca4fedcc3e9ff8c75defec68a08e71b6c55d52ef150d5e8bc6e8a91e533aee61",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "Install-EwP-0.28.2.ps1",
+        "bytes": 1426,
+        "sha256": "fe7133abfb2ba267b25bc55bc0a2731706a7b417c7428be53ec5255f4f274825",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "Install-EwP-0.28.2.sh",
+        "bytes": 808,
+        "sha256": "4cf6c8f34dd322fb1623f337eb9512271606a04323c5c0984fd2ce1fecf2b748",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "README.txt",
+        "bytes": 6345,
+        "sha256": "d92c17b5a04e36d7c2f134a6a51774e09086c568a04be76414e71ff2ab1b64c6",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "release-manifest.json",
+        "bytes": 1212,
+        "sha256": "44a774e941df905a996a8a83dc2f322907f8f6c9d3a3757d83be1c15feee232b",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "RELEASE_SHA256SUMS.txt",
+        "bytes": 882,
+        "sha256": "cc465e9be14813564076e41f50a626e398f6ed39d0808e7aedb63f268fbc0368",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 544,
+        "sha256": "58bf55cd58b1cd19f1021744148d94c2e5baf2bc87e2d2b1551d529f3265a10c",
+        "http_status": 200,
+        "anonymous": true,
+        "final_host": "release-assets.githubusercontent.com",
+        "resume": "Full anonymous GET previously completed in this scratch run; retained bytes rehashed and HEAD reconfirmed."
+      }
+    ]
+  },
+  "cryptographic_verification": {
+    "schema": "ewp-provenance-verification-v1",
+    "result": "PASS",
+    "repository": "Polikles/ewp-transcripts",
+    "workflow": ".github/workflows/distribution.yml",
+    "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+    "source_ref": "refs/heads/main",
+    "version": "0.28.2",
+    "run_id": "47403886771",
+    "run_attempt": "1",
+    "payload_sha256": "a434d803a02f37284c36062efbe111ec2aba049c0af1ac3a3b03fb4f58c3c7df",
+    "bundle_sha256": "8e7ab29106a4021985973d925f5ceb1e14b84ea778f618f9597b199e553f3576",
+    "verified": [
+      {
+        "name": "EwP-0.28.2-ubuntu-x64.tar.gz",
+        "sha256": "91417ce1b3e21f7fbb8ae67612619c216b192f6cbbe9b144fc077c73098b2f8c"
+      },
+      {
+        "name": "EwP-0.28.2-ubuntu-x64.zip",
+        "sha256": "dcf9a358c08d675cb0a84b2831f3171c369a36e96a67f5254ad3be76a59ed805"
+      },
+      {
+        "name": "EwP-0.28.2-windows-x64.zip",
+        "sha256": "fa6286ebd13f41b2696ded8e42eed71afb2a63ed120546ec44b1a5ba3664198c"
+      },
+      {
+        "name": "EwP-Setup-0.28.2.exe",
+        "sha256": "ca4fedcc3e9ff8c75defec68a08e71b6c55d52ef150d5e8bc6e8a91e533aee61"
+      },
+      {
+        "name": "Install-EwP-0.28.2.ps1",
+        "sha256": "fe7133abfb2ba267b25bc55bc0a2731706a7b417c7428be53ec5255f4f274825"
+      },
+      {
+        "name": "Install-EwP-0.28.2.sh",
+        "sha256": "4cf6c8f34dd322fb1623f337eb9512271606a04323c5c0984fd2ce1fecf2b748"
+      },
+      {
+        "name": "README.txt",
+        "sha256": "d92c17b5a04e36d7c2f134a6a51774e09086c568a04be76414e71ff2ab1b64c6"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "sha256": "58bf55cd58b1cd19f1021744148d94c2e5baf2bc87e2d2b1551d529f3265a10c"
+      },
+      {
+        "name": "release-manifest.json",
+        "sha256": "44a774e941df905a996a8a83dc2f322907f8f6c9d3a3757d83be1c15feee232b"
+      }
+    ],
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced",
+    "verifier_version": "2.106.1",
+    "publication": false
+  },
+  "bootstrap_targets": {
+    "windows": {
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-0.28.2-windows-x64.zip",
+      "sha256": "fa6286ebd13f41b2696ded8e42eed71afb2a63ed120546ec44b1a5ba3664198c",
+      "actual_public_download_verified": true
+    },
+    "ubuntu": {
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-0.28.2-ubuntu-x64.tar.gz",
+      "sha256": "91417ce1b3e21f7fbb8ae67612619c216b192f6cbbe9b144fc077c73098b2f8c",
+      "actual_public_download_verified": true
+    }
+  },
+  "source_tag": {
+    "object_sha": "827ab36614bdd916b24f1e32863497b6f3214ed8",
+    "source_unchanged": true
+  },
+  "receipt_artifact": {
+    "id": 15925939785,
+    "size": 1128,
+    "sha256": "0da778d1b9ebd3d631938646648746ffcf353849042791f61c8775fe42c91a8a"
+  },
+  "verification_limits": "Downloaded executables/bootstrap installers were not executed. Public archive contents, embedded URLs/hashes and nine crypto subjects were checked. Existing native/owner functional tests retain their separate scope.",
+  "verification_environment": "No download authorization/cookies/proxy credentials; allowlisted HTTPS redirect host; signed redirect URLs not retained. Official checksum-verified gh2.106.1, isolated config and no PAT."
+}

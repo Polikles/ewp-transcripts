@@ -1,0 +1,66 @@
+{
+  "assets": [
+    {
+      "name": "EwP-0.28.2-ubuntu-x64.tar.gz",
+      "sha256": "91417ce1b3e21f7fbb8ae67612619c216b192f6cbbe9b144fc077c73098b2f8c",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-0.28.2-ubuntu-x64.tar.gz"
+    },
+    {
+      "name": "EwP-0.28.2-ubuntu-x64.zip",
+      "sha256": "dcf9a358c08d675cb0a84b2831f3171c369a36e96a67f5254ad3be76a59ed805",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-0.28.2-ubuntu-x64.zip"
+    },
+    {
+      "name": "EwP-0.28.2-windows-x64.zip",
+      "sha256": "fa6286ebd13f41b2696ded8e42eed71afb2a63ed120546ec44b1a5ba3664198c",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-0.28.2-windows-x64.zip"
+    },
+    {
+      "name": "EwP-Setup-0.28.2.exe",
+      "sha256": "ca4fedcc3e9ff8c75defec68a08e71b6c55d52ef150d5e8bc6e8a91e533aee61",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-Setup-0.28.2.exe"
+    },
+    {
+      "name": "Install-EwP-0.28.2.ps1",
+      "sha256": "fe7133abfb2ba267b25bc55bc0a2731706a7b417c7428be53ec5255f4f274825",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/Install-EwP-0.28.2.ps1"
+    },
+    {
+      "name": "Install-EwP-0.28.2.sh",
+      "sha256": "4cf6c8f34dd322fb1623f337eb9512271606a04323c5c0984fd2ce1fecf2b748",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/Install-EwP-0.28.2.sh"
+    },
+    {
+      "name": "README.txt",
+      "sha256": "d92c17b5a04e36d7c2f134a6a51774e09086c568a04be76414e71ff2ab1b64c6",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/README.txt"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "58bf55cd58b1cd19f1021744148d94c2e5baf2bc87e2d2b1551d529f3265a10c",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/SHA256SUMS.txt"
+    },
+    {
+      "name": "release-manifest.json",
+      "sha256": "44a774e941df905a996a8a83dc2f322907f8f6c9d3a3757d83be1c15feee232b",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/release-manifest.json"
+    },
+    {
+      "name": "attestation.sigstore.json",
+      "sha256": "8e7ab29106a4021985973d925f5ceb1e14b84ea778f618f9597b199e553f3576",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/attestation.sigstore.json"
+    }
+  ],
+  "publication_approved": false,
+  "repository": "Polikles/ewp-transcripts",
+  "run_attempt": "1",
+  "run_id": "47403886771",
+  "schema": "ewp-release-index-v1",
+  "signing": "unsigned",
+  "source_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "source_ref": "refs/heads/main",
+  "status": "unpublished-candidate",
+  "tag": "v0.28.2",
+  "version": "0.28.2",
+  "workflow": ".github/workflows/distribution.yml"
+}

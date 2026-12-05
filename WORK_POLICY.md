@@ -8,40 +8,33 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — 0.28.2 publisher corrected; NEW owner run next, 2026-12-05
+# Current — 0.28.2 PUBLIC and verified; NEW owner Pages run next, 2026-12-05
 
-Owner0.28.1 focused1–2 PASS recorded. New GUI-ZOOM-03 implemented: from175% inclusive, sidebar,
-recording context/task panels and workflow steps scroll away in normal document flow. Below175%
-restore existing responsive sticky rules. Fixed-size zoom control and left player retained.
-Prior200% acceptance did not cover scrolling; new checks explicitly measure displacement.
-Local1464PASS/21SKIP/2knownwarnings,30guides exact; browser20 cases with four synthetic records,
-actual keyboard170/180/200/500 and modelled-host174/175/full-half geometry PASS,0 JS errors/external page requests.
-Source5575e7a43a9be662205bdb28ab05856655875673, CI47403886771 SUCCESS. Windows52 installer/19 filesystem/six desktop phases with
-actual174/175/200% scrolling/full-half viewports/restore PASS; AMD library import PASS only.
-Nine final-byte crypto subjects independently verified with hashed gh2.106.1/no PAT;502 source
-blobs/eight upstream licenses and README EN then PL exact. Shipped pins unchanged; same-day
-component baseline reused, no new scan/physical GPU/ML/whole-offline claim. Prior integration20
-retained, not repeated: no production media/filesystem change. Fixture wait/reset/CSP corrected,
-no guard weakened. Old0.28.1/0.28.0 archives/index remain immutable.
-Owner ZIP /home/linuch/project-ewp/deliveries/ewp-0.28.2-zoom-scroll/EwP-przewijanie-0.28.2.zip
-ZIP136352680B SHA2567f128bbba9a823eaef01942c84e214cf71be4bc848c0f9a9384ff4bfbd3cf6b9. Instruction parent TEST-PRZEWIJANIA-0.28.2.txt.
-Owner confirmed the 0.28.2 scrolling correction PASS on 2026-12-04; GUI-ZOOM-03 closed.
-All agreed owner checks for the combined batch and presentation follow-ups are accepted.
-Owner explicitly approved publication and the website update on 2026-12-05.
-Annotated tag v0.28.2 (827ab36614bdd916b24f1e32863497b6f3214ed8) is pushed and independently
-verified to target the exact source above. Ten candidate asset hashes/index/checksums match.
-Owner run47505449558 failed before create-draft: obsolete unsigned keyword requirement
-in Release prose. Corrected publisher only; approved text/payload/tag remain unchanged.
-Actual-body regression reproduced failure then PASS; full local1470PASS/21SKIP/2knownwarnings.
-NEXT: owner starts a NEW release.yml run on latest main, version=0.28.2, approve_publication=true.
-Do NOT Re-run jobs on old40328ba. Checkpoint docs/checkpoints/2026-12-05-release-0282-publisher-fix.md.
-Connected tools cannot dispatch; SSH is not an API token. No further conversation approval.
-After run: independent public downloads/provenance, latest metadata, then NEW owner Pages run.
-Preserve website copy/layout. Public0.27.2/latest/site/security unchanged until actual publication.
-No repeated functional campaign/rebuild. Approval/checkpoint: releases/0.28.2/APPROVAL.md and
-docs/checkpoints/2026-12-05-release-0282-publication.md. Website rule
-binding. Ollama/all other topics stay later. Checkpoint docs/checkpoints/2026-12-04-0282-zoom-scroll.md
-and paired delivery evidence. Disposable server stopped; owned scratch removed after persistence.
+Owner publisher47506043220 SUCCESS at source836d7b3adc3164c3ace91371ca5601a0b434aa4c.
+Release470199895 / v0.28.2 published2026-12-05T09:49:31Z; GitHub latest selects0.28.2.
+Attested app source5575e7a43a9be662205bdb28ab05856655875673; annotated tag827ab36614bdd916b24f1e32863497b6f3214ed8 unchanged.
+Receipt15925939785 matches API, owner, run/source and eleven digests. Eleven full anonymous
+public downloads + nine exact-source/ref/workflow/hosted-runner crypto subjects and bootstrap
+URL/hash checks PASS. Official SHA-verified gh2.106.1, isolated/no PAT. No executable run,
+new ML/GPU/offline/egress claim or installer rebuild. Small proofs retained in parent deliveries/
+ewp-0.28.2-public-release-verified; original candidates/receipts and earlier versions unchanged.
+Original staged index preserved as releases/0.28.2/candidate-index.json. Versioned release index,
+latest.json and README now published/verified0.28.2. Do NOT rerun the publisher for this version.
+Owner0.28.0 steps1–4,0.28.1 steps1–2 and0.28.2 scrolling correction PASS; batch complete.
+Local tooling gate1470PASS/21SKIP/2knownwarnings retained; current focused86PASS. Native installer52,
+filesystem19/six desktop phases, browser20 and prior integration20 retain their bounded scope.
+
+NEXT OWNER: NEW pages.yml Run workflow on latest main. No version input, no reapproval.
+Connected tools cannot dispatch the owner-only workflow; SSH is not an API token.
+Current live site remains0.27.2 until that deployment; local EN/PL output selects0.28.2.
+All17 generated public resource hashes recorded. Approved site source/layout/assets unchanged;
+only dynamic version, release/download URLs and exact EXE digest differ. Historical rollback
+advice still names0.27.2. After owner run, verify all17 live resources, versions/URLs/hash.
+Website content rule binding; security report/policy and all shipped dependency/model pins unchanged.
+No further manual app test. Ollama/all other topics remain later; do not start a new feature batch.
+Checkpoint docs/checkpoints/2026-12-05-release-0282-published.md and paired evidence.
+Owner instruction parent PAGES-0.28.2-DLA-WLASCICIELA.txt. Original publisher failure47505449558
+is resolved; its old run must not be rerun. Earlier snapshots below are historical.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

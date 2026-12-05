@@ -49,3 +49,8 @@ After the work-record update, all 86 focused publication/artifact/packaging/navi
 checks PASS. Ten local asset hashes, the staged index, approved body digest and four website
 source-file hashes were rechecked unchanged. Diff checks are clean. The tooling-only commit
 skips CI; it does not rebuild or retag the accepted application.
+
+## Execution completed
+
+Owner run 47506043220 succeeded; public 0.28.2 and all public bytes/provenance are independently
+verified. Do not rerun the publisher. [Publication outcome and remaining Pages action](2026-12-05-release-0282-published.md).

@@ -39,10 +39,12 @@ Windows test candidate, with CLI/pipeline docs. Candidate implementation/local/n
 qualification is complete; owner combined0.28.0 steps1–4 PASS. Two presentation follow-ups
 (constant-size zoom controls and concise hardware/RAM units) passed owner0.28.1 steps1–2.
 The separate scroll-layout follow-up from 175% passed the owner trial in 0.28.2.
-The combined batch and its presentation corrections are accepted. Publication of 0.28.2 and
-the website release-metadata update were approved on 2026-12-05; owner workflow execution
-and independent public verification remain. Ollama and all other retained topics remain later.
-The later feature/research order remains a proposal:
+The combined batch and its presentation corrections are accepted. Release 0.28.2 was published
+on 2026-12-05; public downloads and attestations passed independent verification. Repository
+metadata is current; the website awaits a new owner Pages run on main. Ollama and all other
+retained topics remain later.
+Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
+the remaining feature/research choice follows item 5:
 
 1. GUI-PROFILE-01/02/03: palette HEX normalization, selected versus active saved-work identity,
    save-on-close and edited-record repeat-import conflicts/duplicate names. Preserve edited work;
@@ -68,8 +70,8 @@ preflight, preservation and explicit model/key/consent behavior.
 Current public hardware recommendations are 8+ CPU cores,32 GB RAM, NVIDIA RTX 30xx+ with 12+ GB VRAM,
 SSD25 GB plus material, and cloud guidance below 12 GB. This replaces old-card experimental advice in
 product documentation; it does not change current code's architecture/driver/runtime gates.
-Candidate0.28.0 implements the shared classification independently of the earlier wording-only change;
-combined owner testing remains pending. Future Store integration reuses the same policy.
+Public 0.28.2 includes the shared classification, Quick update and installed CLI improvements;
+combined owner testing passed. Future Store integration reuses the same policy.
 
 ## Remaining feature/research scope
 

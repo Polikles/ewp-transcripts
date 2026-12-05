@@ -68,3 +68,8 @@ Owner run 47505449558 failed before creating a draft due to the obsolete signing
 check in free-form release notes. The [publisher correction](2026-12-05-release-0282-publisher-fix.md)
 records the exact failure, regression and next execution. No new approval, candidate rebuild
 or changed Release text; start a new workflow on updated main.
+
+## Execution completed
+
+Owner run 47506043220 succeeded; public 0.28.2 and all public bytes/provenance are independently
+verified. Do not rerun the publisher. [Publication outcome and remaining Pages action](2026-12-05-release-0282-published.md).
