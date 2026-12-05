@@ -1,3 +1,26 @@
+# Current — E05 owned block-map trial v3; source Unreleased, 2026-12-05
+
+Owner0.29.3 SelfTest/-CorrectionOnly real model PASS. Both supplied full canonical sources FAIL
+INVALID_CORRECTION_RESPONSE/speaker-block count. Canonicals valid; repeated2speakers across5/6
+turns in200word parts. Raw model replies unavailable: do not infer exact wrong count/merge cause.
+New Ollama-only owned-block-map-v1: required generated turn IDs, exact object keys, no duplicates/
+extras/missing values; local speaker ownership; existing full fidelity/drift/parent validation.
+New contract/system SHA invalidates old resume identity.200word/bounded fallback remains.
+Full supplied sources in-memory echo replay:2125/1983words allpreserved,12/10validreplies, unchanged
+checksums. Private metadata receipt outside Git; no raw text/network/model/output/resume write.
+Local gate1598PASS/31SKIP/2known warnings; integration20PASS/4deselected; new mapping/probe tests PASS.
+v3 whole wrapper/helper/localHTTP fixture PASS; four synthetic cases. Python-I-B, manifest module
+SHA and process-only adapter overlay; installed files/workspaces/cache untouched. Windows20case
+script CI next. No new installer; actual0.29.3 stays as delivered. Real qwen3:8b map trial PENDING.
+NEXT AGENT: qualify20Windows cases in separate public read-only5min script job, assemble smallv3
+source kit from exact Git blobs (incl module/LICENSE); owner uses installed0.29.3/currentserver.
+NEXT OWNER awaits kit, then SelfTest+InstallRoot with EwP closed; return ONLY metadata ZIP. No
+new install/model download/ASR/translation/filter/uninstall repeat. After real map PASS, unique
+0.29.4 app candidate needs full native/build/9crypto checks before delivery. No silent app patch.
+All prior beta bytes/pins/report/policy/public0.28.2/site immutable; no Release/tag/Pages.
+Checkpoint docs/checkpoints/2026-12-05-ollama-block-map.md + evidence. Advanced prompt TODO retained.
+No subagents. Older headers are dated history; only content-free evidence committed.
+
 # Current — E05 Ollama0.29.3 READY for focused correction trial, 2026-12-05
 
 Owner diagnostic v2: current prompt misses PL/EN typo; exact concise repairs PL; both600word/

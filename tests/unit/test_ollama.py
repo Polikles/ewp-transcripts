@@ -157,8 +157,7 @@ def test_list_excludes_cloud_models_and_does_not_generate():
 def test_correction_uses_native_schema_faithful_prompt_usage_and_provenance():
     content = json.dumps(
         {
-            "operation_id": "synthetic-operation",
-            "speaker_blocks": [{"speaker_id": "speaker_001", "corrected_text": "Test."}],
+            "corrected_blocks": {"block_000001": "Test."},
         }
     )
     calls, transport = server(content=content)

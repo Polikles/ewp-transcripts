@@ -49,18 +49,14 @@ def fake_server(monkeypatch):
                     io.BytesIO(b'{"error":"input length exceeds context window PRIVATE_TOKEN"}'),
                 )
             content = {
-                "operation_id": task["operation_id"],
-                "speaker_blocks": [
-                    {
-                        "speaker_id": b["speaker_id"] if settings["mode"] != "invalid" else "WRONG",
-                        "corrected_text": b["text"]
-                        .replace("transkrypcjaa", "transkrypcja")
-                        .replace("transcripton", "transcription")
-                        if settings["mode"] != "echo"
-                        else b["text"],
-                    }
+                "corrected_blocks": {
+                    b["block_id"] if settings["mode"] != "invalid" else "WRONG": b["text"]
+                    .replace("transkrypcjaa", "transkrypcja")
+                    .replace("transcripton", "transcription")
+                    if settings["mode"] != "echo"
+                    else b["text"]
                     for b in task["editable_speaker_blocks"]
-                ],
+                },
             }
             document = {
                 "model": "synthetic:local",

@@ -66,8 +66,9 @@ def test_actual_selftest_covers_inventory_without_installation(tmp_path):
     ],
 )
 def test_actual_wrapper_checks_windows_inventory_then_executes_isolated_helper(
-    tmp_path, case, expected
+    tmp_path, case, expected, script_kit=None
 ):
+    active_kit = script_kit or KIT
     install = tmp_path / "synthetic installer's root"
     install.mkdir()
     inventory = {
@@ -106,14 +107,15 @@ def test_actual_wrapper_checks_windows_inventory_then_executes_isolated_helper(
     isolated_kit = tmp_path / "kit"
     isolated_kit.mkdir()
     script = isolated_kit / "Test-EwPOllamaCorrection.ps1"
-    shutil.copyfile(KIT / script.name, script)
+    shutil.copyfile(active_kit / script.name, script)
     # The real wrapper launches Python with -I -X utf8 and a stdlib-only synthetic helper.
     # No app, network request, model, key, workspace or media exists in this fixture.
     (isolated_kit / "probe.py").write_text(
         "import argparse,json,sys\n"
         "from pathlib import Path\n"
         "assert sys.flags.isolated==1 and sys.flags.utf8_mode==1\n"
-        "p=argparse.ArgumentParser();p.add_argument('--arguments');p.add_argument('--output')\n"
+        + f"assert sys.dont_write_bytecode is {active_kit.name.endswith('-v3')}\n"
+        + "p=argparse.ArgumentParser();p.add_argument('--arguments');p.add_argument('--output')\n"
         "a=p.parse_args();d=json.loads(Path(a.arguments).read_text(encoding='utf-8-sig'))\n"
         "assert d=={'model':'synthetic:local','endpoint':'http://127.0.0.1:11434'}\n"
         "Path(a.output).write_text(json.dumps({'schema':1,'probe_version':2,"
@@ -176,4 +178,31 @@ def test_probe_inference_and_export_are_unchanged_except_version():
     old = (ROOT / "tests/manual/ollama-diagnostic-v1/probe.py").read_bytes()
     assert (KIT / "probe.py").read_bytes() == old.replace(
         b'"probe_version": 1', b'"probe_version": 2'
+    )
+
+
+def test_v3_preserves_inventory_wrapper_with_progress_and_bytecode_guard(tmp_path):
+    old = (KIT / "Test-EwPOllamaCorrection.ps1").read_text()
+    script = ROOT / "tests/manual/ollama-diagnostic-v3/Test-EwPOllamaCorrection.ps1"
+    expected = (
+        old.replace("Probe v2 self-test", "Probe v3 self-test")
+        .replace("Six synthetic requests", "Four synthetic cases")
+        .replace("12 minutes", "8 minutes")
+        .replace("$ewpPython -I -X", "$ewpPython -I -B -X")
+        .replace(
+            "Diagnostic completed. VALID_RESPONSE confirms format, not correction quality. "
+            "Individual failures are part of the evidence.",
+            "Diagnostic completed. Inspect Mapping probe result and individual cases; "
+            "no real-transcript or egress verdict.",
+        )
+    )
+    assert script.read_text() == expected
+    run = run_script(script, ["-SelfTest"], tmp_path)
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Probe v3 self-test: PASS" in run.stdout
+
+
+def test_v3_actual_wrapper_executes_with_bytecode_writes_disabled(tmp_path):
+    test_actual_wrapper_checks_windows_inventory_then_executes_isolated_helper(
+        tmp_path, "backslash", "", ROOT / "tests/manual/ollama-diagnostic-v3"
     )

@@ -47,9 +47,9 @@ Ollama integration is the current authorized batch: optional correction/translat
 installation instructions. Owner first installation/standalone/metadata passed in0.29.0;
 owner0.29.1 real CLI correction/translation and GUI translation also pass. Qualified0.29.2
 confirms fresh API replies; the returned diagnostic identifies prompt sensitivity and HTTP context
-limits. Candidate0.29.3 adds the tested concise instruction, lossless compact context and bounded
-subdivision, with the prior list/batch fixes. Qualification and focused follow-up are
-tracked in [the checkpoint](checkpoints/2026-12-05-ollama-context-fix.md). Other retained topics remain later.
+limits.0.29.3 passes actual typo repair but full sources expose a multi-turn response mismatch.
+A required block-ID contract and source-only v3 model trial precede the next installer,
+tracked in [the checkpoint](checkpoints/2026-12-05-ollama-block-map.md). Other retained topics remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
 
@@ -87,7 +87,7 @@ combined owner testing passed. Future Store integration reuses the same policy.
 | STORE-01: MSIX / Microsoft Store | Independent distribution in addition to EXE; solo individual account, Store signing/update delivery, optional local-model wizard and separate cloud/local hardware listing. [Research plan](MSIX_STORE_PLAN.md); no Store publication yet. |
 | HWPOL-01: shared hardware policy | Reconcile EXE/Store diagnostics with current documented recommendations: 8+ cores, 32 GB RAM, RTX 30xx+ and 12+ GB VRAM. Keep actual architecture/driver/runtime checks distinct from advice; no physical qualification claim. |
 | INST-01: quick update | Version-aware quick update / repair-reinstall / newer-installer entry; Other actions opens the full wizard. |
-| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; real0.29.1 CLI/translation PASS; diagnostic v2 reviewed; context/prompt fix0.29.3 undergoing qualification. LM Studio/OpenRouter remain available. |
+| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; real0.29.1 CLI/translation PASS; 0.29.3 typo repair PASS/full sources fail turn count; owned-block-map v3 trial next. LM Studio/OpenRouter remain available. |
 | Advanced local model settings | Optional advanced-settings toggle; editable/exportable/profile-persisted correction/translation prompts with reset to preserved defaults and provenance/resume binding. |
 | Alignment/timing | Focused improvements only; no manual timing override editor. |
 | Core CLI directory discovery | FR-A05/ADR-0017: content-based ffprobe discovery, safe non-media skips/probe reuse. Follow with documentation/CLI pipeline review. The installed app must continue to expose CLI usage. |

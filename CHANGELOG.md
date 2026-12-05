@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Bind Ollama correction responses to required per-turn block IDs, preserving repeated turns of the same speaker. Reject missing, extra or duplicated IDs with content-free diagnostics; retain strict source/speaker validation.
+
 ## 0.29.3 — 2026-12-05
 
 - Use a shorter faithful correction instruction for Ollama and compact speaker-labelled context. Divide large requests into bounded parts and retry smaller parts after context-limit rejection or incomplete output; preserve every source word, speaker and correction span without raising context/VRAM settings.

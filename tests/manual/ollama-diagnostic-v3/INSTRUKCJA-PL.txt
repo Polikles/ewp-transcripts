@@ -1,0 +1,41 @@
+EwP / Ollama — próba mapowania bloków v3
+
+Użyj obecnej instalacji EwP 0.29.3 i działającej Ollama z qwen3:8b, z wyłączoną
+chmurą. Ten test sprawdza poprawiony format odpowiedzi przed następnym instalatorem.
+
+1. Zamknij EwP normalnie. Pozostaw Ollama uruchomioną.
+   Rozpakuj CAŁĄ paczkę do osobnego folderu i otwórz tam PowerShell.
+
+2. Sprawdź skrypt:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllamaCorrection.ps1 -SelfTest
+
+3. Uruchom próbę (zwykłe konto, bez administratora):
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllamaCorrection.ps1 -InstallRoot 'D:\EwP_Transcripts'
+
+Cztery sztuczne przypadki: znana polska literówka, rozmowa z pięcioma turami,
+rozmowa z sześcioma turami oraz dłuższy tekst z 50 turami dwóch mówców. Przypadki
+wieloturowe odtwarzają strukturę problematycznych zapytań, używając sztucznego
+tekstu. Test nie odczytuje Twoich canonical JSON, nagrań, wyników ani zapisanej pracy.
+
+Każdy blok ma własny wymagany identyfikator. Aplikacja sama przypisuje bloki do
+mówców; odpowiedź nie może scalać odrębnych tur tej samej osoby. Test mierzy zgodność
+kluczy, liczbę poprawnych odpowiedzi i poprawienie znanej literówki.
+
+Próba ładuje poprawiony moduł WYŁĄCZNIE do osobnego, tymczasowego procesu Python.
+Sprawdza jego SHA-256 z manifestem. Nie podmienia plików zainstalowanego programu,
+nie zmienia konfiguracji/profile/cache ani nie pobiera modeli. Po teście program
+nadal ma wersję 0.29.3 i zachowuje obecny sposób działania. Ollama może prowadzić
+własne logi oraz pozostawić model w VRAM jak po zwykłym użyciu.
+
+Czas zależy od modelu/sprzętu; limit to dwie minuty na przypadek, łącznie do 8 minut.
+Nie używaj wtedy modelu ani kolejki EwP. Nie trzeba odłączać sieci.
+
+Prześlij do incoming TYLKO wskazany ZIP z Pulpitu. W czacie wklej końcowy komunikat.
+ZIP zawiera jeden JSON: wersje, identyfikator kontraktu/sumę modułu, liczniki bloków,
+zgodność kluczy, liczbę odpowiedzi/zmian i znane kody błędów. Bez tekstu zapytań,
+odpowiedzi modelu, ścieżek, nazwy modelu i sekretów. Pliki PRIVATE pozostaw lokalnie.
+
+Mapping probe result: PASS oznacza zaliczenie tych czterech sztucznych przypadków;
+REVIEW_REQUIRED wymaga przeglądu metadanych. Samo Diagnostic completed nie oznacza
+zaliczenia wszystkich przypadków. To nie jest gwarancja jakości korekty prawdziwych
+nagrań ani test całego ruchu sieciowego. Przy HELPER_FAILED zgłoś sam komunikat.

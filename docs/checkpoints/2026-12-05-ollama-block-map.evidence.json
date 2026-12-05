@@ -1,0 +1,74 @@
+{
+  "source_state": "Unreleased protocol; no app build",
+  "probe_version": 3,
+  "owner_received": {
+    "archive": "EwP-Ollama-results-0.29.3-20261205-195735-795-5dafdeb1.zip",
+    "sha256": "a62741fb1de91187744c91ee2c169be456d315529cf72dad82a3601afec1fc85",
+    "metadata": {
+      "schema": 1,
+      "candidate": "0.29.3",
+      "created_utc": "2026-12-05T18:57:35.6090320Z",
+      "result": "PASS",
+      "stage": "complete",
+      "mode": "synthetic-correction",
+      "checks": [
+        {
+          "result": "PASS",
+          "name": "installed_cli_version"
+        },
+        {
+          "result": "PASS",
+          "name": "advertised_local_text_model"
+        },
+        {
+          "result": "PASS",
+          "name": "correction_candidate_digest"
+        },
+        {
+          "result": "PASS",
+          "name": "synthetic_typo_repaired"
+        },
+        {
+          "result": "PASS",
+          "name": "synthetic_source_unchanged_once_consent"
+        }
+      ],
+      "error_code": "",
+      "server_version": "0.40.21",
+      "error_type": "",
+      "error_line": 0,
+      "installed_cli_version": "0.29.3",
+      "user_no_cloud_setting": "configured"
+    }
+  },
+  "private_inputs": {
+    "count": 2,
+    "canonical_valid": true,
+    "words": [
+      2125,
+      1983
+    ],
+    "speakers_per_input": 2,
+    "max_turns_in_200_words": 6,
+    "raw_model_reply": "unavailable",
+    "in_memory_echo_replay": "PASS; all words/speakers preserved,12/10validated native replies; no source mutation/output/resume write",
+    "private_hashes_paths_text": "not committed"
+  },
+  "local_gate": {
+    "passed": 1598,
+    "skipped": 31,
+    "known_warnings": 2
+  },
+  "integration": {
+    "passed": 20,
+    "deselected": 4
+  },
+  "wrapper_cases": 20,
+  "whole_probe_fixture": "PASS; four synthetic cases/one metadata JSON; real model pending",
+  "Windows": "PENDING standalone script job",
+  "component_baseline": "same-day complete review; four hashes unchanged; Ollama current0.40.21; no new dependencies",
+  "public_version_unchanged": "0.28.2",
+  "app_installer_unchanged": "0.29.3/source5f294c0",
+  "next_app_candidate": "0.29.4 after actual model map trial",
+  "publication_approved": false
+}

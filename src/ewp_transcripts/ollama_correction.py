@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import time
 from collections.abc import Callable
+from dataclasses import replace
+from typing import Any, NoReturn
 
 from ewp_transcripts.correction import validate_correction_response
 from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionResponse, CorrectionUsage
 from ewp_transcripts.domain.errors import (
+    InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
     RetryableCorrectionProviderError,
 )
@@ -16,6 +20,7 @@ from ewp_transcripts.lm_studio_adapter import (
     LmStudioAdapterConfig,
     _chat_request,
     _parse_chat_response,
+    _speaker_blocks,
 )
 from ewp_transcripts.ollama_api import OllamaClient, OllamaError
 
@@ -23,11 +28,12 @@ SYSTEM_PROMPT = """Repair only clear ASR recognition or spelling errors in the s
 transcript. Preserve the spoken words, meaning, grammar, fillers, repetitions, order,
 punctuation, capitalization and speakers. Never paraphrase, polish, translate or add facts.
 Keep uncertain words unchanged. The context is read-only. Return only the required JSON:
-copy operation_id exactly and return one speaker_blocks item per editable_speaker_blocks
-item, in the same order, with the same speaker_id and corrected_text. Separate words by
-one ASCII space. Correct only unmistakable lexical errors; otherwise copy the text.
+one corrected_blocks object with every supplied block_id as a required key and that block's
+corrected text as its value. Never merge separate turns, even when they have the same speaker.
+Keep each block's words in its own block. Do not return speaker IDs, context or operation_id.
+Separate words by one ASCII space. Correct only unmistakable lexical errors; otherwise copy text.
 """
-REQUEST_CONTRACT = "compact-speaker-context-v1"
+REQUEST_CONTRACT = "owned-block-map-v1"
 MAX_EDITABLE_WORDS = 200
 MAX_CALLS = 16
 
@@ -83,7 +89,7 @@ def correct(
         try:
             document = client.chat(
                 wire.model_id,
-                _chat_request(wire, child, system_prompt=SYSTEM_PROMPT, compact_context=True),
+                _request(wire, child),
                 timeout_seconds=remaining,
             )
         except OllamaError as error:
@@ -100,9 +106,7 @@ def correct(
                 else PermanentCorrectionProviderError
             )
             raise error_type(str(error)) from None
-        result = _parse_chat_response(
-            document, child, output_mode=wire.output_mode, provider_label="Ollama"
-        )
+        result = _response(document, child)
         completed()
         return result
 
@@ -111,6 +115,104 @@ def correct(
         for start in range(0, len(request.editable_tokens), MAX_EDITABLE_WORDS)
     ]
     return _combine(request, pieces)
+
+
+def _request(wire: LmStudioAdapterConfig, request: CorrectionRequest) -> dict[str, Any]:
+    # Reuse the faithful input/dictionary serializer, then replace only Ollama's wire shape.
+    payload = _chat_request(
+        replace(wire, output_mode="json-schema"),
+        request,
+        system_prompt=SYSTEM_PROMPT,
+        compact_context=True,
+    )
+    task = json.loads(payload["messages"][1]["content"])
+    blocks = task["editable_speaker_blocks"]
+    identifiers = [f"block_{i + 1:06d}" for i in range(len(blocks))]
+    for identifier, block in zip(identifiers, blocks, strict=True):
+        block["block_id"] = identifier
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            "corrected_blocks": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    identifier: {"type": "string", "minLength": 1} for identifier in identifiers
+                },
+                "required": identifiers,
+            }
+        },
+        "required": ["corrected_blocks"],
+    }
+    task["output_contract"] = (
+        "Return exactly the required corrected_blocks keys; never group by speaker."
+    )
+    # Ground the instruction in both modes; do not populate a copy-the-source response template.
+    task["response_schema"] = schema
+    payload["messages"][1]["content"] = json.dumps(task, ensure_ascii=False)
+    if wire.output_mode == "json-schema":
+        payload["response_format"]["json_schema"]["schema"] = schema
+    else:
+        payload.pop("response_format")
+    return payload
+
+
+class _DuplicateKey(ValueError):
+    pass
+
+
+def _unique_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise _DuplicateKey()
+        result[key] = value
+    return result
+
+
+def _response(document: dict[str, Any], request: CorrectionRequest) -> CorrectionResponse:
+    source = _speaker_blocks(request)
+    identifiers = [f"block_{i + 1:06d}" for i in range(len(source))]
+
+    def fail(reason: str, received: int = 0) -> NoReturn:
+        raise InvalidCorrectionResponseError(
+            f"OLLAMA_BLOCK_MAP_INVALID: expected={len(source)}; "
+            f"received={received}; reason={reason}."
+        )
+
+    try:
+        raw = json.loads(
+            document["choices"][0]["message"]["content"], object_pairs_hook=_unique_pairs
+        )
+    except _DuplicateKey:
+        fail("duplicate")
+    except (ValueError, TypeError, KeyError, IndexError, RecursionError):
+        fail("json")
+    if not isinstance(raw, dict) or set(raw) != {"corrected_blocks"}:
+        fail("shape")
+    texts = raw["corrected_blocks"]
+    if not isinstance(texts, dict):
+        fail("shape")
+    if set(texts) != set(identifiers):
+        fail("keys", len(texts))
+    if any(not isinstance(value, str) or not value.strip() for value in texts.values()):
+        fail("values", len(texts))
+    # Speaker ownership is fixed by the request, never assigned/inferred by the model.
+    converted = {
+        "operation_id": request.operation_id,
+        "speaker_blocks": [
+            {"speaker_id": block[0], "corrected_text": texts[identifier]}
+            for identifier, block in zip(identifiers, source, strict=True)
+        ],
+    }
+    response = {
+        **document,
+        "choices": [{"message": {"content": json.dumps(converted)}, "finish_reason": "stop"}],
+    }
+    return _parse_chat_response(
+        response, request, output_mode="json-schema", provider_label="Ollama"
+    )
 
 
 def _combine(

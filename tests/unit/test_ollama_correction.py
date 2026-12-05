@@ -51,11 +51,10 @@ def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema"):
         if url.endswith("/api/show"):
             return {"capabilities": ["completion"]}
         content = payload["messages"][1]["content"]
-        if mode == "json-text":
-            content = content.split("TASK_INPUT:\n", 1)[1].split(
-                "\n\nREQUIRED_RESPONSE_TEMPLATE:", 1
-            )[0]
         task = json.loads(content)
+        assert ("format" in payload) == (mode == "json-schema")
+        if mode == "json-schema":
+            assert payload["format"] == task["response_schema"]
         calls.append(task)
         count = sum(len(b["text"].split()) for b in task["editable_speaker_blocks"])
         rejected = limit is not None and count > limit
@@ -66,16 +65,13 @@ def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema"):
         if not rejected:
             accepted.append(task)
         answer = {
-            "speaker_blocks": [
-                {
-                    "speaker_id": "wrong" if invalid else b["speaker_id"],
-                    "corrected_text": b["text"].replace("transkrypcjaa", "transkrypcja"),
-                }
+            "corrected_blocks": {
+                "wrong" if invalid else b["block_id"]: b["text"].replace(
+                    "transkrypcjaa", "transkrypcja"
+                )
                 for b in task["editable_speaker_blocks"]
-            ]
+            }
         }
-        if mode == "json-schema":
-            answer["operation_id"] = task["operation_id"]
         return {
             "model": "synthetic:local",
             "done": True,
@@ -164,3 +160,87 @@ def test_native_http_context_classification_is_bounded_and_content_free(
         ollama_api._http_transport("POST", "http://127.0.0.1:11434/api/chat", {}, 3)
     assert raised.value.code == code and "PRIVATE" not in str(raised.value)
     assert error.fp.closed
+
+
+@pytest.mark.parametrize("lengths", [(3, 2, 44, 66, 85), (3, 2, 44, 39, 33, 79)])
+@pytest.mark.parametrize("mode", ["json-schema", "json-text"])
+def test_repeated_speaker_turns_have_separate_required_keys(lengths, mode):
+    tokens = []
+    for turn, length in enumerate(lengths):
+        for _ in range(length):
+            i = len(tokens)
+            tokens.append(
+                CorrectionToken(
+                    local_index=i,
+                    token_id=f"word_{i:06d}",
+                    text="tekst",
+                    speaker_id=f"speaker_{turn % 2:03d}",
+                )
+            )
+    source = request(1).model_copy(update={"editable_tokens": tuple(tokens)})
+    from ewp_transcripts.lm_studio_adapter import LmStudioAdapterConfig
+
+    payload = ollama_correction._request(
+        LmStudioAdapterConfig(model_id="synthetic", output_mode=mode), source
+    )
+    task = json.loads(payload["messages"][1]["content"])
+    schema = task["response_schema"]
+    blocks = task["editable_speaker_blocks"]
+    ids = [b["block_id"] for b in blocks]
+    assert len(set(b["speaker_id"] for b in blocks)) == 2
+    assert len(ids) == len(lengths) and len(set(ids)) == len(ids)
+    assert schema["properties"]["corrected_blocks"]["required"] == ids
+    assert schema["properties"]["corrected_blocks"]["additionalProperties"] is False
+    assert ("response_format" in payload) == (mode == "json-schema")
+    # A model may reorder object keys; binding uses IDs, never dict/response position.
+    answer = {"corrected_blocks": {b["block_id"]: b["text"] for b in reversed(blocks)}}
+    document = {"choices": [{"message": {"content": json.dumps(answer)}}]}
+    result = ollama_correction._response(document, source)
+    assert result.corrected_text == " ".join(t.text for t in source.editable_tokens)
+    assert result.operation_id == source.operation_id
+    # Collapsing turns into two speaker entries is rejected, never filled from source.
+    document["choices"][0]["message"]["content"] = json.dumps(
+        {"corrected_blocks": {"speaker_000": "tekst", "speaker_001": "tekst"}}
+    )
+    with pytest.raises(
+        InvalidCorrectionResponseError, match=f"expected={len(lengths)}; received=2; reason=keys"
+    ):
+        ollama_correction._response(document, source)
+
+
+@pytest.mark.parametrize(
+    "content,reason",
+    [
+        ('{"corrected_blocks":{}}', "keys"),
+        ('{"corrected_blocks":{"block_000001":"tekst","PRIVATE_TRANSCRIPT":"secret"}}', "keys"),
+        ('{"corrected_blocks":{"block_000001":null}}', "values"),
+        ('{"corrected_blocks":{"block_000001":" "}}', "values"),
+        ('{"corrected_blocks":{"block_000001":"tekst","block_000001":"other"}}', "duplicate"),
+        (
+            '{"corrected_blocks":{"block_000001":"tekst"},"explanation":"PRIVATE_TRANSCRIPT"}',
+            "shape",
+        ),
+        ('{"speaker_blocks":[]}', "shape"),
+        ("PRIVATE_TRANSCRIPT", "json"),
+    ],
+)
+def test_invalid_map_has_content_free_diagnostics(content, reason):
+    document = {"choices": [{"message": {"content": content}}]}
+    with pytest.raises(InvalidCorrectionResponseError) as error:
+        ollama_correction._response(document, request(1))
+    assert "reason=" + reason in str(error.value)
+    assert "PRIVATE_TRANSCRIPT" not in str(error.value)
+
+
+def test_protocol_change_invalidates_resume_identity():
+    from ewp_transcripts import ollama_adapter
+
+    instance, _, _ = provider()
+    instance.preflight()
+    before = instance.prompt_sha256("faithful")
+    original = ollama_adapter.ollama_correction.REQUEST_CONTRACT
+    try:
+        ollama_adapter.ollama_correction.REQUEST_CONTRACT = "compact-speaker-context-v1"
+        assert instance.prompt_sha256("faithful") != before
+    finally:
+        ollama_adapter.ollama_correction.REQUEST_CONTRACT = original

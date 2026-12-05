@@ -95,17 +95,13 @@ def local_server():
                     )
                     return
                 content = {
-                    "operation_id": task["operation_id"],
-                    "speaker_blocks": [
-                        {
-                            "speaker_id": b["speaker_id"],
-                            "corrected_text": b["text"].replace(
-                                settings.get("source_word", "Welcome"),
-                                settings.get("replace_welcome", "Welcome"),
-                            ),
-                        }
+                    "corrected_blocks": {
+                        b["block_id"]: b["text"].replace(
+                            settings.get("source_word", "Welcome"),
+                            settings.get("replace_welcome", "Welcome"),
+                        )
                         for b in task["editable_speaker_blocks"]
-                    ],
+                    },
                 }
             else:
                 assert "owned_unit" in task
