@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "c25f63d76d469c0393c39be8306452bc590eb3cd",
+  "archive": "EwP-Ollama-correction-diagnostic-v2.zip",
+  "bytes": 9636,
+  "sha256": "a184b5c4fdd46fdbafd4da9e7d24552453b5030d6824cf42d5701a348720afe2",
+  "members": 5,
+  "readback_source_crc_checksums": "PASS",
+  "ci": {
+    "run_id": 47543950377,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47543950377",
+    "source": "c25f63d76d469c0393c39be8306452bc590eb3cd",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow": ".github/workflows/ollama-diagnostic.yml",
+    "event": "push",
+    "ref": "main",
+    "job_id": 145748225326,
+    "job_conclusion": "success",
+    "runner_labels": [
+      "windows-latest"
+    ],
+    "windows_tests": 18,
+    "powershell_version": "5.1.26100.33822",
+    "python_version": "3.12.10",
+    "test_duration_seconds": 8.77,
+    "scope": "actual Windows PowerShell5.1; synthetic inventories/isolated stdlib helper only; no model/app/security-policy operation",
+    "created_at": "2026-12-05T16:46:29Z",
+    "completed_at": "2026-12-05T16:47:11Z"
+  },
+  "local": {
+    "full_gate_passed": 1562,
+    "skipped": 29,
+    "known_warnings": 2,
+    "integration_passed": 20,
+    "integration_deselected": 4,
+    "actual_powershell_cases": 18,
+    "helper_parity": "exact v1 helper except probe_version2"
+  },
+  "application_build": false,
+  "model_execution": "PENDING owner synthetic probe"
+}

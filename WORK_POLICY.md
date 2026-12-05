@@ -8,20 +8,23 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — E05 diagnostic v2 inventory fix; Windows qualification pending, 2026-12-05
+# Current — E05 diagnostic v2 READY; actual Windows script tests18PASS, 2026-12-05
 
-Owner v1 SelfTest PASS but preflight INVALID_INSTALLATION_INVENTORY. Confirmed script bug:
-regex matched only slash; installer Windows inventory uses backslash. New regression reproduces
-v1 rejection and v2 success on the same valid inventory. No owner inventory/model request needed.
-v2 normalizes only separators, shares validator with SelfTest and preserves kind/root/path guards;
-reports fixed per-field failure codes. Helper identical except probe_version2; installed0.29.2.
-Local gate1562PASS/29SKIP/2known warnings; integration20PASS/4deselected; new18actual PowerShell
-cases PASS on Linux7.6.10. Separate public read-only5min Windows5.1 CI next, no EXE/build/publish.
-NEXT AGENT: inspect actual CI, preserve proofs and qualify new v2 owner ZIP; then return two
-commands. NEXT OWNER PENDING that ZIP, not v1 rerun/reinstall. Six synthetic model requests still
-needed; actual correction cause OPEN. App/site/report/policy/pins/old deliveries untouched.
-Prior Unreleased model-list/batch fixes retained; advanced prompts TODO unchanged. No subagents.
-Checkpoint docs/checkpoints/2026-12-05-ollama-inventory-v2.md. Earlier blocks retain history.
+Owner v1 preflight failure confirmed: regex slash-only rejected valid Windows backslash inventory;
+v1 SelfTest omitted this path. v2 separator-normalization/shared SelfTest validator preserves
+kind/root/path guards, rejects unsafe paths, reports fixed per-field codes. No inventory edits.
+Helper identical except probe_version2. Existing installed0.29.2 and actual model cause unchanged.
+Local gate1562PASS/29SKIP/2known warnings; integration20PASS/4deselected; actual PowerShell suite18PASS
+on Linux7.6.10 AND Windows5.1.26100.33822/Python3.12.10 (8.77s). CI47543950377/sourcec25f63d all SUCCESS;
+read-only public standard Windows-only script job; no EXE/model/Release/tag/Pages/artifact upload.
+ZIP deliveries/ewp-ollama-correction-diagnostic-v2/EwP-Ollama-correction-diagnostic-v2.zip,
+9636B SHA256a184b5c4fdd46fdbafd4da9e7d24552453b5030d6824cf42d5701a348720afe2.5members/Git/CRC/hash PASS.
+NEXT OWNER: extract v2 separately, close EwP, leave Ollama/cloud-off, run SelfTest then InstallRoot
+on0.29.2. Return ONLY metadata ZIP. No app/model reinstallation or unrelated campaign repeat.
+NEXT AGENT: analyze six synthetic model cases, then evidence-supported fix/new candidate including
+prior Unreleased list/batch fixes. Model/root cause OPEN; no new speculative prompt/VRAM changes.
+Checkpoint docs/checkpoints/2026-12-05-ollama-inventory-v2.md + evidence; proof/assembly next to ZIP.
+App/site/report/policy/pins/old deliveries immutable. Advanced prompts TODO retained; no subagents.
 
 # Current — E05 correction diagnostic v1 READY; source fixes Unreleased, 2026-12-05
 

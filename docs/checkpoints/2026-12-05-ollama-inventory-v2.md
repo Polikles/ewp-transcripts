@@ -37,13 +37,15 @@ remain unchanged. This fix does not address or claim to resolve real unchanged m
 - Added a standalone five-minute standard public Windows runner with contents-read only,
   pinned checkout/pytest, no persisted credentials or artifacts/cache/model/EXE/publication.
   Production build workflow is unchanged and is not triggered by these script-only paths.
-  Scope/cost/permissions are in docs/GITHUB_ACTIONS.md. Windows result initially PENDING;
-  preserve actual run/source/logs before qualifying the owner ZIP.
+  Scope/cost/permissions are in docs/GITHUB_ACTIONS.md. Windows qualification completed in run47543950377/sourcec25f63d: **18 PASS** in8.77s,
+  Windows PowerShell5.1.26100.33822/Python3.12.10, job145748225326. Exact source, main/push,
+  standard windows-latest and all steps/run SUCCESS independently checked.
 
 No app version/build, vendor API/prompt changes, website, report/policy or old delivery changes.
 The previous Unreleased list/batch fixes remain waiting for model evidence. Do not repeat owner
-installation/model download/ASR/translation/privacy/filter/uninstall campaigns. NEXT: qualify
-v2 Windows wrapper and package it for the same two owner commands on installed 0.29.2.
+installation/model download/ASR/translation/privacy/filter/uninstall campaigns. NEXT OWNER: use the
+qualified v2 ZIP and run the same SelfTest/InstallRoot commands on installed 0.29.2. Return only
+its one-JSON metadata ZIP; the real model diagnosis is still pending.
 
 ## Component/servicing delta
 
@@ -53,3 +55,13 @@ Fresh public GitHub query still reports Ollama v0.40.21, published2026-12-04. Th
 pytest9.1.1 and checkout commit are reused from the qualified distribution workflow. Windows
 and Python runner versions will be recorded from the actual job; these are test tools, not
 shipped software. No paid budget/service or custom runtime adoption.
+
+## Qualified owner package
+
+- Source: `c25f63d76d469c0393c39be8306452bc590eb3cd`.
+- [Windows script run](https://github.com/Polikles/ewp-transcripts/actions/runs/47543950377): SUCCESS.
+- Delivery outside Git: `deliveries/ewp-ollama-correction-diagnostic-v2/EwP-Ollama-correction-diagnostic-v2.zip`.
+- Size9636B; SHA256`a184b5c4fdd46fdbafd4da9e7d24552453b5030d6824cf42d5701a348720afe2`.
+- Five source/manifest/checksum members; CRC, source Git blobs, checksum/readback PASS. Receipt,
+  CI summary and assembly method retained next to the ZIP. v1 original hash unchanged.
+- Owner Windows v2 model execution remains PENDING. No new public Release/tag/Pages or EXE build.
