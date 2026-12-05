@@ -8,6 +8,27 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
+# Current — E05 correction diagnostic v1 READY; source fixes Unreleased, 2026-12-05
+
+Owner0.29.2 fresh GUI response confirms2new API replies but0edits; later2-source batch fails
+CORRECTION_PROVIDER_PERMANENT with empty JSON. No raw owner reply/error available: do not claim
+cache alone, context overflow, truncation or model-quality root cause. E05 remains OPEN.
+Source fixes: discover restored loopback models on opening provider settings; preserve valid model/
+consent; forward one-shot fresh flag to every batch item; retain per-item technical results after
+queue refresh; preserve only fixed HTTP/incomplete Ollama diagnostics. Prompts/runtime pins unchanged.
+Gate1544PASS/29SKIP/2known warnings; integration20PASS/4deselected; browser16PASS; probe17Python tests.
+Linux PowerShell7.6.10 SelfTest + whole managed-fixture wrapper/one-JSON/privacy PASS. Actual Windows/
+qwen3:8b probe PENDING. No new installer; existing0.29.2/0.28.2/public site/report/policy untouched.
+Owner kit deliveries/ewp-ollama-correction-diagnostic-v1/EwP-Ollama-correction-diagnostic-v1.zip,
+9022B SHA2562590d8be6a9f723aa2cb131ee69eda1806d5cb9b98528bca3bc17b39a0f0f5c8,5members/readback PASS.
+NEXT OWNER: close EwP, keep Ollama/cloud-off, run included SelfTest then6synthetic requests on
+installed0.29.2; return ONLY metadata ZIP. No reinstall/pull/CLI/translation/ASR/filter/uninstall repeat.
+NEXT AGENT: interpret probe, implement evidence-supported fidelity-preserving fix, then qualify a
+unique0.29.3 candidate incl these fixes. No speculative truncation/prompt loosening/new release.
+Same-day full component baseline retained; fresh latest0.40.21/OSV same9IDs; four lock hashes match.
+Checkpoint docs/checkpoints/2026-12-05-ollama-correction-diagnostic.md + evidence. Advanced prompt
+editor/profile/export/reset remains TODO. No subagents; earlier headers below retain dated history.
+
 # Current — E05 Ollama0.29.2 READY for GUI-only correction trial, 2026-12-05
 
 Owner0.29.1 real CLI correction+translation/source/once-consent PASS and GUI translation PASS;

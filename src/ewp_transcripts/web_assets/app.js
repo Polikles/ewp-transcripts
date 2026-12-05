@@ -1528,6 +1528,8 @@ correctionForm.addEventListener("submit", async event => {
   const reasoning = String(form.get("reasoning_max_tokens") || "");
   const completed = [];
   const failed = [];
+  const diagnostics = [];
+  if (correctionForm.elements.namedItem("fresh_generation")) correctionForm.elements.namedItem("fresh_generation").checked = false;
   submit.disabled = true;
   correctionCandidate = null;
   result.textContent = "";
@@ -1549,16 +1551,20 @@ correctionForm.addEventListener("submit", async event => {
         dictionary_path: form.get("dictionary_path"),
         project_id: form.get("project_id"),
         confirmed: form.get("confirmed") === "on",
+        fresh_generation: form.get("fresh_generation") === "on",
       };
       try {
         const payload = await queuePost("/api/v1/corrections/generate", request, {trigger: submit});
         await reportWorkflowSuccess(String(job.result_path), "correction");
         completed.push([shortName(job.result_path), shortName(payload.candidate_path)]);
+        diagnostics.push({recording: shortName(job.result_path), status: "completed", result: payload});
         correctionCandidate = {...payload, output_root: root};
       } catch (error) {
         failed.push([shortName(job.result_path), diagnosticCode(error)]);
+        diagnostics.push({recording: shortName(job.result_path), status: "failed", error: {code: diagnosticCode(error), message: error.message}});
         await reportWorkflowError(String(job.result_path), "correction", error);
       } finally {
+        result.textContent = JSON.stringify(diagnostics, null, 2);
         stageQueueSelections.correction.delete(job.job_id);
       }
     }
@@ -1567,6 +1573,7 @@ correctionForm.addEventListener("submit", async event => {
     jobsSignature = "";
     await refreshJobs();
   }
+  result.textContent = JSON.stringify(diagnostics, null, 2);
   const table = document.createElement("table");
   table.className = "review-summary-table";
   const body = document.createElement("tbody");

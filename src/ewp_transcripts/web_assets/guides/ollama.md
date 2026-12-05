@@ -91,6 +91,8 @@ folder and is not removed by EwP's uninstaller.
    selected, the first alphabetical entry is selected. **Refresh model list** repeats discovery
    while preserving a valid choice. Select the intended tag, then **Check connection**.
    These actions read metadata; they do not send a transcript, generate text or pull a model.
+   For a server on this computer, opening **Provider settings** after restarting EwP also
+   refreshes the list, preserving a valid saved model.
 4. Choose the source recording, read and tick the API disclosure, then generate the candidate.
    EwP sends transcript text and selected dictionary/context data, never source audio in this stage.
 5. Review the result in [source review](source-review.md) or

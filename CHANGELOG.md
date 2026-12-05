@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Refresh a restored local provider's model list when its settings are opened, preserving a valid selected model and consent. Keep remote discovery explicit.
+- Apply the new-attempt option to every selected correction batch item and retain per-item technical results, including safe Ollama HTTP/incomplete-response failures.
+
 ## 0.29.2 — 2026-12-05
 
 - Identify correction results reused from saved Ollama responses and show the number of new validated API responses. Offer an explicit fresh correction attempt while preserving prior replies and interrupted-attempt recovery.

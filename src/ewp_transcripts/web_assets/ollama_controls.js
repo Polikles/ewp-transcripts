@@ -67,8 +67,11 @@ function installOllamaControls(form, prefix) {
   box.append(label, select, refresh, status, hint, guide);
   model.after(box);
   let generation = 0;
+  let loading = false;
+  let loaded = false;
   function reset() {
     generation += 1;
+    loading = loaded = false;
     select.replaceChildren();
     const empty = document.createElement("option");
     empty.value = "";
@@ -100,6 +103,7 @@ function installOllamaControls(form, prefix) {
     const selectedProvider = provider.value;
     const address = endpoint.value.trim();
     const allowRemote = remote.checked;
+    loading = true;
     refresh.disabled = true;
     status.textContent = "Reading local model metadata";
     try {
@@ -122,15 +126,25 @@ function installOllamaControls(form, prefix) {
       }
       const selected = models.find(item => item.id === model.value) || models[0];
       select.value = selected?.id || "";
-      if (selected) select.dispatchEvent(new Event("change", {bubbles:true}));
+      if (selected && model.value !== selected.id) select.dispatchEvent(new Event("change", {bubbles:true}));
+      loaded = true;
       status.textContent = models.length ? "Local model list loaded; check connection" : "No local models found. Install or load a text model in the selected server, then refresh this list.";
     } catch (error) {
       if (current === generation) status.textContent = error.message;
     } finally {
-      if (current === generation) refresh.disabled = false;
+      if (current === generation) { refresh.disabled = false; loading = false; }
     }
   }
   refresh.addEventListener("click", loadModels);
+  const settings = form.querySelector("details.provider-settings");
+  settings.addEventListener("toggle", () => {
+    // Opening the settings is an explicit discovery action after restoration.
+    // Do not probe a remote server automatically, or reset valid model consent.
+    if (!settings.open || localModelRestoreDepth || loaded || loading) return;
+    try {
+      if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(endpoint.value).hostname)) loadModels();
+    } catch (_) { /* Explicit refresh/check reports malformed addresses. */ }
+  });
   provider.addEventListener("change", () => {
     // Programmatic workspace/profile restoration must preserve its model/address
     // without initiating a server request or choosing a different model.
@@ -138,7 +152,7 @@ function installOllamaControls(form, prefix) {
     model.value = "";
     const expected = generation;
     setTimeout(() => {
-      if (expected !== generation || localModelRestoreDepth) return;
+      if (expected !== generation || localModelRestoreDepth || loading || loaded) return;
       try {
         const address = new URL(endpoint.value);
         if (["127.0.0.1", "localhost", "[::1]"].includes(address.hostname)) loadModels();

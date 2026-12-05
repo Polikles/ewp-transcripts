@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "archive": "EwP-Ollama-correction-diagnostic-v1.zip",
+  "bytes": 9022,
+  "sha256": "2590d8be6a9f723aa2cb131ee69eda1806d5cb9b98528bca3bc17b39a0f0f5c8",
+  "member_count": 5,
+  "crc_and_source_readback": "PASS",
+  "application_installer": "No new binary; source fixes Unreleased",
+  "full_gate": {
+    "passed": 1544,
+    "skipped": 29,
+    "known_warnings": 2
+  },
+  "integration": {
+    "passed": 20,
+    "deselected": 4
+  },
+  "browser": {
+    "passed": 16,
+    "javascript_errors": [],
+    "external_page_requests": []
+  },
+  "probe_tests": {
+    "python_synthetic": 17,
+    "powershell_linux_selftest": "PASS",
+    "powershell_linux_whole_script": "PASS; six fixture responses; metadata-only ZIP",
+    "windows_5_1": "PENDING owner SelfTest",
+    "real_model": "PENDING owner probe"
+  },
+  "component_review": {
+    "baseline": "2026-12-05-ollama-components.evidence.json",
+    "latest_stable": "v0.40.21",
+    "osv_recheck": {
+      "package": {
+        "ecosystem": "Go",
+        "name": "github.com/ollama/ollama"
+      },
+      "version": "v0.40.21",
+      "ids": [
+        "GO-2025-3557",
+        "GO-2025-3558",
+        "GO-2025-3559",
+        "GO-2025-3582",
+        "GO-2025-3689",
+        "GO-2025-3695",
+        "GO-2025-3824",
+        "GO-2025-4251",
+        "GO-2026-5750"
+      ]
+    },
+    "lock_hashes_match": true,
+    "new_dependency": false
+  },
+  "source_state": "Unreleased; no app build/Release/Pages; old0.29.2 immutable",
+  "owner_observation": {
+    "fresh_api_responses": 2,
+    "source_tokens": 855,
+    "changes": 0,
+    "warnings": 0,
+    "subsequent_batch_failed": 2,
+    "error": "CORRECTION_PROVIDER_PERMANENT",
+    "underlying_error": "unknown; probe pending"
+  }
+}

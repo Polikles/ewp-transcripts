@@ -151,3 +151,23 @@ def test_permanent_and_invalid_responses_are_not_retried() -> None:
 def test_invalid_execution_policy_is_rejected(kwargs: dict[str, float | int], message: str) -> None:
     with pytest.raises(ValueError, match=message):
         CorrectionExecutionPolicy(**kwargs)
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "OLLAMA_HTTP_REJECTED: Ollama rejected the request (HTTP 400).",
+        "OLLAMA_RESPONSE_TRUNCATED: Ollama did not complete the response.",
+    ],
+)
+def test_safe_ollama_failure_survives_without_vendor_body(message: str) -> None:
+    provider = _Provider(failures=[PermanentCorrectionProviderError(message)])
+    with pytest.raises(PermanentCorrectionProviderError) as raised:
+        execute_correction_call(provider, _request())
+    assert str(raised.value) == message
+    assert provider.calls == 1
+    provider = _Provider(failures=[PermanentCorrectionProviderError(message + " PRIVATE_BODY")])
+    with pytest.raises(PermanentCorrectionProviderError) as raised:
+        execute_correction_call(provider, _request())
+    assert "PRIVATE_BODY" not in str(raised.value)
+    assert "OLLAMA_" not in str(raised.value)

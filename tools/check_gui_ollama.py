@@ -227,6 +227,29 @@ def main():
                 )
             }
         )
+        # A restored model is discovered when the user opens provider settings.
+        for prefix in ["correction", "translation"]:
+            page.evaluate(
+                "p=>{showGuiStage(p);(p==='correction'?correctionProviderSettings:translationProviderSettings).open=false;}",
+                prefix,
+            )
+            page.wait_for_timeout(50)
+            before = sum("/ollama/models" in url for url in requests)
+            page.evaluate(
+                """p=>{document.querySelector('#'+p+'-workflow [name=confirmed]').checked=true;
+                (p==='correction'?correctionProviderSettings:translationProviderSettings).open=true;}""",
+                prefix,
+            )
+            page.wait_for_function(
+                "p=>document.getElementById(p+'-ollama-models').value==='synthetic:local'",
+                arg=prefix,
+            )
+            assert page.locator(f"#{prefix}-model").input_value() == args.model
+            assert page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
+            assert before + 1 == sum("/ollama/models" in url for url in requests)
+            cases.append(
+                {"restored_provider_settings": prefix, "list_and_selection_and_consent": "PASS"}
+            )
         # Synthetic submit responses exercise only the real form/labels/one-shot flag.
         generated = []
 
@@ -286,6 +309,50 @@ def main():
         )
         page.screenshot(path=str(args.output / "correction-cache-fresh-pl.png"))
         cases.append({"cached_and_fresh_form": "PASS; PL statuses and transient fresh flag"})
+        # Real batch handler: continue after a safe failure and retain both results.
+        batch_requests = []
+        page.unroute("**/api/v1/corrections/generate")
+
+        def batch_response(route):
+            batch_requests.append(route.request.post_data_json)
+            if len(batch_requests) == 1:
+                route.fulfill(
+                    status=400,
+                    json={
+                        "error": {
+                            "code": "CORRECTION_PROVIDER_PERMANENT",
+                            "message": (
+                                "OLLAMA_RESPONSE_TRUNCATED: Ollama did not complete the response."
+                            ),
+                        }
+                    },
+                )
+            else:
+                generation_response(route)
+
+        page.route("**/api/v1/corrections/generate", batch_response)
+        page.evaluate("""()=>{
+            refreshJobs=async()=>{document.getElementById('correction-result').textContent='';};
+            reportWorkflowError=async()=>{};reportWorkflowSuccess=async()=>{};
+            stageQueueJobs=['first','second'].map(id=>({job_id:id,status:'completed',result_path:'/synthetic/'+id+'_results.json',output_directory:'/synthetic',workflow:{correction:{state:'pending'}}}));
+            stageQueueSelections.correction=new Set(['first','second']);
+            correctionForm.elements.namedItem('confirmed').checked=true;
+            correctionForm.elements.namedItem('fresh_generation').checked=true;
+            document.getElementById('generate-correction').disabled=false;
+            correctionForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+        }""")
+        page.wait_for_function(
+            "()=>document.getElementById('correction-status').textContent"
+            ".includes('propozycje 1, błędy 1')"
+        )
+        diagnostics = json.loads(page.locator("#correction-result").text_content())
+        assert len(batch_requests) == 2 and all(r["fresh_generation"] for r in batch_requests)
+        assert len(diagnostics) == 2
+        assert diagnostics[0]["status"] == "failed"
+        assert "OLLAMA_RESPONSE_TRUNCATED" in diagnostics[0]["error"]["message"]
+        assert diagnostics[1]["result"]["execution"]["new_api_responses"] == 1
+        assert not fresh_box.is_checked()
+        cases.append({"batch_fresh_failure_and_success_diagnostics": "PASS"})
         browser.close()
     report = {
         "result": "PASS" if not errors and not external else "FAIL",

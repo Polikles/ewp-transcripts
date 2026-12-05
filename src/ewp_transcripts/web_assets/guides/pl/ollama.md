@@ -92,6 +92,8 @@ niezależny od modeli ASR EwP; deinstalator EwP go nie usuwa.
    zaznaczany jest pierwszy w kolejności alfabetycznej. **Odśwież listę modeli** ponawia odczyt,
    zachowując poprawny wybór. Wybierz właściwy tag i kliknij **Sprawdź połączenie**.
    Te działania odczytują metadane. Nie wysyłają transkrypcji, nie generują tekstu i nie pobierają modelu.
+   Dla serwera na tym komputerze otwarcie **Ustawień dostawcy** po ponownym uruchomieniu EwP
+   także odświeża listę, zachowując poprawny zapisany wybór modelu.
 4. Wybierz nagranie źródłowe, przeczytaj i zaznacz potwierdzenie przekazania danych do API,
    a następnie wygeneruj propozycję. EwP wysyła tekst transkrypcji i wybrane dane słownika/kontekstu,
    bez nagrania audio na tym etapie.

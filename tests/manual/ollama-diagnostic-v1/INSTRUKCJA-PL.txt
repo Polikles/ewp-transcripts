@@ -1,0 +1,38 @@
+EwP / Ollama — diagnostyka korekty v1
+
+Wymagana obecna instalacja EwP 0.29.2 oraz działająca Ollama z qwen3:8b.
+Nie instaluj programu ponownie i nie pobieraj modelu ponownie.
+
+1. Zamknij EwP normalnie. Pozostaw Ollama uruchomioną z wyłączoną chmurą.
+   Rozpakuj całą paczkę. Otwórz PowerShell w rozpakowanym folderze.
+
+2. Sprawdź skrypt:
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllamaCorrection.ps1 -SelfTest
+
+3. Uruchom diagnostykę (zwykłe konto, bez administratora):
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Test-EwPOllamaCorrection.ps1 -InstallRoot 'D:\EwP_Transcripts'
+
+Test wykona sześć osobnych zapytań do lokalnego modelu. Zależnie od sprzętu zajmie
+kilka minut; limit to dwie minuty na próbę, łącznie do 12 minut. Nie używaj wtedy
+Ollama ani kolejki EwP. Nie trzeba odłączać sieci ani ponawiać tłumaczenia/ASR.
+
+Sprawdzam: poprawny tekst, krótkie zdania z celowymi literówkami PL/EN oraz
+600 słów z kontekstem i zmianami mówców. Dwa przypadki porównują bieżącą instrukcję
+ze skróconą instrukcją, nadal wymagającą wiernej korekty. To wyłącznie eksperyment
+w tym teście: instrukcja i ustawienia w programie pozostają bez zmian.
+
+Test używa zainstalowanego adaptera i sprawdza jego odpowiedzi, ale niczego nie
+wczytuje z outputs, profilu ani zapisanej pracy. Nie uruchamia instalacji, pobierania
+modeli, tłumaczenia ani transkrypcji. Nie zapisuje tekstu zapytań/odpowiedzi modelu.
+Ollama może prowadzić własne logi oraz pozostawić model w VRAM jak po zwykłym użyciu.
+
+Po zakończeniu prześlij do incoming wyłącznie wskazany ZIP z Pulpitu. W czacie
+wystarczy wkleić końcowy komunikat. ZIP zawiera jeden JSON: nazwy sześciu prób,
+liczniki, status HTTP, znany kod błędu i ogólną kategorię błędu serwera. Nie zawiera
+tekstu, pełnych błędów serwera, ścieżek, nazwy modelu ani sekretów. Pliki PRIVATE
+pozostaw lokalnie. Błędy poszczególnych prób są wynikiem diagnostycznym, nie powodem
+do ponownej instalacji. Przy HELPER_FAILED zgłoś sam komunikat w czacie.
+
+VALID_RESPONSE oznacza poprawny format odpowiedzi; known_typo_repaired informuje,
+czy model poprawił celową literówkę. Nie jest to ocena jakości korekty Twoich nagrań
+ani test całego ruchu sieciowego. Na podstawie porównania przygotuję właściwą poprawkę.
