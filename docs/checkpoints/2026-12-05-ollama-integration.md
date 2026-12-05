@@ -82,3 +82,12 @@ provider/model/digest and once-consent/source preservation. One allowlisted meta
 is exported; synthetic CLI logs/results stay private. It neither installs/pulls nor changes
 policy. Real standalone Ollama install/model/generation/quality remains the owner's next trial.
 Owner instructions and permanent fixture live in tests/manual/ollama-v1.
+
+## First Windows run47514756525
+
+Build/native wizard52checks/filesystem19cases PASS. Desktop stopped on a new help-link
+assertion: locale applies ?lang=pl/en, while the initial test required the raw unlocalized
+href. Product route was correct. Assert same-origin exact pathname plus allowed language,
+and add exact EN/PL localized href to the browser check. No app guard or help behavior changed.
+The wrapper step moves before desktop so independent PowerShell scenarios run even if a later
+desktop assertion fails. Attestation was correctly skipped; failed bytes will not be delivered.

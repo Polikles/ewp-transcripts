@@ -15,7 +15,7 @@ sealed partial class DesktopWindow
                 await view.ExecuteScriptAsync($"(()=>{{const p=document.getElementById('{prefix}-provider');p.value='ollama';p.dispatchEvent(new Event('change',{{bubbles:true}}));}})()");
                 Check(await ScriptFlag($"document.getElementById('{prefix}-provider').value==='ollama' && document.getElementById('{prefix}-endpoint').value==='http://127.0.0.1:11434' && !document.getElementById('{prefix}-ollama-model-controls').hidden"),
                     prefix + " offers Ollama with its own local default and model controls");
-                Check(await ScriptFlag($"document.querySelector('#{prefix}-ollama-model-controls a').getAttribute('href')==='/help/ollama'"),
+                Check(await ScriptFlag($"(()=>{{const u=new URL(document.querySelector('#{prefix}-ollama-model-controls a').href);return u.origin===location.origin && u.pathname==='/help/ollama' && ['pl','en'].includes(u.searchParams.get('lang'));}})()"),
                     prefix + " links the packaged first-install guide");
                 await view.ExecuteScriptAsync($"(()=>{{const e=document.getElementById('{prefix}-endpoint');e.value='http://127.0.0.1:1';e.dispatchEvent(new Event('input',{{bubbles:true}}));document.getElementById('{prefix}-ollama-refresh').click();}})()");
                 await Until(() => ScriptFlag($"document.getElementById('{prefix}-ollama-status').textContent.includes('OLLAMA_UNAVAILABLE')"));

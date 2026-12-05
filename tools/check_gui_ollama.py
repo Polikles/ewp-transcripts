@@ -59,6 +59,10 @@ def main():
                         == "http://127.0.0.1:11434"
                     )
                     assert page.locator(f"#{prefix}-ollama-model-controls").is_visible()
+                    assert (
+                        page.locator(f"#{prefix}-ollama-model-controls a").get_attribute("href")
+                        == f"/help/ollama?lang={locale}"
+                    )
                     assert page.locator(f"#{prefix}-check-provider").is_visible()
                     assert before == sum("/ollama/models" in url for url in requests)
                     page.locator(f"#{prefix}-endpoint").fill(args.endpoint)
