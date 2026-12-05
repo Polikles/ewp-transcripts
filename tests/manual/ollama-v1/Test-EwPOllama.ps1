@@ -27,6 +27,12 @@ function Get-EwPField($Value,[string]$Name){
     if($null -ne $ewpProperty){return $ewpProperty.Value}
     return $null
 }
+function Get-EwPFileHash([string]$Path){
+    $ewpHasher=[Security.Cryptography.SHA256]::Create()
+    $ewpFile=[IO.File]::OpenRead($Path)
+    try{return [BitConverter]::ToString($ewpHasher.ComputeHash($ewpFile)).Replace('-','').ToLowerInvariant()}
+    finally{$ewpFile.Dispose();$ewpHasher.Dispose()}
+}
 function Test-EwPConnectionRefused([Exception]$Failure){
     # Core wraps socket failures differently from Windows Framework. Do not treat
     # timeout, HTTP rejection, bad JSON or an arbitrary exception as an absent server.
@@ -98,6 +104,7 @@ if($SelfTest){
         if(Test-EwPConnectionRefused ([Exception]::new('synthetic'))){throw 'SELFTEST_UNKNOWN_NOT_ABSENCE'}
         $ewpFake=@{result='PASS';stage='selftest';mode='synthetic';checks=@();error_code='';error_type='';error_line=0;server_version='';user_no_cloud_setting='unknown';secret='DO_NOT_EXPORT';path='PRIVATE_PATH'}
         [IO.File]::WriteAllText((Join-Path $ewpTest 'private.txt'),'DO_NOT_EXPORT')
+        if((Get-EwPFileHash (Join-Path $ewpTest 'private.txt')).Length -ne 64){throw 'SELFTEST_FILE_HASH'}
         $ewpZip=Write-EwPMetadataZip $ewpFake $ewpTest
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $ewpArchive=[IO.Compression.ZipFile]::OpenRead($ewpZip)
@@ -162,7 +169,7 @@ try{
             $ewpReport.stage='synthetic-fixture'
             $ewpFixture=Join-Path $PSScriptRoot 'results.synthetic.json'
             if(-not(Test-Path -LiteralPath $ewpFixture -PathType Leaf)){throw 'SYNTHETIC_FIXTURE_MISSING'}
-            $ewpOriginalHash=(Get-FileHash -LiteralPath $ewpFixture -Algorithm SHA256).Hash
+            $ewpOriginalHash=Get-EwPFileHash $ewpFixture
             $ewpReport.stage='synthetic-config'
             $ewpConfig=Join-Path $ewpRun 'PRIVATE-config.toml'
             $ewpConsent=(Join-Path $ewpRun 'PRIVATE-consent.json').Replace('\','/')
@@ -183,7 +190,7 @@ try{
                 if($ewpLlm.provider -ne 'ollama' -or $ewpLlm.model -cne $Model -or $ewpLlm.endpoint_kind -ne 'local' -or $ewpLlm.parameters.model_digest -cne $ewpDigest.Replace('sha256:','')){throw 'CANDIDATE_PROVENANCE_MISMATCH'}
                 $ewpReport.checks+=@{name=($ewpOperation+'_candidate_digest');result='PASS'}
             }
-            if((Get-FileHash -LiteralPath $ewpFixture -Algorithm SHA256).Hash -ne $ewpOriginalHash){throw 'SOURCE_CHANGED'}
+            if((Get-EwPFileHash $ewpFixture) -ne $ewpOriginalHash){throw 'SOURCE_CHANGED'}
             if(Test-Path -LiteralPath (Join-Path $ewpRun 'PRIVATE-consent.json')){throw 'ONCE_CONSENT_PERSISTED'}
             $ewpReport.checks+=@{name='synthetic_source_unchanged_once_consent';result='PASS'}
         }

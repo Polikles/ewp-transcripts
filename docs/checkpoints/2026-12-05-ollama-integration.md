@@ -116,3 +116,8 @@ print the allowlisted report on a synthetic CI failure. Move these small wrapper
 before build in a five-minute standard public Windows job to avoid repeating costly EXE
 builds for a standalone tester failure. Attestation still depends on completed build/native
 checks, transitively requiring the wrapper. Four-job flow and cost are documented.
+
+Fast run47519485786 identifies the exact positive-path failure: CommandNotFoundException
+at Get-FileHash, before CLI generation. Replace that optional cmdlet dependency with streamed
+.NET SHA256, available in Framework/Core, and exercise actual hashing in SelfTest. No source
+preservation assertion is removed. Build/native/attestation correctly skipped after failure.
