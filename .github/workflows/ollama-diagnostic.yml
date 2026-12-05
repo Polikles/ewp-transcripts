@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/ollama-diagnostic.yml'
       - 'tests/manual/ollama-diagnostic-v2/**'
+      - 'tests/manual/ollama-diagnostic-v3/**'
       - 'tests/unit/test_probe_inventory.py'
 permissions:
   contents: read

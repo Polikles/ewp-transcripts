@@ -28,12 +28,13 @@ inference. Temporary uv/NuGet files remain job-local. See [attestation procedure
 
 The **Ollama diagnostic script checks** workflow uses one standard `windows-latest` runner,
 with a five-minute timeout and contents-read only. It runs on changes to that workflow,
-the correction diagnostic v2 kit or its inventory regression tests. The pinned checkout does
+the correction diagnostic v2/v3 kits or their inventory regression tests. The pinned checkout does
 not retain Git credentials. Only the pinned pytest test tool is installed.
 
 Tests run Windows PowerShell 5.1 with synthetic managed inventories, temporary Python
 environments and a synthetic helper. They cover Windows/POSIX path separators, invalid
-inventories, isolated argument forwarding and the metadata-only archive. No model, application
+inventories, isolated argument forwarding and the metadata-only archive. Twenty cases include
+the v3 wrapper's disabled bytecode writes and unchanged inventory guards. No model, application
 installer, network capture, firewall change or public release is produced. No artifact/cache
 upload is configured. Real model inference remains a separate workstation test.
 
