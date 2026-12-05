@@ -8,22 +8,34 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — E05 Ollama0.29.2 cache follow-up AUTHORIZED, 2026-12-05
+# Current — E05 Ollama0.29.2 READY for GUI-only correction trial, 2026-12-05
 
-Owner0.29.1 selector/consent PASS; actual GUI translation PASS. CLI failures were true recorded
-version0.29.0 mismatch; rerun now real0.29.1/0.40.21 correction+translation/source/consent PASS.
-User NO_CLOUD configured. Preserve those results; no install/model/CLI/ASR/filter repeat.
-Fast repeated zero-edit correction matches saved-response reuse path, not new inference.
-0.29.2 distinguishes saved-only results from new validated API replies and adds explicit
-one-shot fresh Ollama attempt. Old replies/revisions preserved, scoped private pointer supports
-restart/partial retry, no prompt loosening/cloud-cost change. Strict bounded/symlink/junction
-checks and tests. EN/PL terminal install/GUI Cloud/PowerShell/restart instructions updated.
-Gate1525PASS/29SKIP; integration20PASS/4deselected; browser13PASS. Native/artifact/crypto next,
-then focused owner GUI-only fresh/saved correction trial. No subagents authorized. Advanced
-prompt/profile/export/reset/show-settings stays TODO. Component review2026-12-05/pins unchanged.
-Checkpoint docs/checkpoints/2026-12-05-ollama-cache-followup.md + evidence. Public0.28.2/site/
-report/policy/original0.29.0/1 bytes immutable. No new public release/tag/Pages authorization.
-Earlier blocks historical; this current owner-feedback scope governs the follow-up.
+Owner0.29.1 real CLI correction+translation/source/once-consent PASS and GUI translation PASS;
+local picker/consent PASS, NO_CLOUD configured. Earlier CLI failures read actual0.29.0; guard
+was correct. Preserve these results; no install/pull/CLI/translation/ASR/filter/uninstall repeat.
+Fast repeat correction can reuse saved replies.0.29.2 shows new validated API response counts,
+saved-only status and an explicit one-shot fresh Ollama attempt. Old replies/revisions preserved;
+scoped atomic private marker supports restart/partial retry. Faithful prompts/other providers
+unchanged. Marker bounds/schema/path/symlink/junction checks tested. No owner media/cache read.
+EN/PL guide includes terminal install, tray Settings→Cloud and PowerShell opt-out/restart.
+Advanced show-settings/custom prompt/profile/export/reset remains TODO only; no subagents.
+
+Candidate0.29.2 source5e273e06c1acee16ae2f8d98e9e055c5a84ae8e7; run47534760889 all4jobs SUCCESS.
+Gate1525PASS/29SKIP/2known warnings; Ruff/format/mypy clean; integration20PASS/4deselected;
+browser13PASS, real-loopback cache0→fresh edit→restart/partial retry and corruption guards PASS.
+Windows5.1 SelfTest8cases/wizard52/filesystem19/desktop6phases/AMD import PASS. Nine final crypto
+subjects independently verified;512Git blobs/8upstream licenses match. No model/runtime pin change.
+Delivery component recheck: stable Ollama still0.40.21/OSV same9IDs, prior family review retained.
+EXE142469454B/SHA2560c4474f994121a9f92d333c6b2a80efd81491752b522255c2e09846078980f8a.
+ZIP deliveries/ewp-ollama-0.29.2/EwP-Ollama-0.29.2.zip,136401810B,
+SHA25641b2b6f8b389ccc838c19b813ff1b213f80e0a70c0c335d9cc49094d4f9d9f9e.
+All11members/CRC/hash checks PASS. Focused TEST-PL1–3 included; existing server/model retained.
+NEXT OWNER: update/reopen, compare saved-only and explicit fresh correction (>0new API replies),
+then save/restart. Return only technical counters/JSON+PASS/FAIL; no transcript/private logs.
+Actual fresh GUI/quality acceptance PENDING. No new public release/tag/Pages authorization.
+Public0.28.2/site/report/policy, old0.29.0/1 bytes untouched. Methods/proof retained under
+ deliveries/ewp-ollama-candidate-0.29.2-5e273e0; current checkpoint
+ docs/checkpoints/2026-12-05-ollama-cache-followup.md + evidence. Earlier blocks historical.
 
 # Current — 0.27.0 qualified; owner publication action next, 2026-12-03
 

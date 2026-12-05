@@ -15,7 +15,7 @@ irm https://ollama.com/install.ps1 | iex
 ```
 
 A [manual Windows installer](https://ollama.com/download/windows) is also available.
-Use the stable version; the integration was developed against the native API of0.40.21.
+Use the stable version; the integration was developed against the native API of 0.40.21.
 A local model needs no Ollama account or OpenRouter key.
 
 ### Disable cloud features before supplying text

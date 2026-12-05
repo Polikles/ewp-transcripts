@@ -173,7 +173,113 @@
     "external_page_requests": [],
     "scope": "Synthetic model metadata/readiness/UI/save-reload only; no real inference or whole-process egress qualification."
   },
-  "windows": "PENDING",
+  "windows": "PASS; actual Windows5.1 SelfTest/8cases/wizard52/filesystem19/desktop6phases/AMD import",
   "public_release_approved": false,
-  "original_owner_media_read": false
+  "original_owner_media_read": false,
+  "source_commit": "5e273e06c1acee16ae2f8d98e9e055c5a84ae8e7",
+  "run_id": 47534760889,
+  "jobs": {
+    "windows-ollama-wrapper": "success",
+    "build": "success",
+    "windows-startup": "success",
+    "attest": "success"
+  },
+  "crypto": {
+    "result": "PASS",
+    "subjects": 9
+  },
+  "independent": {
+    "version": "0.29.2",
+    "source_commit": "5e273e06c1acee16ae2f8d98e9e055c5a84ae8e7",
+    "comparison": {
+      "windows": {
+        "source_blobs": 256,
+        "unchanged_upstream_licenses": 6,
+        "Ollama_guides_exact": "PASS"
+      },
+      "ubuntu": {
+        "source_blobs": 256,
+        "unchanged_upstream_licenses": 2,
+        "Ollama_guides_exact": "PASS"
+      }
+    },
+    "README": "exact UTF-8 EN then PL template/version",
+    "public_release_created": false,
+    "public_website_changed": false,
+    "model_runtime_pins": "unchanged",
+    "native": {
+      "windows-self-test.json": {
+        "result": "PASS",
+        "checks": 52
+      },
+      "desktop-evidence/amd-interface.json": {
+        "result": "PASS",
+        "checks": 95
+      },
+      "desktop-evidence/crash.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/light-restart.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/maintenance.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/restore.json": {
+        "result": "PASS",
+        "checks": 94
+      },
+      "desktop-evidence/save.json": {
+        "result": "PASS",
+        "checks": 91
+      },
+      "amd-evidence/windows-import.json": {
+        "result": "PASS",
+        "checks": 0
+      }
+    },
+    "artifacts": {
+      "verified-release-candidate.zip": {
+        "bytes": 267959034,
+        "sha256": "7b34ef846451d4f022f6dac1f7d3efc3be519e2625a9089c180831977a7f49c8"
+      },
+      "native-windows-startup-evidence.zip": {
+        "bytes": 18081448,
+        "sha256": "ff0c24cdb4bf491ba3136c65db3b0308216103c16b4b6d96d2c4908dd67d7751"
+      },
+      "EwP-Setup-0.29.2.exe": {
+        "bytes": 142469454,
+        "sha256": "0c4474f994121a9f92d333c6b2a80efd81491752b522255c2e09846078980f8a"
+      }
+    }
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.2/EwP-Ollama-0.29.2.zip",
+    "bytes": 136401810,
+    "sha256": "41b2b6f8b389ccc838c19b813ff1b213f80e0a70c0c335d9cc49094d4f9d9f9e",
+    "members": 11,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "owner_followup": "PENDING only fresh/saved GUI correction; real0.29.1 CLI+translation PASS retained",
+  "component_server_recheck": {
+    "module": "github.com/ollama/ollama",
+    "version": "v0.40.21",
+    "query_ids": [
+      "GO-2025-3557",
+      "GO-2025-3558",
+      "GO-2025-3559",
+      "GO-2025-3582",
+      "GO-2025-3689",
+      "GO-2025-3695",
+      "GO-2025-3824",
+      "GO-2025-4251",
+      "GO-2026-5750"
+    ],
+    "source": "https://api.osv.dev/v1/query"
+  },
+  "ollama_latest_rechecked": "v0.40.21"
 }

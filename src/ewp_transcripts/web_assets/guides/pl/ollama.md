@@ -15,7 +15,7 @@ irm https://ollama.com/install.ps1 | iex
 ```
 
 Możesz też pobrać [klasyczny instalator Windows](https://ollama.com/download/windows).
-Wybierz stabilną wersję; integrację opracowano na podstawie natywnego API0.40.21.
+Wybierz stabilną wersję; integrację opracowano na podstawie natywnego API 0.40.21.
 Lokalny model nie wymaga konta Ollama ani klucza OpenRouter.
 
 ### Wyłącz chmurę przed podaniem tekstu

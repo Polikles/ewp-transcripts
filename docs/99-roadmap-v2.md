@@ -45,8 +45,9 @@ metadata and the live EN/PL website agree on 0.28.2. Pages 47507104219 and all 1
 resource/version/link/hash checks passed; this release has no remaining publication action.
 Ollama integration is the current authorized batch: optional correction/translation, separate
 installation instructions. Owner first installation/standalone/metadata passed in0.29.0;
-qualified0.29.1 corrects the tester/local picker/PL consent and awaits the focused follow-up
-tracked in [the checkpoint](checkpoints/2026-12-05-ollama-owner-fixes.md). Other retained topics remain later.
+owner0.29.1 real CLI correction/translation and GUI translation also pass. Qualified0.29.2
+clarifies saved versus fresh correction and awaits the GUI-only follow-up
+tracked in [the checkpoint](checkpoints/2026-12-05-ollama-cache-followup.md). Other retained topics remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
 
@@ -84,7 +85,7 @@ combined owner testing passed. Future Store integration reuses the same policy.
 | STORE-01: MSIX / Microsoft Store | Independent distribution in addition to EXE; solo individual account, Store signing/update delivery, optional local-model wizard and separate cloud/local hardware listing. [Research plan](MSIX_STORE_PLAN.md); no Store publication yet. |
 | HWPOL-01: shared hardware policy | Reconcile EXE/Store diagnostics with current documented recommendations: 8+ cores, 32 GB RAM, RTX 30xx+ and 12+ GB VRAM. Keep actual architecture/driver/runtime checks distinct from advice; no physical qualification claim. |
 | INST-01: quick update | Version-aware quick update / repair-reinstall / newer-installer entry; Other actions opens the full wizard. |
-| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; focused0.29.1 CLI/GUI/quality follow-up pending. LM Studio/OpenRouter remain available. |
+| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; real0.29.1 CLI/translation PASS; focused0.29.2 fresh/saved GUI correction pending. LM Studio/OpenRouter remain available. |
 | Advanced local model settings | Optional advanced-settings toggle; editable/exportable/profile-persisted correction/translation prompts with reset to preserved defaults and provenance/resume binding. |
 | Alignment/timing | Focused improvements only; no manual timing override editor. |
 | Core CLI directory discovery | FR-A05/ADR-0017: content-based ffprobe discovery, safe non-media skips/probe reuse. Follow with documentation/CLI pipeline review. The installed app must continue to expose CLI usage. |
