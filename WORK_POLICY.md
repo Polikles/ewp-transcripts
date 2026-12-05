@@ -8,25 +8,29 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — E05 Ollama0.29.3 context/prompt fix; distribution qualification next, 2026-12-05
+# Current — E05 Ollama0.29.3 READY for focused correction trial, 2026-12-05
 
-Owner diagnostic v2 received:0.29.2/server0.40.21; current prompt misses PL/EN typo, exact concise
-prompt repairs PL; both600word/160context/50speaker-block probes HTTP400context-limit. No private
-transcript/response read. Windows inventory blocker resolved. Root mechanisms reproduced; actual
-private episode raw errors remain unavailable. New0.29.3 adopts exact concise Ollama-only prompt,
-compact lossless context,200word native parts and bounded halving on context/truncation.16calls/
-attempt/shared timeout; no context/VRAM increase/truncation/cloud fallback. Whole-parent validation,
-usage/offset aggregation and changed prompt/contract/budget provenance invalidate old resume identity.
-Prior list-on-settings-open, batch fresh forwarding and per-item technical JSON fixes included.
-Local gate1558PASS/49SKIP/2known warnings; integration20PASS/4deselected; browser16PASS; loopbackCLI
-synthetic PL typo1edit/8words PASS. Windows wrapper now10modes incl correction-only typo/no-edit.
-No real-model0.29.3 verdict yet. Owner kit adds PL synthetic fixture and -CorrectionOnly; earlier
-CLI/translation/ASR/privacy/filter/uninstall qualification retained, no unrelated repeats.
-NEXT AGENT: commit/push controlled distributionCI, qualify native/artifact9crypto/Git blobs,
-assemble unique0.29.3 owner kit. NEXT OWNER awaits qualified kit: lists +CorrectionOnly +old2source
-fresh batch. No public Release/tag/Pages authorization. Public0.28.2/reports/policies/pins/oldZIPs
-unchanged. Checkpoint docs/checkpoints/2026-12-05-ollama-context-fix.md + evidence. Advanced prompt
-editor/profile/export/reset remains TODO. No subagents. Older blocks retain history.
+Owner diagnostic v2: current prompt misses PL/EN typo; exact concise repairs PL; both600word/
+160context/50speaker-block probes HTTP400context-limit. Received metadata only; no private text.
+New0.29.3: exact concise Ollama-only instruction, compact lossless context,200word native parts,
+bounded halving/context-truncation fallback,16calls/attempt/shared timeout. Whole-parent validation/
+offsets/usage and new prompt/contract/budget resume identity; old responses/revisions immutable.
+No VRAM/context increase, silent source truncation or cloud fallback. Translation/other providers
+unchanged. Prior list-on-open, batch fresh flag and persistent technical JSON fixes included.
+Source5f294c00dadcc0b67e5f483100c96b8eaaa72f02; run47550481869 all4jobs SUCCESS. Gate1558PASS/
+49SKIP/2known warnings; integration20PASS/4deselected; browser16PASS; real-loopback CLI typo1edit/
+8words PASS. Windows wrapper SelfTest10modes/52wizard/19filesystem/6desktop phases/AMD import PASS.
+Nine final crypto subjects independently verified;514Git blobs/8upstream license files match.
+EXE142473550B SHA2562638aa41e159e7d3c60ddc3cd70cbeed549e71487aba62ea62138c481e1b0f12.
+ZIP deliveries/ewp-ollama-0.29.3/EwP-Ollama-0.29.3.zip,136408506B,
+SHA25662685ee01c384eedfefea634da0d500c6464bb3c18b5d42d4e3ac96d407cfbe0;12members/CRC/source/readback PASS.
+NEXT OWNER: TEST-PL1–3, update0.29.3; both restored model lists; close app and run SelfTest then
+-CorrectionOnly requiring known synthetic PL typo repair; reopen and fresh-correct prior2sources.
+Return only metadata ZIP/counters/technical codes. No unchanged ASR/translation/privacy/filter/
+uninstall/model reinstall repeat. Actual model0.29.3 quality/two-source acceptance PENDING.
+Proof/methods deliveries/ewp-ollama-candidate-0.29.3-5f294c0; checkpoint docs/checkpoints/2026-12-05-ollama-context-fix.md + evidence. Four pins unchanged; current0.40.21/OSV same9IDs. Public0.28.2/site/
+report/policy/oldZIPs immutable; no Release/tag/Pages authorization. Advanced prompt TODO retained.
+No subagents. Temporary test state removed after durable proof; earlier headers retain history.
 
 # Current — E05 diagnostic v2 READY; actual Windows script tests18PASS, 2026-12-05
 

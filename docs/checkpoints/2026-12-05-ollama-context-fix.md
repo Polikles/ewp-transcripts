@@ -72,8 +72,8 @@ No broad campaign repeat. Next owner trial: update0.29.3, both restored model li
 correction-only script, then the two previous failing sources in a fresh GUI batch. Technical
 counters/error codes and one metadata ZIP only; no private transcripts/provider bodies.
 
-Actual distribution CI/native/crypto/archive qualification initially PENDING. Record exact
-source/run/bytes before delivery. No new public Release/tag/Pages authorization. Public0.28.2,
+Distribution/native/crypto/archive qualification COMPLETE for source5f294c00dadcc0b67e5f483100c96b8eaaa72f02
+in run47550481869. Exact results and bytes are below. No new public Release/tag/Pages authorization. Public0.28.2,
 approved reports/policies, original licenses, old candidates and model/runtime pins untouched.
 
 ## Component servicing delta
@@ -83,3 +83,27 @@ component/advisory assessment and nine OSV IDs remain applicable; no new library
 SDK, endpoint or privileged operation. All four lock hashes unchanged. The fix is an adapter
 and serializer correction, not an unqualified ML-family upgrade. Existing separate-service,
 unauthenticated-loopback, vendor logging/forwarding and trusted weight boundaries remain.
+
+## Final candidate receipt
+
+- [CI47550481869](https://github.com/Polikles/ewp-transcripts/actions/runs/47550481869): all four jobs SUCCESS.
+  Windows wrapper SelfTest/10modes PASS14.63s; wizard52checks, filesystem19cases40.33s,
+  native desktop six phases96.72s and experimental AMD library import42.81s PASS.
+  No actual LLM/GPU inference or whole-egress qualification in CI.
+- Independently compared514source/control Git blobs across Windows/Ubuntu and8upstream license
+  files. README exact EN-then-PL/versioned template; guide mirrors/pins unchanged except reviewed
+  user instructions. Eight native evidence JSON reports PASS. Nine final crypto subjects verified
+  independently with official SHA-verified GitHub CLI2.106.1, empty config and no PAT.
+- EXE142473550B, SHA256`2638aa41e159e7d3c60ddc3cd70cbeed549e71487aba62ea62138c481e1b0f12`.
+- Owner ZIP `deliveries/ewp-ollama-0.29.3/EwP-Ollama-0.29.3.zip`,136408506B,
+  SHA256`62685ee01c384eedfefea634da0d500c6464bb3c18b5d42d4e3ac96d407cfbe0`.
+  Twelve exact EXE/script/two synthetic fixtures/TEST-PL/guides/README/manifest/provenance/checksum
+  members; CRC/source/hash/readback PASS. TEST-PL is also next to the ZIP.
+- Durable proof/methods under `deliveries/ewp-ollama-candidate-0.29.3-5f294c0`. Fresh OSV recheck
+  still returns the same9IDs for0.40.21; full earlier applicability review retained.
+- Actual owner model/list/two-source follow-up PENDING. No new public Release/tag/Pages.
+
+Usage and new-response counters cover successful validated child replies; failed/incomplete
+native responses are not counted as successful replies or complete token usage. Parent retries
+remain bounded by the existing correction execution policy. The candidate does not promise
+nonzero edits in an arbitrary real transcript or guaranteed vendor/privacy/offline behavior.

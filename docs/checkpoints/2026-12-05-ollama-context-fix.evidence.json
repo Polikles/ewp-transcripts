@@ -143,10 +143,140 @@
     "integration_deselected": 4,
     "browser": "16PASS; zero JS errors/external PAGE requests",
     "synthetic_cli": "PASS;1substitution/8words, source preserved, once consent not persisted",
-    "windows_native_crypto": "PENDING"
+    "windows_native_crypto": "PASS"
   },
   "runtime_model_pins": "unchanged; same-day component baseline retained; Ollama latest0.40.21",
-  "owner_followup": "PENDING qualified kit; no unrelated repeats",
+  "owner_followup": "PENDING; update0.29.3/list discovery/CorrectionOnly/two-source fresh batch",
   "publication_approved": false,
-  "public_version": "0.28.2"
+  "public_version": "0.28.2",
+  "ci": {
+    "run_id": 47550481869,
+    "source_commit": "5f294c00dadcc0b67e5f483100c96b8eaaa72f02",
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "native_job_id": 145769382184,
+    "wrapper_job_id": 145768792799,
+    "actual_native_test_summaries": [
+      "19 passed in40.33s",
+      "1 passed in96.72s",
+      "1 passed in42.81s"
+    ],
+    "wrapper": "Windows PowerShell5.1 SelfTest PASS;10passed in14.63s incl correction-only success and unchanged-typo failure",
+    "candidate_artifact_id": 15945778253,
+    "native_artifact_id": 15945177437,
+    "artifacts": [
+      {
+        "id": 15945911431,
+        "name": "installer-test-package",
+        "sha256": "sha256:0d605eeebc710e2a1d67794c35997e8c3c392a2548a5f85bc9db25fcc4be00a5",
+        "bytes": 267963437
+      },
+      {
+        "id": 15945778253,
+        "name": "verified-release-candidate",
+        "sha256": "sha256:a36e0575a757c8b817b5a9c72a09dd1b751ab45f731b2a55623b36e10a4ef29e",
+        "bytes": 267975086
+      },
+      {
+        "id": 15945177437,
+        "name": "native-windows-startup-evidence",
+        "sha256": "sha256:c8b54a91f208b46a4029ce1f3ca4b7e7790326f6125b64f7a21ae8fe98771d63",
+        "bytes": 18018581
+      }
+    ],
+    "final_local_gate_passed": 1558,
+    "final_local_gate_skipped": 49,
+    "integration": "20PASS/4deselected",
+    "browser": "16 synthetic scenarios PASS; no JS errors/external PAGE requests",
+    "public_release_created": false,
+    "public_website_changed": false,
+    "owner_followup": "PENDING model lists +CorrectionOnly +two previous failing source corrections",
+    "source_blobs_exact": 514,
+    "unchanged_upstream_license_files": 8
+  },
+  "independent_review": {
+    "version": "0.29.3",
+    "source_commit": "5f294c00dadcc0b67e5f483100c96b8eaaa72f02",
+    "comparison": {
+      "windows": {
+        "source_blobs": 257,
+        "unchanged_upstream_licenses": 6,
+        "Ollama_guides_exact": "PASS"
+      },
+      "ubuntu": {
+        "source_blobs": 257,
+        "unchanged_upstream_licenses": 2,
+        "Ollama_guides_exact": "PASS"
+      }
+    },
+    "README": "exact UTF-8 EN then PL template/version",
+    "public_release_created": false,
+    "public_website_changed": false,
+    "model_runtime_pins": "unchanged",
+    "native": {
+      "windows-self-test.json": {
+        "result": "PASS",
+        "checks": 52
+      },
+      "desktop-evidence/amd-interface.json": {
+        "result": "PASS",
+        "checks": 95
+      },
+      "desktop-evidence/crash.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/light-restart.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/maintenance.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/restore.json": {
+        "result": "PASS",
+        "checks": 94
+      },
+      "desktop-evidence/save.json": {
+        "result": "PASS",
+        "checks": 91
+      },
+      "amd-evidence/windows-import.json": {
+        "result": "PASS",
+        "checks": 0
+      }
+    },
+    "artifacts": {
+      "verified-release-candidate.zip": {
+        "bytes": 267975086,
+        "sha256": "a36e0575a757c8b817b5a9c72a09dd1b751ab45f731b2a55623b36e10a4ef29e"
+      },
+      "native-windows-startup-evidence.zip": {
+        "bytes": 18018581,
+        "sha256": "c8b54a91f208b46a4029ce1f3ca4b7e7790326f6125b64f7a21ae8fe98771d63"
+      },
+      "EwP-Setup-0.29.3.exe": {
+        "bytes": 142473550,
+        "sha256": "2638aa41e159e7d3c60ddc3cd70cbeed549e71487aba62ea62138c481e1b0f12"
+      }
+    }
+  },
+  "crypto": {
+    "result": "PASS",
+    "subjects": 9,
+    "source": "5f294c00dadcc0b67e5f483100c96b8eaaa72f02"
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.3/EwP-Ollama-0.29.3.zip",
+    "bytes": 136408506,
+    "sha256": "62685ee01c384eedfefea634da0d500c6464bb3c18b5d42d4e3ac96d407cfbe0",
+    "members": 12,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  }
 }
