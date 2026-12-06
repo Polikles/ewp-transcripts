@@ -8,6 +8,16 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
+# Public release changelog rule — owner instruction 2026-12-06
+
+For every public release, the changelog AND release description must include all changes since
+the last PUBLIC release, including work accumulated in unpublished test candidates. Never compare
+only against the previous unpublished build. Record the public baseline tag/source and review
+its complete commit range plus intervening candidate sections. Preserve internal version history;
+prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
+changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
+ docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
+
 # Current — durable user storage0.29.5 qualification, 2026-12-06
 
 Owner0.29.4 two full-source corrections completed:1983words/2edits/10new replies and2125/4/12,

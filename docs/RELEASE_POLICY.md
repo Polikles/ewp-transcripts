@@ -39,10 +39,16 @@ Installed offline processing must not silently become a background dependency-up
 ## Per-version obligations
 
 1. Choose a unique version and clean source commit. Schema/model identities remain separate.
-2. Maintain a versioned changelog. Keep the GitHub Release description concise and English-only:
-   mainly that version's changes and a link to the instructions. Include only essential migration,
-   signing or privacy/security caveats; link longer details rather than repeating the manual.
-   Package README and user instructions retain complete EN and PL versions.
+2. Maintain a versioned changelog. For each PUBLIC release, both its changelog and its
+   GitHub Release description must cover ALL changes since the last PUBLIC release, including
+   changes developed and tested across unpublished candidates. Never use the previous internal
+   candidate as the public comparison baseline. Record the baseline public tag and source commit
+   in the release checklist, and reconcile the complete commit range plus candidate changelog
+   sections before approval. Preserve historical internal-build entries; they are evidence, not
+   a substitute for the cumulative public-release summary. Keep the GitHub Release description
+   concise and English-only: group the cumulative changes into clear bullets and link the
+   instructions. Include only essential migration/signing/privacy caveats. Package README and
+   user instructions retain complete EN and PL versions.
 3. Verify README, EN/PL instructions and packaged help, hardware advice, licenses and notices
    against actual package contents. Documentation describes available behavior, not development
    conversations; planned features and work assignments belong in TODO/roadmap.

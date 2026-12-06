@@ -70,3 +70,13 @@ manual quality review; no repeated ASR/translation/filter/uninstall/model-instal
 DOC-WORKFLOW-01 (described EN/PL workflow diagram plus bundled help) is TODO, not part of this
 storage patch. Advanced prompt editor/reset/profile/export remains later. Public 0.28.2/site and
 approved reports/policies unchanged; no public Release/tag/Pages authorization. No subagents.
+
+## Public changelog scope rule
+
+Owner requires every public changelog and concise EN Release description to cover the full range
+since the last public release, including unpublished candidates. This is now mandatory in AGENTS,
+WORK_POLICY and RELEASE_POLICY/CHECKLIST, with the public baseline tag/source recorded and its
+complete commit range reconciled against all intervening candidate sections. Current baseline is
+public 0.28.2. The next public summary must cover the entire 0.29.x Ollama integration plus fixes,
+not just the latest storage patch. Internal dated sections stay as evidence; no release approval
+or website edit follows from this rule.

@@ -7,6 +7,7 @@ not replace those checks or the manual maintainer publication decision.
 
 ## Identity and decision
 
+- Last PUBLIC release baseline: version / tag / source commit (not the last internal candidate):
 - Version / source commit / workflow run / platform assets:
 - Owner scope and publish decision:
 - Actual signing status and verification mechanism:
@@ -19,6 +20,9 @@ not replace those checks or the manual maintainer publication decision.
       delivery, including SDK/native/ML/support/bundled tools and any owned runtime. Retained
       isolation cost/security-servicing decisions match [maintenance policy](COMPONENT_MAINTENANCE.md).
 - [ ] Unique version, clean reviewed source, matching changelog AND release description.
+- [ ] Both public changelog and concise EN Release description cover ALL changes since the
+      recorded last PUBLIC release. Review its tag..candidate source range and every intervening
+      internal-candidate changelog section; group changes for readability without omitting them.
 - [ ] GitHub Release body is concise English: mainly version changes and instructions link;
       no interleaved EN/PL manual. Package README/manuals remain EN then PL.
 - [ ] README, EN/PL instructions/offline mirrors and hardware requirements match actual package.
