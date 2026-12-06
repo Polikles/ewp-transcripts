@@ -1,5 +1,10 @@
 # Dictionaries
 
+In a managed installation, dictionary files are kept in `dictionaries` beside `outputs`, never in a versioned application folder. The same library is used by correction, translation, editing and proposal publication. Deleting transcription results does not remove this library. Protected installation folders use the corresponding per-user data location instead.
+
+The application includes reviewed example editions for the Ethics in the Loop project: Polish correction and Polish-to-English translation, versions 1 and 2. They appear in the list automatically but are only used after you select an edition. They are project-specific terminology, not a general language dictionary. Startup restores missing bundled examples and copies valid editions still present in former default locations; it does not overwrite your editions or restore deleted custom files without a backup.
+
+
 Use the numbered steps below with the matching GUI stage.
 
 1. Choose dictionary library: Refresh a catalog, add a dictionary file, create a blank dictionary or load the editable example. Removed entries can be shown and restored.

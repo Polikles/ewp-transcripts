@@ -8,7 +8,11 @@ from urllib.error import HTTPError
 import pytest
 
 from ewp_transcripts import ollama_api, ollama_correction
-from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionToken
+from ewp_transcripts.domain.correction import (
+    CorrectionDictionaryTerm,
+    CorrectionRequest,
+    CorrectionToken,
+)
 from ewp_transcripts.domain.errors import (
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
@@ -244,3 +248,23 @@ def test_protocol_change_invalidates_resume_identity():
         assert instance.prompt_sha256("faithful") != before
     finally:
         ollama_adapter.ollama_correction.REQUEST_CONTRACT = original
+
+
+def test_owned_block_parts_retain_the_selected_dictionary_terms():
+    service, calls, accepted = provider()
+    document = request().model_copy(
+        update={
+            "dictionary_id": "synthetic-v1",
+            "dictionary_sha256": "d" * 64,
+            "dictionary_terms": (
+                CorrectionDictionaryTerm(source="transkrypcjaa", target="transkrypcja"),
+            ),
+        }
+    )
+    service.correct(document, timeout_seconds=30)
+    assert len(calls) == 3
+    for task in calls:
+        terms = task["approved_project_dictionary"]
+        assert terms["dictionary_id"] == "synthetic-v1"
+        assert terms["sha256"] == "d" * 64
+        assert terms["terms"] == [{"source": "transkrypcjaa", "target": "transkrypcja"}]

@@ -8,6 +8,30 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
+# Current — durable user storage0.29.5 qualification, 2026-12-06
+
+Owner0.29.4 two full-source corrections completed:1983words/2edits/10new replies and2125/4/12,
+zero warnings/speaker changes/insertions/deletions; saved work/restart PASS. Preserve these passes;
+quality low per owner, dictionary comparison next. Owner used only supplied example dictionaries,
+no custom dictionary/profile/backups. Packaging omitted repo dictionary catalog; generator used
+outputs/dictionaries and pickers used relative per-version dictionaries. Do not claim observed
+custom-file loss.0.29.5 bundles four exact reviewed PL/PL-EN v1/v2 editions, optional/project-scoped.
+Stable profiles/user-profile.json and dictionaries beside managed outputs, per-user fallback for
+protected installs; copy-only validated legacy discovery, immutable editions, repeated-import reuse,
+auto catalogs, generator independent of media outputs. Include-dictionaries export option survives
+workspace recovery; actual processing consents still reset. No prompt/model/context/runtime change.
+Gate1605PASS/31SKIP/2known warnings; integration20PASS/4deselected; new browser6 +priorOllama16PASS,
+zeroJSerrors/externalpage requests; hidden migration idempotency36profile/storage tests PASS.
+Fresh exact154PyPI/9Ollama advisory delta no new IDs; latestexternal0.40.21/native/ML pins unchanged.
+NEXT qualify unique0.29.5 native/build/ninecrypto and owner ZIP; then focused TEST-PL: automatic
+catalogs, profile location/repeated import/restart, two-source correction with ethics-in-the-loop-pl-v2.
+No repeat ASR/translation/filter/uninstall/model install, no deletion of owner outputs for tests.
+DOC-WORKFLOW-01 described EN/PL workflow diagram TODO; advanced prompts/profile/export/reset kept.
+PRIV-LOC-01 location-list clarification at next policy revision; approvedv2/report unchanged.
+Checkpoint docs/checkpoints/2026-12-06-durable-user-storage.md + evidence. Public0.28.2/site/oldZIPs
+unchanged; no Release/tag/Pages approval. No subagents; own scratch only; retain proof then clean up.
+Earlier current blocks are history.
+
 # Current — E05 Ollama0.29.4 READY; v3 actual model PASS, 2026-12-06
 
 Received v3 metadata matches exact protocol-module SHA: known typo repaired; five/six-turn and

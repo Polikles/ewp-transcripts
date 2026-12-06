@@ -1,5 +1,8 @@
 # Settings & About
 
+The locally saved profile is `profiles/user-profile.json` beside the installation's `outputs` folder. Dictionaries have their separate `dictionaries` folder; saved work remains in `work-state` or its selected catalog. These files survive result cleanup and normal application maintenance. Protected installations use per-user data folders. Export profile still downloads a portable copy to the location selected in your window/browser; it does not move your recordings or results.
+
+
 ## Interface scale
 
 The bottom-right controls show the current interface scale. Click the percentage to reset to 100%;

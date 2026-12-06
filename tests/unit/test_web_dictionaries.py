@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from ewp_transcripts.domain.canonical import load_canonical_result
 from ewp_transcripts.domain.review import ReviewSpeakerBlock
 from ewp_transcripts.review_service import prepare_review
@@ -10,7 +12,8 @@ from ewp_transcripts.web_workflows import GuiWorkflowController
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_gui_dictionary_retains_decisions_and_publishes(tmp_path: Path) -> None:
+@pytest.mark.parametrize("durable", [False, True])
+def test_gui_dictionary_retains_decisions_and_publishes(tmp_path: Path, durable: bool) -> None:
     canonical = tmp_path / "canonical"
     revisions = tmp_path / "revisions"
     canonical.mkdir()
@@ -34,12 +37,15 @@ def test_gui_dictionary_retains_decisions_and_publishes(tmp_path: Path) -> None:
         revision.model_dump_json(), encoding="utf-8"
     )
     paths = GuiWorkflowController((tmp_path.resolve(),))
-    controller = GuiDictionaryController(resolve_path=paths.resolve_allowed_path)
+    controller = GuiDictionaryController(
+        resolve_path=paths.resolve_allowed_path,
+        default_directory=tmp_path / "dictionaries" if durable else None,
+    )
 
     proposal = controller.propose(
         canonical_directory=str(canonical),
         revision_directory=str(revisions),
-        output_root=str(tmp_path),
+        output_root=str(tmp_path / "dictionaries" if durable else tmp_path),
         project_id="example",
         minimum_occurrences=1,
         previous_dictionary="",
@@ -56,9 +62,12 @@ def test_gui_dictionary_retains_decisions_and_publishes(tmp_path: Path) -> None:
     published = controller.publish(
         proposal_path=saved["proposal_path"],
         dictionary_id="example-pl-v1",
-        output_root=str(tmp_path),
+        output_root=str(tmp_path / "dictionaries" if durable else tmp_path),
     )
 
+    assert Path(published["dictionary_path"]).parent == tmp_path / "dictionaries"
+    if durable:
+        assert Path(proposal["proposal_path"]).parent == tmp_path / "dictionaries/.proposals"
     assert saved["counts"]["pending"] == 0
     assert Path(published["dictionary_path"]).is_file()
     assert all(item["status"] == "rejected" for item in published["dictionary"]["entries"])

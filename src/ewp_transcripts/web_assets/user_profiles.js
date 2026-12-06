@@ -29,6 +29,7 @@ async function saveUserProfile(trigger) {
     preferences:collectGuiPreferences(), fields:collectWorkspaceFields(), storage_directory:workspaceStorageDirectory(),
     dictionary_directory:document.querySelector("#library-directory").value, include_dictionaries:document.querySelector("#user-profile-dictionaries").checked}, {trigger});
 }
+let guiUserStorageLocations = null;
 async function applyUserProfile(payload) {
   const profile = payload.profile, preferences = profile.preferences;
   guiPreferences = {...preferences}; guiLocale = preferences.locale;
@@ -41,6 +42,7 @@ async function applyUserProfile(payload) {
   localStorage.setItem("ewp-translation-review-layout", preferences.translationLayout);
   document.querySelectorAll(".translation-review-layout").forEach(element=>{ element.value = preferences.translationLayout; element.dispatchEvent(new Event("change")); });
   document.querySelector("#library-directory").value = preferences.dictionaryDirectory;
+  if(guiUserStorageLocations) applyUserStorageLocations(guiUserStorageLocations);
   document.querySelector("#user-profile-name").value = profile.name;
   saveGuiPreferences(); translateGui();
   await refreshWorkspaces(workspaceList.value, {feedback:false});
@@ -97,3 +99,20 @@ document.querySelector("#user-profile-file").addEventListener("change", event =>
 // Display choices persist immediately in the browser; portable profile snapshots are explicit.
 document.querySelector("#library-directory").value = guiPreferences.dictionaryDirectory || "dictionaries";
 document.querySelector("#library-directory").addEventListener("change", event => { guiPreferences.dictionaryDirectory = event.target.value; saveGuiPreferences(); });
+
+function applyUserStorageLocations(locations) {
+  guiUserStorageLocations = locations;
+  const legacy = value => !value || value === "dictionaries" || /[\\/](?:outputs[\\/]dictionaries|profile-dictionaries)$/.test(value) || /[\\/]versions[\\/][^\\/]+[\\/]app[\\/]dictionaries$/.test(value);
+  const library = document.querySelector("#library-directory");
+  if (legacy(library.value)) {
+    library.value = locations.dictionaries;
+    guiPreferences.dictionaryDirectory = locations.dictionaries;
+    saveGuiPreferences();
+  }
+  for (const input of document.querySelectorAll("[data-dictionary-catalog]")) {
+    if (legacy(input.value)) input.value = locations.dictionaries;
+  }
+  const output = dictionaryForm.elements.namedItem("output_root");
+  if (!output.value || output.value === workflowOutput.value || legacy(output.value)) output.value = locations.dictionaries;
+  document.dispatchEvent(new Event("ewp-user-storage-ready"));
+}

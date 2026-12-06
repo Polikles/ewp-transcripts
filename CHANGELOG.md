@@ -4,6 +4,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.5 — 2026-12-06
+
+- Bundle the four reviewed project dictionary editions and make missing examples available without downloading or overwriting user editions. Keep dictionary use explicit and project-scoped.
+- Store GUI profiles and dictionary editions in durable `profiles` and `dictionaries` folders outside outputs and version directories. Copy validated legacy files without overwriting editions; keep user files across maintenance.
+- Keep the profile dictionary-inclusion choice when restoring saved work; reusing exact editions avoids duplicate imports.
+- Load dictionary lists automatically in correction and translation, preserve valid selections and keep dictionary generation independent of the recording output folder.
+
 ## 0.29.4 — 2026-12-06
 
 - Bind Ollama correction responses to required per-turn block IDs, preserving repeated turns of the same speaker. Reject missing, extra or duplicated IDs with content-free diagnostics; retain strict source/speaker validation.

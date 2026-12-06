@@ -30,9 +30,24 @@ PathResolver = Callable[..., Path]
 
 
 class GuiDictionaryController:
-    def __init__(self, *, resolve_path: PathResolver, library: GuiLibrary | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        resolve_path: PathResolver,
+        library: GuiLibrary | None = None,
+        default_directory: Path | None = None,
+    ) -> None:
         self._resolve_path = resolve_path
         self._library = library
+        self.default_directory = default_directory
+
+    def directory(self, raw: str) -> Path:
+        selected = (
+            str(self.default_directory)
+            if self.default_directory and raw.strip() in {"", "dictionaries"}
+            else raw
+        )
+        return self._resolve_path(selected, directory=True)
 
     def propose(
         self,
@@ -60,8 +75,12 @@ class GuiDictionaryController:
             previous_dictionary=previous,
             previous_dictionary_sha256=previous_sha,
         )
-        root = self._resolve_path(output_root, directory=True)
-        path = root / "dictionary-proposals" / f"{project_id.strip()}-pl.proposal.json"
+        root = self.directory(output_root)
+        path = (
+            root
+            / (".proposals" if self.default_directory else "dictionary-proposals")
+            / f"{project_id.strip()}-pl.proposal.json"
+        )
         write_correction_dictionary_proposal(proposal, path)
         return self.document(path)
 
@@ -123,8 +142,10 @@ class GuiDictionaryController:
         if not dictionary_id.strip():
             raise GuiDictionaryError("GUI_DICTIONARY_ID_REQUIRED", "Dictionary ID is required.")
         proposal = self._resolve_path(proposal_path)
-        root = self._resolve_path(output_root, directory=True)
-        output = root / "dictionaries" / f"{dictionary_id.strip()}.json"
+        root = self.directory(output_root)
+        output = (
+            root if self.default_directory else root / "dictionaries"
+        ) / f"{dictionary_id.strip()}.json"
         dictionary = approve_correction_dictionary(
             proposal_path=proposal, dictionary_id=dictionary_id.strip(), output_path=output
         )
@@ -135,7 +156,7 @@ class GuiDictionaryController:
         }
 
     def catalog(self, directory: str, *, include_hidden: bool = False) -> dict[str, Any]:
-        root = self._resolve_path(directory, directory=True)
+        root = self.directory(directory)
         paths = sorted(root.rglob("*.json"))
         if len(paths) > 1000:
             raise GuiDictionaryError(

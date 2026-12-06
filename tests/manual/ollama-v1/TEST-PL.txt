@@ -1,25 +1,23 @@
-EwP 0.29.4 — korekta dwóch pełnych odcinków przez Ollama
+EwP 0.29.5 — słowniki, profile i porównanie korekty
 
-Użyj istniejącej Ollama z qwen3:8b i wyłączoną chmurą. Zachowaj swoje wyniki.
-Nie usuwaj outputs ani zapisanej pracy. Nie trzeba ponawiać instalacji Ollama/modelu,
-ASR, tłumaczenia, krótkiego testu literówki, filtra ani odinstalowania.
+Użyj istniejącej Ollama/qwen3:8b z wyłączoną chmurą. ASR, tłumaczenie, filtr i krótkie
+próby modelu mają zachowane PASS. Nie trzeba ich ponawiać ani usuwać własnych wyników.
 
-1. Zaktualizuj EwP do dołączonej wersji 0.29.4 i otwórz je ponownie.
-   Otwórz ustawienia dostawcy korekty i tłumaczenia: lista lokalnych modeli powinna
-   wczytać się bez ręcznego odświeżania, zachowując qwen3:8b.
-2. Dodaj wcześniej testowane S0E04_results.json i S0E05_results.json.
-   Wybierz Ollama i qwen3:8b, zaznacz „Rozpocznij nową próbę korekty” oraz zgodę
-   na przekazanie tekstu do lokalnego serwera. Wygeneruj wstępną korektę obu plików.
-   Oczekiwane: dwie propozycje, brak INVALID_CORRECTION_RESPONSE i błędów liczby
-   bloków. W szczegółach powinny być nowe odpowiedzi API, a nie tylko zapisane wyniki.
-   Zero zmian samo w sobie nie jest błędem: model nie musi zmieniać poprawnego tekstu.
-3. Obejrzyj propozycje w widoku porównania. Sprawdź zachowanie wypowiedzi i mówców,
-   zwłaszcza w miejscach przejścia między nimi. Korekta ma usuwać błędy transkrypcji,
-   a nie streszczać lub przepisywać nagranie. Zamknij i ponownie otwórz EwP:
-   zapis pracy i dostęp do propozycji powinny zostać zachowane.
+1. Zaktualizuj EwP do 0.29.5 i uruchom je ponownie. W korekcie i tłumaczeniu listy
+   słowników powinny wczytać się automatycznie. Dostępne są przykładowe wersje v1/v2
+   Ethics in the Loop (korekta PL i tłumaczenie PL–EN); żaden nie jest automatycznie
+   wybrany. Biblioteka wskazuje katalog programu dictionaries, poza outputs.
+2. W ustawieniach zapisz profil. Sprawdź, że profiles/user-profile.json powstał obok
+   outputs, a nie wewnątrz niego. Eksport/import tego profilu dwa razy powinien zachować
+   ustawienia i słowniki bez nowych duplikatów. Zamknij i ponownie uruchom program:
+   listy słowników, zapisany profil i praca powinny pozostać dostępne.
+3. Dla tych samych S0E04/S0E05 wybierz słownik korekty ethics-in-the-loop-pl-v2,
+   Ollama i qwen3:8b. Zaznacz nową próbę korekty i wygeneruj propozycje. W technicznym
+   JSON pole dictionary powinno mieć ID i hash słownika, a execution nowe odpowiedzi API.
+   Porównaj propozycje ze wcześniejszymi bez słownika (odpowiednio 4 i 2 zamiany).
+   Więcej zmian samo w sobie nie oznacza poprawy: sprawdź terminy, sens i mówców.
 
-Odpowiedz: wersja i PASS/FAIL dla 1–3; dla obu plików liczba zmian/ostrzeżeń/nowych
-odpowiedzi API. Przy FAIL dołącz techniczny JSON lub kod błędu i numer kroku.
-Nie ma potrzeby przesyłania nagrań, kluczy ani całego profilu. Raport instalacji
-jest opcjonalny. Dołączony Test-EwPOllama.ps1 pozostaje dostępny do diagnostyki,
-ale nie trzeba ponawiać zakończonych prób syntetycznych.
+Odpowiedz PASS/FAIL dla 1–3, a dla obu plików podaj liczniki zmian/ostrzeżeń/nowych
+odpowiedzi oraz ocenę przydatności korekt. Przy błędzie dołącz techniczny JSON/kod.
+Nie musisz testować kasowania outputs: test automatyczny sprawdza jego usunięcie i zmianę
+katalogu wersji. Zachowaj swoje wyniki do porównania. Raport instalacji jest opcjonalny.

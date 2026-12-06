@@ -160,6 +160,7 @@ async function restoreWorkspaceLocations() {
   try {
     const payload=await queuePost("/api/v1/workspaces/locations",{},{feedback:false});
     defaultWorkflowOutput = payload.locations.output_directory || "";
+    if (payload.locations.user_storage) applyUserStorageLocations(payload.locations.user_storage);
     for(const model of payload.locations.local_asr_models || []) {
       const option=[...document.querySelector("#local-asr-model").options].find(item=>item.value===model.id);
       if(option){option.textContent=model.name + (model.installed ? "" : (guiLocale === "pl" ? " · niezainstalowany" : " · not installed")); option.dataset.guiContent="true";}
@@ -176,6 +177,7 @@ async function restoreWorkspaceLocations() {
     }
     await refreshWorkspaces(workspaceList.value,{feedback:false});
     await initializeAutomaticRecovery();
+    if (payload.locations.user_storage) applyUserStorageLocations(payload.locations.user_storage);
   }catch(error){workspaceStatus.textContent=error.message;}
   finally{restoringWorkspaceLocations=false;}
 }

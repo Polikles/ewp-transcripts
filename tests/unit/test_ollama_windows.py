@@ -79,11 +79,11 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
     launcher = install / "transcriber.ps1"
     launcher.write_text(
         (
-            "if($args[0] -eq '--version'){Write-Output '0.29.4';exit 0}\n".replace(
-                "0.29.4", "0.29.0"
+            "if($args[0] -eq '--version'){Write-Output '0.29.5';exit 0}\n".replace(
+                "0.29.5", "0.29.0"
             )
             if mode == "old-version"
-            else "if($args[0] -eq '--version'){Write-Output '0.29.4';exit 0}\n"
+            else "if($args[0] -eq '--version'){Write-Output '0.29.5';exit 0}\n"
         )
         + ("Write-Error 'PRIVATE_ERROR';exit 5\n" if mode == "cli-error" else "")
         + (
@@ -156,7 +156,7 @@ def test_actual_powershell_wrapper_modes_export_only_metadata(tmp_path, mode):
         for line in process.stdout.decode(errors="replace").splitlines():
             if line.startswith("Send ONLY metadata ZIP: "):
                 copied = Path(line.removeprefix("Send ONLY metadata ZIP: "))
-                if copied.name.startswith("EwP-Ollama-results-0.29.4-"):
+                if copied.name.startswith("EwP-Ollama-results-0.29.5-"):
                     copied.unlink(missing_ok=True)
     finally:
         if mode != "unavailable":

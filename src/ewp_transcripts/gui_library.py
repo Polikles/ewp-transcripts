@@ -32,11 +32,21 @@ class GuiLibrary:
         state_directory: Path,
         resolve_path: Callable[..., Path],
         subtitles: SubtitlesConfig,
+        default_directory: Path | None = None,
     ) -> None:
         self._state = state_directory / "library.json"
         self._resolve = resolve_path
         self._subtitles = subtitles
         self._lock = RLock()
+        self.default_directory = default_directory
+
+    def directory(self, raw: str) -> Path:
+        selected = (
+            str(self.default_directory)
+            if self.default_directory and raw.strip() in {"", "dictionaries"}
+            else raw
+        )
+        return self._resolve(selected, directory=True)
 
     def _read(self) -> dict[str, Any]:
         if not self._state.exists():
@@ -116,7 +126,7 @@ class GuiLibrary:
 
     def import_dictionary(self, *, payload: str, directory: str) -> dict[str, Any]:
         identifier, digest = self.dictionary_identity(payload)
-        root = self._resolve(directory, directory=True)
+        root = self.directory(directory)
         root.mkdir(parents=True, exist_ok=True)
         destination = root / f"{identifier}.json"
         with self._lock:
@@ -137,6 +147,33 @@ class GuiLibrary:
         payload = source.read_bytes().decode("utf-8")
         identifier, digest = self.dictionary_identity(payload)
         return {"filename": f"{identifier}.json", "payload": payload, "sha256": digest}
+
+    @staticmethod
+    def matching_edition(directory: Path, identifier: str, digest: str) -> Path | None:
+        """Reuse a durable exact edition on profile import, without following links."""
+        if any(p.is_symlink() or p.is_junction() for p in (directory, *directory.parents)):
+            raise ValueError("Dictionary directory must not be linked")
+        inspected = 0
+        for parent, dirs, files in os.walk(directory, followlinks=False):
+            dirs[:] = sorted(
+                d
+                for d in dirs
+                if not (Path(parent) / d).is_symlink() and not (Path(parent) / d).is_junction()
+            )
+            inspected += len(files)
+            if inspected > 1000:
+                break
+            path = Path(parent) / f"{identifier}.json"
+            if (
+                path.name in files
+                and not path.is_symlink()
+                and not path.is_junction()
+                and path.is_file()
+                and path.stat().st_size <= 16 * 1024 * 1024
+                and sha256_file(path) == digest
+            ):
+                return path
+        return None
 
     def edition(
         self, *, document: dict[str, Any], directory: str, previous_path: str, previous_sha256: str
@@ -172,7 +209,7 @@ class GuiLibrary:
             ProjectTranslationDictionary if kind == "translation" else ProjectCorrectionDictionary
         )
         dictionary = model.model_validate_json(json.dumps(edited))
-        root = self._resolve(directory, directory=True)
+        root = self.directory(directory)
         root.mkdir(parents=True, exist_ok=True)
         output = root / f"{dictionary.dictionary_id}.json"
         # Serialize GUI writers and never replace published bytes, even after a race.

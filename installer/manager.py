@@ -1342,7 +1342,10 @@ def installed_size(root: Path) -> int:
             dirs[:] = [
                 d
                 for d in dirs
-                if not (Path(directory) == root and d in {"outputs", "work-state"})
+                if not (
+                    Path(directory) == root
+                    and d in {"outputs", "work-state", "profiles", "dictionaries"}
+                )
                 and not (Path(directory) / d).is_symlink()
                 and not (
                     hasattr(Path(directory) / d, "is_junction")

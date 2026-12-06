@@ -1,5 +1,10 @@
 # Słowniki
 
+W zarządzanej instalacji pliki słowników są przechowywane w katalogu `dictionaries` obok `outputs`, poza katalogami poszczególnych wersji programu. Korekta, tłumaczenie, edycja i publikacja propozycji korzystają z tej samej biblioteki. Usunięcie wyników transkrypcji nie usuwa biblioteki. Przy instalacji w chronionym katalogu systemowym dane trafiają do odpowiedniej lokalizacji bieżącego użytkownika.
+
+Program zawiera sprawdzone przykładowe słowniki projektu Ethics in the Loop: korekty polskiej transkrypcji i tłumaczenia PL–EN, w wersjach 1 i 2. Pojawiają się na liście automatycznie, lecz są używane dopiero po wybraniu konkretnej wersji. To terminologia danego projektu, a nie ogólny słownik językowy. Przy uruchomieniu program odtwarza brakujące przykłady i kopiuje poprawne słowniki zachowane w poprzednich domyślnych lokalizacjach. Nie nadpisuje Twoich wersji ani nie odtwarza skasowanych własnych plików bez kopii zapasowej.
+
+
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Wybierz bibliotekę słowników: Odśwież katalog, dodaj plik, utwórz pusty słownik lub wczytaj przykład. Usunięte z listy pozycje można przywrócić.

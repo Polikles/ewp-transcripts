@@ -179,9 +179,12 @@ class GuiProfileController:
         workspaces: GuiWorkspaceController,
         library: GuiLibrary,
         projects: GuiProjects | None = None,
+        profile_directory: Path | None = None,
+        dictionary_directory: Path | None = None,
     ) -> None:
         self.directory = state_directory
-        self.path = state_directory / "user-profile.json"
+        self.path = (profile_directory or state_directory) / "user-profile.json"
+        self.dictionary_directory = dictionary_directory or state_directory / "profile-dictionaries"
         self.workspaces, self.library = workspaces, library
         self.projects = projects
         self._lock = threading.RLock()
@@ -337,13 +340,15 @@ class GuiProfileController:
         paths: dict[str, str] = {}
         for item in profile.dictionaries:
             identifier, _ = self.library.dictionary_identity(item.payload)
-            _check_import_path(
-                self.directory / "profile-dictionaries" / item.sha256 / f"{identifier}.json"
-            )
+            _check_import_path(self.dictionary_directory / item.sha256 / f"{identifier}.json")
             root = self.library._resolve(
-                str(self.directory / "profile-dictionaries" / item.sha256), directory=True
+                str(self.dictionary_directory / item.sha256), directory=True
             )
             destination = root / f"{identifier}.json"
+            destination = (
+                self.library.matching_edition(self.dictionary_directory, identifier, item.sha256)
+                or destination
+            )
             _check_import_path(destination)
             raw = item.payload.encode("utf-8")
             if destination.exists():
@@ -460,7 +465,7 @@ class GuiProfileController:
             profile.preferences.defaultPalette, profile.preferences.defaultPalette
         )
         if profile.dictionaries:
-            preferences["dictionaryDirectory"] = str(self.directory / "profile-dictionaries")
+            preferences["dictionaryDirectory"] = str(self.dictionary_directory)
         restored = profile.model_copy(
             update={"preferences": GuiPreferences.model_validate(preferences)}
         )
@@ -476,9 +481,8 @@ class GuiProfileController:
 
     @staticmethod
     def _write(path: Path, document: dict[str, Any]) -> None:
+        _check_import_path(path)
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        if path.is_symlink():
-            raise ValueError("Profile destination cannot be a symlink")
         descriptor, name = tempfile.mkstemp(dir=path.parent, prefix=".profile-")
         temporary = Path(name)
         try:
@@ -493,7 +497,7 @@ class GuiProfileController:
 
 
 def _check_import_path(path: Path) -> None:
-    if any(parent.is_symlink() for parent in (path, *path.parents)):
+    if any(parent.is_symlink() or parent.is_junction() for parent in (path, *path.parents)):
         raise ValueError("Profile destination cannot be a symlink")
     if path.exists() and not path.is_file():
         raise ValueError("Profile destination is not a regular file")

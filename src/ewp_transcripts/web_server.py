@@ -34,6 +34,7 @@ from ewp_transcripts.domain.errors import ApplicationError, SpeechEngineError
 from ewp_transcripts.domain.models import JobStateRecord
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.gui_library import GuiLibrary
+from ewp_transcripts.gui_user_storage import GuiUserStorage
 from ewp_transcripts.native_picker import select_native_file
 from ewp_transcripts.ollama_api import OllamaClient
 from ewp_transcripts.platform_runtime import background_creation_flags
@@ -502,20 +503,27 @@ class LocalGuiServer(ThreadingHTTPServer):
             resolve_path=self.gui_workflows.resolve_allowed_path,
         )
         self.gui_media = GuiMediaController(resolve_path=self.gui_workflows.resolve_allowed_path)
+        self.gui_user_storage = GuiUserStorage(default_workspace_directory().parent)
         self.gui_library = GuiLibrary(
             state_directory=default_workspace_directory(),
             resolve_path=self.gui_workflows.resolve_allowed_path,
             subtitles=application_config.subtitles,
+            default_directory=self.gui_user_storage.dictionaries,
         )
         self.gui_dictionaries = GuiDictionaryController(
-            resolve_path=self.gui_workflows.resolve_allowed_path, library=self.gui_library
+            resolve_path=self.gui_workflows.resolve_allowed_path,
+            library=self.gui_library,
+            default_directory=self.gui_user_storage.dictionaries,
         )
         self.gui_profiles = GuiProfileController(
             state_directory=default_workspace_directory().parent,
             workspaces=self.gui_workspaces,
             library=self.gui_library,
             projects=self.gui_projects,
+            profile_directory=self.gui_user_storage.profiles,
+            dictionary_directory=self.gui_user_storage.dictionaries,
         )
+        self.gui_user_storage.migrate(self.gui_profiles, self.gui_library)
         self.gui_corrections = GuiCorrectionController(
             config=application_config,
             resolve_path=self.gui_workflows.resolve_allowed_path,
@@ -1418,6 +1426,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
 
                     available_locations = locations_registry.available().model_dump(mode="json")
                     available_locations["local_asr_models"] = local_model_options(load_config())
+                    available_locations["user_storage"] = self.server.gui_user_storage.locations()
                     default_output = os.environ.get("EWP_GUI_DEFAULT_OUTPUT_DIR", "").strip()
                     if not available_locations["output_directory"] and default_output:
                         available_locations["output_directory"] = str(

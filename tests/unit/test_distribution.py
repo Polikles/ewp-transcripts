@@ -413,7 +413,7 @@ def test_installed_size_deduplicates_uv_hardlinks_and_model_snapshot_links(tmp_p
     snapshot = tmp_path / "snapshot"
     snapshot.mkdir()
     (snapshot / "weights.bin").symlink_to(package)
-    for name in ("outputs", "work-state"):
+    for name in ("outputs", "work-state", "profiles", "dictionaries"):
         (root / name).mkdir()
         (root / name / "user-data").write_bytes(b"private" * 100)
     manager.atomic_json(
@@ -1215,8 +1215,13 @@ def test_managed_default_outputs_survive_removal(tmp_path, lifecycle):
     outputs = manager.default_output_directory(root)
     assert outputs == root / "outputs"
     (outputs / "publication.txt").write_text("user work")
+    for name in ("profiles", "dictionaries"):
+        (root / name).mkdir()
+        (root / name / "user.json").write_text("user asset")
     manager.uninstall(root, confirmed=True)
     assert (outputs / "publication.txt").read_text() == "user work"
+    for name in ("profiles", "dictionaries"):
+        assert (root / name / "user.json").read_text() == "user asset"
 
 
 def test_explicit_update_rejects_same_version_and_repair_still_works(tmp_path, lifecycle):

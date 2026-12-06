@@ -80,7 +80,7 @@ function installGuiDictionaryLibrary() {
   async function refresh() {
     const previous = get("select").value;
     const payload = await queuePost("/api/v1/dictionaries/catalog", {catalog_directory:get("directory").value, include_hidden:get("show-hidden").checked});
-    catalog = payload.items;
+    catalog = payload.items; get("directory").value = payload.catalog_directory;
     for (const name of ["select", "compare"]) {
       get(name).replaceChildren(new Option(name === "select" ? "Choose a dictionary" : "No comparison", ""));
       for (const item of catalog) get(name).append(new Option(`${item.dictionary_id} · ${item.kind}${item.hidden ? " (removed)" : ""}`, item.path));
@@ -165,6 +165,8 @@ function installGuiDictionaryLibrary() {
     } catch (error) { status(error.message); } finally { get("save").disabled = false; }
   });
   fill({});
-  document.addEventListener("ewp-session-ready", () => { void refresh().catch(error=>status(error.message)); });
+  document.addEventListener("ewp-session-ready", () => { void refresh().catch(error=>status(error.message)); }, {once:true});
+  document.addEventListener("ewp-user-storage-ready", () => { void refresh().catch(error=>status(error.message)); });
+  if(csrfToken) void refresh().catch(error=>status(error.message));
 }
 installGuiDictionaryLibrary();

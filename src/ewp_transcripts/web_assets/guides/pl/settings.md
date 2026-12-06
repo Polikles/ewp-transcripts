@@ -1,5 +1,8 @@
 # Ustawienia i informacje
 
+Lokalnie zapisany profil to `profiles/user-profile.json` obok katalogu instalacji `outputs`. Słowniki mają osobny katalog `dictionaries`; zapisana praca pozostaje w `work-state` albo w wybranym katalogu zapisów. Te pliki pozostają po usunięciu wyników i zwykłych operacjach utrzymania programu. Instalacje w chronionych folderach korzystają z danych bieżącego użytkownika. Eksport profilu nadal pobiera przenośną kopię do miejsca wybranego w oknie lub przeglądarce; nie przenosi nagrań ani wyników.
+
+
 ## Powiększenie interfejsu
 
 Przyciski w prawym dolnym rogu pokazują bieżące powiększenie. Kliknij procent, aby wrócić do 100%;
