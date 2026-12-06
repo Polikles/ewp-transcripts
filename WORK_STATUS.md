@@ -8,7 +8,7 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — readable profiles/dictionaries + drift retry0.29.6, 2026-12-06
+# Current — readable profiles/dictionaries + drift retry0.29.7, 2026-12-06
 
 Owner0.29.5 accepts storage generally; wants custom filenames/readable edition folders/complete
 backup-transfer docs. Dictionary comparison short sources valid: S0E05 7subs/3merges/2punct,
@@ -17,17 +17,18 @@ All7received resume entries match short sources; no failed raw model reply/S2E6 
 Fresh S2E6 ASR canonical valid4085words/252segments/2speakers/7logicalchunks; high-silence warning.
 Reported failure is conservative block token drift, exact rejected counts/text unknown. Owner RAM/
 VRAM observations are approximate with possible Ollama co-residency; no new hardware minimum.
-0.29.6 implements profiles/<name>.json + atomic last-selection, named exports, safe portable
+0.29.7 implements profiles/<name>.json + atomic last-selection, named exports, safe portable
 filenames, readable project/kind-language dictionary paths, compatible copies and hash dedupe.
 ENPL complete backup/transfer guide and offline route included; user recordings/results/secrets
 are not implied by profile export. Same paths/copy external data limitations explicit.
+Original turns rechecked after combining parts; unchanged drift limit, no cumulative bypass.
 Typed provider-correct numeric drift diagnostics; Ollama-only smaller-span retry under unchanged
 16call/shared deadline/strict fidelity/numeric/speaker/parent limits. Retry identity bound; no
 prompt loosening/model swap/VRAM increase/cloud fallback. Whole S2E6 synthetic replay PASS:4085
 words unchanged,25echo replies;65calls/20injected drift/45validreplies; no real inference/network.
-Gate1629PASS/31SKIP/2known warnings; integration20PASS/4deselected; newbrowser10+Ollama16+profilemerge8PASS.
+Gate1631PASS/31SKIP/2known warnings; integration20PASS/4deselected; newbrowser10+Ollama16+profilemerge8PASS.
 Fresh exact154PyPI/9Ollama OSV no new IDs; no dependency/runtime/model/prompt pin change.
-NEXT finish browser/complete gate/native/ninecrypto and unique0.29.6 kit; owner TEST-PL1–3:
+NEXT finish browser/complete gate/native/ninecrypto and unique0.29.7 kit; owner TEST-PL1–3:
 named profile save/export/restart/selection, readable library/no duplicates/help, fresh S2E6
 correction with same model/dictionary. No repeat ASR/short-model/translation/filter/uninstall.
 Checkpoint docs/checkpoints/2026-12-06-readable-assets-and-drift.md + evidence; raw inputs and

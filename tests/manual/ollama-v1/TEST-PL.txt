@@ -1,9 +1,9 @@
-EwP 0.29.6 — czytelne profile/słowniki i korekta S2E6
+EwP 0.29.7 — czytelne profile/słowniki i korekta S2E6
 
 Zachowaj dotychczasowe profile, słowniki i wyniki. Nie trzeba ponawiać ASR,
 tłumaczenia, krótkich prób modelu, filtra ani odinstalowania.
 
-1. Zaktualizuj EwP do 0.29.6. Istniejący zapis Profil_DS powinien być dostępny jako
+1. Zaktualizuj EwP do 0.29.7. Istniejący zapis Profil_DS powinien być dostępny jako
    profiles/Profil_DS.json (poprzedni ogólny plik pozostaje zachowany).
    Wczytaj zapisany profil, zapisz i wyeksportuj go: pobierany plik ma nazwę Profil_DS.json.
    Zapisz drugi profil pod inną nazwą, zamknij i uruchom program. Oba JSON mają pozostać,

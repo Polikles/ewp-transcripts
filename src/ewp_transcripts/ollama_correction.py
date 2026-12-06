@@ -21,6 +21,7 @@ from ewp_transcripts.lm_studio_adapter import (
     LmStudioAdapterConfig,
     _chat_request,
     _parse_chat_response,
+    _require_block_token_count,
     _speaker_blocks,
 )
 from ewp_transcripts.ollama_api import OllamaClient, OllamaError
@@ -37,7 +38,7 @@ Separate words by one ASCII space. Correct only unmistakable lexical errors; oth
 REQUEST_CONTRACT = "owned-block-map-v1"
 MAX_EDITABLE_WORDS = 200
 MAX_CALLS = 16
-RETRY_POLICY = "bounded-context-length-drift-v2"
+RETRY_POLICY = "bounded-context-length-drift-parent-v3"
 
 
 def correct(
@@ -259,4 +260,27 @@ def _combine(
         ),
     )
     validate_correction_response(request, result)
+    for block, (_, start, end, text) in enumerate(_speaker_blocks(request), start=1):
+        received = len(text.split())
+        for change in result.proposed_changes:
+            if change.start_index == change.end_index:
+                position = change.start_index
+                if (
+                    position not in {0, len(request.editable_tokens)}
+                    and request.editable_tokens[position - 1].speaker_id
+                    != request.editable_tokens[position].speaker_id
+                ):
+                    raise InvalidCorrectionResponseError(
+                        "Correction insertion is at an ambiguous speaker boundary"
+                    )
+                belongs = start <= position < end or position == end == len(request.editable_tokens)
+            else:
+                belongs = change.start_index < end and change.end_index > start
+                if belongs and not (start <= change.start_index <= change.end_index <= end):
+                    raise InvalidCorrectionResponseError(
+                        "Correction change crosses an original speaker boundary"
+                    )
+            if belongs:
+                received += len(change.after.split()) - len(change.before.split())
+        _require_block_token_count(end - start, received, block=block, provider="Ollama")
     return result

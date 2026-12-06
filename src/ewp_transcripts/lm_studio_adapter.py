@@ -402,18 +402,9 @@ def _derive_blocked_response(
         )
         source_count = end - start
         corrected_count = len(derived.corrected_text.split())
-        allowed_drift = max(
-            _BLOCK_TOKEN_DRIFT_FLOOR,
-            int(source_count * _BLOCK_TOKEN_DRIFT_RATIO + 0.999999),
+        _require_block_token_count(
+            source_count, corrected_count, block=block, provider=provider_label
         )
-        if abs(corrected_count - source_count) > allowed_drift:
-            raise CorrectionTokenDriftError(
-                provider=provider_label,
-                block=block,
-                expected=source_count,
-                received=corrected_count,
-                allowed=allowed_drift,
-            )
         corrected_tokens.extend(derived.corrected_text.split())
         changes.extend(
             change.model_copy(
@@ -432,6 +423,14 @@ def _derive_blocked_response(
     )
     validate_correction_response(request, response)
     return response
+
+
+def _require_block_token_count(expected: int, received: int, *, block: int, provider: str) -> None:
+    allowed = max(_BLOCK_TOKEN_DRIFT_FLOOR, int(expected * _BLOCK_TOKEN_DRIFT_RATIO + 0.999999))
+    if abs(received - expected) > allowed:
+        raise CorrectionTokenDriftError(
+            provider=provider, block=block, expected=expected, received=received, allowed=allowed
+        )
 
 
 def _optional_nonnegative_int(value: object) -> int | None:

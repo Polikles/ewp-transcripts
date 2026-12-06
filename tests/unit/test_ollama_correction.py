@@ -14,6 +14,7 @@ from ewp_transcripts.domain.correction import (
     CorrectionToken,
 )
 from ewp_transcripts.domain.errors import (
+    CorrectionTokenDriftError,
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
     RetryableCorrectionProviderError,
@@ -212,7 +213,8 @@ def test_repeated_speaker_turns_have_separate_required_keys(lengths, mode):
         {"corrected_blocks": {"speaker_000": "tekst", "speaker_001": "tekst"}}
     )
     with pytest.raises(
-        InvalidCorrectionResponseError, match=f"expected={len(lengths)}; received=2; reason=keys"
+        InvalidCorrectionResponseError,
+        match=f"expected={len(lengths)}; received=2; reason=keys",
     ):
         ollama_correction._response(document, source)
 
@@ -296,3 +298,56 @@ def test_drift_retry_budget_reports_safe_counts_and_retains_source(monkeypatch):
     assert "LM Studio" not in message and "transkrypcjaa" not in message
     assert len(calls) == 2 and service.completed_responses == 0
     assert original.model_dump_json() == before
+
+
+def test_smaller_valid_parts_cannot_bypass_original_speaker_drift_limit():
+    service, calls, accepted = provider(drift_limit=0)
+    source = request(20)
+    source = source.model_copy(
+        update={
+            "editable_tokens": tuple(
+                t.model_copy(update={"speaker_id": "speaker_001"}) for t in source.editable_tokens
+            )
+        }
+    )
+    with pytest.raises(CorrectionTokenDriftError, match="expected=10; received=2; allowed=4"):
+        service.correct(source, timeout_seconds=30)
+
+
+def test_regular_native_part_boundary_rechecks_the_original_short_turn():
+    def transport(method, url, payload, timeout):
+        if url.endswith("/api/tags"):
+            return {"models": [{"name": "synthetic:local", "digest": "a" * 64, "size": 1}]}
+        if url.endswith("/api/show"):
+            return {"capabilities": ["completion"]}
+        task = json.loads(payload["messages"][1]["content"])
+        blocks = {
+            b["block_id"]: "tekst" if len(b["text"].split()) <= 4 else b["text"]
+            for b in task["editable_speaker_blocks"]
+        }
+        return {
+            "model": "synthetic:local",
+            "done": True,
+            "done_reason": "stop",
+            "message": {"content": json.dumps({"corrected_blocks": blocks})},
+        }
+
+    service = OllamaCorrectionProvider(
+        OllamaConfig(model_id="synthetic:local"), transport=transport
+    )
+    source = request(204)
+    source = source.model_copy(
+        update={
+            "editable_tokens": tuple(
+                t.model_copy(
+                    update={
+                        "speaker_id": "speaker_001" if i < 196 else "speaker_002",
+                        "text": "tekst",
+                    }
+                )
+                for i, t in enumerate(source.editable_tokens)
+            )
+        }
+    )
+    with pytest.raises(CorrectionTokenDriftError, match="expected=8; received=2; allowed=4"):
+        service.correct(source, timeout_seconds=30)

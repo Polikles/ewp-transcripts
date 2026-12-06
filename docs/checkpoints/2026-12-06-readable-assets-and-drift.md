@@ -80,3 +80,19 @@ integration20PASS/four deselected. Browser10new asset/download/offline-guide cas
 +8profile merge/save-close cases PASS, zero JavaScript errors/external page requests. The existing
 profile test requires its generated synthetic WAV and a fresh service; a partial earlier fixture
 is not a valid repeat precondition. Final candidate/native/crypto checks remain pending.
+
+## Final review: retain original-turn limits after subdivision
+
+Stage0.29.6/source48c0166 was built only as an unpublished preparation and was not delivered.
+A final review found that individually valid small blocks could cumulatively exceed an original
+speaker turn's drift limit because combination checked reconstruction, not that original turn's
+count. This could also occur at a normal200word native boundary. Candidate0.29.7 now calls the
+same max(4,ceil(10%)) validator for every original turn after every combination. Reject ambiguous
+boundary insertions and cross-turn changes. A combined-turn rejection is not subdivided to evade
+that limit. Two regressions cover adaptive and ordinary native boundaries; full S2E6 echo/injected-
+drift replay still preserves4085words. No limit/prompt/model/context increase. Retry/provenance
+policy v3 binds the stronger aggregate check. Qualify this new unique candidate, not0.29.6.
+
+Final0.29.7 local gate1631PASS/31SKIP/two known warnings, lint/format/mypy clean.
+The added tests reproduce both cumulative-block cases and reject them with original numeric
+limits. Previously qualified browser34/integration20 and same-input full replay retain their scope.

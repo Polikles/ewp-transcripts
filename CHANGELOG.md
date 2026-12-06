@@ -4,6 +4,10 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.7 — 2026-12-06
+
+- Recheck each original speaker turn after combining native or adaptive correction parts, so individually valid pieces cannot cumulatively exceed the existing token-drift limit. Reject cross-speaker changes and bind this validation policy to resume provenance.
+
 ## 0.29.6 — 2026-12-06
 
 - Save and export profiles under their chosen names, keep separate named snapshots and restore the last saved selection. Use safe portable filenames and retain legacy files.

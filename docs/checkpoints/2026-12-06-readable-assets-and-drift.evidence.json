@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-06",
-  "candidate": "0.29.6",
+  "candidate": "0.29.7",
   "owner_0_29_5_dictionary_candidates": "Valid; v2 hash matches,10/12new replies; usefulness remains low per owner",
   "received_resume_entries": 7,
   "short_sources_matched_resume_entries": 7,
@@ -40,7 +40,7 @@
     ]
   },
   "source_hashes_paths_text": "retained privately outside Git",
-  "qualification": "PENDING",
+  "qualification": "PENDING final0.29.7",
   "public_version_unchanged": "0.28.2",
   "website_changed": false,
   "public_changelog_baseline": "last PUBLIC0.28.2, all intervening candidate changes required",
@@ -202,7 +202,7 @@
     }
   },
   "local_gate": {
-    "passed": 1629,
+    "passed": 1631,
     "skipped": 31,
     "known_fork_warnings": 2,
     "lint_format_mypy": "PASS"
@@ -218,5 +218,11 @@
     "external_page_requests": 0,
     "profile_merge": 8,
     "total_scenarios": 34
-  }
+  },
+  "superseded_stage": {
+    "version": "0.29.6",
+    "source_commit": "48c0166b0511fb978d90ab579e95f58fcb5ad221",
+    "delivery": "Not delivered; superseded by original-turn aggregate drift guard"
+  },
+  "parent_validation": "Every original speaker turn rechecked after native/adaptive concatenation with unchanged max(4,ceil(10%)) limit; reject ambiguous insertion/cross-speaker changes; new aggregate-limit bypass regressions"
 }
