@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.4 — 2026-12-06
+
 - Bind Ollama correction responses to required per-turn block IDs, preserving repeated turns of the same speaker. Reject missing, extra or duplicated IDs with content-free diagnostics; retain strict source/speaker validation.
 
 ## 0.29.3 — 2026-12-05

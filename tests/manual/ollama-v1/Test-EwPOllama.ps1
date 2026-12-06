@@ -13,7 +13,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Console]::OutputEncoding
-$ewpVersion='0.29.3'
+$ewpVersion='0.29.4'
 
 function Test-EwPEndpoint([string]$Value){
     # This bounded tester accepts only three literal loopback roots. Avoid differing

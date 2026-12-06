@@ -1,3 +1,21 @@
+# Current — E05 real block-map model PASS; 0.29.4 qualification, 2026-12-06
+
+Received v3 metadata verified against exact source-module SHA: typo repaired; five/six-turn and
+600word/50turn cases all VALIDATED, exact required IDs in six total replies. Owner permits using
+the two supplied published canonical sources for trials; keep their text outside Git/CI/kits.
+Earlier LM Studio compact/plain-JSON/local binding safeguards reviewed and retained. Ollama-only
+required IDs preserve repeated turns; strict fidelity/speaker/parent checks and bounded context
+remain. No missing-block fill, source truncation, cloud fallback or VRAM increase.
+Unique0.29.4 packages that exact source; full qualification/delivery PENDING. Gate1598PASS/31SKIP/
+2known warnings; integration20PASS/4deselected. FreshDec6 exact154PyPI/9Ollama OSV: no new IDs;
+current external0.40.21/native versions unchanged, four pins unchanged; no dependency added.
+NEXT finish browser/native/build/ninecrypto and owner ZIP; then only two-full-source GUI trial,
+model-list-on-open/save/reopen. Do not repeat successful short/translation/ASR/filter/uninstall.
+Checkpoint docs/checkpoints/2026-12-06-ollama-block-map-candidate.md + evidence. Public0.28.2/site/
+report/policy/oldZIPs unchanged; no app Release/tag/Pages approval. Advanced prompts TODO retained.
+No subagents; temporary test data under own scratch, preserve content-free proof then clean up.
+Earlier current blocks below are dated history.
+
 # Current — E05 block-map probe v3 READY, Windows20PASS; source Unreleased, 2026-12-05
 
 Owner0.29.3 known typo/Credentialless local model check PASS; two full sources still fail returned
