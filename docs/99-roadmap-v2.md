@@ -50,7 +50,7 @@ confirms fresh API replies; the returned diagnostic identifies prompt sensitivit
 limits.0.29.3 passes actual typo repair but full sources expose a multi-turn response mismatch.
 The required block-ID contract and owner 0.29.4 full-source correction now pass structurally;
 owner saved work/restart also passes. Local correction usefulness still needs a dictionary-assisted
-comparison. Candidate 0.29.5 fixes durable profile/dictionary storage, automatic catalogs and the
+comparison. Qualified test candidate 0.29.5 fixes durable profile/dictionary storage, automatic catalogs and the
 missing packaged example editions, tracked in
 [the checkpoint](checkpoints/2026-12-06-durable-user-storage.md). DOC-WORKFLOW-01 adds a described
 EN/PL workflow diagram to the user-doc backlog. Other retained topics remain later.

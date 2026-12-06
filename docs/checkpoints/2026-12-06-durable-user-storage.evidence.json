@@ -25,7 +25,7 @@
     "saved_work": "Owner PASS",
     "quality": "Owner reports low usefulness; dictionary comparison pending; counters are not a quality verdict"
   },
-  "owner_followup": "No custom dictionaries or custom profiles were created; missing items were expected built-in dictionaries. No backup needed to restore shipped examples.",
+  "owner_followup": "TEST-PL1-3: automatic four-edition catalogs, profile path and repeat import/restart, two-source correction with ethics-in-the-loop-pl-v2; no repeat of prior successful model/ASR/translation/filter/uninstall tests",
   "root_causes": [
     "GUI dictionary generator shared the media output root, publishing outputs/dictionaries",
     "Dictionary catalogs defaulted to a relative dictionaries folder under the active app version",
@@ -211,7 +211,7 @@
     "deselected": 4
   },
   "candidate": "0.29.5",
-  "qualification": "PENDING",
+  "qualification": "READY",
   "public_version_unchanged": "0.28.2",
   "website_changed": false,
   "browser": {
@@ -243,5 +243,55 @@
       "sha256": "5d1bb1c57ac60930d81bf7120f8eed0df4369b0cb21fdaac5927d13d954b15db",
       "original_exact": true
     }
+  },
+  "source_commit": "70f31834a8110813529ddb012d6bae7f3b0e3f02",
+  "CI": {
+    "run_id": 47643550577,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47643550577",
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "Windows": {
+      "owner_wrapper_cases": 10,
+      "owner_wrapper_seconds": 18.47,
+      "wizard_checks": 52,
+      "filesystem_cases": 19,
+      "filesystem_seconds": 29.41,
+      "desktop_phases": 6,
+      "desktop_seconds": 79.07,
+      "AMD_import_seconds": 37.6,
+      "scope": "Model-free native Windows; not physical GPU inference"
+    }
+  },
+  "independent": {
+    "source_blobs": 524,
+    "unchanged_upstream_license_files": 8,
+    "native_json_reports": 8,
+    "final_crypto_subjects": 9,
+    "reviewed_dictionary_editions": 4,
+    "exact_original_dictionary_bytes": "PASS",
+    "affected_guide_mirrors": "PASS"
+  },
+  "installer": {
+    "bytes": 142482254,
+    "sha256": "9d8b7c51397a39ae67b5c01595c60eb6c2f5beef53edf389847f3eca0a3fbde3"
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.5/EwP-Ollama-0.29.5.zip",
+    "bytes": 136416593,
+    "sha256": "c7f5a8561a1607ab46c662464d08fa1a178e9798598607e55f2c662bc51be613",
+    "members": 12,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "release_changelog_rule": {
+    "baseline_public_version": "0.28.2",
+    "required": "Both public changelog and concise EN Release description cover all changes since last PUBLIC release, not last internal candidate",
+    "policy": "docs/RELEASE_POLICY.md",
+    "checklist": "docs/RELEASE_CHECKLIST.md",
+    "publication_approved": false
   }
 }

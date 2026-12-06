@@ -8,29 +8,34 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — durable user storage0.29.5 qualification, 2026-12-06
+# Current — durable profiles/dictionaries0.29.5 READY, 2026-12-06
 
 Owner0.29.4 two full-source corrections completed:1983words/2edits/10new replies and2125/4/12,
 zero warnings/speaker changes/insertions/deletions; saved work/restart PASS. Preserve these passes;
 quality low per owner, dictionary comparison next. Owner used only supplied example dictionaries,
-no custom dictionary/profile/backups. Packaging omitted repo dictionary catalog; generator used
-outputs/dictionaries and pickers used relative per-version dictionaries. Do not claim observed
-custom-file loss.0.29.5 bundles four exact reviewed PL/PL-EN v1/v2 editions, optional/project-scoped.
-Stable profiles/user-profile.json and dictionaries beside managed outputs, per-user fallback for
-protected installs; copy-only validated legacy discovery, immutable editions, repeated-import reuse,
-auto catalogs, generator independent of media outputs. Include-dictionaries export option survives
-workspace recovery; actual processing consents still reset. No prompt/model/context/runtime change.
-Gate1605PASS/31SKIP/2known warnings; integration20PASS/4deselected; new browser6 +priorOllama16PASS,
-zeroJSerrors/externalpage requests; hidden migration idempotency36profile/storage tests PASS.
-Fresh exact154PyPI/9Ollama advisory delta no new IDs; latestexternal0.40.21/native/ML pins unchanged.
-NEXT qualify unique0.29.5 native/build/ninecrypto and owner ZIP; then focused TEST-PL: automatic
-catalogs, profile location/repeated import/restart, two-source correction with ethics-in-the-loop-pl-v2.
-No repeat ASR/translation/filter/uninstall/model install, no deletion of owner outputs for tests.
+no custom dictionary/profile/backups. Root causes: omitted packaged repo editions; generator used
+outputs/dictionaries; pickers used relative per-version dictionaries. No observed custom-file loss.
+0.29.5 bundles four exact reviewed PL/PL-EN v1/v2 editions, optional/project-scoped; stable
+profiles/user-profile.json and dictionaries beside managed outputs, per-user protected fallback.
+Copy-only validated no-overwrite migration, exact-edition repeat-import reuse, automatic lists,
+independent dictionary generator root; Include dictionaries survives work recovery; consents reset.
+Source70f31834a8110813529ddb012d6bae7f3b0e3f02/run47643550577 all4jobs SUCCESS. Gate1605PASS/
+31SKIP/2known warnings; integration20PASS/4deselected; newbrowser6+priorOllama16PASS, zeroJS/external
+page requests. Windows wrapperSelfTest10modes/wizard52/filesystem19/sixdesktop/AMDlibrary PASS.
+Nine crypto subjects independently verified;524Git blobs/eight upstream licenses/eight native JSON/
+four exact original dictionary editions/affected ENPL guides PASS. Fresh exact154PyPI/9Ollama delta
+no new IDs; external0.40.21/native/ML/model/toolchain/prompt/context unchanged; no new dependencies.
+ZIP deliveries/ewp-ollama-0.29.5/EwP-Ollama-0.29.5.zip,136416593B,
+SHA256c7f5a8561a1607ab46c662464d08fa1a178e9798598607e55f2c662bc51be613;12members/CRC/hash/source PASS.
+NEXT OWNER: included TEST-PL1–3: catalogs, local profile/repeat import/restart; two-source correction
+with ethics-in-the-loop-pl-v2. Storage/quality acceptance PENDING. No repeat ASR/translation/filter/
+uninstall/model install, no deletion of owner comparison outputs. Prior passes retained.
 DOC-WORKFLOW-01 described EN/PL workflow diagram TODO; advanced prompts/profile/export/reset kept.
-PRIV-LOC-01 location-list clarification at next policy revision; approvedv2/report unchanged.
-Checkpoint docs/checkpoints/2026-12-06-durable-user-storage.md + evidence. Public0.28.2/site/oldZIPs
-unchanged; no Release/tag/Pages approval. No subagents; own scratch only; retain proof then clean up.
-Earlier current blocks are history.
+PRIV-LOC-01 at next policy revision; approvedv2/report unchanged. Public changelog MUST cover all
+changes since last PUBLIC0.28.2, not previous unpublished candidate; policy/checklist enforce this.
+Checkpoint docs/checkpoints/2026-12-06-durable-user-storage.md + evidence; proof/methods outsideGit
+ deliveries/ewp-ollama-candidate-0.29.5-70f3183. Public0.28.2/site/oldZIPs unchanged; no Release/tag/
+Pages approval. No subagents; own scratch removed after durable proof. Earlier blocks history.
 
 # Current — durable profiles/dictionaries follow-up, 2026-12-06
 

@@ -59,8 +59,7 @@ bounded Ollama subrequest. Prompt/model/context/ML/runtime pins remain unchanged
 
 Local gate: 1605 PASS, 31 SKIP, two known fork warnings; lint/format/mypy clean. Integration:
 20 PASS/four deselected. Browser tests: six new storage/DOM/HTTP scenarios and 16 prior Ollama scenarios PASS, zero
-JavaScript errors or external page requests. Native/final-byte provenance and owner ZIP remain
-pending until recorded below. Same-day component baseline is the Dec 6 exact-lock review in
+JavaScript errors or external page requests. Native/final-byte provenance and owner ZIP are qualified below. Same-day component baseline is the Dec 6 exact-lock review in
 [the previous checkpoint](2026-12-06-ollama-block-map-candidate.md); no dependency was added.
 
 NEXT: qualify 0.29.5 and deliver its focused TEST-PL. Owner checks automatic catalogs, local
@@ -80,3 +79,36 @@ complete commit range reconciled against all intervening candidate sections. Cur
 public 0.28.2. The next public summary must cover the entire 0.29.x Ollama integration plus fixes,
 not just the latest storage patch. Internal dated sections stay as evidence; no release approval
 or website edit follows from this rule.
+
+## Qualified 0.29.5 owner kit
+
+Source `70f31834a8110813529ddb012d6bae7f3b0e3f02`;
+[run 47643550577](https://github.com/Polikles/ewp-transcripts/actions/runs/47643550577) all four
+standard public jobs SUCCESS. Actual Windows wrapper SelfTest/ten synthetic modes (18.47s),
+52 embedded wizard checks, 19 filesystem cases (29.41s), six desktop phases (79.07s), AMD library
+import (37.60s). Native checks are model-free; they do not qualify physical GPU inference or
+whole-process egress. Exact committed-source gate 1605 PASS/31 SKIP/two known warnings,
+lint/format/mypy clean; integration 20 PASS/four deselected. Browser storage six scenarios and
+prior Ollama 16 scenarios PASS, zero JavaScript errors/external page requests.
+
+Independently checked 524 Git source/control blobs, eight original upstream license files,
+eight native JSON PASS reports, all affected EN/PL guide mirrors, and four packaged dictionary
+editions against original reviewed bytes. Corpus proposal/evidence is excluded. Official verified
+GitHub CLI 2.106.1 with empty isolated config verifies all nine final cryptographic subjects,
+expected repository/workflow/source/ref/hosted runner. This provenance is not model-quality proof.
+
+EXE: 142482254 bytes, SHA256 `9d8b7c51397a39ae67b5c01595c60eb6c2f5beef53edf389847f3eca0a3fbde3`.
+Owner ZIP: `deliveries/ewp-ollama-0.29.5/EwP-Ollama-0.29.5.zip`, 136416593 bytes,
+SHA256 `c7f5a8561a1607ab46c662464d08fa1a178e9798598607e55f2c662bc51be613`.
+Twelve exact-source/verified-EXE members; CRC/hash/readback PASS. TEST-PL is inside and alongside.
+Proof/methods retained in `deliveries/ewp-ollama-candidate-0.29.5-70f3183` outside Git. Disposable
+browser/server/outputs/profile/resume/tool extraction lives only in owned temporary scratch and
+is removed after durable proof. Existing packages remain immutable.
+
+NEXT OWNER: use TEST-PL1–3, preserving existing comparison outputs. Confirm automatic catalogs,
+profiles/user-profile.json, repeated profile import without dictionary duplicates and restart;
+then new correction of the same two sources with ethics-in-the-loop-pl-v2, comparing actual
+usefulness with the accepted no-dictionary baseline (S0E04 four changes, S0E05 two). Return safe
+technical JSON/counters and PASS/FAIL. No repeated ASR/translation/filter/maintenance/model install
+or forced deletion of owner outputs. Functional storage and comparative quality acceptance are
+pending. Current public baseline remains0.28.2; no Release/tag/Pages action is authorized.
