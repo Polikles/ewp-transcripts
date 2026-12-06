@@ -51,7 +51,7 @@ limits.0.29.3 passes actual typo repair but full sources expose a multi-turn res
 The block-ID contract and owner 0.29.4/0.29.5 short-source corrections pass structurally;
 owner saved work and durable storage also pass generally. Dictionary-assisted output remains of
 limited usefulness according to the owner. The new S2E6 ASR succeeds, but correction is rejected
-by the conservative speaker-block drift guard. Candidate0.29.7 adds readable profile/dictionary
+by the conservative speaker-block drift guard. Qualified test candidate0.29.7 adds readable profile/dictionary
 names, backup/transfer help and bounded smaller-span retry without loosening validation, tracked
 in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source model
 acceptance remains pending. DOC-WORKFLOW-01 adds a described EN/PL workflow diagram to the backlog.

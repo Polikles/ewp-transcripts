@@ -18,33 +18,39 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — readable profiles/dictionaries + drift retry0.29.7, 2026-12-06
+# Current — readable user assets + S2E6 retry0.29.7 READY, 2026-12-06
 
-Owner0.29.5 accepts storage generally; wants custom filenames/readable edition folders/complete
-backup-transfer docs. Dictionary comparison short sources valid: S0E05 7subs/3merges/2punct,
-S0E04 10subs/4punct;10/12new replies; usefulness remains low per owner, no quality claim.
-All7received resume entries match short sources; no failed raw model reply/S2E6 candidate.
-Fresh S2E6 ASR canonical valid4085words/252segments/2speakers/7logicalchunks; high-silence warning.
-Reported failure is conservative block token drift, exact rejected counts/text unknown. Owner RAM/
-VRAM observations are approximate with possible Ollama co-residency; no new hardware minimum.
-0.29.7 implements profiles/<name>.json + atomic last-selection, named exports, safe portable
-filenames, readable project/kind-language dictionary paths, compatible copies and hash dedupe.
-ENPL complete backup/transfer guide and offline route included; user recordings/results/secrets
-are not implied by profile export. Same paths/copy external data limitations explicit.
-Original turns rechecked after combining parts; unchanged drift limit, no cumulative bypass.
-Typed provider-correct numeric drift diagnostics; Ollama-only smaller-span retry under unchanged
-16call/shared deadline/strict fidelity/numeric/speaker/parent limits. Retry identity bound; no
-prompt loosening/model swap/VRAM increase/cloud fallback. Whole S2E6 synthetic replay PASS:4085
-words unchanged,25echo replies;65calls/20injected drift/45validreplies; no real inference/network.
-Gate1631PASS/31SKIP/2known warnings; integration20PASS/4deselected; newbrowser10+Ollama16+profilemerge8PASS.
-Fresh exact154PyPI/9Ollama OSV no new IDs; no dependency/runtime/model/prompt pin change.
-NEXT finish browser/complete gate/native/ninecrypto and unique0.29.7 kit; owner TEST-PL1–3:
-named profile save/export/restart/selection, readable library/no duplicates/help, fresh S2E6
-correction with same model/dictionary. No repeat ASR/short-model/translation/filter/uninstall.
-Checkpoint docs/checkpoints/2026-12-06-readable-assets-and-drift.md + evidence; raw inputs and
-private replay/hashes stay outsideGit. DOC-WORKFLOW-01 diagram and advanced prompts TODO kept.
-Public0.28.2/site/report/policy/priorZIPs unchanged; public changelog cumulative since0.28.2.
-No Release/tag/Pages approval, no subagents; own scratch only, retain proof then clean up.
+Owner0.29.5 storage generally PASS; custom filename/readable folder/backup guide requested.
+Short dictionary-assisted corrections valid (S0E05 7subs/3merges/2punct;S0E04 10subs/4punct,
+10/12new replies); usefulness remains low per owner, no quality claim. All7received resume entries
+match short sources; no failed raw model reply/S2E6 candidate. Fresh ASR S2E6 valid4085words/
+252segments/2speakers/7logicalchunks; high-silence warning. Exact rejected words/counts unknown.
+Owner RAM/VRAM observations approximate, Ollama co-residency unknown; no new hardware minimum.
+0.29.7: profiles/<name>.json + atomic last-selection/named exports; portable safe names; readable
+project/kind-language editions, old paths retained/hash dedupe; ENPL complete backup/transfer guide,
+including actual save catalogs, hidden outputs and external-source/same-path limits. No secrets/media
+implied by profile export. Typed provider-correct numeric drift diagnostics, bounded Ollama-only
+subdivision under same16calls/shared timeout/fixedcontext/strictparent/numeric/speaker limits.
+Every original turn is rechecked after combining; no cumulative bypass. Retry/provenance policyv3.
+Stage0.29.6/source48c0166 superseded without delivery. Finalsource de769b410f5d5fd526320bb3a4180e30c83c1e85,
+run47656196173 all4jobs SUCCESS. Gate1631PASS/31SKIP/2known warnings; integration20PASS/4deselected;
+browser10new+16Ollama+8profile PASS, zeroJS/externalpage requests. Windows wrapperSelfTest10modes/
+wizard52/filesystem19/desktop6phases/AMDlibrary PASS. Nine crypto subjects independently verified;
+530Git blobs/eight upstream licenses/eight native JSON/all17ENPLguides/four dictionary editions PASS.
+Whole S2E6 synthetic replay preserves4085words:25echo replies;65calls/20injected drift/45validreplies.
+No real inference/network/source write on VM. Fresh exact154PyPI/9Ollama no new IDs; external0.40.21/
+native/ML/model/toolchain/prompt/context unchanged; no new dependencies. Approved reports/policies kept.
+ZIP deliveries/ewp-ollama-0.29.7/EwP-Ollama-0.29.7.zip,136432348B,
+SHA256ae4c29963f1d6af484c9087c5cafb42fe9a76aeeda89829395c992d99323ab70;14members/CRC/hash/source PASS.
+TEST-PL +BackupsENPL inside/beside. NEXT OWNER:1–3 named profile save/export/restart/selection,
+readable library/no duplicate/offline help, fresh S2E6 correction with same model/dictionary.
+Real-model long-source retry/quality and new readability acceptance PENDING. No repeat ASR/short/
+translation/filter/uninstall/model install, no deletion of owner outputs. Earlier passes retained.
+Checkpoint docs/checkpoints/2026-12-06-readable-assets-and-drift.md + evidence; proof/methods
+ deliveries/ewp-ollama-candidate-0.29.7-de769b4 outsideGit. Raw input/private receipt outsideGit.
+DOC-WORKFLOW-01 diagram and advanced prompts TODO kept; public changelog cumulative since0.28.2.
+Public0.28.2/site/priorZIPs unchanged; no Release/tag/Pages approval. No subagents; own scratch
+removed after durable proof. Earlier current blocks are history.
 
 # Current — durable profiles/dictionaries0.29.5 READY, 2026-12-06
 

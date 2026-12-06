@@ -1,5 +1,11 @@
 # Readable user assets and conservative drift retry — 2026-12-06
 
+Current: qualified0.29.7 owner kit READY; source de769b410f5d5fd526320bb3a4180e30c83c1e85,
+run47656196173 all four jobs SUCCESS. NEXT OWNER: included TEST-PL1–3 (named profiles/export,
+readable dictionary folders/help, real S2E6 correction). Real-model retry acceptance pending;
+prior short-source/ASR/storage passes retained. Qualified delivery receipt is below.
+
+
 ## Received 0.29.5 results
 
 Owner accepts the storage changes generally, asks for chosen profile filenames, readable dictionary
@@ -67,8 +73,8 @@ S2E6 is replayed in memory with synthetic echo and injected drift only:4085words
 subdivision. No real model/network/consent/output/resume write; source bytes unchanged. This tests
 mapping/retry/assembly, not qwen behavior or linguistic usefulness.
 
-NEXT finish code/bilingual guide/browser/full/native/provenance qualification for unique0.29.6,
-then owner TEST-PL1–3: named snapshot/export/selection, readable dictionary folders without catalog
+The implementation-stage0.29.6 was superseded before delivery. NEXT OWNER for qualified0.29.7
+is TEST-PL1–3: named snapshot/export/selection, readable dictionary folders without catalog
 duplicates, fresh S2E6 correction with the same model/dictionary. No repeat ASR/short-model/
 translation/filter/uninstall/model install, no deletion of comparison outputs. Record actual
 checks and qualified kit below before delivery. Fresh component review required; no ML/runtime/
@@ -96,3 +102,36 @@ policy v3 binds the stronger aggregate check. Qualify this new unique candidate,
 Final0.29.7 local gate1631PASS/31SKIP/two known warnings, lint/format/mypy clean.
 The added tests reproduce both cumulative-block cases and reject them with original numeric
 limits. Previously qualified browser34/integration20 and same-input full replay retain their scope.
+
+## Qualified final delivery
+
+[Run47656196173](https://github.com/Polikles/ewp-transcripts/actions/runs/47656196173), source
+`de769b410f5d5fd526320bb3a4180e30c83c1e85`: all four standard public jobs SUCCESS. Windows
+owner wrapper SelfTest/ten synthetic modes (12.29s); embedded wizard52 checks, filesystem19
+cases (32.60s), desktop6phases (88.32s), AMD library import (44.76s). Native checks are model-free,
+not physical GPU inference or whole-egress qualification. Local gate1631PASS/31SKIP/two known
+fork warnings; lint/format/mypy clean; integration20PASS/four deselected. Browser10new asset/
+export/help scenarios +16Ollama +8profile/save-close scenarios PASS, zeroJS/externalpage requests.
+
+Independently checked530Git source/control blobs, eight original upstream license files, eight
+native JSON PASS reports, all17EN/PL guide pairs and four exact reviewed dictionary editions.
+Official verified GitHub CLI2.106.1 with empty isolated config verifies all nine final cryptographic
+subjects and expected repository/workflow/source/ref/hosted runner. An initial download403 was
+resolved with fresh artifact URLs; final archives match the independent Actions SHA256 digests.
+No provenance or model-quality verdict is inferred from an inventory alone.
+
+EXE142492494bytes SHA256 `50f794d3361be37c0d00357885fb447cf426ffeb8615b2d4f84cf682ebc5c631`.
+Owner ZIP `deliveries/ewp-ollama-0.29.7/EwP-Ollama-0.29.7.zip`,136432348bytes,
+SHA256 `ae4c29963f1d6af484c9087c5cafb42fe9a76aeeda89829395c992d99323ab70`.
+Fourteen exact-source/verified-EXE members; CRC/hash/readback PASS. Includes TEST-PL and separate
+Backups-EN/PL Markdown documents, also present beside the ZIP. Original owner input is not bundled.
+Proof/methods retained outside Git in `deliveries/ewp-ollama-candidate-0.29.7-de769b4`. Raw input/
+private hashes stay outside Git. Disposable synthetic servers, media, profile/workspace outputs,
+resume state and extracted test tools are removed after durable proof.
+
+NEXT OWNER: TEST-PL1–3 on existing data/model, preserving prior outputs for comparison. No ASR,
+short-model, translation, filter, uninstall or model-download repeat. Report safe numeric failure
+metadata if S2E6 is still rejected; stronger limits deliberately do not accept every model output.
+Language usefulness/manual fidelity and actual qwen long-source success remain owner evaluation.
+Public0.28.2/site, approved reports/policies, pins and previous deliveries unchanged; no Release/
+tag/Pages publication. The eventual public changelog includes all changes since public0.28.2.

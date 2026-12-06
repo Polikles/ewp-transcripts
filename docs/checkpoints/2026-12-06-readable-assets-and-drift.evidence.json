@@ -40,7 +40,7 @@
     ]
   },
   "source_hashes_paths_text": "retained privately outside Git",
-  "qualification": "PENDING final0.29.7",
+  "qualification": "READY",
   "public_version_unchanged": "0.28.2",
   "website_changed": false,
   "public_changelog_baseline": "last PUBLIC0.28.2, all intervening candidate changes required",
@@ -224,5 +224,51 @@
     "source_commit": "48c0166b0511fb978d90ab579e95f58fcb5ad221",
     "delivery": "Not delivered; superseded by original-turn aggregate drift guard"
   },
-  "parent_validation": "Every original speaker turn rechecked after native/adaptive concatenation with unchanged max(4,ceil(10%)) limit; reject ambiguous insertion/cross-speaker changes; new aggregate-limit bypass regressions"
+  "parent_validation": "Every original speaker turn rechecked after native/adaptive concatenation with unchanged max(4,ceil(10%)) limit; reject ambiguous insertion/cross-speaker changes; new aggregate-limit bypass regressions",
+  "source_commit": "de769b410f5d5fd526320bb3a4180e30c83c1e85",
+  "CI": {
+    "run_id": 47656196173,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47656196173",
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "Windows": {
+      "owner_wrapper_cases": 10,
+      "owner_wrapper_seconds": 12.29,
+      "wizard_checks": 52,
+      "filesystem_cases": 19,
+      "filesystem_seconds": 32.6,
+      "desktop_phases": 6,
+      "desktop_seconds": 88.32,
+      "AMD_import_seconds": 44.76,
+      "scope": "Model-free native Windows; not physical GPU inference or real model qualification"
+    }
+  },
+  "independent": {
+    "source_blobs": 530,
+    "unchanged_upstream_license_files": 8,
+    "native_json_reports": 8,
+    "verified_crypto_subjects": 9,
+    "guide_pairs": 17,
+    "all_EN_PL_guides_exact": "PASS",
+    "reviewed_dictionary_editions": 4,
+    "exact_original_dictionary_bytes": "PASS"
+  },
+  "installer": {
+    "bytes": 142492494,
+    "sha256": "50f794d3361be37c0d00357885fb447cf426ffeb8615b2d4f84cf682ebc5c631"
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.7/EwP-Ollama-0.29.7.zip",
+    "bytes": 136432348,
+    "sha256": "ae4c29963f1d6af484c9087c5cafb42fe9a76aeeda89829395c992d99323ab70",
+    "members": 14,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "owner_followup": "TEST-PL1-3: named snapshot/save/export/last selection, readable edition catalog/repeat import/offline help, fresh S2E6 correction with same model/dictionary; no repeat of prior successful ASR/short-model/translation/filter/uninstall tests",
+  "proof_directory": "deliveries/ewp-ollama-candidate-0.29.7-de769b4"
 }
