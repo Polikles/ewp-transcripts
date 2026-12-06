@@ -1,6 +1,9 @@
 # Ustawienia i informacje
 
-Lokalnie zapisany profil to `profiles/user-profile.json` obok katalogu instalacji `outputs`. Słowniki mają osobny katalog `dictionaries`; zapisana praca pozostaje w `work-state` albo w wybranym katalogu zapisów. Te pliki pozostają po usunięciu wyników i zwykłych operacjach utrzymania programu. Instalacje w chronionych folderach korzystają z danych bieżącego użytkownika. Eksport profilu nadal pobiera przenośną kopię do miejsca wybranego w oknie lub przeglądarce; nie przenosi nagrań ani wyników.
+Pełną procedurę opisuje [Kopie zapasowe i przenoszenie pracy](backups.md).
+
+
+Lokalnie zapisany profil to `profiles/<nazwa profilu>.json` obok katalogu instalacji `outputs`. Słowniki mają osobny katalog `dictionaries`; zapisana praca korzysta zwykle z folderu wyników albo wybranego katalogu zapisów, a początkowe odzyskiwanie z `work-state`. Te pliki pozostają po usunięciu wyników i zwykłych operacjach utrzymania programu. Instalacje w chronionych folderach korzystają z danych bieżącego użytkownika. Eksport profilu nadal pobiera przenośną kopię do miejsca wybranego w oknie lub przeglądarce; nie przenosi nagrań ani wyników.
 
 
 ## Powiększenie interfejsu
@@ -35,7 +38,7 @@ lub własnym kolorem. Wersja przeglądarkowa korzysta z belki swojej przeglądar
 
 Motyw i język interfejsu wybiera się niezależnie od języka nagrania i tłumaczenia. Przy pierwszym uruchomieniu interfejs odczytuje język użytkownika Windows (polski lub angielski; poza Windows — język przeglądarki). Ręcznie zapisany wybór ma pierwszeństwo. Procent i czas, który upłynął, są zwykłymi wskaźnikami kolejki. ETA jest domyślnie wyłączone. Staje się dostępne po trzech udanych porównywalnych lokalnych transkrypcjach na tym komputerze: zgodny język, modele, układ ścieżek i mówców oraz etapy. Szacuje przetwarzanie, nie ręczną korektę, i nie musi być dokładne. Kalibracja czasu nie jest przenoszona z profilem.
 
-Zapisz profil przechowuje lokalny snapshot, a wczytanie go przywraca. Eksport profilu pobiera jeden `ewp-user-profile.json`; import przyjmuje ten pojedynczy JSON. Zawiera preferencje, własne palety, nazwane lokalizacje i ostatnie projekty, wpisy katalogów obszarów pracy oraz domyślnie dostępne wersje słowników. Wyłącz dołączanie słowników, jeśli chcesz mniejszy plik z odwołaniami; wtedy przenieś dokładne słowniki osobno.
+Zapisz profil przechowuje lokalny snapshot, a wczytanie go przywraca. Eksport profilu pobiera jeden `<nazwa profilu>.json`; import przyjmuje ten pojedynczy JSON. Zawiera preferencje, własne palety, nazwane lokalizacje i ostatnie projekty, wpisy katalogów obszarów pracy oraz domyślnie dostępne wersje słowników. Wyłącz dołączanie słowników, jeśli chcesz mniejszy plik z odwołaniami; wtedy przenieś dokładne słowniki osobno.
 
 Profil nie zawiera mediów, transkrypcji, aktywnych zadań, kluczy, zgód ani kalibracji czasu. Nie zastępuje zapisu szkiców i obszarów ani kopii ich plików. Import scala katalogi bez usuwania istniejących zapisów i słowników oraz bez uruchamiania kolejki. Dołączone słowniki zachowują treść i hash w prywatnym magazynie według treści. Obce lub brakujące ścieżki pozostają widocznie niedostępne. Limit profilu to 16 MiB.
 

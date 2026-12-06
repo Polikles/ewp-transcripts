@@ -41,3 +41,5 @@ are required for local processing; see [hardware and driver compatibility](https
 Local GPU transcription uses explicitly downloaded models. Optional OpenRouter ASR uploads audio; optional API correction/translation sends text. Provider checks and price refresh do not upload recordings. A candidate always needs human review. API keys and upload/verification confirmations are excluded from workspaces and profiles.
 
 This is a single-user local tool for podcasts and similar recordings, not a public multi-user web service. It binds to loopback. Reference testing used RTX 3090 with 24 GB VRAM. Smaller compatible configurations may work but are untested/unguaranteed; cloud ASR is recommended below 12 GB. There is no promised recognition accuracy for any language/model.
+
+- [Back up and move your work](backups.md): what to copy and how to restore profiles, dictionaries and saved tasks.

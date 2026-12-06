@@ -19,6 +19,7 @@ GUIDE_FILES = {
         "translation-review",
         "dictionaries",
         "saved-work",
+        "backups",
         "settings",
         "outputs",
         "troubleshooting",

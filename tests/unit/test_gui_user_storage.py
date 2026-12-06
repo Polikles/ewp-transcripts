@@ -61,7 +61,7 @@ def test_builtin_editions_are_exact_and_survive_outputs_deletion_and_release_cha
         originals = list((ROOT / "dictionaries").rglob(Path(item["path"]).name))
         assert len(originals) == 1 and Path(item["path"]).read_bytes() == originals[0].read_bytes()
     payload = capture(profiles, [item["path"] for item in catalog["items"]])
-    assert profiles.path == tmp_path / "profiles/user-profile.json"
+    assert profiles.path == tmp_path / "profiles/Local.json"
     assert profiles.path.is_file()
     output = tmp_path / "outputs"
     output.mkdir()
@@ -83,6 +83,7 @@ def test_legacy_copy_preserves_editions_hidden_state_profile_and_original_bytes(
     storage, library, profiles, dictionaries = services(tmp_path, monkeypatch)
     payload = capture(profiles).model_dump(mode="json")
     profiles.path.unlink()
+    profiles.selection_path.unlink()
     storage.state.mkdir(exist_ok=True)
     original_profile = (json.dumps(payload) + "\n").encode()
     (storage.state / "user-profile.json").write_bytes(original_profile)
@@ -109,6 +110,10 @@ def test_legacy_copy_preserves_editions_hidden_state_profile_and_original_bytes(
     storage.migrate(profiles, library)
     assert library._read()["hidden"] == hidden_before
     assert dictionaries.catalog("", include_hidden=True)["items"] == all_items
+    hidden = next(item for item in copies if item["hidden"])
+    library.visibility(path=hidden["path"], digest=hidden["sha256"], visible=True)
+    storage.migrate(profiles, library)
+    assert dictionaries.catalog("")["count"] == 6
 
 
 def test_profile_dictionary_import_uses_durable_root_and_is_idempotent(tmp_path, monkeypatch):
@@ -132,7 +137,7 @@ def test_alias_import_and_custom_library_do_not_depend_on_working_directory(tmp_
         ROOT / "dictionaries/ethics-in-the-loop/correction/pl/ethics-in-the-loop-pl-v1.json"
     ).read_text()
     item = library.import_dictionary(payload=payload, directory="dictionaries")
-    assert Path(item["path"]).parent == storage.dictionaries
+    assert Path(item["path"]).parent == storage.dictionaries / "ethics-in-the-loop/correction-pl"
     assert dictionaries.catalog("dictionaries")["count"] == 1
     custom = tmp_path / "another-library"
     library.import_dictionary(payload=payload, directory=str(custom))

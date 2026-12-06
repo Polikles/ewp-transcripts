@@ -165,3 +165,5 @@ The default prompt allows only minimal, high-confidence recognition or spelling 
 ## Saved correction replies and a fresh attempt
 
 EwP can resume a correction from validated saved replies without calling the model again. The result shows the number of new validated API responses and identifies saved-only results. To ask Ollama again, tick **Start a new correction attempt without saved model responses** before generating. This keeps previous results and selects a separate attempt; retrying after interruption resumes that attempt unless you request another fresh one. The option resets after use and is not saved with your profile. More API responses do not guarantee more edits or better quality.
+
+GPU memory shown for the whole adapter can include other applications or a still-resident Ollama model. Before comparing ASR-only memory usage, inspect `ollama ps` and stop an unused model with `ollama stop <model>`; stopping a model does not uninstall it.

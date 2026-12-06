@@ -23,6 +23,7 @@ from ewp_transcripts.domain.correction import (
     CorrectionUsage,
 )
 from ewp_transcripts.domain.errors import (
+    CorrectionTokenDriftError,
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
     RetryableCorrectionProviderError,
@@ -318,6 +319,7 @@ def _parse_chat_response(
             request,
             wire_response,
             usage=correction_usage,
+            provider_label=provider_label,
         )
     except ValidationError as error:
         details = ",".join(
@@ -375,19 +377,18 @@ def _derive_blocked_response(
     wire_response: _LmStudioResponse,
     *,
     usage: CorrectionUsage | None,
+    provider_label: str = "LM Studio",
 ) -> CorrectionResponse:
     source_blocks = _speaker_blocks(request)
     if len(wire_response.speaker_blocks) != len(source_blocks):
-        raise ValueError("LM Studio changed the editable speaker-block count")
+        raise ValueError(f"{provider_label} changed the editable speaker-block count")
     corrected_tokens: list[str] = []
     changes: list[CorrectionChange] = []
-    for returned, (speaker_id, start, end, _text) in zip(
-        wire_response.speaker_blocks,
-        source_blocks,
-        strict=True,
+    for block, (returned, (speaker_id, start, end, _text)) in enumerate(
+        zip(wire_response.speaker_blocks, source_blocks, strict=True), start=1
     ):
         if returned.speaker_id != speaker_id:
-            raise ValueError("LM Studio changed editable speaker-block identity or order")
+            raise ValueError(f"{provider_label} changed editable speaker-block identity or order")
         block_request = request.model_copy(
             update={
                 "editable_tokens": request.editable_tokens[start:end],
@@ -406,9 +407,12 @@ def _derive_blocked_response(
             int(source_count * _BLOCK_TOKEN_DRIFT_RATIO + 0.999999),
         )
         if abs(corrected_count - source_count) > allowed_drift:
-            raise ValueError(
-                "LM Studio changed an editable speaker block token count beyond the "
-                "conservative safety limit"
+            raise CorrectionTokenDriftError(
+                provider=provider_label,
+                block=block,
+                expected=source_count,
+                received=corrected_count,
+                allowed=allowed_drift,
             )
         corrected_tokens.extend(derived.corrected_text.split())
         changes.extend(

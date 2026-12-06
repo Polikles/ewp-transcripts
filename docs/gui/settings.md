@@ -1,6 +1,9 @@
 # Settings & About
 
-The locally saved profile is `profiles/user-profile.json` beside the installation's `outputs` folder. Dictionaries have their separate `dictionaries` folder; saved work remains in `work-state` or its selected catalog. These files survive result cleanup and normal application maintenance. Protected installations use per-user data folders. Export profile still downloads a portable copy to the location selected in your window/browser; it does not move your recordings or results.
+See [Back up and move your work](backups.md) for a complete backup and transfer procedure.
+
+
+The locally saved profile is `profiles/<profile name>.json` beside the installation's `outputs` folder. Dictionaries have their separate `dictionaries` folder; saved work normally uses the output folder or its selected catalog, with initial recovery in `work-state`. These files survive result cleanup and normal application maintenance. Protected installations use per-user data folders. Export profile still downloads a portable copy to the location selected in your window/browser; it does not move your recordings or results.
 
 
 ## Interface scale
@@ -35,7 +38,7 @@ theme or a custom color. Browser mode uses the browser's own title bar.
 
 Choose theme and interface language independently of recording/translation language. On first launch the interface follows the Windows user interface language (Polish or English; browser preference elsewhere). An explicitly saved interface language takes precedence. Percent and elapsed time are ordinary queue feedback. ETA is off by default and becomes available after three successful comparable local transcriptions on this computer: matching language, models, stream/speaker arrangement and phases. It estimates processing, not human review, and need not be accurate. Timing calibration is not transferred in a profile.
 
-Save profile stores a local snapshot; Load saved profile restores it. Export profile downloads one `ewp-user-profile.json`; Import profile accepts that single JSON. It contains preferences, custom palettes, named locations/recent project references, workspace catalog records and, by default, available dictionary editions. Clear Include dictionaries in profile for a smaller reference-only export; transfer exact dictionaries separately in that case.
+Save profile stores a local snapshot; Load saved profile restores it. Export profile downloads one JSON using the chosen profile name (for example `Profil_DS.json`); Import profile accepts that single JSON. It contains preferences, custom palettes, named locations/recent project references, workspace catalog records and, by default, available dictionary editions. Clear Include dictionaries in profile for a smaller reference-only export; transfer exact dictionaries separately in that case.
 
 A profile does not contain media, transcripts, active jobs, API keys, confirmations or timing cache. It does not replace saving drafts/workspaces or backing up their files. Import merges catalogs without deleting existing workspaces/dictionaries or running the queue. Embedded dictionaries retain exact content/hash in private content-addressed storage. Foreign/missing paths remain visibly unavailable. The profile size limit is 16 MiB.
 

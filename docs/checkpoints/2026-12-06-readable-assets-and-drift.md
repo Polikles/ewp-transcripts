@@ -1,0 +1,82 @@
+# Readable user assets and conservative drift retry — 2026-12-06
+
+## Received 0.29.5 results
+
+Owner accepts the storage changes generally, asks for chosen profile filenames, readable dictionary
+folders and complete backup/transfer instructions. Custom name Profil_DS was saved into generic
+user-profile.json and export used another generic filename; SHA directory names impeded manual
+file handling. Named snapshots/selection and readable grouped editions are the authorized follow-up.
+
+Received dictionary-assisted candidates validate their exact dictionary hash against the reviewed
+PL v2 edition. S0E05:1983→1980tokens,7substitutions/3merges/2punctuation-only; S0E04:2125tokens,
+10substitutions/4punctuation-only. Both zero insertions/deletions/speaker changes/warnings,10/12new
+API responses. Prior no-dictionary baselines:2/4substitutions. All7received resumable logical chunks
+match these two short sources (3+4); none are attributable to S2E6. Validity/edit counts are not a
+quality verdict; owner still considers this specific local model minimally useful for correction.
+
+S2E6 fresh local ASR canonical is valid:4085effectivewords,252segments,2speakers,7logical correction
+chunks, about29m48s of timed transcript. ASR completed with AUDIO_HIGH_SILENCE_RATIO. No S2E6
+correction candidate or rejected raw model reply is included. Reported failure is the existing
+per-speaker-block token-drift safety rejection, not evidence of memory exhaustion or malformed
+canonical input. The supplied canonical may be a newer ASR run than the failed earlier input;
+do not infer exact rejected counts/words, omission versus insertion, or failing internal part.
+Source/checksum details and model-free replay receipt remain outside Git; no user text is bundled.
+
+Owner Task Manager observations:roughly6GB additional RAM during ASR; dedicated GPU memory around
+16/24GB, aggregate around17/101GB/shared around2/76.6GB; local LLM phase around12GB before failure.
+These are approximate owner observations, not instrumented isolated peaks. Earlier LLM-before-ASR
+ordering and Ollama VRAM retention allow model co-residency; no process/model-residency trace was
+provided. Do not revise hardware minimums or claim ASR-only16GB from this session. Keep the existing
+ollama ps/stop guidance and qualified hardware limitations. Longer-source translation is not
+confirmed by the supplied artifacts; preserve prior short-source translation PASS.
+
+## Selected changes
+
+Profile save/export uses the chosen name, e.g.profiles/Profil_DS.json. Safe portable filename
+normalization preserves ordinary Polish characters/underscores; changed/overlong/reserved names
+get a short deterministic suffix. Different names keep separate snapshots; an atomic per-user
+active-profile selector remembers the last one. Loading/export/import retain existing workspace/
+consent boundaries and rollback. Generic legacy files are copied/retained, not silently deleted.
+
+Dictionary copies/imports use project/kind-language/edition-ID names; preserve conflicting valid
+editions with a readable prefix plus short hash suffix. Old hash paths remain for prior references;
+catalogs show one exact edition per hash and hiding/restoring an edition remains consistent across
+compatibility copies. No original dictionary bytes/IDs are changed. Named profile snapshots still
+exclude secrets/media and are ordinary plaintext files under the accepted OS-user boundary.
+
+Typed token-drift diagnostics identify the actual provider and numeric block/expected/received/
+allowed counts, with no text. Ollama retries only this rejection in smaller spans under the same
+16-call/shared-deadline budget, fixed context/VRAM settings, exact block IDs and faithful/numeric/
+speaker/parent checks. Exhaustion retains safe last-rejection counts. Other schema/identity/fidelity
+failures are not accepted/repaired; LM Studio/OpenRouter do not gain automatic subdivision. Retry
+policy is bound into provenance/resume identity; earlier artifacts remain immutable. No prompt
+loosening, hidden source filling, model swap or cloud fallback. More local calls/time are an
+explicit trade-off; no new model-quality or whole-egress guarantee is implied.
+
+EN/PL Back up and move your work explains profiles, optional embedded dictionaries, workspace
+manifests, actual output/custom save catalogs, hidden managed sources, external recordings/results,
+full data backup and same-path restore versus cross-machine import limits. Add fixed offline help
+route and links; retain original licenses, reports, policy versions and frozen website. Named
+profile file alone is not a full data backup. Workflow diagram remains TODO for later delivery.
+
+## Validation and resume
+
+Targeted profile/name/migration/path/rollback and strict adapter tests run locally. Supplied full
+S2E6 is replayed in memory with synthetic echo and injected drift only:4085words/speakers preserved;
+25validnative replies without drift;65calls/20injected rejections/45validreplies with bounded
+subdivision. No real model/network/consent/output/resume write; source bytes unchanged. This tests
+mapping/retry/assembly, not qwen behavior or linguistic usefulness.
+
+NEXT finish code/bilingual guide/browser/full/native/provenance qualification for unique0.29.6,
+then owner TEST-PL1–3: named snapshot/export/selection, readable dictionary folders without catalog
+duplicates, fresh S2E6 correction with the same model/dictionary. No repeat ASR/short-model/
+translation/filter/uninstall/model install, no deletion of comparison outputs. Record actual
+checks and qualified kit below before delivery. Fresh component review required; no ML/runtime/
+model dependencies change. Public0.28.2 stays baseline; future public changelog covers all0.29.x,
+not just the latest candidate. No Release/tag/Pages approval. No subagents; scratch only.
+
+Local qualification: full gate1629PASS/31SKIP/two known fork warnings, lint/format/mypy clean;
+integration20PASS/four deselected. Browser10new asset/download/offline-guide cases +16priorOllama
++8profile merge/save-close cases PASS, zero JavaScript errors/external page requests. The existing
+profile test requires its generated synthetic WAV and a fresh service; a partial earlier fixture
+is not a valid repeat precondition. Final candidate/native/crypto checks remain pending.

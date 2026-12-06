@@ -23,6 +23,7 @@ from ewp_transcripts.config import (
 from ewp_transcripts.correction_dictionary import ProjectCorrectionDictionary
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.translation_dictionary import ProjectTranslationDictionary
+from ewp_transcripts.user_asset_names import dictionary_destination
 
 
 class GuiLibrary:
@@ -69,7 +70,12 @@ class GuiLibrary:
 
     def hidden(self, path: str, digest: str) -> bool:
         with self._lock:
-            return [path, digest] in self._read()["hidden"]
+            hidden = self._read()["hidden"]
+            return (
+                any(item[1] == digest for item in hidden)
+                if self.default_directory
+                else [path, digest] in hidden
+            )
 
     def visibility(self, *, path: str, digest: str, visible: bool) -> dict[str, Any]:
         source = self._resolve(path)
@@ -79,7 +85,11 @@ class GuiLibrary:
         with self._lock:
             document = self._read()
             key = [str(source), digest]
-            document["hidden"] = [item for item in document["hidden"] if item != key]
+            document["hidden"] = [
+                item
+                for item in document["hidden"]
+                if (item[1] != digest if self.default_directory else item != key)
+            ]
             if not visible:
                 document["hidden"].append(key)
             self._write(document)
@@ -128,8 +138,13 @@ class GuiLibrary:
         identifier, digest = self.dictionary_identity(payload)
         root = self.directory(directory)
         root.mkdir(parents=True, exist_ok=True)
-        destination = root / f"{identifier}.json"
+        destination = (
+            dictionary_destination(root, payload)
+            if self.default_directory
+            else root / f"{identifier}.json"
+        )
         with self._lock:
+            destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             if destination.is_symlink():
                 raise ValueError("Dictionary destination cannot be a symlink")
             if destination.exists():
@@ -211,7 +226,11 @@ class GuiLibrary:
         dictionary = model.model_validate_json(json.dumps(edited))
         root = self.directory(directory)
         root.mkdir(parents=True, exist_ok=True)
-        output = root / f"{dictionary.dictionary_id}.json"
+        output = (
+            dictionary_destination(root, dictionary.model_dump_json(indent=2) + "\n")
+            if self.default_directory
+            else root / f"{dictionary.dictionary_id}.json"
+        )
         # Serialize GUI writers and never replace published bytes, even after a race.
         with self._lock:
             if output.exists():
@@ -224,6 +243,7 @@ class GuiLibrary:
             except FileExistsError:
                 if manifest_path.read_bytes() != manifest_bytes:
                     raise ValueError("Dictionary edit provenance conflict") from None
+            output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             self._publish(output, (dictionary.model_dump_json(indent=2) + "\n").encode())
         return self.view(str(output))
 

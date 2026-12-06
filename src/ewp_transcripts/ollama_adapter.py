@@ -117,6 +117,7 @@ class OllamaCorrectionProvider(_OllamaProvider):
             ).hexdigest(),
             "max_editable_words_per_request": ollama_correction.MAX_EDITABLE_WORDS,
             "max_requests_per_attempt": ollama_correction.MAX_CALLS,
+            "correction_retry_policy": ollama_correction.RETRY_POLICY,
         }
 
     def __init__(self, config: OllamaConfig, *, transport: Transport | None = None) -> None:

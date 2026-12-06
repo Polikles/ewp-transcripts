@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from ewp_transcripts.config import SpeechConfig
 from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.input_options import recording_identity, stream_choices
+from ewp_transcripts.user_asset_names import dictionary_destination, profile_filename
 from ewp_transcripts.web_projects import GuiProjects, ProjectCatalog
 from ewp_transcripts.web_workspaces import (
     _FIELD_NAMES,
@@ -183,11 +184,66 @@ class GuiProfileController:
         dictionary_directory: Path | None = None,
     ) -> None:
         self.directory = state_directory
-        self.path = (profile_directory or state_directory) / "user-profile.json"
+        self.profile_directory = profile_directory or state_directory
+        self.selection_path = state_directory / "active-profile.json"
+        self.legacy_path = self.profile_directory / "user-profile.json"
         self.dictionary_directory = dictionary_directory or state_directory / "profile-dictionaries"
         self.workspaces, self.library = workspaces, library
         self.projects = projects
         self._lock = threading.RLock()
+
+    @property
+    def path(self) -> Path:
+        if not self.selection_path.exists():
+            return self.legacy_path
+        _check_import_path(self.selection_path)
+        if self.selection_path.stat().st_size > 4096:
+            raise ValueError("Saved profile selection is invalid")
+        selected = json.loads(self.selection_path.read_text(encoding="utf-8"))
+        filename = selected.get("filename") if isinstance(selected, dict) else None
+        if (
+            not isinstance(filename, str)
+            or set(selected) != {"filename"}
+            or not filename.endswith(".json")
+            or any(c in filename for c in "/\\:\x00")
+            or len(filename.encode("utf-8")) > 220
+            or profile_filename(filename[:-5]) != filename
+        ):
+            raise ValueError("Saved profile selection is invalid")
+        path = self.profile_directory / filename
+        _check_import_path(path)
+        return path
+
+    def profile_path(self, name: str) -> Path:
+        path = self.profile_directory / profile_filename(name)
+        _check_import_path(path)
+        if path.exists():
+            previous = self.validate(json.loads(path.read_bytes()))
+            if (
+                unicodedata.normalize("NFC", previous.name).casefold()
+                != unicodedata.normalize("NFC", name).casefold()
+            ):
+                raise ValueError("That profile filename is used by a different named profile")
+        return path
+
+    def _selection(self, path: Path) -> bytes:
+        _check_import_path(self.selection_path)
+        return (json.dumps({"filename": path.name}) + "\n").encode()
+
+    def migrate_legacy_snapshot(self, previous: Path) -> None:
+        if self.selection_path.exists():
+            return
+        source = self.legacy_path if self.legacy_path.exists() else previous
+        _check_import_path(source)
+        if not source.is_file() or source.stat().st_size > PROFILE_LIMIT:
+            return
+        raw = source.read_bytes()
+        profile = self.validate(json.loads(raw))
+        target = self.profile_path(profile.name)
+        writes = {self.selection_path: self._selection(target)}
+        if not target.exists():
+            writes[target] = raw
+        _publish_import(writes)
 
     @staticmethod
     def validate(document: dict[str, Any]) -> GuiUserProfile:
@@ -287,7 +343,13 @@ class GuiProfileController:
         profile = profile.model_copy(
             update={"workspaces": tuple(_without_runtime(item) for item in profile.workspaces)}
         )
-        self._write(self.path, profile.model_dump(mode="json"))
+        destination = self.profile_path(profile.name)
+        _publish_import(
+            {
+                destination: (profile.model_dump_json(indent=2) + "\n").encode(),
+                self.selection_path: self._selection(destination),
+            }
+        )
         return profile
 
     def load(self) -> dict[str, Any]:
@@ -312,7 +374,8 @@ class GuiProfileController:
         def plan(path: Path, document: dict[str, Any]) -> None:
             writes[path] = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode()
 
-        for path in (self.path, self.library._state):
+        profile_path = self.profile_path(profile.name)
+        for path in (profile_path, self.selection_path, self.library._state):
             _check_import_path(path)
         if self.projects is not None:
             _check_import_path(self.projects.path)
@@ -341,10 +404,8 @@ class GuiProfileController:
         for item in profile.dictionaries:
             identifier, _ = self.library.dictionary_identity(item.payload)
             _check_import_path(self.dictionary_directory / item.sha256 / f"{identifier}.json")
-            root = self.library._resolve(
-                str(self.dictionary_directory / item.sha256), directory=True
-            )
-            destination = root / f"{identifier}.json"
+            root = self.library._resolve(str(self.dictionary_directory), directory=True)
+            destination = dictionary_destination(root, item.payload, preserve_conflict=True)
             destination = (
                 self.library.matching_edition(self.dictionary_directory, identifier, item.sha256)
                 or destination
@@ -358,7 +419,15 @@ class GuiProfileController:
                 writes[destination] = raw
             paths[item.source_path] = str(destination)
             hidden_key = [str(destination), item.sha256]
-            library["hidden"] = [entry for entry in library["hidden"] if entry != hidden_key]
+            library["hidden"] = [
+                entry
+                for entry in library["hidden"]
+                if (
+                    entry[1] != item.sha256
+                    if self.library.default_directory
+                    else entry != hidden_key
+                )
+            ]
             if item.hidden:
                 library["hidden"].append(hidden_key)
         plan(self.library._state, library)
@@ -469,10 +538,12 @@ class GuiProfileController:
         restored = profile.model_copy(
             update={"preferences": GuiPreferences.model_validate(preferences)}
         )
-        plan(self.path, restored.model_dump(mode="json"))
+        plan(profile_path, restored.model_dump(mode="json"))
+        writes[self.selection_path] = self._selection(profile_path)
         _publish_import(writes)
         return {
             "profile": restored.model_dump(mode="json"),
+            "filename": profile_path.name,
             "imported_workspaces": len(imported),
             "imported_dictionaries": len(paths),
             "preserved_workspaces": preserved,

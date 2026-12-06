@@ -42,6 +42,7 @@ from ewp_transcripts.provider_routing import available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
 from ewp_transcripts.telemetry import enforce_telemetry_policy
 from ewp_transcripts.translation_lm_studio import available_lm_studio_models
+from ewp_transcripts.user_asset_names import profile_filename
 from ewp_transcripts.web_corrections import GuiCorrectionController, GuiCorrectionError
 from ewp_transcripts.web_desktop import DesktopLifecycle
 from ewp_transcripts.web_dictionaries import GuiDictionaryController
@@ -1426,7 +1427,9 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
 
                     available_locations = locations_registry.available().model_dump(mode="json")
                     available_locations["local_asr_models"] = local_model_options(load_config())
-                    available_locations["user_storage"] = self.server.gui_user_storage.locations()
+                    available_locations["user_storage"] = self.server.gui_user_storage.locations(
+                        self.server.gui_profiles
+                    )
                     default_output = os.environ.get("EWP_GUI_DEFAULT_OUTPUT_DIR", "").strip()
                     if not available_locations["output_directory"] and default_output:
                         available_locations["output_directory"] = str(
@@ -3351,7 +3354,10 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     workspaces=workspaces,
                     dictionary_paths=dictionary_paths,
                 )
-                payload = {"profile": profile.model_dump(mode="json")}
+                payload = {
+                    "profile": profile.model_dump(mode="json"),
+                    "filename": profile_filename(profile.name),
+                }
             elif path == "/api/v1/profile/load":
                 payload = self.server.gui_profiles.load()
             elif path == "/api/v1/profile/import":

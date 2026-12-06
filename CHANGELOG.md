@@ -4,6 +4,13 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.6 — 2026-12-06
+
+- Save and export profiles under their chosen names, keep separate named snapshots and restore the last saved selection. Use safe portable filenames and retain legacy files.
+- Organize dictionary editions by readable project/language folders. Preserve older path references while displaying one exact edition per hash.
+- Add bilingual offline backup/transfer instructions covering profiles, dictionaries, workspace manifests, results and source media.
+- Report correction token-drift failures with the actual provider and content-free counts. Ollama retries rejected spans in smaller parts under the existing call/time budgets and unchanged validation limits; bind the retry policy to resume provenance.
+
 ## 0.29.5 — 2026-12-06
 
 - Bundle the four reviewed project dictionary editions and make missing examples available without downloading or overwriting user editions. Keep dictionary use explicit and project-scoped.

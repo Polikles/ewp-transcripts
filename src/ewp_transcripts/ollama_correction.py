@@ -12,6 +12,7 @@ from typing import Any, NoReturn
 from ewp_transcripts.correction import validate_correction_response
 from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionResponse, CorrectionUsage
 from ewp_transcripts.domain.errors import (
+    CorrectionTokenDriftError,
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
     RetryableCorrectionProviderError,
@@ -36,6 +37,7 @@ Separate words by one ASCII space. Correct only unmistakable lexical errors; oth
 REQUEST_CONTRACT = "owned-block-map-v1"
 MAX_EDITABLE_WORDS = 200
 MAX_CALLS = 16
+RETRY_POLICY = "bounded-context-length-drift-v2"
 
 
 def correct(
@@ -48,16 +50,19 @@ def correct(
 ) -> CorrectionResponse:
     deadline = time.monotonic() + timeout_seconds
     calls = 0
+    last_drift: CorrectionTokenDriftError | None = None
     context_limit = max(len(request.preceding_context), len(request.following_context))
 
     def part(start: int, end: int) -> CorrectionResponse:
-        nonlocal calls
+        nonlocal calls, last_drift
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise RetryableCorrectionProviderError("Ollama correction timed out.")
         if calls >= MAX_CALLS:
+            detail = f" Last rejection: {last_drift}" if last_drift is not None else ""
             raise PermanentCorrectionProviderError(
                 "OLLAMA_CORRECTION_LIMIT: Ollama correction exceeded its bounded request budget."
+                + detail
             )
         child = request
         if start or end != len(request.editable_tokens):
@@ -106,7 +111,15 @@ def correct(
                 else PermanentCorrectionProviderError
             )
             raise error_type(str(error)) from None
-        result = _response(document, child)
+        try:
+            result = _response(document, child)
+        except CorrectionTokenDriftError as error:
+            last_drift = error
+            if end - start <= 1:
+                raise
+            middle = start + (end - start) // 2
+            left, right = part(start, middle), part(middle, end)
+            return _combine(child, [(0, left), (middle - start, right)])
         completed()
         return result
 

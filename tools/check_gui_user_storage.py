@@ -67,8 +67,11 @@ def main():
         assert page.locator("#dictionary-output-root").input_value() == locations["dictionaries"]
         cases.append("Changing media output leaves dictionary workspace unchanged: PASS")
         assert page.locator("#user-profile-dictionaries").is_checked()
+        page.locator("#user-profile-name").evaluate(
+            "e=>{e.value='Profil_DS';e.dispatchEvent(new Event('input'));}"
+        )
         page.locator("#user-profile-save").evaluate("button=>button.click()")
-        profile_path = Path(locations["profiles"]) / "user-profile.json"
+        profile_path = Path(locations["profiles"]) / "Profil_DS.json"
         page.wait_for_function(
             "()=>document.getElementById('user-profile-status').textContent"
             ".includes('saved on this computer')"
@@ -76,6 +79,19 @@ def main():
         assert profile_path.is_file()
         profile = json.loads(profile_path.read_text())
         assert len(profile["dictionaries"]) == 4
+        page.wait_for_function("()=>!userProfileBusy")
+        with page.expect_download() as downloaded:
+            page.locator("#user-profile-export").evaluate("button=>button.click()")
+        assert downloaded.value.suggested_filename == "Profil_DS.json"
+        cases.append("Named profile save and browser download use Profil_DS.json: PASS")
+        assert all(
+            ".editions" not in Path(item["source_path"]).parts for item in profile["dictionaries"]
+        )
+        assert all(
+            Path(item["source_path"]).parent.name in {"correction-pl", "translation-pl-en"}
+            for item in profile["dictionaries"]
+        )
+        cases.append("Dictionary edition folders identify project and language: PASS")
         cases.append("Saved profile in profiles; four dictionary editions embedded: PASS")
         for locale in ["pl", "en"]:
             profile["preferences"]["locale"] = locale
@@ -94,6 +110,12 @@ def main():
         cases.append(
             "Repeated EN/PL profile imports preserve exact editions without duplicates: PASS"
         )
+        page.locator("#user-profile-name").evaluate(
+            "e=>{e.value='Other';e.dispatchEvent(new Event('input'));}"
+        )
+        page.locator("#user-profile-save").evaluate("button=>button.click()")
+        page.wait_for_function("()=>!userProfileBusy")
+        assert (Path(locations["profiles"]) / "Other.json").is_file()
         page.reload()
         page.wait_for_function("()=>automaticRecoveryReady && guiUserStorageLocations !== null")
         page.wait_for_function(
@@ -101,6 +123,19 @@ def main():
             ".every(e=>e.options.length===3)"
         )
         assert profile_path.is_file()
+        assert page.locator("#user-profile-name").input_value() == "Other"
+        page.locator("#user-profile-load").evaluate("button=>button.click()")
+        page.wait_for_function("()=>!userProfileBusy")
+        assert page.locator("#user-profile-name").input_value() == "Other"
+        cases.append("Separate named snapshots and last-profile selection survive reload: PASS")
+        for locale in ["en", "pl"]:
+            response = page.request.get(args.url.rstrip("/") + "/help/backups?lang=" + locale)
+            assert (
+                response.status == 200
+                and "profiles" in response.text()
+                and ".workspace.json" in response.text()
+            )
+        cases.append("EN/PL offline backup guide is served with data-transfer instructions: PASS")
         cases.append(
             "Reload restores automatically populated lists and leaves profile file intact: PASS"
         )

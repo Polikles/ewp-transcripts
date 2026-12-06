@@ -48,12 +48,14 @@ installation instructions. Owner first installation/standalone/metadata passed i
 owner0.29.1 real CLI correction/translation and GUI translation also pass. Qualified0.29.2
 confirms fresh API replies; the returned diagnostic identifies prompt sensitivity and HTTP context
 limits.0.29.3 passes actual typo repair but full sources expose a multi-turn response mismatch.
-The required block-ID contract and owner 0.29.4 full-source correction now pass structurally;
-owner saved work/restart also passes. Local correction usefulness still needs a dictionary-assisted
-comparison. Qualified test candidate 0.29.5 fixes durable profile/dictionary storage, automatic catalogs and the
-missing packaged example editions, tracked in
-[the checkpoint](checkpoints/2026-12-06-durable-user-storage.md). DOC-WORKFLOW-01 adds a described
-EN/PL workflow diagram to the user-doc backlog. Other retained topics remain later.
+The block-ID contract and owner 0.29.4/0.29.5 short-source corrections pass structurally;
+owner saved work and durable storage also pass generally. Dictionary-assisted output remains of
+limited usefulness according to the owner. The new S2E6 ASR succeeds, but correction is rejected
+by the conservative speaker-block drift guard. Candidate0.29.6 adds readable profile/dictionary
+names, backup/transfer help and bounded smaller-span retry without loosening validation, tracked
+in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source model
+acceptance remains pending. DOC-WORKFLOW-01 adds a described EN/PL workflow diagram to the backlog.
+Other retained topics, including advanced local prompts, remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
 

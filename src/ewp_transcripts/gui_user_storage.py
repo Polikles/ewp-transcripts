@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from collections.abc import Iterator
+from contextlib import suppress
 from pathlib import Path
 
 from ewp_transcripts.gui_library import GuiLibrary
+from ewp_transcripts.user_asset_names import dictionary_destination
 from ewp_transcripts.web_profiles import PROFILE_LIMIT, GuiProfileController
 
 
@@ -52,23 +53,13 @@ class GuiUserStorage:
 
     def migrate(self, profiles: GuiProfileController, library: GuiLibrary) -> None:
         """Copy validated editions; never delete originals or overwrite new user files."""
-        legacy = self.state / "user-profile.json"
-        if (
-            not profiles.path.exists()
-            and _unlinked(legacy)
-            and legacy.is_file()
-            and legacy.stat().st_size <= PROFILE_LIMIT
-        ):
-            try:
-                raw = legacy.read_bytes()
-                profiles.validate(json.loads(raw))
-                GuiLibrary._publish(profiles.path, raw)
-            except (ValueError, OSError):
-                pass
+        with suppress(ValueError, OSError):
+            profiles.migrate_legacy_snapshot(self.state / "user-profile.json")
         roots = [
             Path(__file__).parent / "resources/dictionaries",
             self.state / "profile-dictionaries",
             self.root / "outputs/dictionaries",
+            self.dictionaries / ".editions",
         ]
         # Managed launch runs from versions/<version>/app. Added user files are not
         # distribution files; their location must not become the next default catalog.
@@ -76,9 +67,11 @@ class GuiUserStorage:
             versions = self.root / "versions"
             if _unlinked(versions) and versions.is_dir():
                 roots.extend(p / "app/dictionaries" for p in sorted(versions.iterdir())[:100])
-        existing = {
-            hashlib.sha256(p.read_bytes()).hexdigest(): p for p in _json_files(self.dictionaries)
-        }
+        roots.extend(
+            p
+            for p in self.dictionaries.iterdir()
+            if len(p.name) == 64 and all(c in "0123456789abcdef" for c in p.name)
+        )
         hidden = library._read().get("hidden", [])
         changed = False
         inspected = copied_bytes = 0
@@ -91,9 +84,9 @@ class GuiUserStorage:
                     raw = source.read_bytes()
                     if copied_bytes + len(raw) > 64 * 1024 * 1024:
                         break
-                    identifier, digest = GuiLibrary.dictionary_identity(raw.decode("utf-8"))
-                    destination = existing.get(
-                        digest, self.dictionaries / ".editions" / digest / f"{identifier}.json"
+                    _, digest = GuiLibrary.dictionary_identity(raw.decode("utf-8"))
+                    destination = dictionary_destination(
+                        self.dictionaries, raw.decode("utf-8"), preserve_conflict=True
                     )
                     if not _unlinked(destination):
                         raise ValueError("Dictionary migration destination must not be linked")
@@ -102,7 +95,6 @@ class GuiUserStorage:
                         GuiLibrary._publish(destination, raw)
                     elif destination.read_bytes() != raw:
                         raise ValueError("Dictionary migration destination conflicts")
-                    existing[digest] = destination
                     copied_bytes += len(raw)
                     if [str(source), digest] in hidden and [str(destination), digest] not in hidden:
                         hidden.append([str(destination), digest])
@@ -115,5 +107,13 @@ class GuiUserStorage:
                 document["hidden"] = hidden
                 library._write(document)
 
-    def locations(self) -> dict[str, str]:
-        return {"profiles": str(self.profiles), "dictionaries": str(self.dictionaries)}
+    def locations(self, profiles: GuiProfileController | None = None) -> dict[str, str]:
+        locations = {"profiles": str(self.profiles), "dictionaries": str(self.dictionaries)}
+        if profiles is not None:
+            with suppress(ValueError, OSError):
+                path = profiles.path
+                if path.is_file() and path.stat().st_size <= PROFILE_LIMIT:
+                    profile = profiles.validate(json.loads(path.read_bytes()))
+                    locations["profile_name"] = profile.name
+                    locations["profile_filename"] = path.name
+        return locations

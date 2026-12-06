@@ -83,7 +83,7 @@ for (const action of ["save", "load", "export"]) {
     void withUserProfileOperation(async () => {
       const payload = action === "load" ? await queuePost("/api/v1/profile/load", {}, {trigger:button}) : await saveUserProfile(button);
       if (action === "load") await applyUserProfile(payload);
-      else if (action === "export") { downloadGuiFile("ewp-user-profile.json", JSON.stringify(payload.profile, null, 2) + "\n"); userProfileStatus.textContent = "Profile saved and exported as one JSON file."; }
+      else if (action === "export") { downloadGuiFile(payload.filename || "user-profile.json", JSON.stringify(payload.profile, null, 2) + "\n"); userProfileStatus.textContent = "Profile saved and exported as one JSON file."; }
       else userProfileStatus.textContent = "Profile saved on this computer.";
     });
   });
@@ -102,6 +102,8 @@ document.querySelector("#library-directory").addEventListener("change", event =>
 
 function applyUserStorageLocations(locations) {
   guiUserStorageLocations = locations;
+  const profileName = document.querySelector("#user-profile-name");
+  if(locations.profile_name && (!profileName.value || profileName.value === "My profile")) profileName.value = locations.profile_name;
   const legacy = value => !value || value === "dictionaries" || /[\\/](?:outputs[\\/]dictionaries|profile-dictionaries)$/.test(value) || /[\\/]versions[\\/][^\\/]+[\\/]app[\\/]dictionaries$/.test(value);
   const library = document.querySelector("#library-directory");
   if (legacy(library.value)) {

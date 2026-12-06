@@ -41,3 +41,5 @@ wymaga zgodnych sterowników i bibliotek; zobacz [szczegółową zgodność](htt
 Lokalna transkrypcja GPU korzysta z modeli pobranych jawnie podczas przygotowania. Opcjonalne ASR OpenRouter wysyła audio, a korekta i tłumaczenie przez API wysyłają tekst. Sprawdzanie połączenia i odświeżanie cen nie wysyłają nagrań. Każda propozycja wymaga ręcznego sprawdzenia. Zapisy pracy i profile nie zawierają kluczy ani zgód na wysłanie danych i ręczne zatwierdzenie.
 
 To lokalne narzędzie dla jednego użytkownika do podkastów i podobnych nagrań. Serwer nasłuchuje wyłącznie lokalnie; nie jest publiczną usługą dla wielu użytkowników. Testy odniesienia wykonano na RTX 3090 z 24 GB VRAM. Mniejsze zgodne konfiguracje mogą działać, ale nie były testowane i nie gwarantuję działania; poniżej 12 GB VRAM zalecam ASR w chmurze. Program nie gwarantuje dokładności rozpoznania dla żadnego języka ani modelu.
+
+- [Kopie zapasowe i przenoszenie pracy](backups.md): co skopiować i jak odtworzyć profile, słowniki i zapisane zadania.

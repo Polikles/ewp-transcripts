@@ -1,5 +1,8 @@
 # Saved work & cleanup
 
+See [Back up and move your work](backups.md) for a complete backup and transfer procedure.
+
+
 Use the numbered steps below with the matching GUI stage.
 
 1. Choose output root and catalog: Leave the optional catalog blank to store new saved-work JSON files in the output directory, or choose a separate catalog for saves and backups.

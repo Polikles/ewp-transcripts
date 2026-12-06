@@ -199,6 +199,20 @@ class InvalidCorrectionResponseError(ApplicationError):
     code = "INVALID_CORRECTION_RESPONSE"
 
 
+class CorrectionTokenDriftError(InvalidCorrectionResponseError):
+    """Content-free details of a rejected source-owned speaker block."""
+
+    def __init__(
+        self, *, provider: str, block: int, expected: int, received: int, allowed: int
+    ) -> None:
+        self.block, self.expected, self.received, self.allowed = block, expected, received, allowed
+        super().__init__(
+            f"{provider} exceeded the conservative safety limit for speaker-block token count "
+            f"(reason=block_token_drift; block={block}; expected={expected}; "
+            f"received={received}; allowed={allowed})."
+        )
+
+
 class CorrectionProviderError(ApplicationError):
     """Base class for sanitized correction-provider failures."""
 

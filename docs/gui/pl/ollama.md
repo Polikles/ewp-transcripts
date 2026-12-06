@@ -169,3 +169,5 @@ Domyślny prompt dopuszcza tylko minimalne, pewne poprawki błędów rozpoznawan
 ## Zapisane odpowiedzi i nowa próba korekty
 
 EwP może wznowić korektę z zatwierdzonych technicznie, zapisanych odpowiedzi bez kolejnego wywołania modelu. Wynik pokazuje liczbę nowych odpowiedzi API i informuje o użyciu wyłącznie zapisanych danych. Aby zapytać Ollama ponownie, przed generowaniem zaznacz **Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu**. Poprzednie wyniki pozostają zachowane; ponowienie po przerwaniu wznawia wybraną próbę, o ile nie zażądasz kolejnej nowej. Opcja resetuje się po użyciu i nie jest zapisywana w profilu. Więcej odpowiedzi API nie gwarantuje większej liczby zmian ani lepszej jakości.
+
+Zużycie pamięci całej karty może obejmować inne aplikacje lub model pozostający w Ollama. Przed porównywaniem pamięci samego ASR sprawdź `ollama ps` i zwolnij nieużywany model przez `ollama stop <model>`; zatrzymanie modelu nie usuwa go z dysku.

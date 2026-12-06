@@ -1,23 +1,26 @@
-EwP 0.29.5 — słowniki, profile i porównanie korekty
+EwP 0.29.6 — czytelne profile/słowniki i korekta S2E6
 
-Użyj istniejącej Ollama/qwen3:8b z wyłączoną chmurą. ASR, tłumaczenie, filtr i krótkie
-próby modelu mają zachowane PASS. Nie trzeba ich ponawiać ani usuwać własnych wyników.
+Zachowaj dotychczasowe profile, słowniki i wyniki. Nie trzeba ponawiać ASR,
+tłumaczenia, krótkich prób modelu, filtra ani odinstalowania.
 
-1. Zaktualizuj EwP do 0.29.5 i uruchom je ponownie. W korekcie i tłumaczeniu listy
-   słowników powinny wczytać się automatycznie. Dostępne są przykładowe wersje v1/v2
-   Ethics in the Loop (korekta PL i tłumaczenie PL–EN); żaden nie jest automatycznie
-   wybrany. Biblioteka wskazuje katalog programu dictionaries, poza outputs.
-2. W ustawieniach zapisz profil. Sprawdź, że profiles/user-profile.json powstał obok
-   outputs, a nie wewnątrz niego. Eksport/import tego profilu dwa razy powinien zachować
-   ustawienia i słowniki bez nowych duplikatów. Zamknij i ponownie uruchom program:
-   listy słowników, zapisany profil i praca powinny pozostać dostępne.
-3. Dla tych samych S0E04/S0E05 wybierz słownik korekty ethics-in-the-loop-pl-v2,
-   Ollama i qwen3:8b. Zaznacz nową próbę korekty i wygeneruj propozycje. W technicznym
-   JSON pole dictionary powinno mieć ID i hash słownika, a execution nowe odpowiedzi API.
-   Porównaj propozycje ze wcześniejszymi bez słownika (odpowiednio 4 i 2 zamiany).
-   Więcej zmian samo w sobie nie oznacza poprawy: sprawdź terminy, sens i mówców.
+1. Zaktualizuj EwP do 0.29.6. Istniejący zapis Profil_DS powinien być dostępny jako
+   profiles/Profil_DS.json (poprzedni ogólny plik pozostaje zachowany).
+   Wczytaj zapisany profil, zapisz i wyeksportuj go: pobierany plik ma nazwę Profil_DS.json.
+   Zapisz drugi profil pod inną nazwą, zamknij i uruchom program. Oba JSON mają pozostać,
+   a Wczytaj zapisany profil przywrócić ostatni. Import Profil_DS.json ma znowu go wybrać.
+2. Otwórz bibliotekę słowników. Przykładowe wersje mają czytelne ścieżki, np.
+   dictionaries/ethics-in-the-loop/correction-pl/ethics-in-the-loop-pl-v2.json.
+   Każda dokładna edycja powinna występować na liście raz. Starsze katalogi hashy
+   mogą pozostać dla zgodności z zapisanymi odwołaniami. Powtórny import profilu
+   nie powinien dodawać duplikatów. Instrukcja „Kopie zapasowe i przenoszenie pracy”
+   jest dostępna również w pomocy offline.
+3. Przy działającej Ollama/qwen3:8b ponów korektę S2E6 z aktualnego canonical JSON
+   i tym samym wybranym słownikiem. Zaznacz nową próbę. Większy odrzucony fragment
+   może zostać przeliczony w mniejszych częściach; zajmie to więcej czasu, bez zmiany
+   limitów bezpieczeństwa. Oczekiwany jest wynik do ręcznego przeglądu, nie streszczenie.
+   Przy błędzie prześlij techniczny komunikat z licznikami expected/received/allowed
+   lub informacją o limicie prób. Nie trzeba przesyłać pełnej odpowiedzi modelu.
 
-Odpowiedz PASS/FAIL dla 1–3, a dla obu plików podaj liczniki zmian/ostrzeżeń/nowych
-odpowiedzi oraz ocenę przydatności korekt. Przy błędzie dołącz techniczny JSON/kod.
-Nie musisz testować kasowania outputs: test automatyczny sprawdza jego usunięcie i zmianę
-katalogu wersji. Zachowaj swoje wyniki do porównania. Raport instalacji jest opcjonalny.
+Podaj PASS/FAIL dla 1–3, liczbę zmian i ostrzeżeń S2E6 oraz nowe odpowiedzi API.
+Sprawdź ręcznie przydatność i wierność proponowanych zmian. Poprawne przejście walidacji
+nie jest oceną jakości językowej. Nie usuwaj outputs: wcześniejsze wyniki mogą się przydać.

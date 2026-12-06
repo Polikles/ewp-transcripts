@@ -1,5 +1,8 @@
 # Zapisana praca i porządkowanie
 
+Pełną procedurę opisuje [Kopie zapasowe i przenoszenie pracy](backups.md).
+
+
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Wybierz katalog wyników i zapisu: Pozostaw opcjonalny katalog pusty, aby zapisywać nowe pliki stanu pracy w katalogu wyników, lub wybierz osobny katalog zapisów i kopii zapasowych.

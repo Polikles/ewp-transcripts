@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -203,6 +204,24 @@ class GuiDictionaryController:
             item["hidden"] = bool(
                 self._library and self._library.hidden(item["path"], item["sha256"])
             )
+        # Legacy hash directories remain readable for old workspace references, while
+        # the list presents one exact edition, preferring its human-readable path.
+        items.sort(
+            key=lambda item: (
+                any(
+                    part == ".editions" or re.fullmatch(r"[a-f0-9]{64}", part)
+                    for part in Path(item["path"]).parts
+                ),
+                item["path"],
+            )
+        )
+        unique: dict[str, dict[str, Any]] = {}
+        for item in items:
+            if item["sha256"] in unique:
+                unique[item["sha256"]]["hidden"] |= item["hidden"]
+            else:
+                unique[item["sha256"]] = item
+        items = list(unique.values())
         if not include_hidden:
             items = [item for item in items if not item["hidden"]]
         return {"catalog_directory": str(root), "count": len(items), "items": items}

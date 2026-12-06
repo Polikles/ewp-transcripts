@@ -399,7 +399,7 @@ def test_import_failure_does_not_publish_partial_work_or_preferences(
 
     def fail_profile_commit(source, destination):
         nonlocal failed
-        if Path(destination) == service.path and not failed:
+        if Path(destination) == service.profile_path(document["name"]) and not failed:
             failed = True
             raise OSError("synthetic publication failure")
         return replace(source, destination)

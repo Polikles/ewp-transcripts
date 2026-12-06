@@ -44,7 +44,7 @@ def request(count=600):
     )
 
 
-def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema"):
+def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema", drift_limit=None):
     calls = []
     accepted = []
 
@@ -76,6 +76,11 @@ def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema"):
                 for b in task["editable_speaker_blocks"]
             }
         }
+        if drift_limit is not None and count > drift_limit:
+            first = max(
+                answer["corrected_blocks"], key=lambda k: len(answer["corrected_blocks"][k].split())
+            )
+            answer["corrected_blocks"][first] = "tekst"
         return {
             "model": "synthetic:local",
             "done": True,
@@ -268,3 +273,26 @@ def test_owned_block_parts_retain_the_selected_dictionary_terms():
         assert terms["dictionary_id"] == "synthetic-v1"
         assert terms["sha256"] == "d" * 64
         assert terms["terms"] == [{"source": "transkrypcjaa", "target": "transkrypcja"}]
+
+
+def test_ollama_retries_drift_with_smaller_parts_without_weakening_validation():
+    service, calls, accepted = provider(drift_limit=100)
+    result = service.correct(request(), timeout_seconds=30)
+    assert len(result.corrected_text.split()) == 600
+    assert len(calls) == 9 and service.completed_responses == 6
+    assert [c.start_index for c in result.proposed_changes] == [0, 199, 398, 597]
+
+
+def test_drift_retry_budget_reports_safe_counts_and_retains_source(monkeypatch):
+    monkeypatch.setattr(ollama_correction, "MAX_CALLS", 2)
+    service, calls, accepted = provider(drift_limit=10)
+    original = request()
+    before = original.model_dump_json()
+    with pytest.raises(PermanentCorrectionProviderError) as failure:
+        service.correct(original, timeout_seconds=30)
+    message = str(failure.value)
+    assert "OLLAMA_CORRECTION_LIMIT" in message and "block_token_drift" in message
+    assert "expected=" in message and "received=" in message and "allowed=" in message
+    assert "LM Studio" not in message and "transkrypcjaa" not in message
+    assert len(calls) == 2 and service.completed_responses == 0
+    assert original.model_dump_json() == before
