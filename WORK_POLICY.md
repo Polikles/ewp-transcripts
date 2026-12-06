@@ -8,23 +8,29 @@ an instruction to update download links is not blanket editorial permission. Pre
 approved text; no implementation notes/private-conversation references in public copy.
 See docs/PAGES.md. This rule takes precedence over broader earlier website-update instructions.
 
-# Current — E05 real block-map model PASS; 0.29.4 qualification, 2026-12-06
+# Current — E05 Ollama0.29.4 READY; v3 actual model PASS, 2026-12-06
 
-Received v3 metadata verified against exact source-module SHA: typo repaired; five/six-turn and
-600word/50turn cases all VALIDATED, exact required IDs in six total replies. Owner permits using
-the two supplied published canonical sources for trials; keep their text outside Git/CI/kits.
+Received v3 metadata matches exact protocol-module SHA: known typo repaired; five/six-turn and
+600word/50turn cases all VALIDATED, six replies with exact required IDs. Owner authorizes using
+both supplied published canonical sources for trials; keep their text outside Git/CI/kits.
 Earlier LM Studio compact/plain-JSON/local binding safeguards reviewed and retained. Ollama-only
-required IDs preserve repeated turns; strict fidelity/speaker/parent checks and bounded context
-remain. No missing-block fill, source truncation, cloud fallback or VRAM increase.
-Unique0.29.4 packages that exact source; full qualification/delivery PENDING. Gate1598PASS/31SKIP/
-2known warnings; integration20PASS/4deselected. FreshDec6 exact154PyPI/9Ollama OSV: no new IDs;
-current external0.40.21/native versions unchanged, four pins unchanged; no dependency added.
-NEXT finish browser/native/build/ninecrypto and owner ZIP; then only two-full-source GUI trial,
-model-list-on-open/save/reopen. Do not repeat successful short/translation/ASR/filter/uninstall.
-Checkpoint docs/checkpoints/2026-12-06-ollama-block-map-candidate.md + evidence. Public0.28.2/site/
-report/policy/oldZIPs unchanged; no app Release/tag/Pages approval. Advanced prompts TODO retained.
-No subagents; temporary test data under own scratch, preserve content-free proof then clean up.
-Earlier current blocks below are dated history.
+required per-turn IDs, strict faithful/speaker/parent checks and bounded context retained. No
+missing-block fill, source truncation, cloud fallback or VRAM increase. Old revisions/cache kept.
+Candidate0.29.4 source3b9dc19fb57fa74315fddef9ad11aead492e0830/run47635550649 all4jobs SUCCESS.
+Gate1598PASS/31SKIP/2known warnings; integration20PASS/4deselected; browser16PASS; loopbackCLI known
+PLtypo1edit/8words/source/once-consent PASS. Windows wrapperSelfTest10modes/wizard52/filesystem19/
+six desktop phases/AMD library import PASS. Nine final crypto subjects independently verified;
+514Git source/control blobs/eight upstream licenses/exact v3-tested module/eight native JSON PASS.
+FreshDec6 exact154PyPI/9Ollama OSV no new IDs; external0.40.21/native/ML/model/toolchain pins unchanged.
+ZIP deliveries/ewp-ollama-0.29.4/EwP-Ollama-0.29.4.zip,136409084B,
+SHA2564dff05f615076033d368ff52516fd2aa460209288aeee6ca406ffefb0fda05e7;12members/CRC/hash/source PASS.
+NEXT OWNER: included TEST-PL1–3; update, open both model lists, fresh-correct the two full canonical
+sources, inspect faithful text/speaker preservation, save/reopen. Full-source real-model acceptance
+PENDING. No repeat of known typo/model install/ASR/translation/filter/uninstall or outputs deletion.
+Checkpoint docs/checkpoints/2026-12-06-ollama-block-map-candidate.md + evidence; proof/methods
+outside Git deliveries/ewp-ollama-candidate-0.29.4-3b9dc19. Public0.28.2/site/report/policy/oldZIPs
+unchanged; no Release/tag/Pages approval. Advanced prompt/profile/export/reset TODO and backlog kept.
+No subagents; own temporary tooling/test state removed after durable proof. Earlier blocks history.
 
 # Current — E05 block-map probe v3 READY, Windows20PASS; source Unreleased, 2026-12-05
 

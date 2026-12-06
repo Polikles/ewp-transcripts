@@ -49,7 +49,7 @@ owner0.29.1 real CLI correction/translation and GUI translation also pass. Quali
 confirms fresh API replies; the returned diagnostic identifies prompt sensitivity and HTTP context
 limits.0.29.3 passes actual typo repair but full sources expose a multi-turn response mismatch.
 The required block-ID contract passes all four actual v3 model cases; candidate 0.29.4 now
-packages that exact fix for full-source GUI acceptance, tracked in
+is qualified and ready with that exact fix for full-source GUI acceptance, tracked in
 [the checkpoint](checkpoints/2026-12-06-ollama-block-map-candidate.md). Other retained topics remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:
@@ -88,7 +88,7 @@ combined owner testing passed. Future Store integration reuses the same policy.
 | STORE-01: MSIX / Microsoft Store | Independent distribution in addition to EXE; solo individual account, Store signing/update delivery, optional local-model wizard and separate cloud/local hardware listing. [Research plan](MSIX_STORE_PLAN.md); no Store publication yet. |
 | HWPOL-01: shared hardware policy | Reconcile EXE/Store diagnostics with current documented recommendations: 8+ cores, 32 GB RAM, RTX 30xx+ and 12+ GB VRAM. Keep actual architecture/driver/runtime checks distinct from advice; no physical qualification claim. |
 | INST-01: quick update | Version-aware quick update / repair-reinstall / newer-installer entry; Other actions opens the full wizard. |
-| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; real0.29.1 CLI/translation PASS; 0.29.3 typo repair PASS/full sources fail turn count; owned-block-map v3 model PASS; 0.29.4 candidate/full-source acceptance next. LM Studio/OpenRouter remain available. |
+| Ollama/local API adapters | E05 implemented/automatically qualified: native local text API and EN/PL setup. Owner0.29.0 install/standalone/metadata PASS; real0.29.1 CLI/translation PASS; 0.29.3 typo repair PASS/full sources fail turn count; owned-block-map v3 model PASS; 0.29.4 qualified/ready, full-source acceptance pending. LM Studio/OpenRouter remain available. |
 | Advanced local model settings | Optional advanced-settings toggle; editable/exportable/profile-persisted correction/translation prompts with reset to preserved defaults and provenance/resume binding. |
 | Alignment/timing | Focused improvements only; no manual timing override editor. |
 | Core CLI directory discovery | FR-A05/ADR-0017: content-based ffprobe discovery, safe non-media skips/probe reuse. Follow with documentation/CLI pipeline review. The installed app must continue to expose CLI usage. |

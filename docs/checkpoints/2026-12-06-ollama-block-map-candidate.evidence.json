@@ -272,11 +272,74 @@
       "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
       "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
       "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
+    },
+    "ollama_latest": {
+      "version": "v0.40.21",
+      "published_at": "2026-12-04T03:20:31Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
     }
   },
   "app_candidate": "0.29.4",
-  "candidate_qualification": "PENDING",
+  "candidate_qualification": "READY; local/browser/CLI/Windows/native/final-byte crypto and owner ZIP verified",
   "real_source_model_trial": "PENDING; VM has no Ollama GPU service",
   "public_version_unchanged": "0.28.2",
-  "website_changed": false
+  "website_changed": false,
+  "source_commit": "3b9dc19fb57fa74315fddef9ad11aead492e0830",
+  "CI": {
+    "run_id": 47635550649,
+    "url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47635550649",
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "Windows_wrapper_cases": 10,
+    "Windows_wrapper_seconds": 12.56,
+    "wizard_checks": 52,
+    "filesystem_cases": 19,
+    "filesystem_seconds": 39.72,
+    "desktop_phases": 6,
+    "desktop_seconds": 85.09,
+    "AMD_library_import_seconds": 37.37,
+    "scope": "Model-free native Windows; not physical GPU inference or whole-egress qualification"
+  },
+  "browser": {
+    "result": "PASS",
+    "scenarios": 16,
+    "javascript_errors": 0,
+    "external_page_requests": 0,
+    "scope": "Synthetic loopback only"
+  },
+  "CLI": {
+    "result": "PASS",
+    "source_words": 8,
+    "substitutions": 1,
+    "source_unchanged": true,
+    "once_consent_not_persisted": true,
+    "scope": "Synthetic loopback fixture; no real inference"
+  },
+  "independent_verification": {
+    "result": "PASS",
+    "verified_crypto_subjects": 9,
+    "source_blobs": 514,
+    "unchanged_upstream_license_files": 8,
+    "native_json_reports": 8,
+    "exact_real_model_probe_module": "PASS",
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced"
+  },
+  "installer": {
+    "bytes": 142474574,
+    "sha256": "e2d34c027fdfad1ac70cd1e8036b9577e15bf37af08adbfa975eed5bbf54c8d5"
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.4/EwP-Ollama-0.29.4.zip",
+    "bytes": 136409084,
+    "sha256": "4dff05f615076033d368ff52516fd2aa460209288aeee6ca406ffefb0fda05e7",
+    "members": 12,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "proof_directory": "deliveries/ewp-ollama-candidate-0.29.4-3b9dc19",
+  "owner_followup": "TEST-PL steps1-3: restored model lists; fresh full-source correction and speaker/text review; save/reopen. No repeated short/model-install/ASR/translation/filter/uninstall campaign."
 }
