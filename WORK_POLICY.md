@@ -18,10 +18,25 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.29.9. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
+# Current — next sequence selected; fresh-session handoff, 2026-12-07
+
+Owner selects DOC-WORKFLOW-01 (ENPL workflow documentation + offline help) FIRST, then
+PRIV-LOC-01 (privacy-policy revision), then SEC-02 (applicable frameworks + separate security
+documentation, first local EN). Start workflow docs in the fresh session; not implemented yet.
+Prepare concrete reviewable drafts; policy/report publication still needs owner review/approval.
+No new release, website copy change, paid API/model test or broad regression campaign is requested.
+Public0.29.9/release/Pages COMPLETE; current public baseline0.29.9. Other backlog stays later.
+Latest local handoff /home/linuch/project-ewp/HANDOFF-NOWA-SESJA-2026-12-07.txt;
+startup prompt /home/linuch/project-ewp/PROMPT-NOWA-SESJA.txt. Read current TODO/roadmap, not stale
+NEXT instructions in old blocks. Checkpoint docs/checkpoints/2026-12-07-fresh-session-handoff.md.
+Workflow docs must actually render in the script-free offline help; web_guides.py escapes raw
+HTML and has no Mermaid renderer. Preserve CSP/no external dependencies; choose/test suitable
+representation, synchronize docs/gui and packaged guides. Artwork is not a blocker for this step.
+
 # Current — 0.29.9 release and live website COMPLETE, 2026-12-07
 
 Planning reconciled in docs/checkpoints/2026-12-07-plan-reconciliation.md; concise TODO/roadmap
-now exclude stale open history. No next feature batch is selected.
+now exclude stale open history. The selected sequence is workflow docs, policy, then frameworks.
 
 Owner Pages run47815464486 SUCCESS on metadata source87e9003eec5c56d1308df649101869973a40e814;
 build146616432739/deploy146616499686 both SUCCESS. All17live resources HTTP200 and exact

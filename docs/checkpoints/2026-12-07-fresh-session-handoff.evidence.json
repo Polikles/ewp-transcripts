@@ -1,0 +1,50 @@
+{
+  "schema": "ewp-fresh-session-handoff-v1",
+  "date": "2026-12-07",
+  "public_baseline": "0.29.9",
+  "selected_sequence": [
+    "DOC-WORKFLOW-01",
+    "PRIV-LOC-01",
+    "SEC-02"
+  ],
+  "implementation_started": false,
+  "public_release_and_pages_complete": true,
+  "policy_report_publication_approval_still_required": true,
+  "local_files": [
+    {
+      "path": "/home/linuch/project-ewp/HANDOFF-NOWA-SESJA-2026-12-07.txt",
+      "bytes": 13411,
+      "sha256": "5be6bd756d199a66378c34d4ed5c9ca94975653320860d960e15ab8cc253cec6"
+    },
+    {
+      "path": "/home/linuch/project-ewp/PROMPT-NOWA-SESJA.txt",
+      "bytes": 1787,
+      "sha256": "455f58289c345710521352bbdb7e87759873a5c29eb750e84a7db1821aa7dfdd"
+    },
+    {
+      "path": "/home/linuch/project-ewp/HANDOFF.md",
+      "bytes": 1010,
+      "sha256": "c61995ce39b3278c4b701cc67486c9c04fd839f1a6f4611cff971aba8ecc8293"
+    },
+    {
+      "path": "/home/linuch/project-ewp/PLAN-EwP-AKTUALNY.txt",
+      "bytes": 8530,
+      "sha256": "4f87a5b5ee557f3c39b843498fde4bd27c453ef9b6a89a0c930c6f8901ce0b4c"
+    }
+  ],
+  "prior_local_handoff": "/home/linuch/project-ewp/handoffs/HANDOFF-before-session-switch-2026-12-07.txt",
+  "checks": {
+    "selected_sequence_consistent": true,
+    "local_handoff_prompt_and_entry_point_present": true,
+    "local_markdown_targets_checked": 35,
+    "key_source_and_baseline_paths_checked": 12,
+    "prior_handoff_retained": {
+      "bytes": 82036,
+      "sha256": "6bb373d828287a0bc04c712518c07d1b0505a727047e23c0d43a3080bf09a0e0"
+    },
+    "public_0299_and_policy_report_sources_unchanged": true,
+    "only_planning_edits": true,
+    "diff_check": "PASS",
+    "scope": "Planning handoff consistency and local references only; no new application/model/OS/security qualification."
+  }
+}

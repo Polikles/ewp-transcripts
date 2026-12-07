@@ -27,9 +27,17 @@ resources. [Closure](checkpoints/2026-12-07-release-0299-pages-live.md).
 There is no remaining release/Pages action or requirement to repeat accepted tests. Future
 public changelogs compare against **0.29.9**, not the previous unpublished candidate.
 
-## Next selection and bounded follow-ups
+## Selected next sequence and other bounded follow-ups
 
-No next feature batch has been selected. These are retained options, not a newly approved order.
+The owner selected this order on 2026-12-07:
+
+1. DOC-WORKFLOW-01: described workflow documentation EN/PL and matching offline help.
+2. PRIV-LOC-01: privacy-policy revision, owner review and accurate publication/effective dates.
+3. SEC-02: applicable-framework review and separate security mapping/documentation, first local EN.
+
+Start with the workflow documentation. Selection authorizes preparation; it does not approve
+unwritten policy/report text or publish a release/site change. Other retained options below
+have no newly selected order. [Session handoff](checkpoints/2026-12-07-fresh-session-handoff.md).
 
 | Item | Scope | Responsibility / dependency |
 | --- | --- | --- |

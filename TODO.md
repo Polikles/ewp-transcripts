@@ -7,8 +7,19 @@ pending publisher/Pages action. [Closure](docs/checkpoints/2026-12-07-release-02
 This is the current action list. Earlier status narratives and unchecked historical steps are
 [archived exactly](archive/project-status/2026-12-07-plan-review/README.md).
 [Review/evidence](docs/checkpoints/2026-12-07-plan-reconciliation.md) explains the reconciliation.
-The [roadmap](docs/99-roadmap-v2.md) describes scope/dependencies. No next feature batch has yet
-been selected; the order within a group below is not a new implementation commitment.
+The [roadmap](docs/99-roadmap-v2.md) describes scope/dependencies.
+
+## Selected next sequence — 2026-12-07
+
+1. **DOC-WORKFLOW-01:** workflow documentation EN/PL and matching offline help.
+2. **PRIV-LOC-01:** privacy-policy revision after the workflow documentation; prepare reviewed
+   EN/PL text, preserve prior approved versions and obtain owner approval before publication.
+3. **SEC-02:** applicable-framework review, then separate local EN security mapping/documentation.
+   Review project-specific applicability/evidence/gaps first; owner review before publication.
+
+This selects the order, not a new release, website edit or approval of unwritten policy/report
+text. Start DOC-WORKFLOW-01 in the fresh session; it is authorized but not implemented yet.
+Other backlog items below remain later and have no newly selected relative order.
 
 ## Completed
 
@@ -28,7 +39,7 @@ been selected; the order within a group below is not a new implementation commit
 | E05 — Ollama | Optional local correction/translation, model discovery/selection, explicit installed-server start, response validation/retry/provenance and setup instructions. Full owner workflow accepted and public in 0.29.9. [Acceptance](docs/checkpoints/2026-12-07-ollama-owner-pass.md), [release](docs/checkpoints/2026-12-07-release-0299-pages-live.md). |
 | Durable profiles/dictionaries | Separate folders outside outputs, named profile files, readable dictionary folders, supplied dictionary editions, stable repeated import and backup/transfer instructions; public 0.29.9. Dictionary-assisted comparison was performed; it is not an independent linguistic-quality benchmark. [Backups](docs/gui/backups.md). |
 
-## Bounded follow-ups — not started
+## Documentation/policy sequence and other bounded follow-ups
 
 - [ ] **DOC-WORKFLOW-01:** Add a described workflow diagram to EN/PL user instructions and matching
   bundled help. Show local/cloud ASR, optional correction/translation, mandatory human review,
@@ -48,7 +59,7 @@ been selected; the order within a group below is not a new implementation commit
   and cumulative-changelog reviews still use retained evidence/manual assessment. Human acceptance
   stays explicit. Any workflow/cost/permission change requires a concrete reviewed proposal.
 
-## Research tracks — no implementation or publication selected
+## Research tracks — SEC-02 follows the selected documentation/policy sequence
 
 - [ ] **SEC-02:** Assess applicable frameworks, then prepare a separate local EN mapping
   (ISO 27001/42001, GDPR and justified additional candidates). Use project-specific applicability,
