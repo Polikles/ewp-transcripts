@@ -172,6 +172,62 @@ def _without_runtime(workspace: GuiWorkspaceDocument) -> GuiWorkspaceDocument:
     )
 
 
+def _profile_snapshots(
+    workspaces: tuple[GuiWorkspaceDocument, ...],
+) -> tuple[tuple[GuiWorkspaceDocument, ...], int]:
+    """Export one latest snapshot per identity; retain genuinely ambiguous ties.
+
+    Recovery and user-selected catalogs can both contain the same workspace. Their
+    timestamps describe successive saves, not separate workspaces. Equal-time
+    differing content cannot be ordered safely: retain that version under a stable
+    derived identity instead of dropping it or making our own export unimportable.
+    Original catalog files are never modified here.
+    """
+    groups: dict[str, list[GuiWorkspaceDocument]] = {}
+    for workspace in workspaces:
+        clean = _without_runtime(workspace)
+        groups.setdefault(clean.workspace_id, []).append(clean)
+    used = set(groups)
+    result = []
+    recovered = 0
+    for identifier, copies in groups.items():
+
+        def instant(item: GuiWorkspaceDocument) -> datetime:
+            value = item.saved_at
+            return (value if value.tzinfo else value.replace(tzinfo=UTC)).astimezone(UTC)
+
+        latest = max(instant(item) for item in copies)
+        variants = {}
+        for item in copies:
+            if instant(item) != latest:
+                continue
+            data = item.model_dump(mode="json")
+            data["saved_at"] = instant(item).isoformat()
+            encoded = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            variants[encoded] = item
+        for index, (encoded, item) in enumerate(sorted(variants.items())):
+            if index:
+                digest = hashlib.sha256(encoded.encode()).hexdigest()
+                salt = 0
+                while True:
+                    variant_id = str(
+                        uuid5(NAMESPACE_URL, f"ewp-profile-snapshot:{identifier}:{digest}:{salt}")
+                    )
+                    if variant_id not in used:
+                        break
+                    salt += 1
+                used.add(variant_id)
+                item = item.model_copy(
+                    update={
+                        "workspace_id": variant_id,
+                        "name": f"{item.name[:70]} · {variant_id[:8]}",
+                    }
+                )
+                recovered += 1
+            result.append(item)
+    return tuple(result), recovered
+
+
 class GuiProfileController:
     def __init__(
         self,
@@ -310,6 +366,10 @@ class GuiProfileController:
         workspaces: tuple[GuiWorkspaceDocument, ...],
         dictionary_paths: list[str],
     ) -> GuiUserProfile:
+        # Validate all copies before reconciliation, including copies not exported.
+        for workspace in workspaces:
+            _portable_workspace(workspace)
+        workspaces, _ = _profile_snapshots(workspaces)
         dictionaries = []
         for path in dict.fromkeys(dictionary_paths):
             exported = self.library.export_dictionary(path)
@@ -455,7 +515,8 @@ class GuiProfileController:
                 raise ValueError("Imported workspace identity catalog is invalid")
             UUID(source)
             UUID(target)
-        snapshots = [*profile.workspaces]
+        normalized, recovered_snapshots = _profile_snapshots(profile.workspaces)
+        snapshots = [*normalized]
         settings_id = str(uuid5(NAMESPACE_URL, "ewp-profile-settings:" + profile.name))
         add_settings = bool(profile.fields) and not any(
             item.workspace_id == settings_id for item in snapshots
@@ -536,12 +597,17 @@ class GuiProfileController:
         if profile.dictionaries:
             preferences["dictionaryDirectory"] = str(self.dictionary_directory)
         restored = profile.model_copy(
-            update={"preferences": GuiPreferences.model_validate(preferences)}
+            update={
+                "preferences": GuiPreferences.model_validate(preferences),
+                "workspaces": normalized,
+            }
         )
         plan(profile_path, restored.model_dump(mode="json"))
         writes[self.selection_path] = self._selection(profile_path)
         _publish_import(writes)
         return {
+            "consolidated_workspaces": len(profile.workspaces) - len(normalized),
+            "recovered_snapshots": recovered_snapshots,
             "profile": restored.model_dump(mode="json"),
             "filename": profile_path.name,
             "imported_workspaces": len(imported),

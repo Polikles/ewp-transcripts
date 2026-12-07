@@ -53,6 +53,10 @@ function installOllamaControls(form, prefix) {
   refresh.type = "button";
   refresh.id = `${prefix}-ollama-refresh`;
   refresh.textContent = "Refresh model list";
+  const start = document.createElement("button");
+  start.type = "button";
+  start.id = `${prefix}-ollama-start`;
+  start.textContent = "Start Ollama";
   const status = document.createElement("p");
   status.id = `${prefix}-ollama-status`;
   status.setAttribute("role", "status");
@@ -64,7 +68,7 @@ function installOllamaControls(form, prefix) {
   guide.target = "_blank";
   guide.rel = "noopener noreferrer";
   guide.textContent = "Install and configure Ollama";
-  box.append(label, select, refresh, status, hint, guide);
+  box.append(label, select, refresh, start, status, hint, guide);
   model.after(box);
   let generation = 0;
   let loading = false;
@@ -81,6 +85,7 @@ function installOllamaControls(form, prefix) {
     box.hidden = !["ollama", "lm-studio"].includes(provider.value);
     refresh.disabled = false;
     hint.hidden = guide.hidden = provider.value !== "ollama";
+    start.hidden = provider.value !== "ollama";
     confirmation.checked = false;
   }
   for (const node of [provider, endpoint, remote]) {
@@ -136,6 +141,22 @@ function installOllamaControls(form, prefix) {
     }
   }
   refresh.addEventListener("click", loadModels);
+  start.addEventListener("click", async () => {
+    const current = generation;
+    const address = endpoint.value.trim();
+    start.disabled = refresh.disabled = true;
+    status.textContent = "Starting Ollama…";
+    try {
+      await queuePost("/api/v1/ollama/start", {endpoint: address});
+      if (current !== generation || provider.value !== "ollama" || endpoint.value.trim() !== address) return;
+      await loadModels();
+    } catch (error) {
+      if (current === generation) status.textContent = error.message;
+    } finally {
+      start.disabled = false;
+      if (!loading) refresh.disabled = false;
+    }
+  });
   const settings = form.querySelector("details.provider-settings");
   settings.addEventListener("toggle", () => {
     // Opening the settings is an explicit discovery action after restoration.

@@ -8,6 +8,11 @@ Lokalny profil znajduje się w `profiles/<nazwa profilu>.json` obok katalogu ins
 
 Profil zawiera preferencje, własne palety, nazwane lokalizacje, wpisy katalogu zapisanej pracy i ustawienia workflow. Przy zaznaczonym **Dołącz słowniki do profilu** zawiera też dostępne lub wskazane wersje słowników. Nie zawiera nagrań, plików transkrypcji i wyników, kluczy API, zgód na przetwarzanie ani działających procesów. Wpisy katalogu nadal odwołują się do plików, które trzeba skopiować osobno.
 
+Jeśli kilka katalogów zawiera ten sam obszar pracy, profil obejmuje jego najnowszy zapis.
+Różne kopie o identycznej dacie zapisu pozostają osobnymi, rozróżnialnymi pozycjami.
+Import starszego profilu tak samo porządkuje powtarzające się kopie. Pliki w katalogach lokalnych
+nie są usuwane, a istniejący lokalny zapis jest zachowywany zamiast nadpisywany.
+
 Aby przenieść profil:
 
 1. Zapisz pracę. W Ustawienia i informacje podaj nazwę profilu, wybierz dołączenie słowników i użyj **Eksportuj profil**. Zachowaj pobrany JSON z nazwą profilu w folderze kopii z datą.

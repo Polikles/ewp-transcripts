@@ -1,26 +1,25 @@
-EwP 0.29.7 — czytelne profile/słowniki i korekta S2E6
+EwP 0.29.8 — import profilu, uruchamianie Ollama i ochrona liczb
 
-Zachowaj dotychczasowe profile, słowniki i wyniki. Nie trzeba ponawiać ASR,
-tłumaczenia, krótkich prób modelu, filtra ani odinstalowania.
+Nie trzeba ponawiać ASR, tłumaczenia, krótkich prób, filtra ani odinstalowania.
+Zachowaj kopię profilu i zapisanej pracy. Nie usuwaj outputs ani swoich słowników.
 
-1. Zaktualizuj EwP do 0.29.7. Istniejący zapis Profil_DS powinien być dostępny jako
-   profiles/Profil_DS.json (poprzedni ogólny plik pozostaje zachowany).
-   Wczytaj zapisany profil, zapisz i wyeksportuj go: pobierany plik ma nazwę Profil_DS.json.
-   Zapisz drugi profil pod inną nazwą, zamknij i uruchom program. Oba JSON mają pozostać,
-   a Wczytaj zapisany profil przywrócić ostatni. Import Profil_DS.json ma znowu go wybrać.
-2. Otwórz bibliotekę słowników. Przykładowe wersje mają czytelne ścieżki, np.
-   dictionaries/ethics-in-the-loop/correction-pl/ethics-in-the-loop-pl-v2.json.
-   Każda dokładna edycja powinna występować na liście raz. Starsze katalogi hashy
-   mogą pozostać dla zgodności z zapisanymi odwołaniami. Powtórny import profilu
-   nie powinien dodawać duplikatów. Instrukcja „Kopie zapasowe i przenoszenie pracy”
-   jest dostępna również w pomocy offline.
-3. Przy działającej Ollama/qwen3:8b ponów korektę S2E6 z aktualnego canonical JSON
-   i tym samym wybranym słownikiem. Zaznacz nową próbę. Większy odrzucony fragment
-   może zostać przeliczony w mniejszych częściach; zajmie to więcej czasu, bez zmiany
-   limitów bezpieczeństwa. Oczekiwany jest wynik do ręcznego przeglądu, nie streszczenie.
-   Przy błędzie prześlij techniczny komunikat z licznikami expected/received/allowed
-   lub informacją o limicie prób. Nie trzeba przesyłać pełnej odpowiedzi modelu.
+1. Zaktualizuj EwP. Zapisz i wyeksportuj swój Profil_DS, a następnie zaimportuj ten
+   sam JSON dwa razy. Zamknij i uruchom EwP, ponów import. Nazwa pliku ma pozostać
+   Profil_DS.json, bez błędu konfliktu i nowych duplikatów po kolejnych importach.
+   Bieżąca praca i słowniki mają pozostać. Jeśli masz wcześniejszy profil, który
+   powodował błąd, sprawdź także jego import bez usuwania zapisów pracy.
+2. Zamknij Ollama z zasobnika, pozostawiając EwP uruchomione. W Ustawieniach dostawcy
+   dla Ollama kliknij „Uruchom Ollama”. Lista modeli ma się wczytać bez terminala,
+   UAC ani pobierania. Powtórne kliknięcie nie powinno uruchomić drugiego serwera.
+   Kontrola odświeżenia jest dostępna przy korekcie i tłumaczeniu. Przycisk uruchamia
+   sam serwer, więc nie musi pojawić się ikona Ollama w zasobniku. Możesz potem
+   zakończyć uruchomiony tak proces ollama.exe w Menedżerze zadań.
+3. Ponów korektę S2E6 na tym samym modelu i ze słownikiem v2, zaznaczając nową próbę.
+   Sprawdź propozycję ręcznie, zwłaszcza liczby. Wynik może wymagać więcej mniejszych
+   wywołań, ale limity i kontrola liczb pozostają. Jeśli model nadal zmienia liczby,
+   oczekiwane jest odrzucenie odpowiedzi, nie przyjęcie niebezpiecznej korekty.
+   Przy FAIL prześlij komunikat techniczny z source_count/received_count/first_difference
+   albo informacją o limicie. Nie trzeba przesyłać pełnej odpowiedzi modelu.
 
-Podaj PASS/FAIL dla 1–3, liczbę zmian i ostrzeżeń S2E6 oraz nowe odpowiedzi API.
-Sprawdź ręcznie przydatność i wierność proponowanych zmian. Poprawne przejście walidacji
-nie jest oceną jakości językowej. Nie usuwaj outputs: wcześniejsze wyniki mogą się przydać.
+Podaj wersję i PASS/FAIL dla 1–3 oraz przy wyniku korekty liczbę zmian i ostrzeżeń.
+Testy automatyczne dowodzą zachowania mechanizmu, nie jakości konkretnego modelu.

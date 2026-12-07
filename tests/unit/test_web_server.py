@@ -1943,6 +1943,32 @@ def test_ollama_model_list_requires_csrf_and_reads_only_metadata(monkeypatch, to
 
 
 @pytest.mark.parametrize("token", ["expected", "wrong"])
+def test_ollama_start_requires_csrf_before_launch(monkeypatch, token):
+    start = Mock(return_value={"status": "started"})
+    monkeypatch.setattr("ewp_transcripts.web_server.start_local_ollama", start)
+    body = b'{"endpoint":"http://127.0.0.1:11434"}'
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(server_port=8765, gui_csrf_token="expected")
+    handler.path = "/api/v1/ollama/start"
+    handler.headers = Message()
+    for name, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": str(len(body)),
+        "X-EWP-CSRF": token,
+    }.items():
+        handler.headers[name] = value
+    handler.rfile = BytesIO(body)
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == (200 if token == "expected" else 403)
+    assert start.call_count == (1 if token == "expected" else 0)
+    if token == "expected":
+        start.assert_called_once_with("http://127.0.0.1:11434")
+
+
+@pytest.mark.parametrize("token", ["expected", "wrong"])
 def test_lm_studio_catalog_is_csrf_guarded_metadata_only(monkeypatch, token):
     lookup = Mock(return_value=[{"id": "alpha"}])
     monkeypatch.setattr("ewp_transcripts.web_server.available_lm_studio_models", lookup)

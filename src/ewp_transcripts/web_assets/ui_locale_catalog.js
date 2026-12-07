@@ -2664,11 +2664,23 @@ guiPolishErrorDescriptions.set("GUI_OLLAMA_ENDPOINT_INVALID", "Nieprawidłowy ad
 for (const [en,pl] of [
   ["Available local models", "Dostępne modele lokalne"],
   ["Refresh model list", "Odśwież listę modeli"],
+  ["Start Ollama", "Uruchom Ollama"],
+  ["Starting Ollama…", "Uruchamianie Ollama…"],
+  ["Repeated workspace snapshots were merged using the latest save.", "Powtarzające się kopie obszaru pracy scalono według najnowszego zapisu."],
+  ["Different snapshots with the same save time were preserved as separate workspaces.", "Różne kopie z tą samą datą zapisu zachowano jako osobne obszary pracy."],
   ["Local model list loaded; check connection", "Lista modeli wczytana. Sprawdź połączenie"],
   ["No local models found. Install or load a text model in the selected server, then refresh this list.", "Brak modeli lokalnych. Zainstaluj lub wczytaj model tekstowy w wybranym serwerze i odśwież listę."],
   ["The model returned the text unchanged; manual review is still required.", "Model zwrócił tekst bez zmian. Nadal wymaga on ręcznego sprawdzenia."]
 ]) guiPolish.set(en, pl);
 guiPolishErrorDescriptions.set("GUI_LOCAL_ENDPOINT_INVALID", "Nieprawidłowy adres lokalnego serwera modeli.");
+for (const [code, text] of [
+  ["OLLAMA_NOT_INSTALLED", "Nie znaleziono Ollama w standardowym folderze instalacji. Zainstaluj ją lub uruchom ręcznie."],
+  ["OLLAMA_START_PLATFORM", "Na tym systemie uruchom Ollama ręcznie."],
+  ["OLLAMA_START_ADDRESS", "Aby uruchomić Ollama, wybierz domyślny adres lokalny."],
+  ["OLLAMA_START_BUSY", "Trwa uruchamianie Ollama. Poczekaj."],
+  ["OLLAMA_START_FAILED", "Nie udało się uruchomić Ollama. Uruchom ją ręcznie i odśwież listę modeli."],
+  ["OLLAMA_START_TIMEOUT", "Ollama jeszcze nie odpowiada. Za chwilę odśwież listę modeli."]
+]) guiPolishErrorDescriptions.set(code, text);
 
 for (const [en,pl] of [
   ["Start a new correction attempt without saved model responses.", "Rozpocznij nową próbę korekty bez zapisanych odpowiedzi modelu."],

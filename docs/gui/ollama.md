@@ -48,6 +48,15 @@ If the API is unavailable, start Ollama. With the standalone CLI, `ollama serve`
 server in the current terminal. An address-in-use error normally means another instance is
 already running. See the [Windows instructions](https://docs.ollama.com/windows).
 
+On Windows, **Start Ollama** starts the installed command-line server in the background
+at the default local address and refreshes the model list when ready. It checks the standard
+per-user or Program Files installation folder; for a custom installation, start Ollama manually.
+This explicit action needs no administrator rights, sets cloud features off for the new process
+and binds it to loopback. It does not install Ollama, download/load a model, or alter a running
+server. The server is separate from EwP; closing EwP does not explicitly stop it. To stop a
+server started this way, close its `ollama.exe` process in Task Manager; normal Ollama tray
+controls are available when you start the vendor's desktop application instead.
+
 ## Download a model and try it outside EwP
 
 For a first functional test, use the local tag `qwen3:8b`. It is an example, not a guarantee
@@ -108,6 +117,13 @@ number of local model calls; context/VRAM settings are not automatically increas
 Saved work keeps the provider, endpoint and model, while transfer confirmations are reset.
 Model changes during an operation stop it. A changed advertised model digest also changes
 the operation's resume identity; do not mix old resumable state with updated weights.
+
+Numbers written as digits must retain their exact notation, including decimal separators.
+This safeguard applies to Ollama, LM Studio and cloud correction. A model that changes a number
+has its response rejected. Ollama can retry a smaller span within the existing time/call limit;
+if it still changes the number, use another model or correct that text manually. EwP does not
+silently replace the model's answer with an unchanged source or accept a changed value.
+Failed numeric replies are not saved as reusable Ollama correction responses.
 
 ## Use the installed EwP CLI
 

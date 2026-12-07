@@ -53,6 +53,8 @@ async function applyUserProfile(payload) {
   userProfileStatus.textContent = "Profile loaded. Open Saved work & cleanup to select a restored workspace. Missing recordings or outputs must be restored before loading that workspace. The active queue and editor are unchanged.";
   for (const [count, text] of [
     [payload.preserved_workspaces, "Existing saved work was preserved."],
+    [payload.consolidated_workspaces, "Repeated workspace snapshots were merged using the latest save."],
+    [payload.recovered_snapshots, "Different snapshots with the same save time were preserved as separate workspaces."],
     [payload.renamed_workspaces, "Distinct workspaces with the same name received a unique name."]
   ]) {
     if (count) { const note=document.createElement("span"); note.textContent=text; userProfileStatus.append(" ",note); }

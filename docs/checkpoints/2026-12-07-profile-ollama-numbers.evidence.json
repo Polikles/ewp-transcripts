@@ -1,0 +1,92 @@
+{
+  "candidate": "0.29.8",
+  "status": "local verification complete; browser/native/build/final crypto in progress",
+  "public_baseline": "0.28.2",
+  "public_release_approved": false,
+  "website_changed": false,
+  "owner_results": {
+    "chosen_profile_filename": "PASS",
+    "readable_dictionary_folders": "PASS",
+    "repeat_profile_import": "FAIL reported0.29.7; follow-up implemented",
+    "S2E6": "numeric guard rejected model reply; exact changed literal unknown",
+    "previous_passes": "retained; no broad campaign repeated"
+  },
+  "local": {
+    "gate": {
+      "passed": 1649,
+      "skipped": 32,
+      "warnings": 2,
+      "lint_format_mypy": "PASS"
+    },
+    "integration": {
+      "passed": 20,
+      "deselected": 4
+    },
+    "storage_browser": {
+      "scenarios": 11,
+      "result": "PASS"
+    },
+    "profile_browser": {
+      "scenarios": 8,
+      "result": "PASS"
+    },
+    "full_source_replay": {
+      "scope": "Owner canonical in memory only; no real inference/network/consent/output/resume write; source unchanged",
+      "checks": [
+        {
+          "mode": "echo",
+          "result": "PASS",
+          "unchanged_words": 4085,
+          "calls": 25,
+          "injected_rejections": 0,
+          "validated_replies": 25
+        },
+        {
+          "mode": "injected numeric change then smaller-part echo",
+          "result": "PASS",
+          "unchanged_words": 4085,
+          "calls": 39,
+          "injected_rejections": 7,
+          "validated_replies": 32
+        }
+      ]
+    },
+    "limitations": "No real Ollama inference, physical AMD, full-process egress or quality verdict"
+  },
+  "components": {
+    "reviewed_at": "2026-12-07T09:23:23.507005+00:00",
+    "exact_pypi_versions": 154,
+    "new_ids": [],
+    "external_ollama_new_ids": [],
+    "dotnet": {
+      "latest-sdk": "10.0.404",
+      "latest-runtime": "10.0.15",
+      "latest-release": "10.0.15"
+    },
+    "webview_sdk_latest_stable": "1.0.4370.26",
+    "uv_latest": "0.13.13",
+    "pins": {
+      "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
+      "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
+      "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
+      "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
+    },
+    "new_production_dependencies": false,
+    "baseline": "docs/checkpoints/2026-12-05-ollama-components.md"
+  },
+  "unchanged_boundaries": [
+    "shared numeric literal rules",
+    "original parent/speaker/drift validation",
+    "16 calls/shared deadline",
+    "ML/native/model/toolchain pins",
+    "approved reportv20/policyv2",
+    "public website/version0.28.2",
+    "prior delivered bytes"
+  ],
+  "pending": [
+    "Final browser run",
+    "Windows synthetic launcher and native workflow",
+    "Final source/artifact/9subject verification",
+    "Owner repeat profile import/start installed Ollama/S2E6 model trial"
+  ]
+}

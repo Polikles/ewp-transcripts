@@ -4,6 +4,12 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.8 — 2026-12-07
+
+- Reconcile snapshots of the same workspace across save catalogs before exporting a profile and when importing older profiles. Use the latest save, preserve differing equal-time copies under stable distinct identities and keep repeated imports idempotent without overwriting local work.
+- Add an explicit Start Ollama control for the default local Windows server. Start only an installed executable, with cloud features disabled and loopback binding; refresh model metadata after readiness without installing or loading a model.
+- Preserve numeric literals during Ollama correction before caching replies, retry rejected spans within the existing request/time budget and revalidate the combined result. Keep the shared LM Studio/cloud numeric guard and add content-free failure counts and a clearer Polish explanation.
+
 ## 0.29.7 — 2026-12-06
 
 - Recheck each original speaker turn after combining native or adaptive correction parts, so individually valid pieces cannot cumulatively exceed the existing token-drift limit. Reject cross-speaker changes and bind this validation policy to resume provenance.

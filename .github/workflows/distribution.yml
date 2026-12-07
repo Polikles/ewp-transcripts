@@ -65,7 +65,7 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'Ollama wrapper self-test failed'}
           python -m pip install --disable-pip-version-check pytest==9.1.1
           if($LASTEXITCODE -ne 0){throw 'Pinned test tool preparation failed'}
-          python -m pytest -q tests/unit/test_ollama_windows.py
+          python -m pytest -q tests/unit/test_ollama_windows.py tests/unit/test_ollama_launcher.py tests/unit/test_ollama_launcher_windows.py
           if($LASTEXITCODE -ne 0){throw 'Ollama wrapper Windows modes failed'}
   build:
     # Standard public-repository runners are free; private use needs owner billing review.

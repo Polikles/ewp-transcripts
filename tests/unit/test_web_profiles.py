@@ -411,13 +411,141 @@ def test_import_failure_does_not_publish_partial_work_or_preferences(
     assert failed and after == before
 
 
-def test_ambiguous_snapshot_is_rejected_without_partial_catalog_changes(tmp_path):
+def test_equal_time_conflicting_snapshots_are_preserved_with_stable_identity(tmp_path):
     service = controller(tmp_path)
     document = owner_profile()
     document["workspaces"].append({**document["workspaces"][0], "name": "Different snapshot"})
-    with pytest.raises(ValueError, match="conflicting snapshots"):
-        service.restore(document)
-    assert not list(tmp_path.rglob("*.json"))
+    result = service.restore(document)
+    before = service.workspaces.documents()
+    assert result["recovered_snapshots"] == 1 and len(before) == 2
+    assert len({item.workspace_id for item in before}) == 2
+    assert len({item.name for item in before}) == 2
+    service.restore(document)
+    assert service.workspaces.documents() == before
+    document["workspaces"].reverse()
+    service.restore(document)
+    assert service.workspaces.documents() == before
+
+
+def test_snapshot_identity_ignores_field_order_and_equivalent_timezones(tmp_path):
+    from datetime import timedelta, timezone
+
+    service = controller(tmp_path)
+    original = service.validate(owner_profile()).workspaces[0]
+    original = original.model_copy(
+        update={"fields": {"workflow-language": "pl", "output-path": ""}}
+    )
+    equivalent = original.model_copy(
+        update={
+            "saved_at": original.saved_at.astimezone(timezone(timedelta(hours=1))),
+            "fields": dict(reversed(list(original.fields.items()))),
+        }
+    )
+    saved = service.capture(
+        name="Profil_DS",
+        preferences={},
+        fields={},
+        workspaces=(original, equivalent),
+        dictionary_paths=[],
+    )
+    assert len(saved.workspaces) == 1
+    service.restore(saved.model_dump(mode="json"))
+    assert len(service.workspaces.documents()) == 1
+
+
+@pytest.mark.parametrize("legacy_import", [False, True])
+def test_catalog_snapshots_export_latest_and_repeat_import_without_conflict(
+    tmp_path, legacy_import
+):
+    service = controller(tmp_path)
+    document = owner_profile()
+    original = service.validate(document).workspaces[0]
+    latest = original.model_copy(
+        update={
+            "saved_at": original.saved_at.replace(year=original.saved_at.year + 1),
+            "fields": {"workflow-language": "en"},
+        }
+    )
+    copies = (original, latest, latest, original)
+    if legacy_import:
+        document["workspaces"] = [item.model_dump(mode="json") for item in copies]
+    else:
+        document = service.capture(
+            name="Profil_DS", preferences={}, fields={}, workspaces=copies, dictionary_paths=[]
+        ).model_dump(mode="json")
+        assert len(document["workspaces"]) == 1
+    service.restore(document)
+    saved = service.workspaces.documents()
+    assert len(saved) == 1 and saved[0].fields == latest.fields
+    restarted = controller(tmp_path)
+    restarted.restore(document)
+    assert restarted.workspaces.documents() == saved
+    exported = restarted.capture(
+        name="Profil_DS",
+        preferences={},
+        fields={},
+        workspaces=(*saved, original),
+        dictionary_paths=[],
+    )
+    restarted.restore(exported.model_dump(mode="json"))
+    assert restarted.workspaces.documents() == saved
+
+
+def test_http_profile_save_reconciles_real_default_and_custom_catalogs(tmp_path):
+    from email.message import Message
+    from io import BytesIO
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from ewp_transcripts.web_server import LocalGuiRequestHandler
+
+    service = controller(tmp_path)
+    original = service.workspaces.save(name="Current", current_step="workspace-heading", fields={})
+    custom = GuiWorkspaceController(
+        state_directory=tmp_path / "other-catalog",
+        resolve_path=GuiWorkflowController().resolve_allowed_path,
+    )
+    custom.save(
+        workspace_id=original.workspace_id,
+        name="Current",
+        current_step="workspace-heading",
+        fields={"workflow-language": "en"},
+    )
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*.workspace.json")}
+    body = json.dumps(
+        {"name": "Profil_DS", "fields": {}, "preferences": {}, "include_dictionaries": False}
+    ).encode()
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    handler.server = SimpleNamespace(
+        server_port=8765,
+        gui_csrf_token="expected",
+        gui_profiles=service,
+        workspace_catalogs=lambda _: (
+            ("", "Default", service.workspaces),
+            (str(custom.state_directory), "Custom", custom),
+        ),
+    )
+    handler.path = "/api/v1/profile/save"
+    handler.headers = Message()
+    for key, value in {
+        "Host": "127.0.0.1:8765",
+        "Origin": "http://127.0.0.1:8765",
+        "Content-Length": str(len(body)),
+        "X-EWP-CSRF": "expected",
+    }.items():
+        handler.headers[key] = value
+    handler.rfile = BytesIO(body)
+    handler._write_response = Mock()
+    handler.do_POST()
+    response = handler._write_response.call_args.args[0]
+    assert response.status == 200
+    profile = json.loads(response.body)["profile"]
+    assert len(profile["workspaces"]) == 1 and profile["workspaces"][0]["fields"] == {
+        "workflow-language": "en"
+    }
+    for _ in range(2):
+        service.restore(profile)
+    assert all(path.read_bytes() == contents for path, contents in before.items())
 
 
 def test_symlinked_destination_is_rejected_before_publication(tmp_path):

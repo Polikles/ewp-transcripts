@@ -110,6 +110,38 @@ def main():
         cases.append(
             "Repeated EN/PL profile imports preserve exact editions without duplicates: PASS"
         )
+        legacy = json.loads(json.dumps(profile))
+        legacy.update(name="Legacy snapshots", fields={})
+        snapshot = {
+            "workspace_id": "ad75d115-eccf-4121-b760-4e209be3acb2",
+            "name": "Synthetic catalog copies",
+            "saved_at": "2026-12-01T00:00:00Z",
+            "current_step": "workspace-heading",
+            "fields": {"workflow-language": "pl"},
+        }
+        latest = {
+            **snapshot,
+            "saved_at": "2026-12-02T00:00:00Z",
+            "fields": {"workflow-language": "en"},
+        }
+        legacy["workspaces"] = [snapshot, latest, latest]
+        for _ in range(3):
+            result = page.evaluate(
+                "async profile=>{const r=await queuePost('/api/v1/profile/import',{profile});"
+                "await withUserProfileOperation(()=>applyUserProfile(r));return r;}",
+                legacy,
+            )
+            assert result["consolidated_workspaces"] == 2
+            assert len(result["profile"]["workspaces"]) == 1
+            assert result["profile"]["workspaces"][0]["fields"]["workflow-language"] == "en"
+        page.reload()
+        page.wait_for_function("()=>automaticRecoveryReady && guiUserStorageLocations !== null")
+        result = page.evaluate("profile=>queuePost('/api/v1/profile/import',{profile})", legacy)
+        assert result["imported_workspaces"] == 1
+        cases.append(
+            "Legacy conflicting catalog snapshots import repeatedly across reload "
+            "without duplicate: PASS"
+        )
         page.locator("#user-profile-name").evaluate(
             "e=>{e.value='Other';e.dispatchEvent(new Event('input'));}"
         )

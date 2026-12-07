@@ -49,6 +49,15 @@ Jeśli API nie odpowiada, uruchom Ollama. Polecenie `ollama serve` uruchamia ser
 terminalu. Błąd zajętego adresu zwykle oznacza, że inna instancja już działa.
 Zobacz [instrukcję Windows](https://docs.ollama.com/windows).
 
+W Windows przycisk **Uruchom Ollama** uruchamia zainstalowany serwer CLI w tle pod domyślnym
+adresem lokalnym i odświeża modele po uzyskaniu odpowiedzi. Sprawdza standardowy katalog instalacji
+użytkownika lub Program Files. Przy niestandardowej lokalizacji uruchom Ollama ręcznie.
+Ta jawna operacja nie wymaga administratora, wyłącza funkcje chmurowe dla nowego procesu i wiąże
+serwer z adresem loopback. Nie instaluje Ollama, nie pobiera ani nie wczytuje modelu, nie zmienia
+też działającego serwera. Serwer działa osobno: zamknięcie EwP nie powoduje jego jawnego zatrzymania.
+Aby zamknąć uruchomiony w ten sposób serwer, zakończ jego proces `ollama.exe` w Menedżerze zadań.
+Zwykłe sterowanie z zasobnika jest dostępne po uruchomieniu aplikacji desktopowej Ollama.
+
 ## Pobranie modelu i użycie bez EwP
 
 Do pierwszego testu działania proponuję lokalny model `qwen3:8b`. Jest to przykład, nie
@@ -112,6 +121,13 @@ Jeśli serwer odrzuci zbyt duże zapytanie albo utnie odpowiedź, EwP próbuje m
 w ramach limitów czasu i liczby prób. Tekst źródłowy nigdy nie jest po cichu pomijany. Błąd
 nie kończy się pozornym sukcesem z pustą korektą. Krótsze części mogą zwiększyć liczbę wywołań
 lokalnego modelu; ustawienia kontekstu i wymagania VRAM nie są automatycznie podnoszone.
+
+Liczby zapisane cyframi muszą zachować dokładny zapis, w tym separatory dziesiętne.
+Ta ochrona obowiązuje w korekcie przez Ollama, LM Studio i chmurę. Odpowiedź zmieniająca liczbę
+jest odrzucana. Ollama może ponowić mniejszy fragment w ramach obecnego limitu czasu i prób.
+Jeśli nadal zmienia liczbę, użyj innego modelu lub popraw tekst ręcznie. EwP nie zastępuje po cichu
+odpowiedzi modelu niezmienionym źródłem i nie akceptuje zmienionej wartości. Odrzucone odpowiedzi
+z błędnymi liczbami nie są zapisywane do ponownego użycia w korekcie przez Ollama.
 
 ## CLI zainstalowanego EwP
 

@@ -37,6 +37,7 @@ from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.gui_user_storage import GuiUserStorage
 from ewp_transcripts.native_picker import select_native_file
 from ewp_transcripts.ollama_api import OllamaClient
+from ewp_transcripts.ollama_launcher import start_local_ollama
 from ewp_transcripts.platform_runtime import background_creation_flags
 from ewp_transcripts.provider_routing import available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
@@ -1934,7 +1935,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             self._write_response(_json_response(HTTPStatus.OK, payload))
             return
-        if path in {"/api/v1/ollama/models", "/api/v1/local-models"}:
+        if path in {"/api/v1/ollama/models", "/api/v1/local-models", "/api/v1/ollama/start"}:
             if not secrets.compare_digest(
                 self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
             ):
@@ -1954,13 +1955,16 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 provider = "ollama" if path == "/api/v1/ollama/models" else document.get("provider")
                 endpoint = str(document.get("endpoint", ""))
                 remote = document.get("allow_remote_endpoint") is True
-                if provider == "ollama":
+                if path == "/api/v1/ollama/start":
+                    payload = {"status": start_local_ollama(endpoint)["status"]}
+                elif provider == "ollama":
                     models = OllamaClient(endpoint, allow_remote=remote).models()
+                    payload = {"provider": provider, "models": models}
                 elif provider == "lm-studio":
                     models = available_lm_studio_models(endpoint, allow_remote=remote)
+                    payload = {"provider": provider, "models": models}
                 else:
                     raise ValueError("Unsupported local provider")
-                payload = {"provider": provider, "models": models}
             except ApplicationError as error:
                 self._write_response(
                     _json_response(

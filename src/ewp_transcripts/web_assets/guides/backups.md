@@ -8,6 +8,11 @@ The local profile is in `profiles/<profile name>.json` beside the installation's
 
 A profile contains preferences, custom palettes, named locations, saved-work catalog records and workflow settings. With **Include dictionaries in profile** selected, it also embeds the available/referenced dictionary editions. It excludes recordings, transcript/result files, API keys, processing consent and running processes. Catalog records still refer to files that must be copied separately.
 
+If several catalogs contain the same workspace, the profile includes its latest saved snapshot.
+Different snapshots with identical save times are kept as separate, consistently named records.
+Importing an older profile reconciles repeated snapshots the same way; local catalog files are
+not deleted, and an existing local workspace is preserved rather than overwritten.
+
 To transfer a profile:
 
 1. Save your work. In Settings & About, enter the profile name, choose whether to include dictionaries, then **Export profile**. Keep the downloaded named JSON in a dated backup folder.

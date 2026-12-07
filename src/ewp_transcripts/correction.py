@@ -25,6 +25,7 @@ from ewp_transcripts.domain.correction import (
     CorrectionUsage,
 )
 from ewp_transcripts.domain.errors import (
+    CorrectionNumericLiteralError,
     InvalidCanonicalResultError,
     InvalidCorrectionResponseError,
 )
@@ -597,8 +598,20 @@ def _require_numeric_literals_unchanged(
     source_numbers = tuple(_NUMERIC_LITERAL.findall(source_text))
     corrected_numbers = tuple(_NUMERIC_LITERAL.findall(response.corrected_text))
     if corrected_numbers != source_numbers:
-        raise InvalidCorrectionResponseError(
-            "Automated correction changed a recognized numeric literal"
+        first = next(
+            (
+                i
+                for i, (a, b) in enumerate(
+                    zip(source_numbers, corrected_numbers, strict=False), start=1
+                )
+                if a != b
+            ),
+            min(len(source_numbers), len(corrected_numbers)) + 1,
+        )
+        raise CorrectionNumericLiteralError(
+            source_count=len(source_numbers),
+            received_count=len(corrected_numbers),
+            first_difference=first,
         )
 
 

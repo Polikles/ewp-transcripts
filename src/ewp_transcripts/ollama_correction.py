@@ -9,9 +9,13 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import Any, NoReturn
 
-from ewp_transcripts.correction import validate_correction_response
+from ewp_transcripts.correction import (
+    _require_numeric_literals_unchanged,
+    validate_correction_response,
+)
 from ewp_transcripts.domain.correction import CorrectionRequest, CorrectionResponse, CorrectionUsage
 from ewp_transcripts.domain.errors import (
+    CorrectionNumericLiteralError,
     CorrectionTokenDriftError,
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
@@ -34,11 +38,13 @@ one corrected_blocks object with every supplied block_id as a required key and t
 corrected text as its value. Never merge separate turns, even when they have the same speaker.
 Keep each block's words in its own block. Do not return speaker IDs, context or operation_id.
 Separate words by one ASCII space. Correct only unmistakable lexical errors; otherwise copy text.
+Copy every numeric literal exactly, including digits and decimal separators.
+Never convert numbers to words or words to digits, round values or normalize their notation.
 """
 REQUEST_CONTRACT = "owned-block-map-v1"
 MAX_EDITABLE_WORDS = 200
 MAX_CALLS = 16
-RETRY_POLICY = "bounded-context-length-drift-parent-v3"
+RETRY_POLICY = "bounded-context-length-drift-numeric-parent-v4"
 
 
 def correct(
@@ -51,16 +57,16 @@ def correct(
 ) -> CorrectionResponse:
     deadline = time.monotonic() + timeout_seconds
     calls = 0
-    last_drift: CorrectionTokenDriftError | None = None
+    last_rejection: CorrectionTokenDriftError | CorrectionNumericLiteralError | None = None
     context_limit = max(len(request.preceding_context), len(request.following_context))
 
     def part(start: int, end: int) -> CorrectionResponse:
-        nonlocal calls, last_drift
+        nonlocal calls, last_rejection
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise RetryableCorrectionProviderError("Ollama correction timed out.")
         if calls >= MAX_CALLS:
-            detail = f" Last rejection: {last_drift}" if last_drift is not None else ""
+            detail = f" Last rejection: {last_rejection}" if last_rejection is not None else ""
             raise PermanentCorrectionProviderError(
                 "OLLAMA_CORRECTION_LIMIT: Ollama correction exceeded its bounded request budget."
                 + detail
@@ -114,8 +120,9 @@ def correct(
             raise error_type(str(error)) from None
         try:
             result = _response(document, child)
-        except CorrectionTokenDriftError as error:
-            last_drift = error
+            _require_numeric_literals_unchanged(child, result)
+        except (CorrectionTokenDriftError, CorrectionNumericLiteralError) as error:
+            last_rejection = error
             if end - start <= 1:
                 raise
             middle = start + (end - start) // 2
@@ -260,6 +267,7 @@ def _combine(
         ),
     )
     validate_correction_response(request, result)
+    _require_numeric_literals_unchanged(request, result)
     for block, (_, start, end, text) in enumerate(_speaker_blocks(request), start=1):
         received = len(text.split())
         for change in result.proposed_changes:

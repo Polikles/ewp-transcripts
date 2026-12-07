@@ -740,6 +740,7 @@ function guiUiText(value) {
   if (exact !== undefined) return value.replace(trimmed, exact);
   const coded = guiDiagnosticPattern.exec(trimmed);
   if (coded) {
+    if (coded[1] === "INVALID_CORRECTION_RESPONSE" && coded[2].startsWith("Automated correction changed a recognized numeric literal")) return `${coded[1]}: Model zmienił zapis liczby. Odpowiedź została odrzucona, aby chronić wierność transkrypcji. Spróbuj innego modelu lub popraw tekst ręcznie.`;
     const description = guiPolishErrorDescriptions.get(coded[1]);
     const translatedBody = guiUiText(coded[2]);
     if (["GUI_OPENROUTER_KEY_REQUIRED", "GUI_OPENROUTER_PREFLIGHT_FAILED", "GUI_WORKSPACE_REQUEST_INVALID", "GUI_CORRECTION_CONFIRMATION_REQUIRED", "GUI_TRANSLATION_CONFIRMATION_REQUIRED", "SPEECH_ENGINE_ERROR", "GUI_ASR_CHECK_FAILED", "GUI_TRANSCRIPTION_FAILED", "GUI_CLOUD_CONSENT_REQUIRED", "GUI_PROFILE_INVALID", "GUI_DICTIONARY_REQUEST_INVALID", "GUI_QUEUE_ACTION_REJECTED", "GUI_WORKDIR_INVALID", "GUI_EXPORT_DOWNLOAD_INVALID"].includes(coded[1]) && translatedBody !== coded[2]) return `${coded[1]}: ${translatedBody}`;

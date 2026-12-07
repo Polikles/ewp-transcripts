@@ -199,6 +199,20 @@ class InvalidCorrectionResponseError(ApplicationError):
     code = "INVALID_CORRECTION_RESPONSE"
 
 
+class CorrectionNumericLiteralError(InvalidCorrectionResponseError):
+    """Numeric preservation failure with counts only, never transcript values."""
+
+    def __init__(self, *, source_count: int, received_count: int, first_difference: int) -> None:
+        self.source_count = source_count
+        self.received_count = received_count
+        self.first_difference = first_difference
+        super().__init__(
+            "Automated correction changed a recognized numeric literal "
+            f"(source_count={source_count}; received_count={received_count}; "
+            f"first_difference={first_difference})."
+        )
+
+
 class CorrectionTokenDriftError(InvalidCorrectionResponseError):
     """Content-free details of a rejected source-owned speaker block."""
 

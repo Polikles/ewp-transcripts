@@ -14,6 +14,7 @@ from ewp_transcripts.domain.correction import (
     CorrectionToken,
 )
 from ewp_transcripts.domain.errors import (
+    CorrectionNumericLiteralError,
     CorrectionTokenDriftError,
     InvalidCorrectionResponseError,
     PermanentCorrectionProviderError,
@@ -45,7 +46,15 @@ def request(count=600):
     )
 
 
-def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema", drift_limit=None):
+def provider(
+    *,
+    limit=None,
+    truncate=False,
+    invalid=False,
+    mode="json-schema",
+    drift_limit=None,
+    numeric_limit=None,
+):
     calls = []
     accepted = []
 
@@ -82,6 +91,11 @@ def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema", d
                 answer["corrected_blocks"], key=lambda k: len(answer["corrected_blocks"][k].split())
             )
             answer["corrected_blocks"][first] = "tekst"
+        if numeric_limit is not None and count > numeric_limit:
+            answer["corrected_blocks"] = {
+                key: value.replace("41.2", "42.2")
+                for key, value in answer["corrected_blocks"].items()
+            }
         return {
             "model": "synthetic:local",
             "done": True,
@@ -95,6 +109,36 @@ def provider(*, limit=None, truncate=False, invalid=False, mode="json-schema", d
         OllamaConfig(model_id="synthetic:local", output_mode=mode), transport=transport
     )
     return instance, calls, accepted
+
+
+def numeric_request(count=160):
+    source = request(count)
+    tokens = list(source.editable_tokens)
+    tokens[0] = tokens[0].model_copy(update={"text": "41.2"})
+    return source.model_copy(update={"editable_tokens": tuple(tokens), "operation_id": "a" * 64})
+
+
+def test_changed_numbers_retry_smaller_spans_and_still_preserve_parent():
+    instance, calls, _ = provider(numeric_limit=80)
+    source = numeric_request()
+    response = instance.correct(source, timeout_seconds=30)
+    assert len(calls) == 3 and instance.completed_responses == 2
+    assert response.corrected_text.split()[0] == "41.2"
+    assert "42.2" not in response.corrected_text
+    assert len(response.corrected_text.split()) == len(source.editable_tokens)
+
+
+def test_persistent_numeric_failure_is_content_free_and_not_cached(tmp_path):
+    from ewp_transcripts.correction_state import call_correction_resumable
+
+    instance, calls, _ = provider(numeric_limit=0)
+    with pytest.raises(CorrectionNumericLiteralError) as raised:
+        call_correction_resumable(instance, numeric_request(12), state_directory=tmp_path)
+    assert raised.value.source_count == raised.value.received_count == 1
+    assert raised.value.first_difference == 1
+    assert "41.2" not in str(raised.value) and "42.2" not in str(raised.value)
+    assert not list(tmp_path.glob("*.json")) and instance.completed_responses == 0
+    assert 1 < len(calls) < 16
 
 
 @pytest.mark.parametrize("mode", ["json-schema", "json-text"])

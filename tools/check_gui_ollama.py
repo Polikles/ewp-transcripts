@@ -42,6 +42,13 @@ def main():
                 }
             ),
         )
+        launch_requests = []
+
+        def launch_response(route):
+            launch_requests.append(route.request.post_data_json)
+            route.fulfill(json={"status": "started"})
+
+        page.route("**/api/v1/ollama/start", launch_response)
         page.goto(args.url)
         page.wait_for_function("()=>automaticRecoveryReady&&!workspaceRestoreBusy")
         page.evaluate("()=>{clearInterval(guiQueuePollingTimer);guiQueuePollingTimer=null;}")
@@ -78,6 +85,19 @@ def main():
                         "p=>document.getElementById(p+'-model').value==='alpha'", arg=prefix
                     )
                     assert before + 1 == sum("/ollama/models" in url for url in requests)
+                    before_launch = len(launch_requests)
+                    start = page.locator(f"#{prefix}-ollama-start")
+                    assert start.is_visible()
+                    assert start.inner_text() == (
+                        "Uruchom Ollama" if locale == "pl" else "Start Ollama"
+                    )
+                    start.click()
+                    page.wait_for_function(
+                        "p=>!document.getElementById(p+'-ollama-start').disabled", arg=prefix
+                    )
+                    assert len(launch_requests) == before_launch + 1
+                    assert launch_requests[-1] == {"endpoint": "http://127.0.0.1:11434"}
+                    assert page.locator(f"#{prefix}-ollama-models").input_value() == "alpha"
                     disclosure = page.locator(f"#{prefix}-workflow [name=confirmed]").locator("..")
                     if locale == "pl":
                         page.wait_for_function(
@@ -120,9 +140,17 @@ def main():
                     assert not page.locator(f"#{prefix}-workflow [name=confirmed]").is_checked()
                     label = "Odśwież listę modeli" if locale == "pl" else "Refresh model list"
                     page.locator(f"#{prefix}-ollama-models").focus()
-                    select_box = page.locator(f"#{prefix}-ollama-models").bounding_box()
-                    button_box = page.locator(f"#{prefix}-ollama-refresh").bounding_box()
-                    assert button_box["y"] - (select_box["y"] + select_box["height"]) >= 6
+                    # Focusing can scroll the page between two protocol calls.
+                    # Compare both rectangles in the same rendering frame.
+                    spacing = page.evaluate(
+                        "p=>{const s=document.getElementById(p+'-ollama-models')"
+                        ".getBoundingClientRect();"
+                        "const b=document.getElementById(p+'-ollama-refresh')"
+                        ".getBoundingClientRect();"
+                        "return b.top-s.bottom;}",
+                        prefix,
+                    )
+                    assert spacing >= 6, (prefix, locale, width, spacing)
                     page.wait_for_function(
                         "a=>document.getElementById(a.p+'-ollama-refresh').textContent===a.label",
                         arg={"p": prefix, "label": label},
