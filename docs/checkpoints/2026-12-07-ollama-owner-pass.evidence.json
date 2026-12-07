@@ -1,0 +1,76 @@
+{
+  "version_tested": "0.29.8",
+  "qualified_source": "f7be8ef138d44259c3513eca3f265b178cde32fd",
+  "evidence_origin": "Owner chat report and pasted technical metadata; raw candidates/transcript and process trace not supplied",
+  "owner_results": {
+    "profile_repeat_import": "PASS",
+    "start_installed_stopped_ollama": "PASS; requested buttons on same row",
+    "shorter_correction": "PASS reported for S0E08; technical JSON not retained by owner",
+    "native_close_memory": "Owner reports VRAM decreases on closing EwP; desired; not an instrumented memory/exit trace"
+  },
+  "long_correction": {
+    "source_tokens": 4085,
+    "model": "qwen3:8b",
+    "provider": "ollama",
+    "without_dictionary": {
+      "revision_tokens": 4085,
+      "unchanged": 4078,
+      "substitutions": 7,
+      "punctuation_only_changes": 0,
+      "merges": 0,
+      "splits": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "speaker_changes": 0,
+      "alignment_warnings": 0,
+      "warnings": 0,
+      "new_api_responses": 25,
+      "saved_responses_only": false,
+      "fresh_generation": false,
+      "final": false
+    },
+    "with_dictionary_v2": {
+      "revision_tokens": 4085,
+      "unchanged": 4069,
+      "substitutions": 14,
+      "punctuation_only_changes": 2,
+      "merges": 0,
+      "splits": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "speaker_changes": 0,
+      "alignment_warnings": 0,
+      "warnings": 0,
+      "new_api_responses": 29,
+      "saved_responses_only": false,
+      "fresh_generation": true,
+      "final": false,
+      "dictionary_id": "ethics-in-the-loop-pl-v2",
+      "dictionary_sha256": "25a336461b39ad05927f23921cb1ded1eaaa34d62bb8e2566c0e8a1d7f2cd117"
+    }
+  },
+  "limitations": [
+    "Edit counts are not a correction-quality score",
+    "No raw-candidate/source checksum or semantic fidelity verification in this review",
+    "API response counter does not count rejected internal attempts",
+    "RAM/VRAM observation alone does not establish model residency or its exact peak",
+    "No new whole-process network/telemetry verdict"
+  ],
+  "change_scope": "Unreleased action-row layout + guide clarification; launcher/model/retry/validation/pins unchanged; no new candidate binary",
+  "next": "Prepare next versioned release candidate and cumulative changelog since public0.28.2; publication requires approval; do not repeat already passed model/workspace campaigns",
+  "verification": {
+    "local_gate": "1649PASS/32platform skips/2knownforkwarnings; Ruff/format/mypy clean",
+    "browser": {
+      "result": "PASS",
+      "scenarios": 16,
+      "coverage": "Both provider forms, EN/PL light/dark, full1920/half960; same-line/separation assertion, metadata/readiness/consent/fresh/batch regression",
+      "javascript_errors": [],
+      "external_page_requests": []
+    },
+    "component_assessment": "Fresh same-day qualified0.29.8 review retained; no dependency/model/runtime/ML/HTTP/lifecycle/pin changes",
+    "new_binary_created": false,
+    "public_release_created": false,
+    "website_changed": false,
+    "proof_directory": "deliveries/ewp-ollama-actions-2026-12-07-proof"
+  }
+}

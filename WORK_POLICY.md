@@ -18,6 +18,35 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
+# Current — owner Ollama workflow PASS; action-row Unreleased, 2026-12-07
+
+Owner0.29.8: repeated profile import PASS, real stopped installed Ollama start works, S0E08
+correction reported PASS (no retained JSON), S2E6 without/with dictionaryv2 completed with new
+model replies.4085words both:7substitutions/25new replies without dictionary;14substitutions+
+2punctuation-only/29new replies withv2. Zero merges/splits/insertions/deletions/speaker changes/
+alignment warnings/warnings. Both nonfinal; not a semantic-quality/source checksum verdict.
+Dictionary SHA matches reviewed edition. No repeat model/ASR/translation/profile/filter/maintenance
+campaign; previous passes retained. Model usefulness remains an owner judgment, not an edit score.
+Tray absence expected: CLI serve, not desktop app. Start reads metadata, no load/pull/chat request;
+RAM/VRAM observation alone does not establish model residency. Native owned Job cleanup includes
+server started by EwP; an already running independent server remains outside. Owner likes observed
+close-time VRAM release; no instrumented peak/exit trace, no lifecycle code change. ENPL guides and
+packaged copies clarify native versus independent/browser behavior.
+Start/Refresh now share a responsive action row in both panels, wrapping only when space requires.
+Local gate1649PASS/32platform skips/2knownforkwarnings, Ruff/format/mypy clean; browser16PASS
+ENPL/lightdark/full1920/half960, same-line/separation and previous functionality, zeroJS/externalpage.
+Fresh same-day0.29.8 component review retained; no dependency/model/runtime/pin/HTTP/launcher change.
+Small presentation follow-up stays Unreleased: no version bump/replacement0.29.8 artifact/new kit,
+no public Release/tag/Pages. Commit uses[skip ci]; next identified binary must use a NEW version
+and normal complete delivery qualification. Owner0.29.8 kit/sourcef7be8ef/run47794450254 immutable.
+Checkpoint docs/checkpoints/2026-12-07-ollama-owner-pass.md + evidence; content-free proof/methods
+ deliveries/ewp-ollama-actions-2026-12-07-proof outsideGit. Own scratch removed after retention.
+NEXT: versioned release preparation; cumulative changelog ALL changes since PUBLIC0.28.2 and
+concise EN Release body/instruction link. Publication/website editorial approval still required;
+only public version/download links may auto-change when authorized. Advanced prompts/profile/
+export/reset and described workflow diagram stay TODO; not new acceptance gates for this batch.
+Approved reportv20/policyv2, public0.28.2/site and prior ZIPs unchanged. Earlier blocks are history.
+
 # Current — profile/Ollama/numeric follow-up0.29.8 READY, 2026-12-07
 
 Owner0.29.7 chosen profile filename and readable dictionary folders PASS. Repeat self-import

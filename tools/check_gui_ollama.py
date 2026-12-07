@@ -151,6 +151,15 @@ def main():
                         prefix,
                     )
                     assert spacing >= 6, (prefix, locale, width, spacing)
+                    row = page.evaluate(
+                        "p=>{const a=document.getElementById(p+'-ollama-refresh')"
+                        ".getBoundingClientRect();"
+                        "const b=document.getElementById(p+'-ollama-start')"
+                        ".getBoundingClientRect();"
+                        "return {sameLine:Math.abs(a.top-b.top)<2,separate:b.left>=a.right+6};}",
+                        prefix,
+                    )
+                    assert row["sameLine"] and row["separate"], (prefix, locale, width, row)
                     page.wait_for_function(
                         "a=>document.getElementById(a.p+'-ollama-refresh').textContent===a.label",
                         arg={"p": prefix, "label": label},

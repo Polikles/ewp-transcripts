@@ -57,6 +57,9 @@ function installOllamaControls(form, prefix) {
   start.type = "button";
   start.id = `${prefix}-ollama-start`;
   start.textContent = "Start Ollama";
+  const actions = document.createElement("div");
+  actions.className = "actions ollama-model-actions";
+  actions.append(refresh, start);
   const status = document.createElement("p");
   status.id = `${prefix}-ollama-status`;
   status.setAttribute("role", "status");
@@ -68,7 +71,7 @@ function installOllamaControls(form, prefix) {
   guide.target = "_blank";
   guide.rel = "noopener noreferrer";
   guide.textContent = "Install and configure Ollama";
-  box.append(label, select, refresh, start, status, hint, guide);
+  box.append(label, select, actions, status, hint, guide);
   model.after(box);
   let generation = 0;
   let loading = false;

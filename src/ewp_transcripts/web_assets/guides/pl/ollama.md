@@ -54,9 +54,12 @@ adresem lokalnym i odświeża modele po uzyskaniu odpowiedzi. Sprawdza standardo
 użytkownika lub Program Files. Przy niestandardowej lokalizacji uruchom Ollama ręcznie.
 Ta jawna operacja nie wymaga administratora, wyłącza funkcje chmurowe dla nowego procesu i wiąże
 serwer z adresem loopback. Nie instaluje Ollama, nie pobiera ani nie wczytuje modelu, nie zmienia
-też działającego serwera. Serwer działa osobno: zamknięcie EwP nie powoduje jego jawnego zatrzymania.
-Aby zamknąć uruchomiony w ten sposób serwer, zakończ jego proces `ollama.exe` w Menedżerze zadań.
-Zwykłe sterowanie z zasobnika jest dostępne po uruchomieniu aplikacji desktopowej Ollama.
+też działającego serwera. W natywnym oknie Windows serwer uruchomiony przez EwP zamyka się razem
+z EwP. Serwer działający wcześniej niezależnie pozostaje uruchomiony. Serwer CLI nie ma ikony
+w zasobniku; ta należy do aplikacji desktopowej Ollama. W trybie przeglądarkowym zamknięcie karty
+nie zatrzymuje serwera. W razie potrzeby zakończ serwer CLI przez jego proces `ollama.exe`
+w Menedżerze zadań. Uruchomienie serwera odczytuje tylko metadane modeli; żądanie użycia modelu
+jest wysyłane dopiero przy generowaniu tekstu. Sam wzrost RAM lub VRAM nie potwierdza wczytania modelu.
 
 ## Pobranie modelu i użycie bez EwP
 

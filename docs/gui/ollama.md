@@ -53,9 +53,12 @@ at the default local address and refreshes the model list when ready. It checks 
 per-user or Program Files installation folder; for a custom installation, start Ollama manually.
 This explicit action needs no administrator rights, sets cloud features off for the new process
 and binds it to loopback. It does not install Ollama, download/load a model, or alter a running
-server. The server is separate from EwP; closing EwP does not explicitly stop it. To stop a
-server started this way, close its `ollama.exe` process in Task Manager; normal Ollama tray
-controls are available when you start the vendor's desktop application instead.
+server. In the native Windows window, a server started by EwP closes with EwP. A server that was
+already running independently remains running. The CLI server has no tray icon; tray controls
+belong to Ollama's desktop application. In browser mode, closing the browser tab does not stop
+the server. If needed, stop a background CLI server through its `ollama.exe` process in Task Manager.
+Starting the server only reads model metadata; the text model is requested when you generate text.
+A rise in RAM or VRAM alone does not establish that the model has been loaded.
 
 ## Download a model and try it outside EwP
 

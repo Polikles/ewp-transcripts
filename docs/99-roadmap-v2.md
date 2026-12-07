@@ -55,10 +55,12 @@ by the conservative speaker-block drift guard. Qualified test candidate0.29.7 ad
 names, backup/transfer help and bounded smaller-span retry without loosening validation, tracked
 in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source model
 acceptance remains pending. DOC-WORKFLOW-01 adds a described EN/PL workflow diagram to the backlog.
-Owner0.29.7 confirms readable filenames/folders, but repeat profile import and S2E6 numeric
-preservation need follow-up. Qualified candidate0.29.8 reconciles workspace copies and offers explicit
-Windows Ollama start and bounded numeric-safe retries; focused owner acceptance remains pending and is
-tracked in [the follow-up checkpoint](checkpoints/2026-12-07-profile-ollama-numbers.md).
+Owner0.29.8 confirms repeat profile import and real installed-server startup. S0E08 and S2E6
+corrections complete; S2E6 also completes with dictionaryv2 and new model replies. The functional
+integration passes; correction quality remains subject to manual review. A tested action-row
+presentation/help follow-up is Unreleased, tracked in [the acceptance checkpoint](checkpoints/2026-12-07-ollama-owner-pass.md).
+No broad manual campaign remains for this batch. Next is versioned release preparation with the
+complete cumulative changelog since public0.28.2, followed by publication approval.
 Other retained topics, including advanced local prompts, remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:

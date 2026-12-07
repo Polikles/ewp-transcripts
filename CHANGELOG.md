@@ -4,6 +4,9 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Place Start Ollama and Refresh model list together in one responsive action row in both correction and translation; wrap only when the available width cannot fit both controls.
+- Clarify that Windows native EwP closes the local Ollama server it started, while an independently started server remains separately managed. The background CLI server has no tray icon; starting it reads metadata without requesting model loading.
+
 ## 0.29.8 — 2026-12-07
 
 - Reconcile snapshots of the same workspace across save catalogs before exporting a profile and when importing older profiles. Use the latest save, preserve differing equal-time copies under stable distinct identities and keep repeated imports idempotent without overwriting local work.
