@@ -1,0 +1,195 @@
+{
+  "schema": "ewp-pages-live-verification-v1",
+  "result": "PASS",
+  "checked_at": "2026-12-07T12:01:18.554458+00:00",
+  "version": "0.29.9",
+  "site_source_commit": "87e9003eec5c56d1308df649101869973a40e814",
+  "pages_run_id": 47815464486,
+  "resources": [
+    {
+      "name": "assets/LICENSE-ASSETS.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/LICENSE-ASSETS.txt",
+      "HTTP": 200,
+      "bytes": 1379,
+      "sha256": "40c90cc6c6dae934a98b73666c44700e4c81ddcf07b6778b0a5add587a18f7dc",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/Montserrat-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Montserrat-OFL.txt",
+      "HTTP": 200,
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/NotoSansMono-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/NotoSansMono-OFL.txt",
+      "HTTP": 200,
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/Tinos-Bold.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-Bold.woff2",
+      "HTTP": 200,
+      "bytes": 201616,
+      "sha256": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/Tinos-OFL.txt",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-OFL.txt",
+      "HTTP": 200,
+      "bytes": 4383,
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/Tinos-Regular.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/Tinos-Regular.woff2",
+      "HTTP": 200,
+      "bytes": 181660,
+      "sha256": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/favicon.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/favicon.svg",
+      "HTTP": 200,
+      "bytes": 8316,
+      "sha256": "88115f945988f80d5f00aa7e811e4d104d4b653256bc2f954515f03ea8a7d0bf",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/logo.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/logo.svg",
+      "HTTP": 200,
+      "bytes": 8575,
+      "sha256": "632120c51557277e031d480844398047d3d627aed287e511617c2c6335932564",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/mono.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/mono.woff2",
+      "HTTP": 200,
+      "bytes": 734492,
+      "sha256": "5095bcf228d123c2299e3a27ea18db4cd71091d40bac906535ce4828df746721",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/montserrat.woff2",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/montserrat.woff2",
+      "HTTP": 200,
+      "bytes": 215980,
+      "sha256": "281a7a6b2e9f7264096d4bbf3da41949dda4337c7f5b9667512b7afa2a70034c",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/style.css",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/style.css",
+      "HTTP": 200,
+      "bytes": 9467,
+      "sha256": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/theme.js",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/theme.js",
+      "HTTP": 200,
+      "bytes": 836,
+      "sha256": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/web-pattern-dark.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/web-pattern-dark.svg",
+      "HTTP": 200,
+      "bytes": 98429,
+      "sha256": "8b151801e2c3a9bf6b380390a688dbb76a33c5644218e6ac126d3ddfc9e58cc8",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "assets/web-pattern-light.svg",
+      "url": "https://polikles.github.io/ewp-transcripts/assets/web-pattern-light.svg",
+      "HTTP": 200,
+      "bytes": 98407,
+      "sha256": "09aa23a668fd45a9a78e3ee65ec0f263c1909bd0ba446ec8ad05932350421cf5",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "index.html",
+      "url": "https://polikles.github.io/ewp-transcripts/",
+      "HTTP": 200,
+      "bytes": 8180,
+      "sha256": "70cc5b986edd7f70a4ed7a15912f5d8af15098f01e7f5a90877e1e675822a77c",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "pl/index.html",
+      "url": "https://polikles.github.io/ewp-transcripts/pl/",
+      "HTTP": 200,
+      "bytes": 8539,
+      "sha256": "63962971ac8c696fc041b132a2e61941b56cf7d8bdbca514d341621acabbb259",
+      "matches_rendered_and_predeployment": true
+    },
+    {
+      "name": "release.json",
+      "url": "https://polikles.github.io/ewp-transcripts/release.json",
+      "HTTP": 200,
+      "bytes": 479,
+      "sha256": "ce7dfa17655a1a2446d10c308486cc9bcab0b4a42c59311ec961f2568b64dece",
+      "matches_rendered_and_predeployment": true
+    }
+  ],
+  "EN_PL_version_release_download_SHA256": "PASS",
+  "historical_rollback_advice_0272_preserved": true,
+  "approved_source_content_and_assets_unchanged": true,
+  "installer_HEAD": {
+    "HTTP": 200,
+    "bytes": 142497614,
+    "final_host": "release-assets.githubusercontent.com",
+    "request_url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.9/EwP-Setup-0.29.9.exe"
+  },
+  "authentication": "none; standard TLS, explicit no-proxy opener, no cookies/API token/Authorization; signed redirect URLs not retained",
+  "limits": "HTTP/content/link verification only; prior 11 complete downloads and nine attestations are not repeated. No new browser visual/GPU/offline/whole-network qualification.",
+  "workflow": {
+    "id": 47815464486,
+    "name": "Publish project website (owner only)",
+    "head_branch": "main",
+    "head_sha": "87e9003eec5c56d1308df649101869973a40e814",
+    "path": ".github/workflows/pages.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "actor": "Polikles",
+    "triggering_actor": "Polikles",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-07T11:59:25Z",
+    "updated_at": "2026-12-07T11:59:46Z",
+    "html_url": "https://github.com/Polikles/ewp-transcripts/actions/runs/47815464486",
+    "jobs": [
+      {
+        "id": 146616432739,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T11:59:28Z",
+        "completed_at": "2026-12-07T11:59:34Z"
+      },
+      {
+        "id": 146616499686,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T11:59:37Z",
+        "completed_at": "2026-12-07T11:59:46Z"
+      }
+    ]
+  },
+  "closing_checks": {
+    "pages_tests_passed": 7,
+    "diff_check": "PASS",
+    "generated_site_inputs_unchanged_from_deployed_commit": true
+  }
+}

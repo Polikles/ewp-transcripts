@@ -8,27 +8,25 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.29.9. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — 0.29.9 PUBLIC verified; owner Pages run next, 2026-12-07
+# Current — 0.29.9 release and live website COMPLETE, 2026-12-07
 
-Owner publisher run47812979491 SUCCESS; Release472217667 public2026-12-07T11:45:48Z.
-All11actual anonymous downloads match reviewed hashes/API/receipt;9Sigstore subjects PASS,
-source59500b3607384145623f7532a543682e780d4a0d/run47807316169. Approved EN body exact;
-tag9715df35e0c2b9f0a33e9e61475803e183a9d48f still targets that attested source.
-Bootstrap archive URLs/hashes and EN-then-PL README PASS. No binaries/tag/body were replaced.
-Published index/latest/root README updated from actual timestamp; candidate-index and CI archive
-remain unchanged. Current public baseline for FUTURE releases is0.29.9. This release's historical
-cumulative scope stays since0.28.2. Reportv20/policyv2/effective date and prior owner tests retained.
-REQUIRED OWNER NOW: NEW Run workflow on main at
-https://github.com/Polikles/ewp-transcripts/actions/workflows/pages.yml then share runURL.
-No repeat publication or approval; do not rerun an old Pages source. Connected tools cannot
-start the new owner-only workflow. Website deployment/live verification remains PENDING;
-source site copy/layout/assets unchanged, only approved version/links/existing SHA substitution.
-After Pages success agent verifies ENPL/all17live resources/download/tag/hash. No new model/manual
-campaign. Functional E05 Ollama complete in public0.29.9; advanced prompts/profile/export/reset,
-workflow diagram and remaining backlog stay later. No subagents or new credentials/permissions.
-Checkpoint docs/checkpoints/2026-12-07-release-0299-published.md and paired evidence;
-public checks releases/0.29.9/post-publication-verification.json, durable proof/methods outsideGit
-in deliveries/ewp-0.29.9-public-release-verified. Earlier Current blocks are historical.
+Owner Pages run47815464486 SUCCESS on metadata source87e9003eec5c56d1308df649101869973a40e814;
+build146616432739/deploy146616499686 both SUCCESS. All17live resources HTTP200 and exact
+rendered/predeployment SHA/bytes; ENPL0.29.9 version/tag/download/installer checksum PASS.
+Installer anonymous HEAD200/142497614B. Approved copy/layout/assets and rollback advice0.27.2
+preserved. No site editorial or production-code change. Source/tag/released bytes unchanged.
+Release472217667/publisher47812979491 was already verified:11anonymous files/9attestations,
+attested app59500b3607384145623f7532a543682e780d4a0d/build47807316169. No duplicate download/
+model/ASR/manual campaign. Reportv20/policyv2/effective date and previous functional passes kept.
+PUBLIC0.29.9/index/latest/README/live site agree. Current FUTURE changelog baseline0.29.9;
+this release's cumulative history remains since0.28.2. E05 Ollama complete. NO remaining owner
+publication action/approval/Pages run/test. Closing docs commit does not change generated site
+and needs no new deployment. No subagents, new credentials/permissions or provider spend.
+Checkpoint docs/checkpoints/2026-12-07-release-0299-pages-live.md and paired content-free evidence;
+proof/methods outsideGit deliveries/ewp-0.29.9-public-release-verified. Owned scratch removed after
+retention. NEXT: select next scoped backlog item; advanced prompts/profile/export/reset and the
+described ENPL workflow diagram remain planned, alongside the retained roadmap. Do not silently
+start a new feature batch or replay historical pending steps below. Website editorial freeze stays.
 
 # Current — owner Ollama workflow PASS; action-row Unreleased, 2026-12-07
 
@@ -1019,7 +1017,7 @@ qualification complete; owner 0.28.0 steps 1–4 PASS, with presentation follow-
       compatible RTX 30xx+ 8–<12 GB experimental, 12+ GB expected. Test metadata/boundaries/cloud fallback
       without claiming physical qualification. Implemented in0.28.0 with shared tiers, DXGI best-effort
       dedicated memory and separate physical-core/RAM advice; owner0.28.0 steps1–4 PASS; presentation follow-up tracked above.
-- [x] **E05 — Ollama:** optional correction/translation, server start/model lists, EN/PL setup and durable profile/dictionary handling COMPLETE in public0.29.9. Owner functional trials and independent public download/provenance checks PASS; model quality still requires manual review. Pages deployment is tracked separately. [Publication checkpoint](docs/checkpoints/2026-12-07-release-0299-published.md).
+- [x] **E05 — Ollama:** optional correction/translation, server start/model lists, EN/PL setup and durable profile/dictionary handling COMPLETE in public0.29.9. Owner functional trials and independent public download/provenance checks PASS; model quality still requires manual review. Pages deployment and all17live checks PASS. [Release closure](docs/checkpoints/2026-12-07-release-0299-pages-live.md).
 - [ ] Alignment/timing refinements; no manual timing editor.
 - [x] Core CLI content-aware directory discovery (FR-A05/ADR-0017), followed by a mandatory CLI/
       pipeline documentation review. Installed distribution MUST retain usable CLI entry points.

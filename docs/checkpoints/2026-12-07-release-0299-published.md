@@ -1,6 +1,6 @@
 # Release 0.29.9 published and independently verified — 2026-12-07
 
-Status: publication complete; separate website deployment pending.
+Status: release and website publication COMPLETE. The handoff below records the earlier sequence; see [live closure](2026-12-07-release-0299-pages-live.md).
 
 ## Publication and source identity
 
@@ -68,3 +68,10 @@ update. The live site remains at the previously deployed version until that acti
 Polish owner instructions: `/home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt`.
 Content-free proof and methods also remain outside Git in
 `deliveries/ewp-0.29.9-public-release-verified`; identical candidate bytes remain durably retained.
+
+## Website deployment completed
+
+Owner Pages47815464486 succeeded on source87e9003eec5c56d1308df649101869973a40e814.
+Both build/deploy jobs and all17live EN/PL resource/version/tag/download/hash checks PASS.
+Anonymous installer HEAD200/142497614B. [Live verification and closure](2026-12-07-release-0299-pages-live.md).
+No remaining owner publication action or new Pages run is required for the closing evidence commit.

@@ -63,9 +63,10 @@ presentation/help follow-up is included in public0.29.9. No broad manual campaig
 Release0.29.9 was published at2026-12-07T11:45:48Z by owner workflow47812979491; all11public
 downloads, nine final-byte attestations and bootstrap targets pass independent verification.
 The cumulative changelog covers all changes since public0.28.2. Published index/latest/README
-are updated. Only the separately approved metadata-only website deployment remains: a new owner
-Pages run on updated main, followed by live resource/link/hash checks.
-[Publication checkpoint](checkpoints/2026-12-07-release-0299-published.md).
+are updated. Owner Pages47815464486 on source87e9003 also succeeded; all17live EN/PL resources,
+version/tag/download links, installer checksum and anonymous installer HEAD pass. Release and website
+publication are complete; no further owner workflow action remains.
+[Release closure](checkpoints/2026-12-07-release-0299-pages-live.md).
 Other retained topics, including advanced local prompts, remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:

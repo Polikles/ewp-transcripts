@@ -2,7 +2,7 @@
   "version": "0.29.9",
   "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
   "build_run_id": 47807316169,
-  "status": "public-verified-awaiting-pages",
+  "status": "published-website-verified",
   "public_baseline": "0.28.2",
   "public_baseline_commit": "5575e7a43a9be662205bdb28ab05856655875673",
   "installer_sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2",
@@ -14,11 +14,15 @@
   "gui_cases": 45,
   "site_preview_cases": 8,
   "publication_approved": true,
-  "public_website_updated": false,
+  "public_website_updated": true,
   "tag_created": true,
   "tag_object_sha": "9715df35e0c2b9f0a33e9e61475803e183a9d48f",
   "approval_record": "APPROVAL.md",
   "publication_run_id": 47812979491,
   "public_downloads_verified": true,
-  "publication_record": "post-publication-verification.json"
+  "publication_record": "post-publication-verification.json",
+  "pages_run_id": 47815464486,
+  "pages_source_commit": "87e9003eec5c56d1308df649101869973a40e814",
+  "live_resources_verified": 17,
+  "pages_verification_record": "../../docs/checkpoints/2026-12-07-release-0299-pages-live.evidence.json"
 }

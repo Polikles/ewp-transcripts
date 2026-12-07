@@ -1,6 +1,6 @@
 # 0.29.9 release checklist
 
-Status: PUBLISHED and independently verified, 2026-12-07T11:45:48Z. Only the separate Pages deployment remains.
+Status: COMPLETE. Release published2026-12-07T11:45:48Z and independently verified; owner Pages47815464486 and all17live resources PASS.
 Baseline tagv0.28.2 → app5575e7a43a9be662205bdb28ab05856655875673. Candidate source
 59500b3607384145623f7532a543682e780d4a0d; [build47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169), all4jobs SUCCESS.
 Windows installer unsigned,142497614B; SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
@@ -20,8 +20,8 @@ Windows installer unsigned,142497614B; SHA256e05456abccb31d1f3c3b219a46fa6374083
 - [x] Owner accepts this exact candidate/body/site metadata. APPROVAL.md records the decision; annotated source tag is pushed and independently verified.
 - [x] Owner-only publisher run47812979491 completed successfully; Release472217667 is public with the approved exact body and 11 assets.
 - [x] Independently downloaded all11public assets without credentials; hashes/receipt/manifest and nine cryptographic subjects PASS. Both bootstrap target archives actually downloaded and verified. Version/latest/README use the real publication timestamp; see post-publication-verification.json.
-- [ ] New owner Pages run on updated main, then live ENPL/17resource/version/tag/link/hash checks.
+- [x] New owner Pages47815464486 on metadata source87e9003eec5c56d1308df649101869973a40e814: build/deploy SUCCESS; live ENPL/all17resources/version/tag/download/hash and anonymous installer HEAD PASS. See docs/checkpoints/2026-12-07-release-0299-pages-live.md.
 
 Release body SHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204. Previous public/test binaries are preserved. Website editorial
 copy/layout/assets, approved reportv20/policyv2 and their dates remain unchanged. No paid provider
-campaign, secret/credential change, model download or new Authenticode signature. Public publication is complete; Pages is pending.
+campaign, secret/credential change, model download or new Authenticode signature. Public publication and the website update are complete. No further owner workflow action remains.
