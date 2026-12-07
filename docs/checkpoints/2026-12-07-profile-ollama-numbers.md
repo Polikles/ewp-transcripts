@@ -101,8 +101,9 @@ explicit process-start boundary at the next planned privacy/security revision (P
 Initial source eaded0b/run47794029994 stopped during Windows test collection because the
 pytest-only runner had no installed package/PYTHONPATH. No application was built or exercised;
 this is not an installed-product failure. The wrapper step now explicitly points PYTHONPATH
-at the checked-out src directory. An isolated tool environment confirms the launcher imports
-using only the standard library, without production ML dependencies. The following run must
+at the checked-out src directory. The isolated check also identified the domain package's
+existing Pydantic import: the runner installs the exact locked2.13.4 alongside pytest; no ML
+dependency or production pin changes. Source f997e1d was superseded before delivery. The next run must
 qualify real Windows process creation before delivery; do not treat the first run as a pass.
 
 Finish GUI regression, source commit, standard public CI Windows synthetic launcher/wrapper/native

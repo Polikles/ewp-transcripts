@@ -63,7 +63,7 @@ jobs:
         run: |
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/manual/ollama-v1/Test-EwPOllama.ps1 -SelfTest
           if($LASTEXITCODE -ne 0){throw 'Ollama wrapper self-test failed'}
-          python -m pip install --disable-pip-version-check pytest==9.1.1
+          python -m pip install --disable-pip-version-check pytest==9.1.1 pydantic==2.13.4
           if($LASTEXITCODE -ne 0){throw 'Pinned test tool preparation failed'}
           $env:PYTHONPATH=Join-Path $PWD 'src'
           python -m pytest -q tests/unit/test_ollama_windows.py tests/unit/test_ollama_launcher.py tests/unit/test_ollama_launcher_windows.py
