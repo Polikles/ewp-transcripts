@@ -1,0 +1,17 @@
+{
+  "source_commit": "2ebdaaf5bb41d3cbbd719c3f356704a1f9133717",
+  "snapshots": [
+    {
+      "source": "TODO.md",
+      "snapshot": "TODO-before-review.md",
+      "bytes": 92703,
+      "sha256": "b76e32e49f12dcc6fad93193718f5e770c4d6414bb57a8af74fe01c389914fa8"
+    },
+    {
+      "source": "docs/99-roadmap-v2.md",
+      "snapshot": "roadmap-before-review.md",
+      "bytes": 14908,
+      "sha256": "9c633f7bd9b4e82a704b4536ab4f86f91c1c6ea32fa222891e7a01c36972782c"
+    }
+  ]
+}

@@ -8,6 +8,21 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.29.9. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
+# Current — planning reconciled against public 0.29.9, 2026-12-07
+
+TODO.md is now the concise current action list; docs/99-roadmap-v2.md separates delivered,
+planned, recurring and conditional work. Exact older versions are preserved with SHA256 in
+archive/project-status/2026-12-07-plan-review. Do not replay old unchecked first-release/F11/
+Ollama steps as active tasks. Release/Pages0.29.9 remains COMPLETE; no new publication/test gate.
+Next batch is NOT selected. Retained: workflow diagram, policy-location clarification at next
+revision, advanced local prompts, remaining CI assessment, frameworks/Store/signing research,
+bounded timing/channels/audio/subtitle/sound work, conditional artist docs and unavailable tests.
+Accepted offline/filter/vendor/model-quality limits are not unfulfilled guarantees. Do not
+start a new broad benchmark/model/runtime project. Audit checkpoint/evidence:
+ docs/checkpoints/2026-12-07-plan-reconciliation.md. Current portable Polish plan:
+ /home/linuch/project-ewp/PLAN-EwP-AKTUALNY.txt. No app/site/security/policy/workflow change.
+Earlier Current blocks below are historical. The website editorial rule remains binding.
+
 # Current — 0.29.9 release and live website COMPLETE, 2026-12-07
 
 Owner Pages run47815464486 SUCCESS on metadata source87e9003eec5c56d1308df649101869973a40e814;

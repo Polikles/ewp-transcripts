@@ -20,6 +20,9 @@ changelog and an instruction link. Current public baseline:0.29.9. See
 
 # Current — 0.29.9 release and live website COMPLETE, 2026-12-07
 
+Planning reconciled in docs/checkpoints/2026-12-07-plan-reconciliation.md; concise TODO/roadmap
+now exclude stale open history. No next feature batch is selected.
+
 Owner Pages run47815464486 SUCCESS on metadata source87e9003eec5c56d1308df649101869973a40e814;
 build146616432739/deploy146616499686 both SUCCESS. All17live resources HTTP200 and exact
 rendered/predeployment SHA/bytes; ENPL0.29.9 version/tag/download/installer checksum PASS.

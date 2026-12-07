@@ -1,0 +1,82 @@
+{
+  "schema": "ewp-plan-reconciliation-v1",
+  "review_date": "2026-12-07",
+  "public_baseline": "0.29.9",
+  "source_commit_before_review": "2ebdaaf5bb41d3cbbd719c3f356704a1f9133717",
+  "source_snapshots": "../../archive/project-status/2026-12-07-plan-review/manifest.json",
+  "sources_reviewed": [
+    "TODO.md",
+    "docs/99-roadmap-v2.md",
+    "CHANGELOG.md",
+    "releases/0.29.9/READINESS.json",
+    "releases/0.29.9/DATA_HANDLING_REVIEW.md",
+    "docs/checkpoints/2026-12-07-release-0299-pages-live.md",
+    "docs/checkpoints/2026-12-07-ollama-owner-pass.md",
+    "docs/security/2026-12-03-security-privacy-review-EN-v20.md",
+    "docs/RELEASE_CHECKLIST.md",
+    ".github/workflows/distribution.yml",
+    "docs/MSIX_STORE_PLAN.md",
+    "docs/COMPONENT_MAINTENANCE.md"
+  ],
+  "closed_or_historical": [
+    "first-release gates/publication/Pages",
+    "GUI-PROFILE-01–03/GUI-PLAN-01",
+    "GUI-ZOOM-01–03/INST-HOST-02",
+    "INST-01/HWPOL-01",
+    "CLI FR-A05/ADR-0017 and documentation",
+    "E05 Ollama and dictionary functional comparison",
+    "delivered F01–F11 controls/review with accepted residuals"
+  ],
+  "planned_IDs": [
+    "DOC-WORKFLOW-01",
+    "PRIV-LOC-01",
+    "GUI-ADV-PROMPT-01",
+    "REL-AUTO-01",
+    "SEC-02",
+    "STORE-01",
+    "SIGN-01",
+    "E11",
+    "R07",
+    "R09-A",
+    "R09-B",
+    "R10",
+    "R11",
+    "ART-DOC-01"
+  ],
+  "retained_unperformed_limits": [
+    "physical AMD/other/lower-VRAM NVIDIA inference",
+    "full disconnected application workflow",
+    "separate Windows–WSL/machine-transfer coverage",
+    "annotated English/3+speaker/timestamp/diarization accuracy",
+    "comprehensive native networking/direct universal denial"
+  ],
+  "next_feature_batch_selected": false,
+  "approved_security_report_and_policy_unchanged": true,
+  "public_release_and_website_inputs_unchanged": true,
+  "full_dependency_rescan_or_new_model_tests": false,
+  "portable_polish_plan": "/home/linuch/project-ewp/PLAN-EwP-AKTUALNY.txt",
+  "checks": {
+    "snapshot_hashes_exact": true,
+    "links_and_anchors_checked": 46,
+    "planned_IDs_preserved": [
+      "DOC-WORKFLOW-01",
+      "PRIV-LOC-01",
+      "GUI-ADV-PROMPT-01",
+      "REL-AUTO-01",
+      "SEC-02",
+      "STORE-01",
+      "SIGN-01",
+      "E11",
+      "R07",
+      "R09-A",
+      "R09-B",
+      "R10",
+      "R11",
+      "ART-DOC-01"
+    ],
+    "no_application_site_release_security_changes": true,
+    "public_release_0299_still_complete": true,
+    "diff_check": "PASS",
+    "scope": "Planning/docs links, anchors, historical snapshot hashes and ID preservation; no new application/inference/platform qualification."
+  }
+}
