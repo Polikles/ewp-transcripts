@@ -98,6 +98,13 @@ explicit process-start boundary at the next planned privacy/security revision (P
 
 ## Next
 
+Initial source eaded0b/run47794029994 stopped during Windows test collection because the
+pytest-only runner had no installed package/PYTHONPATH. No application was built or exercised;
+this is not an installed-product failure. The wrapper step now explicitly points PYTHONPATH
+at the checked-out src directory. An isolated tool environment confirms the launcher imports
+using only the standard library, without production ML dependencies. The following run must
+qualify real Windows process creation before delivery; do not treat the first run as a pass.
+
 Finish GUI regression, source commit, standard public CI Windows synthetic launcher/wrapper/native
 checks, build and nine final-byte attestations. Independently compare packaged source/docs/licenses
 and assemble0.29.8 TEST-PL1–3. Owner only: repeat self-import of old/new profile across restart,
