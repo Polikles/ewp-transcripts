@@ -1,0 +1,19 @@
+{
+  "version": "0.29.9",
+  "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+  "build_run_id": 47807316169,
+  "status": "qualified-awaiting-owner-approval",
+  "public_baseline": "0.28.2",
+  "public_baseline_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "installer_sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2",
+  "installer_bytes": 142497614,
+  "release_body_sha256": "765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204",
+  "verified_subjects": 9,
+  "source_blobs": 532,
+  "upstream_licenses": 8,
+  "gui_cases": 45,
+  "site_preview_cases": 8,
+  "publication_approved": false,
+  "public_website_updated": false,
+  "tag_created": false
+}

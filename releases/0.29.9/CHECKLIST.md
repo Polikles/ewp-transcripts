@@ -1,20 +1,27 @@
 # 0.29.9 release candidate checklist
 
-Status: PREPARING, not approved for publication. Last public baseline0.28.2, tag v0.28.2,
-application source5575e7a43a9be662205bdb28ab05856655875673. Version0.29.9 is unique.
+Status: QUALIFIED, awaiting exact-candidate publication approval. Public0.28.2 is still current.
+Baseline tagv0.28.2 → app5575e7a43a9be662205bdb28ab05856655875673. Candidate source
+59500b3607384145623f7532a543682e780d4a0d; [build47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169), all4jobs SUCCESS.
+Windows installer unsigned,142497614B; SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
 
-- [x] Cumulative changelog and concise EN Release body reconcile every internal0.29.0–0.29.8 section and the action-row fix. See CHANGELOG_SCOPE.md.
-- [x] Owner0.29.8 repeat profile import/start installed Ollama/S0E08/S2E6 with and without dictionary PASS. Previous ASR/translation/filter/maintenance and actual200% owner scope retained; no broader repeated test campaign implied.
-- [x] Data-handling delta reviewed against policyv2/reportv20; exact scope/limits and deferred wording clarification in DATA_HANDLING_REVIEW.md. Approved bytes/dates unchanged.
-- [ ] Fresh component/advisory/compatibility assessment, pins and known finding applicability recorded.
-- [ ] Matching versioned package README EN then PL, user manuals/offline mirrors, hardware and licenses/notices.
-- [ ] Quality/integration/complete-renderer/browser and actual Windows native/build checks.
-- [ ] Final immutable source/packages, all hashes, nine final-byte attestations independently verified and retained beyond CI expiry.
-- [ ] Read-only publisher checks and exact source-tag readiness. No tag until publication decision.
-- [ ] Owner publication decision for exact reviewed candidate, followed by owner-only manual workflow.
-- [ ] Anonymous public download/provenance/bootstrap verification; then latest/index/README metadata update.
-- [ ] New owner Pages run on main and live EN/PL version/link/hash/resource verification.
+- [x] Cumulative changelog and concise EN Release body cover all changes since PUBLIC0.28.2, including every internal0.29.0–0.29.8 section and final action-row/help change. Full commit range and CHANGELOG_SCOPE.md reviewed; history retained.
+- [x] Package README exact EN-then-PL template/version, linked current installation/Ollama/backup help and all17ENPLguide pairs. Hardware advice unchanged. Root README truthfully links current public0.28.2 until actual post-publication update.
+- [x] All532packaged source/control/public-document blobs and8upstream license originals compared independently. Four example dictionary bytes and four native/ML/model/toolchain pins unchanged.
+- [x] Privacy/data-handling delta checked against approved policyv2/reportv20; DATA_HANDLING_REVIEW.md records retained controls/limits and deferred exact-path wording clarification. Approved originals/effective date unchanged; no full new audit claim.
+- [x] Fresh154locked-PyPI/externalOllama0.40.21 advisory review has no new IDs. Current .NETSDK10.0.404/runtime10.0.15/WebViewSDK1.0.4370.26; uv0.13.13 vs bundled0.13.10 assessment retained. No dependency/pin changes or new owned runtime.
+- [x] Local Ruff/format/mypy clean;1649tests PASS/32platform skips/two known concurrent-fork warnings. Integration20PASS/4deselected.
+- [x] Full served renderer10, Ollama controls16, profile/catalog11 and profile/save-close8 cases PASS from exact final bundled app/src, not just repository JS. Total45, zero JS/external browser errors. Synthetic metadata/requests; no real inference/whole-egress claim.
+- [x] Actual Windows wrapper21cases +SelfTest, installer52groups, filesystem19, six native desktop phases and AMD library import pass. All8native JSON PASS; no physical AMD/GPU/model accuracy claim.
+- [x] Owner0.29.8profile repeat import/server start/S0E08/S2E6 without+with dictionary PASS retained; previous actual200%/fullhalf/navigation/left-player and ASR/translation/filter/maintenance scopes retained. No repeated broad manual campaign; unavailable separate Windows/WSL cross-machine trial is not newly labelled PASS.
+- [x] Exact source/packages/final hashes/manifests, all9final-byte attestations independently verified using hash-checked GitHub CLI2.106.1 without credentials. Durable artifacts/proof retained beyond CI expiry.
+- [x] Exact unpublished index/verification/checksums staged, publication_approved=false. Read-only publisher check PASS_CANDIDATE_ONLY; no remote mutation.
+- [x] Current live EN/PL bytes match approved0.28.2build. Private0.29.9preview changes only version/download/release URLs/existing checksum;14assets byte-identical.8browser preview cases PASS, light/dark/full/narrow. No production guard bypass; live website unchanged.
+- [ ] Owner accepts this exact candidate, body and website metadata change. No source tag or Release before approval.
+- [ ] Push approved source tag, then owner-only manual publisher Run workflow: version0.29.9, approve_publication=true.
+- [ ] Independently verify11anonymous public assets,9attestations, manifest/receipt and bootstrap URLs. Then advance version/latest/README metadata from real publication timestamps; never fabricate published state.
+- [ ] New owner Pages run on updated main, then live ENPL/17resource/version/tag/link/hash checks.
 
-Site EN/PL copy/layout/assets remain approved and unchanged. Only rendered version, installer/
-release URLs and the existing installer checksum field will change after verified publication.
-Preview is private/staged; releases/latest.json continues to name public0.28.2 until that verification.
+Release body SHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204. Previous public/test binaries are preserved. Website editorial
+copy/layout/assets, approved reportv20/policyv2 and their dates remain unchanged. No paid provider
+campaign, secret/credential change, model download, new Authenticode signature or public publication.

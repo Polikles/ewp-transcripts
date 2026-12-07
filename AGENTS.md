@@ -18,32 +18,42 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — public0.29.9 preparation IN PROGRESS, 2026-12-07
+# Current — qualified public0.29.9 READY, owner approval required, 2026-12-07
 
-Owner authorizes preparing the release and website update after0.29.8 functional PASS. Prepare
-unique0.29.9, cumulative EN changelog/concise body covering ALL changes since PUBLIC0.28.2,
-application source5575e7a43a9be662205bdb28ab05856655875673 (annotated tag object differs).
-Internal0.29.0–0.29.8 entries preserved. Package README EN then PL adds Ollama/backup links;
-versioned installation guides/mirrors and Windows wrapper expected version updated. No model/
-launcher/ML/runtime/pin changes. New row was already locally/browser qualified, owner functional
-profile/start/short/long/dictionary correction PASS retained. No repeated broad manual campaign.
-Per-release data handling review: compatible local API/consent/plaintext user files/retention
-already within policyv2 sections2–5/7–9. No material new purpose/recipient/automatic transfer;
-exact paths/server controls in current ENPL help. Approved policyv2/reportv20 remain historical/
-unchanged, PRIV-LOC-01 wording next revision. Do not imply full new security audit/quality/egress.
-Fresh Dec7 exact154PyPI +externalOllama0.40.21 advisory delta no new IDs, native/tool/model pins
-retained. Gate1649PASS/32SKIP/2knownforkwarnings; integration20PASS/4deselected. Final complete
-renderer/bundled browser/native/build/nine-subject crypto/publication-readiness checks pending.
-Release files releases/0.29.9/ (body/scope/data-review/checklist); checkpoint
- docs/checkpoints/2026-12-07-release-0299-preparation.md + evidence. Own scratch
- /tmp/ewp-release-0299.ndWk4y; retain content-free proof then clean only owned scratch.
-NEXT finish source cut and standard free public CI; independently qualify exact assets, stage
-unpublished index and private site preview. Owner-only workflow/manual approval/execution then
-public downloads verification THEN latest/README/index metadata and new owner Pages main run.
-No tag/Release/Pages dispatch authorized by source prep alone. No PAT/service permission changes.
-Only allowed website fields version/new release links/existing checksum; site copy/layout/assets
-frozen, currentpublic0.28.2 kept until actual verification. Previous ZIPs/reports/policies immutable.
-No subagents. Older blocks are history; advanced prompts/workflow diagram remain later.
+Owner requested release preparation and website update; not yet explicit exact-candidate public
+approval. Unique0.29.9 includes ALL work since PUBLIC0.28.2/app5575e7a, not just0.29.8/actionrow.
+Cumulative changelog/history reconciliation, concise EN body, README EN then PL with Ollama/backup
+links and17ENPLguides checked. Historical internal versions preserved. No new runtime/model/pin change.
+Finalsource 59500b3607384145623f7532a543682e780d4a0d, run47807316169 all4jobs SUCCESS. Gate1649PASS/
+32SKIP/2knownfork warnings; integration20PASS/4deselected. Exact bundled renderer10+Ollama16+
+storage11+profile8=45browser PASS, noJS/externalpage errors. Windows wrapper21+SelfTest/wizard52/
+filesystem19/sixnative/AMDimport PASS, eight native JSON PASS. Nine final crypto subjects,
+532source blobs/eight upstream licenses/four dictionary editions/four pins/17ENPLpairs exact.
+Fresh154PyPI/externalOllama0.40.21 advisory review no new IDs; upstreamstable0.40.21 confirmed.
+Privacyv2/reportv20 frozen; per-release DATA_HANDLING_REVIEW covers existing API/local-file/consent/
+retention categories, current exact paths in help. No full new audit/quality/whole-egress claim.
+Owner0.29.8real profile/start/S0E08/S2E6 no/with dictionary PASS and earlier scopes retained; no
+repeat model/ASR/translation/filter/manual transfer campaign. No new physical GPU qualification.
+Unpublished releases/0.29.9 index/checksums/verification/checklist/READINESS staged; publication=false,
+read-only publisher PASS_CANDIDATE_ONLY. No tag/Release/Pages dispatch. Current actual public0.28.2
+ENPL HTML equals approved source; private new preview8cases PASS, only version/URLs/existing SHA,
+all14assets unchanged. Never deploy private preview or fake published/latest metadata.
+Review ZIP deliveries/ewp-release-review-0.29.9/EwP-0.29.9-review.zip,140379929B,
+SHA256f242090355285e90d888ad6bd12c6f9d29d51c4724abee2021c308b0e6341cf7,40members/CRC/hash readbackPASS.
+EXE142497614B SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
+BodySHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204. Instructions
+ /home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt (also inside/beside ZIP).
+Proof/artefacts deliveries/ewp-release-candidate-0.29.9-59500b3; checkpoint
+ docs/checkpoints/2026-12-07-release-0299-preparation.md + evidence. Own scratch removed after
+retaining methods/proof. Public0.28.2/site/previous binaries/approved report/policy unchanged.
+NEXT REQUIRED OWNER: accept exact0.29.9/body and metadata-only site update. AFTER approval agent
+records decision/pushes annotated v0.29.9 at app59500b3 (not later docs commit), never force/tagreuse.
+THEN owner-only manual release workflow(main/version0.29.9/approve_publication=true), share runURL.
+Agent verifies11anonymous public assets/9provenance/bootstrap/receipt THEN updates index/latest/
+mainREADME with actual timestamps. THEN owner NEW Pages main run; verify live17resources/version/
+links/hash. Connected tools lack new owner-only workflow dispatch; no PAT/permission expansion.
+No extra editorial site permission or publication inferred. Advanced prompts/workflow diagram and
+other backlog stay later. No subagents. Older blocks are history.
 
 # Current — owner Ollama workflow PASS; action-row Unreleased, 2026-12-07
 

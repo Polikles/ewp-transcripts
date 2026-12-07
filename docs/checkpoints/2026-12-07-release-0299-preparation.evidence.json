@@ -218,7 +218,7 @@
     "site/fonts/Tinos-Bold.woff2": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
     "site/fonts/Tinos-OFL.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
   },
-  "status": "PREPARING; no publication",
+  "status": "QUALIFIED awaiting exact-candidate owner approval",
   "version": "0.29.9",
   "local_gate": {
     "pass": 1649,
@@ -233,8 +233,195 @@
   "site_editorial_change": false,
   "publication_approval": false,
   "pending": [
-    "Final source/native/build/bundled renderer/provenance",
-    "Exact candidate approval/owner publisher execution",
-    "Anonymous public checks then metadata and owner Pages"
-  ]
+    "Owner exact-candidate/body/site-metadata approval",
+    "Approved tag then owner publisher workflow",
+    "Anonymous public files/provenance/bootstrap verification then latest/README/index metadata",
+    "Owner new Pages workflow and live17resource checks"
+  ],
+  "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+  "build_run_id": 47807316169,
+  "ci": {
+    "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+    "run_id": 47807316169,
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "job_ids": {
+      "windows-ollama-wrapper": 146588494972,
+      "build": 146588897370,
+      "windows-startup": 146589619988,
+      "attest": 146592113862
+    },
+    "publication": false
+  },
+  "independent": {
+    "version": "0.29.9",
+    "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+    "comparison": {
+      "windows": {
+        "source_blobs": 266,
+        "unchanged_upstream_licenses": 6,
+        "Ollama_guides_exact": "PASS"
+      },
+      "ubuntu": {
+        "source_blobs": 266,
+        "unchanged_upstream_licenses": 2,
+        "Ollama_guides_exact": "PASS"
+      }
+    },
+    "README": "exact UTF-8 EN then PL template/version",
+    "public_release_created": false,
+    "public_website_changed": false,
+    "model_runtime_pins": "unchanged",
+    "native": {
+      "windows-self-test.json": {
+        "result": "PASS",
+        "checks": 52
+      },
+      "desktop-evidence/amd-interface.json": {
+        "result": "PASS",
+        "checks": 95
+      },
+      "desktop-evidence/crash.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/light-restart.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/maintenance.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/restore.json": {
+        "result": "PASS",
+        "checks": 94
+      },
+      "desktop-evidence/save.json": {
+        "result": "PASS",
+        "checks": 91
+      },
+      "amd-evidence/windows-import.json": {
+        "result": "PASS",
+        "checks": 0
+      }
+    },
+    "artifacts": {
+      "verified-release-candidate.zip": {
+        "bytes": 268065289,
+        "sha256": "472ddd355ee105a5cff51fff77915ca86911b2fee21102ff6ffdcef41cb63fb4"
+      },
+      "native-windows-startup-evidence.zip": {
+        "bytes": 18023761,
+        "sha256": "70d5faa559181e0e450cc49701af39a862ad0908b3a1d57d1d68202b690c4152"
+      },
+      "EwP-Setup-0.29.9.exe": {
+        "bytes": 142497614,
+        "sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2"
+      }
+    }
+  },
+  "final_verification": {
+    "version": "0.29.9",
+    "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+    "run_id": 47807316169,
+    "local_gate": {
+      "pass": 1649,
+      "platform_skips": 32,
+      "known_warnings": 2
+    },
+    "integration": {
+      "pass": 20,
+      "deselected": 4
+    },
+    "bundled_browser": {
+      "renderer": {
+        "result": "PASS",
+        "cases": 10,
+        "bundled_source": true
+      },
+      "ollama": {
+        "result": "PASS",
+        "cases": 16,
+        "bundled_source": true
+      },
+      "storage": {
+        "result": "PASS",
+        "cases": 11,
+        "bundled_source": true
+      },
+      "profile": {
+        "result": "PASS",
+        "cases": 8,
+        "bundled_source": true
+      }
+    },
+    "website_private_preview": {
+      "pass": 8,
+      "editorial_source_changed": false,
+      "publicly_deployed": false
+    },
+    "cryptographic_subjects": 9,
+    "publisher_read_only": "PASS_CANDIDATE_ONLY",
+    "owner_functional_acceptance": "0.29.8 retained; no repeated model campaign",
+    "public_baseline": "0.28.2",
+    "publication_approved": false,
+    "tag_created": false
+  },
+  "site_preview": {
+    "result": "PASS",
+    "scope": "Private preview only, no publication/deployment or production guard changes",
+    "new": {
+      "version": "0.29.9",
+      "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9",
+      "installer_url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.9/EwP-Setup-0.29.9.exe",
+      "installer_sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2"
+    },
+    "current_public_live": {
+      "en": {
+        "url": "https://polikles.github.io/ewp-transcripts/",
+        "current_version": "0.28.2",
+        "exact_current_build": "PASS",
+        "sha256": "a6984ed9a2d1b78ffb8b2ccde94a838fcb85dcf301f790debd30c4cd10e3ee5c"
+      },
+      "pl": {
+        "url": "https://polikles.github.io/ewp-transcripts/pl/",
+        "current_version": "0.28.2",
+        "exact_current_build": "PASS",
+        "sha256": "79c0c41969dc50327273b96457b9920795d9858bc4d74039fcfcc77502c7f99c"
+      }
+    },
+    "rendered": {
+      "en": {
+        "only_allowed_metadata_changed": "PASS",
+        "sha256": "70cc5b986edd7f70a4ed7a15912f5d8af15098f01e7f5a90877e1e675822a77c"
+      },
+      "pl": {
+        "only_allowed_metadata_changed": "PASS",
+        "sha256": "63962971ac8c696fc041b132a2e61941b56cf7d8bdbca514d341621acabbb259"
+      }
+    },
+    "assets_unchanged": 14,
+    "git_site_sources_changed": false
+  },
+  "review_kit": {
+    "version": "0.29.9",
+    "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
+    "build_run_id": 47807316169,
+    "review_kit": {
+      "path": "/home/linuch/project-ewp/deliveries/ewp-release-review-0.29.9/EwP-0.29.9-review.zip",
+      "bytes": 140379929,
+      "sha256": "f242090355285e90d888ad6bd12c6f9d29d51c4724abee2021c308b0e6341cf7",
+      "members": 40,
+      "CRC_and_hash_readback": "PASS"
+    },
+    "installer_sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2",
+    "release_body_sha256": "765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204",
+    "publication_approved": false,
+    "website_published": false
+  }
 }

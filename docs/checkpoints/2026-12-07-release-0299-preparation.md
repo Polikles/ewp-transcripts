@@ -1,8 +1,9 @@
 # Release0.29.9 and website metadata preparation — 2026-12-07
 
-Status: IN PROGRESS. Owner requests release preparation and website update; final-byte candidate
-must first be built/reviewed. Public0.28.2 remains current. No exact-source publication decision,
-source tag, Release or Pages dispatch yet. Publication requires the existing owner workflow.
+Status: QUALIFIED0.29.9 READY, awaiting exact-candidate owner approval. Final source59500b3607384145623f7532a543682e780d4a0d,
+[run47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169) all4jobs SUCCESS.
+Public0.28.2/site remain unchanged. No source tag or publication before approval. Review kit and
+single Polish owner instruction are ready; no new model/manual test campaign.
 
 ## Scope and baseline
 
@@ -30,7 +31,7 @@ The report stays a historical0.26.9review, not silently recertified. No material
 recipient or automatic transfer is introduced. Current exact paths, cloud-off/start boundaries
 and complete backups are in ENPLhelp. PRIV-LOC-01 explicit-path wording remains next policy
 revision, not a waiver of an undisclosed flow. Original approved policyv2/reportv20 bytes/dates
-unchanged. No formal new cybersecurity report or framework certificate is generated.
+unchanged. No formal new cybersecurity report is generated.
 
 Fresh exact154PyPI/externalOllama0.40.21 OSV review: no new IDs against accepted baseline; same
 ML/native/model/toolchain pins. Latest .NETSDK10.0.404/runtime10.0.15/WebViewSDK1.0.4370.26;
@@ -62,3 +63,35 @@ never a later doc/tool commit. Verify real anonymous public assets/provenance/bo
 before updating latest/main README/index. Request new owner Pages run on updated main and verify
 live ENPL/resource/version/link/hash bytes. Older Release/site run rerun is not a new deployment.
 No source/credential/workflow permission expansion. No site copy/layout/branding change.
+
+## Completed qualification and concrete handoff
+
+Full final bundled renderer10+Ollama16+storage11+profile8=45PASS, zero JS/external browser errors.
+Actual Windows wrapper21+SelfTest, installer52, filesystem19, six native desktop phases and AMD
+library import pass. All8native JSON PASS.532packaged Git blobs/eight original upstream licenses/
+all17ENPLguides/four dictionary editions/four native/ML/model/toolchain pins match.9final byte
+subjects independently verified with hash-checked GitHub CLI2.106.1 without credentials/with empty
+config. Read-only publisher PASS_CANDIDATE_ONLY, exact downloaded index/checksums staged unchanged.
+All artifacts retained independently of short CI retention; no models/media/secrets/user profiles.
+
+The live current0.28.2EN/PL bytes were retrieved and match approved source. New private preview
+normalizes back exactly when four metadata substitutions are reversed.14assets unchanged;
+8browser cases pass(EN/PL,light/dark,full/narrow). Initial preview test looked for a hidden SHA
+using visible text before expanding its existing disclosure; test corrected to open/close it,
+with no product/site change. Preview release.json explicitly marks preview-only/unpublished;
+normal guarded public builder remains untouched. Website source hashes retained in paired evidence.
+
+Qualified EXE142497614B SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
+Verified candidate archive268065289B SHA256472ddd355ee105a5cff51fff77915ca86911b2fee21102ff6ffdcef41cb63fb4.
+Native evidence18023761B SHA25670d5faa559181e0e450cc49701af39a862ad0908b3a1d57d1d68202b690c4152.
+Review ZIP `/home/linuch/project-ewp/deliveries/ewp-release-review-0.29.9/EwP-0.29.9-review.zip`,140379929B/SHA256f242090355285e90d888ad6bd12c6f9d29d51c4724abee2021c308b0e6341cf7,
+40members/CRC/hash readbackPASS. Public body SHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204.
+Instructions `/home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt` also inside/beside ZIP.
+
+Only required next decision: approve the exact candidate/body and version/link/checksum-only site
+update. After approval, record it separately, create/push source tag v0.29.9 at59500b3 and give the
+owner manual publisher instructions. Do not tag a later metadata/doc commit. Existing workflow
+requires owner actor/main/approve_publication; no tool/new-token shortcut. After actual run,
+independently check11public files/9provenance/receipt/bootstrap URLs, then actual published metadata
+and new owner Pages run. Private preview is never a substitute for live post-deploy verification.
+No unrelated source, site copy/layout, signing credential, report/policy or earlier artifact change.
