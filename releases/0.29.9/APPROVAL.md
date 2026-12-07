@@ -34,3 +34,11 @@ receipt, then update versioned index/latest/main README using actual publication
 the owner starts a NEW Pages main workflow; agent checks live17resources/version/links/hash.
 Website metadata authorization is already granted; do not ask for it again. Other editorial changes
 still need explicit approval. Current public release/site remain0.28.2 until that sequence finishes.
+
+## Publication outcome — 2026-12-07
+
+Owner publisher run [47812979491](https://github.com/Polikles/ewp-transcripts/actions/runs/47812979491)
+completed successfully. Release472217667 was published at2026-12-07T11:45:48Z. Anonymous
+downloads of all11assets, nine final-byte attestations, bootstrap URLs/hashes and exact approved
+EN body pass independent verification in post-publication-verification.json. No artifact or tag
+was replaced. The approved metadata-only Pages deployment remains a separate owner action.

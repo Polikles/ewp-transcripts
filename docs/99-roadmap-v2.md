@@ -53,17 +53,19 @@ owner saved work and durable storage also pass generally. Dictionary-assisted ou
 limited usefulness according to the owner. The new S2E6 ASR succeeds, but correction is rejected
 by the conservative speaker-block drift guard. Qualified test candidate0.29.7 adds readable profile/dictionary
 names, backup/transfer help and bounded smaller-span retry without loosening validation, tracked
-in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source model
-acceptance remains pending. DOC-WORKFLOW-01 adds a described EN/PL workflow diagram to the backlog.
+in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source acceptance
+subsequently passed in0.29.8 (below). DOC-WORKFLOW-01 adds a described EN/PL workflow diagram
+to the backlog.
 Owner0.29.8 confirms repeat profile import and real installed-server startup. S0E08 and S2E6
 corrections complete; S2E6 also completes with dictionaryv2 and new model replies. The functional
-integration passes; correction quality remains subject to manual review. A tested action-row
-presentation/help follow-up is Unreleased, tracked in [the acceptance checkpoint](checkpoints/2026-12-07-ollama-owner-pass.md).
-No broad manual campaign remains for this batch. Release0.29.9 is qualified, with a complete
-cumulative changelog since public0.28.2, and has explicit publication approval with its exact source tag ready. The owner publisher run
-is the next required action. The
-metadata-only website update is previewed; actual release verification precedes latest metadata
-and the owner Pages run. [Release checkpoint](checkpoints/2026-12-07-release-0299-preparation.md).
+integration passes; correction quality remains subject to manual review. The tested action-row
+presentation/help follow-up is included in public0.29.9. No broad manual campaign remains.
+Release0.29.9 was published at2026-12-07T11:45:48Z by owner workflow47812979491; all11public
+downloads, nine final-byte attestations and bootstrap targets pass independent verification.
+The cumulative changelog covers all changes since public0.28.2. Published index/latest/README
+are updated. Only the separately approved metadata-only website deployment remains: a new owner
+Pages run on updated main, followed by live resource/link/hash checks.
+[Publication checkpoint](checkpoints/2026-12-07-release-0299-published.md).
 Other retained topics, including advanced local prompts, remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
 the remaining feature/research choice follows item 5:

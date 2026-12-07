@@ -2,7 +2,7 @@
   "version": "0.29.9",
   "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
   "build_run_id": 47807316169,
-  "status": "approved-source-tag-verified-awaiting-owner-workflow",
+  "status": "public-verified-awaiting-pages",
   "public_baseline": "0.28.2",
   "public_baseline_commit": "5575e7a43a9be662205bdb28ab05856655875673",
   "installer_sha256": "e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2",
@@ -17,5 +17,8 @@
   "public_website_updated": false,
   "tag_created": true,
   "tag_object_sha": "9715df35e0c2b9f0a33e9e61475803e183a9d48f",
-  "approval_record": "APPROVAL.md"
+  "approval_record": "APPROVAL.md",
+  "publication_run_id": 47812979491,
+  "public_downloads_verified": true,
+  "publication_record": "post-publication-verification.json"
 }

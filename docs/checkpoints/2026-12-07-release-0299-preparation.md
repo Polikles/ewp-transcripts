@@ -1,5 +1,7 @@
 # Release0.29.9 and website metadata preparation — 2026-12-07
 
+Historical preparation record. Publication is complete; see [publication checkpoint](2026-12-07-release-0299-published.md) for the current Pages-only handoff.
+
 Status: APPROVED0.29.9; source tag verified, awaiting owner publisher execution. Final source59500b3607384145623f7532a543682e780d4a0d,
 [run47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169) all4jobs SUCCESS.
 Public0.28.2/site remain unchanged. Source tag was created after explicit approval. Review kit and

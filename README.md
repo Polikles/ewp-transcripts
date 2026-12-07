@@ -6,17 +6,19 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-**Latest public release: [0.28.2](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.28.2), published 2026-12-05.**
-[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.28.2/EwP-Setup-0.28.2.exe) ·
-[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.28.2) ·
+**Latest public release: [0.29.9](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9), published 2026-12-07.**
+[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.9/EwP-Setup-0.29.9.exe) ·
+[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9) ·
 [Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website](https://polikles.github.io/ewp-transcripts/) · [Strona PL](https://polikles.github.io/ewp-transcripts/pl/).
 The 11 public assets and nine attested subjects were independently downloaded and checked after
-publication; [evidence](releases/0.28.2/post-publication-verification.json).
+publication; [evidence](releases/0.29.9/post-publication-verification.json).
 
-The installer is unsigned. This release adds interface zoom controls, Quick update, clearer computer checks
-and installed CLI improvements. Keep separate copies of valuable saved work; saved plans use
-workspace format 4, which older app versions cannot read. The privacy policy and dated security
-review describe stored/transferred data and known limits.
+The installer is unsigned. This release adds Ollama for optional local correction and translation,
+including server startup and model selection. It also improves profile import, readable profile
+and dictionary storage, and backup/transfer instructions. Always keep separate copies of recordings,
+results and saved work before updating. Profile exports do not include recordings, results or saved
+API keys. Restoring versions earlier than 0.27.2 is not recommended because saved-work formats differ.
+The privacy policy and dated security review describe stored/transferred data and known limits.
 
 Windows 11 and Ubuntu 24.04/26.04, including WSL2, provide native Windows, browser and terminal
 workflows. The installed distribution retains CLI access. Windows AMD ASR is **experimental**,
@@ -41,8 +43,8 @@ Windows is experimental. GPU/driver compatibility is separate from memory capaci
 
 ## Install and launch
 
-Use the standalone Windows wizard `EwP-Setup-0.28.2.exe` from the
-[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.28.2), or the terminal
+Use the standalone Windows wizard `EwP-Setup-0.29.9.exe` from the
+[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9), or the terminal
 packages below. [Verify downloaded files](docs/VERIFY_DOWNLOADS.md) before installation.
 No manual repository clone or preinstalled Python/uv is needed.
 
@@ -50,18 +52,18 @@ Installation prepares model/language resources and runs a synthetic local workfl
 reduce later downloads. Fully offline operation cannot be guaranteed; see
 [offline preparation and limits](docs/security/LOCAL_OFFLINE_READINESS.md).
 
-Windows PowerShell, after downloading `EwP-0.28.2-windows-x64.zip`:
+Windows PowerShell, after downloading `EwP-0.29.9-windows-x64.zip`:
 
 ```powershell
-Expand-Archive .\EwP-0.28.2-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.28.2-windows-x64.zip -Local -AcceptModelTerms
+Expand-Archive .\EwP-0.29.9-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.29.9-windows-x64.zip -Local -AcceptModelTerms
 ```
 
 Ubuntu 24.04/26.04, including WSL2, after downloading the corresponding tar.gz:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.28.2-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.29.9-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip" --local --accept-model-terms
 ```
 
@@ -89,9 +91,12 @@ The default raw ASR files are `*_results.json`, `*_segments.json` and `*_transcr
 
 ## Local processing and optional providers
 
-Local ASR uses pinned Whisper snapshots with pyannote/alignment models. The NVIDIA path uses WhisperX; the experimental Windows AMD path uses an isolated CTranslate2 ROCm/HIP worker for ASR and CPU alignment/diarization. Install/Update detects AMD display adapters and requires the experimental-support acknowledgement. AMD CPUs alone do not select this profile. [AMD setup, runtime pins and qualification](docs/AMD_EXPERIMENTAL.md) describe the additional download and hardware limits. Optional OpenRouter ASR uploads audio; assisted correction/translation sends text to OpenRouter or a separately operated LM Studio endpoint after scoped consent. Provider prices, availability and data policies can change. No API response is human approval. Cloud ASR requires real word timestamps and splits long audio into bounded requests; paid retries are explicit.
+Local ASR uses pinned Whisper snapshots with pyannote/alignment models. The NVIDIA path uses WhisperX; the experimental Windows AMD path uses an isolated CTranslate2 ROCm/HIP worker for ASR and CPU alignment/diarization. Install/Update detects AMD display adapters and requires the experimental-support acknowledgement. AMD CPUs alone do not select this profile. [AMD setup, runtime pins and qualification](docs/AMD_EXPERIMENTAL.md) describe the additional download and hardware limits. Optional OpenRouter ASR uploads audio; assisted correction/translation sends text to OpenRouter or a separately operated LM Studio or Ollama server after scoped consent. Provider prices, availability and data policies can change. No API response is human approval. Cloud ASR requires real word timestamps and splits long audio into bounded requests; paid retries are explicit.
 
 One OpenRouter key serves ASR, correction and translation. It can live only in the GUI server's memory or be deliberately saved in the OS credential store. Connected browsers share the server's active key. Workspaces/profiles/browser storage never contain it or upload/verification confirmations. The app is a single-user loopback tool, not a multi-user hosted service.
+
+See [Ollama installation and setup](docs/gui/ollama.md) and
+[profile, dictionary and saved-work backups](docs/gui/backups.md).
 
 ## Documentation and development
 
