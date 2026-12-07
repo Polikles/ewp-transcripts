@@ -18,33 +18,43 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — profile snapshot conflict / explicit Ollama start / numeric guard, 2026-12-07
+# Current — profile/Ollama/numeric follow-up0.29.8 READY, 2026-12-07
 
-Owner0.29.7: chosen profile filename and readable dictionary folders PASS. Repeat self-import
-FAILS conflicting workspace snapshots, even after deleting saved work; stopped Ollama needs an
-explicit Start control; S2E6 now reaches shared numeric-literal rejection. No raw failed answer
-supplied; do not infer the specific number/value/normalization. Previous short-source/ASR/
-translation/save-work/filter passes retained. Owner needs no old hashed refs personally; no
-unsolicited deletion of unknown files or corpus. Advanced prompts and workflow diagram remain TODO.
-Candidate0.29.8 fixes newest-per-workspace snapshot export/import across catalogs, stable recovery
-of equal-time differing copies, preserves existing local work/atomic publication. Explicit Windows
-standard-location CLI start: no PATH/request command, no UAC/install/pull/model load, child-only
-cloud-off/loopback, no known EwP/HF/OpenRouter/OpenAI/GitHub credential forwarding, bounded readiness/launch lock.
-Shared LM Studio/cloud numeric protection is unchanged: exact digit notation required; Ollama
-checks before caching and retries smaller spans within16calls/same deadline. Explicit numeric
-instruction + retryv4 change provenance; old replies untouched. Parent/speaker/drift guards retained.
-Local gate1649PASS/32SKIP/2knownforkwarnings, Ruff/format/mypy clean; integration20PASS/4deselected.
-Full-source in-memory S2E6 preserves4085words:25echo calls;39calls/7injected numeric rejections/
-32valid replies. Not inference/quality/egress qualification. Storagebrowser11PASS; remaining GUI/
-actual Windows launch/build/final crypto checks IN PROGRESS, no owner kit ready yet.
-Fresh Dec7 exact154PyPI +external Ollama0.40.21 OSV delta: no new IDs. ML/native/model/toolchain
-pins retained; uv0.13.13 vs bundled0.13.10 assessment unchanged. Reportv20/policyv2/site/public0.28.2
-and prior ZIPs untouched. Checkpoint docs/checkpoints/2026-12-07-profile-ollama-numbers.md.
-NEXT AGENT: finish browser/Windows synthetic CLI launch/native/build/9subject verification;
-assemble focused TEST-PL1–3 kit, then owner profile repeat import / stopped-server start /
-fresh S2E6 numeric-safe correction. No repeated broad test campaign, no public Release/tag/Pages.
-No subagents. All disposable outputs/tools under owned /tmp/ewp-profile-numeric.cpaRwc; preserve
-content-free proof/methods outsideGit before removing only own scratch. Earlier blocks are history.
+Owner0.29.7 chosen profile filename and readable dictionary folders PASS. Repeat self-import
+failed on conflicting catalog snapshots; stopped Ollama needed Start; S2E6 reached shared numeric
+rejection. Exact rejected literal unknown; no raw failed reply supplied. Earlier ASR/translation/
+short-source/save-work/filter passes retained. Owner personally needs no legacy hash refs; no
+unsolicited deletion of unknown files. Advanced prompts and workflow diagram remain TODO.
+0.29.8 reconciles latest snapshots at export/import, preserves equal-time variants under stable
+identities, ignores irrelevant key order/timezone notation, retains existing local edits/atomicity.
+Explicit standard-location Windows CLI start: no PATH/request command/UAC/install/pull/model load,
+child-only cloud-off/loopback, known EwP/HF/OpenRouter/OpenAI/GitHub credentials excluded, bounded
+readiness/launch lock. Running server unchanged; custom/remote server stays manually started.
+Common LM Studio/cloud numeric protection dates to d54031c and stays strict. Ollama checks before
+cache, explicitly preserves digit notation and retries smaller spans within16calls/same deadline;
+combined numeric/original-parent/speaker/drift checks remain. New prompt/retryv4 provenance keeps
+old replies separate. Persistent numeric changes still fail, not zero-edit success or silent repair.
+Qualifiedsource f7be8ef138d44259c3513eca3f265b178cde32fd, run47794450254 all4jobs SUCCESS. First Windows
+runner source/dependency prep issues corrected before any delivery; only final source qualified.
+Gate1649PASS/32SKIP/2knownforkwarnings, Ruff/format/mypy clean; integration20PASS/4deselected;
+browser35PASS(storage11+Ollama16 incl Start+profile8), noJS/externalpage requests. Windows21PASS
+(ten wrapper modes+ten launch guards+actual synthetic background server), PS SelfTest/wizard52/
+filesystem19/sixdesktop/AMDlibrary PASS. Nine final crypto subjects,532Git blobs/eight upstream
+licenses/eight native JSON/all17ENPLguide pairs/four dictionary originals PASS. Full S2E6 in-memory
+preserves4085words:25echo calls;39calls/7injected numeric rejections/32valid replies. Not model/
+quality/whole-egress qualification. FreshDec7 exact154PyPI/externalOllama0.40.21 no new OSV IDs;
+ML/native/model/toolchain pins unchanged, no new production dependency. Reportv20/policyv2 kept.
+ZIP deliveries/ewp-ollama-0.29.8/EwP-Ollama-0.29.8.zip,136439811B,
+SHA2569878a603c214afab6136e76ab94ae9341b5f2ba8fc999aa23ce25302bbe4dada;14members/CRC/hash/source PASS.
+TEST-PL and BackupsENPL inside/beside. NEXT OWNER: included TEST-PL1–3, repeated old/new profile
+import across restart, start stopped installed Ollama from either panel, fresh S2E6 same-model/v2
+dictionary correction and manual fidelity review. No repeat ASR/translation/short synthetic/filter/
+uninstall/download campaign. Real installed-server and long-model acceptance PENDING; current
+protection can intentionally reject an unfaithful model. Checkpoint
+ docs/checkpoints/2026-12-07-profile-ollama-numbers.md + evidence; content-free proof/methods
+ deliveries/ewp-ollama-candidate-0.29.8-f7be8ef outsideGit. Public0.28.2/site/priorZIPs unchanged;
+no Release/tag/Pages approval. Public changelog remains cumulative since0.28.2. No subagents.
+Own scratch removed after durable proof; earlier current blocks are history.
 
 # Current — readable user assets + S2E6 retry0.29.7 READY, 2026-12-06
 

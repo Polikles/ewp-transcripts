@@ -1,7 +1,8 @@
 # Profile reconciliation, explicit Ollama start and numeric preservation — 2026-12-07
 
-Status: candidate0.29.8 implementation/local verification complete; browser/native/build and final
-artifact verification pending. No owner kit, tag, public Release or Pages publication yet.
+Status: qualified0.29.8 owner kit READY. Final sourcef7be8ef138d44259c3513eca3f265b178cde32fd,
+run47794450254 all four jobs SUCCESS. NEXT OWNER: TEST-PL1–3 only; actual installed-server
+and S2E6 model/fidelity acceptance remain pending. Public0.28.2/site/prior kits unchanged.
 
 ## Received results and retained acceptance
 
@@ -85,8 +86,8 @@ checks only; repeat the gate only if product code or unit coverage changes.
 Full S2E6 in-memory synthetic replay preserves4085 words and source checksum:25 echo replies; with
 seven injected numeric changes,39calls/32validated replies. No real model, network, consent, resume,
 candidate or source write occurred. Content-free proof/methods stay in delivery local-proof; no
-transcript enters Git/CI/kits. Storage browser11 scenarios PASS. Remaining browser/native/build/
-crypto receipts are pending and must not be inferred from these local checks.
+transcript enters Git/CI/kits. Storage11+Ollama16+profile8 browser scenarios PASS, including localized Start controls. Final native/
+build/crypto receipts are recorded below; model quality remains outside this qualification.
 
 Fresh Dec7 review queries154 exact locked PyPI versions and external Ollama0.40.21 OSV findings:
 no new advisory IDs versus the assessed baseline. Same existing Torch/Transformers and nine Go
@@ -112,3 +113,30 @@ and assemble0.29.8 TEST-PL1–3. Owner only: repeat self-import of old/new profi
 start installed stopped Ollama, then fresh S2E6 same-model/dictionary correction and manual fidelity.
 No repeated ASR/translation/filter/uninstall/download campaign. Public baseline remains0.28.2;
 future public changelog aggregates all changes since that release. Website content is unchanged.
+
+## Qualified final delivery
+
+Final sourcef7be8ef138d44259c3513eca3f265b178cde32fd; [run47794450254](https://github.com/Polikles/ewp-transcripts/actions/runs/47794450254)
+all4jobs SUCCESS. Windows wrapper SelfTest and21actual Windows cases passed in14.91s, including
+the owned background synthetic server (Pydantic2.13.4+pytest9.1.1; no model). Installer wizard52,
+filesystem19, six native desktop phases and AMD library import pass. All eight native JSON PASS.
+Earlier prep runs never yielded a delivered installer. Only this final source is qualified.
+
+Independent comparison:532exact packaged Git blobs,8unchanged upstream licenses, README EN-then-PL,
+17ENPLguide pairs and4exact dictionary editions. Four pins unchanged versus1eb2b8d. Nine final-byte
+subjects independently verified with hash-checked GitHub CLI2.106.1, empty config and credential
+environment removed. No Release/tag/Pages or paid provider call. Content-free proof and methods:
+`deliveries/ewp-ollama-candidate-0.29.8-f7be8ef/` outsideGit; raw source stays private.
+
+EXE142497614B SHA2568f8faf3b2727ee62f8dbe0daf58881c41e4a5c0072ce383c608e949e27cebc1e.
+Verified archive268064458B SHA2567ad5ad0623ca458f280470a23de59ff07cf7bb93bdc65441b0168141ff23ae64.
+Native evidence18088108B SHA256a437fa3d74d17e45d710542c7c6fef940c771af19f304b0fd82ec402bf9c1f74.
+Owner kit `deliveries/ewp-ollama-0.29.8/EwP-Ollama-0.29.8.zip`,136439811B,
+SHA2569878a603c214afab6136e76ab94ae9341b5f2ba8fc999aa23ce25302bbe4dada. All14members, CRC, source bytes,
+verified EXE and checksum manifest readback PASS. TEST-PL/BackupsENPL also beside ZIP. No owner
+transcript/media/profile/secrets are included; two canonical fixtures are synthetic public examples.
+
+Only pending: owner repeated old/new profile import across restart, explicit installed stopped-server
+start and fresh S2E6 same model/dictionary correction plus fidelity review. Intentional persistent
+numeric rejection remains possible. No repeat ASR/translation/short synthetic/filter/uninstall/
+model download campaign. Previous passes retained. Own scratch is removed after durable proof.

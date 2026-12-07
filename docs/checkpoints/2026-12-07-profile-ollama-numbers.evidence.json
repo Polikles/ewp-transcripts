@@ -1,6 +1,6 @@
 {
   "candidate": "0.29.8",
-  "status": "local verification complete; browser/native/build/final crypto in progress",
+  "status": "qualified owner kit READY; focused owner acceptance pending",
   "public_baseline": "0.28.2",
   "public_release_approved": false,
   "website_changed": false,
@@ -51,7 +51,12 @@
         }
       ]
     },
-    "limitations": "No real Ollama inference, physical AMD, full-process egress or quality verdict"
+    "limitations": "No real Ollama inference, physical AMD, full-process egress or quality verdict",
+    "ollama_browser": {
+      "scenarios": 16,
+      "result": "PASS",
+      "includes": "localized Start controls and metadata refresh"
+    }
   },
   "components": {
     "reviewed_at": "2026-12-07T09:23:23.507005+00:00",
@@ -84,9 +89,108 @@
     "prior delivered bytes"
   ],
   "pending": [
-    "Final browser run",
-    "Windows synthetic launcher and native workflow",
-    "Final source/artifact/9subject verification",
-    "Owner repeat profile import/start installed Ollama/S2E6 model trial"
-  ]
+    "Owner repeat old/new profile import/start installed stopped Ollama/S2E6 model trial"
+  ],
+  "qualified_source": "f7be8ef138d44259c3513eca3f265b178cde32fd",
+  "build_run_id": 47794450254,
+  "ci": {
+    "source_commit": "f7be8ef138d44259c3513eca3f265b178cde32fd",
+    "run_id": 47794450254,
+    "jobs": {
+      "windows-ollama-wrapper": "success",
+      "build": "success",
+      "windows-startup": "success",
+      "attest": "success"
+    },
+    "job_ids": {
+      "windows-ollama-wrapper": 146544574515,
+      "build": 146545007757,
+      "windows-startup": 146545702397,
+      "attest": 146548022723
+    },
+    "windows_wrapper": "21PASS in14.91s +PowerShellSelfTest; ten wrapper modes +ten launch guards +actual Windows background synthetic server",
+    "public_release": false
+  },
+  "independent": {
+    "version": "0.29.8",
+    "source_commit": "f7be8ef138d44259c3513eca3f265b178cde32fd",
+    "comparison": {
+      "windows": {
+        "source_blobs": 266,
+        "unchanged_upstream_licenses": 6,
+        "Ollama_guides_exact": "PASS"
+      },
+      "ubuntu": {
+        "source_blobs": 266,
+        "unchanged_upstream_licenses": 2,
+        "Ollama_guides_exact": "PASS"
+      }
+    },
+    "README": "exact UTF-8 EN then PL template/version",
+    "public_release_created": false,
+    "public_website_changed": false,
+    "model_runtime_pins": "unchanged",
+    "native": {
+      "windows-self-test.json": {
+        "result": "PASS",
+        "checks": 52
+      },
+      "desktop-evidence/amd-interface.json": {
+        "result": "PASS",
+        "checks": 95
+      },
+      "desktop-evidence/crash.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/light-restart.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/maintenance.json": {
+        "result": "PASS",
+        "checks": 92
+      },
+      "desktop-evidence/restore.json": {
+        "result": "PASS",
+        "checks": 94
+      },
+      "desktop-evidence/save.json": {
+        "result": "PASS",
+        "checks": 91
+      },
+      "amd-evidence/windows-import.json": {
+        "result": "PASS",
+        "checks": 0
+      }
+    },
+    "artifacts": {
+      "verified-release-candidate.zip": {
+        "bytes": 268064458,
+        "sha256": "7ad5ad0623ca458f280470a23de59ff07cf7bb93bdc65441b0168141ff23ae64"
+      },
+      "native-windows-startup-evidence.zip": {
+        "bytes": 18088108,
+        "sha256": "a437fa3d74d17e45d710542c7c6fef940c771af19f304b0fd82ec402bf9c1f74"
+      },
+      "EwP-Setup-0.29.8.exe": {
+        "bytes": 142497614,
+        "sha256": "8f8faf3b2727ee62f8dbe0daf58881c41e4a5c0072ce383c608e949e27cebc1e"
+      }
+    }
+  },
+  "verification": {
+    "result": "PASS",
+    "subjects": 9,
+    "tool": "SHA256-checked GitHub CLI2.106.1; no credentials; empty config"
+  },
+  "owner_kit": {
+    "path": "/home/linuch/project-ewp/deliveries/ewp-ollama-0.29.8/EwP-Ollama-0.29.8.zip",
+    "bytes": 136439811,
+    "sha256": "9878a603c214afab6136e76ab94ae9341b5f2ba8fc999aa23ce25302bbe4dada",
+    "members": 14,
+    "CRC": "PASS",
+    "exact_source_and_verified_exe": "PASS"
+  },
+  "delivery_receipt": "deliveries/ewp-ollama-0.29.8/delivery-receipt.json"
 }

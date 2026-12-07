@@ -56,8 +56,8 @@ names, backup/transfer help and bounded smaller-span retry without loosening val
 in [the checkpoint](checkpoints/2026-12-06-readable-assets-and-drift.md). Longer-source model
 acceptance remains pending. DOC-WORKFLOW-01 adds a described EN/PL workflow diagram to the backlog.
 Owner0.29.7 confirms readable filenames/folders, but repeat profile import and S2E6 numeric
-preservation need follow-up. Candidate0.29.8 reconciles workspace copies and offers explicit
-Windows Ollama start and bounded numeric-safe retries; qualification and focused acceptance are
+preservation need follow-up. Qualified candidate0.29.8 reconciles workspace copies and offers explicit
+Windows Ollama start and bounded numeric-safe retries; focused owner acceptance remains pending and is
 tracked in [the follow-up checkpoint](checkpoints/2026-12-07-profile-ollama-numbers.md).
 Other retained topics, including advanced local prompts, remain later.
 Items 1–4 in the original sequence below are complete in public 0.27.2/0.28.2;
