@@ -9,6 +9,15 @@
 - [Local preparation and offline limits](LOCAL_OFFLINE_READINESS.md).
 - [Optional Windows filter](F11_FILTER_INTEGRATION.md).
 
+## Framework applicability and security mapping
+
+These assessments cover EwP Transcripts 0.29.9. Version 2 was published on 2026-12-07.
+
+- Framework applicability: [English](2026-12-07-framework-applicability-EN-v2.md),
+  [Polski](2026-12-07-framework-applicability-PL-v2.md).
+- Security evidence and gaps: [English](2026-12-07-security-mapping-EN-v2.md),
+  [Polski](2026-12-07-security-mapping-PL-v2.md).
+
 ## Maintainer references
 
 [Windows regression scenarios](windows-validation-scenarios.md), [review process](../SECURITY_REVIEW_PLAN.md)
