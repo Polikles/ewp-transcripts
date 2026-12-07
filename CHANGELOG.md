@@ -4,8 +4,20 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
-- Place Start Ollama and Refresh model list together in one responsive action row in both correction and translation; wrap only when the available width cannot fit both controls.
-- Clarify that Windows native EwP closes the local Ollama server it started, while an independently started server remains separately managed. The background CLI server has no tray icon; starting it reads metadata without requesting model loading.
+## 0.29.9 — 2026-12-07
+
+Changes since public **0.28.2**:
+
+- Add Ollama as an optional local provider for transcript correction and translation, with explicit model selection, scoped consent and model-digest-bound provenance/resume. Ollama and its models are installed separately; EwP does not silently download a model or fall back to cloud processing.
+- Discover local models automatically for Ollama and LM Studio, preserve a valid selection or choose the first alphabetical entry, and refresh a restored provider when its settings are opened. Improve local-provider labels, Polish consent text, connection feedback and the shared Refresh/Start action row.
+- Start an installed local Ollama server explicitly from Windows provider settings, with loopback binding and cloud features disabled for the new process. Native EwP closes a server it started; an independently started server is left running.
+- Improve faithful Ollama correction for longer, multi-speaker transcripts using required source-turn IDs, compact read-only context and bounded smaller-span retries. Preserve numeric notation, speaker ownership and conservative original-turn limits; reject incomplete or invalid answers rather than presenting empty success.
+- Distinguish newly generated and saved correction replies, offer a fresh attempt, retain interrupted-attempt recovery and show per-recording batch failures with content-free diagnostics.
+- Save profiles and dictionaries in durable folders outside recording outputs and version directories. Use chosen profile filenames and readable project/language/edition folders, preserve legacy files and reuse exact dictionary editions without duplicate imports.
+- Reconcile repeated workspace snapshots during profile export/import, preserve local edits and ambiguous equal-time variants, and make repeated imports stable across restarts without starting queued work.
+- Bundle the four reviewed project dictionary examples, populate correction/translation catalogs automatically, preserve the profile dictionary-inclusion option and keep dictionary generation independent of the recording output folder.
+- Add English and Polish Ollama installation, standalone usage and GUI/CLI instructions, including cloud opt-out. Add complete backup/transfer instructions for profiles, dictionaries, saved work, recordings and results, with matching offline help.
+- Improve Windows Ollama checks and correction diagnostics, including version reporting, inventory paths, successful-command stderr handling and synthetic format/known-typo tests. Keep concise release descriptions compatible with publication checks.
 
 ## 0.29.8 — 2026-12-07
 

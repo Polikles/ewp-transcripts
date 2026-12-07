@@ -44,6 +44,17 @@ https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/HARDWARE.md
 Application privacy policy:
 https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/security/privacy-policy-EN-v2.txt
 
+LOCAL TEXT MODELS AND BACKUPS
+
+Optional local correction and translation can use a separately installed Ollama server.
+Keep profiles, dictionaries, saved work, source recordings and results in your backups;
+profile export alone does not include every file needed to continue work on another computer.
+
+Ollama installation and use:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/ollama.md
+Backup and transfer instructions:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/backups.md
+
 VERIFY DOWNLOADS AND CHECK RELEASE NOTES
 
 The installer is unsigned (no Windows Authenticode signature). Check the supplied
@@ -107,6 +118,17 @@ Szczegółowe wymagania sprzętowe i sterowników:
 https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/HARDWARE.md
 Polityka prywatności aplikacji:
 https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/security/privacy-policy-PL-v2.txt
+
+LOKALNE MODELE TEKSTOWE I KOPIE ZAPASOWE
+
+Opcjonalna korekta i tłumaczenie lokalne mogą korzystać z osobno zainstalowanego serwera Ollama.
+W kopiach zapasowych zachowuj profile, słowniki, zapisaną pracę, nagrania źródłowe i wyniki.
+Sam eksport profilu nie zawiera wszystkich plików potrzebnych do kontynuacji na innym komputerze.
+
+Instalacja i użycie Ollama:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/pl/ollama.md
+Instrukcja kopii zapasowej i przenoszenia:
+https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/pl/backups.md
 
 SPRAWDZENIE PLIKÓW I INFORMACJE O WYDANIU
 

@@ -1,25 +1,13 @@
-EwP 0.29.8 — import profilu, uruchamianie Ollama i ochrona liczb
+EwP0.29.9 — zakres przygotowania wydania
 
-Nie trzeba ponawiać ASR, tłumaczenia, krótkich prób, filtra ani odinstalowania.
-Zachowaj kopię profilu i zapisanej pracy. Nie usuwaj outputs ani swoich słowników.
+Próby użytkownika w0.29.8: import profilu, uruchomienie zatrzymanej Ollama i korekta
+krótkiego/długiego odcinka bez słownika oraz długiego ze słownikiemv2 mają PASS.
+Poprawka wspólnego wiersza przycisków jest sprawdzana automatycznie w obu formularzach,
+EN/PL, przy pełnej i połowie szerokości. Nie trzeba ponawiać tych prób, ASR,
+tłumaczenia, filtra, deinstalacji ani pobierania modeli.
 
-1. Zaktualizuj EwP. Zapisz i wyeksportuj swój Profil_DS, a następnie zaimportuj ten
-   sam JSON dwa razy. Zamknij i uruchom EwP, ponów import. Nazwa pliku ma pozostać
-   Profil_DS.json, bez błędu konfliktu i nowych duplikatów po kolejnych importach.
-   Bieżąca praca i słowniki mają pozostać. Jeśli masz wcześniejszy profil, który
-   powodował błąd, sprawdź także jego import bez usuwania zapisów pracy.
-2. Zamknij Ollama z zasobnika, pozostawiając EwP uruchomione. W Ustawieniach dostawcy
-   dla Ollama kliknij „Uruchom Ollama”. Lista modeli ma się wczytać bez terminala,
-   UAC ani pobierania. Powtórne kliknięcie nie powinno uruchomić drugiego serwera.
-   Kontrola odświeżenia jest dostępna przy korekcie i tłumaczeniu. Przycisk uruchamia
-   sam serwer, więc nie musi pojawić się ikona Ollama w zasobniku. Możesz potem
-   zakończyć uruchomiony tak proces ollama.exe w Menedżerze zadań.
-3. Ponów korektę S2E6 na tym samym modelu i ze słownikiem v2, zaznaczając nową próbę.
-   Sprawdź propozycję ręcznie, zwłaszcza liczby. Wynik może wymagać więcej mniejszych
-   wywołań, ale limity i kontrola liczb pozostają. Jeśli model nadal zmienia liczby,
-   oczekiwane jest odrzucenie odpowiedzi, nie przyjęcie niebezpiecznej korekty.
-   Przy FAIL prześlij komunikat techniczny z source_count/received_count/first_difference
-   albo informacją o limicie. Nie trzeba przesyłać pełnej odpowiedzi modelu.
-
-Podaj wersję i PASS/FAIL dla 1–3 oraz przy wyniku korekty liczbę zmian i ostrzeżeń.
-Testy automatyczne dowodzą zachowania mechanizmu, nie jakości konkretnego modelu.
+Przy odbiorze wydania zapoznaj się z releases/0.29.9/RELEASE_BODY.md i CHECKLIST.md.
+Test-EwPOllama.ps1 pozostaje narzędziem diagnostycznym dla0.29.9; nie jest nowym
+obowiązkowym etapem testów modelu ani potwierdzeniem jakości korekt lub braku egress.
+Publikacja i aktualizacja strony wymagają osobnych ręcznych workflow właściciela.
+Instrukcje do tych operacji zostaną przygotowane po sprawdzeniu końcowych plików.

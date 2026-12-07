@@ -1,0 +1,240 @@
+{
+  "baseline_version": "0.28.2",
+  "baseline_tag": "v0.28.2",
+  "baseline_application_commit": "5575e7a43a9be662205bdb28ab05856655875673",
+  "changes": [
+    "e6e0cbae316e9b7ca7bbbf8705934589531a1451 fix(E05): align Ollama actions and record owner acceptance [skip ci]",
+    "7300ac120431e8249d132a1af1363d00858242b3 docs(E05): record qualified profile and numeric follow-up [skip ci]",
+    "f7be8ef138d44259c3513eca3f265b178cde32fd fix(ci): prepare locked domain dependency for launch tests",
+    "f997e1d7b32ef936d896c774b93f0b13b140b86b fix(ci): expose source to Windows Ollama launch checks",
+    "eaded0b750fdb4655735eadb720bf652a612ae80 fix(E05): reconcile profiles and preserve correction numbers",
+    "dff3e909ef6df3097e82d3f866f11297d4365a8e docs(E05): record the qualified readable-assets and long-source kit [skip ci]",
+    "de769b410f5d5fd526320bb3a4180e30c83c1e85 fix(E05): revalidate original speaker drift after subdivision",
+    "48c0166b0511fb978d90ab579e95f58fcb5ad221 fix(E05): name user assets and bound long correction retries",
+    "36c8d4165ec80c96bcf02c7beff01a0dde1c3a56 docs(gui): record the qualified durable-storage owner kit [skip ci]",
+    "319f26ab451c5d6a872bb3f4a2c4c63abacdac86 docs(release): require cumulative public release changelogs [skip ci]",
+    "70f31834a8110813529ddb012d6bae7f3b0e3f02 fix(gui): preserve profiles and dictionary editions outside outputs",
+    "cf1bae05826803c0932192c0e87def966dbfc336 docs(E05): record the qualified 0.29.4 owner trial [skip ci]",
+    "3b9dc19fb57fa74315fddef9ad11aead492e0830 fix(E05): qualify the Ollama turn-map candidate 0.29.4",
+    "7b3d4755fa19618eeef672ab9394659a662a8268 docs(E05): record Windows-qualified source-only block-map trial [skip ci]",
+    "fac9f9055090140484dc45d93da2cb837228ec1b test(E05): qualify the block-map trial wrapper on Windows",
+    "c4e29c0d13898e289c7eaef1b703a9c50ef221b7 fix(E05): bind correction replies to required source-turn IDs [skip ci]",
+    "69a93aa1f74de6df488f2fbdf112dce46d4983da docs(E05): record qualified 0.29.3 correction candidate [skip ci]",
+    "5f294c00dadcc0b67e5f483100c96b8eaaa72f02 fix(E05): compact and subdivide Ollama correction requests",
+    "e1cfaea10469579d9e7237a757da29db927e65f5 docs(E05): record Windows-qualified diagnostic v2 [skip ci]",
+    "c25f63d76d469c0393c39be8306452bc590eb3cd fix(E05): validate Windows inventory in correction diagnostic",
+    "edf0cd3f44f010b36b1f57dda63ca69004b636ff fix(E05): retain batch diagnostics and probe Ollama correction [skip ci]",
+    "62db97a2e2d704e98e5d0cf33ee3e28234147664 docs(E05): record qualified fresh-correction owner trial [skip ci]",
+    "5e273e06c1acee16ae2f8d98e9e055c5a84ae8e7 fix(E05): distinguish saved correction replies and allow fresh attempts",
+    "77c254b819ea874608ce8d3998f85bedc719f3f9 docs(E05): record qualified 0.29.1 owner follow-up [skip ci]",
+    "fe1173a3e43e775e404712aeeb5092961f7a3601 fix(E05): refine local model discovery and Windows Ollama checks",
+    "bccaa20b05331376e46f77cf872fa903abd737e1 docs(E05): record qualified Ollama candidate and owner trial [skip ci]",
+    "55d0f70b0bddeb83837451b1e4f3e0caa0872015 test(E05): hash synthetic fixtures without optional PowerShell cmdlets",
+    "3e6bc11b47df09f81c64f149f440883566f00124 test(E05): diagnose Windows wrapper before building the candidate",
+    "f96c8ba3701b5827a210a825ba22f4705a9d2e90 test(E05): qualify bounded PowerShell endpoint and refusal checks",
+    "e492ba950f4d08cb47284638b91cf3e7c6c6b00c test(E05): qualify localized Ollama help links on Windows",
+    "d2f12c285c19a74f9d1c8610965054efe32066e8 func(E05): integrate local Ollama correction and translation",
+    "1eb2b8dc528b276860921f797903658f768c0ba5 docs(release): verify live 0.28.2 website and close publication [skip ci]",
+    "ba2b3fb6cea13810b5893491e06597f995b2d406 docs(release): verify public 0.28.2 and prepare Pages metadata [skip ci]",
+    "836d7b3adc3164c3ace91371ca5601a0b434aa4c fix(release): accept reviewed concise publication notes [skip ci]",
+    "40328bab1b0ede37353039a18b788731e4c4da6a docs(release): record 0.28.2 publication approval and owner handoff [skip ci]",
+    "f2c53628417ae27d583f7bd156fb35f7cb561eb7 docs(acceptance): record 0.28.2 owner scrolling PASS [skip ci]",
+    "e92e3220d7e74eeb38c9260ffe998cb570b4756a docs(delivery): record verified 0.28.2 scroll candidate [skip ci]"
+  ],
+  "pending_source_delta": [
+    "CHANGELOG.md",
+    "docs/gui/installation.md",
+    "docs/gui/pl/installation.md",
+    "installer/README.txt.in",
+    "src/ewp_transcripts/_version.py",
+    "src/ewp_transcripts/web_assets/guides/installation.md",
+    "src/ewp_transcripts/web_assets/guides/pl/installation.md",
+    "tests/manual/ollama-v1/Test-EwPOllama.ps1",
+    "tests/unit/test_ollama_windows.py"
+  ],
+  "components": {
+    "reviewed_at": "2026-12-07T11:07:11.747194+00:00",
+    "baseline": "docs/checkpoints/2026-12-05-ollama-components.evidence.json",
+    "osv_packages": 154,
+    "osv_matches": [
+      {
+        "name": "torch",
+        "version": "2.8.0+cu128",
+        "advisories": [
+          "GHSA-63cw-57p8-fm3p",
+          "GHSA-qfhq-4f3w-5fph",
+          "GHSA-rrmf-rvhw-rf47",
+          "GHSA-vgrw-7cvw-pwgx",
+          "PYSEC-2025-203",
+          "PYSEC-2025-204",
+          "PYSEC-2025-206",
+          "PYSEC-2026-139",
+          "PYSEC-2026-2286"
+        ]
+      },
+      {
+        "name": "transformers",
+        "version": "4.57.6",
+        "advisories": [
+          "GHSA-29pf-2h5f-8g72",
+          "GHSA-69w3-r845-3855",
+          "GHSA-fgcw-684q-jj6r",
+          "GHSA-x9r9-c232-4q39",
+          "GHSA-xrqw-3rrv-vx5w",
+          "PYSEC-2025-217",
+          "PYSEC-2026-2288",
+          "PYSEC-2026-2289",
+          "PYSEC-2026-2290",
+          "PYSEC-2026-3929",
+          "PYSEC-2026-4174"
+        ]
+      }
+    ],
+    "new_advisory_ids_vs_baseline": [],
+    "ollama_osv_ids": [
+      "GO-2025-3557",
+      "GO-2025-3558",
+      "GO-2025-3559",
+      "GO-2025-3582",
+      "GO-2025-3689",
+      "GO-2025-3695",
+      "GO-2025-3824",
+      "GO-2025-4251",
+      "GO-2026-5750"
+    ],
+    "ollama_new_ids": [],
+    "latest": [
+      {
+        "name": "ctranslate2",
+        "in_use": "4.8.1",
+        "latest": "4.9.2",
+        "requires_python": ">=3.9"
+      },
+      {
+        "name": "faster-whisper",
+        "in_use": "1.2.1",
+        "latest": "1.2.1",
+        "requires_python": ">=3.9"
+      },
+      {
+        "name": "huggingface-hub",
+        "in_use": "0.36.2",
+        "latest": "2.6.0",
+        "requires_python": ">=3.10.0"
+      },
+      {
+        "name": "numpy",
+        "in_use": "2.5.1",
+        "latest": "2.5.5",
+        "requires_python": ">=3.12"
+      },
+      {
+        "name": "pyannote-audio",
+        "in_use": "4.0.7",
+        "latest": "4.2.0",
+        "requires_python": ">=3.11"
+      },
+      {
+        "name": "pydantic",
+        "in_use": "2.13.4",
+        "latest": "2.14.4",
+        "requires_python": ">=3.10"
+      },
+      {
+        "name": "pydantic-core",
+        "in_use": "2.46.4",
+        "latest": "2.50.5",
+        "requires_python": ">=3.10"
+      },
+      {
+        "name": "requests",
+        "in_use": "2.34.2",
+        "latest": "2.34.2",
+        "requires_python": ">=3.10"
+      },
+      {
+        "name": "torch",
+        "in_use": "2.8.0+cu128",
+        "latest": "2.15.0",
+        "requires_python": ">=3.11"
+      },
+      {
+        "name": "torchaudio",
+        "in_use": "2.8.0+cu128",
+        "latest": "2.11.1",
+        "requires_python": ">=3.10"
+      },
+      {
+        "name": "torchcodec",
+        "in_use": "0.7.0",
+        "latest": "1.0.0",
+        "requires_python": ">=3.11"
+      },
+      {
+        "name": "torchvision",
+        "in_use": "0.23.0+cu128",
+        "latest": "0.29.2",
+        "requires_python": "!=3.14.1,>=3.10"
+      },
+      {
+        "name": "transformers",
+        "in_use": "4.57.6",
+        "latest": "5.26.0",
+        "requires_python": ">=3.11.0"
+      },
+      {
+        "name": "urllib3",
+        "in_use": "2.8.0",
+        "latest": "2.8.0",
+        "requires_python": ">=3.10"
+      },
+      {
+        "name": "whisperx",
+        "in_use": "3.8.6",
+        "latest": "3.8.6",
+        "requires_python": "<3.14,>=3.10"
+      }
+    ],
+    "dotnet": {
+      "latest-sdk": "10.0.404",
+      "latest-runtime": "10.0.15",
+      "latest-release": "10.0.15"
+    },
+    "webview_sdk_latest_stable": "1.0.4370.26",
+    "uv_latest": "0.13.13",
+    "pins": {
+      "uv.lock": "d674c1d4d342e1ac62685d93259758bc474d02d09a0ab0eb996378792225fbc7",
+      "installer/toolchain.json": "6c2b1c7490ea1b5271b16d0b9ac407774618c436dab6732568922bf884c56c3f",
+      "installer/models.json": "7aa27f99ac49a8bb8c6cc84e90fa558c2ff6cf00a1dceabc49097b84e4985809",
+      "src/ewp_transcripts/resources/amd-windows-runtime.json": "40e6b1426ef0bcac4eb924fe8abf0f5681d7ece3100ca5893ca61441b3cb62ea"
+    }
+  },
+  "website_source_hashes": {
+    "site/en.html": "21faffe34003a43f7b170b4be8386172e09846d18b96580bb031c1dbe731fdfa",
+    "site/theme.js": "9cf9ba5069e9e64e753999f3d966172bea421e22a1e6203f2bd6d38fc027a005",
+    "site/style.css": "8a2dfd5ef025a4750fbe89983e7fc40110e8a866beb41370a2f1096fb178827d",
+    "site/pl.html": "dc39e26a7410d99025ef69cea261878dbdf3912b49c6c5c6fa729115f798ef57",
+    "site/fonts/Tinos-Regular.woff2": "3cb433e33c5091ef11e7d53406100c953426b3b0b401d41e02e5e532c7dc69e5",
+    "site/fonts/Tinos-Bold.woff2": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
+    "site/fonts/Tinos-OFL.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
+  },
+  "status": "PREPARING; no publication",
+  "version": "0.29.9",
+  "local_gate": {
+    "pass": 1649,
+    "skip": 32,
+    "known_warnings": 2
+  },
+  "integration": {
+    "pass": 20,
+    "deselected": 4
+  },
+  "policy_report_unchanged": true,
+  "site_editorial_change": false,
+  "publication_approval": false,
+  "pending": [
+    "Final source/native/build/bundled renderer/provenance",
+    "Exact candidate approval/owner publisher execution",
+    "Anonymous public checks then metadata and owner Pages"
+  ]
+}

@@ -18,6 +18,33 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
+# Current — public0.29.9 preparation IN PROGRESS, 2026-12-07
+
+Owner authorizes preparing the release and website update after0.29.8 functional PASS. Prepare
+unique0.29.9, cumulative EN changelog/concise body covering ALL changes since PUBLIC0.28.2,
+application source5575e7a43a9be662205bdb28ab05856655875673 (annotated tag object differs).
+Internal0.29.0–0.29.8 entries preserved. Package README EN then PL adds Ollama/backup links;
+versioned installation guides/mirrors and Windows wrapper expected version updated. No model/
+launcher/ML/runtime/pin changes. New row was already locally/browser qualified, owner functional
+profile/start/short/long/dictionary correction PASS retained. No repeated broad manual campaign.
+Per-release data handling review: compatible local API/consent/plaintext user files/retention
+already within policyv2 sections2–5/7–9. No material new purpose/recipient/automatic transfer;
+exact paths/server controls in current ENPL help. Approved policyv2/reportv20 remain historical/
+unchanged, PRIV-LOC-01 wording next revision. Do not imply full new security audit/quality/egress.
+Fresh Dec7 exact154PyPI +externalOllama0.40.21 advisory delta no new IDs, native/tool/model pins
+retained. Gate1649PASS/32SKIP/2knownforkwarnings; integration20PASS/4deselected. Final complete
+renderer/bundled browser/native/build/nine-subject crypto/publication-readiness checks pending.
+Release files releases/0.29.9/ (body/scope/data-review/checklist); checkpoint
+ docs/checkpoints/2026-12-07-release-0299-preparation.md + evidence. Own scratch
+ /tmp/ewp-release-0299.ndWk4y; retain content-free proof then clean only owned scratch.
+NEXT finish source cut and standard free public CI; independently qualify exact assets, stage
+unpublished index and private site preview. Owner-only workflow/manual approval/execution then
+public downloads verification THEN latest/README/index metadata and new owner Pages main run.
+No tag/Release/Pages dispatch authorized by source prep alone. No PAT/service permission changes.
+Only allowed website fields version/new release links/existing checksum; site copy/layout/assets
+frozen, currentpublic0.28.2 kept until actual verification. Previous ZIPs/reports/policies immutable.
+No subagents. Older blocks are history; advanced prompts/workflow diagram remain later.
+
 # Current — owner Ollama workflow PASS; action-row Unreleased, 2026-12-07
 
 Owner0.29.8: repeated profile import PASS, real stopped installed Ollama start works, S0E08
