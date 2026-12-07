@@ -1,8 +1,8 @@
 # Release0.29.9 and website metadata preparation — 2026-12-07
 
-Status: QUALIFIED0.29.9 READY, awaiting exact-candidate owner approval. Final source59500b3607384145623f7532a543682e780d4a0d,
+Status: APPROVED0.29.9; source tag verified, awaiting owner publisher execution. Final source59500b3607384145623f7532a543682e780d4a0d,
 [run47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169) all4jobs SUCCESS.
-Public0.28.2/site remain unchanged. No source tag or publication before approval. Review kit and
+Public0.28.2/site remain unchanged. Source tag was created after explicit approval. Review kit and
 single Polish owner instruction are ready; no new model/manual test campaign.
 
 ## Scope and baseline
@@ -88,10 +88,26 @@ Review ZIP `/home/linuch/project-ewp/deliveries/ewp-release-review-0.29.9/EwP-0.
 40members/CRC/hash readbackPASS. Public body SHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204.
 Instructions `/home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt` also inside/beside ZIP.
 
-Only required next decision: approve the exact candidate/body and version/link/checksum-only site
-update. After approval, record it separately, create/push source tag v0.29.9 at59500b3 and give the
-owner manual publisher instructions. Do not tag a later metadata/doc commit. Existing workflow
+The exact candidate/body and version/link/checksum-only site update were approved. The source
+tag is pushed and verified as recorded below; required next action is the owner manual publisher. Do not tag a later metadata/doc commit. Existing workflow
 requires owner actor/main/approve_publication; no tool/new-token shortcut. After actual run,
 independently check11public files/9provenance/receipt/bootstrap URLs, then actual published metadata
 and new owner Pages run. Private preview is never a substitute for live post-deploy verification.
 No unrelated source, site copy/layout, signing credential, report/policy or earlier artifact change.
+
+## Owner approval and source tag completed
+
+Owner explicitly approved publication0.29.9 and the metadata-only site change in chat. APPROVAL.md
+records exact source/body/EXE/review hash and boundaries. Annotated tagv0.29.9 was created and
+pushed without force; tag object9715df35e0c2b9f0a33e9e61475803e183a9d48f points to exact app
+59500b3607384145623f7532a543682e780d4a0d. Independent GitHub ref/tag-object reads match. Initial
+restricted tag push failed DNS and the same exact push succeeded with approved network execution;
+SSH config/keys/permissions unchanged. No new binary Release or Pages publication by this tag.
+
+NEXT REQUIRED OWNER: manual publisher on main/version0.29.9/approve_publication=true, share URL.
+No further chat publication/site-metadata approval or repeated model test. Candidate index remains
+unpublished/approval=false as required by publisher; APPROVAL and READINESS record the decision.
+Then agent verifies real public assets/provenance/bootstrap/receipt and updates true metadata;
+owner NEW Pages main run follows. Do not move tag to a later docs commit or rerun blindly afterFAIL.
+Current operational Polish instruction is RELEASE-0.29.9-DLA-WLASCICIELA.txt or review/PUBLIKACJA-0.29.9.txt;
+preapproval review ZIP remains immutable. Full source/candidate/provenance/site proofs retained.

@@ -218,7 +218,7 @@
     "site/fonts/Tinos-Bold.woff2": "268fa41409b9f661a3a3e7d361a7f38e75f2b43b29b3118aab6cc15ec8c22d1a",
     "site/fonts/Tinos-OFL.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
   },
-  "status": "QUALIFIED awaiting exact-candidate owner approval",
+  "status": "approved-source-tag-ready-awaiting-owner-publisher",
   "version": "0.29.9",
   "local_gate": {
     "pass": 1649,
@@ -231,12 +231,11 @@
   },
   "policy_report_unchanged": true,
   "site_editorial_change": false,
-  "publication_approval": false,
+  "publication_approval": true,
   "pending": [
-    "Owner exact-candidate/body/site-metadata approval",
-    "Approved tag then owner publisher workflow",
-    "Anonymous public files/provenance/bootstrap verification then latest/README/index metadata",
-    "Owner new Pages workflow and live17resource checks"
+    "Owner manual publisher main/version0.29.9/approve_publication=true and run URL",
+    "Anonymous public files/provenance/bootstrap/receipt checks then real metadata",
+    "Owner NEW Pages main run and live17resources/ENPL/link/hash"
   ],
   "source_commit": "59500b3607384145623f7532a543682e780d4a0d",
   "build_run_id": 47807316169,
@@ -423,5 +422,15 @@
     "release_body_sha256": "765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204",
     "publication_approved": false,
     "website_published": false
+  },
+  "approval_record": "releases/0.29.9/APPROVAL.md",
+  "approved_at": "2026-12-07T11:35:57.937623+00:00",
+  "source_tag": {
+    "ref": "refs/tags/v0.29.9",
+    "tag_object_sha": "9715df35e0c2b9f0a33e9e61475803e183a9d48f",
+    "target_commit": "59500b3607384145623f7532a543682e780d4a0d",
+    "tag_is_annotated": true,
+    "attested_source_match": true,
+    "method": "independent read-only GitHub ref and annotated tag-object APIs; no force move"
   }
 }

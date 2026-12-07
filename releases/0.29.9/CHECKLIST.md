@@ -1,6 +1,6 @@
 # 0.29.9 release candidate checklist
 
-Status: QUALIFIED, awaiting exact-candidate publication approval. Public0.28.2 is still current.
+Status: APPROVED; exact source tag verified. Awaiting owner-only publication workflow. Public0.28.2 is still current.
 Baseline tagv0.28.2 → app5575e7a43a9be662205bdb28ab05856655875673. Candidate source
 59500b3607384145623f7532a543682e780d4a0d; [build47807316169](https://github.com/Polikles/ewp-transcripts/actions/runs/47807316169), all4jobs SUCCESS.
 Windows installer unsigned,142497614B; SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
@@ -17,8 +17,8 @@ Windows installer unsigned,142497614B; SHA256e05456abccb31d1f3c3b219a46fa6374083
 - [x] Exact source/packages/final hashes/manifests, all9final-byte attestations independently verified using hash-checked GitHub CLI2.106.1 without credentials. Durable artifacts/proof retained beyond CI expiry.
 - [x] Exact unpublished index/verification/checksums staged, publication_approved=false. Read-only publisher check PASS_CANDIDATE_ONLY; no remote mutation.
 - [x] Current live EN/PL bytes match approved0.28.2build. Private0.29.9preview changes only version/download/release URLs/existing checksum;14assets byte-identical.8browser preview cases PASS, light/dark/full/narrow. No production guard bypass; live website unchanged.
-- [ ] Owner accepts this exact candidate, body and website metadata change. No source tag or Release before approval.
-- [ ] Push approved source tag, then owner-only manual publisher Run workflow: version0.29.9, approve_publication=true.
+- [x] Owner accepts this exact candidate/body/site metadata. APPROVAL.md records the decision; annotated source tag is pushed and independently verified.
+- [ ] Owner-only manual publisher Run workflow on main: version0.29.9, approve_publication=true. Approved source tag is ready.
 - [ ] Independently verify11anonymous public assets,9attestations, manifest/receipt and bootstrap URLs. Then advance version/latest/README metadata from real publication timestamps; never fabricate published state.
 - [ ] New owner Pages run on updated main, then live ENPL/17resource/version/tag/link/hash checks.
 

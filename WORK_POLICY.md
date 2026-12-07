@@ -18,42 +18,36 @@ prepare a cumulative public summary. Keep the Release page concise, EN-only, chi
 changelog and an instruction link. Current public baseline:0.28.2, not0.29.4/0.29.5. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
-# Current — qualified public0.29.9 READY, owner approval required, 2026-12-07
+# Current —0.29.9 APPROVED/tag READY; owner publisher run next, 2026-12-07
 
-Owner requested release preparation and website update; not yet explicit exact-candidate public
-approval. Unique0.29.9 includes ALL work since PUBLIC0.28.2/app5575e7a, not just0.29.8/actionrow.
-Cumulative changelog/history reconciliation, concise EN body, README EN then PL with Ollama/backup
-links and17ENPLguides checked. Historical internal versions preserved. No new runtime/model/pin change.
-Finalsource 59500b3607384145623f7532a543682e780d4a0d, run47807316169 all4jobs SUCCESS. Gate1649PASS/
-32SKIP/2knownfork warnings; integration20PASS/4deselected. Exact bundled renderer10+Ollama16+
-storage11+profile8=45browser PASS, noJS/externalpage errors. Windows wrapper21+SelfTest/wizard52/
-filesystem19/sixnative/AMDimport PASS, eight native JSON PASS. Nine final crypto subjects,
-532source blobs/eight upstream licenses/four dictionary editions/four pins/17ENPLpairs exact.
-Fresh154PyPI/externalOllama0.40.21 advisory review no new IDs; upstreamstable0.40.21 confirmed.
-Privacyv2/reportv20 frozen; per-release DATA_HANDLING_REVIEW covers existing API/local-file/consent/
-retention categories, current exact paths in help. No full new audit/quality/whole-egress claim.
-Owner0.29.8real profile/start/S0E08/S2E6 no/with dictionary PASS and earlier scopes retained; no
-repeat model/ASR/translation/filter/manual transfer campaign. No new physical GPU qualification.
-Unpublished releases/0.29.9 index/checksums/verification/checklist/READINESS staged; publication=false,
-read-only publisher PASS_CANDIDATE_ONLY. No tag/Release/Pages dispatch. Current actual public0.28.2
-ENPL HTML equals approved source; private new preview8cases PASS, only version/URLs/existing SHA,
-all14assets unchanged. Never deploy private preview or fake published/latest metadata.
-Review ZIP deliveries/ewp-release-review-0.29.9/EwP-0.29.9-review.zip,140379929B,
-SHA256f242090355285e90d888ad6bd12c6f9d29d51c4724abee2021c308b0e6341cf7,40members/CRC/hash readbackPASS.
-EXE142497614B SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
-BodySHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204. Instructions
- /home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt (also inside/beside ZIP).
-Proof/artefacts deliveries/ewp-release-candidate-0.29.9-59500b3; checkpoint
+Owner explicitly approved publication0.29.9 and version/link/existing-checksum site metadata.
+Do NOT ask for this decision or approved metadata again. Exact appsource 59500b3607384145623f7532a543682e780d4a0d,
+run47807316169 all4SUCCESS. EXE142497614B SHA256e05456abccb31d1f3c3b219a46fa6374083f73bbdbf75774085f74c99c94e9e2.
+EN bodySHA256765846b8f9d5c30d82a4b5880ed652cd37e56761a85de1dc86094e2839ef0204; cumulative ALL work since PUBLIC0.28.2,
+not last internal build. Gate1649/integra20/bundledGUI45/sitePreview8/Windows/native/9crypto PASS.
+532source blobs/eight upstream licenses/17ENPLguides/four dictionary editions/pins exact. Owner
+0.29.8 model/profile/start scopes retained; no new model/manual campaign. Component/security/
+privacy review and limitations recorded; approved policyv2/reportv20 unchanged.
+Annotated tagv0.29.9 pushed without force: 9715df35e0c2b9f0a33e9e61475803e183a9d48f → app59500b3.
+Independent GitHub ref+tag-object reads verify exact attested target, not later doc commit.
+APPROVAL.md binds decision/body/hash/tag. Keep release.json/candidate-index.json unpublished/
+publication_approved=false until actual publisher/public verification; READINESS/APPROVAL records
+owner decision separately. Publisher depends on that staged format. Do not prematurely flip it.
+REQUIRED OWNER NOW: run https://github.com/Polikles/ewp-transcripts/actions/workflows/release.yml
+asPolikles, NEW Run workflow on main, version0.29.9(replace default0.27.0), approve_publication=true;
+share runURL. Connected tools cannot dispatch new owner-only runs; no PAT/permission expansion.
+Then agent inspects actual run/receipt/Release, verifies11anonymous public assets/9provenance/
+bootstrap URLs. Only after PASS update actual published index/latest/mainREADME with real date.
+Then owner NEW https://github.com/Polikles/ewp-transcripts/actions/workflows/pages.yml mainrun;
+agent verifies17live resources/ENPL/version/tag/download/hash. No extra metadata approval needed;
+site editorial copy/layout/assets still frozen. Do not rerun old source/workflow blindly onFAIL.
+Public0.28.2/site remain unchanged until sequence completes. No binary Release or Pages published
+by tag alone. Old packages immutable. Polish steps /home/linuch/project-ewp/RELEASE-0.29.9-DLA-WLASCICIELA.txt
+and deliveries/ewp-release-review-0.29.9/PUBLIKACJA-0.29.9.txt. Original review ZIP140379929B /
+SHA256f242090355285e90d888ad6bd12c6f9d29d51c4724abee2021c308b0e6341cf7 unchanged(preapprovalrecord).
+Proof deliveries/ewp-release-candidate-0.29.9-59500b3; checkpoint
  docs/checkpoints/2026-12-07-release-0299-preparation.md + evidence. Own scratch removed after
-retaining methods/proof. Public0.28.2/site/previous binaries/approved report/policy unchanged.
-NEXT REQUIRED OWNER: accept exact0.29.9/body and metadata-only site update. AFTER approval agent
-records decision/pushes annotated v0.29.9 at app59500b3 (not later docs commit), never force/tagreuse.
-THEN owner-only manual release workflow(main/version0.29.9/approve_publication=true), share runURL.
-Agent verifies11anonymous public assets/9provenance/bootstrap/receipt THEN updates index/latest/
-mainREADME with actual timestamps. THEN owner NEW Pages main run; verify live17resources/version/
-links/hash. Connected tools lack new owner-only workflow dispatch; no PAT/permission expansion.
-No extra editorial site permission or publication inferred. Advanced prompts/workflow diagram and
-other backlog stay later. No subagents. Older blocks are history.
+retaining content-free methods/proof. No subagents. Older blocks history; other backlog stays later.
 
 # Current — owner Ollama workflow PASS; action-row Unreleased, 2026-12-07
 

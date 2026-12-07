@@ -60,7 +60,8 @@ corrections complete; S2E6 also completes with dictionaryv2 and new model replie
 integration passes; correction quality remains subject to manual review. A tested action-row
 presentation/help follow-up is Unreleased, tracked in [the acceptance checkpoint](checkpoints/2026-12-07-ollama-owner-pass.md).
 No broad manual campaign remains for this batch. Release0.29.9 is qualified, with a complete
-cumulative changelog since public0.28.2, and awaits exact-candidate publication approval. The
+cumulative changelog since public0.28.2, and has explicit publication approval with its exact source tag ready. The owner publisher run
+is the next required action. The
 metadata-only website update is previewed; actual release verification precedes latest metadata
 and the owner Pages run. [Release checkpoint](checkpoints/2026-12-07-release-0299-preparation.md).
 Other retained topics, including advanced local prompts, remain later.
