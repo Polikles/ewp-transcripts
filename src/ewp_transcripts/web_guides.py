@@ -86,6 +86,7 @@ def _inline(text: str, locale: str) -> str:
 def _markdown(source: str, locale: str) -> str:
     output: list[str] = []
     paragraph: list[str] = []
+    code_lines: list[str] = []
     list_kind: str | None = None
     code_open = False
 
@@ -100,15 +101,21 @@ def _markdown(source: str, locale: str) -> str:
             output.append(f"</{list_kind}>")
             list_kind = None
 
+    def flush_code() -> None:
+        contents = html.escape("\n".join(code_lines))
+        output.append(f"<pre><code>{contents}</code></pre>")
+        code_lines.clear()
+
     for line in source.splitlines():
         if line.startswith("```"):
             flush_paragraph()
             close_list()
-            output.append("</code></pre>" if code_open else "<pre><code>")
+            if code_open:
+                flush_code()
             code_open = not code_open
             continue
         if code_open:
-            output.append(html.escape(line) + "\n")
+            code_lines.append(line)
             continue
         numbered = re.match(r"^\d+\. (.+)$", line)
         bullet = re.match(r"^- (.+)$", line)
@@ -139,7 +146,7 @@ def _markdown(source: str, locale: str) -> str:
     flush_paragraph()
     close_list()
     if code_open:
-        output.append("</code></pre>")
+        flush_code()
     return "\n".join(output)
 
 
@@ -159,13 +166,14 @@ def render_guide(slug: str, *, locale: str = "en") -> bytes | None:
     )
     navigation = "Instrukcje pracy z programem" if locale == "pl" else "Workflow instructions"
     other = "Inne instrukcje" if locale == "pl" else "Other workflow guides"
+    classes = "gui-guide gui-guide-index" if slug == "index" else "gui-guide"
     output = [
         f'<!doctype html><html lang="{locale}"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{html.escape(title)} · EwP Transcripts</title>",
         '<link rel="stylesheet" href="/assets/app.css">',
         "</head>",
-        '<body class="gui-guide"><main>',
+        f'<body class="{classes}"><main>',
         f'<p><a href="/">{open_label}</a> · {return_label}</p>',
         f'<p class="guide-languages"><a href="/help/{slug}?lang=en" lang="en">English</a> · '
         f'<a href="/help/{slug}?lang=pl" lang="pl">Polski</a></p>',

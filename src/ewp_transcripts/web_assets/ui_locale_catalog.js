@@ -81,6 +81,8 @@ for (const [en, pl] of [
   ["Choose directory…", "Wybierz katalog…"],
   ["Choose file…", "Wybierz plik…"],
   ["Native file picker is unavailable. Enter the path directly.", "Natywne okno wyboru pliku jest niedostępne. Wpisz ścieżkę bezpośrednio."],
+  ["Invalid desktop file selection request.", "Nieprawidłowe żądanie wyboru pliku w oknie EwP."],
+  ["Choose one local file.", "Wybierz jeden plik lokalny."],
   ["Choose one media file to read audio streams", "Wybierz jeden plik multimedialny do odczytania strumieni audio"],
   ["Media directory is unavailable", "Katalog mediów jest niedostępny"],
   ["Choose an audio stream before planning this episode.", "Wybierz strumień audio przed zaplanowaniem tego odcinka."],

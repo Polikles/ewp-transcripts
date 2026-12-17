@@ -62,6 +62,8 @@ def test_offline_guides_and_links_work_without_scripts(slug: str, locale: str) -
     body = response.body.decode()
     assert "<h1>" in body and "<ol>" in body
     assert f'<html lang="{locale}">' in body
+    expected_body = "gui-guide gui-guide-index" if slug == "index" else "gui-guide"
+    assert f'<body class="{expected_body}">' in body
     assert "<script" not in body and "/assets/app.css" in body
     for stylesheet in re.findall(r'<link rel="stylesheet" href="([^"]+)"', body):
         assert (
@@ -115,6 +117,12 @@ def test_manual_markup_escapes_html_and_rejects_active_and_arbitrary_links() -> 
     assert 'href="/help/settings?lang=pl"' in body
     assert "<ul>" in body and "<pre><code>" in body
     assert render_guide("settings", locale="../private") == render_guide("settings", locale="en")
+
+
+def test_fenced_text_preserves_diagram_spacing() -> None:
+    source = "```text\nAudio & video\n  ↓\n<result>\n\nImport JSON\n```"
+    expected = "<pre><code>Audio &amp; video\n  ↓\n&lt;result&gt;\n\nImport JSON</code></pre>"
+    assert _markdown(source, "en") == expected
 
 
 @pytest.mark.parametrize(

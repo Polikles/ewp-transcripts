@@ -120,8 +120,19 @@ sealed partial class DesktopWindow
         if (Environment.GetEnvironmentVariable("EWP_DESKTOP_EXPECT_RECOVERY") == "1") Check(restored, "pending media survived the previous full application shutdown");
         if (!restored)
         {
-            await view.ExecuteScriptAsync("(()=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob('" + TestWave() + "'),c=>c.charCodeAt(0))],'native-test-s00e01.wav',{type:'audio/wav'}));nativeMediaInput.files=d.files;nativeMediaInput.dispatchEvent(new Event('change',{bubbles:true}));})()");
-            await Until(async () => (await Ui("status")).GetProperty("pending_count").GetInt32() == 1);
+            var name = "native-test-s00e01.wav";
+            var source = Path.Combine(config.StateDirectory, name);
+            await File.WriteAllBytesAsync(source, Convert.FromBase64String(TestWave()));
+            try
+            {
+                // Supply the path the OS dialog would return. Exercise the real WebView2 request and local copy.
+                var selection = JsonSerializer.Serialize(new[] { new { name, path = source } });
+                await view.ExecuteScriptAsync($"void addSelectedGuiFiles({selection})");
+                await Until(() => ScriptFlag("!guiMediaImportBusy && selectedGuiAudio[0]?.streams?.length===1"));
+                Check((await Ui("status")).GetProperty("pending_count").GetInt32() == 1,
+                    "native desktop selected media by path and read its audio stream");
+            }
+            finally { File.Delete(source); }
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
         }
         else Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "recovery restores pending media without restarting processing");

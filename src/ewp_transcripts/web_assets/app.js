@@ -786,7 +786,6 @@ nativeMediaButton.type = "button";
 nativeMediaButton.className = "path-browser-button";
 nativeMediaButton.textContent = "Choose audio or video files…";
 nativeMediaButton.title = "Choose audio, video or saved canonical result JSON files.";
-nativeMediaButton.addEventListener("click", () => nativeMediaInput.click());
 const selectedGuiAudio = [];
 let activeGuiAudio = null;
 const audioChoices = document.createElement("ul");
@@ -893,15 +892,18 @@ async function importPendingGuiResults() {
   try {
     while(pendingGuiResultFiles.length) {
       const file=pendingGuiResultFiles.shift();
-      await postSelectedFile("/api/v1/import-canonical-file",file,nativeMediaButton,{"X-EWP-Output-Directory":encodeURIComponent(root)});
+      if (file.path) {
+        await queuePost("/api/v1/import-canonical-path", {path: file.path, output_directory: root}, {trigger: nativeMediaButton});
+      } else {
+        await postSelectedFile("/api/v1/import-canonical-file", file, nativeMediaButton, {"X-EWP-Output-Directory": encodeURIComponent(root)});
+      }
     }
     jobsSignature="";await refreshJobs();status.textContent="Saved results added to review queues.";
   } catch(error) {status.textContent=error.message;}
   finally {guiResultImportBusy=false;}
 }
 workflowOutput.addEventListener("change",()=>{if(pendingGuiResultFiles.length)void importPendingGuiResults();});
-nativeMediaInput.addEventListener("change", async () => {
-  const files=[...(nativeMediaInput.files || [])];nativeMediaInput.value="";
+async function addSelectedGuiFiles(files) {
   if(!files.length)return;
   guiMediaImportBusy=true;
   const status=document.querySelector("#operation-status");nativeMediaButton.disabled=true;
@@ -911,7 +913,9 @@ nativeMediaInput.addEventListener("change", async () => {
       if(file.name.toLowerCase().endsWith(".json")) {pendingGuiResultFiles.push(file);continue;}
       status.textContent=`Copying ${file.name} into this local GUI session…`;
       try {
-        const payload=await postSelectedFile("/api/v1/selected-media/upload",file,nativeMediaButton);
+        const payload = file.path
+          ? await queuePost("/api/v1/selected-media/path", {path: file.path}, {trigger: nativeMediaButton})
+          : await postSelectedFile("/api/v1/selected-media/upload", file, nativeMediaButton);
         if(selectedGuiAudio.some(existing=>existing.name===file.name && existing.source_sha256===payload.source_sha256))continue;
         selectedGuiAudio.push({name:file.name,path:payload.path,source_sha256:payload.source_sha256,language:document.querySelector("#workflow-language").value,speaker_count:document.querySelector("#workflow-speaker-auto").checked ? "auto" : Number(document.querySelector("#workflow-speaker-count").value)});mediaAdded+=1;
       } catch(error) {errors.push(error.message);}
@@ -931,6 +935,27 @@ nativeMediaInput.addEventListener("change", async () => {
     // Persist selected files as soon as their upload/settings are complete, without planning.
     document.dispatchEvent(new Event("ewp-workspace-changed"));
   }
+}
+nativeMediaButton.addEventListener("click", async () => {
+  if (!window.chrome?.webview) {
+    nativeMediaInput.click();
+    return;
+  }
+  nativeMediaButton.disabled = true;
+  try {
+    // Keep the large body out of WebView2's intercepted requests. The local server opens it.
+    const {files} = await queuePost("/api/v1/select-path", {kind: "media"}, {feedback: false});
+    await addSelectedGuiFiles(files);
+  } catch (error) {
+    document.querySelector("#operation-status").textContent = error.message;
+  } finally {
+    nativeMediaButton.disabled = false;
+  }
+});
+nativeMediaInput.addEventListener("change", () => {
+  const files = [...(nativeMediaInput.files || [])];
+  nativeMediaInput.value = "";
+  void addSelectedGuiFiles(files);
 });
 workflowInput.addEventListener("input", () => {
   if (activeGuiAudio && workflowInput.value !== activeGuiAudio.paths[0]) activeGuiAudio = null;

@@ -217,6 +217,7 @@
 .gui-guide h2 { margin-top: 2rem; line-height: 1.3; }
 .gui-guide p, .gui-guide li { overflow-wrap: break-word; }
 .gui-guide pre { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gui-guide-index pre { text-align: center; }
 .gui-guide code { font-size: .9em; }
 .gui-guide nav { border-top: 1px solid #999; margin-top: 2rem; padding-top: .5rem; }
 .gui-guide .guide-languages { font-size: .9rem; }

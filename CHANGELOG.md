@@ -4,6 +4,14 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.29.10 — 2026-12-17
+
+Changes since public **0.29.9**:
+
+- Fix the Windows transcription picker. EwP copies selected recordings directly from disk so large files bypass the WebView2 upload path before planning.
+- Add an English and Polish workflow diagram to the user manual and offline help, covering input, queueing, manual verification, exports and recovery.
+- Update the bundled Windows .NET runtime to the 10.0.16 security release.
+
 ## 0.29.9 — 2026-12-07
 
 Changes since public **0.28.2**:

@@ -35,7 +35,7 @@ from ewp_transcripts.domain.models import JobStateRecord
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.gui_user_storage import GuiUserStorage
-from ewp_transcripts.native_picker import select_native_file
+from ewp_transcripts.native_picker import select_native_file, select_windows_media_files
 from ewp_transcripts.ollama_api import OllamaClient
 from ewp_transcripts.ollama_launcher import start_local_ollama
 from ewp_transcripts.platform_runtime import background_creation_flags
@@ -928,7 +928,8 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/runtime-control":
             self._runtime_control(stop=True)
             return
-        if path in {
+        native_selection = path in {"/api/v1/selected-media/path", "/api/v1/import-canonical-path"}
+        if native_selection or path in {
             "/api/v1/selected-media/upload",
             "/api/v1/import-canonical-file",
             "/api/v1/import-workspace-file",
@@ -951,15 +952,34 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             try:
                 content_length = int(self.headers.get("Content-Length", "0"))
-                filename = unquote(self.headers.get("X-EWP-Filename", ""))
-                if path == "/api/v1/import-canonical-file" and not _is_canonical_result_filename(
-                    filename
-                ):
+                canonical_import = path in {
+                    "/api/v1/import-canonical-file",
+                    "/api/v1/import-canonical-path",
+                }
+                source_path = None
+                if native_selection:
+                    if not self.server.gui_desktop.enabled or not 0 < content_length <= 65_536:
+                        raise ValueError("Invalid desktop file selection request.")
+                    selection = json.loads(self.rfile.read(content_length))
+                    if not isinstance(selection, dict) or not isinstance(
+                        selection.get("path"), str
+                    ):
+                        raise ValueError("Invalid desktop file selection request.")
+                    source_path = self.server.gui_workflows.resolve_allowed_path(selection["path"])
+                    if not source_path.is_file():
+                        raise ValueError("Choose one local file.")
+                    filename = source_path.name
+                    raw_output = selection.get("output_directory", "")
+                    if not isinstance(raw_output, str):
+                        raise ValueError("Invalid desktop file selection request.")
+                else:
+                    filename = unquote(self.headers.get("X-EWP-Filename", ""))
+                    raw_output = unquote(self.headers.get("X-EWP-Output-Directory", ""))
+                if canonical_import and not _is_canonical_result_filename(filename):
                     raise ValueError(
                         "Select a canonical *_results.json or *_results_vNNN.json file."
                     )
-                if path == "/api/v1/import-canonical-file":
-                    raw_output = unquote(self.headers.get("X-EWP-Output-Directory", ""))
+                if canonical_import:
                     if not raw_output.strip():
                         raise ValueError(
                             "Choose a durable shared output directory in Inspect and plan "
@@ -970,10 +990,18 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     )
                 if path == "/api/v1/import-workspace-file" and not filename.endswith(".json"):
                     raise ValueError("Select one saved workspace JSON file.")
-                selected_path = self.server.gui_selections.store(
-                    filename=filename, content_length=content_length, source=self.rfile
-                )
-                if path == "/api/v1/import-canonical-file":
+                if source_path is not None:
+                    with source_path.open("rb") as source:
+                        selected_path = self.server.gui_selections.store(
+                            filename=filename,
+                            content_length=os.fstat(source.fileno()).st_size,
+                            source=source,
+                        )
+                else:
+                    selected_path = self.server.gui_selections.store(
+                        filename=filename, content_length=content_length, source=self.rfile
+                    )
+                if canonical_import:
                     canonical = require_completed_canonical_result(selected_path)
                     preserved_path, digest = preserve_gui_selected_source(
                         selected_path, output_directory=output_directory, category="canonical"
@@ -1221,6 +1249,13 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             try:
                 kind = document.get("kind")
+                if kind == "media" and self.server.gui_desktop.enabled:
+                    selected_files = [
+                        {"name": Path(path).name, "path": path}
+                        for path in select_windows_media_files()
+                    ]
+                    self._write_response(_json_response(HTTPStatus.OK, {"files": selected_files}))
+                    return
                 if kind not in {"file", "directory"}:
                     raise ValueError("Choose file or directory selection")
                 native_selected = (

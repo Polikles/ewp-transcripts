@@ -13,6 +13,7 @@ import pytest
 from ewp_transcripts import __version__
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.storage import preserve_gui_selected_source
+from ewp_transcripts.web_desktop import DesktopLifecycle
 from ewp_transcripts.web_jobs import GuiTranscriptionJob
 from ewp_transcripts.web_server import (
     SECURITY_HEADERS,
@@ -441,8 +442,9 @@ def test_native_media_picker_upload_route_returns_a_session_copy(tmp_path: Path)
     cache.close()
 
 
+@pytest.mark.parametrize("desktop", [False, True])
 def test_canonical_picker_import_remains_after_selection_cache_closes(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, desktop: bool
 ) -> None:
     body = b'{"canonical":"validated by fake"}'
     output = tmp_path / "output"
@@ -460,19 +462,27 @@ def test_canonical_picker_import_remains_after_selection_cache_closes(
     headers = Message()
     headers["Host"] = "127.0.0.1:8765"
     headers["Origin"] = "http://127.0.0.1:8765"
-    headers["Content-Length"] = str(len(body))
     headers["X-EWP-CSRF"] = "expected"
     headers["X-EWP-Filename"] = "episode_results.json"
     headers["X-EWP-Output-Directory"] = str(output)
     handler.headers = headers
-    handler.path = "/api/v1/import-canonical-file"
-    handler.rfile = BytesIO(body)
+    if desktop:
+        original = tmp_path / "episode_results.json"
+        original.write_bytes(body)
+        request = json.dumps({"path": str(original), "output_directory": str(output)}).encode()
+        handler.path = "/api/v1/import-canonical-path"
+    else:
+        request = body
+        handler.path = "/api/v1/import-canonical-file"
+    headers["Content-Length"] = str(len(request))
+    handler.rfile = BytesIO(request)
     transcriptions = Mock()
     transcriptions.register_completed_result.return_value = (
         SimpleNamespace(model_dump=lambda mode: {"status": "completed"}),
         True,
     )
     handler.server = SimpleNamespace(
+        gui_desktop=DesktopLifecycle(enabled=desktop),
         server_port=8765,
         gui_csrf_token="expected",
         gui_selections=cache,
@@ -492,6 +502,62 @@ def test_canonical_picker_import_remains_after_selection_cache_closes(
     assert preserved.is_relative_to(output / ".ewp-gui-sources" / "canonical")
     assert len(transcriptions.register_completed_result.call_args.kwargs["source_sha256"]) == 64
     assert transcriptions.register_completed_result.call_args.kwargs["asr_model_name"] == "large-v2"
+
+
+def test_desktop_media_picker_copies_through_small_path_request(tmp_path: Path) -> None:
+    original = tmp_path / "próba.wav"
+    original.write_bytes(b"sample" * 1024 * 1024)
+    request = json.dumps({"path": str(original)}).encode()
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    headers = Message()
+    headers["Host"] = "127.0.0.1:8765"
+    headers["Origin"] = "http://127.0.0.1:8765"
+    headers["Content-Length"] = str(len(request))
+    headers["X-EWP-CSRF"] = "expected"
+    handler.headers = headers
+    handler.path = "/api/v1/selected-media/path"
+    cache = GuiSelectionCache()
+    cache._root = tmp_path / "selections"  # noqa: SLF001 - isolate the owned selection directory
+    transcriptions = Mock()
+    handler.server = SimpleNamespace(
+        gui_desktop=DesktopLifecycle(enabled=False),
+        server_port=8765,
+        gui_csrf_token="expected",
+        gui_selections=cache,
+        gui_workflows=GuiWorkflowController(prohibited_roots=(tmp_path / "blocked",)),
+        gui_transcriptions=transcriptions,
+    )
+    handler._write_response = Mock()
+
+    def post() -> WebResponse:
+        handler.rfile = BytesIO(request)
+        handler.do_POST()
+        return handler._write_response.call_args.args[0]
+
+    assert post().status == HTTPStatus.BAD_REQUEST
+    handler.server.gui_desktop = DesktopLifecycle(enabled=True)
+    headers.replace_header("X-EWP-CSRF", "wrong-token")
+    assert post().status == HTTPStatus.FORBIDDEN
+    headers.replace_header("X-EWP-CSRF", "expected")
+    blocked = tmp_path / "blocked" / "blocked.wav"
+    blocked.parent.mkdir()
+    blocked.write_bytes(b"must not be copied")
+    request = json.dumps({"path": str(blocked)}).encode()
+    headers.replace_header("Content-Length", str(len(request)))
+    assert post().status == HTTPStatus.BAD_REQUEST
+
+    request = json.dumps({"path": str(original)}).encode()
+    headers.replace_header("Content-Length", str(len(request)))
+    response = post()
+    assert response.status == HTTPStatus.OK
+    payload = json.loads(response.body)
+    copied = Path(payload["path"])
+    assert copied != original and copied.name == original.name
+    assert sha256_file(original) == payload["source_sha256"] == sha256_file(copied)
+    assert not transcriptions.mock_calls
+    cache.close()
+    assert not copied.exists()
+    assert original.exists()
 
 
 def test_staged_browser_audio_remains_after_selection_cache_closes(tmp_path: Path) -> None:

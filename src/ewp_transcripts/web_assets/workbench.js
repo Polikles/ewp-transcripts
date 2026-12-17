@@ -240,7 +240,7 @@ function installGuiShell() {
   addAudio.id = "gui-add-audio"; addAudio.textContent = "Add files";
   addAudio.disabled = nativeMediaButton.disabled;
   new MutationObserver(() => { addAudio.disabled = nativeMediaButton.disabled; }).observe(nativeMediaButton, {attributes:true, attributeFilter:["disabled"]});
-  addAudio.addEventListener("click", () => { if (nativeMediaButton.disabled) return; showGuiStage("workspace"); nativeMediaInput.click(); });
+  addAudio.addEventListener("click", () => { if (nativeMediaButton.disabled) return; showGuiStage("workspace"); nativeMediaButton.click(); });
   navigation.append(document.querySelector("#compatibility"), queueTitle, addAudio, recordings, tools);
   main.prepend(nav);
   main.before(navigation);
