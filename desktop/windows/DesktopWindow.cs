@@ -40,6 +40,7 @@ sealed partial class DesktopWindow : Window
     bool ready, closed, closing, allowClose, waiting, ticking, filterBusy, filterRestartPending, filterCloseBlocked;
     readonly string? testReport, previews;
     string? testDownloadPath;
+    CoreWebView2DownloadOperation? testDownload;
     bool testBusy;
     CloseAction testChoice = CloseAction.Stop;
     string T(string en, string polish) => pl ? polish : en;
@@ -236,7 +237,13 @@ sealed partial class DesktopWindow : Window
             try
             {
                 if (!AppConfig.IsResource(e.DownloadOperation.Uri)) { e.Cancel = true; return; }
-                if (testReport != null && testDownloadPath != null) { e.ResultFilePath = testDownloadPath; e.Handled = true; return; }
+                if (testReport != null && testDownloadPath != null)
+                {
+                    testDownload = e.DownloadOperation;
+                    e.ResultFilePath = testDownloadPath;
+                    e.Handled = true;
+                    return;
+                }
                 await Dispatcher.InvokeAsync(() =>
                 {
                     var picker = new SaveFileDialog { FileName = Path.GetFileName(e.ResultFilePath), OverwritePrompt = true, InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) };

@@ -176,8 +176,11 @@ sealed partial class DesktopWindow
         await view.ExecuteScriptAsync("clearInterval(window.nativeProgressTimer);guiQueueJobs=[]");
         testDownloadPath = Path.Combine(Path.GetDirectoryName(testReport!)!, "desktop-notice-download.txt");
         await view.ExecuteScriptAsync("(()=>{const a=document.createElement('a');a.href='/assets/brand/NOTICE.txt';a.download='notice.txt';document.body.append(a);a.click();a.remove();})()");
-        await Until(() => Task.FromResult(File.Exists(testDownloadPath)));
-        Check(File.ReadAllText(testDownloadPath).Contains("Cyryl"), "embedded download writes the selected local file"); testDownloadPath = null;
+        // WebView2 can create the destination while it still holds the file open.
+        await Until(() => Task.FromResult(testDownload?.State == CoreWebView2DownloadState.Completed));
+        Check(File.ReadAllText(testDownloadPath).Contains("Cyryl"), "embedded download writes the selected local file");
+        testDownloadPath = null;
+        testDownload = null;
         if (previews != null) CloseChoice.CaptureAndCheck(this, previews);
         // First restart checks normal bounds; subsequent restarts also check maximization.
         WindowState = restored ? WindowState.Maximized : WindowState.Normal;
