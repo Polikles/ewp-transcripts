@@ -4,7 +4,17 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
-## 0.29.11 — 2026-12-17
+## 0.29.12 — 2026-12-17
+
+Changes since public **0.29.9**:
+
+- Add a live OpenRouter model list in translation and check the chosen model and hosting provider against available account and feature metadata. Explain routing rejections and submit each requested translation once.
+- Keep an entered OpenRouter key in its masked field after checking it, ready for session use or secure storage.
+- Align the recording selection controls and add space between transcription queue actions.
+- Fix the Windows transcription picker so large files bypass the WebView2 upload path before planning.
+- Add English and Polish workflow diagrams to the user manual and offline help and update the bundled Windows .NET runtime to 10.0.16.
+
+## 0.29.11 — 2026-12-17 (test build)
 
 Changes since public **0.29.9**:
 

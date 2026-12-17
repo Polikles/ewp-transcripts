@@ -211,9 +211,15 @@ def _urllib_transport(
             document = json.loads(read_provider_response(response).decode("utf-8"))
     except urllib.error.HTTPError as error:
         if error.code in {408, 409, 425, 429} or error.code >= 500:
+            error.close()
             raise RetryableTranslationProviderError(
                 "OpenRouter translation request failed"
             ) from None
+        if error.code == 404:
+            with error:
+                guidance = _routing_guidance(error)
+            raise PermanentTranslationHttpError(error.code, guidance) from None
+        error.close()
         raise PermanentTranslationHttpError(error.code) from None
     except (TimeoutError, urllib.error.URLError):
         raise RetryableTranslationProviderError("OpenRouter is temporarily unavailable") from None
@@ -224,3 +230,36 @@ def _urllib_transport(
     if not isinstance(document, dict):
         raise InvalidTranslationResponseError("OpenRouter returned an invalid translation response")
     return document
+
+
+def _routing_guidance(error: urllib.error.HTTPError) -> str:
+    """Classify a small error body without surfacing upstream text or metadata."""
+    fallback = (
+        "OpenRouter returned HTTP 404. Check the model, provider and OpenRouter "
+        "settings for this key."
+    )
+    try:
+        document = json.loads(read_provider_response(error, limit=16 * 1024))
+    except (OSError, ValueError):
+        return fallback
+    detail = document.get("error") if isinstance(document, dict) else None
+    message = detail.get("message") if isinstance(detail, dict) else None
+    if not isinstance(message, str):
+        return fallback
+    message = message.casefold()
+    if not message.startswith("no endpoints found"):
+        return fallback
+    if any(term in message for term in ("data policy", "privacy", "retention", "data region")):
+        return (
+            "OpenRouter found no route under the active privacy policy (HTTP 404). "
+            "Choose another model or hosting provider."
+        )
+    if "parameter" in message or "support" in message:
+        return (
+            "OpenRouter found no route for the requested translation settings (HTTP 404). "
+            "Choose another model or hosting provider."
+        )
+    return (
+        "OpenRouter found no route for the selected model and provider (HTTP 404). "
+        "Reload the provider list or choose another model."
+    )

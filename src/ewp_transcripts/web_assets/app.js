@@ -384,7 +384,10 @@ async function refreshJobs() {
     output.textContent = (job.error ? job.error.code : shortName(job.result_path || job.planned_result_path));
     output.title = job.result_path || job.planned_result_path;
     const action = document.createElement("td");
-    addJobActions(job, action);
+    const buttons = document.createElement("div");
+    buttons.className = "queue-job-actions";
+    addJobActions(job, buttons);
+    action.append(buttons);
     row.append(status, identity, input, output, action);
     body.append(row);
   }
@@ -518,11 +521,31 @@ openRouterKeyDialog.setAttribute("aria-labelledby", "openrouter-key-dialog-headi
 openRouterKeyDialog.innerHTML = '<div class="credential-dialog-panel"><div class="credential-dialog-heading"><h3 id="openrouter-key-dialog-heading">Set an OpenRouter API key</h3><button type="button" id="close-openrouter-key-icon" aria-label="Close window">×</button></div><p class="notice">Treat API keys as secrets. Use a dedicated key with a low spending limit. Our testing on LLM correction of 20 podcast episodes used substantially less than a $2 limit.</p><p>The key is saved only to this local server. Session-only keys are erased when server stops. You can explicitly save a key in the OS credential store and use it after a restart. ASR, correction and translation share this key; profiles and browser storage never contain it.</p><label for="openrouter-api-key">API key</label><input id="openrouter-api-key" type="password" autocomplete="new-password" spellcheck="false"><div class="actions"><button type="button" class="primary" id="save-openrouter-key">Set session only</button><button type="button" id="check-openrouter-key">Check API key</button><button type="button" id="cancel-openrouter-key">Close window</button></div><p id="openrouter-key-dialog-status" role="status"></p></div>';
 document.body.append(openRouterKeyDialog);
 let openRouterKeyReturnFocus=null;
+let openRouterSessionKeyBusy = false;
 function closeOpenRouterKeyDialog() { document.querySelector("#openrouter-api-key").value = ""; openRouterKeyDialog.hidden = true; (openRouterKeyReturnFocus || openRouterKeyButton).focus(); }
 function updateOpenRouterKeyStatus() { openRouterKeyStatus.textContent = openRouterKeyConfigured ? "One OpenRouter key is available for ASR, correction and translation on this server. Session memory is cleared on exit; an explicitly saved OS entry remains until removed." : "No API key is configured for this active GUI server process."; }
 openRouterKeyButton.addEventListener("click", () => { openRouterKeyReturnFocus=document.activeElement; document.querySelector("#openrouter-api-key").value = ""; document.querySelector("#openrouter-key-dialog-status").textContent = ""; openRouterKeyDialog.hidden = false; document.querySelector("#openrouter-api-key").focus(); });
 document.querySelector("#cancel-openrouter-key").addEventListener("click", closeOpenRouterKeyDialog);
-document.querySelector("#save-openrouter-key").addEventListener("click", async () => { const input = document.querySelector("#openrouter-api-key"); const status = document.querySelector("#openrouter-key-dialog-status"); const key = input.value; input.value = ""; try { await queuePost("/api/v1/credentials/openrouter", {api_key: key}); input.value = ""; openRouterKeyConfigured = true; updateOpenRouterKeyStatus(); status.textContent="OpenRouter key is active for this session. You can save it or close this window."; } catch (error) { input.value = ""; status.textContent = error.message; } });
+document.querySelector("#save-openrouter-key").addEventListener("click", async event => {
+  const input = document.querySelector("#openrouter-api-key");
+  const status = document.querySelector("#openrouter-key-dialog-status");
+  const key = input.value;
+  if (openRouterSessionKeyBusy || !key.trim()) return;
+  openRouterSessionKeyBusy = true;
+  updateSessionKeyButton();
+  try {
+    await queuePost("/api/v1/credentials/openrouter", {api_key: key}, {trigger: event.currentTarget});
+    if (input.value === key) input.value = "";
+    openRouterKeyConfigured = true;
+    updateOpenRouterKeyStatus();
+    status.textContent = "OpenRouter key is active for this session.";
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    openRouterSessionKeyBusy = false;
+    updateSessionKeyButton();
+  }
+});
 function setProviderCheckState(state, message) { providerCheckLight.className = `connection-light connection-${state}`; providerCheckStatus.textContent = message; }
 updateCorrectionModelChoice();
 providerCheckButton.addEventListener("click", async () => { const form = new FormData(correctionForm); const reasoning = String(form.get("reasoning_max_tokens") || ""); providerCheckButton.disabled = true; setProviderCheckState("unknown", "Checking…"); try { const payload = await queuePost("/api/v1/corrections/check", {provider: form.get("provider"), model: form.get("model"), endpoint: form.get("endpoint"), allow_remote_endpoint: form.get("allow_remote_endpoint") === "on", reasoning_max_tokens: reasoning === "" ? null : Number(reasoning)}); setProviderCheckState("ok", `API OK · ${payload.model}`); } catch (error) { setProviderCheckState("error", error.message); } finally { providerCheckButton.disabled = false; } });
@@ -587,7 +610,6 @@ skipTranslation.addEventListener("click", async () => {
 let translationCandidate = null;
 let translationReview = null;
 let appliedTranslation = "";
-translationForm.addEventListener("submit", async event => { event.preventDefault(); const submit = document.querySelector("#generate-translation"); if (submit.dataset.directionMismatch === "true") return; const form = new FormData(translationForm); const root = String(form.get("output_root") || "").replace(/[\\/]+$/, ""); const request = {result_path: form.get("result_path"), source_revision_path: form.get("source_revision_path"), output_directory: `${root}/translation-candidates`, resume_directory: `${root}/translation-state`, target_language: form.get("target_language"), model: form.get("model"), endpoint: form.get("endpoint"), allow_remote_endpoint: form.get("allow_remote_endpoint") === "on", output_mode: form.get("output_mode"), dictionary_path: form.get("dictionary_path"), confirmed: form.get("confirmed") === "on"}; const status = document.querySelector("#translation-status"); const result = document.querySelector("#translation-result"); const summary = document.querySelector("#translation-summary"); submit.disabled = true; status.textContent = "Translation is running; do not close the server."; result.textContent = ""; summary.replaceChildren(); try { const payload = await queuePost("/api/v1/translations/generate", request); status.textContent = payload.source_verification === "manually_verified" ? "Non-final translation candidate generated; semantic manual review is required." : `WARNING: source is ${payload.source_verification}, not manually verified. The non-final translation requires semantic manual review.`; result.textContent = JSON.stringify(payload, null, 2); const table = document.createElement("table"); table.className = "review-summary-table"; const dictionary = payload.dictionary ? `${payload.dictionary.dictionary_id} · ${payload.dictionary.sha256}` : "None"; const direction = `${payload.direction.source_language} → ${payload.direction.target_language}`; const rows = [["Final", "No — semantic review required"], ["Candidate", shortName(payload.candidate_path)], ["Direction", direction], ["Source", payload.source_verification], ["Provider", payload.provider], ["Model", payload.model], ["Dictionary", dictionary], ["Units", payload.statistics?.unit_count || 0], ["Warnings", payload.warnings?.length || 0]]; const body = document.createElement("tbody"); for (const [label, value] of rows) { const row = document.createElement("tr"); const heading = document.createElement("th"); heading.scope = "row"; heading.textContent = label; const cell = document.createElement("td"); cell.textContent = String(value); row.append(heading, cell); body.append(row); } table.append(body); summary.append(table); } catch (error) { status.textContent = error.message; await reportWorkflowError(String(request.result_path || ""), "translation", error); } finally { submit.disabled = false; } });
 let reviewDocument = null;
 let reviewDirty = false;
 let appliedRevisionPath = "";
@@ -876,7 +898,8 @@ function renderGuiAudioChoices() {
       if(typeof invalidateMediaPlan==="function")invalidateMediaPlan();
       renderGuiAudioChoices();
     });
-    row.append(name, settings, remove); if(typeof appendGuiMediaControls==="function") appendGuiMediaControls(row,episode); audioChoices.append(row);
+    settings.append(remove);
+    row.append(name, settings); if(typeof appendGuiMediaControls==="function") appendGuiMediaControls(row,episode); audioChoices.append(row);
   }
   if(typeof showSavedGuiPlans==="function")showSavedGuiPlans();
 }
@@ -972,18 +995,33 @@ const workspaceFieldIds = ["gui-translation-applied-path", "gui-translation-revi
 function installTextProviderRoute(form, prefix) {
   const model=form.elements.namedItem("model"), provider=form.elements.namedItem("provider");
   const box=document.createElement("div"), label=document.createElement("label");
-  const title=document.createElement("span"); title.textContent="OpenRouter downstream provider";
+  box.className = "text-provider-route";
+  const title=document.createElement("span"); title.textContent="Hosting provider for this model";
   const stored=document.createElement("input"); stored.type="hidden"; stored.id=`${prefix}-provider-route`;
   const select=document.createElement("select"), refresh=document.createElement("button"); refresh.type="button";
+  select.id = `${prefix}-provider-choice`;
   refresh.textContent="Load providers for this model";
   const status=document.createElement("p"); status.setAttribute("role","status");
+  const modelID = () => model.value.trim();
+  const translation = prefix === "translation";
+  const usesSchema = () => translation && form.elements.namedItem("output_mode").value === "json-schema";
+  const usesReasoning = () => translation && Number(form.elements.namedItem("reasoning_max_tokens").value) > 0;
+  let visibleModel = modelID(), lookup = 0;
   function display() {
-    for(const option of [...select.options]) if(option.value && !option.value.startsWith(`${model.value}|`)) option.remove();
-    if (!stored.value.startsWith(`${model.value}|`)) stored.value="";
+    const current = modelID();
+    if (visibleModel !== current) {
+      visibleModel = current;
+      status.textContent = "";
+      form.elements.namedItem("confirmed").checked = false;
+    }
+    for(const option of [...select.options]) if(option.value && !option.value.startsWith(`${current}|`)) option.remove();
+    if (!stored.value.startsWith(`${current}|`)) stored.value="";
     if (![...select.options].some(o=>o.value===stored.value) && stored.value) {
       const option=document.createElement("option"); option.value=stored.value; option.textContent=stored.value.split("|")[1]; select.append(option);
     }
-    select.value=stored.value; box.hidden=provider.value!=="openrouter";
+    select.value=stored.value;
+    select.disabled = select.options.length === 1;
+    box.hidden=provider.value!=="openrouter";
   }
   const empty=document.createElement("option"); empty.value=""; empty.textContent="Choose a downstream provider"; select.append(empty);
   select.addEventListener("change",()=>{form.elements.namedItem("confirmed").checked=false;stored.value=select.value;stored.dispatchEvent(new Event("input",{bubbles:true}));});
@@ -993,17 +1031,39 @@ function installTextProviderRoute(form, prefix) {
     // A select emits input before change: don't overwrite it before its handler saves the value.
     if (!box.contains(event.target)) display();
   });
-  refresh.addEventListener("click",async()=>{
-    const requested=model.value; refresh.disabled=true;
+  async function loadRoutes() {
+    const requested = modelID(), schema = usesSchema(), reasoning = usesReasoning();
+    if (!requested) {
+      status.textContent = "Choose an OpenRouter model first.";
+      return;
+    }
+    const currentLookup = ++lookup;
+    const stillCurrent = () => lookup === currentLookup && modelID() === requested && usesSchema() === schema && usesReasoning() === reasoning;
+    refresh.disabled = true;
+    status.textContent = "Loading hosting providers…";
     try {
-      const payload=await queuePost("/api/v1/providers/routes",{model:requested});
-      if(model.value!==requested)return;
+      const payload = await queuePost("/api/v1/providers/routes", {model: requested, translation, json_schema: schema, reasoning}, {feedback: false});
+      if (!stillCurrent()) return;
       select.replaceChildren(empty.cloneNode(true));
       for(const route of payload.routes){const option=document.createElement("option");option.value=route.selection;option.textContent=`${route.name} · ${route.route}`;select.append(option);}
-      display(); status.textContent="Select a provider explicitly. No text was sent. There is no provider fallback.";
-    } catch(error) {status.textContent=error.message;} finally {refresh.disabled=false;}
-  });
+      if (stored.value && !payload.routes.some(route => route.selection === stored.value)) {
+        stored.value = "";
+        form.elements.namedItem("confirmed").checked = false;
+        stored.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      display();
+      status.textContent = payload.routes.length
+        ? "Choose who will run this model. EwP sends text only after you confirm generation."
+        : "No hosting providers are available for this model and output mode. Choose another model.";
+    } catch(error) {
+      if (stillCurrent()) status.textContent = error.message;
+    } finally {
+      if (lookup === currentLookup) refresh.disabled = false;
+    }
+  }
+  refresh.addEventListener("click", loadRoutes);
   label.append(title,select); box.append(label,refresh,stored,status); model.after(box); display();
+  return loadRoutes;
 }
 installTextProviderRoute(correctionForm,"correction");
 
@@ -1640,7 +1700,7 @@ translationForm.addEventListener("submit", async event => {
   const form = new FormData(translationForm);
   const status = document.querySelector("#translation-status");
   const summary = document.querySelector("#translation-summary");
-  const reasoning = String(form.get("reasoning_max_tokens") || "");
+  const cloud = form.get("provider") === "openrouter";
   const completed = [];
   const failed = [];
   submit.dataset.generationBusy="true";submit.disabled = true;
@@ -1662,8 +1722,8 @@ translationForm.addEventListener("submit", async event => {
         model: form.get("model"),
         endpoint: form.get("endpoint"),
         allow_remote_endpoint: form.get("allow_remote_endpoint") === "on",
-        allow_cloud: form.get("provider") === "openrouter",
-        reasoning_max_tokens: reasoning === "" ? null : Number(reasoning),
+        allow_cloud: cloud,
+        reasoning_max_tokens: cloud ? Number(form.get("reasoning_max_tokens")) || null : null,
         output_mode: form.get("output_mode"),
         dictionary_path: form.get("dictionary_path"),
         confirmed: form.get("confirmed") === "on",

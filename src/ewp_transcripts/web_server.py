@@ -39,7 +39,7 @@ from ewp_transcripts.native_picker import select_native_file, select_windows_med
 from ewp_transcripts.ollama_api import OllamaClient
 from ewp_transcripts.ollama_launcher import start_local_ollama
 from ewp_transcripts.platform_runtime import background_creation_flags
-from ewp_transcripts.provider_routing import available_text_routes
+from ewp_transcripts.provider_routing import available_text_models, available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
 from ewp_transcripts.telemetry import enforce_telemetry_policy
 from ewp_transcripts.translation_lm_studio import available_lm_studio_models
@@ -1067,7 +1067,11 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 )
             )
             return
-        if path in {"/api/v1/privacy/telemetry", "/api/v1/providers/routes"}:
+        if path in {
+            "/api/v1/privacy/telemetry",
+            "/api/v1/providers/routes",
+            "/api/v1/providers/models",
+        }:
             if not secrets.compare_digest(
                 self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
             ):
@@ -1081,16 +1085,33 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             if path.endswith("telemetry"):
                 privacy_document = enforce_telemetry_policy()
             else:
+                model_catalog = path.endswith("/models")
                 try:
-                    privacy_document = available_text_routes(str(document.get("model", "")))
+                    privacy_document = (
+                        available_text_models()
+                        if model_catalog
+                        else available_text_routes(
+                            str(document.get("model", "")),
+                            translation=document.get("translation") is True,
+                            json_schema=document.get("json_schema") is True,
+                            reasoning=document.get("reasoning") is True,
+                        )
+                    )
                 except (OSError, ValueError):
+                    message = (
+                        "The OpenRouter model list is unavailable. Try again."
+                        if model_catalog
+                        else (
+                            "Provider list unavailable. Check the model ID or choose another model."
+                        )
+                    )
                     self._write_response(
                         _json_response(
                             HTTPStatus.BAD_REQUEST,
                             {
                                 "error": {
                                     "code": "GUI_REQUEST_INVALID",
-                                    "message": "Provider list unavailable; no text was sent.",
+                                    "message": message,
                                 }
                             },
                         )
@@ -2173,6 +2194,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         allow_remote_endpoint=allow_remote_endpoint,
                         provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
+                        output_mode=str(document.get("output_mode", "json-schema")),
                         api_key=api_key,
                     )
                 else:

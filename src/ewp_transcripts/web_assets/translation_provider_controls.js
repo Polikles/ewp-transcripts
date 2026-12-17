@@ -12,7 +12,7 @@ translationProviderLabel.append(translationProvider);
 const translationCloudOptions = document.createElement("div");
 translationCloudOptions.id = "translation-openrouter-options";
 translationCloudOptions.hidden = true;
-translationCloudOptions.innerHTML = '<label for="translation-reasoning">Reasoning-token budget</label><input id="translation-reasoning" name="reasoning_max_tokens" type="number" min="0" value="0"><p class="field-hint">OpenRouter is a cloud API. Use the session-only key control; the key is never written to a project, workspace, browser storage, or translation artifact.</p>';
+translationCloudOptions.innerHTML = '<label for="translation-reasoning">Reasoning-token budget</label><input id="translation-reasoning" name="reasoning_max_tokens" type="number" min="0"><p class="field-hint">Leave the budget blank to use the model default.</p><p class="field-hint">OpenRouter is a cloud API. Use the session-only key control; the key is never written to a project, workspace, browser storage, or translation artifact.</p>';
 
 const translationModelLabel = document.querySelector('label[for="translation-model"]');
 const translationEndpointLabel = document.querySelector('label[for="translation-endpoint"]');
@@ -22,6 +22,15 @@ const translationModelInput = document.querySelector("#translation-model");
 const translationEndpointInput = document.querySelector("#translation-endpoint");
 const translationOutputModeLabel = document.querySelector('label[for="translation-output-mode"]');
 const translationOutputMode = document.querySelector("#translation-output-mode");
+const translationCatalogBox = document.createElement("div");
+translationCatalogBox.className = "text-model-catalog";
+translationCatalogBox.innerHTML = '<label for="translation-cloud-models">OpenRouter model</label><select id="translation-cloud-models"></select><div class="actions"><button type="button" id="translation-load-models">Load OpenRouter models</button></div><p role="status" id="translation-model-catalog-status"></p>';
+const translationCatalogChoice = translationCatalogBox.querySelector("select");
+const translationLoadModels = translationCatalogBox.querySelector("button");
+const translationCatalogStatus = translationCatalogBox.querySelector('[role="status"]');
+let translationCatalog = [];
+let translationManualModel = false;
+let lastTranslationProvider = translationProvider.value;
 
 const translationProviderActions = document.createElement("div");
 translationProviderActions.className = "actions";
@@ -54,7 +63,7 @@ const translationProviderSummary = document.createElement("summary");
 translationProviderSummary.textContent = "Provider settings";
 translationProviderSettings.append(translationProviderSummary);
 [
-  translationProviderLabel, translationModelLabel, translationModelInput,
+  translationProviderLabel, translationCatalogBox, translationModelLabel, translationModelInput,
   translationEndpointLabel, translationEndpointInput, translationCloudOptions,
   translationRemoteLabel, translationOutputModeLabel, translationOutputMode,
 ].forEach(node => translationProviderSettings.append(node));
@@ -65,16 +74,39 @@ function setTranslationCheckState(state, message) {
   translationCheckStatus.textContent = message;
 }
 
+function renderTranslationModels() {
+  const cloud = translationProvider.value === "openrouter";
+  const active = translationModelInput.value.trim();
+  translationCatalogBox.hidden = !cloud;
+  translationModelLabel.hidden = translationModelInput.hidden = cloud && !translationManualModel;
+  translationCatalogChoice.replaceChildren(new Option("Choose a model", ""));
+  for (const item of translationCatalog) {
+    const option = new Option(`${item.name} · ${item.id}`, item.id);
+    option.dataset.guiContent = "true";
+    translationCatalogChoice.add(option);
+  }
+  if (active && !translationCatalog.some(item => item.id === active)) {
+    translationCatalogChoice.add(new Option(active, active));
+  }
+  translationCatalogChoice.add(new Option("Enter ID manually", "manual"));
+  translationCatalogChoice.value = translationManualModel ? "manual" : active;
+}
+
 function updateTranslationProviderControls() {
   const cloud = translationProvider.value === "openrouter";
   const ollama = translationProvider.value === "ollama";
+  if (lastTranslationProvider !== translationProvider.value) {
+    lastTranslationProvider = translationProvider.value;
+    translationManualModel = false;
+    translationModelInput.value = "";
+  }
   translationModelLabel.firstChild.textContent = cloud ? "Exact OpenRouter model ID" : ollama ? "Exact Ollama model ID" : "Exact LM Studio model ID";
   translationEndpointLabel.firstChild.textContent = cloud ? "OpenRouter API endpoint" : ollama ? "Ollama server address" : "LM Studio API endpoint";
   translationRemoteLabel.hidden = cloud;
   translationCloudOptions.hidden = !cloud;
   if (cloud) {
-    if (!translationForm.elements.namedItem("model").value.trim() || translationForm.elements.namedItem("model").value === "bielik-11b-v3.0-instruct") {
-      translationForm.elements.namedItem("model").value = "google/gemini-2.5-flash";
+    if (translationModelInput.value === "bielik-11b-v3.0-instruct") {
+      translationModelInput.value = "";
     }
     translationForm.elements.namedItem("endpoint").value = "https://openrouter.ai/api/v1";
     translationForm.elements.namedItem("output_mode").value = "json-schema";
@@ -92,6 +124,7 @@ function updateTranslationProviderControls() {
     translationForm.elements.namedItem("output_mode").value = "plain-text";
     translationDisclosure.lastChild.textContent = " I understand that transcript text is sent to a separately operated LM Studio API whose logging, retention, or forwarding EWP Transcriber cannot control. The translation remains non-final and requires semantic manual review.";
   }
+  renderTranslationModels();
   setTranslationCheckState("unknown", "Not checked");
 }
 
@@ -105,9 +138,10 @@ translationCheckButton.addEventListener("click", async () => {
     const payload = await queuePost("/api/v1/translations/check", {
       provider: form.get("provider"), model: form.get("model"), endpoint: form.get("endpoint"),
       allow_remote_endpoint: form.get("allow_remote_endpoint") === "on",
-      reasoning_max_tokens: cloud ? Number(form.get("reasoning_max_tokens") || 0) : null,
+      reasoning_max_tokens: cloud ? Number(form.get("reasoning_max_tokens")) || null : null,
+      output_mode: form.get("output_mode"),
     });
-    setTranslationCheckState("ok", `API OK · ${payload.model}`);
+    setTranslationCheckState("ok", cloud ? `${guiUiText("OpenRouter metadata checked")} · ${payload.model}` : `API OK · ${payload.model}`);
   } catch (error) {
     setTranslationCheckState("error", error.message);
   } finally {
@@ -120,22 +154,56 @@ translationCheckButton.addEventListener("click", async () => {
 });
 updateTranslationProviderControls();
 // The translation provider is created by this module, after the base application.
-installTextProviderRoute(translationForm,"translation");
+const loadTranslationRoutes = installTextProviderRoute(translationForm, "translation");
+translationLoadModels.addEventListener("click", async () => {
+  translationLoadModels.disabled = true;
+  translationCatalogStatus.textContent = "Loading OpenRouter models…";
+  try {
+    const {models} = await queuePost("/api/v1/providers/models", {}, {feedback: false});
+    translationCatalog = models;
+    renderTranslationModels();
+    const active = translationModelInput.value.trim();
+    if (!models.length) translationCatalogStatus.textContent = "No OpenRouter text models with structured output are available.";
+    else if (active && !models.some(item => item.id === active)) translationCatalogStatus.textContent = "The previous model is outside the current catalog. Choose an available model from the list.";
+    else translationCatalogStatus.textContent = "Choose an OpenRouter model from the list.";
+  } catch (error) {
+    translationCatalogStatus.textContent = error.message;
+  } finally {
+    translationLoadModels.disabled = false;
+  }
+});
+translationCatalogChoice.addEventListener("change", () => {
+  const selected = translationCatalogChoice.value;
+  translationManualModel = selected === "manual";
+  if (translationManualModel) {
+    renderTranslationModels();
+    translationModelInput.focus();
+    return;
+  }
+  translationModelInput.value = selected;
+  translationModelInput.dispatchEvent(new Event("change", {bubbles: true}));
+  if (selected) {
+    translationCatalogStatus.textContent = "";
+    void loadTranslationRoutes();
+  }
+});
+translationModelInput.addEventListener("change", renderTranslationModels);
 workspaceFieldIds.push("translation-provider", "translation-reasoning");
 
 translationForm.addEventListener("submit", async event => {
   event.preventDefault();
   event.stopImmediatePropagation();
   const submit = document.querySelector("#generate-translation");
+  if (submit.dataset.directionMismatch === "true") return;
   const form = new FormData(translationForm);
   const root = String(form.get("output_root") || "").replace(/[\\/]+$/, "");
-  const reasoning = String(form.get("reasoning_max_tokens") || "");
+  const cloud = form.get("provider") === "openrouter";
   const request = {
     result_path: form.get("result_path"), source_revision_path: form.get("source_revision_path"),
     output_directory: `${root}/translation-candidates`, resume_directory: `${root}/translation-state`,
     target_language: form.get("target_language"), provider: form.get("provider"), model: form.get("model"),
     endpoint: form.get("endpoint"), allow_remote_endpoint: form.get("allow_remote_endpoint") === "on",
-    allow_cloud: form.get("provider") === "openrouter", reasoning_max_tokens: reasoning === "" ? null : Number(reasoning),
+    allow_cloud: cloud, reasoning_max_tokens: cloud ? Number(form.get("reasoning_max_tokens")) || null : null,
     output_mode: form.get("output_mode"), dictionary_path: form.get("dictionary_path"),
     confirmed: form.get("confirmed") === "on",
   };

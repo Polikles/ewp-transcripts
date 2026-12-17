@@ -58,6 +58,17 @@ def main() -> None:
                 }
             ),
         )
+        page.route(
+            "**/api/v1/providers/models",
+            lambda route: route.fulfill(
+                json={
+                    "models": [
+                        {"id": "synthetic/translation", "name": "Synthetic translation"},
+                        {"id": "synthetic/alternative", "name": "Alternative translation"},
+                    ]
+                }
+            ),
+        )
 
         def check_route(route):
             routed.append(route.request.post_data_json)
@@ -87,6 +98,9 @@ def main() -> None:
             page.locator(f"#{prefix}-workflow .provider-settings").evaluate("e=>e.open=true")
             provider = page.locator(f"#{prefix}-provider")
             provider.select_option("openrouter")
+            if prefix == "translation":
+                page.locator("#translation-load-models").click()
+                page.locator("#translation-cloud-models").select_option("synthetic/translation")
             stored = page.locator(f"#{prefix}-provider-route")
             box = stored.locator("..")
             expect(box).to_be_visible()
@@ -108,12 +122,14 @@ def main() -> None:
                     "correctionModelPreset.dispatchEvent(new Event('change',{bubbles:true}))"
                 )
             else:
-                page.locator(f"#{prefix}-model").fill(model + "-changed")
+                page.locator("#translation-cloud-models").select_option("synthetic/alternative")
             expect(stored).to_have_value("")
             provider.select_option("lm-studio")
             expect(box).to_be_hidden()
             provider.select_option("openrouter")
             expect(box).to_be_visible()
+            if prefix == "translation":
+                page.locator("#translation-cloud-models").select_option("synthetic/alternative")
             box.locator("button").click()
             saved_routes[prefix] = page.locator(f"#{prefix}-model").input_value() + "|synthetic"
             box.locator("select").select_option(saved_routes[prefix])

@@ -188,9 +188,10 @@ class PermanentTranslationHttpError(PermanentTranslationProviderError):
 
     code = "TRANSLATION_PROVIDER_HTTP_REJECTED"
 
-    def __init__(self, status_code: int) -> None:
+    def __init__(self, status_code: int, guidance: str = "") -> None:
         super().__init__("Translation provider HTTP request was rejected")
         self.status_code = status_code
+        self.guidance = guidance
 
 
 class InvalidCorrectionResponseError(ApplicationError):

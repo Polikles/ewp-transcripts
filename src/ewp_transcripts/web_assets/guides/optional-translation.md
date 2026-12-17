@@ -19,6 +19,8 @@ The source language selects PL → EN or EN → PL. A direction change needs exp
 
 For assistance, select OpenRouter or a separately hosted LM Studio or Ollama endpoint and its exact model. For Ollama, start with the [installation and local-model guide](ollama.md). Check readiness, expand the optional project translation dictionary if needed, and read the disclosure. The shared OpenRouter key serves ASR/correction/translation, but each operation has its own data and consent scope.
 
+In **Provider settings** for OpenRouter, click **Load OpenRouter models** and choose a model. The list shows text models that advertise structured output. Choose the company hosting that model from the provider list that loads next. If the list is empty, choose another model. The catalog and provider lookups read public metadata without sending your key or transcript. When checking a newly entered key, it stays in the masked field until you choose to use it for the session, save it in the OS credential store, or close the dialog.
+
 After explicit consent, Generate translation candidate sends source text, not audio, in this stage. OpenRouter may bill the request. A project dictionary supplies approved terms/conventions for the selected direction; it does not guarantee meaning or fluency. Missing consent highlights its checkbox. Success records the candidate in the queue and disables accidental duplicate generation for that state.
 
 ## 4. Continue to translation review

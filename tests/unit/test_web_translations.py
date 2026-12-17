@@ -146,3 +146,50 @@ def test_gui_translation_checks_exact_cloud_provider_without_source_text(tmp_pat
         "endpoint_kind": "cloud",
     }
     assert seen == [("openrouter", {"OPENROUTER_API_KEY": "session-secret"})]
+
+
+@pytest.mark.parametrize("eligible", [False, True])
+def test_gui_openrouter_check_uses_account_catalog_and_exact_compatible_route(
+    monkeypatch, tmp_path, eligible
+):
+    from ewp_transcripts import web_translations
+
+    model = "openai/gpt-4.1-mini"
+    selection = f"{model}|openai"
+    seen = []
+
+    def account_document(url, headers):
+        assert headers["Authorization"] == "Bearer synthetic-key"
+        seen.append(url)
+        if url.endswith("/key"):
+            return {"data": {}}
+        assert url.endswith("/models/user")
+        return {"data": [{"id": model}]}
+
+    def routes(model_id, **kwargs):
+        assert model_id == model
+        assert kwargs == {"translation": True, "json_schema": True, "reasoning": False}
+        actual = selection if eligible else f"{model}|azure"
+        return {"routes": [{"selection": actual}]}
+
+    monkeypatch.setattr(web_translations, "_read_provider_document", account_document)
+    monkeypatch.setattr(web_translations, "available_text_routes", routes)
+    service = GuiTranslationController(
+        config=ApplicationConfig(), resolve_path=GuiWorkflowController().resolve_allowed_path
+    )
+    parameters = {
+        "provider_name": "openrouter",
+        "model": model,
+        "provider_route": selection,
+        "endpoint": "https://openrouter.ai/api/v1",
+        "allow_remote_endpoint": False,
+        "reasoning_max_tokens": 0,
+        "api_key": "synthetic-key",
+    }
+    if eligible:
+        assert service.check_provider(**parameters)["status"] == "ok"
+    else:
+        with pytest.raises(GuiTranslationError) as rejected:
+            service.check_provider(**parameters)
+        assert rejected.value.code == "GUI_TRANSLATION_ROUTE_UNAVAILABLE"
+    assert seen == ["https://openrouter.ai/api/v1/key", "https://openrouter.ai/api/v1/models/user"]

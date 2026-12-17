@@ -1955,13 +1955,15 @@ def test_telemetry_check_is_explicit_csrf_guarded_and_does_not_load_ml(monkeypat
 
 
 @pytest.mark.parametrize("token", ["expected", "wrong"])
-def test_provider_catalog_requires_csrf_before_any_external_lookup(monkeypatch, token):
-    lookup = Mock(return_value={"model": "vendor/model", "routes": []})
-    monkeypatch.setattr("ewp_transcripts.web_server.available_text_routes", lookup)
-    body = b'{"model":"vendor/model"}'
+@pytest.mark.parametrize("kind", ["models", "routes"])
+def test_provider_catalog_requires_csrf_before_any_external_lookup(monkeypatch, token, kind):
+    payload = {"models": []} if kind == "models" else {"model": "vendor/model", "routes": []}
+    lookup = Mock(return_value=payload)
+    monkeypatch.setattr(f"ewp_transcripts.web_server.available_text_{kind}", lookup)
+    body = b"{}" if kind == "models" else b'{"model":"vendor/model","json_schema":true}'
     handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
     handler.server = SimpleNamespace(server_port=8765, gui_csrf_token="expected")
-    handler.path = "/api/v1/providers/routes"
+    handler.path = f"/api/v1/providers/{kind}"
     handler.headers = Message()
     for name, value in {
         "Host": "127.0.0.1:8765",
@@ -1976,6 +1978,12 @@ def test_provider_catalog_requires_csrf_before_any_external_lookup(monkeypatch, 
     response = handler._write_response.call_args.args[0]
     assert response.status == (200 if token == "expected" else 403)
     assert lookup.call_count == (1 if token == "expected" else 0)
+    if token == "expected":
+        assert json.loads(response.body) == payload
+        if kind == "routes":
+            lookup.assert_called_once_with(
+                "vendor/model", translation=False, json_schema=True, reasoning=False
+            )
 
 
 @pytest.mark.parametrize("token", ["expected", "wrong"])

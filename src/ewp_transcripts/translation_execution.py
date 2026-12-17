@@ -93,7 +93,8 @@ def execute_translation_call(
             sleep(policy.retry_delay_seconds)
         except PermanentTranslationHttpError as error:
             raise PermanentTranslationProviderError(
-                f"Translation provider rejected the request (http_status={error.status_code})"
+                error.guidance
+                or f"Translation provider rejected the request (http_status={error.status_code})"
             ) from None
         except PermanentTranslationProviderError:
             raise PermanentTranslationProviderError(

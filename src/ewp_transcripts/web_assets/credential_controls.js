@@ -14,16 +14,18 @@ for (const [action, label] of [
     const input = document.querySelector("#openrouter-api-key");
     const status = document.querySelector("#openrouter-key-dialog-status");
     const apiKey = action === "save" ? input.value : "";
-    input.value = ""; updateSessionKeyButton();keyCheckStatus.textContent="";button.disabled = true;
+    if (action !== "save") input.value = "";
+    updateSessionKeyButton();keyCheckStatus.textContent="";button.disabled = true;
     try {
       const payload = await queuePost("/api/v1/credentials/openrouter", {action, api_key:apiKey});
+      if (action === "save" && input.value === apiKey) input.value = "";
       openRouterKeyConfigured = payload.configured === true; updateOpenRouterKeyStatus();
       status.textContent = action === "save" ? "Key saved in the OS credential store and active for this session."
         : action === "use" ? "Saved OpenRouter key is active for this session."
         : payload.environment_configured ? "Stored/session key cleared. The server environment still supplies a key."
         : "OpenRouter key removed from the selected storage.";
     } catch (error) { status.textContent = error.message; }
-    finally { button.disabled = false; }
+    finally { button.disabled = false; updateSessionKeyButton(); }
   });
   credentialStoreButtons.append(button);
 }
@@ -67,14 +69,19 @@ document.addEventListener("keydown", event => {
 const keyCheckButton=document.querySelector("#check-openrouter-key");
 const keyCheckGroup=document.createElement("div");keyCheckGroup.className="credential-key-check";keyCheckButton.before(keyCheckGroup);keyCheckGroup.append(keyCheckButton);
 const keyCheckStatus=document.createElement("p");keyCheckStatus.id="openrouter-key-check-status";keyCheckStatus.setAttribute("role","status");keyCheckStatus.className="field-hint";keyCheckGroup.append(keyCheckStatus);
-document.querySelector("#check-openrouter-key").addEventListener("click",async event=>{
-  const button=event.currentTarget,input=document.querySelector("#openrouter-api-key"),status=keyCheckStatus;
-  const key=input.value;input.value="";button.disabled=true;status.textContent="Checking OpenRouter key and connection…";
+keyCheckButton.addEventListener("click", async () => {
+  const input = document.querySelector("#openrouter-api-key");
+  const key = input.value;
+  keyCheckButton.disabled = true;
+  keyCheckStatus.textContent = "Checking OpenRouter key and connection…";
   try {
-    const result=await queuePost("/api/v1/speech/check",key ? {api_key:key} : {},{trigger:button});
-    showOpenRouterCheckResult(result,status);
-  }catch(error){status.textContent=error.message;}
-  finally{input.value="";button.disabled=false;}
+    const result = await queuePost("/api/v1/speech/check", key ? {api_key: key} : {}, {trigger: keyCheckButton});
+    showOpenRouterCheckResult(result, !openRouterKeyDialog.hidden && input.value === key ? keyCheckStatus : null);
+  } catch (error) {
+    if (!openRouterKeyDialog.hidden && input.value === key) keyCheckStatus.textContent = error.message;
+  } finally {
+    keyCheckButton.disabled = false;
+  }
 });
 
 openRouterKeyButton.addEventListener("click",()=>{keyCheckStatus.textContent="";});
@@ -82,7 +89,7 @@ document.querySelector("#openrouter-api-key").addEventListener("input",()=>{keyC
 
 // Loading a stored key already activates the session; only entered text can set another key.
 function updateSessionKeyButton() {
-  document.querySelector("#save-openrouter-key").disabled=!document.querySelector("#openrouter-api-key").value.trim();
+  document.querySelector("#save-openrouter-key").disabled = openRouterSessionKeyBusy || !document.querySelector("#openrouter-api-key").value.trim();
 }
 document.querySelector("#openrouter-api-key").addEventListener("input",updateSessionKeyButton);
 openRouterKeyButton.addEventListener("click",updateSessionKeyButton);
@@ -95,6 +102,7 @@ document.querySelector("#save-openrouter-key").addEventListener("click",updateSe
 
 function showOpenRouterCheckResult(result,status) {
   if(result.loaded_saved_key){openRouterKeyConfigured=true;updateOpenRouterKeyStatus();}
+  if (!status) return;
   status.textContent=result.loaded_saved_key
     ? "OpenRouter key and connection are ready. Saved key loaded. No audio was uploaded."
     : "OpenRouter key and connection are ready. No audio was uploaded.";

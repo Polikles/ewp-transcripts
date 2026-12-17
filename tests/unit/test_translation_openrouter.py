@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import io
 import json
+import urllib.error
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -11,6 +13,7 @@ import pytest
 
 from ewp_transcripts.automated_translation import build_automated_translation_request
 from ewp_transcripts.domain.errors import PermanentTranslationProviderError
+from ewp_transcripts.translation_execution import execute_translation_call
 from ewp_transcripts.translation_openrouter import (
     OpenRouterTranslationConfig,
     OpenRouterTranslationProvider,
@@ -94,3 +97,33 @@ def test_adapter_rejects_unsafe_endpoint() -> None:
             provider_route="model" + "|test-provider",
             endpoint="http://openrouter.ai/api/v1",
         )
+
+
+@pytest.mark.parametrize(
+    ("message", "guidance"),
+    [
+        ("No endpoints found matching your data policy.", "active privacy policy"),
+        ("No endpoints found that support the provided parameters.", "translation settings"),
+        ("No endpoints found for selected providers.", "selected model and provider"),
+        ("A different rejection", "Check the model"),
+    ],
+)
+def test_openrouter_404_preserves_safe_routing_guidance(monkeypatch, message, guidance):
+    calls = 0
+
+    def reject(request, **kwargs):
+        nonlocal calls
+        calls += 1
+        body = json.dumps({"error": {"message": message + " PRIVATE-DETAIL"}}).encode()
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, io.BytesIO(body))
+
+    monkeypatch.setattr("ewp_transcripts.translation_openrouter.open_provider", reject)
+    provider = OpenRouterTranslationProvider(
+        OpenRouterTranslationConfig(model_id="openai/test", provider_route="openai/test|openai"),
+        environment={"OPENROUTER_API_KEY": "synthetic-key"},
+    )
+    with pytest.raises(PermanentTranslationProviderError, match=guidance) as rejected:
+        execute_translation_call(provider, _request(provider))
+    assert "HTTP 404" in str(rejected.value)
+    assert "PRIVATE-DETAIL" not in str(rejected.value)
+    assert calls == 1

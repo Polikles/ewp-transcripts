@@ -10,6 +10,7 @@ import urllib.request
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any, Literal, cast
+from urllib.parse import urlsplit
 
 from ewp_transcripts.application import AutomatedTranslationOutcome, apply_automated_translation
 from ewp_transcripts.config import ApplicationConfig
@@ -18,7 +19,7 @@ from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.translation import Language, TranslationStyle
 from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaTranslationProvider
 from ewp_transcripts.provider_http import open_provider, read_provider_response
-from ewp_transcripts.provider_routing import selected_route
+from ewp_transcripts.provider_routing import available_text_routes, selected_route
 from ewp_transcripts.translation_dictionary import load_project_translation_dictionary
 from ewp_transcripts.translation_lm_studio import (
     LmStudioTranslationConfig,
@@ -72,6 +73,7 @@ class GuiTranslationController:
         reasoning_max_tokens: int | None,
         api_key: str = "",
         provider_route: str = "",
+        output_mode: str = "json-schema",
     ) -> dict[str, Any]:
         """Check one exact translation backend without transferring transcript text."""
 
@@ -81,7 +83,7 @@ class GuiTranslationController:
             endpoint=endpoint,
             allow_remote_endpoint=allow_remote_endpoint,
             reasoning_max_tokens=reasoning_max_tokens,
-            output_mode="json-schema",
+            output_mode=output_mode,
             api_key=api_key,
             provider_route=provider_route,
         )
@@ -272,7 +274,7 @@ class GuiTranslationController:
                     endpoint=endpoint.strip(),
                     output_mode=normalized_mode,
                     temperature=0.0,
-                    reasoning_max_tokens=reasoning_max_tokens,
+                    reasoning_max_tokens=reasoning_max_tokens or None,
                 ),
                 environment=environment,
             ),
@@ -300,7 +302,10 @@ def _preflight_provider(provider: Any, environment: Mapping[str, str] | None = N
             "GUI_TRANSLATION_CREDENTIAL_REJECTED",
             "Provider connection succeeded, but the API key response was invalid.",
         )
-    document = _read_provider_document(f"{provider.endpoint_identity}/models", headers)
+    endpoint = urlsplit(provider.endpoint_identity)
+    is_openrouter = endpoint.hostname in {"openrouter.ai", "eu.openrouter.ai", "us.openrouter.ai"}
+    catalog = "models/user" if is_openrouter else "models"
+    document = _read_provider_document(f"{provider.endpoint_identity}/{catalog}", headers)
     models = document.get("data") if isinstance(document, dict) else None
     identifiers = {
         item.get("id") for item in models or () if isinstance(item, dict) and item.get("id")
@@ -308,7 +313,32 @@ def _preflight_provider(provider: Any, environment: Mapping[str, str] | None = N
     if provider.model_id not in identifiers:
         raise GuiTranslationError(
             "GUI_TRANSLATION_MODEL_UNAVAILABLE",
-            "The selected exact model is not available from the translation backend.",
+            "The selected model is unavailable under the OpenRouter settings for this key.",
+        )
+    if not is_openrouter:
+        return
+    settings = provider.provenance_parameters
+    try:
+        routing = available_text_routes(
+            provider.model_id,
+            translation=True,
+            json_schema=settings.get("output_mode") == "json-schema",
+            reasoning=bool(settings.get("reasoning_max_tokens")),
+        )
+    except (OSError, ValueError) as error:
+        raise GuiTranslationError(
+            "GUI_TRANSLATION_ROUTE_UNAVAILABLE",
+            "OpenRouter hosting providers could not be checked. "
+            "Try loading the provider list again.",
+        ) from error
+    routes = routing.get("routes")
+    if not isinstance(routes, list) or not any(
+        route["selection"] == settings.get("provider_route") for route in routes
+    ):
+        raise GuiTranslationError(
+            "GUI_TRANSLATION_ROUTE_UNAVAILABLE",
+            "The selected OpenRouter provider cannot serve this model with the "
+            "translation settings. Choose another provider or model.",
         )
 
 
@@ -316,7 +346,7 @@ def _read_provider_document(url: str, headers: dict[str, str]) -> dict[str, Any]
     request = urllib.request.Request(url, headers=headers, method="GET")
     try:
         with open_provider(request, timeout=3.0) as response:  # noqa: S310
-            payload = read_provider_response(response, limit=1_048_576)
+            payload = read_provider_response(response, limit=4 * 1024 * 1024)
             document = json.loads(payload)
     except urllib.error.HTTPError as error:
         if error.code in {401, 403}:

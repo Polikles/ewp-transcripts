@@ -12,6 +12,7 @@ from ewp_transcripts.correction_consent import (
 )
 from ewp_transcripts.domain.errors import CorrectionConsentError
 from ewp_transcripts.provider_routing import (
+    available_text_models,
     available_text_routes,
     selected_route,
     text_routing_policy,
@@ -42,7 +43,12 @@ def test_public_provider_lookup_has_no_credentials_or_text(monkeypatch):
                 {
                     "data": {
                         "endpoints": [
-                            {"tag": "google-ai-studio", "provider_name": "Google AI Studio"},
+                            {
+                                "tag": "google-ai-studio",
+                                "provider_name": "Google AI Studio",
+                                "supported_parameters": ["response_format", "structured_outputs"],
+                            },
+                            {"tag": "text-only"},
                             {"tag": "bad<script>"},
                         ]
                     }
@@ -51,7 +57,7 @@ def test_public_provider_lookup_has_no_credentials_or_text(monkeypatch):
         )
 
     monkeypatch.setattr("ewp_transcripts.provider_routing.open_provider", open_url)
-    report = available_text_routes("google/gemini-2.5-flash")
+    report = available_text_routes("google/gemini-2.5-flash", json_schema=True)
     assert len(report["routes"]) == 1
     assert requests[0].get_method() == "GET"
     assert not requests[0].has_header("Authorization")
@@ -59,6 +65,40 @@ def test_public_provider_lookup_has_no_credentials_or_text(monkeypatch):
     with pytest.raises(ValueError):
         available_text_routes("../../api/private")
     assert len(requests) == 1
+
+
+def test_openrouter_catalog_lists_structured_text_models_without_credentials(monkeypatch):
+    architecture = {"input_modalities": ["text", "image"], "output_modalities": ["text"]}
+    model = {
+        "architecture": architecture,
+        "supported_parameters": ["temperature", "response_format", "structured_outputs"],
+    }
+
+    def open_url(request, **kwargs):
+        assert request.get_method() == "GET"
+        assert request.full_url == (
+            "https://openrouter.ai/api/v1/models?input_modalities=text&output_modalities=text"
+        )
+        assert not request.has_header("Authorization") and request.data is None
+        return io.BytesIO(
+            json.dumps(
+                {
+                    "data": [
+                        {**model, "id": "vendor/valid", "name": "Text model"},
+                        {**model, "id": "vendor/plain", "supported_parameters": ["temperature"]},
+                        {
+                            **model,
+                            "id": "vendor/video",
+                            "architecture": {"output_modalities": ["video"]},
+                        },
+                        {**model, "id": "https://foreign.invalid/model"},
+                    ]
+                }
+            ).encode()
+        )
+
+    monkeypatch.setattr("ewp_transcripts.provider_routing.open_provider", open_url)
+    assert available_text_models() == {"models": [{"id": "vendor/valid", "name": "Text model"}]}
 
 
 def test_persisted_consent_does_not_cover_a_different_provider_route():
