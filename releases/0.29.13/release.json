@@ -1,0 +1,66 @@
+{
+  "assets": [
+    {
+      "name": "EwP-0.29.13-ubuntu-x64.tar.gz",
+      "sha256": "d6ac24197f739fa9f8cb9e458870cbf3355f25d8ecbc39d784ea81900b52b94c",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-ubuntu-x64.tar.gz"
+    },
+    {
+      "name": "EwP-0.29.13-ubuntu-x64.zip",
+      "sha256": "9a440bed99aa1e7077ec3a659163a002824c37f3aab3c65a017e2e44b21edfbd",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-ubuntu-x64.zip"
+    },
+    {
+      "name": "EwP-0.29.13-windows-x64.zip",
+      "sha256": "5d02f1723e0f84584d6add1977c356363d066dfcefad59384faacc41c0712926",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-windows-x64.zip"
+    },
+    {
+      "name": "EwP-Setup-0.29.13.exe",
+      "sha256": "f5db49135dc8c39451072a9011f04e87140a31efd2c79b64b592653277fc6beb",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-Setup-0.29.13.exe"
+    },
+    {
+      "name": "Install-EwP-0.29.13.ps1",
+      "sha256": "508790cabb0767e19f6f064ca5b162311d2daf880f626ab148038466827a4f4a",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/Install-EwP-0.29.13.ps1"
+    },
+    {
+      "name": "Install-EwP-0.29.13.sh",
+      "sha256": "b6a0a45d04f7535dc4bea7446e327b4848db4118e1d694c3d4846707993e77a7",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/Install-EwP-0.29.13.sh"
+    },
+    {
+      "name": "README.txt",
+      "sha256": "a5995ea349dd426f9394ab8d7cb50619f6c191fd6230fd2b37f50d0d09359f0f",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/README.txt"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "2ef9c3adeaa4277c670599de689f3647ce212cdd73513b8224258d7b5de885ea",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/SHA256SUMS.txt"
+    },
+    {
+      "name": "release-manifest.json",
+      "sha256": "5af351d70bff7558dfe7264d31502d251d23c466fd66da1d2c56feefe42a02fe",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/release-manifest.json"
+    },
+    {
+      "name": "attestation.sigstore.json",
+      "sha256": "02ef355aa51354887d88699ee9d32119ee0c3c1766fa1b01753e70bf52ca27ad",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/attestation.sigstore.json"
+    }
+  ],
+  "publication_approved": false,
+  "repository": "Polikles/ewp-transcripts",
+  "run_attempt": "1",
+  "run_id": "50029866937",
+  "schema": "ewp-release-index-v1",
+  "signing": "unsigned",
+  "source_commit": "9595b41a7adc6060477e168f07b309b2d6e02667",
+  "source_ref": "refs/heads/main",
+  "status": "unpublished-candidate",
+  "tag": "v0.29.13",
+  "version": "0.29.13",
+  "workflow": ".github/workflows/distribution.yml"
+}
