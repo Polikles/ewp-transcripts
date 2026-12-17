@@ -122,15 +122,17 @@ sealed partial class DesktopWindow
         {
             var name = "native-test-s00e01.wav";
             var source = Path.Combine(config.StateDirectory, name);
-            await File.WriteAllBytesAsync(source, Convert.FromBase64String(TestWave()));
+            var wave = Convert.FromBase64String(TestWave());
+            var digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(wave)).ToLowerInvariant();
+            await File.WriteAllBytesAsync(source, wave);
             try
             {
                 // Supply the path the OS dialog would return. Exercise the real WebView2 request and local copy.
                 var selection = JsonSerializer.Serialize(new[] { new { name, path = source } });
                 await view.ExecuteScriptAsync($"void addSelectedGuiFiles({selection})");
-                await Until(() => ScriptFlag("!guiMediaImportBusy && selectedGuiAudio[0]?.streams?.length===1"));
+                await Until(() => ScriptFlag($"!guiMediaImportBusy && selectedGuiAudio[0]?.source_sha256==='{digest}'"));
                 Check((await Ui("status")).GetProperty("pending_count").GetInt32() == 1,
-                    "native desktop selected media by path and read its audio stream");
+                    "native desktop selected media by path and verified its copied bytes");
             }
             finally { File.Delete(source); }
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
