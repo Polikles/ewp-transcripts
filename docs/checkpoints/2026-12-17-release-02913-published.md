@@ -15,7 +15,11 @@ package README match the reviewed files. The unsigned installer is 142,510,192 b
 
 The public index, latest metadata and repository README identify 0.29.13. The original candidate
 index and publication receipt are retained. The maintainer approved the existing checksum field
-update on the EN and PL website. The website preview updates the displayed release version, its
-release and installer links, and the installer checksum. The next step is a new owner Pages
-dispatch on `main`, followed by live resource verification.
-[Pages workflow](https://github.com/Polikles/ewp-transcripts/actions/workflows/pages.yml).
+update on the EN and PL website. Owner Pages run 50041171707 deployed the reviewed metadata
+from commit `44b661e88da929d69077abd2432db1921567b291`. All 17 live resources matched the
+preview by size and SHA-256. Both languages show 0.29.13, its release and installer links, and
+the verified installer checksum. The public installer URL returned HTTP 200 and 142,510,192
+bytes in an anonymous HEAD request. The security analysis links continue to identify the
+version covered by the published assessments.
+[Pages workflow](https://github.com/Polikles/ewp-transcripts/actions/runs/50041171707) ·
+[Live verification record](2026-12-17-release-02913-pages-live.evidence.json).

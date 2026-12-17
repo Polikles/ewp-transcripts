@@ -37,4 +37,7 @@ Candidate source `9595b41a7adc6060477e168f07b309b2d6e02667` is on main.
 - [x] All eleven anonymous downloads and nine attestations matched the reviewed candidate.
   Both bootstrap URLs and hashes, the exact EN description and the release metadata passed.
   [Verification record](post-publication-verification.json).
-- [ ] Pages deployment and live resource verification completed.
+- [x] Pages deployment passed, and all 17 live resources match the preview. Both languages
+  display 0.29.13 and the verified installer link and SHA-256.
+  [Pages workflow](https://github.com/Polikles/ewp-transcripts/actions/runs/50041171707) ·
+  [Live verification](../../docs/checkpoints/2026-12-17-release-02913-pages-live.evidence.json).
