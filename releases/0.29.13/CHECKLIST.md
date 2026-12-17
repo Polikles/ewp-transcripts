@@ -29,6 +29,8 @@ Candidate source `9595b41a7adc6060477e168f07b309b2d6e02667` is on main.
   controls aligned on desktop and wrapped at narrow widths and 200% zoom. Catalog, route binding,
   single submission, key checking, session use, and save passed against controlled endpoints.
   [Release checkpoint](../../docs/checkpoints/2026-12-17-release-02913-ready.md).
-- [ ] Maintainer tests the translation and credential changes in the Windows candidate and decides publication.
-- [ ] Exact source tag and owner-only publication workflow completed.
+- [x] Maintainer confirmed recording selection and LLM translation in the Windows candidate and
+  approved publication. [Approval record](APPROVAL.md).
+- [x] Annotated `v0.29.13` source tag prepared for the exact attested commit.
+- [ ] Owner-only publication workflow completed.
 - [ ] Anonymous asset verification, latest metadata and Pages completed.
