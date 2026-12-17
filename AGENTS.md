@@ -15,7 +15,7 @@ the last PUBLIC release, including work accumulated in unpublished test candidat
 only against the previous unpublished build. Record the public baseline tag/source and review
 its complete commit range plus intervening candidate sections. Preserve internal version history;
 prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
-changelog and an instruction link. Current public baseline:0.29.9. See
+changelog and an instruction link. Current public baseline:0.29.13. See
  docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
 
 # Current — next sequence selected; fresh-session handoff, 2026-12-07

@@ -6,16 +6,17 @@ Local-first transcript workflow for podcasts and similar recordings: local GPU o
 
 ## Current status
 
-**Latest public release: [0.29.9](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9), published 2026-12-07.**
-[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.9/EwP-Setup-0.29.9.exe) ·
-[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9) ·
+**Latest public release: [0.29.13](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13), published 2026-12-17.**
+[Download Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-Setup-0.29.13.exe) ·
+[All platform assets](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13) ·
 [Verify downloads](docs/VERIFY_DOWNLOADS.md) · [Project website](https://polikles.github.io/ewp-transcripts/) · [Strona PL](https://polikles.github.io/ewp-transcripts/pl/).
 The 11 public assets and nine attested subjects were independently downloaded and checked after
-publication; [evidence](releases/0.29.9/post-publication-verification.json).
+publication. [Verification record](releases/0.29.13/post-publication-verification.json).
 
-The installer is unsigned. This release adds Ollama for optional local correction and translation,
-including server startup and model selection. It also improves profile import, readable profile
-and dictionary storage, and backup/transfer instructions. Always keep separate copies of recordings,
+The installer is unsigned. This release fixes large recording selection on Windows, adds an
+OpenRouter model list and routing checks in translation, and keeps the entered API key available
+after checking. It also adds workflow diagrams to the English and Polish manuals and offline help,
+and updates the bundled Windows .NET runtime to 10.0.16. Always keep separate copies of recordings,
 results and saved work before updating. Profile exports do not include recordings, results or saved
 API keys. Restoring versions earlier than 0.27.2 is not recommended because saved-work formats differ.
 The privacy policy and dated security review describe stored/transferred data and known limits.
@@ -43,8 +44,8 @@ Windows is experimental. GPU/driver compatibility is separate from memory capaci
 
 ## Install and launch
 
-Use the standalone Windows wizard `EwP-Setup-0.29.9.exe` from the
-[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.9), or the terminal
+Use the standalone Windows wizard `EwP-Setup-0.29.13.exe` from the
+[public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13), or the terminal
 packages below. [Verify downloaded files](docs/VERIFY_DOWNLOADS.md) before installation.
 No manual repository clone or preinstalled Python/uv is needed.
 
@@ -52,18 +53,18 @@ Installation prepares model/language resources and runs a synthetic local workfl
 reduce later downloads. Fully offline operation cannot be guaranteed; see
 [offline preparation and limits](docs/security/LOCAL_OFFLINE_READINESS.md).
 
-Windows PowerShell, after downloading `EwP-0.29.9-windows-x64.zip`:
+Windows PowerShell, after downloading `EwP-0.29.13-windows-x64.zip`:
 
 ```powershell
-Expand-Archive .\EwP-0.29.9-windows-x64.zip -DestinationPath .\EwPSetup
-powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.29.9-windows-x64.zip -Local -AcceptModelTerms
+Expand-Archive .\EwP-0.29.13-windows-x64.zip -DestinationPath .\EwPSetup
+powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bundle .\EwP-0.29.13-windows-x64.zip -Local -AcceptModelTerms
 ```
 
 Ubuntu 24.04/26.04, including WSL2, after downloading the corresponding tar.gz:
 
 ```bash
 mkdir -p EwPSetup
-tar -xzf EwP-0.29.9-ubuntu-x64.tar.gz -C EwPSetup
+tar -xzf EwP-0.29.13-ubuntu-x64.tar.gz -C EwPSetup
 bash EwPSetup/control/Install-EwP.sh install --bundle "$PWD/EwPSetup/bundle.zip" --local --accept-model-terms
 ```
 

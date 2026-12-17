@@ -1,0 +1,161 @@
+{
+  "schema": "ewp-postpublication-verification-v1",
+  "result": "PASS",
+  "version": "0.29.13",
+  "source_commit": "9595b41a7adc6060477e168f07b309b2d6e02667",
+  "release_id": 486246278,
+  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13",
+  "published_at": "2026-12-17T11:14:50Z",
+  "publication_run_id": 50039568620,
+  "publication_source_commit": "ea080f70dbca69150caaa80900dfda57a72855e5",
+  "candidate_run_id": 50029866937,
+  "authentication": "anonymous HTTPS with no proxy, cookie or Authorization",
+  "public_release_body_exact": "PASS",
+  "reviewed_api_receipt_download_sha_match": "PASS",
+  "anonymous_downloads": [
+    {
+      "name": "attestation.sigstore.json",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/attestation.sigstore.json",
+      "bytes": 13224,
+      "sha256": "02ef355aa51354887d88699ee9d32119ee0c3c1766fa1b01753e70bf52ca27ad",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "EwP-0.29.13-ubuntu-x64.tar.gz",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-ubuntu-x64.tar.gz",
+      "bytes": 35721748,
+      "sha256": "d6ac24197f739fa9f8cb9e458870cbf3355f25d8ecbc39d784ea81900b52b94c",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "EwP-0.29.13-ubuntu-x64.zip",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-ubuntu-x64.zip",
+      "bytes": 18867629,
+      "sha256": "9a440bed99aa1e7077ec3a659163a002824c37f3aab3c65a017e2e44b21edfbd",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "EwP-0.29.13-windows-x64.zip",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-0.29.13-windows-x64.zip",
+      "bytes": 77025105,
+      "sha256": "5d02f1723e0f84584d6add1977c356363d066dfcefad59384faacc41c0712926",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "EwP-Setup-0.29.13.exe",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-Setup-0.29.13.exe",
+      "bytes": 142510192,
+      "sha256": "f5db49135dc8c39451072a9011f04e87140a31efd2c79b64b592653277fc6beb",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "Install-EwP-0.29.13.ps1",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/Install-EwP-0.29.13.ps1",
+      "bytes": 1428,
+      "sha256": "508790cabb0767e19f6f064ca5b162311d2daf880f626ab148038466827a4f4a",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "Install-EwP-0.29.13.sh",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/Install-EwP-0.29.13.sh",
+      "bytes": 810,
+      "sha256": "b6a0a45d04f7535dc4bea7446e327b4848db4118e1d694c3d4846707993e77a7",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "README.txt",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/README.txt",
+      "bytes": 7460,
+      "sha256": "a5995ea349dd426f9394ab8d7cb50619f6c191fd6230fd2b37f50d0d09359f0f",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "release-manifest.json",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/release-manifest.json",
+      "bytes": 1219,
+      "sha256": "5af351d70bff7558dfe7264d31502d251d23c466fd66da1d2c56feefe42a02fe",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "RELEASE_SHA256SUMS.txt",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/RELEASE_SHA256SUMS.txt",
+      "bytes": 888,
+      "sha256": "ab73bc77660c4ce5cd7544698f6311dbc43ac49df0cf07baac49a6d452af0a4c",
+      "anonymous_HTTP_200": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/SHA256SUMS.txt",
+      "bytes": 550,
+      "sha256": "2ef9c3adeaa4277c670599de689f3647ce212cdd73513b8224258d7b5de885ea",
+      "anonymous_HTTP_200": true
+    }
+  ],
+  "bootstrap_targets_and_hashes": "PASS",
+  "README_EN_then_PL": "PASS",
+  "provenance": {
+    "schema": "ewp-provenance-verification-v1",
+    "result": "PASS",
+    "repository": "Polikles/ewp-transcripts",
+    "workflow": ".github/workflows/distribution.yml",
+    "source_commit": "9595b41a7adc6060477e168f07b309b2d6e02667",
+    "source_ref": "refs/heads/main",
+    "version": "0.29.13",
+    "run_id": "50029866937",
+    "run_attempt": "1",
+    "payload_sha256": "e9447934985e4fdfb31f73f4e362ca91ed8556a5c58bc3c8a61adab44aff761b",
+    "bundle_sha256": "02ef355aa51354887d88699ee9d32119ee0c3c1766fa1b01753e70bf52ca27ad",
+    "verified": [
+      {
+        "name": "EwP-0.29.13-ubuntu-x64.tar.gz",
+        "sha256": "d6ac24197f739fa9f8cb9e458870cbf3355f25d8ecbc39d784ea81900b52b94c"
+      },
+      {
+        "name": "EwP-0.29.13-ubuntu-x64.zip",
+        "sha256": "9a440bed99aa1e7077ec3a659163a002824c37f3aab3c65a017e2e44b21edfbd"
+      },
+      {
+        "name": "EwP-0.29.13-windows-x64.zip",
+        "sha256": "5d02f1723e0f84584d6add1977c356363d066dfcefad59384faacc41c0712926"
+      },
+      {
+        "name": "EwP-Setup-0.29.13.exe",
+        "sha256": "f5db49135dc8c39451072a9011f04e87140a31efd2c79b64b592653277fc6beb"
+      },
+      {
+        "name": "Install-EwP-0.29.13.ps1",
+        "sha256": "508790cabb0767e19f6f064ca5b162311d2daf880f626ab148038466827a4f4a"
+      },
+      {
+        "name": "Install-EwP-0.29.13.sh",
+        "sha256": "b6a0a45d04f7535dc4bea7446e327b4848db4118e1d694c3d4846707993e77a7"
+      },
+      {
+        "name": "README.txt",
+        "sha256": "a5995ea349dd426f9394ab8d7cb50619f6c191fd6230fd2b37f50d0d09359f0f"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "sha256": "2ef9c3adeaa4277c670599de689f3647ce212cdd73513b8224258d7b5de885ea"
+      },
+      {
+        "name": "release-manifest.json",
+        "sha256": "5af351d70bff7558dfe7264d31502d251d23c466fd66da1d2c56feefe42a02fe"
+      }
+    ],
+    "method": "gh attestation verify; signer/source/ref/hosted-runner policy enforced",
+    "verifier_version": "2.108.0",
+    "publication": false
+  },
+  "source_tag": {
+    "tag": "v0.29.13",
+    "object_sha": "458cade709358df35276245208c56fbee9632e81",
+    "source_commit": "9595b41a7adc6060477e168f07b309b2d6e02667"
+  },
+  "receipt_artifact": {
+    "id": 17107084375,
+    "bytes": 1128,
+    "sha256": "19919966e9efacfeb0a7437ddaf5ddf8c3f6fd2631ab76818ad4f8202bfc72dc"
+  },
+  "release_body_sha256": "66af2b1a8017811902bd9e3454bace35f7ccf97505b0e7ac80b47c1bd68c8af8"
+}

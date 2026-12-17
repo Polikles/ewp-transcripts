@@ -15,3 +15,11 @@ The candidate retains its staging index through publication. The repository owne
 on `main` with version `0.29.13` and `approve_publication` checked. After the run, verify the
 public downloads and provenance against the candidate and update the release index and website
 metadata according to the website content rule.
+
+## Publication outcome
+
+Owner workflow [50039568620](https://github.com/Polikles/ewp-transcripts/actions/runs/50039568620)
+published Release 486246278 at 11:14:50 UTC on 2026-12-17. All eleven anonymous downloads and nine
+attestations passed verification. The maintainer approved updating the existing installer SHA-256
+field on the English and Polish site to the digest recorded above. The version and release/download
+links update from the same verified release metadata. [Verification record](post-publication-verification.json).

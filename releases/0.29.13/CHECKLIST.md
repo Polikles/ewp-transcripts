@@ -32,5 +32,9 @@ Candidate source `9595b41a7adc6060477e168f07b309b2d6e02667` is on main.
 - [x] Maintainer confirmed recording selection and LLM translation in the Windows candidate and
   approved publication. [Approval record](APPROVAL.md).
 - [x] Annotated `v0.29.13` source tag prepared for the exact attested commit.
-- [ ] Owner-only publication workflow completed.
-- [ ] Anonymous asset verification, latest metadata and Pages completed.
+- [x] Owner workflow published Release 486246278 at 11:14:50 UTC on 2026-12-17.
+  [Workflow](https://github.com/Polikles/ewp-transcripts/actions/runs/50039568620).
+- [x] All eleven anonymous downloads and nine attestations matched the reviewed candidate.
+  Both bootstrap URLs and hashes, the exact EN description and the release metadata passed.
+  [Verification record](post-publication-verification.json).
+- [ ] Pages deployment and live resource verification completed.
