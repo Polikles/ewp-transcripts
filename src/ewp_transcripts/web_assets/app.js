@@ -347,6 +347,7 @@ function renderTranscriptionErrors(jobs) {
 async function refreshJobs() {
   const payload = await loadJson("/api/v1/transcriptions");
   guiQueueJobs = payload.jobs;
+  updateQueuePause(payload.pause_state || "ready");
   updateGuiQueueStart();
   const signature = JSON.stringify(payload.jobs);
   if (signature === jobsSignature) return payload;
@@ -358,7 +359,7 @@ async function refreshJobs() {
   renderGuiAudioChoices();
   const container = document.querySelector("#transcription-jobs");
   removeCompletedQueueItems.hidden = !payload.jobs.some(queueJobFinished);
-  if (!payload.jobs.length) { container.innerHTML = "<p>No jobs in this server session.</p>"; return payload; }
+  if (!payload.jobs.length) { container.innerHTML = "<p>No jobs in this server session.</p>"; updateBatchQueueControls(); return payload; }
   const table = document.createElement("table");
   table.className = "queue-table";
   const head = document.createElement("thead");
@@ -366,12 +367,14 @@ async function refreshJobs() {
   const body = document.createElement("tbody");
   for (const job of payload.jobs) {
     const row = document.createElement("tr");
+    row.dataset.queueJobId = job.job_id;
     const status = document.createElement("td");
     status.className = `status-${job.status}`;
     const statusText = document.createElement("span"); statusText.className = "gui-job-status";
     statusText.textContent = queueJobStatusLabel(job);
     status.append(statusText, renderRuntimeProgress(job));
     const identity = document.createElement("td");
+    if (job.status === "completed" && job.result_path) identity.append(sourceSelectionCheckbox(job), " ");
     {const hint=document.createElement("small"); hint.className="queue-asr-model"; hint.dataset.guiContent="true";
       hint.textContent=job.speech?.provider === "openrouter" ? `OpenRouter · ${job.speech.model}`
         : `ASR · ${job.asr_model_name || (job.speech?.local_model !== "configured" && job.speech?.local_model) || guiUiText("Configured local model (default)")}`;
@@ -393,13 +396,19 @@ async function refreshJobs() {
   }
   table.append(head, body);
   container.replaceChildren(table);
+  updateBatchQueueControls();
   return payload;
 }
 async function enableProceedNextOutput() { const button = document.querySelector("#proceed-next-output"); const payload = await refreshJobs(); const completeJobs = payload?.jobs?.filter(job => job.status === "completed") || []; const allTranslated = completeJobs.length > 0 && completeJobs.every(job => ["complete", "skipped"].includes(job.workflow?.translated_export?.state)); button.textContent = allTranslated ? "Queue finished" : "Proceed with next output"; button.title = allTranslated ? "All completed queue outputs have verified translated exports or an explicitly skipped translation. Return to the transcription queue." : "Return to the transcription queue to continue the next output."; button.disabled = false; }
 document.querySelector("#proceed-next-output").addEventListener("click", () => guiScrollTo(document.querySelector("#workspace-heading"), {behavior: "smooth", block: "start"}));
 document.querySelector("#workflow").addEventListener("submit", async event => { event.preventDefault(); const formElement = event.currentTarget; const submitter = event.submitter; const kind = submitter.value; if (!selectedGuiAudio.length && typeof prepareDirectGuiMedia === "function" && !(await prepareDirectGuiMedia())) return; if (selectedGuiAudio.length && ["inspect", "dry-run", "transcriptions"].includes(kind)) { await runGuiBatch(kind, submitter); return; } if (guiInputAlreadyStaged()) return; const form = new FormData(formElement); const autoSpeakers = form.get("speaker_count_auto") === "on"; const request = {path: form.get("path"), language: form.get("language"), speaker_count: autoSpeakers ? "auto" : Number(form.get("speaker_count"))}; if (activeGuiAudio && request.path === activeGuiAudio.paths[0] && activeGuiAudio.paths.length > 1) { request.group_paths = activeGuiAudio.paths; request.group_id = activeGuiAudio.name; } if (typeof decorateGuiMediaRequest === "function") decorateGuiMediaRequest(request); if (form.get("output_directory")) request.output_directory = form.get("output_directory"); const status = document.querySelector("#operation-status"); const result = document.querySelector("#operation-result"); const summary = document.querySelector("#operation-summary"); submitter.disabled = true; status.textContent = kind === "inspect" ? "Inspecting…" : kind === "dry-run" ? "Planning…" : "Adding…"; if (kind !== "transcriptions") { result.textContent = ""; summary.replaceChildren(); } try { const headers = {"Content-Type": "application/json", "Accept": "application/json"}; if (kind === "transcriptions") { request.confirmed = form.get("confirmed") === "on"; headers["X-EWP-CSRF"] = csrfToken; } const response = await fetch(`/api/v1/${kind}`, {method: "POST", headers, body: JSON.stringify(request)}); const payload = await response.json(); if (kind === "transcriptions") { if (response.ok) { status.textContent = "Added to staged queue"; if (activeGuiAudio) activeGuiAudio.files.forEach(file => { file.staged = true; }); formElement.elements.confirmed.checked = false; if (payload.input_path) formElement.elements.path.value = payload.input_path; if (payload.group_sources && activeGuiAudio) { for (const file of activeGuiAudio.files) { const durable = activeGuiAudio.files.length === 1 ? payload.input_path : Object.keys(payload.group_sources).find(path => shortName(path) === file.name); if (durable) file.path = durable; } activeGuiAudio.paths = activeGuiAudio.files.map(file => file.path); renderGuiAudioChoices(); } result.textContent = ""; summary.replaceChildren(); await refreshJobs(); const next = guiAudioEpisodes().find(item => !item.files.some(file => file.staged)); if (next) selectGuiAudio(next); else renderGuiAudioChoices(); } else { status.textContent = `${payload.error.code}: ${payload.error.message}`; result.textContent = JSON.stringify(payload.error, null, 2); if (payload.error.code === "GUI_DRY_RUN_REQUIRED") highlightDryRun(); } } else if (payload.status === "completed" && payload.result) { status.textContent = `${kind === "inspect" ? "Inspection" : "Dry-run"} completed`; showSummary(kind, payload.result, payload); if (kind === "dry-run") document.querySelector('#workflow button[value="dry-run"]').classList.remove("next-required"); result.textContent = JSON.stringify(payload.result, null, 2); } else { const error = payload.error || {code: "GUI_RESPONSE_INVALID", message: "The local service returned no result."}; status.textContent = `${error.code}: ${error.message}`; result.textContent = JSON.stringify(error, null, 2); } } catch (error) { status.textContent = `GUI_API_UNAVAILABLE: ${error.message}`; } finally { submitter.disabled = guiInputAlreadyStaged(); } });
 function updateGuiQueueStart() {
-  document.querySelector("#start-queue").disabled = guiQueueStarting || !guiQueueJobs.some(job => ["staged", "queued", "running"].includes(job.status));
+  const start = document.querySelector("#start-queue");
+  start.disabled = guiQueueStarting || queuePauseState === "pausing" ||
+    queuePauseState === "paused" && !queuePauseSaved ||
+    !guiQueueJobs.some(job => ["staged", "queued", "running"].includes(job.status));
+  const label = queuePauseState === "ready" ? "Start queue" : "Resume queue";
+  if (start.dataset.pauseLabel !== label) { start.dataset.pauseLabel = label; start.textContent = label; }
 }
 document.querySelector("#start-queue").addEventListener("click", async () => {
   if (guiQueueStarting || workspaceRestoreBusy) return;
@@ -409,7 +418,7 @@ document.querySelector("#start-queue").addEventListener("click", async () => {
     if(typeof ensureGuiCloudConsent==="function" && !(await ensureGuiCloudConsent()))return;
     const consent=document.querySelector("#cloud-asr-confirmed");
     if(guiQueueJobs.some(job=>job.status==="staged" && job.speech?.provider==="openrouter") && consent && !requireGuiVerification(consent,document.querySelector("#operation-status"),"Confirm audio upload and paid API usage before starting cloud ASR.","GUI_CLOUD_CONSENT_REQUIRED"))return;
-    const payload = await queuePost("/api/v1/transcriptions/start", {cloud_confirmed:document.querySelector("#cloud-asr-confirmed")?.checked === true,cloud_consent_token:typeof currentGuiCloudConsentToken==="function" ? currentGuiCloudConsentToken() : ""});
+    const payload = await queuePost("/api/v1/transcriptions/start", {resume: queuePauseState === "paused", cloud_confirmed:document.querySelector("#cloud-asr-confirmed")?.checked === true,cloud_consent_token:typeof currentGuiCloudConsentToken==="function" ? currentGuiCloudConsentToken() : ""});
     if(document.querySelector("#cloud-asr-confirmed")) document.querySelector("#cloud-asr-confirmed").checked=false;
     document.querySelector("#operation-status").textContent = payload.queued
       ? `Started ${payload.queued} queued job(s)`
@@ -1402,9 +1411,9 @@ const stageQueueDefinitions = [
   {
     id: "correction",
     heading: "Correction queue",
-    description: "Choose one canonical result to reopen its optional correction stage. Selection lasts only for this page and does not start provider work.",
+    description: "Choose completed recordings for export or optional correction, or open one recording to work on it individually.",
     insertBefore: correctionForm,
-    selectable: true,
+    selectable: false,
     actionLabel: "Reopen correction",
   },
   {
@@ -1589,96 +1598,17 @@ for(const [form,statusId,code] of [[correctionForm,"correction-status","GUI_CORR
 }
 
 
-correctionForm.addEventListener("submit", async event => {
-  const selected = stageQueueJobs.filter(job => (
-    stageQueueSelections.correction.has(job.job_id)
-    && stageQueueItemIsActionable(job, "correction")
-  ));
-  if (!selected.length) {
-    if (!String(correctionForm.elements.namedItem("result_path").value || "").trim()) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      document.querySelector("#correction-status").textContent = "Select actionable queue items or reopen one correction before generating a candidate.";
-    }
-    return;
-  }
+correctionForm.addEventListener("submit", event => {
+  const selected = selectedSourceJobs();
+  if (!selected.length) return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  const submit = document.querySelector("#generate-correction");
-  const form = new FormData(correctionForm);
-  const status = document.querySelector("#correction-status");
-  const summary = document.querySelector("#correction-summary");
-  const result = document.querySelector("#correction-result");
-  const reasoning = String(form.get("reasoning_max_tokens") || "");
-  const completed = [];
-  const failed = [];
-  const diagnostics = [];
-  if (correctionForm.elements.namedItem("fresh_generation")) correctionForm.elements.namedItem("fresh_generation").checked = false;
-  submit.disabled = true;
-  correctionCandidate = null;
-  result.textContent = "";
-  summary.replaceChildren();
-  try {
-    for (const [index, job] of selected.entries()) {
-      const root = job.output_directory;
-      status.textContent = `Generating correction ${index + 1} of ${selected.length}: ${shortName(job.result_path)}…`;
-      const request = {
-        result_path: job.result_path,
-        output_directory: `${root}/correction-candidates`,
-        resume_directory: `${root}/correction-state`,
-        provider: form.get("provider"),
-        model: form.get("model"),
-        endpoint: form.get("endpoint"),
-        allow_remote_endpoint: form.get("allow_remote_endpoint") === "on",
-        allow_cloud: form.get("provider") === "openrouter",
-        reasoning_max_tokens: reasoning === "" ? null : Number(reasoning),
-        dictionary_path: form.get("dictionary_path"),
-        project_id: form.get("project_id"),
-        confirmed: form.get("confirmed") === "on",
-        fresh_generation: form.get("fresh_generation") === "on",
-      };
-      try {
-        const payload = await queuePost("/api/v1/corrections/generate", request, {trigger: submit});
-        await reportWorkflowSuccess(String(job.result_path), "correction");
-        completed.push([shortName(job.result_path), shortName(payload.candidate_path)]);
-        diagnostics.push({recording: shortName(job.result_path), status: "completed", result: payload});
-        correctionCandidate = {...payload, output_root: root};
-      } catch (error) {
-        failed.push([shortName(job.result_path), diagnosticCode(error)]);
-        diagnostics.push({recording: shortName(job.result_path), status: "failed", error: {code: diagnosticCode(error), message: error.message}});
-        await reportWorkflowError(String(job.result_path), "correction", error);
-      } finally {
-        result.textContent = JSON.stringify(diagnostics, null, 2);
-        stageQueueSelections.correction.delete(job.job_id);
-      }
-    }
-  } finally {
-    submit.disabled = false;
-    jobsSignature = "";
-    await refreshJobs();
+  const eligible = selected.filter(job => stageQueueItemIsActionable(job, "correction"));
+  if (!eligible.length) {
+    document.querySelector("#correction-status").textContent = "Select recordings still eligible for correction.";
+    return;
   }
-  result.textContent = JSON.stringify(diagnostics, null, 2);
-  const table = document.createElement("table");
-  table.className = "review-summary-table";
-  const body = document.createElement("tbody");
-  const rows = [
-    ...completed.map(([name, path]) => [name, "Candidate", path]),
-    ...failed.map(([name, code]) => [name, "Error", code]),
-  ];
-  for (const [name, outcome, detail] of rows) {
-    const row = document.createElement("tr");
-    for (const value of [name, outcome, detail]) {
-      const cell = document.createElement("td");
-      cell.textContent = String(value);
-      row.append(cell);
-    }
-    body.append(row);
-  }
-  table.append(body);
-  summary.append(table);
-  status.textContent = `Correction batch finished: ${completed.length} candidate${completed.length === 1 ? "" : "s"}, ${failed.length} error${failed.length === 1 ? "" : "s"}.`;
-  correctionForm.elements.namedItem("result_path").value = "";
-  correctionForm.elements.namedItem("output_root").value = "";
+  void startSelectedCorrection(eligible, new FormData(correctionForm));
 }, true);
 
 translationForm.addEventListener("submit", async event => {
@@ -1856,7 +1786,9 @@ function renderStageQueues(jobs) {
       const item = document.createElement("article");
       item.className = "stage-queue-item";
       item.dataset.resultPath = job.result_path || "";
-      if (definition.selectable) {
+      if (definition.id === "correction" || definition.id === "review") {
+        item.append(sourceSelectionCheckbox(job));
+      } else if (definition.selectable) {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.id = `stage-queue-${definition.id}-${job.job_id}`;
@@ -1916,9 +1848,16 @@ function renderStageQueues(jobs) {
 
 installStageQueues();
 const refreshJobsForStageQueues = refreshJobs;
+let stageQueueSignature = "";
 refreshJobs = async function() {
   const payload = await refreshJobsForStageQueues();
-  renderStageQueues(payload?.jobs || []);
+  const jobs = payload?.jobs || [];
+  const signature = JSON.stringify(jobs.map(job => [job.job_id, job.status, job.result_path, job.workflow, job.workflow_errors]));
+  if (signature !== stageQueueSignature) {
+    stageQueueSignature = signature;
+    renderStageQueues(jobs);
+    updateBatchQueueControls();
+  }
   return payload;
 };
 document.addEventListener("ewp-jobs",()=>{if(typeof refreshGuiTranslationDirection==="function")refreshGuiTranslationDirection();});

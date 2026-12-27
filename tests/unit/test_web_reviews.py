@@ -21,6 +21,40 @@ def controller(tmp_path: Path) -> GuiReviewController:
     )
 
 
+def test_external_draft_save_preserves_blocks_and_existing_time_anchors(tmp_path: Path) -> None:
+    result = tmp_path / EXAMPLE.name
+    result.write_bytes(EXAMPLE.read_bytes())
+    service = controller(tmp_path)
+    prepared = service.prepare(str(result), str(tmp_path / "reviews"))
+    anchor = prepared["anchors"][0]
+    block = anchor["blocks"][0]
+    original_speaker = block["speaker_id"]
+    block["speaker_id"] = next(
+        speaker for speaker in prepared["speakers"] if speaker != original_speaker
+    )
+    with pytest.raises(GuiReviewError, match="preserve transcript block order and speakers"):
+        service.save(
+            prepared["review_path"],
+            str(result),
+            expected_sha256=prepared["review_sha256"],
+            anchors=prepared["anchors"],
+            text_only=True,
+        )
+    block["speaker_id"] = original_speaker
+    block["text"] = block["text"].replace(block["text"].split()[0], "Poprawka", 1)
+    saved = service.save(
+        prepared["review_path"],
+        str(result),
+        expected_sha256=prepared["review_sha256"],
+        anchors=prepared["anchors"],
+        text_only=True,
+    )
+    assert saved["anchors"][0]["blocks"][0]["text"].startswith("Poprawka")
+    for key in ("first_word_id", "last_word_id", "start_ms", "end_ms"):
+        assert saved["anchors"][0][key] == anchor[key]
+    assert result.read_bytes() == EXAMPLE.read_bytes()
+
+
 def test_browser_review_prepare_edit_preview_and_apply(tmp_path: Path) -> None:
     result = tmp_path / EXAMPLE.name
     result.write_bytes(EXAMPLE.read_bytes())

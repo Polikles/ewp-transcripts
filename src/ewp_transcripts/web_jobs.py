@@ -13,7 +13,6 @@ from collections import deque
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from queue import Queue
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -37,6 +36,7 @@ WorkflowStageName = Literal[
     "translation",
     "translated_export",
 ]
+MAX_GUI_QUEUE_JOBS = 300
 
 
 class GuiRuntimeProgress(BaseModel):
@@ -144,12 +144,13 @@ class GuiTranscriptionQueue:
         self._history = ProgressHistory(history_path)
         self._cancellations: dict[str, CancellationToken] = {}
         self._live_progress: dict[str, RuntimeProgress] = {}
-        self._pending: Queue[
-            tuple[str, Path, Path, str, LanguageMode, Literal["auto"] | int] | None
-        ] = Queue()
+        self._pending: deque[str] = deque()
         self._jobs: dict[str, GuiTranscriptionJob] = {}
-        self._order: deque[str] = deque(maxlen=50)
+        self._order: deque[str] = deque()
         self._lock = threading.Lock()
+        self._ready = threading.Condition(self._lock)
+        self._paused = False
+        self._closing = False
         self._cloud_consent_grant: tuple[str, tuple[str, ...]] | None = None
         self._worker = threading.Thread(
             target=self._run,
@@ -199,6 +200,7 @@ class GuiTranscriptionQueue:
             updated_at=now,
         )
         with self._lock:
+            self._check_capacity()
             self._jobs[job.job_id] = job
             self._order.appendleft(job.job_id)
         return job
@@ -224,6 +226,7 @@ class GuiTranscriptionQueue:
             for job in self._jobs.values():
                 if job.result_path == normalized:
                     return job, False
+            self._check_capacity()
             now = datetime.now(UTC)
             job = GuiTranscriptionJob(
                 job_id=str(uuid4()),
@@ -243,6 +246,40 @@ class GuiTranscriptionQueue:
             self._jobs[job.job_id] = job
             self._order.appendleft(job.job_id)
             return job, True
+
+    def _check_capacity(self) -> None:
+        if len(self._jobs) >= MAX_GUI_QUEUE_JOBS:
+            raise ValueError(
+                f"Queue has {MAX_GUI_QUEUE_JOBS} recordings. Remove inactive entries first."
+            )
+
+    def _has_active_recording(self) -> bool:
+        return any(job.status in {"running", "cancel_requested"} for job in self._jobs.values())
+
+    def pause(self) -> None:
+        """Stop dispatch atomically with the worker's transition to running."""
+        with self._lock:
+            self._paused = True
+            self._cloud_consent_grant = None
+            now = datetime.now(UTC)
+            for job_id in self._pending:
+                job = self._jobs.get(job_id)
+                if job is not None and job.status == "queued":
+                    self._jobs[job_id] = job.model_copy(
+                        update={"status": "staged", "updated_at": now}
+                    )
+            self._pending.clear()
+
+    def pause_state(self) -> Literal["pausing", "paused", "ready"]:
+        with self._lock:
+            if not self._paused:
+                return "ready"
+            return "pausing" if self._has_active_recording() else "paused"
+
+    def restore_pause(self, paused: bool) -> None:
+        with self._lock:
+            if not self._pending and not self._has_active_recording():
+                self._paused = paused
 
     def revoke_cloud_consent(self) -> None:
         """Discard process-only authorization when restoring work or withdrawing consent."""
@@ -315,12 +352,17 @@ class GuiTranscriptionQueue:
         allow_cloud: bool = False,
         cloud_consent_token: str | None = None,
         validated_api_key: str | None = None,
+        resume: bool = False,
     ) -> int:
         """Queue every staged job in stable insertion order."""
 
         enforce_telemetry_policy()
-        pending: list[tuple[str, Path, Path, str, LanguageMode, Literal["auto"] | int]] = []
-        with self._lock:
+        count = 0
+        with self._ready:
+            if self._closing or (self._paused and (not resume or self._has_active_recording())):
+                raise ValueError(
+                    "Wait for the current recording to finish, then resume explicitly."
+                )
             self._preflight_models()
             cloud_pending = any(
                 job.status == "staged" and job.speech.provider == "openrouter"
@@ -352,19 +394,11 @@ class GuiTranscriptionQueue:
                 self._jobs[job_id] = job.model_copy(
                     update={"status": "queued", "updated_at": datetime.now(UTC)}
                 )
-                pending.append(
-                    (
-                        job_id,
-                        Path(job.input_path),
-                        Path(job.output_directory),
-                        job.source_sha256,
-                        job.language,
-                        job.speaker_count,
-                    )
-                )
-        for item in pending:
-            self._pending.put(item)
-        return len(pending)
+                self._pending.append(job_id)
+                count += 1
+            self._paused = False
+            self._ready.notify()
+        return count
 
     def cancel(self, job_id: str) -> GuiTranscriptionJob:
         """Cancel waiting work immediately or request a safe checkpoint from its worker."""
@@ -613,8 +647,10 @@ class GuiTranscriptionQueue:
             )
             if {job.job_id for job in active} & {job.job_id for job in jobs}:
                 raise ValueError("Saved queue history conflicts with an active job")
+            if len(active) + len(jobs) > MAX_GUI_QUEUE_JOBS:
+                raise ValueError("Saved queue exceeds the recording limit")
             self._jobs = {job.job_id: job for job in (*active, *jobs)}
-            self._order = deque((job.job_id for job in (*active, *jobs)), maxlen=50)
+            self._order = deque(job.job_id for job in (*active, *jobs))
         return len(jobs)
 
     def clear_current_state(self) -> int:
@@ -629,10 +665,14 @@ class GuiTranscriptionQueue:
             count = len(self._jobs)
             self._jobs.clear()
             self._order.clear()
+            self._pending.clear()
+            self._paused = False
             return count
 
     def close(self) -> None:
-        self._pending.put(None)
+        with self._ready:
+            self._closing = True
+            self._ready.notify()
         self._worker.join()
 
     def _replace(self, job_id: str, **updates: Any) -> None:
@@ -643,11 +683,11 @@ class GuiTranscriptionQueue:
 
     def _run(self) -> None:
         while True:
-            item = self._pending.get()
-            if item is None:
-                return
-            job_id, input_path, output_directory, source_sha256, language, speaker_count = item
-            with self._lock:
+            with self._ready:
+                self._ready.wait_for(lambda: self._pending or self._closing)
+                if not self._pending:
+                    return
+                job_id = self._pending.popleft()
                 job = self._jobs.get(job_id)
                 if job is None or job.status != "queued":
                     continue
@@ -656,7 +696,8 @@ class GuiTranscriptionQueue:
                 self._jobs[job_id] = job.model_copy(
                     update={"status": "running", "updated_at": datetime.now(UTC)}
                 )
-            fingerprints = job.group_sources or {str(input_path): source_sha256}
+            input_path = Path(job.input_path)
+            fingerprints = job.group_sources or {job.input_path: job.source_sha256}
             if any(
                 digest and not _matches_staged_source(Path(path), digest)
                 for path, digest in fingerprints.items()
@@ -678,9 +719,11 @@ class GuiTranscriptionQueue:
                 config = self._config.model_copy(
                     update={
                         "speech": job.speech,
-                        "general": self._config.general.model_copy(update={"language": language}),
+                        "general": self._config.general.model_copy(
+                            update={"language": job.language}
+                        ),
                         "diarization": self._config.diarization.model_copy(
-                            update={"speaker_count": speaker_count}
+                            update={"speaker_count": job.speaker_count}
                         ),
                     }
                 )
@@ -718,7 +761,7 @@ class GuiTranscriptionQueue:
                 outcome = self._service(
                     input_path,
                     config=config,
-                    output_directory=output_directory,
+                    output_directory=Path(job.output_directory),
                     progress=tracker,
                     cancellation=token,
                     **group_options,

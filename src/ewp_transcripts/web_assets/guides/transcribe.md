@@ -32,6 +32,19 @@ Use [the shared OpenRouter key controls](settings.md). Cloud upload consent is s
 
 ## 3. Start queue and continue
 
+**Pause after this recording** stops new queue starts. EwP finishes and validates the recording
+already in progress, saves the pending queue and tells you when it is safe to close. This may take
+as long as the remaining work on a long recording. Finishing the whole recording gives ASR, word
+alignment and speaker attribution one complete processing run. When you reopen EwP or restart the
+computer, open the saved work and click **Resume queue**. For cloud jobs, confirm the pending
+audio transfer again. After an unexpected interruption, check the interrupted recording before
+retrying it.
+
+Above the queue, **Select completed recordings** selects the recordings ready now. You can also
+select individual entries while the remaining recordings run. Choose **Send to LLM correction**
+to open the correction settings, or **Export ASR results** to confirm skipping correction for
+this export and then choose formats. [Files and exports](outputs.md).
+
 Start queue processes staged jobs sequentially, skipping completed ASR. Percentage and phases are approximate activity indicators; elapsed time is shown without needing ETA. The spinning gear means work is in progress. A completed ASR row continues to correction/source review; it does not mark the entire workflow finished.
 
 Cancel task immediately cancels waiting work; running work waits for a safe boundary. Wait for a terminal status. Retry replaces the failed/cancelled row with a fresh staged attempt and starts processing from the beginning only after Start queue; it does not rerun completed jobs. Remove completed tasks from queue keeps unfinished/failed ones. Removing a queue row does not delete published files.

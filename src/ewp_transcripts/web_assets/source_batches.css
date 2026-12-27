@@ -1,0 +1,45 @@
+.source-batch-toolbar {
+  flex-wrap: wrap;
+  margin-block: .6rem;
+}
+
+.source-batch-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 46rem);
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.source-batch-dialog .stage-queue-controls {
+  flex-wrap: wrap;
+  margin-top: .75rem;
+}
+
+.batch-export-results, .external-differences ul {
+  overflow-wrap: anywhere;
+}
+
+.external-correction-dialog {
+  width: min(94vw, 69rem);
+}
+
+.external-text-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.external-text-columns label, .external-text-columns textarea,
+.external-differences del, .external-differences ins {
+  display: block;
+  width: 100%;
+}
+
+.external-differences del, .external-differences ins {
+  margin-block: .25rem;
+}
+
+.external-differences ins {
+  border-inline-start: .2rem solid currentColor;
+  padding-inline-start: .45rem;
+}

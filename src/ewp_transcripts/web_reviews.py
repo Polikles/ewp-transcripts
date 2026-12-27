@@ -223,6 +223,7 @@ class GuiReviewController:
         expected_sha256: str,
         anchors: list[dict[str, Any]],
         speaker_labels: dict[str, Any] | None = None,
+        text_only: bool = False,
     ) -> dict[str, Any]:
         review_path = self._resolve_path(review)
         result_path = self._resolve_path(result)
@@ -307,6 +308,13 @@ class GuiReviewController:
                         "GUI_REVIEW_STRUCTURE_INVALID", "Review references an unknown speaker"
                     )
                 blocks.append(parsed_block)
+            if text_only and [block.speaker_id for block in blocks] != [
+                block.speaker_id for block in original.speaker_blocks
+            ]:
+                raise GuiReviewError(
+                    "GUI_EXTERNAL_REVIEW_STRUCTURE",
+                    "External correction must preserve transcript block order and speakers.",
+                )
             updated.append(original.model_copy(update={"speaker_blocks": tuple(blocks)}))
         revised = parsed.model_copy(
             update={

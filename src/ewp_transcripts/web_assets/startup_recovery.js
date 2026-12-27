@@ -63,7 +63,7 @@ async function initializeAutomaticRecovery() {
   workspaceAutosaveStatus.textContent = "Auto-save active. Changes are saved within a few seconds.";
 }
 
-async function saveAutomaticWorkspace(force = false, closing = false) {
+async function saveAutomaticWorkspace(force = false, closing = false, requireFullQueue = false) {
   if (!csrfToken || workspaceRestoreBusy || workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || guiBatchBusy || guiQueueStarting ||
       (!closing && (!workspaceAutosave.checked || workspaceAutosave.disabled)) || (!force && !automaticRecoveryReady)) return false;
   const fingerprint = workspaceFingerprint();
@@ -88,6 +88,9 @@ async function saveAutomaticWorkspace(force = false, closing = false) {
       fields, pending_media:media, pending_plans:plans, autosave:autosaveEnabled,
     }, {feedback:false, storageDirectory:storage});
     const saved = payload.workspace;
+    if (requireFullQueue && (payload.temporary_jobs_omitted > 0 || payload.unavailable_jobs_omitted > 0)) {
+      throw new Error("Some queue entries could not be saved. Check their media and result paths.");
+    }
     const unchanged = fingerprint === workspaceFingerprint();
     adoptSavedGuiMedia(saved.pending_media || [], media, saved.pending_plans || [], planSignature);
     // Match explicit Save when deleted outputs made old file references unavailable.

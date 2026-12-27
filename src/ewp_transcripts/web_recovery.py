@@ -70,11 +70,15 @@ class GuiStartupRecovery:
         self,
         jobs: tuple[GuiTranscriptionJob, ...],
         controller: Callable[[str], GuiWorkspaceController],
+        *,
+        queue_paused: bool = False,
     ) -> None:
         with self.lock, GuiWorkspaceController._publication_lock:
-            if not self.armed or not (reference := self.reference()):
+            if not (self.armed or queue_paused) or not (reference := self.reference()):
                 return
-            signature = "|".join(f"{job.job_id}:{job.updated_at.isoformat()}" for job in jobs)
+            signature = f"{queue_paused}|" + "|".join(
+                f"{job.job_id}:{job.updated_at.isoformat()}" for job in jobs
+            )
             if signature == self.queue_signature:
                 return
             workspaces = controller(reference["storage_directory"])
@@ -117,5 +121,6 @@ class GuiStartupRecovery:
                 pending_media=[m.model_dump(mode="json") for m in previous.pending_media],
                 pending_plans=[p.model_dump(mode="json") for p in previous.pending_plans],
                 omit_unavailable=True,
+                queue_paused=queue_paused,
             )
             self.queue_signature = signature

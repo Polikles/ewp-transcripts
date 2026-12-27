@@ -35,6 +35,7 @@ if (window.chrome?.webview) {
     ...appearance(),
     ready: automaticRecoveryReady && !workspaceRestoreBusy,
     busy: guiBatchBusy || guiQueueStarting || workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy || guiMediaImportBusy || guiResultImportBusy ||
+      queuePauseSaving || correctionBatchRequest || ["running", "pausing"].includes(correctionBatchSnapshot?.status) ||
       guiQueueJobs.some(job => ["queued", "running", "cancel_requested"].includes(job.status)) ||
       Boolean(document.querySelector('[data-generation-busy="true"], button[aria-busy="true"]')),
     dirty: reviewDirty || translationReviewDirty || workspaceFingerprint() !== lastWorkspaceFingerprint,
@@ -59,7 +60,7 @@ if (window.chrome?.webview) {
       if (ok) {
         ok = false;
         for (let attempt = 0; attempt < 3; attempt += 1) {
-          if ((await saveAutomaticWorkspace(true, true)) !== true) break;
+          if ((await saveAutomaticWorkspace(true, true, queuePauseState !== "ready")) !== true) break;
           if (!reviewDirty && !translationReviewDirty &&
               editableFingerprint(workspaceFingerprint()) === editableFingerprint(lastWorkspaceFingerprint)) {
             ok = true;

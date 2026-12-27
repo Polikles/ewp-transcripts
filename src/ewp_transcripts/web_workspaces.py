@@ -21,7 +21,7 @@ from ewp_transcripts.config import SpeechConfig
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import recording_identity, stream_choices
 from ewp_transcripts.storage import is_preserved_gui_result
-from ewp_transcripts.web_jobs import GuiTranscriptionJob
+from ewp_transcripts.web_jobs import MAX_GUI_QUEUE_JOBS, GuiTranscriptionJob
 from ewp_transcripts.web_plan_state import GuiPlanSnapshot
 
 _FIELD_NAMES = frozenset(
@@ -170,7 +170,7 @@ class GuiWorkspaceMedia(BaseModel):
 class GuiWorkspaceDocument(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    workspace_version: Literal[1, 2, 3, 4] = 3
+    workspace_version: Literal[1, 2, 3, 4, 5] = 3
     workspace_id: str
     name: str
     saved_at: datetime
@@ -178,6 +178,7 @@ class GuiWorkspaceDocument(BaseModel):
     fields: dict[str, str | bool | int]
     staged_jobs: tuple[dict[str, Any], ...] = ()
     terminal_jobs: tuple[GuiTranscriptionJob, ...] = ()
+    queue_paused: bool = Field(default=False, exclude_if=lambda value: not value)
     pending_media: tuple[GuiWorkspaceMedia, ...] = Field(default=(), max_length=300)
     pending_plans: tuple[GuiPlanSnapshot, ...] = Field(
         default=(), max_length=300, exclude_if=lambda value: not value
@@ -186,8 +187,10 @@ class GuiWorkspaceDocument(BaseModel):
     @model_validator(mode="after")
     def plan_references(self) -> GuiWorkspaceDocument:
         pending = {item.path: item.source_sha256 for item in self.pending_media}
-        if self.pending_plans and self.workspace_version != 4:
-            raise ValueError("Saved plans require workspace version 4")
+        if self.pending_plans and self.workspace_version < 4:
+            raise ValueError("Saved plans require workspace version 4 or later")
+        if self.queue_paused and self.workspace_version < 5:
+            raise ValueError("A saved pause requires workspace version 5")
         for snapshot in self.pending_plans:
             paths = snapshot.request.get("group_paths") or [snapshot.request["path"]]
             if set(paths) != set(snapshot.sources) or any(
@@ -314,6 +317,7 @@ class GuiWorkspaceController:
         workspace_id: str = "",
         omit_unavailable: bool = False,
         catalogs: tuple[GuiWorkspaceController, ...] = (),
+        queue_paused: bool = False,
     ) -> GuiWorkspaceDocument:
         clean_name = name.strip()
         if not clean_name or len(clean_name) > 100:
@@ -330,7 +334,7 @@ class GuiWorkspaceController:
             self._normalize_workspace_id(workspace_id) if workspace_id.strip() else str(uuid4())
         )
         document = GuiWorkspaceDocument(
-            workspace_version=4 if pending_plans else 3,
+            workspace_version=5 if queue_paused else 4 if pending_plans else 3,
             workspace_id=identifier,
             name=clean_name,
             saved_at=datetime.now(UTC),
@@ -338,6 +342,7 @@ class GuiWorkspaceController:
             fields=clean_fields,
             staged_jobs=clean_staged_jobs,
             terminal_jobs=clean_terminal_jobs,
+            queue_paused=queue_paused,
             pending_media=clean_media,
             pending_plans=tuple(GuiPlanSnapshot.model_validate(p) for p in (pending_plans or [])),
         )
@@ -480,7 +485,7 @@ class GuiWorkspaceController:
         *,
         omit_unavailable: bool = False,
     ) -> tuple[dict[str, Any], ...]:
-        if not isinstance(staged_jobs, builtin_list) or len(staged_jobs) > 50:
+        if not isinstance(staged_jobs, builtin_list) or len(staged_jobs) > MAX_GUI_QUEUE_JOBS:
             raise ValueError("Workspace staged jobs are invalid")
         required = {
             "input_path",
@@ -584,7 +589,7 @@ class GuiWorkspaceController:
         *,
         omit_unavailable: bool = False,
     ) -> tuple[GuiTranscriptionJob, ...]:
-        if not isinstance(terminal_jobs, builtin_list) or len(terminal_jobs) > 50:
+        if not isinstance(terminal_jobs, builtin_list) or len(terminal_jobs) > MAX_GUI_QUEUE_JOBS:
             raise ValueError("Workspace completed jobs are invalid")
         clean: builtin_list[GuiTranscriptionJob] = []
         seen_job_ids: set[str] = set()

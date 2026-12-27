@@ -22,6 +22,47 @@ def wait_for_terminal(queue: GuiTranscriptionQueue, timeout: float = 1.0):
     raise AssertionError("job did not finish")
 
 
+def test_pause_finishes_one_of_77_and_requires_explicit_resume(tmp_path: Path) -> None:
+    entered, finish = threading.Event(), threading.Event()
+    seen = []
+
+    def run(path, **_):
+        seen.append(path.stem)
+        if len(seen) == 1:
+            entered.set()
+            assert finish.wait(3)
+        return SimpleNamespace(result_path=path.with_suffix(".json"))
+
+    queue = GuiTranscriptionQueue(config=ApplicationConfig(), service=run)
+    identifiers = [f"training-{i:02}" for i in range(77)]
+    try:
+        for identifier in identifiers:
+            source = tmp_path / (identifier + ".wav")
+            queue.stage(
+                source, tmp_path, planned_job_id=identifier, planned_result_path=str(source)
+            )
+        assert len(queue.jobs()) == queue.start() == 77
+        assert entered.wait(3)
+        queue.pause()
+        assert queue.pause_state() == "pausing"
+        assert sum(job.status == "staged" for job in queue.jobs()) == 76
+        with pytest.raises(ValueError, match="resume explicitly"):
+            queue.start(resume=True)
+        finish.set()
+        deadline = time.monotonic() + 3
+        while queue.pause_state() == "pausing" and time.monotonic() < deadline:
+            time.sleep(0.005)
+        assert queue.pause_state() == "paused"
+        assert seen == identifiers[:1]
+        with pytest.raises(ValueError, match="resume explicitly"):
+            queue.start()
+        assert queue.start(resume=True) == 76
+    finally:
+        finish.set()
+        queue.close()
+    assert seen == identifiers
+
+
 def test_queue_stages_then_runs_application_service_and_records_result(tmp_path: Path) -> None:
     source = tmp_path / "episode.wav"
     output = tmp_path / "output"

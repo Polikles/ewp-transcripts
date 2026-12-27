@@ -1,5 +1,6 @@
 import json
 import subprocess
+import threading
 from datetime import UTC, datetime
 from email.message import Message
 from http import HTTPStatus
@@ -1596,6 +1597,8 @@ def test_restored_cloud_job_requires_fresh_http_consent_even_if_start_boolean_is
         gui_csrf_token="expected",
         gui_transcriptions=queue,
         gui_speech=SimpleNamespace(check_key=key_check),
+        gui_batch_admission=threading.Lock(),
+        gui_correction_batch=SimpleNamespace(active=lambda **_: False),
         gui_workflows=SimpleNamespace(
             resolve_allowed_path=workflows.resolve_allowed_path,
             resolve_transcription_options=workflows.resolve_transcription_options,

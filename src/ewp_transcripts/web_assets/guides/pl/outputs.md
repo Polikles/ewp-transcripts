@@ -12,6 +12,14 @@ Domyślne trzy pliki pojawiają się w wybranym katalogu wyników transkrypcji. 
 
 ## Katalogi weryfikacji i publikacji
 
+W etapach **Transkrypcja**, **Opcjonalna korekta** oraz **Weryfikacja i eksport źródła** zaznacz
+ukończone nagrania, korzystając z przycisków nad kolejką. **Eksport wyników ASR** najpierw prosi
+o potwierdzenie, a potem pokazuje formaty. **Eksport wyników po korekcie LLM** korzysta z zapisanej
+propozycji korekty każdego nagrania. Pliki trafiają odpowiednio do `batch-asr-exports` lub
+`batch-llm-unreviewed-exports` w katalogu wyników projektu. Raport pokazuje dla każdego nagrania
+zapisane pliki, pominięcia i błędy. Wynik ręcznie sprawdzony zapisz i wyeksportuj jako zweryfikowaną
+rewizję w etapie **Weryfikacja i eksport źródła**.
+
 Przy zwykłych ścieżkach GUI weryfikacja źródła tworzy `reviews`, `revisions` i `exports` pod katalogiem projektu. Tłumaczenie ma własne ścieżki propozycji, weryfikacji, tłumaczeń i audytów. Końcowe pliki trafiają do `translation-exports`. Opcje zaawansowane mogą zmienić lokalizacje. Czytaj wyświetlaną ścieżkę, zamiast zakładać, że wszystko zapisano obok nagrania.
 
 Edytowalny szkic jest punktem zapisu. Zatwierdź lub Zastosuj w GUI zapisuje i sprawdza go. Zapisz i przygotuj do eksportu tworzy niezmienną rewizję lub tłumaczenie po ręcznej weryfikacji. Dopiero osobna czynność eksportu generuje pliki końcowe. Istniejące publikacje pozostają niezmienne; kolejne wersje otrzymują odrębne ID i nazwy.

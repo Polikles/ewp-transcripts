@@ -4,6 +4,15 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.30.0 — 2026-12-27
+
+Changes since public **0.29.13**:
+
+- Add batch ASR and LLM-corrected exports from completed recordings, and run selected LLM corrections in a batch that can be paused and resumed after restart.
+- Pause transcription after the active recording, save the pending queue, and let the user resume explicitly after restarting EwP or the workstation. Keep up to 300 recordings in the GUI queue.
+- Import externally corrected TXT as a fallback in source review. Compare ambiguous edits side by side and keep the original speaker blocks and time anchors.
+- Document the EwP podcast workflow, add a screenshot of the first five stages, and include terminal download commands and a link to the Windows policy check documentation.
+
 ## 0.29.13 — 2026-12-17
 
 Changes since public **0.29.9**:

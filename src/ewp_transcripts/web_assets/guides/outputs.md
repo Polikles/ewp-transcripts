@@ -12,6 +12,14 @@ A `*_results.partial.json`, `*_results.running.json` or `*_results.failed.json` 
 
 ## Review and publication directories
 
+In **Transcribe**, **Optional correction** or **Source review and export**, use the controls above
+the queue to select completed recordings. **Export ASR results** opens a confirmation, then the
+format picker. **Export LLM-corrected results** uses the saved correction draft for each selected
+recording. Each output goes into `batch-asr-exports` or `batch-llm-unreviewed-exports` under its
+project output directory. The report lists each recording and the files written, skipped or failed.
+Check the source explicitly when both exports exist. To record human verification, apply a verified
+revision in **Source review and export** and export that revision.
+
 With normal GUI paths, source review creates `reviews`, `revisions` and `exports` below its project output root. Translation uses its own candidate/review/translation/audit paths and writes final downloads into `translation-exports`. Advanced path controls can change locations; read the displayed output path rather than assuming every file is beside the input recording.
 
 An editable draft is a checkpoint. Apply in the GUI saves and validates it. Save and prepare for export creates an immutable revision/translation after manual verification. These are separate from the final Export/Save and export action. Existing publication files remain unchanged; subsequent versions get distinct identities/filenames.

@@ -26,6 +26,7 @@ PUBLIC_DOCUMENTS = (
     "docs/VERIFY_DOWNLOADS.md",
     "docs/VERIFY_DOWNLOADS_PL.md",
     "docs/gui/installation.md",
+    "docs/gui/images/workflow-stages.png",
     "docs/gui/pl/installation.md",
 )
 

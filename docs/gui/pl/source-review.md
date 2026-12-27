@@ -30,6 +30,17 @@ Umieść kursor między pełnymi słowami i użyj podziału w miejscu kursora al
 
 ## 4. Sprawdź i zapisz rewizję
 
+Jeśli tekst został poprawiony poza EwP, rozwiń **Korekta zewnętrzna (opcja dodatkowa)** w otwartej
+weryfikacji. Wybierz jeden plik TXT UTF-8 tego nagrania, do 750 kB. Import umieszcza tekst wewnątrz
+istniejących bloków mówców i kotwic czasu EwP. Z pliku TXT nie można wiarygodnie odtworzyć zmian
+mówców, podziału bloków ani czasów. Większe zmiany, powtórzenia i przesunięte fragmenty mogą wymagać
+ręcznego dopasowania.
+
+Sprawdź różnice. Po lewej edytujesz tekst wybranej sekcji EwP, a po prawej widzisz tekst zewnętrzny.
+Niejednoznaczne zmiany wprowadź ręcznie we właściwym bloku po lewej. **Zapisz tekst w szkicu
+weryfikacji** zapisuje wybrane brzmienie w szkicu. Wyświetl podgląd, sprawdź szkic i zapisz nową
+rewizję w zwykły sposób. Oryginalny wynik ASR jest podstawą tej rewizji.
+
 Zatwierdź zapisuje i sprawdza bieżący szkic. Przeczytaj błędy i ostrzeżenia. To jeszcze nie zapisuje końcowej rewizji. Po sprawdzeniu całego tekstu zaznacz ręczną weryfikację i wybierz Zapisz i przygotuj do eksportu. Powstanie niezmienna zweryfikowana rewizja i zostanie włączony jej eksport. Brak potwierdzenia podświetla checkbox; zaznacz go dopiero po rzeczywistym sprawdzeniu treści, mówców i granic zdań.
 
 Zapisz szkic zachowuje także niedokończoną pracę. Przywróć zapisany szkic wczytuje poprzednio zapisany szkic. Wyczyść bieżący szkic czyści widok po potwierdzeniu, nie usuwając opublikowanych plików. Zmiana szkicu po sprawdzeniu wymaga ponownego Zatwierdź. Zmiany zweryfikowanego wyniku zapisz jako kolejną rewizję; nie edytuj canonical JSON ani niezmiennych rewizji w miejscu.

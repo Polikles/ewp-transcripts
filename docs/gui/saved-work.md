@@ -63,6 +63,12 @@ include milliseconds to distinguish rapid restarts.
 
 ## 3. Load saved work
 
+After **Pause after this recording**, wait for the queue to report that it is saved. The reopened
+transcription queue can continue with **Resume queue**. Pending LLM corrections use the correction
+batch saved on this computer and resume explicitly from **Optional correction**. Check any item
+shown as interrupted before retrying it. Queue recovery records contain paths, settings and status.
+Provider secrets and permission to send new requests are supplied for the active session.
+
 Select a listed workspace and Load selected work state, or open its manifest file. The progress overlay reports loaded/total jobs while checking paths, sources and editors. Wait for completion. Completed, failed and cancelled jobs are restored, along with staged jobs and their per-file options. Interrupted work is never silently resumed. Retry is explicit and starts from the beginning.
 
 Selected files are retained even before planning, including multiple speaker tracks for one episode. Loading restores files and settings without planning. Click Plan processing explicitly, then review and confirm the plan before Add to queue. Selecting the same named file with the same content again does not duplicate it. Distinct content may need a distinct recording ID. Older saves without durable pending-selection metadata may require selecting the original files again.

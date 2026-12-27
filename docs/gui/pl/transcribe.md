@@ -32,6 +32,19 @@ Użyj [wspólnego klucza OpenRouter](settings.md). Zgoda na wysłanie audio doty
 
 ## 3. Uruchom kolejkę i przejdź dalej
 
+**Wstrzymaj po tym nagraniu** zatrzymuje uruchamianie kolejnych zadań. EwP kończy i sprawdza
+będące w toku nagranie, zapisuje oczekującą kolejkę i pokazuje, kiedy można zamknąć program. Przy
+długim pliku może to wymagać poczekania do końca przetwarzania. Ten wybór pozwala dokończyć ASR,
+wyrównanie czasów i przypisanie mówców w jednym przebiegu, co chroni spójność wyniku. Po restarcie
+programu lub komputera otwórz zapisaną pracę i wybierz **Wznów kolejkę**. Dla zadań chmurowych
+ponownie potwierdź wysyłkę oczekującego audio. Po awaryjnym przerwaniu sprawdź stan bieżącego
+nagrania przed jego ponowieniem.
+
+Nad kolejką przycisk **Zaznacz ukończone nagrania** wybiera pozycje gotowe w danej chwili. Możesz
+też zaznaczyć pojedyncze pozycje, podczas gdy EwP przetwarza resztę. **Wyślij do korekty LLM**
+otwiera ustawienia korekty. **Eksport wyników ASR** wyświetla najpierw potwierdzenie pominięcia
+korekty dla tego eksportu, a potem wybór formatów. [Pliki i eksporty](outputs.md).
+
 Uruchom kolejkę przetwarza przygotowane zadania po kolei, pomijając ukończone ASR. Procent i etapy są orientacyjnymi wskaźnikami aktywności; czas, który upłynął, jest widoczny bez ETA. Obracająca się zębatka oznacza pracę w toku. Po zakończeniu ASR przejdź do korekty lub weryfikacji źródła. Nie oznacza to jeszcze zakończenia całego procesu pracy.
 
 Anuluj zadanie od razu anuluje oczekujące przetwarzanie, a dla rozpoczętego czeka na bezpieczny punkt. Poczekaj na stan końcowy. Ponów zastępuje wybrany nieudany lub anulowany wiersz nowym zadaniem przygotowanym do startu. Przetwarzanie zacznie się od początku po jawnym uruchomieniu kolejki; ukończone zadania nie ruszą ponownie. Usuń ukończone zadania z kolejki zachowuje pozostałe. Usunięcie wiersza nie kasuje opublikowanych plików.

@@ -64,6 +64,12 @@ milisekundy, aby odróżniać szybkie ponowne uruchomienia.
 
 ## 3. Wczytaj zapisaną pracę
 
+Po wybraniu **Wstrzymaj po tym nagraniu** poczekaj na komunikat o zapisaniu kolejki. Po otwarciu
+zapisanej pracy kliknij **Wznów kolejkę**. Oczekujące korekty LLM korzystają z partii zapisanej na
+tym komputerze. Wznów ją jawnie w etapie **Opcjonalna korekta**. Sprawdź pozycję oznaczoną jako
+przerwana przed ponowieniem. Zapis kolejki obejmuje ścieżki, ustawienia i stan pracy. Klucz oraz
+zgoda na kolejne wywołania dotyczą bieżącej sesji.
+
 Wybierz obszar z listy i wczytaj stan albo otwórz jego plik manifestu. Okno postępu pokazuje liczbę wczytanych i wszystkich zadań podczas sprawdzania ścieżek, źródeł i edytorów. Poczekaj do końca. Przywracane są zadania ukończone, nieudane i anulowane oraz oczekujące z indywidualnymi opcjami. Przerwane przetwarzanie nigdy nie wznawia się samo. Ponowienie jest jawne i rozpoczyna pracę od początku.
 
 Nowe zapisy przechowują również pliki wybrane przed planowaniem, w tym wiele ścieżek mówców jednego odcinka. Wczytanie przywraca pliki i ustawienia bez planowania. Kliknij jawnie Zaplanuj przetwarzanie, a potem sprawdź i potwierdź plan przed dodaniem. Ponowny wybór pliku o tej samej nazwie i treści nie tworzy duplikatu. Inna treść może wymagać odrębnego ID. Starsze zapisy bez trwałych danych wyboru mogą wymagać ponownego wskazania oryginałów.

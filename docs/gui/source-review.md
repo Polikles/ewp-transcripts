@@ -30,6 +30,16 @@ Place the caret between whole words and use Split at cursor, or select whole tex
 
 ## 4. Check and save revision
 
+If the text was edited outside EwP, use **External correction (fallback)** in the open review.
+Choose one UTF-8 TXT file for that recording, up to 750 kB. The import places text within the
+existing EwP speaker blocks and time anchors. An external TXT file supplies no reliable speaker
+or timing edits. Larger changes, repeated phrases and moved passages may need manual placement.
+
+Check the differences. The left side shows the editable EwP text for the selected section and the
+right side shows the external text. Place ambiguous edits manually in the correct block on the
+left. **Save text to review draft** keeps the chosen wording in the draft. Preview and verify
+the draft, then save an immutable revision as usual. The original ASR result is the revision base.
+
 Apply saves and validates the current draft; review errors and warnings. It does not publish a final revision. After reading the complete text, tick manual verification and select Save and prepare for export. This writes an immutable verified revision and enables its export. Missing verification highlights the checkbox; do not tick it until wording, speakers and sentence boundaries have actually been checked.
 
 Save draft can checkpoint unfinished work. Restore saved draft loads the previous saved draft; Clear current draft clears the current view after confirmation and does not delete published files. Changing a draft after validation requires Apply again. To revise an already verified result, make another revision; do not edit the canonical result or immutable revision JSON in place.

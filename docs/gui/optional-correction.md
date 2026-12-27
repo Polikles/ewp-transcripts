@@ -27,4 +27,11 @@ A candidate is non-final. Check names, quotations, punctuation, repeated words a
 
 ## 4. Continue to source review
 
+With recordings checked in the queue, **Generate correction** starts a persistent batch using the
+shown provider and model. Use **Pause after this recording** to finish the current correction and
+retain the remaining work. After restarting, **Resume correction batch** asks for fresh consent
+before it processes the remaining items. The report keeps any interrupted call separate. Check
+its results before retrying it. **Export LLM-corrected results** in the queue writes unreviewed
+draft exports when you need them for further work. [Files and exports](outputs.md).
+
 Open the candidate in [Source review & export](source-review.md), or skip assistance and review ASR directly. Human review, draft validation, manual verification and verified export are still required. The canonical ASR result remains unchanged. Save a work checkpoint if continuing later.

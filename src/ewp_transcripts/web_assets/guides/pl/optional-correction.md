@@ -27,4 +27,10 @@ Wstępna korekta nie jest wynikiem końcowym. Sprawdź nazwy, cytaty, interpunkc
 
 ## 4. Przejdź do weryfikacji źródła
 
+Po zaznaczeniu nagrań w kolejce **Wygeneruj wstępną korektę** rozpoczyna zapisywaną partię z pokazanym
+dostawcą i modelem. **Wstrzymaj po tym nagraniu** kończy bieżącą korektę i zachowuje oczekujące
+pozycje. Po restarcie **Wznów korektę wsadową** prosi o zgodę na przetworzenie pozostałych nagrań.
+Przerwane wywołanie jest widoczne osobno. Sprawdź jego wynik przed ponowieniem. **Eksport wyników
+po korekcie LLM** nad kolejką zapisuje robocze pliki bez ręcznej weryfikacji. [Pliki i eksporty](outputs.md).
+
 Otwórz propozycję w [Weryfikacji i eksporcie źródła](source-review.md) albo pomiń pomoc i sprawdź ASR. Nadal trzeba ręcznie przeczytać tekst, sprawdzić szkic, potwierdzić weryfikację i wykonać eksport. Canonical JSON z ASR nie zmienia się. Zapisz stan pracy, jeśli chcesz wrócić później.

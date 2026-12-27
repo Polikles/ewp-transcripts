@@ -34,12 +34,14 @@ def test_native_stop_requests_save_then_waits_for_explicit_commit(monkeypatch) -
     monkeypatch.setenv("EWP_RUNTIME_TOKEN", token)
     stopped = threading.Event()
     lifecycle = DesktopLifecycle(enabled=True)
+    batch = SimpleNamespace(active=lambda: False)
     server = SimpleNamespace(
         server_port=8765,
         gui_desktop=lifecycle,
         gui_transcriptions=SimpleNamespace(
             jobs=lambda: [SimpleNamespace(status="staged"), SimpleNamespace(status="queued")]
         ),
+        gui_correction_batch=batch,
         checkpoint_recovery=Mock(),
         shutdown=stopped.set,
     )
@@ -55,6 +57,10 @@ def test_native_stop_requests_save_then_waits_for_explicit_commit(monkeypatch) -
     assert token.encode() not in responses[-1].body
     assert not stopped.is_set()
     server.checkpoint_recovery.assert_not_called()
+    batch.active = lambda: True
+    handler._runtime_control(stop=False)
+    assert json.loads(responses[-1].body)["running_jobs"] == 2
+    batch.active = lambda: False
     handler.path += "?close=refuse"
     handler._runtime_control(stop=True)
     payload = json.loads(responses[-1].body)

@@ -24,6 +24,8 @@ from typing import Any, ClassVar, cast
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 from uuid import uuid4
 
+from pydantic import ValidationError
+
 from ewp_transcripts import __version__
 from ewp_transcripts.application import doctor
 from ewp_transcripts.config import SpeechConfig, load_config
@@ -33,6 +35,7 @@ from ewp_transcripts.domain.enums import LanguageMode
 from ewp_transcripts.domain.errors import ApplicationError, SpeechEngineError
 from ewp_transcripts.domain.models import JobStateRecord
 from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.external_review import MAX_EXTERNAL_TEXT_BYTES, compare_external_text
 from ewp_transcripts.gui_library import GuiLibrary
 from ewp_transcripts.gui_user_storage import GuiUserStorage
 from ewp_transcripts.native_picker import select_native_file, select_windows_media_files
@@ -44,6 +47,12 @@ from ewp_transcripts.storage import preserve_gui_selected_source
 from ewp_transcripts.telemetry import enforce_telemetry_policy
 from ewp_transcripts.translation_lm_studio import available_lm_studio_models
 from ewp_transcripts.user_asset_names import profile_filename
+from ewp_transcripts.web_batch import (
+    CorrectionBatchSettings,
+    GuiCorrectionBatch,
+    export_selected_results,
+    selected_results,
+)
 from ewp_transcripts.web_corrections import GuiCorrectionController, GuiCorrectionError
 from ewp_transcripts.web_desktop import DesktopLifecycle
 from ewp_transcripts.web_dictionaries import GuiDictionaryController
@@ -51,6 +60,7 @@ from ewp_transcripts.web_downloads import GuiExportDownloads
 from ewp_transcripts.web_guides import render_guide
 from ewp_transcripts.web_inputs import GuiInputs
 from ewp_transcripts.web_jobs import (
+    MAX_GUI_QUEUE_JOBS,
     GuiCloudKeyRequired,
     GuiCloudPreflightFailed,
     GuiTranscriptionJob,
@@ -445,6 +455,8 @@ def _asset_response(name: str, content_type: str) -> WebResponse:
         body += b"\n" + assets.joinpath("native_picker_controls.js").read_bytes()
         body += b"\n" + assets.joinpath("cloud_asr_controls.js").read_bytes()
         body += b"\n" + assets.joinpath("startup_recovery.js").read_bytes()
+        body += b"\n" + assets.joinpath("source_batches.js").read_bytes()
+        body += b"\n" + assets.joinpath("external_review.js").read_bytes()
         body += b"\n" + assets.joinpath("personalization.js").read_bytes()
         body += b"\n" + assets.joinpath("desktop_bridge.js").read_bytes()
         body += b"\n" + assets.joinpath("interface_zoom.js").read_bytes()
@@ -455,6 +467,7 @@ def _asset_response(name: str, content_type: str) -> WebResponse:
         body += b"\n" + assets.joinpath("workflow_tracker.css").read_bytes()
         body += b"\n" + assets.joinpath("workbench.css").read_bytes()
         body += b"\n" + assets.joinpath("workflow_guidance.css").read_bytes()
+        body += b"\n" + assets.joinpath("source_batches.css").read_bytes()
     return WebResponse(HTTPStatus.OK, content_type, body)
 
 
@@ -561,6 +574,17 @@ class LocalGuiServer(ThreadingHTTPServer):
             history_path=default_workspace_directory().parent / "runtime-timings.json",
             model_validator=require_local_asr,
         )
+        self.gui_batch_admission = threading.Lock()
+        self.gui_export_subtitles = application_config.subtitles
+        self.gui_correction_batch = GuiCorrectionBatch(
+            path=default_workspace_directory().parent / "correction-batch.json",
+            resolve_path=self.gui_workflows.resolve_allowed_path,
+            corrections=self.gui_corrections,
+            asr_busy=lambda: any(
+                job.status in {"queued", "running", "cancel_requested"}
+                for job in self.gui_transcriptions.jobs()
+            ),
+        )
         self.gui_startup_recovery = GuiStartupRecovery(
             default_workspace_directory().parent / "startup-recovery.json"
         )
@@ -575,7 +599,9 @@ class LocalGuiServer(ThreadingHTTPServer):
         """Keep queue outcomes on disk even after the browser has been closed."""
         try:
             self.gui_startup_recovery.checkpoint(
-                self.gui_transcriptions.jobs(), self.workspace_controller
+                self.gui_transcriptions.jobs(),
+                self.workspace_controller,
+                queue_paused=self.gui_transcriptions.pause_state() != "ready",
             )
         except (OSError, ValueError):
             # Never replace an unreadable checkpoint with an empty workspace.
@@ -586,11 +612,13 @@ class LocalGuiServer(ThreadingHTTPServer):
             self.checkpoint_recovery()
 
     def server_close(self) -> None:
+        self.gui_correction_batch.pause()
         self.gui_openrouter_api_key = ""
         for job in self.gui_transcriptions.jobs():
             if job.status in {"queued", "running"}:
                 self.gui_transcriptions.cancel(job.job_id)
         self.gui_transcriptions.close()
+        self.gui_correction_batch.close()
         self._recovery_stop.set()
         self._recovery_worker.join()
         self.checkpoint_recovery()
@@ -671,6 +699,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         job.status in {"queued", "running", "cancel_requested"}
                         for job in self.server.gui_transcriptions.jobs()
                     )
+                    + int(self.server.gui_correction_batch.active())
                 )
             )
         self._write_response(_json_response(HTTPStatus.OK, status))
@@ -719,13 +748,14 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 }
             else:
                 payload = {
+                    "pause_state": self.server.gui_transcriptions.pause_state(),
                     "jobs": [
                         {
                             **job.model_dump(mode="json"),
                             "workflow": workflow_progress(job).model_dump(mode="json"),
                         }
                         for job in self.server.gui_transcriptions.jobs()
-                    ]
+                    ],
                 }
             self._write_response(_json_response(HTTPStatus.OK, payload))
             return
@@ -1049,6 +1079,8 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
         try:
             length = int(self.headers.get("Content-Length", "0"))
             limit = PROFILE_LIMIT if path.startswith("/api/v1/profile/") else 1_048_576
+            if path == "/api/v1/reviews/external-preview":
+                limit = 2 * MAX_EXTERNAL_TEXT_BYTES + 16_384
             if not 0 < length <= limit:
                 raise ValueError("Request body size is invalid")
             document = json.loads(self.rfile.read(length))
@@ -1592,6 +1624,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         workspace_id=workspace_id,
                         omit_unavailable=True,
                         catalogs=catalogs,
+                        queue_paused=self.server.gui_transcriptions.pause_state() != "ready",
                     )
                     recovery = getattr(self.server, "gui_startup_recovery", None)
                     if isinstance(recovery, GuiStartupRecovery):
@@ -1626,7 +1659,16 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         "workspace": saved.model_dump(mode="json"),
                         "workspace_file": str(workspaces.document_path(saved.workspace_id)),
                         "temporary_jobs_omitted": sum(
-                            job.status in {"staged", "completed", "failed", "cancelled"}
+                            job.status
+                            in {
+                                "staged",
+                                "queued",
+                                "running",
+                                "cancel_requested",
+                                "completed",
+                                "failed",
+                                "cancelled",
+                            }
                             for job in queue_jobs
                         )
                         - len(durable_staged)
@@ -1653,6 +1695,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         restored = self._restore_workspace_staged_jobs(
                             loaded.staged_jobs, progress=self.server.gui_restore.advance
                         )
+                        self.server.gui_transcriptions.restore_pause(loaded.queue_paused)
                         payload = {
                             "workspace": loaded.model_dump(mode="json"),
                             "workspace_file": str(workspaces.document_path(loaded.workspace_id)),
@@ -1865,6 +1908,18 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     payload = self.server.gui_reviews.document(
                         str(document.get("review_path", "")), result
                     )
+                elif path == "/api/v1/reviews/external-preview":
+                    text = document.get("text")
+                    if not isinstance(text, str):
+                        raise ValueError("Choose a UTF-8 TXT correction for the active recording.")
+                    current_review = self.server.gui_reviews.document(
+                        str(document.get("review_path", "")), result
+                    )
+                    if current_review["review_sha256"] != document.get("review_sha256"):
+                        raise ValueError(
+                            "The review changed. Reopen it before comparing external text."
+                        )
+                    payload = compare_external_text(current_review, text)
                 elif path == "/api/v1/reviews/session/save":
                     payload = self.server.gui_reviews.remember_session(
                         project_output_directory=str(document.get("project_output_directory", "")),
@@ -1882,19 +1937,27 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     payload = self.server.gui_reviews.restore_session(
                         str(document.get("project_output_directory", "")), result
                     )
-                elif path == "/api/v1/reviews/save":
+                elif path in {"/api/v1/reviews/save", "/api/v1/reviews/external-apply"}:
                     anchors = document.get("anchors")
                     if not isinstance(anchors, list):
                         raise ValueError("Review anchors must be an array")
                     speaker_labels = document.get("speaker_labels")
                     if speaker_labels is not None and not isinstance(speaker_labels, dict):
                         raise ValueError("Speaker labels must be an object")
+                    external = path.endswith("/external-apply")
+                    if external and (
+                        speaker_labels is not None or document.get("confirmed") is not True
+                    ):
+                        raise ValueError(
+                            "Confirm the reviewed text changes for the existing speaker blocks."
+                        )
                     payload = self.server.gui_reviews.save(
                         str(document.get("review_path", "")),
                         result,
                         expected_sha256=str(document.get("review_sha256", "")),
                         anchors=anchors,
                         speaker_labels=speaker_labels,
+                        **({"text_only": True} if external else {}),
                     )
                 elif path == "/api/v1/reviews/preview":
                     payload = self.server.gui_reviews.preview(
@@ -2045,6 +2108,16 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             self._write_response(_json_response(HTTPStatus.OK, payload))
             return
         if path in {
+            "/api/v1/corrections/batch/start",
+            "/api/v1/corrections/batch/status",
+            "/api/v1/corrections/batch/pause",
+            "/api/v1/corrections/batch/resume",
+            "/api/v1/corrections/batch/discard",
+            "/api/v1/exports/batch",
+        }:
+            self._source_batch(path, document)
+            return
+        if path in {
             "/api/v1/corrections/check",
             "/api/v1/corrections/generate",
             "/api/v1/corrections/models",
@@ -2075,6 +2148,11 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     raise GuiCorrectionError(
                         "GUI_GPU_BUSY",
                         "Wait for the active transcription before using local correction.",
+                    )
+                batch = getattr(self.server, "gui_correction_batch", None)
+                if path == "/api/v1/corrections/generate" and batch is not None and batch.active():
+                    raise GuiCorrectionError(
+                        "GUI_CORRECTION_BUSY", "Pause the active correction batch first."
                     )
                 reasoning = document.get("reasoning_max_tokens")
                 if reasoning is not None and (
@@ -2653,6 +2731,15 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         )
                     )
                 return
+            if path == "/api/v1/transcriptions/pause":
+                self.server.gui_transcriptions.pause()
+                self._write_response(
+                    _json_response(
+                        HTTPStatus.OK,
+                        {"pause_state": self.server.gui_transcriptions.pause_state()},
+                    )
+                )
+                return
             if path == "/api/v1/transcriptions/start":
                 try:
                     self.server.gui_transcriptions.preflight_models()
@@ -2670,11 +2757,17 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                                 "OpenRouter key check failed before queue start. "
                                 "Check the key and connection; no audio was sent."
                             ) from None
-                    count = self.server.gui_transcriptions.start(
-                        allow_cloud=allow_cloud,
-                        cloud_consent_token=start_token,
-                        validated_api_key=cloud_key,
-                    )
+                    with self.server.gui_batch_admission:
+                        if self.server.gui_correction_batch.active(local_only=True):
+                            raise GuiCloudPreflightFailed(
+                                "Pause or finish local correction before starting transcription."
+                            )
+                        count = self.server.gui_transcriptions.start(
+                            allow_cloud=allow_cloud,
+                            cloud_consent_token=start_token,
+                            validated_api_key=cloud_key,
+                            resume=document.get("resume") is True,
+                        )
                 except ValueError as error:
                     if isinstance(error, (GuiCloudKeyRequired, GuiCloudPreflightFailed)):
                         self.server.gui_transcriptions.revoke_cloud_consent()
@@ -2770,7 +2863,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 if (
                     document.get("confirmed") is not True
                     or not isinstance(job_ids, list)
-                    or not 1 <= len(job_ids) <= 50
+                    or not 1 <= len(job_ids) <= MAX_GUI_QUEUE_JOBS
                     or any(not isinstance(item, str) or not item for item in job_ids)
                     or len(set(job_ids)) != len(job_ids)
                 ):
@@ -2882,7 +2975,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 stage = document.get("stage")
                 if (
                     not isinstance(result_paths, list)
-                    or not 1 <= len(result_paths) <= 50
+                    or not 1 <= len(result_paths) <= MAX_GUI_QUEUE_JOBS
                     or any(not isinstance(item, str) or not item for item in result_paths)
                     or len(set(result_paths)) != len(result_paths)
                     or stage not in {"correction", "assisted_translation"}
@@ -3267,6 +3360,85 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
         self._write_response(_json_response(status, payload))
 
+    def _source_batch(self, path: str, document: dict[str, Any]) -> None:
+        if not secrets.compare_digest(
+            self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
+        ):
+            self._write_response(
+                _json_response(
+                    HTTPStatus.FORBIDDEN,
+                    {"error": {"code": "GUI_CSRF_REJECTED", "message": "Active session required."}},
+                )
+            )
+            return
+        try:
+            if path == "/api/v1/exports/batch":
+                payload = export_selected_results(
+                    selected_results(
+                        document.get("job_ids"), self.server.gui_transcriptions.jobs()
+                    ),
+                    source=document.get("source"),
+                    formats=document.get("formats"),
+                    confirmed=document.get("confirmed") is True,
+                    subtitles=self.server.gui_export_subtitles,
+                    resolve_path=self.server.gui_workflows.resolve_allowed_path,
+                )
+            else:
+                batch = self.server.gui_correction_batch
+                action = path.rsplit("/", 1)[-1]
+                confirmed = document.get("confirmed") is True
+                if action == "pause":
+                    batch.pause()
+                elif action == "discard":
+                    if not confirmed:
+                        raise ValueError("Confirm discarding pending correction items.")
+                    batch.discard_pending()
+                elif action in {"start", "resume"}:
+                    remote = document.get("allow_remote_endpoint") is True
+                    with self.server.gui_batch_admission:
+                        if action == "start":
+                            try:
+                                settings = CorrectionBatchSettings.model_validate(
+                                    document.get("settings")
+                                )
+                            except ValidationError:
+                                raise ValueError(
+                                    "Choose valid correction batch settings."
+                                ) from None
+                            jobs = selected_results(
+                                document.get("job_ids"), self.server.gui_transcriptions.jobs()
+                            )
+                            batch.start(
+                                jobs,
+                                settings,
+                                confirmed=confirmed,
+                                allow_remote_endpoint=remote,
+                                api_key=self.server.gui_openrouter_api_key,
+                            )
+                        else:
+                            batch.resume(
+                                confirmed=confirmed,
+                                allow_remote_endpoint=remote,
+                                api_key=self.server.gui_openrouter_api_key,
+                            )
+                payload = batch.status()
+        except (ApplicationError, OSError, ValueError) as error:
+            self._write_response(
+                _json_response(
+                    HTTPStatus.BAD_REQUEST,
+                    {
+                        "error": {
+                            "code": getattr(error, "code", "GUI_SOURCE_BATCH_INVALID"),
+                            "message": str(error)
+                            if type(error) is ValueError
+                            else "The batch operation could not be completed.",
+                        }
+                    },
+                )
+            )
+            return
+        self._write_response(_json_response(HTTPStatus.OK, payload))
+
     def _handle_projects_request(self, path: str, document: dict[str, Any]) -> None:
         if not secrets.compare_digest(
             self.headers.get("X-EWP-CSRF", ""), self.server.gui_csrf_token
@@ -3517,7 +3689,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             raise ValueError(
                 "An active transcription queue cannot be replaced by saved workspace jobs"
             )
-        for item in staged_jobs:
+        for item in reversed(staged_jobs):
             input_path = self.server.gui_workflows.resolve_allowed_path(str(item["input_path"]))
             output_path = self.server.gui_workflows.resolve_allowed_path(
                 str(item["output_directory"]), directory=True
