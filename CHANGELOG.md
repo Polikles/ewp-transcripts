@@ -4,14 +4,15 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
-## 0.30.0 — 2026-12-27
+## 0.30.0 — 2026-12-27 (internal release)
 
-Changes since public **0.29.13**:
+This build will remain internal. The next public changelog will include these changes since **0.29.13**.
 
-- Add batch ASR and LLM-corrected exports from completed recordings, and run selected LLM corrections in a batch that can be paused and resumed after restart.
-- Pause transcription after the active recording, save the pending queue, and let the user resume explicitly after restarting EwP or the workstation. Keep up to 300 recordings in the GUI queue.
-- Import externally corrected TXT as a fallback in source review. Compare ambiguous edits side by side and keep the original speaker blocks and time anchors.
-- Document the EwP podcast workflow, add a screenshot of the first five stages, and include terminal download commands and a link to the Windows policy check documentation.
+- Queue up to 300 recordings. Select completed recordings for LLM correction or export while transcription continues on the remaining files.
+- Export raw ASR from stages 1–3 after confirming that correction should be skipped for this export. Export unverified LLM drafts separately. The batch report lists files written, skipped and failed for each recording.
+- Pause transcription or batch correction after the active recording finishes. Save the pending order and resume explicitly after restarting EwP or the workstation. Resuming cloud work requires fresh consent.
+- Compare one externally corrected UTF-8 TXT file up to 750 kB with the open transcript. Resolve ambiguous changes side by side and save a review draft with the original speaker blocks and time anchors. The original ASR result stays unchanged.
+- Update the English and Polish guides and offline help. Document the EwP podcast workflow in the README with a screenshot of the five stages, terminal download commands and a link to the Windows policy check instructions.
 
 ## 0.29.13 — 2026-12-17
 
