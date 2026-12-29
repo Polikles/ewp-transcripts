@@ -1,0 +1,54 @@
+# Native Windows trial and work plan — 2026-12-29
+
+The maintainer used the native window with real recordings and reported no GPU processing
+problem. The [0.30.0 verification](2026-12-27-release-0300-ready.md) covers the original
+build from `1fd6995`. The workstation checkout started at `3a01ede`, which adds verification
+records only. The maintainer has since designated 0.30.0 internal only. Preserve that build
+and its evidence. [Public 0.29.13](2026-12-17-release-02913-published.md) remains the baseline.
+
+This checkpoint records planning and source inspection. All [trial tasks](../../TODO.md#windows-trial-follow-up)
+remain open. The numbering tracks the reports across the [roadmap](../99-roadmap-v2.md) and
+future tests. The two reports of a blurry file chooser describe the same symptom, WIN-10.
+
+## Evidence to guide reproduction
+
+| Tasks | Observation in the checked-in source | First check |
+| --- | --- | --- |
+| WIN-01 | `guiAudioEpisodes()` in `web_assets/app.js` groups different stems by the prefix before the final hyphen. `workflow_batch.js` sends that prefix as `group_id`. `web_workflows.py` validates it through `input_options.recording_identity()`, which rejects a trailing space and IDs over 100 characters. | Two names of the form `Lecture - Module A.mp4` and `Lecture - Module B.mp4` yield the same prefix ending in a space. Test separate jobs as well as a genuine pair of synchronized podcast tracks. Quoting a path cannot change the generated ID. |
+| WIN-02 | The observed plan failure and close failure occurred in the same session. `web_server.py` preserves pending media, and `web_workspaces.py` validates selection, saved plans and staged jobs separately. | Check save before planning, after rejection, after removing one item and on close. Capture the precise failing operation without recording private paths. Do not assume the two errors share a cause. |
+| WIN-03, WIN-14 | Workspace save invokes both draft savers. `translation_review_editor.js` replaces the editor after a successful save. Source review may also rebuild the editor. `review_editor_recovery.js` and `workbench.js` both rebuild after splitting. | Track focus, selection, visible block and unsaved characters before and after each operation. Repeat deep in a long transcript in both layouts, with a delayed response and undo/redo. |
+| WIN-04–09 | `project_controls.js` remembers locations and results. `storage.preserve_gui_selected_source()` can persist full media under `.ewp-gui-sources`. This also happens outside the picker. | Trace selection through save, queue, pause, reopen, playback and export. Measure extra bytes on disk during each step. Include project switching and older saved work. |
+| WIN-10–13 | The desktop manifest declares PerMonitorV2. The media picker runs in a separate PowerShell/WinForms process in `native_picker.py`. File selection and probing run in multiple calls. | Inspect the actual picker at the affected scale. Compare picker and Explorer drop with long names, partial failure and cancellation. Verify continuous progress until the controls are usable. |
+| WIN-15 | The editor disables merging at the start of every section. `web_reviews.py` checks anchor count and word IDs and requires at least one non-empty block in each anchor. | Exercise a sentence across adjacent anchors, including one block on each side. Check saved text, speakers, audio position, timing and exported subtitles. Enabling the button alone cannot handle this case. |
+| WIN-16–18 | The translation editor currently renders a plain **Source** label. Both editors create text fields dynamically. | Inspect focus outlines, displayed speakers and spellchecking on initial open, after saving and after reopening. |
+| WIN-19–21 | `/api/v1/speech/check` has a saved-key fallback. Translation uses `/api/v1/translations/check`. The connection light is placed alongside the action buttons. | Start with an empty session and a mock saved credential. Check translation first, then correction and ASR. Compare button and light centers across states and include all stages in the layout review. |
+
+## Workstation checks for the implementation phase
+
+- Start with WIN-01–03 after review of the proposed order. Record the reproduction, expected
+  result, tested revision, mode and outcome per task. Keep native Windows, shared renderer,
+  isolated backend and manual observations separate. A test of 0.30.0 establishes the baseline.
+  Repeat the affected path on the changed code before closing a task.
+- Build only inside WSL on this workstation. Keep toolchains, caches and build outputs there.
+  Use the installed Windows application for native comparison. Work in isolated project and
+  output directories. Use local provider doubles without real keys, paid requests or uploads.
+- Use synthetic cases or working copies of selected published podcast recordings and matching
+  transcripts. Leave the source dataset unchanged. Model the 77-item, roughly 120 GB workload
+  with safe fixtures. The restricted collection is excluded from test artifacts, screenshots,
+  Git, CI and sharing. No private benchmark is part of this phase.
+- For R11-MUSIC-01, first compare music alone, speech alone and speech over music with known
+  speech intervals. Count invented speech and missed words separately. Check boundary timing
+  before deciding on any ASR change.
+- For visible changes, update Unreleased, EN/PL instructions and packaged help with the change.
+  Capture DOC-SCREEN-01 after layout acceptance. Keep the work local in focused conventional
+  commits. No push, publication, version change, website edit or release workflow is planned.
+
+## Decisions for the design review
+
+1. How should the picker distinguish intended multitrack groups from unrelated titles?
+   Preserve existing synchronized-track use and allow ambiguous matches to be separated.
+2. Where should canonical ASR JSON and its automatic TXT/segments files appear relative to
+   explicit exports? Confirm the proposed folder layout before changing path contracts.
+3. When should the application retain extracted audio for playback, and how should users
+   reclaim that space? Retained audio belongs in project results. Temporary processing files
+   follow the existing work-directory lifecycle.
