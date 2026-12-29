@@ -1,12 +1,65 @@
-# Public release changelog rule — owner instruction 2026-12-06
+# Current work — Windows trial follow-up, 2026-12-29
+
+**Planning only.** The maintainer tested 0.30.0 in the native Windows window with real
+recordings. GPU processing worked as expected in that use. The reported problems concern
+file intake, saving, editing, project organization and the interface. They await reproduction.
+No application changes, new build or release are part of this planning update.
+
+| Version | Status |
+| --- | --- |
+| [0.29.13](docs/checkpoints/2026-12-17-release-02913-published.md) | Latest public release and deployed EN/PL website. Baseline `v0.29.13` at `9595b41a7adc6060477e168f07b309b2d6e02667`. |
+| [0.30.0](docs/checkpoints/2026-12-27-release-0300-ready.md) | **Internal release only.** The maintainer ruled out publication on 29 December. Retain the original build from `1fd6995` and its evidence. The workstation handoff began at `3a01ede`. |
+
+## Resume point
+
+Review the [proposed order](docs/99-roadmap-v2.md#proposed-windows-work-sequence) and
+[open design questions](docs/checkpoints/2026-12-29-windows-work-plan.md#decisions-for-the-design-review)
+before implementation. Track outcomes in the [task list](TODO.md#windows-trial-follow-up).
+The [active checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) separates
+source observations from checks still needed in the native window.
+
+1. **WIN-01–03** Start with unintended grouping of similarly named files, invalid recording
+   IDs, failed save on close and autosave interrupting typing. Reproduce save failures
+   independently of the planning error.
+2. **WIN-04–09** Define project creation and switching, app-managed saves and intermediates,
+   shared final exports, references to original files, processing locks and retained audio.
+3. **WIN-10–13** Address picker DPI, drag and drop, blocking progress and filename lists.
+4. **WIN-14–18** Keep editing position after splitting, support cross-section merges,
+   keep the text label visible and improve speaker context and spellchecking.
+5. **WIN-19–21** Reuse the saved OpenRouter key on demand, center the status light and
+   review alignment throughout the UI.
+6. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
+   keep the reference collection private and capture the running UI for the README and
+   bilingual instructions once fixes are stable.
+
+## Workstation and delivery
+
+- Compile only in the workstation's WSL VM. Use Windows for native checks and keep the
+  installed 0.30.0 as a comparison. Record the tested code and environment for each result.
+- Use isolated synthetic data or working copies of published podcast material. Preserve the
+  source dataset. Keep restricted course content and identifying data out of Git, CI, public
+  materials and external services. Use provider doubles without paid API calls.
+- Keep small conventional commits local. No push, Actions run, publication, version bump or
+  website changes. A later handoff to the release VM should include the commit range, test
+  outcomes and remaining checks. Any new identifiable build needs a new version.
+- DOC-WORKFLOW-01 shipped in 0.29.13. [SEC-02](docs/security/README.md) is published for
+  0.29.9. PRIV-LOC-01 v3 drafts await separate approval. Public privacy policy v2 remains in effect.
+
+## Public release changelog rule — owner instruction 2026-12-06
 
 For every public release, the changelog AND release description must include all changes since
 the last PUBLIC release, including work accumulated in unpublished test candidates. Never compare
 only against the previous unpublished build. Record the public baseline tag/source and review
 its complete commit range plus intervening candidate sections. Preserve internal version history;
 prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
-changelog and an instruction link. Current public baseline:0.29.9. See
- docs/RELEASE_POLICY.md and docs/RELEASE_CHECKLIST.md. No publication is authorized by this rule.
+changelog and an instruction link. The current public baseline is **0.29.13**. Include internal
+0.30.0. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
+No publication is authorized by this rule.
+
+## Historical entries
+
+The dated entries below preserve prior decisions and results. The 29 December resume point
+supersedes their pending steps and release baselines.
 
 # Current — next sequence selected; fresh-session handoff, 2026-12-07
 

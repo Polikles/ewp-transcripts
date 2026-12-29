@@ -34,8 +34,9 @@ future tests. The two reports of a blurry file chooser describe the same symptom
   output directories. Use local provider doubles without real keys, paid requests or uploads.
 - Use synthetic cases or working copies of selected published podcast recordings and matching
   transcripts. Leave the source dataset unchanged. Model the 77-item, roughly 120 GB workload
-  with safe fixtures. The restricted collection is excluded from test artifacts, screenshots,
-  Git, CI and sharing. No private benchmark is part of this phase.
+  with safe fixtures.
+- REF-PRIVATE-01 is a future option. Exclude the restricted collection from shared test
+  artifacts, screenshots, Git, CI and provider requests. No private benchmark is part of this phase.
 - For R11-MUSIC-01, first compare music alone, speech alone and speech over music with known
   speech intervals. Count invented speech and missed words separately. Check boundary timing
   before deciding on any ASR change.

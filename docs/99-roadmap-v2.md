@@ -1,9 +1,10 @@
 # Roadmap and project work
 
-Reviewed **2026-12-07** against public **0.29.9**. The [current TODO](../TODO.md) separates
-completed work, planned features, recurring procedures and accepted limits. Dated verification
-is in [checkpoints](checkpoints/); exact previous planning text is
-[archived](../archive/project-status/2026-12-07-plan-review/README.md).
+Updated **2026-12-29** after the native Windows trial of internal **0.30.0**.
+The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
+The [workstation checkpoint](checkpoints/2026-12-29-windows-work-plan.md) records the
+evidence and proposed checks. [Earlier plans](../archive/project-status/2026-12-07-plan-review/README.md)
+retain their original scope.
 
 ## Completed foundation
 
@@ -20,29 +21,73 @@ implemented; physical AMD inference remains unqualified.
 | 0.27.2 | Profile/saved-work fixes and per-episode pre-queue plan recovery; package README EN then PL, public-document/hardware/author-voice review and approved website corrections. |
 | 0.28.2 | Zoom indicator/reset and constant-size controls, accepted 200% use, scrolling from 175%, concise hardware checks, Quick update, shared hardware classification, content-aware CLI discovery and installed CLI/help. |
 | 0.29.9 | Ollama correction/translation and explicit installed-server start, local-model discovery, long-response/numeric validation and bounded retry, durable/readable profiles/dictionaries, stable repeated imports and EN/PL Ollama/backup/transfer help. |
+| 0.29.13 | Large-file selection by Windows path, OpenRouter model selection and routing for translation, checked-key retention, layout changes and DOC-WORKFLOW-01 in the EN/PL guides and offline help. |
 
-Release 0.29.9 and live EN/PL site are fully published/verified: owner publisher 47812979491,
-Pages 47815464486, 11 anonymous asset downloads, nine attested subjects and 17 live website
-resources. [Closure](checkpoints/2026-12-07-release-0299-pages-live.md).
-There is no remaining release/Pages action or requirement to repeat accepted tests. Future
-public changelogs compare against **0.29.9**, not the previous unpublished candidate.
+[Public release and Pages verification](checkpoints/2026-12-17-release-02913-published.md)
+covers 0.29.13, 11 anonymous downloads, nine attestations and 17 website resources.
+[SEC-02](security/README.md) is published in both languages and covers 0.29.9.
+The public privacy policy remains v2.
 
-## Selected next sequence and other bounded follow-ups
+**0.30.0 will stay internal.** It added the 300-recording queue, batch exports and correction,
+pause after the current recording, explicit resume and external TXT review.
+Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md) and
+[internal changelog](../CHANGELOG.md). The next identifiable build needs a distinct version.
+The next public changelog and English release description must include all changes since
+`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including internal 0.30.0.
 
-The owner selected this order on 2026-12-07:
+## Proposed Windows work sequence
 
-1. DOC-WORKFLOW-01: described workflow documentation EN/PL and matching offline help.
-2. PRIV-LOC-01: privacy-policy revision, owner review and accurate publication/effective dates.
-3. SEC-02: applicable-framework review and separate security mapping/documentation, first local EN.
+The defects were reported in the native window during real work. GPU processing was reported
+to work as expected. Prioritize recoverability and the cost of large inputs. Keep each change
+independently testable. The sequence below is a proposal for review.
 
-Start with the workflow documentation. Selection authorizes preparation; it does not approve
-unwritten policy/report text or publish a release/site change. Other retained options below
-have no newly selected order. [Session handoff](checkpoints/2026-12-07-fresh-session-handoff.md).
+| Order | Work | How to check it |
+| --- | --- | --- |
+| 1. Protect work | WIN-01–03. Fix unintended grouping and invalid generated IDs, save and close failures, and lost focus while autosaving. | Two distinct long titles survive planning and restart as separate jobs. Intentional multitrack input still works. Pausing mid-edit leaves the caret and later edits intact. |
+| 2. Projects and media | WIN-04–09. Add the project switcher and new-project dialog, organize work and exports, and use locked path references for Windows recordings. | Switch between two projects, reopen old work and resume a paused queue. Verify custom destinations, retained playback audio and disk usage without duplicating videos. |
+| 3. File intake | WIN-10–13. Fix picker DPI, add drag and drop from Explorer, show progress for blocking steps and list filenames on separate lines. Shorten long names in the middle. | Picker and drop follow the same path-based workflow. Check each outcome with large inputs, including cancellation, duplicates and partial failures. |
+| 4. Review | WIN-14–18. Preserve position after both split actions, merge across sections, fix label overlap, show read-only speaker labels in translation and default spellchecking off. | Long drafts remain editable across saves. Joined sentences retain speaker and timing information through playback, preview and export. |
+| 5. Providers and layout | WIN-19–21. Reuse saved credentials on demand, center connection indicators and audit alignment across the application. | Check first use after restart with local doubles. Review actual native screens in EN/PL, narrow and wide, through 200% zoom. |
+| 6. Training and guides | R11-MUSIC-01, REF-PRIVATE-01 and DOC-SCREEN-01. Investigate music-related ASR errors, retain the private reference option and capture the corrected interface. | Assess speech preservation before large-scale use. Collect publication-safe screenshots after UI acceptance. A private benchmark is optional. |
+
+### Project storage proposal
+
+The left-column project selector should open existing work or create an empty project with
+a name and results destination. Reuse the saved-work and recent-project catalogs where possible.
+Resolve unsaved changes and active jobs before switching. Keep project names separate from
+recording identity. Keep profiles and dictionaries available across projects.
+
+| Location | Intended contents |
+| --- | --- |
+| App-managed project area, `workstate/` | Named saves, autosave, queue order and recovery information. |
+| App-managed project area, `intermediate/` | Reviews, immutable revisions, candidates, translation artifacts, audits and other processing state. Keep durable records in backups. |
+| Shared `exports/` or the chosen results destination | Transcript and translation deliverables. Keep source, language and verification status distinguishable, including raw and unreviewed batch exports. |
+| Project results, proposed `audio/` subfolder | Extracted audio kept for later listening. Short-lived processing audio uses the existing temporary work directory. |
+| Original recording location | Reference the file by path. Validate its identity and hold a read lock during processing. Release the lock on every exit path. |
+
+Confirm the location of canonical JSON and automatic ASR derivatives before finalizing the
+layout. Document what to back up when results are on another drive. Preserve legacy saved
+paths, existing revisions and old managed sources. Cover the missing-drive and moved-file
+cases. Browser uploads without a usable local path need a separate fallback. Preserve the
+CLI and imported canonical JSON workflows.
+
+### Training audio and screenshots
+
+R11-MUSIC-01 is a focused part of R11. Test for invented words during musical intros,
+intermissions and outros while retaining speech that overlaps music. Use suitable unrestricted
+examples first. The possible 77-recording private reference set must stay local and outside
+Git, CI, provider requests, public examples and screenshots. No broad benchmark is scheduled.
+
+DOC-SCREEN-01 follows the UI fixes. Capture the running app with safe sample projects for
+the README and EN/PL manuals. Include project creation, queue intake, review, translation
+and locating exports. Verify the packaged help can display the illustrations offline.
+Final artist-dependent illustrations remain a separate task.
+
+## Other bounded follow-ups
 
 | Item | Scope | Responsibility / dependency |
 | --- | --- | --- |
-| DOC-WORKFLOW-01 | Described EN/PL workflow diagram, including optional local/cloud steps, manual review, exports and persistence; matching offline help. | Agent prepares; owner reviews clarity. Does not wait for final artist screenshots. |
-| PRIV-LOC-01 | Explicit durable profile/dictionary locations in the next EN/PL policy revision, preserving previous versions/dates. | Agent drafts; owner approves before publication. Existing categories/limits already apply. |
+| PRIV-LOC-01 | EN/PL v3 drafts cover durable profile and dictionary locations, backups, retention and the local API. Recheck storage descriptions after project changes. | Separate owner review and publication decision pending. Keep v2 in effect until publication. |
 | GUI-ADV-PROMPT-01 | Advanced-settings toggle; editable local correction/translation prompts, reset to preserved defaults, profile export/import and provenance/resume binding. | Agent designs/implements/tests; owner agrees UI/scope and runs targeted real-model checks. Preserve faithful validation/manual review. |
 | REL-AUTO-01 | Identify and automate remaining machine-checkable release-checklist gaps beyond existing build/native/provenance/publisher gates. | Agent assesses gaps first; owner approves material workflow/cost/permission changes. Human decisions stay manual. |
 
@@ -50,7 +95,6 @@ have no newly selected order. [Session handoff](checkpoints/2026-12-07-fresh-ses
 
 | Item | Deliverable and boundary | Required owner participation |
 | --- | --- | --- |
-| SEC-02 | Applicable-framework assessment followed by a separate local EN mapping: ISO 27001/42001, GDPR and justified candidates, actual scope/evidence/gaps/tradeoffs. [Review process](SECURITY_REVIEW_PLAN.md). | Review scope and draft before publication. The approved general report is complete; framework mapping is separate. |
 | STORE-01 | MSIX/Microsoft Store feasibility and design for a solo individual developer: signing/updates, executable dependencies, writable state/models, CLI, coexistence/migration and local-model wizard. [Research plan](MSIX_STORE_PLAN.md). | Account/publisher decisions and prototype go/no-go, later Store/Windows tests. No Store package/submission is delivered. |
 | SIGN-01 | Free OSS signing eligibility and a possible owner-approved Actions flow. | Service/account/identity decisions, signing approval. No paid-certificate commitment or current release blocker; credentials/private procedures stay outside Git. |
 
@@ -69,13 +113,16 @@ DEB is only a possible unselected future format.
 | R09-A: bounded audio preparation | Diagnose likely problems, normalize loudness, investigate useful feasible dereverberation. Keep it simple, outside a general audio-restoration project. | Feasibility/design and suitable owner audio; no promise of repair quality. |
 | R09-B: poor-audio attempt mode | Separate button/mode for original/prepared comparison, optional controlled readable-fragment composite and ONE repaired/composite audio export. Retain both canonical results/provenance. | Depends on useful preparation; design timeline/edit mapping and manual review before merging. |
 | R10: subtitle extensions | Additional formats, styling/authoring, platform presets and preview beyond delivered TXT/SRT/VTT/YTT/HTML. | Choose actual target formats first; export/compatibility tests. Bilingual HTML is removed. |
-| R11: non-speech authoring / optional detection | Extend existing timed-event authoring/styling; separately research opt-in experimental throat-clearing/animal-sound detection. Document uncertainty and false positives. | Model/schema/UI research and relevant examples; no promised high-accuracy Whisper switch. |
+| R11: non-speech authoring and optional detection | Start with the focused R11-MUSIC-01 assessment above. Retain the separate options for timed-event authoring, styling and experimental detection of other sounds. | Check false positives and missed speech. Broader detection still needs separate scope and representative material. |
 
 ## Conditional work and unperformed validation
 
 - **ART-DOC-01:** artist package → approved integration → UI regression/owner review → complete
   illustrated EN/PL manuals/screenshots. Only final-asset-dependent illustration waits for this;
   ordinary documentation, workflow diagrams and releases are independent.
+- **SEC-02** Revisit applicability if distribution, pricing or AI functionality changes.
+  Possible follow-ups include documenting vulnerability intake and release recovery, tracking
+  model changes and checking support-channel retention. No follow-up is scheduled.
 - Physical AMD and other/lower-VRAM NVIDIA inference tests are unavailable/not currently planned.
   Keep experimental/untested labels. No GTX 1070 campaign or collectors are reinstated.
 - English/3+ speaker/timestamp/diarization accuracy and reference-material expansion wait for
