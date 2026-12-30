@@ -1,9 +1,9 @@
 # Current work — Windows trial follow-up, 2026-12-29
 
-**Planning only.** The maintainer tested 0.30.0 in the native Windows window with real
-recordings. GPU processing worked as expected in that use. The reported problems concern
-file intake, saving, editing, project organization and the interface. They await reproduction.
-No application changes, new build or release are part of this planning update.
+**Local implementation in progress.** The [first checks](docs/checkpoints/2026-12-29-windows-implementation.md)
+cover selection and grouping, autosave, project switching, Windows media references and
+locks, the review editors, OpenRouter and layout. The WPF host was built only in WSL
+and tested with an isolated Windows profile. The installed 0.30.0 remains unchanged.
 
 | Version | Status |
 | --- | --- |
@@ -12,28 +12,21 @@ No application changes, new build or release are part of this planning update.
 
 ## Resume point
 
-The maintainer confirmed the [design decisions](docs/checkpoints/2026-12-29-windows-work-plan.md#confirmed-design-decisions).
-See the [proposed order](docs/99-roadmap-v2.md#proposed-windows-work-sequence) and track
-outcomes in the [task list](TODO.md#windows-trial-follow-up).
-The [active checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) separates
-source observations from checks still needed in the native window.
+Track outcomes in the [task list](TODO.md#windows-trial-follow-up). Keep the
+[confirmed design](docs/checkpoints/2026-12-29-windows-work-plan.md#confirmed-design-decisions)
+and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 
-1. **WIN-01–03** Start with one recording per file. Ask before grouping tracks with a
-   common prefix. For three or more matches, let users check individual tracks for one
-   episode. Keep unchecked files separate. Confirm the plan before queueing. Check invalid IDs,
-   failed save on close and autosave interrupting typing. Reproduce save failures independently.
-2. **WIN-04–09 and WIN-22** Plan project switching, managed saves and intermediates,
-   original file references and processing locks. Project results use `asr/`, `exports/`
-   and `audio/`. Retain video audio by default for block playback. Warn before deleting a
-   save and its intermediate files and extracted audio. Remind users to back up exported
-   transcripts and translations first. Keep shared files and report each retained filename
-   together with the other saves that still reference it.
-3. **WIN-10–13** Address picker DPI, drag and drop, blocking progress and filename lists.
-4. **WIN-14–18** Keep editing position after splitting, support cross-section merges,
-   keep the text label visible and improve speaker context and spellchecking.
-5. **WIN-19–21** Reuse the saved OpenRouter key on demand, center the status light and
-   review alignment throughout the UI.
-6. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
+1. **WIN-05–06** Complete managed storage. Sidebar projects already save manifests in
+   `workstate/`. Separate `intermediate/` from the chosen results root, use `asr/`,
+   `exports/` and `audio/` there and preserve older paths. Test custom and default roots.
+2. **WIN-09 and WIN-22** Retain video audio by default with a project opt-out. Reopen
+   and play individual blocks. Track file ownership before implementing deletion.
+   Warn about exclusive files and remind users to back up both kinds of exports.
+   Keep shared files and name every retained file and the saves that still need it.
+3. **WIN-02, WIN-10–12 and WIN-21** The old plan rejection reproduced independently of
+   the close failure. Verify the original workflow, actual picker sharpness, an Explorer
+   drop, other blocking operations and the remaining native dialogs.
+4. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
    keep the reference collection private and capture the running UI for the README and
    bilingual instructions once fixes are stable.
 

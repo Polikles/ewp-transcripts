@@ -5,17 +5,22 @@ Updated **2026-12-29** after the native Windows trial. **0.29.13** remains the
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 
-The maintainer confirmed the grouping, results layout and playback decisions below.
-Implementation and verification remain pending.
+See the [local implementation and checks](docs/checkpoints/2026-12-29-windows-implementation.md).
+Checked items have targeted automated coverage. Unchecked items include partial fixes
+that still need testing on the affected display or with the original workflow.
 See the [roadmap](docs/99-roadmap-v2.md) for dependencies and the
 [workstation checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) for evidence,
 test cases and agreed behavior. [Earlier planning history](archive/project-status/2026-12-07-plan-review/README.md).
 
 ## Windows trial follow-up
 
+Next, complete storage and playback (WIN-05, WIN-06, WIN-09) before cleanup (WIN-22).
+New sidebar projects already use a managed `workstate/` catalog. The remaining layout,
+audio retention and shared-file deletion rules below are still planned.
+
 ### 1. Unblock saving and editing
 
-- [ ] **WIN-01** Treat each file as a separate recording by default. When names share an
+- [x] **WIN-01** Treat each file as a separate recording by default. When names share an
   episode prefix, list the matching files and ask whether they are tracks of one episode.
   For more than two matches show a checkbox beside each filename. Group only the checked
   tracks after explicit confirmation. Keep each unchecked file as its own queue entry.
@@ -24,13 +29,15 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 - [ ] **WIN-02** Reproduce the save and close failure separately. Allow correction or removal
   of an invalid selection without losing other work. Check autosave, explicit save, native
   close and reopen, including a failed plan. A real write failure must still protect the draft.
-- [ ] **WIN-03** Keep the active field, caret, selection, scroll and pending edits through
+  The new draft and close checks pass. The original close failure did not recur with
+  the isolated plan rejection on 0.30.0. Keep its exact cause open.
+- [x] **WIN-03** Keep the active field, caret, selection, scroll and pending edits through
   autosave in source and translation review. Test a one-character edit, a pause of about one
   second, continued typing during a slow save and recovery after restart.
 
 ### 2. Projects, storage and large recordings
 
-- [ ] **WIN-04** Put a clickable **Project: name** above the recording queue in the left
+- [x] **WIN-04** Put a clickable **Project: name** above the recording queue in the left
   column. List saved projects and offer **New project** with name and results folder.
   Save or resolve current work before switching. Reopen the right queue and drafts without
   clearing settings, mixing projects or starting jobs automatically.
@@ -42,10 +49,10 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
   and translation exports in `exports/` and retained audio in `audio/`. Keep intermediates
   app-managed. Distinguish raw, unverified and verified exports, prevent name collisions
   and document both default and custom destinations.
-- [ ] **WIN-07** Reference original Windows media by path. Eliminate full recording copies
+- [x] **WIN-07** Reference original Windows media by path. Eliminate full recording copies
   during selection, staging, autosave, processing and restore. Check disk use with two large
   videos and a 77-item queue. Keep existing saved copies readable.
-- [ ] **WIN-08** Hold a read lock on each active source during processing. Release on
+- [x] **WIN-08** Hold a read lock on each active source during processing. Release on
   completion, cancellation or error. Detect changed, moved, missing or locked files before
   use and offer safe recovery without silently substituting content.
 - [ ] **WIN-09** Retain audio extracted from video by default in the project's `audio/`
@@ -63,39 +70,45 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 - [ ] **WIN-10** Fix blurred text in the native **Add files** picker. Check the dialog on
   the affected Windows display and at different DPI settings, separately from application zoom.
+  The desktop now opens its own WPF picker. The visual check remains open.
 - [ ] **WIN-11** Accept multiple files dropped from Explorer onto the left **Add files**
   area. Use the same validation, grouping, progress and path handling as the picker.
+  The WebView2 bridge is implemented. Verify a physical drop from Explorer.
 - [ ] **WIN-12** Show the animated gear and **Processing i/n, please wait** throughout
   blocking operations, including selection and probing. Clear the status on success,
   cancellation or failure. Keep independent actions available during background processing.
-- [ ] **WIN-13** Show one filename per line in the queue and **Selected** summary.
+  The media selection, probing, planning and staging path has progress feedback.
+  Check other blocking operations and cancellation during a large selection.
+- [x] **WIN-13** Show one filename per line in the queue and **Selected** summary.
   Shorten long names in the middle with `...`, retain suffixes and extensions, and make the
   full name accessible. Display shortening must never change paths or IDs.
 
 ### 4. Review and translation
 
-- [ ] **WIN-14** Keep the edited area visible after both **Separate selected text** and
+- [x] **WIN-14** Keep the edited area visible after both **Separate selected text** and
   **Split at cursor**. Put focus on the intended new control without jumping up the page.
-- [ ] **WIN-15** Allow the first block of a section to merge with the last block of the
+- [x] **WIN-15** Allow the first block of a section to merge with the last block of the
   preceding section. Handle single-block sections and speaker conflicts. Verify undo, redo,
   save, reopen, playback, preview and export with original timing and attribution intact.
-- [ ] **WIN-16** Keep the **Transcript text** label clear of the active field's focus outline.
-- [ ] **WIN-17** Show **Source (speaker label)** read-only for each translation unit.
+- [x] **WIN-16** Keep the **Transcript text** label clear of the active field's focus outline.
+- [x] **WIN-17** Show **Source (speaker label)** read-only for each translation unit.
   Use the source speaker ID when there is no display name. Check renamed and unknown speakers.
-- [ ] **WIN-18** Default spellchecking to off in correction and translation text fields,
+- [x] **WIN-18** Default spellchecking to off in correction and translation text fields,
   including dynamically rebuilt fields. Consider a simple opt-in control.
 
 ### 5. Connections and visual consistency
 
-- [ ] **WIN-19** Use an intentionally saved OpenRouter key by default when needed after
+- [x] **WIN-19** Use an intentionally saved OpenRouter key by default when needed after
   restart, including translation **Check connection**. Preserve explicit session choices,
   forget and clear actions, and separate transmission consent. Exercise a mock credential
   store and provider, including absent and inaccessible keys.
-- [ ] **WIN-20** Vertically center the colored status indicator beside **Check connection**
+- [x] **WIN-20** Vertically center the colored status indicator beside **Check connection**
   in every connection state.
 - [ ] **WIN-21** Review and fix alignment across the five stages, sidebar, settings and
   dialogs. Center small inline controls against adjacent controls. Check wrapping, focus,
   both languages, light/dark themes, narrow windows and zoom up to 200%.
+  Automated measurements cover 128 stage layouts and focused editor checks. Review the
+  remaining native dialogs and the affected display.
 
 ### 6. Training recordings and documentation
 

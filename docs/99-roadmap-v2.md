@@ -2,8 +2,9 @@
 
 Updated **2026-12-29** after the native Windows trial of internal **0.30.0**.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
-The [workstation checkpoint](checkpoints/2026-12-29-windows-work-plan.md) records the
-evidence and proposed checks. [Earlier plans](../archive/project-status/2026-12-07-plan-review/README.md)
+The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
+The [implementation checkpoint](checkpoints/2026-12-29-windows-implementation.md) records
+the actual tests and remaining gaps. [Earlier plans](../archive/project-status/2026-12-07-plan-review/README.md)
 retain their original scope.
 
 ## Completed foundation
@@ -37,9 +38,11 @@ The next public changelog and English release description must include all chang
 
 ## Proposed Windows work sequence
 
-The defects were reported in the native window during real work. GPU processing was reported
-to work as expected. Prioritize recoverability and the cost of large inputs. Keep each change
-independently testable. The sequence below is a proposal for review.
+The first local changes cover separate recording intake, opt-in track groups, recovery,
+projects, media references and locks, review editing, saved keys and responsive layout.
+The next dependency is managed storage and result routing, then retained audio and
+reference-aware deletion. Keep older saved work readable. Native follow-up still includes
+the original close failure, dialog DPI and a physical drop from Explorer.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
