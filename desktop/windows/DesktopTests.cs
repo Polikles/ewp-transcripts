@@ -125,16 +125,13 @@ sealed partial class DesktopWindow
             var wave = Convert.FromBase64String(TestWave());
             var digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(wave)).ToLowerInvariant();
             await File.WriteAllBytesAsync(source, wave);
-            try
-            {
-                // Supply the path the OS dialog would return. Exercise the real WebView2 request and local copy.
-                var selection = JsonSerializer.Serialize(new[] { new { name, path = source } });
-                await view.ExecuteScriptAsync($"void addSelectedGuiFiles({selection})");
-                await Until(() => ScriptFlag($"!guiMediaImportBusy && selectedGuiAudio[0]?.source_sha256==='{digest}'"));
-                Check((await Ui("status")).GetProperty("pending_count").GetInt32() == 1,
-                    "native desktop selected media by path and verified its copied bytes");
-            }
-            finally { File.Delete(source); }
+            // Keep the fixture in the isolated test installation for the recovery phase.
+            var selection = JsonSerializer.Serialize(new[] { new { name, path = source } });
+            await view.ExecuteScriptAsync($"void addSelectedGuiFiles({selection})");
+            await Until(() => ScriptFlag($"!guiMediaImportBusy && selectedGuiAudio[0]?.source_sha256==='{digest}'"));
+            Check((await Ui("status")).GetProperty("pending_count").GetInt32() == 1 &&
+                await ScriptFlag($"selectedGuiAudio[0].path.toLowerCase()==={JsonSerializer.Serialize(source)}.toLowerCase()"),
+                "native desktop referenced the original path and verified its bytes");
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
         }
         else Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "recovery restores pending media without restarting processing");

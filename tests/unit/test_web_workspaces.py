@@ -261,6 +261,41 @@ def test_workspace_retains_only_hash_bound_staged_queue_identity(tmp_path: Path)
     assert workspaces.load(saved.workspace_id).staged_jobs == saved.staged_jobs
 
 
+def test_pending_recordings_reuse_hash_for_save_but_recheck_on_load(tmp_path, monkeypatch):
+    from ewp_transcripts import web_workspaces
+
+    workspaces, allowed = controller(tmp_path)
+    original = web_workspaces.sha256_file
+    reads = []
+
+    def count_reads(path):
+        reads.append(path)
+        return original(path)
+
+    monkeypatch.setattr(web_workspaces, "sha256_file", count_reads)
+    pending = []
+    for number in range(77):
+        source = allowed / f"lecture-{number}.mp4"
+        source.write_bytes(source.name.encode())
+        pending.append(
+            {
+                "path": str(source),
+                "name": source.name,
+                "source_sha256": web_workspaces.pending_media_digest(source),
+            }
+        )
+    saved = workspaces.save(
+        name="Lectures", current_step="review-heading", fields={}, pending_media=pending
+    )
+    assert workspaces.list()[0].available
+    assert len(reads) == 77
+    assert len(workspaces.load(saved.workspace_id).pending_media) == 77
+    assert len(reads) == 154
+    source.write_bytes(b"edited")
+    assert not workspaces.list()[0].available
+    assert len(reads) == 155
+
+
 def test_workspace_restores_imported_result_after_browser_selection_expires(tmp_path: Path) -> None:
     workspaces, allowed = controller(tmp_path)
     selected = allowed / "episode_results.json"

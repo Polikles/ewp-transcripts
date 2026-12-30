@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Reference original recordings selected in the Windows desktop app. Reuse unchanged file fingerprints during autosave and catalog refresh. Browser uploads and older managed copies remain supported.
+
 - Keep the active text field, selection and undo history during draft autosave. Preserve edits typed while a translation save is in progress.
 
 - Keep recordings separate by default. Confirm matching speaker tracks before planning, select a subset of 2–6 tracks and keep the remaining files separate. Saved work and profiles retain pending groups in workspace format 6.

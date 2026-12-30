@@ -80,7 +80,7 @@ Klucze i zgody na wysłanie lub ręczną weryfikację nie są zapisywane. Wprowa
 
 ## Kopia zapasowa i przenoszenie projektu
 
-Kopiuj cały katalog wyników RAZEM z ukrytymi katalogami, np. `.ewp-gui-sources`, oraz osobno ustawione katalogi weryfikacji, rewizji, tłumaczeń, słowników i zapisów pracy. Zachowaj także nagrania, jeśli pozostają poza nimi. Nowe trwałe kopie wybranych mediów znajdują się pod katalogiem wyników; same tymczasowe kopie wyboru przeglądarki nie są kopią zapasową.
+Kopiuj cały katalog wyników RAZEM z ukrytymi katalogami, np. `.ewp-gui-sources`, oraz osobno ustawione katalogi weryfikacji, rewizji, tłumaczeń, słowników i zapisów pracy. Zrób osobną kopię nagrań źródłowych. Przy wyborze plików w aplikacji Windows zapis obejmuje ścieżki do oryginałów. Pliki przesłane z przeglądarki i starsze zapisy mogą nadal wymagać kopii w katalogu wyników.
 
 JSON obszaru zawiera odwołania, hashe, opcje i tożsamość etapów, a nie bajty nagrań, klucze ani zgody. Gotowy wynik można edytować i eksportować bez audio, ale odsłuch wymaga niezmienionych mediów. Przeniesienie na inny komputer wymaga skopiowania plików i sprawdzenia ścieżek. [Profil użytkownika](settings.md) przenosi preferencje, wpisy katalogów i opcjonalne słowniki, a nie nagrania i transkrypcje. Nie zmieniaj hashy, aby obejść zmienione źródło.
 

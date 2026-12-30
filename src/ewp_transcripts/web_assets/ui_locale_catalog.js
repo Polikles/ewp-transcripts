@@ -770,6 +770,7 @@ function guiPolishDynamicText(text) {
     [/^Inspecting (\d+) \/ (\d+): (.*)$/, 'Sprawdzanie $1 z $2: $3'],
     [/^Inspected (\d+) \/ (\d+) episodes\.\s*(.*)$/, 'Sprawdzono $1 z $2 plików. $3'],
     [/^Copying (.+) into this local GUI session…$/, 'Kopiowanie $1 do lokalnej sesji GUI…'],
+    [/^Checking recording: (.+)$/, 'Sprawdzanie nagrania: $1'],
     [/^Shared output folder selected: (.+)$/, 'Wybrano wspólny katalog wyników: $1'],
     [/^Generating correction (\d+) of (\d+): (.*)$/, 'Generowanie wstępnej korekty $1 z $2: $3'],
     [/^Generating translation (\d+) of (\d+): (.*)$/, 'Generowanie propozycji tłumaczenia $1 z $2: $3'],
@@ -2602,6 +2603,8 @@ for (const [en, pl] of [
 ]) guiPolish.set(en, pl);
 
 guiPolishErrorDescriptions.set("GUI_LOCAL_ASR_MODEL_REQUIRED", "Wybrany model nie został zainstalowany. Doinstaluj model, zrestartuj program i spróbuj ponownie.");
+guiPolish.set("Choose a non-empty recording.", "Wybierz nagranie, które nie jest pustym plikiem.");
+guiPolish.set("A pending source changed while it was being read", "Zawartość wybranego pliku zmieniła się podczas odczytu.");
 
 for (const [en,pl] of [
   ["Existing saved work was preserved.", "Zachowano istniejącą zapisaną pracę."],

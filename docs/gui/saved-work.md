@@ -79,7 +79,7 @@ Credentials and upload/manual-verification checkboxes are excluded. Re-enter or 
 
 ## Back up or move a project
 
-Back up the entire output folder INCLUDING hidden directories such as `.ewp-gui-sources`, and all separately configured review, revision, translation, dictionary and workspace catalogs. Preserve source recordings too if they remain external. New GUI pending-media copies are durable references below the output root; temporary browser-selection copies alone are not backups.
+Back up the entire output folder INCLUDING hidden directories such as `.ewp-gui-sources`, and all separately configured review, revision, translation, dictionary and workspace catalogs. Back up the original recordings separately. The Windows file picker saves references to their original locations. Browser uploads and older saves can still depend on managed copies in the output folder.
 
 The workspace JSON contains references, hashes, options and workflow identity, not media bytes, secrets or consent. Reopening a completed result can permit editing/export without audio; playback needs unchanged media. Moving to another computer requires transferring these files and checking paths. A [user profile](settings.md) transfers preferences/catalog records and optional dictionaries, not recordings or transcripts. Do not edit hashes to bypass a changed source.
 

@@ -11,6 +11,7 @@ import unicodedata
 from builtins import list as builtin_list
 from collections.abc import Callable
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path, PureWindowsPath
 from typing import Any, ClassVar, Literal
 from uuid import UUID, uuid4
@@ -133,6 +134,27 @@ class GuiWorkspaceSummary(BaseModel):
     field_count: int = Field(ge=0)
     available: bool
     queue_count: int = Field(default=0, ge=0)
+
+
+@lru_cache(maxsize=600)
+def _pending_digest(path: Path, stamp: tuple[int, ...]) -> str:
+    digest = sha256_file(path)
+    if _source_stamp(path) != stamp:
+        raise ValueError("A pending source changed while it was being read")
+    return digest
+
+
+def _source_stamp(path: Path) -> tuple[int, ...]:
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def pending_media_digest(path: Path) -> str:
+    """Avoid rereading videos on every autosave and catalog refresh.
+
+    Never use this cache for loading a workspace, planning or running a job.
+    """
+    return _pending_digest(path, _source_stamp(path))
 
 
 class GuiWorkspaceMedia(BaseModel):
@@ -345,7 +367,7 @@ class GuiWorkspaceController:
         clean_terminal_jobs = self._validate_terminal_jobs(
             terminal_jobs or [], omit_unavailable=omit_unavailable
         )
-        clean_media = self._validate_pending_media(pending_media or [])
+        clean_media = self._validate_pending_media(pending_media or [], allow_cached=True)
         identifier = (
             self._normalize_workspace_id(workspace_id) if workspace_id.strip() else str(uuid4())
         )
@@ -585,7 +607,7 @@ class GuiWorkspaceController:
         return tuple(clean)
 
     def _validate_pending_media(
-        self, items: builtin_list[dict[str, Any]]
+        self, items: builtin_list[dict[str, Any]], *, allow_cached: bool = False
     ) -> tuple[GuiWorkspaceMedia, ...]:
         if not isinstance(items, builtin_list) or len(items) > 300:
             raise ValueError("Workspace pending media selection is invalid")
@@ -594,7 +616,8 @@ class GuiWorkspaceController:
         for item in items:
             media = GuiWorkspaceMedia.model_validate(item)
             path = self._resolve_path(media.path)
-            if not path.is_file() or sha256_file(path) != media.source_sha256:
+            digest = pending_media_digest if allow_cached else sha256_file
+            if not path.is_file() or digest(path) != media.source_sha256:
                 raise ValueError("A pending source changed since this workspace was saved")
             identity = (media.name, media.source_sha256)
             if identity not in seen:
@@ -667,7 +690,9 @@ class GuiWorkspaceController:
         pending_media: tuple[GuiWorkspaceMedia, ...] = (),
     ) -> bool:
         try:
-            self._validate_pending_media([item.model_dump(mode="json") for item in pending_media])
+            self._validate_pending_media(
+                [item.model_dump(mode="json") for item in pending_media], allow_cached=True
+            )
             self._validate_fields(fields)
             self._validate_staged_jobs(list(staged_jobs))
             self._validate_terminal_jobs([job.model_dump(mode="json") for job in terminal_jobs])

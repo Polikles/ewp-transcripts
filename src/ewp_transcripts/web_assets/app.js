@@ -957,7 +957,7 @@ async function addSelectedGuiFiles(files) {
   try {
     for(const file of files) {
       if(file.name.toLowerCase().endsWith(".json")) {pendingGuiResultFiles.push(file);continue;}
-      status.textContent=`Copying ${file.name} into this local GUI session…`;
+      status.textContent=file.path ? `Checking recording: ${file.name}` : `Copying ${file.name} into this local GUI session…`;
       try {
         const payload = file.path
           ? await queuePost("/api/v1/selected-media/path", {path: file.path}, {trigger: nativeMediaButton})

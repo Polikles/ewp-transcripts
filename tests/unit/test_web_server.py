@@ -505,7 +505,7 @@ def test_canonical_picker_import_remains_after_selection_cache_closes(
     assert transcriptions.register_completed_result.call_args.kwargs["asr_model_name"] == "large-v2"
 
 
-def test_desktop_media_picker_copies_through_small_path_request(tmp_path: Path) -> None:
+def test_desktop_media_picker_references_original_through_save(tmp_path: Path) -> None:
     original = tmp_path / "próba.wav"
     original.write_bytes(b"sample" * 1024 * 1024)
     request = json.dumps({"path": str(original)}).encode()
@@ -552,13 +552,20 @@ def test_desktop_media_picker_copies_through_small_path_request(tmp_path: Path) 
     response = post()
     assert response.status == HTTPStatus.OK
     payload = json.loads(response.body)
-    copied = Path(payload["path"])
-    assert copied != original and copied.name == original.name
-    assert sha256_file(original) == payload["source_sha256"] == sha256_file(copied)
+    assert Path(payload["path"]) == original
+    assert sha256_file(original) == payload["source_sha256"]
+    fields = {"input-path": str(original), "output-path": str(tmp_path)}
+    selection = [{**payload, "name": original.name}]
+    pending = handler._preserve_workspace_media(selection, fields)
+    assert pending[0]["path"] == fields["input-path"] == str(original)
+    assert not cache.root.exists()
+    assert not (tmp_path / ".ewp-gui-sources").exists()
     assert not transcriptions.mock_calls
     cache.close()
-    assert not copied.exists()
     assert original.exists()
+    original.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="pending source changed"):
+        handler._preserve_workspace_media(selection, fields)
 
 
 def test_staged_browser_audio_remains_after_selection_cache_closes(tmp_path: Path) -> None:

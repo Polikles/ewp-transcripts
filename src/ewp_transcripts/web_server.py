@@ -95,6 +95,7 @@ from ewp_transcripts.web_workspaces import (
     GuiWorkspaceMedia,
     GuiWorkspaceNameExists,
     default_workspace_directory,
+    pending_media_digest,
     resolve_optional_workspace_file,
 )
 from ewp_transcripts.workdirs import allocate_work_directory, cleanup_work_directory
@@ -1020,7 +1021,13 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     )
                 if path == "/api/v1/import-workspace-file" and not filename.endswith(".json"):
                     raise ValueError("Select one saved workspace JSON file.")
-                if source_path is not None:
+                if source_path is not None and not canonical_import:
+                    # The desktop picker already identifies a local file. Only browser
+                    # uploads and imported results need an owned copy.
+                    if not source_path.stat().st_size:
+                        raise ValueError("Choose a non-empty recording.")
+                    selected_path = source_path
+                elif source_path is not None:
                     with source_path.open("rb") as source:
                         selected_path = self.server.gui_selections.store(
                             filename=filename,
@@ -1059,7 +1066,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 else:
                     selected_payload = {
                         "path": str(selected_path),
-                        "source_sha256": sha256_file(selected_path),
+                        "source_sha256": pending_media_digest(selected_path),
                     }
             except (FileNotFoundError, OSError, ValueError) as error:
                 self._write_response(
@@ -3629,7 +3636,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 raise ValueError("Workspace pending media selection is invalid")
             original = str(raw.get("path", ""))
             source = self.server.gui_workflows.resolve_allowed_path(original)
-            digest = sha256_file(source)
+            digest = pending_media_digest(source)
             if raw.get("source_sha256") and raw["source_sha256"] != digest:
                 raise ValueError("A pending source changed since this workspace was saved")
             media = GuiWorkspaceMedia.model_validate({**raw, "source_sha256": digest})
