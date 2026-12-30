@@ -1501,7 +1501,96 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
 });
 document.querySelector("#load-workspace").addEventListener("click", loadSelectedWorkspace);
 importWorkspaceInput.addEventListener("change", async () => { const file = importWorkspaceInput.files?.[0]; importWorkspaceInput.value = ""; if (!file) return; try { const targetStorageDirectory = workspaceStorageDirectory(); const payload = await postSelectedFile("/api/v1/import-workspace-file", file, importWorkspaceButton, {"X-EWP-Workspace-Directory": encodeURIComponent(targetStorageDirectory)}); workspaceName.value = payload.workspace.name; await refreshWorkspaces(workspaceKey(payload.workspace.workspace_id, targetStorageDirectory), {feedback: false}); workspaceStatus.textContent = `Saved work state file imported: ${payload.workspace.name}.`; } catch (error) { workspaceStatus.textContent = error.message; } });
-deleteWorkspaceButton.addEventListener("click", async () => { const selectedWorkspace = selectedWorkspaceReference(); if (!selectedWorkspace) { workspaceStatus.textContent = "GUI_WORKSPACE_SELECTION_REQUIRED: Select a saved workspace first."; return; } const selected = workspaceList.selectedOptions[0]?.textContent || "this saved work state"; if (!window.confirm(`Remove ${selected}? This deletes only its saved workspace JSON, not transcripts, reviews, exports, or dictionaries.`)) return; try { await workspacePost("/api/v1/workspaces/delete", {workspace_id: selectedWorkspace.workspaceId}, {storageDirectory: selectedWorkspace.storageDirectory}); if (selectedWorkspace.key === activeWorkspaceKey) { activeWorkspaceId = ""; activeWorkspaceName = ""; activeWorkspaceStorageDirectory = ""; activeWorkspaceKey = ""; document.dispatchEvent(new Event("ewp-active-project")); } workspaceName.value = ""; await refreshWorkspaces("", {feedback: false}); workspaceStatus.textContent = "Saved work state removed."; workspaceAutosaveStatus.textContent = "Auto-save inactive: save or load a workspace first."; } catch (error) { workspaceStatus.textContent = error.message; } });
+deleteWorkspaceButton.addEventListener("click", () => {
+  const selectedWorkspace = selectedWorkspaceReference(), name = workspaceList.selectedOptions[0]?.dataset.name;
+  if (!selectedWorkspace || !name || workspaceExplicitSaveBusy || workspaceRestoreBusy || projectSwitchBusy) return;
+  const pl = document.documentElement.lang === "pl";
+  const dialog = document.createElement("dialog");
+  dialog.id = "remove-workspace-dialog";
+  dialog.className = "source-batch-dialog";
+  dialog.dataset.guiContent = "true";
+  dialog.setAttribute("aria-labelledby","remove-workspace-title");
+  const heading = document.createElement("h2"), warning = document.createElement("p"), report = document.createElement("div");
+  heading.id = "remove-workspace-title";
+  heading.textContent = pl ? `Usunąć zapis „${name}”?` : `Remove saved work “${name}”?`;
+  warning.textContent = pl ?
+    "Najpierw wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Usunięcie zapisu kasuje też jego pliki pośrednie, w tym szkice korekty i tłumaczenia, oraz dźwięk wyodrębniony z wideo. Pliki powiązane z innymi zapisami, oryginały, wyniki ASR i eksporty pozostaną na dysku." :
+    "Back up exported transcripts and translations first. Removing this save also deletes its intermediate files, including review and translation drafts, and audio extracted from videos. Files shared with other saves, originals, ASR results and exports stay on disk.";
+  report.setAttribute("role","status");
+  report.style.overflowWrap = "anywhere";
+  const buttons = document.createElement("div"), cancel = document.createElement("button"), confirm = document.createElement("button");
+  buttons.className = "stage-queue-controls";
+  cancel.type = confirm.type = "button";
+  cancel.textContent = pl ? "Anuluj" : "Cancel";
+  confirm.textContent = pl ? "Usuń zapis i jego pliki" : "Remove save and its files";
+  confirm.className = "danger";
+  confirm.id = "confirm-remove-workspace";
+  buttons.append(cancel,confirm);
+  dialog.append(heading,warning,report,buttons);
+  document.body.append(dialog);
+  let reload = false;
+  cancel.onclick = () => dialog.close();
+  dialog.oncancel = event => { if (cancel.disabled) event.preventDefault(); };
+  dialog.onclose = () => {
+    dialog.remove();
+    if (reload) {
+      window.sessionStorage.setItem("ewp-clear-after-reload", "1");
+      window.location.reload();
+    }
+  };
+  confirm.onclick = async () => {
+    if (!automaticRecoveryReady || workspaceRestoreBusy || workspaceExplicitSaveBusy || projectSwitchBusy ||
+        guiMediaImportBusy || guiResultImportBusy || guiBatchBusy || guiQueueStarting || pendingGuiResultFiles.length ||
+        guiQueueJobs.some(job => ["running","queued","cancel_requested"].includes(job.status)) ||
+        document.querySelector('[data-generation-busy="true"]')) {
+      report.textContent = pl ? "Zakończ bieżącą operację przed usunięciem zapisu." : "Finish the current operation before removing this save.";
+      return;
+    }
+    cancel.disabled = confirm.disabled = true;
+    report.textContent = pl ? "Sprawdzam powiązania plików…" : "Checking files shared with other saves…";
+    try {
+      await waitForWorkspaceAutosave();
+      await workspaceLocationWrites;
+      if (!await saveAutomaticWorkspace(true, true, true) || reviewDirty || translationReviewDirty ||
+          workspaceFingerprint() !== lastWorkspaceFingerprint)
+        throw new Error(workspaceAutosaveStatus.textContent);
+      workspaceExplicitSaveBusy = true;
+      const active = selectedWorkspace.key === activeWorkspaceKey;
+      const result = await workspacePost("/api/v1/workspaces/delete", {
+        workspace_id:selectedWorkspace.workspaceId, expected_name:name, active, confirmed:true
+      }, {storageDirectory:selectedWorkspace.storageDirectory, feedback:false});
+      if (active) {
+        reload = true;
+        automaticRecoveryReady = workspaceAutosave.checked = false;
+        activeWorkspaceId = activeWorkspaceKey = activeWorkspaceName = activeWorkspaceStorageDirectory = "";
+        localStorage.removeItem(reviewStorageKey);
+        localStorage.removeItem(translationReviewStorageKey);
+      }
+      confirm.remove();
+      cancel.textContent = pl ? "Zamknij" : "Close";
+      warning.remove();
+      heading.textContent = pl ? `Usunięto zapis „${name}”` : `Removed saved work “${name}”`;
+      report.textContent = pl ? `Liczba usuniętych plików roboczych: ${result.removed.length}.` : `Working files removed: ${result.removed.length}.`;
+      const line = text => { const p = document.createElement("p"); p.textContent = text; report.append(p); };
+      if (result.incomplete) line(pl ? "Nie udało się sprawdzić wszystkich zapisów. Zachowano wszystkie pliki robocze." : "Some saved work could not be checked. All working files were kept.");
+      for (const {name:file, workspaces} of result.retained) {
+        for (const other of workspaces) line(pl ? `Plik ${file} nie został usunięty, bo jest z nim powiązany zapis ${other}.` : `File ${file} was kept because it is linked to saved work ${other}.`);
+      }
+      for (const file of result.failed) line(pl ? `Nie udało się bezpiecznie usunąć pliku ${file}.` : `Could not safely remove ${file}.`);
+      if (!active) {
+        await refreshWorkspaces(activeWorkspaceKey, {feedback:false});
+        workspaceStatus.textContent = "Saved work state removed.";
+      }
+    } catch (error) { report.textContent = error.message; }
+    finally {
+      if (!reload) workspaceExplicitSaveBusy = false;
+      cancel.disabled = confirm.disabled = false;
+      cancel.focus();
+    }
+  };
+  dialog.showModal();
+  cancel.focus();
+});
 clearCurrentStateButton.addEventListener("click", async () => {
   if (!window.confirm("Clear the current queue and unsaved browser work, then start with a blank slate? Saved work states, transcripts, reviews, revisions, exports, and dictionaries will not be deleted. Active transcription must finish first.")) return;
   try {

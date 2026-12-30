@@ -292,6 +292,7 @@ def main():
             assert page.evaluate("guiQueueJobs.map(j=>j.status)") == ["staged"]
             assert not page.evaluate("collectPendingGuiMedia().length")
             assert page.evaluate("reviewDocument?.anchors[0].blocks[0].text") == edited
+            review = Path(page.evaluate("reviewDocument.review_path"))
             switch("Studio B")
             assert not page.evaluate("guiQueueJobs.length")
             assert not page.evaluate("reviewDocument || translationReview")
@@ -302,6 +303,67 @@ def main():
             switched("Studio B")
             assert page.evaluate("collectPendingGuiMedia().length") == 1
             assert "/api/v1/transcriptions/start" not in operations
+            from uuid import uuid4
+
+            catalog = args.root / "state" / "workstate"
+            original = next(catalog.glob("Studio A--*.workspace.json"))
+            copy = json.loads(original.read_text(encoding="utf-8"))
+            copy.update(name="Studio C", workspace_id=str(uuid4()))
+            duplicate = catalog / f"Studio C--{copy['workspace_id']}.workspace.json"
+            duplicate.write_text(json.dumps(copy), encoding="utf-8")
+            page.locator("#gui-locale").select_option("pl")
+            page.evaluate("()=>showGuiStage('saved')")
+            page.evaluate("()=>refreshWorkspaces()")
+            dialog = page.locator("#remove-workspace-dialog")
+
+            def select_for_removal(name):
+                page.wait_for_function(
+                    "name=>[...workspaceList.options].some(o=>o.dataset.name===name)", arg=name
+                )
+                page.evaluate(
+                    """name=>{
+                  const options = [...workspaceList.options];
+                  workspaceList.value = options.find(o=>o.dataset.name===name).value;
+                  workspaceList.dispatchEvent(new Event('change'));
+                  deleteWorkspaceButton.click();
+                }""",
+                    name,
+                )
+                assert name in dialog.inner_text()
+                assert "wyeksportowanych" in dialog.inner_text()
+
+            def remove_selected(shared=False):
+                dialog.locator("#confirm-remove-workspace").click()
+                dialog.locator("button").first.wait_for()
+                page.wait_for_function(
+                    "()=>!document.querySelector('#remove-workspace-dialog button').disabled"
+                )
+                assert "Usunięto zapis" in dialog.inner_text(), dialog.inner_text()
+                if shared:
+                    assert f"Plik {review.name} nie został usunięty" in dialog.inner_text()
+                    assert "powiązany zapis Studio C" in dialog.inner_text()
+                dialog.locator("button").first.click()
+
+            select_for_removal("Studio A")
+            page.keyboard.press("Escape")
+            dialog.wait_for(state="detached")
+            assert review.is_file()
+            select_for_removal("Studio A")
+            remove_selected(shared=True)
+            dialog.wait_for(state="detached")
+            assert review.is_file()
+            select_for_removal("Studio C")
+            remove_selected()
+            dialog.wait_for(state="detached")
+            assert result.exists() and path.exists() and not review.exists()
+            assert page.evaluate("activeWorkspaceName") == "Studio B"
+            select_for_removal("Studio B")
+            with page.expect_navigation():
+                remove_selected()
+            ready()
+            assert page.evaluate("activeWorkspaceName") not in {"Studio A", "Studio B"}
+            assert not page.evaluate("collectPendingGuiMedia().length")
+            assert not list((args.root / "state" / "workstate").glob("Studio*.workspace.json"))
         elif args.phase == "drop":
             # The WebView2 host resolves file objects to filesystem paths. Use
             # synthetic responses here to check that no recording body is uploaded.

@@ -806,6 +806,21 @@ class GuiWorkspaceLocations:
             )
             _write_private_json(self.path, record.model_dump(mode="json"))
 
+    def complete_for_cleanup(self) -> bool:
+        """A missing drive or a truncated catalog history prevents artifact deletion."""
+        with self._lock:
+            if self.path.is_symlink():
+                return False
+            if not self.path.exists():
+                return True
+            try:
+                if self.path.stat().st_size > 262_144:
+                    return False
+                saved = GuiWorkspaceLocationState.model_validate_json(self.path.read_bytes())
+                return len(saved.catalogs) < 20 and saved.catalogs == self.available().catalogs
+            except (OSError, ValueError):
+                return False
+
     def available(self) -> GuiWorkspaceLocationState:
         with self._lock:
             old = self._read()

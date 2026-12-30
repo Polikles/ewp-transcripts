@@ -821,7 +821,6 @@ function guiPolishDynamicText(text) {
     [/^(\d+) unreferenced managed source cop(?:y|ies) permanently deleted\. Publication artifacts were not changed\.$/, 'Trwale usunięto nieużywane kopie źródeł: $1. Pliki publikacji pozostały bez zmian.'],
     [/^Select (.+) for permanent managed-source cleanup$/, 'Zaznacz $1 do trwałego usunięcia kopii źródłowej'],
     [/^Select (.+) for a future bulk (.+) operation$/, 'Zaznacz $1 do działania zbiorczego w tej kolejce'],
-    [/^Remove (.+)\? This deletes only its saved workspace JSON, not transcripts, reviews, exports, or dictionaries\.$/, 'Usunąć $1? Usunięty zostanie tylko zapis stanu pracy w JSON. Transkrypcje, szkice, eksporty i słowniki pozostaną bez zmian.'],
     [/^Permanently delete (\d+) selected unreferenced managed source cop(?:y|ies)\? This cannot be undone by EWP Transcriber\. Confirm that this output directory and any separate workspace catalogs are backed up\.$/, 'Trwale usunąć zaznaczone nieużywane kopie źródłowe: $1? EWP Transcriber nie może cofnąć tej operacji. Potwierdź wykonanie kopii zapasowej katalogu wyników i katalogów zapisów pracy.'],
     [/^(\d+) saved results? added\.\s*(.*)$/, 'Dodano zapisane wyniki: $1. $2'],
 

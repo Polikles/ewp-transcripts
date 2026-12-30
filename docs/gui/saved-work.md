@@ -103,7 +103,11 @@ The workspace JSON contains references, hashes, options and workflow identity, n
 
 ## 4. Inspect cleanup before deleting
 
-Remove selected work state deletes only that workspace manifest. Clear current work state forgets inactive in-memory/browser workflow state after confirmation; it refuses while active work is running. Neither deletes published revisions/exports or all source media.
+Back up exported transcripts and translations before removing a save. Check the project name in the confirmation dialog. Removal deletes the save, associated intermediate files (including drafts and revisions) and extracted video audio. Original media, ASR results and exports stay on disk. Removing the active project also closes its queue.
+
+EwP checks known save catalogs and lists each shared file with the names of the other saves using it. If the check is incomplete, all working files stay on disk. Cleanup covers only recognized, unchanged files created by EwP. Legacy and custom files stay in place. Check copies of saves outside known catalogs separately.
+
+**Clear current work state** clears the current queue and forms after confirmation. It leaves saved projects and their files intact. Finish active processing first.
 
 Managed source copies inventory lists app-owned durable copies and why each is retained. Preview deletion only for unreferenced copies, inspect the plan, then confirm explicitly. Current work, known saved catalogs and lineage references protect files. Other catalogs outside those known to this operation must be audited separately. This is separate from temporary-workdir cleanup in Settings; it does not delete original external recordings or model caches.
 

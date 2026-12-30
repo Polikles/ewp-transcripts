@@ -105,7 +105,11 @@ JSON obszaru zawiera odwołania, hashe, opcje i tożsamość etapów, a nie bajt
 
 ## 4. Sprawdź porządkowanie przed usunięciem
 
-Usunięcie wybranego zapisu kasuje wyłącznie jego manifest. Wyczyść bieżący stan pracy zapomina nieaktywny stan interfejsu i pamięci po potwierdzeniu. Nie działa w czasie aktywnego przetwarzania. Żadna z tych czynności nie usuwa opublikowanych rewizji, eksportów ani wszystkich mediów.
+Przed usunięciem zapisu wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Sprawdź nazwę projektu w oknie potwierdzenia. Po zatwierdzeniu program usuwa zapis, powiązane z nim pliki pośrednie (także szkice i rewizje) oraz dźwięk wyodrębniony z wideo. Zachowuje źródła, wyniki ASR i eksporty. Potwierdzenie usunięcia aktywnego projektu zamyka jego kolejkę.
+
+Program sprawdza powiązania w znanych katalogach zapisów. Przy współdzielonym pliku wyświetla jego nazwę i nazwę innego zapisu. Gdy nie może sprawdzić wszystkich zapisów, pozostawia pliki robocze na dysku. Usuwa tylko rozpoznane, niezmienione pliki programu. Pliki w starszych i własnych lokalizacjach pozostają na dysku. Kopie zapisów poza znanymi katalogami sprawdź samodzielnie.
+
+Opcja **Wyczyść bieżący stan pracy** czyści bieżącą kolejkę i formularze po potwierdzeniu. Zachowuje zapisane projekty i ich pliki. Przed jej użyciem zakończ przetwarzanie.
 
 Spis zarządzanych kopii źródeł pokazuje trwałe kopie programu i powód ich zachowania. Przygotuj podgląd usuwania tylko nieużywanych kopii, sprawdź plan i jawnie potwierdź. Bieżąca praca, znane katalogi zapisów i odwołania etapów chronią pliki. Inne katalogi poza znanymi tej operacji trzeba sprawdzić osobno. To osobna funkcja od czyszczenia tymczasowych katalogów w Ustawieniach. Nie kasuje zewnętrznych oryginałów ani modeli.
 

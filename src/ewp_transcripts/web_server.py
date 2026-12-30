@@ -73,6 +73,7 @@ from ewp_transcripts.web_jobs import (
 from ewp_transcripts.web_media import GuiMediaController, media_byte_range
 from ewp_transcripts.web_plan_state import GuiPlanSnapshot, plan_snapshot, remap_plan
 from ewp_transcripts.web_profiles import PROFILE_LIMIT, GuiProfileController
+from ewp_transcripts.web_project_cleanup import delete_project_save
 from ewp_transcripts.web_projects import GuiProjects
 from ewp_transcripts.web_recovery import GuiStartupRecovery
 from ewp_transcripts.web_restore import GuiRestoreProgress
@@ -1788,17 +1789,40 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         self.server.gui_restore.finish(restore_id, succeeded=succeeded)
                 elif path == "/api/v1/workspaces/delete":
                     identifier = str(document.get("workspace_id", ""))
-                    workspaces.delete(identifier)
-                    recovery = getattr(self.server, "gui_startup_recovery", None)
-                    if isinstance(recovery, GuiStartupRecovery):
+                    if document.get("confirmed") is not True:
+                        raise ValueError("Confirm removal of the selected saved work state.")
+                    if self.server.gui_correction_batch.active():
+                        raise ValueError("Finish or pause correction before deleting a project.")
+                    recovery = self.server.gui_startup_recovery
+                    queue = self.server.gui_transcriptions
+                    active = document.get("active") is True
+                    with (
+                        queue.replace_inactive_project() if active else nullcontext(),
+                        recovery.lock,
+                    ):
                         reference = recovery.reference()
-                        if (
+                        matches = bool(
                             reference
                             and reference["workspace_id"] == identifier
-                            and reference["storage_directory"] == storage_directory
-                        ):
+                            and self.server.workspace_controller(
+                                reference["storage_directory"]
+                            ).state_directory
+                            == workspaces.state_directory
+                        )
+                        if matches != active:
+                            raise ValueError("The active workspace has changed. Refresh the list.")
+                        payload = delete_project_save(
+                            workspaces,
+                            identifier,
+                            str(document.get("expected_name", "")),
+                            tuple(
+                                item
+                                for _, _, item in self.server.workspace_catalogs(storage_directory)
+                            ),
+                            complete=self.server.gui_workspace_locations.complete_for_cleanup(),
+                        )
+                        if active:
                             recovery.forget()
-                    payload = {"deleted": True}
                 else:
                     self._write_response(
                         _json_response(
