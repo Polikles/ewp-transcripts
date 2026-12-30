@@ -565,6 +565,7 @@ class LocalGuiServer(ThreadingHTTPServer):
         self.gui_dependencies_tested = False
         self.gui_openrouter_api_key = ""
         self.gui_credentials = OSCredentialStore()
+        self.gui_auto_use_saved_key = True
         self.gui_openrouter_api_key_env = application_config.correction.openrouter_api_key_env
         super().__init__((config.host, config.port), LocalGuiRequestHandler)
         self.gui_transcriptions = GuiTranscriptionQueue(
@@ -664,6 +665,23 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
     server_version = "EWPTranscriberGUI"
     sys_version = ""
     _security_headers: ClassVar[dict[str, str]] = SECURITY_HEADERS
+
+    def _text_provider_key(self, provider: str, endpoint: str, *, requested: bool) -> str:
+        """Resolve a saved key only for a user-requested OpenRouter operation."""
+        if provider != "openrouter":
+            return ""
+        key = self.server.gui_openrouter_api_key
+        if key or not requested or not self.server.gui_auto_use_saved_key:
+            return key
+        # A custom or restored endpoint must never opt itself into saved credentials.
+        if endpoint.strip().rstrip("/").lower() not in {
+            "https://openrouter.ai/api/v1",
+            "https://eu.openrouter.ai/api/v1",
+            "https://us.openrouter.ai/api/v1",
+        }:
+            return ""
+        environment_key = os.environ.get(self.server.gui_openrouter_api_key_env, "").strip()
+        return environment_key or self.server.gui_credentials.perform("use")
 
     def _runtime_control(self, *, stop: bool) -> None:
         from ewp_transcripts.web_runtime import runtime_authorized, runtime_status
@@ -1789,6 +1807,8 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 if path.endswith("/check") and document.get("api_key"):
                     key = validate_api_key(document["api_key"])
                 elif path.endswith("/check") and not key:
+                    if not self.server.gui_auto_use_saved_key:
+                        raise ValueError("Enter a session key or choose Use saved key.")
                     key = self.server.gui_credentials.perform("use")
                     loaded_saved_key = True
                 speech_payload = (
@@ -1796,7 +1816,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     if path.endswith("/check")
                     else self.server.gui_speech.refresh(document.get("items", []))
                 )
-                if loaded_saved_key:
+                if loaded_saved_key and self.server.gui_auto_use_saved_key:
                     self.server.gui_openrouter_api_key = key
                 speech_payload = {**speech_payload, "loaded_saved_key": loaded_saved_key}
                 self._write_response(_json_response(HTTPStatus.OK, speech_payload))
@@ -1845,6 +1865,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 else:
                     raise ValueError("Unknown credential action.")
                 self.server.gui_openrouter_api_key = key
+                self.server.gui_auto_use_saved_key = action not in {"remove", "clear-session"}
                 self._write_response(
                     _json_response(
                         HTTPStatus.OK,
@@ -2185,7 +2206,11 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         allow_remote_endpoint=document.get("allow_remote_endpoint") is True,
                         provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
-                        api_key=self.server.gui_openrouter_api_key,
+                        api_key=self._text_provider_key(
+                            str(document.get("provider", "")),
+                            str(document.get("endpoint", "")),
+                            requested=True,
+                        ),
                     )
                 else:
                     payload = self.server.gui_corrections.generate(
@@ -2203,7 +2228,12 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         allow_remote_endpoint=document.get("allow_remote_endpoint") is True,
                         provider_route=str(document.get("provider_route", "")),
                         reasoning_max_tokens=reasoning,
-                        api_key=self.server.gui_openrouter_api_key,
+                        api_key=self._text_provider_key(
+                            str(document.get("provider", "")),
+                            str(document.get("endpoint", "")),
+                            requested=document.get("confirmed") is True
+                            and document.get("allow_cloud") is True,
+                        ),
                     )
                     self.server.gui_transcriptions.clear_workflow_error(
                         str(document.get("result_path", "")), "correction"
@@ -2270,7 +2300,12 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 model = str(document.get("model", ""))
                 endpoint = str(document.get("endpoint", ""))
                 allow_remote_endpoint = document.get("allow_remote_endpoint") is True
-                api_key = self.server.gui_openrouter_api_key
+                api_key = self._text_provider_key(
+                    provider_name,
+                    endpoint,
+                    requested=path.endswith("/check")
+                    or (document.get("confirmed") is True and document.get("allow_cloud") is True),
+                )
                 if path == "/api/v1/translations/check":
                     payload = self.server.gui_translations.check_provider(
                         provider_name=provider_name,
@@ -2753,9 +2788,21 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     allow_cloud = document.get("cloud_confirmed") is True
                     start_token_value = document.get("cloud_consent_token")
                     start_token = start_token_value if isinstance(start_token_value, str) else ""
-                    cloud_key = self.server.gui_transcriptions.cloud_start_key(
-                        allow_cloud=allow_cloud, token=start_token
-                    )
+                    loaded_saved_key = False
+                    try:
+                        cloud_key = self.server.gui_transcriptions.cloud_start_key(
+                            allow_cloud=allow_cloud, token=start_token
+                        )
+                    except GuiCloudKeyRequired:
+                        # The queue checks the current, one-use upload grant before
+                        # reporting a missing key. Never access the store for local jobs.
+                        if not self.server.gui_auto_use_saved_key:
+                            raise
+                        try:
+                            cloud_key = self.server.gui_credentials.perform("use")
+                        except ValueError as error:
+                            raise GuiCloudKeyRequired(str(error)) from None
+                        loaded_saved_key = True
                     if cloud_key is not None:
                         try:
                             self.server.gui_speech.check_key(cloud_key)
@@ -2765,6 +2812,13 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                                 "Check the key and connection; no audio was sent."
                             ) from None
                     with self.server.gui_batch_admission:
+                        if loaded_saved_key:
+                            if (
+                                not self.server.gui_auto_use_saved_key
+                                or self.server.gui_openrouter_api_key
+                            ):
+                                raise GuiCloudPreflightFailed("The active key changed. Try again.")
+                            self.server.gui_openrouter_api_key = cloud_key or ""
                         if self.server.gui_correction_batch.active(local_only=True):
                             raise GuiCloudPreflightFailed(
                                 "Pause or finish local correction before starting transcription."
@@ -3420,13 +3474,20 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                                 settings,
                                 confirmed=confirmed,
                                 allow_remote_endpoint=remote,
-                                api_key=self.server.gui_openrouter_api_key,
+                                api_key=self._text_provider_key(
+                                    settings.provider, settings.endpoint, requested=confirmed
+                                ),
                             )
                         else:
+                            saved = batch.status().get("settings", {})
                             batch.resume(
                                 confirmed=confirmed,
                                 allow_remote_endpoint=remote,
-                                api_key=self.server.gui_openrouter_api_key,
+                                api_key=self._text_provider_key(
+                                    saved.get("provider", ""),
+                                    saved.get("endpoint", ""),
+                                    requested=confirmed,
+                                ),
                             )
                 payload = batch.status()
         except (ApplicationError, OSError, ValueError) as error:

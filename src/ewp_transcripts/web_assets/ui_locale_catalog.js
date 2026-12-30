@@ -2022,6 +2022,9 @@ guiPolishErrorDescriptions.set("MULTIPLE_AUDIO_STREAMS","Plik ma kilka strumieni
 // Native workflow acceptance follow-up; final EN–PL terminology approval stays separate.
 for(const [en,pl] of [
   ["Add files","Dodaj pliki"], ["process","przetwórz"],
+  ["OpenRouter checks and authorized jobs use the saved key when no session or environment key is available. Clearing the session disables automatic use until you activate a key or restart.", "Sprawdzenie połączenia i zatwierdzone zadania OpenRouter korzystają z zapisanego klucza, gdy nie ma klucza sesji ani zmiennej środowiskowej. Wyczyszczenie sesji wyłącza automatyczne użycie do aktywacji klucza lub restartu."],
+  ["Enter a session key or choose Use saved key.", "Wprowadź klucz sesji lub wybierz Użyj zapisanego klucza."],
+  ["The active key changed. Try again.", "Aktywny klucz się zmienił. Spróbuj ponownie."],
   ["Selected:", "Wybrano:"],
   ["Review the processing plan before adding these jobs to the queue.","Sprawdź plan przetwarzania przed dodaniem zadań do kolejki."],
   ["Drop recordings or saved results here, or click to choose files.","Upuść tu nagrania lub zapisane wyniki albo kliknij, aby wybrać pliki."],

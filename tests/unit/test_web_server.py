@@ -1591,18 +1591,20 @@ def test_restored_cloud_job_requires_fresh_http_consent_even_if_start_boolean_is
     result = tmp_path / "episode_results.json"
     workflows = GuiWorkflowController()
     seen = []
-    active_key = {"value": ""}
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
     key_check = Mock(return_value={"status": "ok"})
     queue = GuiTranscriptionQueue(
         config=ApplicationConfig(),
-        api_key_provider=lambda: active_key["value"],
+        api_key_provider=lambda: handler.server.gui_openrouter_api_key,
         service=lambda path, **kw: seen.append(kw) or SimpleNamespace(result_path=result),
     )
-    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
     handler.server = SimpleNamespace(
         server_port=8765,
         gui_csrf_token="expected",
         gui_transcriptions=queue,
+        gui_openrouter_api_key="",
+        gui_auto_use_saved_key=True,
+        gui_credentials=Mock(),
         gui_speech=SimpleNamespace(check_key=key_check),
         gui_batch_admission=threading.Lock(),
         gui_correction_batch=SimpleNamespace(active=lambda **_: False),
@@ -1675,17 +1677,21 @@ def test_restored_cloud_job_requires_fresh_http_consent_even_if_start_boolean_is
         token = post("cloud-consent", {"cloud_confirmed": True, "cloud_job_ids": [job.job_id]})[1][
             "cloud_consent_token"
         ]
+        handler.server.gui_credentials.perform.assert_not_called()
+        handler.server.gui_credentials.perform.side_effect = ValueError("No saved key.")
         status, payload = post("start", {"cloud_confirmed": True, "cloud_consent_token": token})
         assert status == 400 and payload["error"]["code"] == "GUI_OPENROUTER_KEY_REQUIRED"
         key_check.assert_not_called()
         assert not seen and queue.jobs()[0].status == "staged" and not result.exists()
-        active_key["value"] = "fake-key"
+        handler.server.gui_credentials.perform.side_effect = None
+        handler.server.gui_credentials.perform.return_value = "fake-key"
         token = post("cloud-consent", {"cloud_confirmed": True, "cloud_job_ids": [job.job_id]})[1][
             "cloud_consent_token"
         ]
         key_check.side_effect = ValueError("synthetic invalid key")
         status, payload = post("start", {"cloud_confirmed": True, "cloud_consent_token": token})
         assert status == 400 and payload["error"]["code"] == "GUI_OPENROUTER_PREFLIGHT_FAILED"
+        assert not handler.server.gui_openrouter_api_key
         assert not seen and queue.jobs()[0].status == "staged" and not result.exists()
         key_check.side_effect = None
         token = post("cloud-consent", {"cloud_confirmed": True, "cloud_job_ids": [job.job_id]})[1][
@@ -1693,6 +1699,7 @@ def test_restored_cloud_job_requires_fresh_http_consent_even_if_start_boolean_is
         ]
         assert post("start", {"cloud_confirmed": True, "cloud_consent_token": token})[0] == 202
         assert key_check.call_count == 2
+        assert handler.server.gui_openrouter_api_key == "fake-key"
         deadline = time.monotonic() + 2
         while not seen and time.monotonic() < deadline:
             time.sleep(0.005)
@@ -1903,6 +1910,7 @@ def test_explicit_key_check_loads_saved_key_only_when_needed_and_after_success(m
         server_port=8765,
         gui_csrf_token="expected",
         gui_speech=speech,
+        gui_auto_use_saved_key=True,
         gui_openrouter_api_key="session-fake-key" if source == "session" else "",
         gui_openrouter_api_key_env="EWP_TEST_ONLY_KEY",
         gui_credentials=store,
@@ -1933,6 +1941,76 @@ def test_explicit_key_check_loads_saved_key_only_when_needed_and_after_success(m
         store.perform.assert_called_once_with("use")
     if source == "stored":
         assert handler.server.gui_openrouter_api_key == "stored-fake-key"
+
+
+@pytest.mark.parametrize("stage", ["translations", "corrections"])
+@pytest.mark.parametrize(
+    "source",
+    ["stored", "session", "environment", "absent", "unavailable", "clear-session", "remove"],
+)
+def test_text_connection_respects_credential_choice(monkeypatch, stage, source):
+    from ewp_transcripts.credentials import CredentialStoreError
+
+    handler = LocalGuiRequestHandler.__new__(LocalGuiRequestHandler)
+    store = Mock()
+    store.perform.return_value = "stored-fake-key"
+    if source in {"absent", "unavailable"}:
+        store.perform.side_effect = CredentialStoreError("No saved key available")
+    if source == "remove":
+        store.perform.return_value = ""
+    provider = Mock(check_provider=Mock(return_value={"model": "fixture"}))
+    monkeypatch.setenv("EWP_TEST_ONLY_KEY", "env-fake-key" if source == "environment" else "")
+    handler.server = SimpleNamespace(
+        server_port=8765,
+        gui_csrf_token="expected",
+        gui_corrections=provider,
+        gui_translations=provider,
+        gui_openrouter_api_key="session-fake-key" if source == "session" else "",
+        gui_openrouter_api_key_env="EWP_TEST_ONLY_KEY",
+        gui_auto_use_saved_key=True,
+        gui_credentials=store,
+    )
+
+    def post(path, document):
+        body = json.dumps(document).encode()
+        handler.path = "/api/v1/" + path
+        handler.headers = Message()
+        handler.headers["Host"] = "127.0.0.1:8765"
+        handler.headers["Origin"] = "http://127.0.0.1:8765"
+        handler.headers["Content-Length"] = str(len(body))
+        handler.headers["X-EWP-CSRF"] = "expected"
+        handler.rfile = BytesIO(body)
+        handler._write_response = Mock()
+        handler.do_POST()
+        response = handler._write_response.call_args.args[0]
+        assert b"fake-key" not in response.body
+        return response.status
+
+    if source in {"clear-session", "remove"}:
+        assert post("credentials/openrouter", {"action": source}) == 200
+        store.reset_mock()
+    endpoint = "https://openrouter.ai/api/v1"
+    assert handler._text_provider_key("ollama", endpoint, requested=True) == ""
+    if source != "session":
+        assert not handler._text_provider_key("openrouter", endpoint, requested=False)
+        assert not handler._text_provider_key("openrouter", endpoint + ".invalid", requested=True)
+    store.perform.assert_not_called()
+    status = post(stage + "/check", {"provider": "openrouter", "endpoint": endpoint})
+    if source in {"absent", "unavailable"}:
+        assert status == 400
+        provider.check_provider.assert_not_called()
+    else:
+        assert status == 200
+        expected = {
+            "stored": "stored-fake-key",
+            "session": "session-fake-key",
+            "environment": "env-fake-key",
+        }.get(source, "")
+        assert provider.check_provider.call_args.kwargs["api_key"] == expected
+    if source in {"stored", "absent", "unavailable"}:
+        store.perform.assert_called_once_with("use")
+    else:
+        store.perform.assert_not_called()
 
 
 @pytest.mark.parametrize("token", ["expected", "wrong"])

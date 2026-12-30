@@ -80,7 +80,7 @@ Select a listed workspace and Load selected work state, or open its manifest fil
 
 Selected files are retained even before planning, including multiple speaker tracks for one episode. Loading restores files and settings without planning. Click Plan processing explicitly, then review and confirm the plan before Add to queue. Selecting the same named file with the same content again does not duplicate it. Distinct content may need a distinct recording ID. Older saves without durable pending-selection metadata may require selecting the original files again.
 
-Credentials and upload/manual-verification checkboxes are excluded. Re-enter or explicitly load the OpenRouter key if the server no longer has one, then give fresh cloud consent. A key still present in the same server process is independent of loading work. Missing paths remain a recovery issue; a saved manifest is not an embedded copy of every file.
+Credentials and upload/manual-verification checkboxes are excluded. OpenRouter can use a key saved in the OS store. Give fresh cloud consent. A key still present in the same server process is independent of loading work. Missing paths remain a recovery issue; a saved manifest is not an embedded copy of every file.
 
 ## Back up or move a project
 

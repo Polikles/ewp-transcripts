@@ -26,7 +26,7 @@ Run the explicit model setup command for your system after accepting required mo
 
 ## OpenRouter missing key, consent or word times
 
-Before Start queue, enter a key or Use saved key; checking a typed key alone does not activate it. Give fresh consent for current cloud jobs. Neither consent nor a key is embedded in saved work. In a mixed queue, missing/invalid cloud authorization blocks all staged work before processing.
+The application uses a saved OpenRouter key automatically when needed. After clearing the session, choose **Use saved key** or enter a session key. Checking a typed key alone does not activate it. Give fresh consent for current cloud jobs. Saved work excludes keys and consent. Missing or invalid authorization blocks a mixed queue before processing.
 
 An ASR response without word timestamps cannot complete subtitles. It is a provider/model/endpoint response issue, not a missing workspace input path. Refresh model availability/prices, check credits and choose a supported timed-word path/model before explicit retry. OpenRouter controls ASR routing. The app requests and validates word times but cannot pin the downstream provider. Changing models can cost money; no automatic paid fallback is performed. Keep failed JSON; deleting it does not repair provider timing.
 

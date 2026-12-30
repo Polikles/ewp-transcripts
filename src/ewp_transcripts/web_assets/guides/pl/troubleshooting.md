@@ -26,7 +26,7 @@ Po zaakceptowaniu wymaganych warunków uruchom jawne przygotowanie modeli dla sw
 
 ## OpenRouter: brak klucza, zgody albo czasów słów
 
-Przed uruchomieniem kolejki wpisz klucz lub użyj zapisanego. Sam test wpisanego klucza go nie aktywuje. Zaznacz nową zgodę dla obecnych zadań chmurowych. Klucz i zgoda nie są częścią zapisu pracy. Brak lub błędne uwierzytelnienie chmury blokuje całą kolejkę mieszaną przed przetwarzaniem.
+Program automatycznie używa zapisanego klucza OpenRouter, gdy jest potrzebny. Po wyczyszczeniu sesji wybierz **Użyj zapisanego klucza** lub ustaw klucz sesji. Sam test wpisanego klucza go nie aktywuje. Zaznacz nową zgodę dla obecnych zadań chmurowych. Klucz i zgoda nie są częścią zapisu pracy. Brak lub błędne uwierzytelnienie chmury blokuje całą kolejkę mieszaną przed przetwarzaniem.
 
 Odpowiedź ASR bez czasów słów nie pozwala przygotować napisów. To problem odpowiedzi modelu, dostawcy lub punktu końcowego, a nie brak ścieżki wejściowej obszaru. Odśwież dostępność modeli i ceny, sprawdź środki i wybierz obsługiwaną ścieżkę lub model ze znacznikami słów przed jawnym ponowieniem. OpenRouter steruje routingiem ASR. Program żąda i sprawdza rzeczywiste czasy słów, ale nie może przypiąć dostawcy. Zmiana modelu może kosztować; nie ma automatycznego płatnego przełączania. Zachowaj JSON błędu; jego usunięcie nie naprawi odpowiedzi dostawcy.
 

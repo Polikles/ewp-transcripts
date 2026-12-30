@@ -81,7 +81,7 @@ Wybierz obszar z listy i wczytaj stan albo otwórz jego plik manifestu. Okno pos
 
 Nowe zapisy przechowują również pliki wybrane przed planowaniem, w tym wiele ścieżek mówców jednego odcinka. Wczytanie przywraca pliki i ustawienia bez planowania. Kliknij jawnie Zaplanuj przetwarzanie, a potem sprawdź i potwierdź plan przed dodaniem. Ponowny wybór pliku o tej samej nazwie i treści nie tworzy duplikatu. Inna treść może wymagać odrębnego ID. Starsze zapisy bez trwałych danych wyboru mogą wymagać ponownego wskazania oryginałów.
 
-Klucze i zgody na wysłanie lub ręczną weryfikację nie są zapisywane. Wprowadź albo jawnie wczytaj klucz OpenRouter, jeśli serwer już go nie ma, i zaznacz nową zgodę dla chmury. Klucz nadal obecny w tej samej sesji serwera jest niezależny od wczytania pracy. Brakujące ścieżki trzeba odtworzyć; sam manifest nie zawiera wszystkich plików.
+Klucze i zgody na wysłanie lub ręczną weryfikację nie są zapisywane. Program może użyć klucza OpenRouter zapisanego w systemie. Zaznacz nową zgodę dla chmury. Klucz nadal obecny w tej samej sesji serwera jest niezależny od wczytania pracy. Brakujące ścieżki trzeba odtworzyć; sam manifest nie zawiera wszystkich plików.
 
 ## Kopia zapasowa i przenoszenie projektu
 

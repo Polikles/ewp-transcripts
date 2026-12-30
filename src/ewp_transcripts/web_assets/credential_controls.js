@@ -42,7 +42,7 @@ document.querySelector("#openrouter-key-dialog-status").after(credentialFooter);
 const credentialSettings = document.createElement("div");
 credentialSettings.id = "gui-credentials";
 credentialSettings.innerHTML = `<h3>OpenRouter API key</h3>
-  <p class="field-hint">One key is shared by ASR, correction and translation. OS storage is optional. If no secure store is available, use a session-only key. After restarting, check the connection to load a saved key, or choose Use saved OpenRouter key.</p>`;
+  <p class="field-hint">OpenRouter checks and authorized jobs use the saved key when no session or environment key is available. Clearing the session disables automatic use until you activate a key or restart.</p>`;
 const credentialSettingsButton = document.createElement("button");
 credentialSettingsButton.type = "button";
 credentialSettingsButton.textContent = "Manage OpenRouter key";
