@@ -18,6 +18,11 @@ Instalacja zarządzana domyślnie wypełnia katalog wyników folderem `outputs` 
 
 ## 2. Zapisz bieżący stan pracy
 
+Jeśli planowanie odrzuci ID nagrania, możesz zapisać wybór, zamknąć program i wrócić
+do edycji ID w zapisie w formacie 6. Nadaj nagraniom różne ID bez znaków zastrzeżonych
+albo usuń błędną pozycję z listy. Przed dodaniem nagrań do kolejki zaplanuj je ponownie.
+Jeśli nie uda się zapisać pracy na dysku, okno pozostanie otwarte.
+
 Zaznaczenie pozycji na liście wybiera cel jawnego zapisu lub wczytania. Nie zmienia aktywnego
 obszaru pracy. Autozapis i zapis przy zamykaniu nadal używają jego nazwy oraz katalogu,
 aż jawnie zapiszesz lub wczytasz inny obszar. Dotyczy to też opcji „Zapisz jako nowy obszar pracy”.

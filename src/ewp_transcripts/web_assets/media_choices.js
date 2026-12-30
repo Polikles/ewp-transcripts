@@ -106,12 +106,21 @@ function appendStreamChoice(host,file,disabled=false) {
   select.addEventListener("change",()=>{file.stream_index=select.value==="" ? undefined : Number(select.value);invalidateMediaPlan();});
   label.append(select);host.append(warning,label);
 }
+function recordingIdFields(value) {
+  if (!value) return {};
+  // Keep the text editable across restarts. Planning still validates the submitted ID.
+  const invalid = /[\x00-\x1f<>:"/\\|?*]|[. ]$/.test(value) ||
+    /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(value);
+  return invalid ? {recording_id_draft:value} : {recording_id:value};
+}
 function appendGuiMediaControls(row,episode) {
   for(const file of episode.files) appendStreamChoice(row,file,file.staged || guiBatchBusy);
   if(episode.files.some(file=>file.needs_recording_id || file.recording_id)) {
     const label=document.createElement("label");label.textContent="Recording ID (distinct for same-name recordings)";
     const input=document.createElement("input");input.maxLength=100;input.value=episode.files[0].recording_id || "";input.disabled=episode.files.some(file=>file.staged) || guiBatchBusy;
-    input.addEventListener("input",()=>{episode.files.forEach(file=>file.recording_id=input.value.trim());invalidateMediaPlan();});label.append(input);row.append(label);
+    const markInvalid=()=>input.setAttribute("aria-invalid",String(Boolean(recordingIdFields(input.value.trim()).recording_id_draft)));
+    markInvalid();
+    input.addEventListener("input",()=>{episode.files.forEach(file=>file.recording_id=input.value.trim());markInvalid();invalidateMediaPlan();});label.append(input);row.append(label);
   }
 }
 function drawMediaOptions() {

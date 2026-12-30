@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument(
         "--phase",
-        choices=["save", "restore", "variations", "race", "tracks", "editors"],
+        choices=["save", "restore", "variations", "race", "tracks", "editors", "rejection"],
         required=True,
     )
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
@@ -111,6 +111,59 @@ def main():
                     translationReviewContext());
                 return saved.units[0].target_text==='Abc';
             }""")
+        elif args.phase == "rejection":
+            paths = []
+            for index in (1, 2):
+                folder = args.root / str(index)
+                folder.mkdir()
+                path = folder / "Lecture.wav"
+                with wave.open(str(path), "wb") as audio:
+                    audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                    audio.writeframes(bytes([index, 0]) * 16000)
+                paths.append(str(path))
+            page.locator("#workflow input[type=file]").set_input_files(paths)
+            ready()
+            plan = page.locator("#workflow button[value=dry-run]")
+            plan.click()
+            ready()
+            status = page.locator("#operation-status")
+            assert "GUI_RECORDING_ID_COLLISION" in status.inner_text(), status.inner_text()
+            ids = page.locator("#gui-audio-choices input:not([type])")
+            ids.first.fill("Part:1")
+            ids.last.fill("Part-2")
+            plan.click()
+            ready()
+            assert "GUI_PATH_REJECTED" in status.inner_text(), status.inner_text()
+            assert page.evaluate("()=>saveAutomaticWorkspace(true)")
+            page.evaluate("()=>document.querySelector('#save-workspace').click()")
+            page.wait_for_function("()=>!workspaceExplicitSaveBusy")
+            assert page.evaluate("()=>Boolean(activeWorkspaceId)")
+            assert page.evaluate("collectSavedGuiPlans().length") == 0
+            close_ready("bad-id")
+            page.reload()
+            ready()
+            assert ids.first.input_value() == "Part:1"
+            assert ids.last.input_value() == "Part-2"
+            assert ids.first.get_attribute("aria-invalid") == "true"
+            ids.first.fill("Part-1")
+            assert page.evaluate("()=>saveAutomaticWorkspace(true)")
+            assert ids.first.evaluate("node=>node===document.activeElement")
+            plan.click()
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == 2, status.inner_text()
+            page.evaluate("""()=>{
+                window.originalPost=workspacePost;
+                workspacePost=async (path,...args)=>{
+                  if (path.endsWith('/save')) throw new Error('test write failure');
+                  return window.originalPost(path,...args);
+                };
+                window.testReceive({data:{type:'prepare-close',id:'disk-full'}});
+            }""")
+            page.wait_for_function("()=>window.testReplies.some(r=>r.id==='disk-full')")
+            assert not page.evaluate("window.testReplies.find(r=>r.id==='disk-full').ok")
+            assert ids.first.input_value() == "Part-1"
+            page.evaluate("()=>{workspacePost=window.originalPost}")
+            close_ready("recovered")
         elif args.phase == "tracks":
             picker = page.locator("#workflow input[type=file]")
             for prefix, selected in [("s3e01", 4), ("s3e02", 3), ("s3e03", 2)]:

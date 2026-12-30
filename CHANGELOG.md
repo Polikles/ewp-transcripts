@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Preserve unfinished recording IDs in saved work after a rejected plan. Edit the ID after reopening, then plan again. Closing waits for media inspection and still requires a successful save.
+
 - On Windows, protect each active queue recording against changes during processing. Stop the job if a track is unavailable or has changed.
 
 - Reference original recordings selected in the Windows desktop app. Reuse unchanged file fingerprints during autosave and catalog refresh. Browser uploads and older managed copies remain supported.

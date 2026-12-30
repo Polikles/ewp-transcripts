@@ -18,6 +18,11 @@ Managed installations prefill the output folder with `outputs` beside the progra
 
 ## 2. Save current work state
 
+If planning rejects a recording ID, you can still save, close and reopen the selection.
+The unfinished ID remains editable in workspace format 6. Give each recording a unique
+ID without reserved characters, or remove that recording from the list. Plan again
+before adding the recordings to the queue. If writing the save fails, the window stays open.
+
 Selecting a list entry chooses the target for explicit Save or Load; it does not change the active
 workspace. Autosave and save-on-close keep using the active workspace's name and catalog until
 you explicitly save or load another one. This also applies when Save as a new workspace is selected.

@@ -48,15 +48,22 @@ function adoptSavedGuiPlans(snapshots) {
   rebuildGuiBatchPlan();
 }
 async function runGuiBatch(kind, trigger) {
-  if (guiBatchBusy) return;
+  if (guiBatchBusy || guiMediaImportBusy) return;
+  // Restored selections need a fresh probe. Keep the close guard active from
+  // the first asynchronous read through the last planning response.
+  guiBatchBusy = true;
   if(kind !== "transcriptions" && typeof prepareGuiMediaBatch === "function") {
-    try { await prepareGuiMediaBatch(); } catch(error) { document.querySelector("#operation-status").textContent=error.message; return; }
+    try { await prepareGuiMediaBatch(); } catch(error) {
+      guiBatchBusy = false;
+      renderGuiAudioChoices();
+      document.querySelector("#operation-status").textContent=error.message;
+      return;
+    }
   }
   const entries = guiBatchRequests(), signature = JSON.stringify(entries.map(item=>item.request));
   const status = document.querySelector("#operation-status"), technical = document.querySelector("#operation-result");
   const form = document.querySelector("#workflow");
-  if (!entries.length) return;
-  guiBatchBusy = true;
+  if (!entries.length) { guiBatchBusy = false; renderGuiAudioChoices(); return; }
   status.classList.add("gui-status-working");
   const locked = [...form.querySelectorAll('input, select, button[type="reset"], .path-browser-button')].map(element=>[element, element.disabled]);
   locked.forEach(([element])=>{ element.disabled = true; });

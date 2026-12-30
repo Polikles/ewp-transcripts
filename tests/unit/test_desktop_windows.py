@@ -213,7 +213,9 @@ if os.environ.get("EWP_DESKTOP_MODE")=="1" and "gui" in sys.argv:
                 for workspace in workspaces:
                     for media in json.loads(workspace.read_text(encoding="utf-8"))["pending_media"]:
                         source = Path(media["path"])
-                        assert source.is_relative_to(root / "outputs") and source.is_file()
+                        assert source == state_directory / "native-test-s00e01.wav"
+                        assert source.is_file()
+                assert not (root / "outputs/.ewp-gui-sources/media").exists()
             finally:
                 if process.poll() is None:
                     process.kill()

@@ -167,6 +167,10 @@ class GuiWorkspaceMedia(BaseModel):
     language: Literal["pl", "en", "auto"] = "pl"
     speaker_count: Literal["auto"] | int = "auto"
     recording_id: str | None = None
+    # Unfinished editor text is never an output filename or an approved plan.
+    recording_id_draft: str | None = Field(
+        default=None, min_length=1, max_length=100, exclude_if=lambda value: value is None
+    )
     track_group: str | None = Field(
         default=None,
         pattern=r"^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
@@ -216,6 +220,8 @@ class GuiWorkspaceDocument(BaseModel):
         pending = {item.path: item.source_sha256 for item in self.pending_media}
         groups: dict[str, set[str]] = {}
         for item in self.pending_media:
+            if item.recording_id_draft and (item.recording_id or self.workspace_version < 6):
+                raise ValueError("Unfinished recording IDs require a separate version 6 draft")
             if item.track_group:
                 groups.setdefault(item.track_group, set()).add(item.path)
         if groups and self.workspace_version < 6:
@@ -372,7 +378,7 @@ class GuiWorkspaceController:
             self._normalize_workspace_id(workspace_id) if workspace_id.strip() else str(uuid4())
         )
         version: Literal[3, 4, 5, 6] = 5 if queue_paused else 4 if pending_plans else 3
-        if any(media.track_group for media in clean_media):
+        if any(media.track_group or media.recording_id_draft for media in clean_media):
             version = 6
         document = GuiWorkspaceDocument(
             workspace_version=version,

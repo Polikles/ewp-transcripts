@@ -1127,14 +1127,19 @@ function collectPendingGuiMedia() {
     speaker_count:file.speaker_count ?? "auto",
     ...(file.source_sha256 ? {source_sha256:file.source_sha256} : {}),
     ...(file.track_group ? {track_group:file.track_group} : {}),
-    ...(file.recording_id ? {recording_id:file.recording_id} : {}),
+    ...recordingIdFields(file.recording_id),
     ...(file.stream_index!==undefined ? {stream_index:file.stream_index} : {}),
   }));
+}
+function editableGuiMedia(media) {
+  const {recording_id_draft, ...fields} = media;
+  if (recording_id_draft) fields.recording_id = recording_id_draft;
+  return fields;
 }
 async function restorePendingGuiMedia(media,{keepStaged=false}={}) {
   guiSavedPlans=[];
   const staged=keepStaged ? selectedGuiAudio.filter(file=>file.staged) : [];
-  selectedGuiAudio.splice(0,selectedGuiAudio.length,...staged,...(media || []).map(file=>{const restored={...file,staged:false};if(restored.stream_index===null)delete restored.stream_index;return restored;}));
+  selectedGuiAudio.splice(0,selectedGuiAudio.length,...staged,...(media || []).map(file=>{const restored={...editableGuiMedia(file),staged:false};if(restored.stream_index===null)delete restored.stream_index;return restored;}));
   activeGuiAudio=null;guiBatchPlan=null;
   document.querySelector("#operation-summary").replaceChildren();document.querySelector("#operation-result").textContent="";
   document.querySelector('#workflow input[name="confirmed"]').checked=false;
@@ -1150,7 +1155,7 @@ function adoptSavedGuiMedia(saved, original, plans = [], originalPlanSignature =
   const changedPaths = saved.some((media, index) => media.path !== pending[index].path);
   saved.forEach((media, index) => {
     const oldPath = pending[index].path;
-    Object.assign(pending[index], media);
+    Object.assign(pending[index], editableGuiMedia(media));
     if (pending[index].stream_index === null) delete pending[index].stream_index;
     if (workflowInput.value === oldPath) workflowInput.value = media.path;
   });
@@ -1161,7 +1166,7 @@ function adoptSavedGuiMedia(saved, original, plans = [], originalPlanSignature =
     document.querySelector('#workflow input[name="confirmed"]').checked = false;
   }
   adoptSavedGuiPlans(plans);
-  renderGuiAudioChoices();
+  if (changedPaths) renderGuiAudioChoices();
 }
 
 const workspaceAutosave = document.querySelector("#workspace-autosave");
