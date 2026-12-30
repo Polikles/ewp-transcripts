@@ -57,6 +57,7 @@ async function switchGuiProject(selected) {
     return;
   }
   projectSwitchBusy = true;
+  projectPickerStatus.classList.add("gui-status-working");
   const controls = [...projectPicker.querySelectorAll("button:not(:disabled),input")];
   controls.forEach(control=>control.disabled=true);
   try {
@@ -81,19 +82,24 @@ async function switchGuiProject(selected) {
   finally {
     controls.forEach(control=>control.disabled=false);
     projectSwitchBusy = false;
+    projectPickerStatus.classList.remove("gui-status-working");
   }
 }
 newProjectForm.addEventListener("submit", event=>{event.preventDefault(); void switchGuiProject(null);});
+let projectListRequest = 0;
 projectSelector.addEventListener("click", async () => {
+  const request = ++projectListRequest;
   const list = projectPicker.querySelector("#saved-project-list");
   list.replaceChildren();
   newProjectForm.reset();
   newProjectForm.hidden = true;
   newProjectOutput.value = workflowOutput.value.trim();
+  projectPickerStatus.classList.add("gui-status-working");
   projectPickerStatus.textContent = "Loading";
   projectPicker.showModal();
   try {
     const payload = await workspacePost("/api/v1/workspaces/list", {}, {feedback:false});
+    if (request !== projectListRequest || !projectPicker.open || projectSwitchBusy) return;
     for (const item of payload.workspaces.sort((a,b)=>b.saved_at.localeCompare(a.saved_at))) {
       const button = document.createElement("button");
       button.type = "button";
@@ -109,7 +115,11 @@ projectSelector.addEventListener("click", async () => {
       list.append(button);
     }
     projectPickerStatus.textContent = "";
-  } catch (error) { projectPickerStatus.textContent = error.message; }
+  } catch (error) {
+    if (request === projectListRequest && !projectSwitchBusy) projectPickerStatus.textContent = error.message;
+  } finally {
+    if (request === projectListRequest && !projectSwitchBusy) projectPickerStatus.classList.remove("gui-status-working");
+  }
 });
 
 const projectPanel = document.createElement("details");

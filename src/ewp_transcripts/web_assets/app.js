@@ -1455,6 +1455,7 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
   const selectionRevision = workspaceSelectionRevision;
   const requestedWorkspace=selectedWorkspaceReference(),requestedName=workspaceName.value.trim() || defaultWorkspaceName();
   const pendingMedia = collectPendingGuiMedia();
+  workspaceStatus.classList.add("gui-status-working");
   workspaceStatus.textContent = "Saving current work…";
   try {
     await waitForWorkspaceAutosave();
@@ -1497,7 +1498,11 @@ document.querySelector("#save-workspace").addEventListener("click", async () => 
     if(error.message.includes("GUI_WORKSPACE_NAME_EXISTS")) {
       workspaceName.classList.add("field-error");workspaceName.setAttribute("aria-invalid","true");workspaceName.setAttribute("aria-describedby","workspace-status");workspaceName.focus({preventScroll:true});
     }
-  } finally { workspaceExplicitSaveBusy = false; scheduleAutomaticWorkspaceSave(); }
+  } finally {
+    workspaceStatus.classList.remove("gui-status-working");
+    workspaceExplicitSaveBusy = false;
+    scheduleAutomaticWorkspaceSave();
+  }
 });
 document.querySelector("#load-workspace").addEventListener("click", loadSelectedWorkspace);
 importWorkspaceInput.addEventListener("change", async () => { const file = importWorkspaceInput.files?.[0]; importWorkspaceInput.value = ""; if (!file) return; try { const targetStorageDirectory = workspaceStorageDirectory(); const payload = await postSelectedFile("/api/v1/import-workspace-file", file, importWorkspaceButton, {"X-EWP-Workspace-Directory": encodeURIComponent(targetStorageDirectory)}); workspaceName.value = payload.workspace.name; await refreshWorkspaces(workspaceKey(payload.workspace.workspace_id, targetStorageDirectory), {feedback: false}); workspaceStatus.textContent = `Saved work state file imported: ${payload.workspace.name}.`; } catch (error) { workspaceStatus.textContent = error.message; } });
@@ -1547,6 +1552,7 @@ deleteWorkspaceButton.addEventListener("click", () => {
       return;
     }
     cancel.disabled = confirm.disabled = true;
+    report.classList.add("gui-status-working");
     report.textContent = pl ? "Sprawdzam powiązania plików…" : "Checking files shared with other saves…";
     try {
       await waitForWorkspaceAutosave();
@@ -1583,6 +1589,7 @@ deleteWorkspaceButton.addEventListener("click", () => {
       }
     } catch (error) { report.textContent = error.message; }
     finally {
+      report.classList.remove("gui-status-working");
       if (!reload) workspaceExplicitSaveBusy = false;
       cancel.disabled = confirm.disabled = false;
       cancel.focus();

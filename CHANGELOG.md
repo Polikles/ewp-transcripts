@@ -21,7 +21,7 @@ All notable changes to EWP-transcripts are documented here.
 - Keep the edited area visible when splitting or separating text. Space labels away from focus outlines, show read-only speaker labels beside translation sources and turn off browser spellchecking in both editors.
 - Keep each connection indicator centered beside its check button as the controls wrap.
 
-- Show a gear and file counter while selecting, probing, planning and staging media. List selected filenames on separate lines, shortening long names in the middle and keeping full names available on hover.
+- Show a gear and file counter while selecting, probing, planning and staging media. Show activity while listing, saving, switching or removing projects. List selected filenames on separate lines, shortening long names in the middle and keeping full names available on hover.
 
 - Open the Windows file chooser in the DPI-aware desktop window. Drop multiple recordings or saved results onto **Add files** to use the same import and grouping steps.
 
