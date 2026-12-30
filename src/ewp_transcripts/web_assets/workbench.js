@@ -490,17 +490,17 @@ async function splitReviewAtCursor(button, captured = null) {
   const left = value.slice(0, at).trim(), right = value.slice(at).trim();
   if (!left || !right) { showReviewCursorMessage(row, "GUI_REVIEW_CURSOR_BOUNDARY: Both sides must contain text."); return; }
   const reviewPath = reviewDocument.review_path;
+  const previousTop = input.getBoundingClientRect().top;
   guiCursorSplitPending = true; button.disabled = true;
   try {
     if (reviewDirty) await saveReviewDraft();
     const anchor = reviewDocument.anchors[anchorIndex];
-    if (reviewDocument.review_path !== reviewPath || !anchor?.blocks[blockIndex]) throw new Error("GUI_REVIEW_STRUCTURE_INVALID: The selected block changed before splitting.");
+    if (reviewDocument.review_path !== reviewPath || !anchor?.blocks[blockIndex] || input.value !== value) throw new Error("GUI_REVIEW_STRUCTURE_INVALID: The selected block changed before splitting.");
     const speaker = anchor.blocks[blockIndex].speaker_id;
     anchor.blocks.splice(blockIndex, 1, {speaker_id:speaker, text:left}, {speaker_id:speaker, text:right});
     markReviewDirty(); renderReview(reviewDocument, true);
     reviewSectionIndex = anchorIndex; updateReviewSections();
-    const rightInput = document.querySelectorAll("#review-editor .review-anchor")[anchorIndex]?.querySelectorAll("textarea")[blockIndex + 1];
-    rightInput?.focus({preventScroll:true}); rightInput?.setSelectionRange(0, 0);
+    focusReviewBlock(anchorIndex, blockIndex + 1, "textarea", previousTop);
     setReviewStatus("Cursor split created two editable blocks. Save and Preview to validate real word alignment before Apply.");
   } catch (error) { showReviewCursorMessage(row, error.message); }
   finally { guiCursorSplitPending = false; button.disabled = false; }

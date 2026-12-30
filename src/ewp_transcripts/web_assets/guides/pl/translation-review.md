@@ -14,6 +14,10 @@ Otwórz ręczne tłumaczenie lub propozycję wybranego nagrania. Sprawdź canoni
 
 ## 2. Sprawdź źródło i tłumaczenie
 
+Przy źródle widać nazwę mówcy z wybranej rewizji transkrypcji lub z oryginalnego
+wyniku. Gdy brakuje nazwy, pojawia się ID mówcy. Imiona zmienisz podczas korekty
+źródła. Sprawdzanie pisowni w polach tłumaczenia jest domyślnie wyłączone.
+
 Czytaj niezmienne źródło obok każdej edytowalnej jednostki tłumaczenia. Sprawdź znaczenie, przeczenia, nazwy, liczby, cytaty, mówców, pominięcia, dodatki i styl. Zachowuj niepewność źródła. Zapisz szkic tłumaczenia utrwala niedokończoną pracę. Cofnij i Ponów dotyczą bieżącego szkicu. Przywróć zapisany szkic otwiera ostatni zapis, a wyczyszczenie bieżącej weryfikacji czyści widok po potwierdzeniu.
 
 Puste tłumaczenia domyślnie powodują błąd. Jeśli pominięcie jest celowe, włącz dopuszczenie pustych jednostek przed sprawdzeniem i zapisem końcowym. Niezmienne tłumaczenie i audyt odnotują pominięcie. Eksport tekstu i napisów pominie taką jednostkę bez pustego napisu. Potwierdzenie nie przenosi się między niezwiązanymi weryfikacjami.

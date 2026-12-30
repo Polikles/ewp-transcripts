@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from collections.abc import Callable
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, cast
 
@@ -16,8 +18,9 @@ from ewp_transcripts.application import (
     preview_translation_review_file,
 )
 from ewp_transcripts.config import ApplicationConfig
+from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.errors import ApplicationError
-from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.domain.revision import TranscriptRevision, sha256_file
 from ewp_transcripts.domain.translation import Language, load_transcript_translation
 from ewp_transcripts.translation_review_format import (
     load_translation_review,
@@ -32,6 +35,18 @@ class GuiTranslationReviewError(ApplicationError):
 
 
 PathResolver = Callable[..., Path]
+
+
+@lru_cache(maxsize=32)
+def _speaker_labels(path: Path, expected_digest: str, *, revision: bool) -> dict[str, str]:
+    """Cache only labels from the exact source identified by the review header."""
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        return {}
+    if revision:
+        return TranscriptRevision.model_validate_json(data).transcript.speaker_labels
+    result = CanonicalResult.model_validate_json(data)
+    return {speaker.speaker_id: speaker.speaker_label for speaker in result.speakers}
 
 
 class GuiTranslationReviewController:
@@ -83,11 +98,19 @@ class GuiTranslationReviewController:
     ) -> dict[str, Any]:
         review_path = self._resolve_path(str(review))
         parsed = load_translation_review(review_path)
+        result_path = self._resolve_path(str(result))
+        revision_path = self._resolve_path(str(revision)) if revision else None
+        source = parsed.header.source
+        labels = dict(_speaker_labels(result_path, source.canonical_result.sha256, revision=False))
+        if revision_path and source.transcript_revision:
+            labels.update(
+                _speaker_labels(revision_path, source.transcript_revision.sha256, revision=True)
+            )
         return {
             "review_path": str(review_path),
             "review_sha256": sha256_file(review_path),
-            "result_path": str(self._resolve_path(str(result))),
-            "revision_path": str(self._resolve_path(str(revision))) if revision else "",
+            "result_path": str(result_path),
+            "revision_path": str(revision_path) if revision_path else "",
             "parent_translation_path": str(self._resolve_path(str(parent))) if parent else "",
             "job_id": parsed.header.job_id,
             "direction": {
@@ -98,7 +121,13 @@ class GuiTranslationReviewController:
             "dictionary": parsed.header.dictionary.model_dump(mode="json")
             if parsed.header.dictionary
             else None,
-            "units": [unit.model_dump(mode="json") for unit in parsed.units],
+            "units": [
+                {
+                    **unit.model_dump(mode="json"),
+                    "speaker_label": labels.get(unit.speaker_id) or unit.speaker_id,
+                }
+                for unit in parsed.units
+            ],
         }
 
     def save(

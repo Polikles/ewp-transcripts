@@ -14,6 +14,10 @@ Open the selected recording's manual translation or generated candidate. Verify 
 
 ## 2. Review source and target
 
+The source heading shows the speaker name from the selected transcript revision or
+original recording. If a name is unavailable, the heading shows the speaker ID.
+Edit names during source review. Spellchecking starts off in translation fields.
+
 Read the immutable source beside each editable target unit. Check meaning, negatives, names, numbers, quotations, speaker identity, omissions, additions and style. Keep uncertainty faithful to the source. Save translation draft checkpoints unfinished work; Undo/Redo concern the current draft. Restore saved draft reopens its last saved contents; Clear current translation review only clears the view after confirmation.
 
 Empty targets fail by default. If an omission is intentional, enable Allow empty translation units before validation and publication. The immutable translation/audit records the omission; exported text/subtitles omit it rather than inserting a blank cue. The confirmation is not carried between unrelated reviews.

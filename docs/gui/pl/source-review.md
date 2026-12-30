@@ -22,6 +22,11 @@ Wybierz profil kolorów YTT. Example default jest początkowym wyborem, a EwP Br
 
 ## 3. Sprawdź transkrypcję i odsłuchaj
 
+Po użyciu **Podziel w miejscu kursora** możesz od razu pisać w drugim bloku.
+**Wydziel zaznaczony tekst** przenosi fokus do wyboru mówcy w wydzielonym bloku.
+W obu przypadkach miejsce edycji pozostaje widoczne. Sprawdzanie pisowni w polach
+transkrypcji jest domyślnie wyłączone.
+
 Popraw we wszystkich sekcjach treść, interpunkcję, nazwy, cytaty i przypisania mówców. Informacja o pliku pod polem mówcy pochodzi z danych źródłowych słów; zmiana nazwy mówcy jej nie zmienia. Długie bloki i sekcje są dzielone w pobliżu końców zdań dla wygody korekty. Ten podział nie wyznacza granic napisów. Jeśli brak użytecznej interpunkcji, przy pierwszej sekcji pojawia się ostrzeżenie; poświęć wtedy szczególną uwagę podziałom i mówcom.
 
 Odtwarzacz nagrania jest w lewej kolumnie. Zsynchronizowane ścieżki i kanały są miksowane na wspólnej osi czasu od zera, a nie odtwarzane jeden po drugim. Przejdź do tego fragmentu ustawia odtwarzanie na znanym czasie słowa. Nowy lub zmieniony tekst może używać najbliższego znanego czasu, o czym informuje odtwarzacz. Można zmieniać tempo odsłuchu. Gdy brak audio, przywróć niezmienione źródła i przeładuj nagranie; edycję gotowego wyniku można kontynuować bez odsłuchu. Zmiana etapu wstrzymuje odtwarzanie.

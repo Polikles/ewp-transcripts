@@ -52,8 +52,11 @@ translationCheckResult.innerHTML = "<strong>API check</strong>";
 const translationCheckStatus = document.createElement("span");
 translationCheckStatus.setAttribute("role", "status");
 translationCheckStatus.textContent = "Not checked";
-translationCheckResult.append(translationCheckLight, translationCheckStatus);
-translationProviderActions.append(translationSetKeyButton, translationCheckButton, translationCheckLight);
+translationCheckResult.append(translationCheckStatus);
+const translationCheckGroup = document.createElement("span");
+translationCheckGroup.className = "provider-connection-check";
+translationCheckGroup.append(translationCheckButton, translationCheckLight);
+translationProviderActions.append(translationSetKeyButton, translationCheckGroup);
 translationCloudOptions.append(translationProviderActions, translationCheckResult);
 translationEndpointInput.after(translationCloudOptions);
 

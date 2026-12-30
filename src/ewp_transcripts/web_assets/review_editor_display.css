@@ -5,6 +5,8 @@
 
 /* Each visible block grows with its text; navigation and viewport changes reschedule sizing. */
 #review-editor textarea, #translation-review-editor textarea {
+  display: block;
+  margin-block-start: .55rem;
   box-sizing: border-box;
   min-height: 3.5rem;
   max-height: none;

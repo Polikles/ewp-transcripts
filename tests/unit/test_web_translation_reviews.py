@@ -42,6 +42,7 @@ def test_gui_translation_review_prepare_save_preview_apply_and_export(tmp_path: 
     )
     loaded = controller.document(review["review_path"], result, None, candidate.translation_path)
     assert loaded["review_sha256"] == review["review_sha256"]
+    assert loaded["units"][0]["speaker_label"] == "jan"
     targets = [
         {"unit_id": unit["unit_id"], "target_text": unit["target_text"]} for unit in review["units"]
     ]

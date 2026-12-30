@@ -144,11 +144,13 @@ async function separateSelectedReviewText(button) {
   replacement.push({speaker_id: block.speaker_id, text: selected});
   if (after) replacement.push({speaker_id: block.speaker_id, text: after});
   const selectedIndex = blockIndex + (before ? 1 : 0);
+  const previousTop = text.getBoundingClientRect().top;
+  const reviewPath = reviewDocument.review_path;
   try {
     const savedBeforeSeparate = reviewDirty;
     if (savedBeforeSeparate) await saveReviewDraft();
     const currentAnchor = reviewDocument?.anchors?.[anchorIndex];
-    if (!currentAnchor?.blocks?.[blockIndex]) {
+    if (!currentAnchor?.blocks?.[blockIndex] || reviewDocument.review_path !== reviewPath || text.value !== value) {
       throw new Error("GUI_REVIEW_STRUCTURE_INVALID: The selected review block changed before separation.");
     }
     currentAnchor.blocks.splice(blockIndex, 1, ...replacement);
@@ -156,9 +158,7 @@ async function separateSelectedReviewText(button) {
     renderReview(reviewDocument, true);
     reviewSectionIndex = anchorIndex;
     updateReviewSections();
-    [...document.querySelectorAll(".review-anchor")][anchorIndex]
-      ?.querySelectorAll("select")[selectedIndex]
-      ?.focus();
+    focusReviewBlock(anchorIndex, selectedIndex, "select", previousTop);
     setReviewStatus(
       savedBeforeSeparate
         ? "Draft saved before separation. Selected text isolated; choose its speaker, then save again."

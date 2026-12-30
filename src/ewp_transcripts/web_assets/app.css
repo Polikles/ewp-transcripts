@@ -72,6 +72,8 @@ button, .feedback-anchor { box-sizing: border-box; max-width: 100%; overflow-wra
 section { overflow-wrap: anywhere; }
 .stage-queue-item > input[type="checkbox"] { width: auto; margin-top: .2rem; }
 .workflow-circle, .connection-light { flex-shrink: 0; }
+.provider-connection-check { display: inline-flex; gap: .5rem; align-items: center; max-width: 100%; }
+.provider-connection-check > button { margin: 0; min-height: 3rem; min-width: 0; }
 .connection-status { flex-wrap: wrap; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
 #transcription-jobs:focus-visible { outline: .2rem solid currentColor; outline-offset: .2rem; }

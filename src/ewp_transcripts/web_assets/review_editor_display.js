@@ -11,6 +11,24 @@ function resizeTranscriptReviewTextareas() {
   document.querySelectorAll("#review-editor textarea, #translation-review-editor textarea").forEach(resizeTranscriptReviewTextarea);
 }
 
+// Replacing a long editor can temporarily collapse the page to the first section.
+// Keep the new control near the place where the user was editing after reflow.
+function focusReviewBlock(anchorIndex, blockIndex, control, previousTop) {
+  const section = document.querySelectorAll("#review-editor .review-anchor")[anchorIndex];
+  const target = section?.querySelectorAll(".review-block")[blockIndex]?.querySelector(control);
+  if (!target) return;
+  target.focus({preventScroll:true});
+  if (target instanceof HTMLTextAreaElement) target.setSelectionRange(0, 0);
+  requestAnimationFrame(() => {
+    if (document.activeElement !== target || !target.isConnected) return;
+    const bounds = target.getBoundingClientRect();
+    const top = Math.min(innerHeight * .25, 144);
+    const bottom = Math.max(top, innerHeight - Math.min(bounds.height, innerHeight * .4) - 48);
+    const desired = Math.max(top, Math.min(previousTop, bottom));
+    window.scrollBy({top:bounds.top - desired, behavior:"instant"});
+  });
+}
+
 function addBottomReviewNavigation() {
   const editor = document.querySelector("#review-editor");
   const bottom = document.createElement("div");

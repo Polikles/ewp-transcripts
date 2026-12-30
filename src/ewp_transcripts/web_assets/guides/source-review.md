@@ -22,6 +22,10 @@ Choose a YTT color profile. Example default is the initial choice; EwP Brand® i
 
 ## 3. Review transcript and listen
 
+After **Split at cursor**, continue typing in the second block. **Separate selected
+text** moves focus to the isolated block's speaker selector. Both controls keep the
+edited area in view. Browser spellchecking starts off in the transcript editor.
+
 Correct every section's wording, punctuation, names, quotations and speaker labels. The source-file hint below Speaker identifies word provenance; renaming a speaker does not change it. Large blocks/sections are divided around sentence endings for convenient review. These presentation splits do not determine subtitle cue boundaries. If punctuation cannot supply useful boundaries, the first section shows a caution; inspect those divisions and speaker assignments particularly carefully.
 
 Recording audio in the left rail plays the episode. Synchronized tracks/channels are mixed on one timeline from time zero, not concatenated. Go to this fragment seeks to a real word timestamp and starts playback. New or changed words may use the nearest known timestamp, which the player reports. Playback speed can be adjusted. If audio is unavailable, restore unchanged source files and Reload recording audio; editing a saved result can continue without playback. Leaving the stage pauses audio.

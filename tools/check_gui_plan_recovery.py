@@ -71,6 +71,7 @@ def main():
             )
             assert page.evaluate("!!reviewDocument"), page.locator("#review-status").inner_text()
             source = page.locator("#review-editor textarea").first
+            assert source.evaluate("node=>!node.spellcheck")
             source.focus()
             source.press("End")
             source.press("Space")
@@ -83,6 +84,29 @@ def main():
                 [str(result), str(args.root)],
             ), page.locator("#translation-review-status").inner_text()
             target = page.locator("#translation-review-editor textarea").first
+            assert target.evaluate("node=>!node.spellcheck")
+            speaker = page.locator(".translation-source-label [data-gui-content]").first
+            assert speaker.text_content() == " (jan)", speaker.text_content()
+            assert page.evaluate("""()=>{
+              const groups=[providerCheckGroup, translationCheckGroup];
+              return groups.every(group=>{
+                const host=document.createElement('div');
+                host.className='actions';
+                host.style.width='185px';
+                const clone=group.cloneNode(true);
+                host.append(clone);
+                document.body.append(host);
+                const centered=['unknown','ok','error'].every(state=>{
+                  const light=clone.querySelector('.connection-light');
+                  light.className='connection-light connection-'+state;
+                  const a=clone.querySelector('button').getBoundingClientRect();
+                  const b=light.getBoundingClientRect();
+                  return b.width>0 && Math.abs(a.top+a.height/2-b.top-b.height/2)<1;
+                });
+                host.remove();
+                return centered;
+              });
+            }""")
             target.fill("A")
             page.wait_for_function("()=>!translationReviewDirty && !workspaceAutosaveBusy")
             assert target.evaluate("el=>el===document.activeElement && el.selectionStart===1")
@@ -111,6 +135,42 @@ def main():
                     translationReviewContext());
                 return saved.units[0].target_text==='Abc';
             }""")
+            page.evaluate("""()=>{
+              workspaceAutosave.checked=false;
+              showGuiStage('review');
+              window.longFixture=structuredClone(reviewDocument);
+              longFixture.anchors[0].blocks=Array.from({length:24},()=>({
+                speaker_id:longFixture.speakers[0],text:'one two three four'
+              }));
+            }""")
+            for button, focus in (
+                ("review-cursor-split", "textarea"),
+                ("review-isolate", "select"),
+            ):
+                page.evaluate("()=>renderReview(structuredClone(longFixture))")
+                rows = page.locator("#review-editor .review-block")
+                block = rows.nth(15)
+                end = 7 if focus == "select" else 4
+                block.locator("textarea").evaluate(
+                    """(el,end)=>{
+                        el.focus();el.setSelectionRange(4,end);
+                        el.scrollIntoView({block:'center',behavior:'instant'});
+                    }""",
+                    end,
+                )
+                before = block.locator("textarea").bounding_box()["y"]
+                block.locator("." + button).click()
+                page.wait_for_function(
+                    "()=>document.querySelectorAll('#review-editor .review-block').length>24"
+                )
+                page.evaluate(
+                    "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"
+                )
+                active = rows.nth(16).locator(focus)
+                assert active.evaluate("node=>node===document.activeElement")
+                assert abs(active.bounding_box()["y"] - before) < 50
+                assert rows.nth(16).locator("textarea").input_value().startswith("two")
+                assert rows.nth(16).locator("textarea").evaluate("node=>!node.spellcheck")
         elif args.phase == "drop":
             # The WebView2 host resolves file objects to filesystem paths. Use
             # synthetic responses here to check that no recording body is uploaded.
@@ -131,8 +191,9 @@ def main():
               const dataTransfer=new DataTransfer();
               for (const name of ['episode-A.wav','episode-B.wav','odcinek ż.mp4'])
                 dataTransfer.items.add(new File(['fixture'],name));
+              const options={bubbles:true,cancelable:true,dataTransfer};
               for (const type of ['dragover','drop'])
-                target.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer}));
+                target.dispatchEvent(new DragEvent(type,options));
             }""")
             page.wait_for_function("()=>received.length===1")
             page.locator("#gui-add-audio").click()
