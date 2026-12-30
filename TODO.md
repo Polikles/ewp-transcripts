@@ -17,9 +17,10 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 - [ ] **WIN-01** Treat each file as a separate recording by default. When names share an
   episode prefix, list the matching files and ask whether they are tracks of one episode.
-  Group only after explicit confirmation, before planning and adding to the queue. Keep
-  the usual plan confirmation separate. Cover long titles, portable IDs, collisions and
-  `GUI_PATH_REJECTED` for both separate recordings and synchronized tracks.
+  For more than two matches show a checkbox beside each filename. Group only the checked
+  tracks after explicit confirmation. Keep each unchecked file as its own queue entry.
+  Confirm the processing plan separately. Test four speakers on four tracks and three of
+  four tracks selected. Cover long titles, portable IDs, collisions and `GUI_PATH_REJECTED`.
 - [ ] **WIN-02** Reproduce the save and close failure separately. Allow correction or removal
   of an invalid selection without losing other work. Check autosave, explicit save, native
   close and reopen, including a failed plan. A real write failure must still protect the draft.
@@ -51,10 +52,11 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
   folder. Allow opting out per project. Play the corresponding interval for any selected
   transcript block, including after reopening. Use original audio inputs directly where
   possible and keep temporary processing files separate.
-- [ ] **WIN-22** Before deleting saved work, name the selected save, warn that its
+- [ ] **WIN-22** Before deleting saved work, name the selected save, warn that its exclusive
   intermediate files and extracted audio will also be deleted, and remind the user to
   back up exported transcripts and translations first. Offer cancel and explicit deletion.
-  Protect originals, ASR results, exports and files shared with other saves. Switching
+  Keep shared files. After deletion, report each retained filename and the name of every
+  other save that still uses it. Protect originals, ASR results and exports. Switching
   projects, clearing the current view or removing a recent entry must never trigger cleanup.
 
 ### 3. File selection and feedback

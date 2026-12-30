@@ -19,13 +19,15 @@ The [active checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) separa
 source observations from checks still needed in the native window.
 
 1. **WIN-01–03** Start with one recording per file. Ask before grouping tracks with a
-   common prefix, then confirm the resulting plan before queueing. Check invalid IDs,
+   common prefix. For three or more matches, let users check individual tracks for one
+   episode. Keep unchecked files separate. Confirm the plan before queueing. Check invalid IDs,
    failed save on close and autosave interrupting typing. Reproduce save failures independently.
 2. **WIN-04–09 and WIN-22** Plan project switching, managed saves and intermediates,
    original file references and processing locks. Project results use `asr/`, `exports/`
    and `audio/`. Retain video audio by default for block playback. Warn before deleting a
    save and its intermediate files and extracted audio. Remind users to back up exported
-   transcripts and translations first.
+   transcripts and translations first. Keep shared files and report each retained filename
+   together with the other saves that still reference it.
 3. **WIN-10–13** Address picker DPI, drag and drop, blocking progress and filename lists.
 4. **WIN-14–18** Keep editing position after splitting, support cross-section merges,
    keep the text label visible and improve speaker context and spellchecking.

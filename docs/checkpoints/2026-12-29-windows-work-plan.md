@@ -49,19 +49,29 @@ future tests. The two reports of a blurry file chooser describe the same symptom
 1. **WIN-01** Each file is a separate recording by default. Ask whether common-prefix
    files are one episode before grouping. Test both outcomes with `s0e01-Szymon.wav` and
    `s0e01-Damian.wav`. Declining produces two jobs. Confirming produces one synchronized
-   episode. Dismissing the prompt must never join tracks. Check the subsequent plan
-   confirmation separately and ensure restore cannot silently regroup files.
+   episode. Dismissing the prompt must never join tracks. For three or more matches, offer
+   one checkbox per file. Confirming all four speaker tracks creates one four-track episode.
+   Selecting three creates one three-track episode and one independent job. Also test two
+   selected out of four, leaving two independent jobs. Check both file intake methods,
+   plan confirmation and restore. Every file must occur exactly once in the chosen grouping.
+   The current group validators in `web_workflows.py` and `web_workspaces.py` accept two
+   to six tracks. Apply this limit to the checked subset, regardless of the number of matches.
 2. **WIN-06** The chosen results root contains `asr/`, `exports/` and `audio/` side by side.
    Check actual locations of canonical JSON, automatic segments and TXT, explicit source and
    translation exports, and extracted audio with both default and custom roots.
 3. **WIN-09** Keep audio extracted from video by default for block-level review. Test
    playback near the beginning, middle and end after restarting, including a split block.
    Check the project opt-out and direct use of original audio inputs.
-4. **WIN-22** Deleting a saved state must warn about loss of intermediate files and extracted
-   audio and remind the user to back up exported transcripts and translations first.
+4. **WIN-22** Deleting a saved state must warn about loss of its exclusive intermediate
+   files and extracted audio and remind the user to back up exported transcripts and
+   translations first. Retain every shared file and report it by filename with the names
+   of the remaining saves that reference it. For one remaining save, the Polish message reads
+
+   > Plik abc.json nie został usunięty, bo jest z nim powiązany zapis nazwa_projektu2.
 
 For WIN-22, test only with disposable data. Verify that cancelling changes nothing and
 confirming removes the selected save and its exclusive intermediates and extracted audio.
-Include a second save sharing files, an unrelated file in the results directory and a
-project switch. Check that the other save still plays its blocks and that original media,
-ASR results and exports survive. These are planned safeguards and checks.
+Share JSON and audio with one or more other saves. Verify the EN/PL report names each
+retained file and all remaining references, excluding the deleted save. Check playback in
+the other saves, project switching and preservation of original media, ASR results, exports
+and unrelated files. These are planned safeguards and checks.

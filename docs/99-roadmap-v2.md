@@ -54,9 +54,14 @@ independently testable. The sequence below is a proposal for review.
 
 Each selected file starts as one recording. For a common prefix such as `s0e01` in
 `s0e01-Szymon.wav` and `s0e01-Damian.wav`, show the matching filenames and ask whether they
-belong to one episode. Keep them separate unless the user confirms grouping. Apply the same
-rule to the picker and drag and drop. Build the processing plan from that choice, then ask
-the user to confirm the plan before adding jobs to the queue.
+belong to one episode. Keep them separate unless the user confirms grouping.
+
+With more than two matches, show a checkbox for each file. **Combine into one episode**
+groups only the selected tracks on the same timeline. Four checked files can represent four
+speakers in one episode. Checking three of four produces a three-track episode and one
+separate recording. Keep every unchecked file as an independent job. Apply the same rule
+to the picker and drag and drop. Build the processing plan from that choice, then ask the
+user to confirm the plan before adding jobs to the queue.
 
 ### Project storage and playback
 
@@ -83,12 +88,14 @@ CLI and imported canonical JSON workflows.
 ### Deleting saved work
 
 WIN-22 adds a confirmation step for deleting a saved state. Identify the save and warn that
-the operation also removes its intermediate files and extracted audio. Remind users to back
-up exported transcripts and translations before proceeding. Allow cancellation without changes.
+the operation also removes intermediate files and extracted audio used only by that save.
+Remind users to back up exported transcripts and translations before proceeding. Allow
+cancellation without changes.
 
-The proposed safeguard is to remove only files generated for the selected save and no longer
-needed by another save. Preserve original media, ASR results, exports and unrelated files.
-Switching projects or removing a recent entry does not delete saved work.
+Keep files referenced by any remaining save. After deletion, show one entry per shared file
+with its filename and the names of the saves that still use it. Distinguish intentional
+retention from a deletion error. Preserve original media, ASR results, exports and unrelated
+files. Switching projects or removing a recent entry does not delete saved work.
 
 ### Training audio and screenshots
 
