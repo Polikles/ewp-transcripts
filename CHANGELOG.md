@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Center controls in the recording queue, editors and saved work. Wrap navigation and actions to fit the available width after zooming.
+
 - Switch saved projects above the recording queue and create a project with a name and results folder. Save current work before switching, restore the selected queue without starting it and retain the previous queue if restoration fails.
 
 - Merge adjacent transcript blocks across a section boundary. Confirm speaker changes and preserve the original word ranges for undo and redo across draft saves.

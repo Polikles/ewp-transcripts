@@ -16,13 +16,14 @@
 .review-control-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: .35rem;
   margin-top: .35rem;
   min-height: 0;
 }
 
 .review-control-line:first-of-type { margin-top: 0; }
+.review-control-line > button { margin-block: 0; }
 
 .review-control-line > .feedback-anchor {
   box-sizing: border-box;

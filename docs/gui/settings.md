@@ -14,6 +14,7 @@ WebView2 zoom, including Ctrl+mouse-wheel changes. In browser mode these control
 page; zoom selected in the browser's own menu is independent.
 
 The zoom controls keep the same visible size while the rest of the interface is scaled.
+When space is limited, stage buttons and review actions wrap onto additional rows.
 
 At 175% or higher, recording panels and workflow steps scroll away with the page. Below 175%,
 they follow the existing window layout. The zoom control remains fixed.

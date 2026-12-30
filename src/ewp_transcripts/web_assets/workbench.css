@@ -100,7 +100,9 @@
 .gui-workbench h2 { scroll-margin-top: 9rem; }
 .gui-workbench main :is(button, input, select, textarea), #review-editor, #translation-review-editor { scroll-margin-top: 10rem; }
 .review-time { font-size: .8rem; }
-@media (max-width: 56.25rem) {
+/* CSS zoom changes the space available to the page without resizing the viewport. */
+:root:has(> .gui-workbench) { container: workbench / inline-size; }
+@container workbench (max-width: 56.25rem) {
   .gui-workbench { grid-template-columns: minmax(0,1fr); padding: .5rem; }
   #gui-sidebar { grid-column: 1; grid-row: auto; position: static; max-height: none; }
   #gui-stage-nav { display: flex; flex-wrap: wrap; }
@@ -108,13 +110,13 @@
   #gui-recordings { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); max-height: 10rem; margin-top: .5rem; }
   #gui-active-context, .gui-workbench main { grid-column: 1; }
 }
-@media (max-width: 48rem) {
+@container workbench (max-width: 48rem) {
   .gui-workbench .translation-unit { display: block; }
   .gui-preferences { margin-inline-start: 0; }
   #gui-stage-nav button { padding: .55rem; }
   .gui-workbench section { padding: .8rem; }
 }
-@media (max-width: 30rem) {
+@container workbench (max-width: 30rem) {
   .gui-workbench { gap: .5rem; }
   .gui-workbench header { padding: .5rem; }
   .gui-workbench header h1 { font-size: 1.4rem; }

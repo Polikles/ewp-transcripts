@@ -8,6 +8,56 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_stage_layout(page, reset):
+    """Check the space left for controls after the app applies CSS zoom."""
+    cases = 0
+    for locale in ("pl", "en"):
+        page.locator("#gui-locale").select_option(locale)
+        for theme in ("light", "dark"):
+            page.locator("#gui-theme").select_option(theme)
+            assert page.locator("html").get_attribute("data-theme") == theme
+            assert page.locator("html").get_attribute("lang") == locale
+            for width in (1920, 960):
+                page.set_viewport_size({"width": width, "height": 1080})
+                for zoom in (100, 200):
+                    if zoom == 200:
+                        for _ in range(10):
+                            page.keyboard.press("Control+=")
+                    assert reset.inner_text() == f"{zoom}%"
+                    for stage in page.evaluate("guiStages.map(([id])=>id)"):
+                        page.evaluate("id=>showGuiStage(id)", stage)
+                        issues = page.evaluate("""async()=>{
+                            await document.fonts.ready;
+                            const issues=[];
+                            if(document.documentElement.scrollWidth>innerWidth+1)
+                              issues.push("page overflow");
+                            for(const el of document.querySelectorAll('#gui-stage-nav button'))
+                              if(el.scrollWidth>el.clientWidth+1) issues.push("nav overflow");
+                            const rows='.actions,.stage-queue-controls,.review-control-line,'+
+                              '.credential-store-secondary,.provider-connection-check';
+                            for(const row of document.querySelectorAll(rows)){
+                              let prev=null;
+                              for(let el of row.children){
+                                if(el.matches('.feedback-anchor'))
+                                  el=el.querySelector('button')||el;
+                                if(!el.matches('button,select,.connection-light')) continue;
+                                const box=el.getBoundingClientRect();
+                                if(!box.width||!box.height) continue;
+                                if(prev && prev.right<=box.left && box.top<prev.bottom &&
+                                   box.bottom>prev.top &&
+                                   Math.abs(box.top+box.bottom-prev.top-prev.bottom)>4)
+                                  issues.push([row.className,el.id]);
+                                prev=box;
+                              }
+                            }
+                            return issues;
+                        }""")
+                        assert not issues, (locale, theme, width, zoom, stage, issues)
+                        cases += 1
+                reset.click()
+    return cases
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
@@ -64,6 +114,7 @@ def main():
             reset.click()
             assert reset.inner_text() == "100%"
             assert page.evaluate("getComputedStyle(document.documentElement).zoom") == "1"
+        layout_cases = check_stage_layout(page, reset)
         assert not errors and not external, (errors, external)
         browser.close()
     (args.output / "zoom-geometry.json").write_text(
@@ -72,6 +123,7 @@ def main():
                 "result": "PASS",
                 "scope": "Chromium app CSS zoom; native ZoomFactor checked separately on Windows",
                 "cases": results,
+                "stage_layout_cases": layout_cases,
                 "errors": errors,
                 "external_requests": external,
             },
@@ -80,6 +132,7 @@ def main():
         + "\n"
     )
     print("PASS: constant visible controls25/100/200/500%, full/half viewport and pointer reset")
+    print(f"PASS: {layout_cases} stage layouts at 100/200% in EN/PL and light/dark themes")
 
 
 if __name__ == "__main__":

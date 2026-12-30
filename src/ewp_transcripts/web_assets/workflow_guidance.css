@@ -34,7 +34,8 @@
 .gui-workbench .review-speaker-label-row input[type="color"] { width: 100%; height: 2.5rem; padding: .2rem; }
 .gui-workbench .stage-queue { padding: .55rem .65rem; margin-bottom: .65rem; }
 .stage-queue-intro { font-size: .8rem; line-height: 1.4; margin-bottom: .35rem; }
-.stage-queue-controls { gap: .4rem; margin-block: .35rem; }
+.stage-queue-controls { gap: .4rem; margin-block: .35rem; align-items: center; }
+.stage-queue-controls > button { margin-block: 0; }
 .stage-queue-controls .feedback-anchor { min-height: 0; padding-bottom: 0; }
 .review-control-line .feedback-anchor, .stage-queue-controls .feedback-anchor { display: inline-flex; flex-direction: column; align-items: flex-start; }
 .gui-workbench #preview-review:not(:disabled), .gui-workbench #preview-translation-review:not(:disabled) { background: #355880; color: #fff; }
@@ -51,14 +52,14 @@
 .gui-guide main { width: auto; margin: 0; }
 .gui-guide li { margin-block: .65rem; }
 .gui-guide pre { padding: .75rem; border: 1px solid currentColor; border-radius: .3rem; }
-@media (min-width: 90rem) {
+@container workbench (min-width: 90rem) {
   .gui-workbench { grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr) minmax(11rem, 13rem); gap: .8rem; padding: .75rem; }
   #gui-task-context { display: block; grid-column: 3; grid-row: 2 / span 2; position: sticky; top: .75rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .8rem; border: 1px solid var(--gui-line); border-radius: .6rem; background: var(--gui-surface); }
   #gui-task-context h2, #gui-task-context h3 { margin: 0 0 .6rem; font-size: .95rem; }
   #gui-task-context h3 { margin-top: 1rem; font-size: .85rem; }
   .gui-compact-context { display: none; }
 }
-@media (max-width: 56.25rem) {
+@container workbench (max-width: 56.25rem) {
   #gui-tool-nav { display: flex; flex-wrap: wrap; margin-top: .5rem; padding-top: .4rem; }
   #gui-tool-nav button { flex: 1 1 9rem; }
   #gui-recordings { display: flex; max-height: 9rem; overflow-x: auto; margin-top: .5rem; }
@@ -71,9 +72,9 @@
   .review-remove-speaker { grid-column: 1 / -1; margin-top: 0; }
 }
 
-@media (max-width: 68rem) { #gui-stage-nav img { display: none; } }
-@media (max-width: 48rem) { #gui-stage-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 30rem) { #gui-stage-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container workbench (max-width: 68rem) { #gui-stage-nav img { display: none; } }
+@container workbench (max-width: 48rem) { #gui-stage-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container workbench (max-width: 30rem) { #gui-stage-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Quiet diagnostics and support text; the workflow actions retain emphasis. */
 .gui-workbench { padding-top: .25rem; margin-top: 0; }
@@ -180,7 +181,6 @@
 #close-openrouter-key-icon { flex-shrink: 0; padding: .15rem .5rem; font-size: 1.35rem; line-height: 1.2; }
 .review-control-line:not(.review-clear-line) { justify-content: space-between; }
 @media (min-width: 45rem) {
-  .review-control-line:not(.review-clear-line) { flex-wrap: nowrap; }
   .review-control-line > .feedback-anchor > button { overflow-wrap: normal; word-break: normal; }
 }
 @media (min-width: 45rem) and (max-width: 70rem) {
@@ -191,7 +191,7 @@
 .gui-workbench { max-width: 100rem; margin-inline: auto; }
 .gui-workbench main { max-width: 64rem; width: 100%; box-sizing: border-box; }
 #workspace-directory-hint { margin-top: .35rem; margin-bottom: .25rem; }
-.workspace-primary-actions, .workspace-secondary-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: .5rem; }
+.workspace-primary-actions, .workspace-secondary-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: .5rem; }
 .workspace-primary-actions > button, .workspace-primary-actions > .feedback-anchor > button { width: 100%; margin: 0; }
 .workspace-primary-actions > .feedback-anchor { min-height: 0; padding-bottom: 0; }
 .workspace-primary-actions .inline-working { position: static; min-width: 0; }
@@ -201,7 +201,7 @@
 .credential-key-check { flex: 1 1 21rem; min-width: 0; display:flex; align-items:center; gap:.6rem; }
 .credential-key-check button { flex:0 0 auto; }
 .credential-key-check p { margin:0; white-space:pre-line; font-size:.8rem; min-width:0; }
-@media (max-width: 35rem) {
+@container workbench (max-width: 35rem) {
   .workspace-primary-actions, .workspace-secondary-actions { grid-template-columns: minmax(0,1fr); }
   .workspace-removal-actions { grid-column: 1; }
 }

@@ -14,6 +14,7 @@ powiększenie, także po Ctrl+kółko myszy. W wersji przeglądarkowej przyciski
 powiększenie wybrane w menu samej przeglądarki działa niezależnie.
 
 Przyciski powiększenia zachowują stały widoczny rozmiar, gdy zmieniasz skalę reszty interfejsu.
+Gdy brakuje miejsca, przyciski etapów i czynności edytora przechodzą do kolejnych wierszy.
 
 Od 175% panele nagrań i kroki pracy przewijają się razem ze stroną. Poniżej 175% wraca ich
 dotychczasowe zachowanie. Przyciski powiększenia nadal pozostają w stałym miejscu.
