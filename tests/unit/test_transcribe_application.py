@@ -46,12 +46,19 @@ def test_transcribe_publishes_exports_cleans_workspace_and_then_skips(
     monkeypatch.setattr(application, "run_single_speaker_pipeline", pipeline)
     config = _config(tmp_path)
     destination = tmp_path / "output"
+    retained = []
+
+    def retain(result, canonical, work):
+        assert result.is_file() and work.is_dir()
+        retained.append(work)
 
     first = transcribe_one(
         inspection.discovery.input_path,
         config=config,
         output_directory=destination,
+        audio_ready=retain,
     )
+    assert len(retained) == 1 and not retained[0].exists()
     assert first.exports is not None
     missing_export = next(path for path in first.exports.written if path.suffix == ".srt")
     missing_export.unlink()

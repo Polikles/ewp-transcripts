@@ -24,6 +24,19 @@ playbackAudio.addEventListener("ratechange", () => {
   if (playbackAudio.readyState >= 1 && Number.isFinite(rate) && rate >= .25 && rate <= 4) { guiPreferences.playbackSpeed = rate; saveGuiPreferences(); }
 });
 sourcePlayback.append(playbackHeading, playbackSourceLabel, playbackAudio, playbackRetry, playbackStatus);
+const stopAtBlock = document.createElement("label");
+stopAtBlock.className = "workspace-autosave";
+stopAtBlock.innerHTML = '<input type="checkbox"> <span>Stop after this block</span>';
+playbackAudio.after(stopAtBlock);
+let stopTime = null;
+playbackAudio.addEventListener("timeupdate", () => {
+  if (stopTime !== null && playbackAudio.currentTime >= stopTime) {
+    playbackAudio.pause();
+    stopTime = null;
+  }
+});
+stopAtBlock.addEventListener("change", () => { stopTime = null; });
+playbackAudio.addEventListener("emptied", () => { stopTime = null; });
 document.querySelector("#gui-recordings").after(sourcePlayback);
 
 function rememberPlaybackPosition() {
@@ -94,6 +107,8 @@ async function seekReviewBlock(button) {
     const request = sourcePlaybackRequest;
     const seek = () => {
       if (sourcePlaybackKey !== key || request !== sourcePlaybackRequest || seekRequest !== sourcePlaybackSeekRequest || guiActiveStage !== "review") return;
+      stopTime = stopAtBlock.querySelector("input").checked && position.end_ms
+        ? position.end_ms / 1000 : null;
       playbackAudio.currentTime = position.start_ms / 1000;
       playbackStatus.textContent = position.approximate ? "Playing from the nearest known source timestamp; edited text has no exact audio boundary." : "Playing from this fragment's source timestamp.";
       void playbackAudio.play().catch(() => { playbackStatus.textContent = "Press Play in the recording audio player."; });

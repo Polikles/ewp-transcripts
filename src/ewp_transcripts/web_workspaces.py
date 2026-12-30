@@ -28,6 +28,7 @@ from ewp_transcripts.web_plan_state import GuiPlanSnapshot
 
 _FIELD_NAMES = frozenset(
     {
+        "retain-video-audio",
         "gui-translation-applied-path",
         "gui-translation-review-path",
         "gui-translation-result-path",
@@ -462,7 +463,9 @@ class GuiWorkspaceController:
         document = self._read(path)
         if on_read is not None:
             on_read(len(document.staged_jobs) + len(document.terminal_jobs))
-        self._validate_fields(document.fields)
+        document = document.model_copy(
+            update={"fields": self._restored_fields(document.fields, document.terminal_jobs)}
+        )
         self._validate_pending_media(
             [item.model_dump(mode="json") for item in document.pending_media]
         )
@@ -503,6 +506,8 @@ class GuiWorkspaceController:
             raise ValueError("Workspace fields must be an object")
         clean: dict[str, str | bool | int] = {}
         for name, value in fields.items():
+            if name == "retain-video-audio" and type(value) is not bool:
+                raise ValueError("Invalid project audio setting")
             if name not in _FIELD_NAMES:
                 raise ValueError(f"Workspace contains an unsupported field: {str(name)[:80]}")
             if not isinstance(value, (str, bool, int)):
@@ -687,6 +692,27 @@ class GuiWorkspaceController:
             seen_job_ids.add(job.job_id)
         return tuple(clean)
 
+    def _restored_fields(
+        self, fields: dict[str, str | bool | int], jobs: tuple[GuiTranscriptionJob, ...]
+    ) -> dict[str, str | bool | int]:
+        # A completed job can be reviewed from the result and retained audio.
+        # An obsolete picker value must not block opening that result.
+        current = fields.get("input-path")
+        if (
+            isinstance(current, str)
+            and current
+            and any(
+                job.status == "completed"
+                and (current == job.input_path or current in job.group_sources)
+                for job in jobs
+            )
+        ):
+            try:
+                self._resolve_path(current)
+            except FileNotFoundError:
+                fields = {**fields, "input-path": ""}
+        return self._validate_fields(fields)
+
     def _paths_available(
         self,
         fields: dict[str, str | bool | int],
@@ -698,7 +724,7 @@ class GuiWorkspaceController:
             self._validate_pending_media(
                 [item.model_dump(mode="json") for item in pending_media], allow_cached=True
             )
-            self._validate_fields(fields)
+            self._restored_fields(fields, terminal_jobs)
             self._validate_staged_jobs(list(staged_jobs))
             self._validate_terminal_jobs([job.model_dump(mode="json") for job in terminal_jobs])
         except (FileNotFoundError, OSError, ValueError):

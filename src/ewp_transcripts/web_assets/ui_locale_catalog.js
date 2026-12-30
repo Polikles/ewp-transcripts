@@ -2,6 +2,9 @@
 const guiDiagnosticPattern = /^([A-Z][A-Z0-9]*_[A-Z0-9_]+):\s*([\s\S]*)$/;
 // Additional audited UI copy. Keys remain English; codes and user content are preserved.
 for (const [en, pl] of [
+  ["Keep extracted video audio for review in the project audio folder", "Zachowaj dźwięk z wideo do odsłuchu w folderze audio projektu"],
+  ["Stop after this block", "Zatrzymaj po tym bloku"],
+  ["The transcript was saved. Video audio could not be retained. Keep the original for playback.", "Transkrypcja zapisana. Nie udało się zachować dźwięku z wideo. Zachowaj oryginał do odsłuchu."],
   ["Earlier draft saved. Newer edits are still open.", "Zapisano wcześniejszy szkic. Nowsze zmiany nadal są otwarte."],
   ["Are these tracks from one episode?", "Czy te ścieżki należą do jednego odcinka?"],
   ["Combine only synchronized tracks that start together. Other files stay separate.", "Połącz tylko zsynchronizowane ścieżki o wspólnym początku. Pozostałe pliki pozostaną osobnymi nagraniami."],

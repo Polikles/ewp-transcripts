@@ -8,6 +8,13 @@ Use the numbered steps below with the matching GUI stage.
 
 ## 1. Choose output and recordings
 
+**Keep extracted video audio for review in the project audio folder** is on by default.
+Turn it off before planning if you want to rely on the original video. A staged recording
+keeps its planned setting. Changing the setting affects new plans and leaves existing files
+alone. A successful video transcription normally retains a mono WAV file in `audio/`
+beside `asr/` in the chosen results folder. Allow about 115 MB per hour per 16 kHz track.
+Keep the original if the queue reports an audio retention problem.
+
 Click **Add files** in the left column or drop one or more files on that button. Both
 methods use the same checks and ask how to group matching tracks before planning.
 

@@ -3,7 +3,7 @@
 function guiBatchRequests() {
   rememberGuiAudioLanguage();
   return guiAudioEpisodes().filter(episode => !episode.files.some(file => file.staged)).map(episode => {
-    const request = {path:episode.paths[0], output_directory:workflowOutput.value.trim(), project_audio:false, language:episode.files[0].language || "pl", speaker_count:episode.files[0].speaker_count ?? 2};
+    const request = {path:episode.paths[0], output_directory:workflowOutput.value.trim(), project_audio:retainVideoAudio.checked, language:episode.files[0].language || "pl", speaker_count:episode.files[0].speaker_count ?? 2};
     if (episode.paths.length > 1) Object.assign(request, {group_paths:[...episode.paths], group_id:episode.name});
     if (typeof decorateGuiMediaRequest === "function") decorateGuiMediaRequest(request,episode);
     return {episode, request};

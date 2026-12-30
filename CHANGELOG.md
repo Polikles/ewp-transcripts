@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Keep extracted video audio in the project's `audio/` folder for review after restart. Opt out before planning. Use compatible original WAV files directly and optionally stop playback at the last timed word of a block.
+
 - Store new GUI saves and intermediate work under the application state directory. Keep automatic results in `asr/`, verified exports in `exports/` and raw and unverified batch exports in separate subfolders. Existing queues retain their destinations.
 
 - Center controls in the recording queue, editors and saved work. Wrap navigation and actions to fit the available width after zooming.

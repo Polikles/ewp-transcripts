@@ -1,11 +1,14 @@
 """Private playback cache, byte ranges and actual canonical-source identity."""
 
 import json
+import wave
 from pathlib import Path
 
 import pytest
 
+from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.project_audio import retain_video_tracks
 from ewp_transcripts.web_media import GuiMediaController, media_byte_range
 from ewp_transcripts.web_workflows import GuiWorkflowController
 
@@ -54,6 +57,52 @@ def playback_result(tmp_path: Path) -> tuple[Path, Path]:
     result = tmp_path / "recording_results.json"
     result.write_text(json.dumps(base))
     return result, source
+
+
+def test_video_playback_survives_restart_without_original_and_refuses_substitution(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("EWP_GUI_STATE_DIR", str(tmp_path / "state"))
+    root = tmp_path / "custom"
+    asr = root / "asr"
+    asr.mkdir(parents=True)
+    result, source = playback_result(asr)
+    base = CanonicalResult.model_validate_json(result.read_bytes())
+    wav = tmp_path / "stream_001-working.wav"
+    with wave.open(str(wav), "wb") as file:
+        file.setparams((1, 2, 16000, 0, "NONE", ""))
+        file.writeframes(b"\x01\x00" * 64000)
+    expected = wav.read_bytes()
+    retain_video_tracks(result, base, tmp_path)
+    (retained,) = (root / "audio").glob("*.wav")
+    assert retained.read_bytes() == expected
+    wav.unlink()
+    source.unlink()
+    for _ in range(2):
+        media = GuiMediaController(resolve_path=GuiWorkflowController().resolve_allowed_path)
+        try:
+            response = media.prepare(str(result), "source_001")
+            with media.open(response["url"].split("/")[-1]) as opened:
+                for position in (44, 64000, len(expected) - 32):
+                    opened.seek(position)
+                    assert opened.read(20) == expected[position : position + 20]
+        finally:
+            media.close()
+    retained.write_bytes(expected[:-2] + b"xx")
+    media = GuiMediaController(resolve_path=GuiWorkflowController().resolve_allowed_path)
+    try:
+        with pytest.raises(ValueError, match="unavailable"):
+            media.prepare(str(result), "source_001")
+    finally:
+        media.close()
+
+
+def test_audio_only_does_not_create_retained_files(tmp_path, monkeypatch):
+    monkeypatch.setenv("EWP_GUI_STATE_DIR", str(tmp_path / "state"))
+    base = CanonicalResult.model_validate_json(EXAMPLE.read_bytes())
+    assert all(s.media_type == "audio" for s in base.sources)
+    retain_video_tracks(tmp_path / "asr" / "audio_results.json", base, tmp_path)
+    assert not (tmp_path / "audio").exists()
 
 
 def test_preview_uses_canonical_stream_channel_and_revokes_old_token(

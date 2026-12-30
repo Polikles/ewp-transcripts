@@ -29,7 +29,7 @@ from ewp_transcripts.domain.review import (
 from ewp_transcripts.domain.revision import load_transcript_revision, sha256_file
 from ewp_transcripts.review_format import load_review, render_review
 from ewp_transcripts.review_service import bounded_review_document, review_sentence_warning
-from ewp_transcripts.revision_service import playback_block_mappings, playback_block_positions
+from ewp_transcripts.revision_service import playback_block_mappings
 from ewp_transcripts.web_workflows import require_completed_canonical_result
 
 
@@ -217,8 +217,17 @@ class GuiReviewController:
             raise ValueError("Choose an existing transcript block.")
         base = self._require_canonical_result(self._resolve_path(result))
         words = tuple(word for segment in base.transcript.segments for word in segment.words)
-        start, approximate = playback_block_positions(anchor, words)[block_index]
-        return {"start_ms": start, "approximate": approximate}
+        start, approximate, refs = playback_block_mappings(anchor, words)[block_index]
+        selected = set(refs)
+        end = max(
+            (w.end_ms for w in words if w.word_id in selected and w.end_ms is not None),
+            default=start,
+        )
+        return {
+            "start_ms": start,
+            "approximate": approximate,
+            **({"end_ms": end} if end > start else {}),
+        }
 
     def save(
         self,

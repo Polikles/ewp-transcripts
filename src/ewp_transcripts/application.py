@@ -194,6 +194,7 @@ __all__ = [
 AsrFactory = Callable[[ApplicationConfig], AsrEngine]
 AlignmentFactory = Callable[[ApplicationConfig], AlignmentEngine]
 DiarizationFactory = Callable[[ApplicationConfig], DiarizationEngine]
+AudioReady = Callable[[Path, CanonicalResult, Path], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -1751,6 +1752,7 @@ def transcribe_one(
     cancellation: CancellationToken | None = None,
     api_key: str = "",
     allow_cloud: bool = False,
+    audio_ready: AudioReady | None = None,
 ) -> TranscriptionOutcome:
     """Run one inspected episode through safe publication."""
     from ewp_transcripts.local_asr import resolve_local_asr
@@ -1850,6 +1852,7 @@ def transcribe_one(
         diarization_factory=diarization_factory or _pyannote_diarization,
         progress=progress,
         cancellation=cancellation,
+        audio_ready=audio_ready,
     )
     return replace(outcome, elapsed_ms=max(0, round((time.perf_counter() - started) * 1000)))
 
@@ -1958,6 +1961,7 @@ def _transcribe_episode(
     diarization_factory: DiarizationFactory,
     progress: ProgressObserver | None = None,
     cancellation: CancellationToken | None = None,
+    audio_ready: AudioReady | None = None,
 ) -> TranscriptionOutcome:
     check_cancellation(cancellation)
     emit_progress(progress, "plan", "started")
@@ -2008,6 +2012,7 @@ def _transcribe_episode(
         diarization_factory=diarization_factory,
         progress=progress,
         cancellation=cancellation,
+        audio_ready=audio_ready,
     )
 
 
@@ -2021,6 +2026,7 @@ def _process_reservation(
     diarization_factory: DiarizationFactory,
     progress: ProgressObserver | None = None,
     cancellation: CancellationToken | None = None,
+    audio_ready: AudioReady | None = None,
 ) -> TranscriptionOutcome:
     state = reservation.state
     assert state is not None
@@ -2133,6 +2139,8 @@ def _process_reservation(
             "completed",
             duration_ms=max(0, round((time.perf_counter() - export_started) * 1000)),
         )
+        if audio_ready is not None:
+            audio_ready(result_path, result, workspace.path)
         outcome = TranscriptionOutcome(
             decision=PlanDecision.PROCESS,
             job_id=episode.job_id,

@@ -40,6 +40,7 @@ def test_workspace_autosave_starts_enabled_and_inventory_has_inline_feedback() -
 def test_workspace_saves_complete_current_browser_field_set(tmp_path: Path) -> None:
     workspaces, _ = controller(tmp_path)
     fields = {name: "" for name in _FIELD_NAMES}
+    fields["retain-video-audio"] = True
     fields["translation-provider"] = "openrouter"
     fields["translation-reasoning"] = "0"
 

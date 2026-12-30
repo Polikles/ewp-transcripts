@@ -253,6 +253,9 @@ def main():
                 switched(name)
 
             create("Studio A")
+            audio_option = page.locator("#retain-video-audio")
+            assert audio_option.is_checked()
+            audio_option.uncheck()
             path = args.root / "episode.wav"
             with wave.open(str(path), "wb") as audio:
                 audio.setparams((1, 2, 16000, 0, "NONE", ""))
@@ -278,11 +281,14 @@ def main():
             edited = "Welcome to a studio episode."
             page.locator("#review-editor textarea").first.fill(edited)
             create("Studio B")
+            assert audio_option.is_checked()
             assert not page.evaluate("guiQueueJobs.length || selectedGuiAudio.length")
             assert not page.evaluate("reviewDocument || translationReview")
             page.locator("#workflow input[type=file]").set_input_files(path)
             ready()
             switch("Studio A")
+            assert not audio_option.is_checked()
+            assert page.evaluate("guiQueueJobs[0].project_audio") is False
             assert page.evaluate("guiQueueJobs.map(j=>j.status)") == ["staged"]
             assert not page.evaluate("collectPendingGuiMedia().length")
             assert page.evaluate("reviewDocument?.anchors[0].blocks[0].text") == edited

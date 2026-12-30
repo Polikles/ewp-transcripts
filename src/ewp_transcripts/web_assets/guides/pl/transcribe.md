@@ -8,6 +8,13 @@ Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 ## 1. Wybierz katalog wyników i nagrania
 
+Opcja **Zachowaj dźwięk z wideo do odsłuchu w folderze audio projektu** jest domyślnie
+włączona. Wyłącz ją przed planowaniem, jeśli chcesz korzystać z oryginalnego wideo.
+Zmiana dotyczy nowych planów. Nie zmienia zadań już dodanych do kolejki ani zapisanych
+plików. Po transkrypcji wideo w folderze `audio/` obok `asr/` pozostaje plik WAV mono.
+Zarezerwuj około 115 MB na godzinę każdej ścieżki 16 kHz. Jeśli kolejka zgłasza problem
+z zachowaniem dźwięku, zachowaj oryginalne nagranie.
+
 Kliknij **Dodaj pliki** w lewej kolumnie albo upuść na tym przycisku jeden lub kilka
 plików. W obu przypadkach program sprawdzi pliki i zapyta o połączenie pasujących
 ścieżek przed planowaniem.

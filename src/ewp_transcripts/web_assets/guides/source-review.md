@@ -35,6 +35,11 @@ Correct every section's wording, punctuation, names, quotations and speaker labe
 
 Recording audio in the left rail plays the episode. Synchronized tracks/channels are mixed on one timeline from time zero, not concatenated. Go to this fragment seeks to a real word timestamp and starts playback. New or changed words may use the nearest known timestamp, which the player reports. Playback speed can be adjusted. If audio is unavailable, restore unchanged source files and Reload recording audio; editing a saved result can continue without playback. Leaving the stage pauses audio.
 
+Select **Stop after this block** before jumping to a fragment to pause at its last timed word.
+If no end time can be matched, playback continues. Keep the results folder and application
+state together for later playback. EwP uses retained audio from video or compatible original
+WAV files directly. Other recordings may require a temporary preview.
+
 Place the caret between whole words and use Split at cursor, or select whole text and Separate selected text to isolate a passage. Merge with previous block joins it back. Assign the resulting blocks to the right speaker. Text areas resize automatically. Undo/Redo affect current draft history, not already published revisions. Structural actions checkpoint dirty text; Save draft remains available whenever you want a checkpoint.
 
 ## 4. Check and save revision

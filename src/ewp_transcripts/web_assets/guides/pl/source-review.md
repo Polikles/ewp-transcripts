@@ -36,6 +36,11 @@ Popraw we wszystkich sekcjach treść, interpunkcję, nazwy, cytaty i przypisani
 
 Odtwarzacz nagrania jest w lewej kolumnie. Zsynchronizowane ścieżki i kanały są miksowane na wspólnej osi czasu od zera, a nie odtwarzane jeden po drugim. Przejdź do tego fragmentu ustawia odtwarzanie na znanym czasie słowa. Nowy lub zmieniony tekst może używać najbliższego znanego czasu, o czym informuje odtwarzacz. Można zmieniać tempo odsłuchu. Gdy brak audio, przywróć niezmienione źródła i przeładuj nagranie; edycję gotowego wyniku można kontynuować bez odsłuchu. Zmiana etapu wstrzymuje odtwarzanie.
 
+Zaznacz **Zatrzymaj po tym bloku** przed przejściem do fragmentu, aby zatrzymać odtwarzanie
+po ostatnim słowie ze znacznikiem czasu. Jeśli nie da się ustalić końca, odtwarzanie trwa
+dalej. Zachowaj katalog wyników i stan aplikacji. EwP odtwarza zachowany dźwięk z wideo lub
+zgodne oryginalne pliki WAV bezpośrednio. Dla innych nagrań może przygotować tymczasowy odsłuch.
+
 Umieść kursor między pełnymi słowami i użyj podziału w miejscu kursora albo zaznacz tekst i wydziel go jako osobny blok. Połącz z poprzednim blokiem łączy je ponownie. Przypisz powstałe bloki właściwym osobom. Pola tekstowe dopasowują wysokość. Cofnij i Ponów dotyczą historii bieżącego szkicu, a nie opublikowanych rewizji. Zmiany struktury zapisują zmieniony tekst; Zapisz szkic pozostaje osobnym punktem zapisu.
 
 ## 4. Sprawdź i zapisz rewizję

@@ -557,6 +557,7 @@ def test_playback_locates_split_blocks_at_real_source_word_starts(tmp_path: Path
         saved["review_path"], str(result), 0, 1, expected_sha256=saved["review_sha256"]
     )
     assert position["start_ms"] == words[1]["start_ms"]
+    assert position["end_ms"] == words[-1]["end_ms"]
     assert not position["approximate"]
     with pytest.raises(ValueError, match="existing transcript"):
         service.playback_position(

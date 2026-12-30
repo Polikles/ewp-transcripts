@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from ewp_transcripts.application import transcribe_one
 from ewp_transcripts.cancellation import CancellationToken, TranscriptionCancelled
 from ewp_transcripts.config import ApplicationConfig, SpeechConfig
+from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.enums import LanguageMode
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import sha256_file
@@ -81,6 +82,7 @@ class GuiTranscriptionJob(BaseModel):
     planned_result_path: str
     # None denotes an earlier flat-output job. Both boolean values use project folders.
     project_audio: bool | None = Field(default=None, strict=True, exclude_if=lambda v: v is None)
+    audio_retention_failed: bool = Field(default=False, exclude_if=lambda v: not v)
     source_sha256: str = ""
     group_sources: dict[str, str] = Field(default_factory=dict)
     selected_streams: dict[str, int] = Field(default_factory=dict)
@@ -806,6 +808,20 @@ class GuiTranscriptionQueue:
                 )
                 with self._lock:
                     self._live_progress[job_id] = tracker
+                audio_failed = False
+
+                def keep_audio(result: Path, base: CanonicalResult, work: Path) -> None:
+                    from ewp_transcripts.project_audio import retain_video_tracks
+
+                    nonlocal audio_failed
+                    try:
+                        retain_video_tracks(result, base, work)
+                    except (ApplicationError, OSError, ValueError):
+                        # The canonical result already exists. Keep it available for review.
+                        audio_failed = True
+
+                if job.project_audio:
+                    group_options["audio_ready"] = keep_audio
                 outcome = self._service(
                     input_path,
                     config=config,
@@ -819,6 +835,7 @@ class GuiTranscriptionQueue:
                     job_id,
                     status="completed",
                     result_path=str(outcome.result_path) if outcome.result_path else None,
+                    audio_retention_failed=audio_failed,
                 )
             except TranscriptionCancelled:
                 if tracker is not None:
