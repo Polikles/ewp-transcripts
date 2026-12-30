@@ -28,6 +28,8 @@ Leave the suggested `task + date/time` name or enter your own unique name, then 
 A custom loaded name is filled automatically and locked against accidental renaming. The suggested default appears in gray and can be replaced. Updating it saves the same workspace. Save as a new workspace requires another name and keeps the original. A duplicate name in known catalogs is rejected; case, surrounding whitespace and equivalent Unicode spellings do not create distinct names. An empty field uses the suggested name; a duplicate custom name highlights the field.
 
 Auto-save starts enabled and saves tracked changes and dirty review drafts within a few seconds.
+You can keep typing while the draft saves. Your cursor and selection stay in the same field.
+Edits made during a save are included in the next auto-save.
 The last active work state loads automatically after startup, including in a fresh browser.
 Before an output folder is selected, managed installations save under `work-state` beside the
 program; protected installations such as Program Files use a private per-user location instead.

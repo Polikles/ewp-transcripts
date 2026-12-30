@@ -16,7 +16,9 @@ def main():
     parser.add_argument("--url", required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument(
-        "--phase", choices=["save", "restore", "variations", "race", "tracks"], required=True
+        "--phase",
+        choices=["save", "restore", "variations", "race", "tracks", "editors"],
+        required=True,
     )
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
     args = parser.parse_args()
@@ -59,7 +61,57 @@ def main():
             assert reply["ok"] and not reply["dirty"], reply
 
         ready()
-        if args.phase == "tracks":
+        if args.phase == "editors":
+            result = args.root / "sample_results.json"
+            example = Path(__file__).resolve().parents[1] / "examples/results.example.json"
+            result.write_bytes(example.read_bytes())
+            page.evaluate(
+                "([result,root])=>openManualReviewForResult(result,root)",
+                [str(result), str(args.root)],
+            )
+            assert page.evaluate("!!reviewDocument"), page.locator("#review-status").inner_text()
+            source = page.locator("#review-editor textarea").first
+            source.focus()
+            source.press("End")
+            source.press("Space")
+            page.wait_for_function("()=>!reviewDirty && !workspaceAutosaveBusy")
+            assert source.evaluate("el=>el===document.activeElement && el.value.endsWith(' ')")
+            assert page.evaluate(
+                """([result,root])=>openEnhancedTranslationReview({
+                    result_path:result, output_root:root, target_language:'pl'
+                })""",
+                [str(result), str(args.root)],
+            ), page.locator("#translation-review-status").inner_text()
+            target = page.locator("#translation-review-editor textarea").first
+            target.fill("A")
+            page.wait_for_function("()=>!translationReviewDirty && !workspaceAutosaveBusy")
+            assert target.evaluate("el=>el===document.activeElement && el.selectionStart===1")
+            page.evaluate("""()=>{
+                const post=queuePost;
+                queuePost=async (path,...args)=>{
+                  const reply=await post(path,...args);
+                  if (path.endsWith('/translation-reviews/save') && !window.releaseDraft) {
+                    await new Promise(resolve=>window.releaseDraft=resolve);
+                  }
+                  return reply;
+                };
+            }""")
+            target.press("b")
+            page.wait_for_function("()=>typeof window.releaseDraft==='function'")
+            target.press("c")
+            target.evaluate("el=>el.setSelectionRange(1,3)")
+            page.evaluate("()=>window.releaseDraft()")
+            page.wait_for_function("()=>!translationReviewDirty && !workspaceAutosaveBusy")
+            assert target.evaluate("""el=>el===document.activeElement && el.value==='Abc'
+                && el.selectionStart===1 && el.selectionEnd===3""")
+            assert page.evaluate("translationReviewHistory.length>=4")
+            close_ready("autosave-while-typing")
+            assert page.evaluate("""async()=>{
+                const saved=await queuePost('/api/v1/translation-reviews/load',
+                    translationReviewContext());
+                return saved.units[0].target_text==='Abc';
+            }""")
+        elif args.phase == "tracks":
             picker = page.locator("#workflow input[type=file]")
             for prefix, selected in [("s3e01", 4), ("s3e02", 3), ("s3e03", 2)]:
                 tracks = [args.root / f"{prefix}-{label}.wav" for label in "ABCD"]

@@ -659,22 +659,36 @@ function updateReviewSections() { const sections = [...document.querySelectorAll
 function renderReviewSpeakerLabels(document) { const fieldset = window.document.querySelector("#review-speaker-names"); const container = window.document.querySelector("#review-speaker-labels"); container.replaceChildren(); for (const speakerId of document.speakers) { const label = window.document.createElement("label"); label.textContent = `${speakerId} display name`; const input = window.document.createElement("input"); input.type = "text"; input.value = document.speaker_labels?.[speakerId] || speakerId; input.dataset.speakerId = speakerId; input.autocomplete = "off"; label.append(input); container.append(label); } fieldset.hidden = document.speakers.length === 0; }
 document.querySelector("#review-speaker-labels").addEventListener("input", event => { const input = event.target; if (!(input instanceof HTMLInputElement) || !reviewDocument) return; const speakerId = input.dataset.speakerId; if (!speakerId) return; reviewDocument.speaker_labels[speakerId] = input.value; for (const option of document.querySelectorAll(`#review-editor select option[value="${speakerId}"]`)) option.textContent = `${input.value || speakerId} (${speakerId})`; markReviewDirty(); });
 new MutationObserver(() => { if (reviewDocument) renderReviewSpeakerLabels(reviewDocument); else { document.querySelector("#review-speaker-names").hidden = true; document.querySelector("#review-speaker-labels").replaceChildren(); } }).observe(document.querySelector("#review-editor"), {childList: true});
+// A draft save normalizes whitespace. Keep the live editor and its event bindings
+// when that is the only difference, including a space just typed before a pause.
+function normalizedReviewFields(value) {
+  const normalize = text => text.trim().replace(/\s+/gu, " ");
+  return JSON.stringify([
+    value.anchors.map(anchor => [
+      anchor.first_word_id, anchor.last_word_id,
+      anchor.blocks.map(block => [block.speaker_id, normalize(block.text)]),
+    ]),
+    Object.entries(value.speaker_labels || {}).sort().map(([id, name]) => [id, normalize(name)]),
+  ]);
+}
+
 async function saveReviewDraft() {
   const active = reviewDocument;
   const section = reviewSectionIndex;
   const editableSnapshot = value => JSON.stringify([value.anchors.map(({first_word_id,last_word_id,blocks})=>({first_word_id,last_word_id,blocks})), value.speaker_labels]);
   const snapshot = editableSnapshot(active);
-  const payload = await postReview("save", {result_path: active.result_path, review_path: active.review_path, review_sha256: active.review_sha256, anchors: active.anchors});
+  const payload = await postReview("save", {result_path: active.result_path, review_path: active.review_path, review_sha256: active.review_sha256, anchors: active.anchors}, {feedback: !workspaceAutosaveBusy});
   if (reviewDocument !== active) throw new Error("GUI_REVIEW_ACTIVE_CHANGED: The active review changed while saving. Reopen the requested recording.");
   if (editableSnapshot(active) !== snapshot) {
     active.review_sha256 = payload.review_sha256;
     persistReview();
+    scheduleAutomaticWorkspaceSave();
     throw new Error("GUI_REVIEW_CHANGED_DURING_SAVE: The earlier draft was saved. Newer edits remain open; save and preview them again.");
   }
-  if (editableSnapshot(payload) === snapshot) {
+  if (editableSnapshot(payload) === snapshot || normalizedReviewFields(payload) === normalizedReviewFields(active)) {
     const anchors = active.anchors;
     payload.anchors.forEach((anchor,index)=>Object.assign(anchors[index], anchor, {blocks:anchors[index].blocks}));
-    Object.assign(active, payload, {anchors});
+    Object.assign(active, payload, {anchors, speaker_labels: active.speaker_labels});
     document.dispatchEvent(new Event("ewp-review-metadata"));
     reviewDirty = false;
     appliedRevisionPath = "";

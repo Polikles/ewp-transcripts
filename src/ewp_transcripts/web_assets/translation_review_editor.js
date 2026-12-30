@@ -71,13 +71,10 @@ function restoreTranslationReviewHistory(direction) {
   if (!translationReview || next < 0 || next >= translationReviewHistory.length) return;
   const targets = JSON.parse(translationReviewHistory[next]);
   const byId = new Map(targets.map(item => [item.unit_id, item.target_text]));
-  translationReview = {
-    ...translationReview,
-    units: translationReview.units.map(unit => ({
-      ...unit,
-      target_text: byId.get(unit.unit_id) ?? unit.target_text,
-    })),
-  };
+  translationReview.units = translationReview.units.map(unit => ({
+    ...unit,
+    target_text: byId.get(unit.unit_id) ?? unit.target_text,
+  }));
   translationReviewHistoryIndex = next;
   renderEnhancedTranslationReview(translationReview, {dirty: true, preserveHistory: true});
   document.querySelector("#translation-review-status").textContent = direction < 0
@@ -316,14 +313,30 @@ function clearActiveTranslationReview(message = "Current translation review clea
 
 async function saveEnhancedTranslationReview() {
   if (!translationReview) return false;
+  const active = translationReview;
+  const snapshot = translationReviewSnapshot();
   try {
     const payload = await queuePost("/api/v1/translation-reviews/save", {
       ...translationReviewContext(),
       review_sha256: translationReview.review_sha256,
       targets: translationReviewTargets(),
-    });
-    renderEnhancedTranslationReview(payload, {preserveConfirmations: true});
+    }, {feedback: !workspaceAutosaveBusy});
+    if (translationReview !== active) return false;
+    // The response acknowledges the submitted draft. The user may already be
+    // editing the next word. Keep the live units, their DOM nodes and undo history.
+    active.review_sha256 = payload.review_sha256;
     persistTranslationReview();
+    if (translationReviewSnapshot() !== snapshot) {
+      markTranslationReviewDirty();
+      scheduleAutomaticWorkspaceSave();
+      document.querySelector("#translation-review-status").textContent =
+        "Earlier draft saved. Newer edits are still open.";
+      return false;
+    }
+    translationReviewDirty = false;
+    document.querySelector("#translation-review-confirmed").checked = false;
+    document.querySelector("#apply-translation-review").disabled = true;
+    document.querySelector("#translation-review-result").textContent = JSON.stringify(payload, null, 2);
     document.querySelector("#translation-review-status").textContent =
       "Translation draft saved; preview is required again.";
     return true;

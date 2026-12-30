@@ -28,6 +28,8 @@ Pozostaw proponowaną nazwę `zadanie + data i czas` albo wprowadź własną, un
 Własna nazwa wczytanego obszaru wypełnia się automatycznie i jest chroniona przed przypadkową zmianą. Nazwa domyślna jest wyszarzona i można ją zastąpić. Aktualizacja zapisuje ten sam obszar. Zapisz jako nowy obszar wymaga innej nazwy i zachowuje oryginał. Powtórzona nazwa w znanych katalogach jest odrzucana. Wielkość liter, spacje na brzegach i równoważne zapisy Unicode nie tworzą odrębnych nazw. Puste pole używa nazwy domyślnej; zajęta własna nazwa podświetla pole.
 
 Autozapis jest aktywny od uruchomienia i zapisuje zmiany oraz szkice edycji w ciągu kilku sekund.
+Podczas zapisu możesz dalej pisać w tym samym polu. Kursor i zaznaczenie pozostają na miejscu.
+Zmiany wprowadzone w trakcie zapisu trafią do kolejnego autozapisu.
 Ostatni aktywny stan pracy wczytuje się automatycznie, także w nowej sesji przeglądarki.
 Przed wyborem katalogu wyników instalacja zarządzana zapisuje stan w `work-state` obok programu.
 Przy instalacji w chronionym folderze, np. Program Files, używa prywatnego katalogu użytkownika.

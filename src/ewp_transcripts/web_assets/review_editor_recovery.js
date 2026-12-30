@@ -92,12 +92,11 @@ function restoreReviewHistory(direction) {
   reviewHistoryRestoring = true;
   try {
     const snapshot = JSON.parse(reviewHistory[target]);
-    reviewDocument = {
-      ...reviewDocument,
+    Object.assign(reviewDocument, {
       anchors: snapshot.anchors,
       speakers: snapshot.speakers,
       speaker_labels: snapshot.speaker_labels,
-    };
+    });
     reviewHistoryIndex = target;
     renderReview(reviewDocument, true);
     setReviewStatus(
