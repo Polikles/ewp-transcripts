@@ -171,6 +171,31 @@ def main():
                 assert abs(active.bounding_box()["y"] - before) < 50
                 assert rows.nth(16).locator("textarea").input_value().startswith("two")
                 assert rows.nth(16).locator("textarea").evaluate("node=>!node.spellcheck")
+            page.evaluate("""()=>{
+              const doc=structuredClone(longFixture);
+              doc.anchors=[{...doc.anchors[0],last_word_id:'word_000004',
+                blocks:[{speaker_id:'speaker_001',text:'Welcome to another episode.'}]},
+                {...doc.anchors[0],first_word_id:'word_000005',
+                blocks:[{speaker_id:'speaker_002',text:'Today we discuss transcription.'}]}];
+              renderReview(doc);
+              resetReviewHistory();
+              reviewSectionIndex=1;updateReviewSections();
+              window.confirm=()=>false;
+            }""")
+            merge = page.locator("#review-editor .review-merge")
+            assert merge.first.is_disabled()
+            assert merge.last.is_enabled()
+            merge.last.click()
+            assert merge.count() == 2
+            page.evaluate("()=>{window.confirm=()=>true}")
+            merge.last.click()
+            page.wait_for_function("()=>reviewDocument.anchors.length===1")
+            assert page.evaluate("reviewDocument.anchors[0].blocks[0].speaker_id") == "speaker_001"
+            assert "episode. Today" in page.locator("#review-editor textarea").first.input_value()
+            page.locator("#undo-review").click()
+            assert merge.count() == 2
+            page.locator("#redo-review").click()
+            assert merge.count() == 1
         elif args.phase == "drop":
             # The WebView2 host resolves file objects to filesystem paths. Use
             # synthetic responses here to check that no recording body is uploaded.

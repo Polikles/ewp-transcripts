@@ -1985,6 +1985,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         expected_sha256=str(document.get("review_sha256", "")),
                         anchors=anchors,
                         speaker_labels=speaker_labels,
+                        join_sections=not external and document.get("join_sections") is True,
                         **({"text_only": True} if external else {}),
                     )
                 elif path == "/api/v1/reviews/preview":

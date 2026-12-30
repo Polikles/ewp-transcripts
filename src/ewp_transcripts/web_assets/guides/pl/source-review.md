@@ -22,6 +22,11 @@ Wybierz profil kolorów YTT. Example default jest początkowym wyborem, a EwP Br
 
 ## 3. Sprawdź transkrypcję i odsłuchaj
 
+Pierwszy blok sekcji możesz połączyć z ostatnim blokiem poprzedniej sekcji.
+Edytor łączy obie sekcje i zachowuje kolejność pozostałych bloków. Jeśli mówcy
+są różni, potwierdź przypisanie połączonego tekstu poprzedniemu mówcy albo anuluj.
+Przycisk **Cofnij** przywraca poprzednią granicę w bieżącym edytorze.
+
 Po użyciu **Podziel w miejscu kursora** możesz od razu pisać w drugim bloku.
 **Wydziel zaznaczony tekst** przenosi fokus do wyboru mówcy w wydzielonym bloku.
 W obu przypadkach miejsce edycji pozostaje widoczne. Sprawdzanie pisowni w polach

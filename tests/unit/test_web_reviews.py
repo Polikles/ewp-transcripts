@@ -94,6 +94,71 @@ def test_browser_review_prepare_edit_preview_and_apply(tmp_path: Path) -> None:
     assert len(exported["written"]) == 3
 
 
+def test_join_single_block_sections_undo_and_restore_original_timing(tmp_path: Path) -> None:
+    from ewp_transcripts.config import RevisionConfig
+
+    result = tmp_path / EXAMPLE.name
+    result.write_bytes(EXAMPLE.read_bytes())
+    paths = GuiWorkflowController((tmp_path.resolve(),))
+    service = GuiReviewController(
+        config=ApplicationConfig(
+            runtime=RuntimeConfig(work_root=tmp_path / "work"),
+            revision=RevisionConfig(anchor_target_words=1),
+        ),
+        resolve_path=paths.resolve_allowed_path,
+    )
+    doc = service.prepare(str(result), str(tmp_path / "reviews"))
+    review = doc["review_path"]
+    first, second, *rest = doc["anchors"]
+    assert first["blocks"][0]["text"] == "Welcome"
+    assert second["blocks"][0]["text"] == "to"
+    joined = [
+        {
+            "first_word_id": first["first_word_id"],
+            "last_word_id": second["last_word_id"],
+            "blocks": [{"text": "Welcome to", "speaker_id": "speaker_001"}],
+        },
+        *rest,
+    ]
+
+    def save(anchors, **options):
+        return service.save(
+            review, str(result), expected_sha256=doc["review_sha256"], anchors=anchors, **options
+        )
+
+    original = doc["anchors"]
+    with pytest.raises(GuiReviewError):
+        save(joined)
+    with pytest.raises(GuiReviewError):
+        save(joined, join_sections=True, text_only=True)
+    for malformed in (joined[:-1], joined[1:], [first, *joined], joined[::-1]):
+        with pytest.raises(GuiReviewError):
+            save(malformed, join_sections=True)
+    doc = save(joined, join_sections=True)
+    assert doc["anchors"][0]["end_ms"] == second["end_ms"]
+    doc = save(original, join_sections=True)
+    assert doc["anchors"] == original
+    doc = save(joined, join_sections=True)
+    reopened = service.document(review, result)
+    assert reopened["anchors"][0]["blocks"] == joined[0]["blocks"]
+    position = service.playback_position(
+        review, str(result), 0, 0, expected_sha256=doc["review_sha256"]
+    )
+    assert position["start_ms"] == first["start_ms"]
+    service.preview(review, str(result))
+    applied = service.apply(review, str(result), str(tmp_path / "revisions"))
+    revision = load_transcript_revision(Path(applied["revision_path"]))
+    assert [(t.text, t.speaker_id) for t in revision.transcript.tokens[:2]] == [
+        ("Welcome", "speaker_001"),
+        ("to", "speaker_001"),
+    ]
+    exported = service.export(
+        str(result), applied["revision_path"], str(tmp_path / "exports"), ["srt", "txt"]
+    )
+    assert len(exported["written"]) == 2
+    assert result.read_bytes() == EXAMPLE.read_bytes()
+
+
 def test_browser_review_rejects_audio_instead_of_a_canonical_result(tmp_path: Path) -> None:
     media = tmp_path / "episode.wav"
     media.write_bytes(b"not a canonical result")

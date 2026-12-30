@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Merge adjacent transcript blocks across a section boundary. Confirm speaker changes and preserve the original word ranges for undo and redo across draft saves.
+
 - Use the saved OS key for OpenRouter checks and authorized operations when no session or environment key is available. Clearing the session stops automatic reuse until explicit activation or restart. Cloud consent remains separate.
 
 - Keep the edited area visible when splitting or separating text. Space labels away from focus outlines, show read-only speaker labels beside translation sources and turn off browser spellchecking in both editors.

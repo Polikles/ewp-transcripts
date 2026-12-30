@@ -20,7 +20,12 @@ from ewp_transcripts.application import (
 from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.errors import ApplicationError
-from ewp_transcripts.domain.review import ReviewAnchor, ReviewSpeakerBlock, validate_review_base
+from ewp_transcripts.domain.review import (
+    ReviewAnchor,
+    ReviewExtensionHeader,
+    ReviewSpeakerBlock,
+    validate_review_base,
+)
 from ewp_transcripts.domain.revision import load_transcript_revision, sha256_file
 from ewp_transcripts.review_format import load_review, render_review
 from ewp_transcripts.review_service import bounded_review_document, review_sentence_warning
@@ -224,6 +229,7 @@ class GuiReviewController:
         anchors: list[dict[str, Any]],
         speaker_labels: dict[str, Any] | None = None,
         text_only: bool = False,
+        join_sections: bool = False,
     ) -> dict[str, Any]:
         review_path = self._resolve_path(review)
         result_path = self._resolve_path(result)
@@ -268,11 +274,47 @@ class GuiReviewController:
         else:
             revised_labels = dict(parsed.header.speaker_labels)
         allowed_speakers = known_speakers | set(revised_labels)
-        if len(anchors) != len(parsed.anchors):
+        extensions = list(parsed.header.extensions)
+        manual = join_sections and not text_only
+        if not anchors or any(not isinstance(item, dict) for item in anchors):
+            raise GuiReviewError("GUI_REVIEW_STRUCTURE_INVALID", "Invalid review sections")
+        if not manual and len(anchors) != len(parsed.anchors):
             raise GuiReviewError("GUI_REVIEW_STRUCTURE_INVALID", "Review anchors cannot change")
+        if manual:
+            # Only entire adjacent sections can join. Remember the original ends
+            # so Undo after autosave may restore a removed boundary, never invent one.
+            marker = next((e for e in extensions if e.key == "x_gui_section_ends"), None)
+            if marker is None:
+                marker = ReviewExtensionHeader(
+                    key="x_gui_section_ends",
+                    value=",".join(item.last_word_id for item in parsed.anchors),
+                )
+                extensions.append(marker)
+            ends = set(marker.value.split(","))
+            words = [word.word_id for segment in base.transcript.segments for word in segment.words]
+            positions = {word: i for i, word in enumerate(words)}
+            offset = 0
+            for item in anchors:
+                last = item.get("last_word_id")
+                if (
+                    offset >= len(words)
+                    or item.get("first_word_id") != words[offset]
+                    or not isinstance(last, str)
+                    or last not in ends
+                    or positions.get(last, -1) < offset
+                ):
+                    raise GuiReviewError(
+                        "GUI_REVIEW_STRUCTURE_INVALID", "Invalid joined section boundary"
+                    )
+                offset = positions[last] + 1
+            if offset != len(words):
+                raise GuiReviewError(
+                    "GUI_REVIEW_STRUCTURE_INVALID", "Joined sections must cover the full recording"
+                )
         updated: list[ReviewAnchor] = []
-        for original, supplied in zip(parsed.anchors, anchors, strict=True):
-            if (
+        for index, supplied in enumerate(anchors):
+            original = None if manual else parsed.anchors[index]
+            if original and (
                 supplied.get("first_word_id") != original.first_word_id
                 or supplied.get("last_word_id") != original.last_word_id
             ):
@@ -308,20 +350,32 @@ class GuiReviewController:
                         "GUI_REVIEW_STRUCTURE_INVALID", "Review references an unknown speaker"
                     )
                 blocks.append(parsed_block)
-            if text_only and [block.speaker_id for block in blocks] != [
-                block.speaker_id for block in original.speaker_blocks
-            ]:
+            if (
+                text_only
+                and original
+                and [block.speaker_id for block in blocks]
+                != [block.speaker_id for block in original.speaker_blocks]
+            ):
                 raise GuiReviewError(
                     "GUI_EXTERNAL_REVIEW_STRUCTURE",
                     "External correction must preserve transcript block order and speakers.",
                 )
-            updated.append(original.model_copy(update={"speaker_blocks": tuple(blocks)}))
+            updated.append(
+                ReviewAnchor(
+                    first_word_id=supplied["first_word_id"],
+                    last_word_id=supplied["last_word_id"],
+                    speaker_blocks=tuple(blocks),
+                )
+            )
         revised = parsed.model_copy(
             update={
-                "header": parsed.header.model_copy(update={"speaker_labels": revised_labels}),
+                "header": parsed.header.model_copy(
+                    update={"speaker_labels": revised_labels, "extensions": tuple(extensions)}
+                ),
                 "anchors": tuple(updated),
             }
         )
+        validate_review_base(revised, base, base_sha256=parsed.header.base_result_sha256)
         self._atomic_replace(review_path, render_review(revised).encode("utf-8"))
         self._previewed.pop(str(review_path), None)
         return self.document(review_path, result_path)

@@ -22,6 +22,11 @@ Choose a YTT color profile. Example default is the initial choice; EwP Brand® i
 
 ## 3. Review transcript and listen
 
+You can merge the first block of a section with the last block of the previous
+section. The editor combines the two sections, keeping the other blocks in order.
+If the speakers differ, confirm assignment to the previous speaker or cancel.
+Use **Undo** to restore the previous boundary in the current editor.
+
 After **Split at cursor**, continue typing in the second block. **Separate selected
 text** moves focus to the isolated block's speaker selector. Both controls keep the
 edited area in view. Browser spellchecking starts off in the transcript editor.

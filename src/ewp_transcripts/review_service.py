@@ -167,6 +167,9 @@ def bounded_review_document(
 ) -> TranscriptReview:
     """Project old oversized drafts into bounded sections without changing saved bytes."""
     validate_review_base(review, base, base_sha256=review.header.base_result_sha256)
+    if any(item.key == "x_gui_section_ends" for item in review.header.extensions):
+        # A manual join must survive reopening, including a long joined sentence.
+        return review
     units = _canonical_units(base)
     blocks = [block for anchor in review.anchors for block in anchor.speaker_blocks]
     tokens = [
