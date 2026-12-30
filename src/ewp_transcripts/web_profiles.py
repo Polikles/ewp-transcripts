@@ -117,8 +117,11 @@ def _portable_workspace(workspace: GuiWorkspaceDocument) -> None:
             "selected_streams",
             "recording_id",
             "speech",
+            "project_audio",
         }:
             raise ValueError("Profile workspace staged job is invalid")
+        if "project_audio" in job and type(job["project_audio"]) is not bool:
+            raise ValueError("Profile workspace audio setting is invalid")
         if any(
             not isinstance(job[key], str) or len(job[key]) > 4096
             for key in required - {"speaker_count"}

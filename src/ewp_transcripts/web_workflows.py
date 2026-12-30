@@ -192,6 +192,10 @@ class GuiWorkflowController:
                     if isinstance(raw_output, str) and raw_output.strip()
                     else None
                 )
+                if output is not None and type(document.get("project_audio")) is bool:
+                    from ewp_transcripts.project_paths import asr_directory
+
+                    output = asr_directory(output, document["project_audio"])
                 result = self.dry_run_service(
                     input_path, config=config, output_directory=output, **group_options
                 )

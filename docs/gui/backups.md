@@ -31,7 +31,7 @@ For one edition, choose it in Dictionaries, use **Export dictionary**, then **Ad
 
 ## Saved work, recordings and results
 
-A saved-work file has a name such as `task--<UUID>.workspace.json`. **Saved work file** in Saved work & cleanup shows its actual location. An empty optional catalog normally saves it in the chosen output folder; you can select a separate catalog. Initial recovery state and local catalogs can also be under `work-state/gui-workspaces`.
+A saved-work file has a name such as `task--<UUID>.workspace.json`. **Saved work file** in Saved work & cleanup shows its actual location. Copy `workstate/` and `intermediate/` from the application state directory, plus any custom save catalogs. Initial recovery state and local catalogs can also be under `work-state/gui-workspaces`.
 
 For projects created with **New project**, include the `workstate/` catalog inside the application state folder (normally `work-state/workstate/` on managed Windows). Also copy the results folder and the original recordings. Desktop selection stores references to the original files.
 

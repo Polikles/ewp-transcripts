@@ -32,6 +32,6 @@ Po sprawdzeniu wszystkich jednostek zaznacz ręczną weryfikację znaczenia i wy
 
 ## 5. Zatwierdź i eksportuj
 
-Wybierz formaty i kliknij Zatwierdź i eksportuj. Program sprawdzi zgodność pochodzenia przed zapisaniem plików. Eksporty znajdują się w `translation-exports` pod katalogiem wynikowym tłumaczenia. Pobieranie zapisanych eksportów zwraca te konkretne pliki. Odświeżanie sprawdza istniejące wersje i nie uruchamia tłumaczenia ani ponownego generowania. Zachowaj niezmienne tłumaczenia, audyty i rewizje źródła razem z eksportami.
+Wybierz formaty i kliknij Zatwierdź i eksportuj. Program sprawdzi zgodność pochodzenia przed zapisaniem plików. Eksporty znajdują się w `exports` pod katalogiem wynikowym tłumaczenia. Pobieranie zapisanych eksportów zwraca te konkretne pliki. Odświeżanie sprawdza istniejące wersje i nie uruchamia tłumaczenia ani ponownego generowania. Zachowaj niezmienne tłumaczenia, audyty i rewizje źródła razem z eksportami.
 
 Przejdź do następnego wyniku wraca do kolejki. Stan zadania zmienia się po utworzeniu propozycji, końcowym zapisie i eksporcie. Sam eksport SRT albo samego VTT wystarcza do oznaczenia eksportu. Aby wrócić później, [zapisz pracę](saved-work.md), a po restarcie otwórz weryfikację tego samego nagrania.

@@ -14,6 +14,7 @@ from ewp_transcripts.config import SubtitlesConfig
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.export_service import ExportFormat, export_result
+from ewp_transcripts.project_paths import child, intermediate
 from ewp_transcripts.web_corrections import GuiCorrectionController
 from ewp_transcripts.web_jobs import MAX_GUI_QUEUE_JOBS, GuiTranscriptionJob, workflow_progress
 from ewp_transcripts.web_workspaces import ResolvePath, _write_private_json
@@ -67,7 +68,13 @@ def export_selected_results(
             continue
         try:
             result_path = resolve_path(job.result_path or "")
-            output_path = resolve_path(str(Path(job.output_directory) / folder), directory=True)
+            root = Path(job.output_directory)
+            directory = (
+                child(child(root, "exports"), "asr" if source == "asr" else "unverified")
+                if job.project_audio is not None
+                else root / folder
+            )
+            output_path = resolve_path(str(directory), directory=True)
             revision = resolve_path(candidate) if candidate else "none"
         except (OSError, ValueError, ApplicationError):
             item["error"] = "GUI_BATCH_SOURCE_UNAVAILABLE"
@@ -231,7 +238,11 @@ class GuiCorrectionBatch:
                 CorrectionBatchItem(
                     recording=job.planned_job_id,
                     result=job.result_path or "",
-                    output_directory=job.output_directory,
+                    output_directory=(
+                        str(intermediate(Path(job.output_directory), Path(job.result_path or "")))
+                        if job.project_audio is not None
+                        else job.output_directory
+                    ),
                     sha256=sha256_file(self._resolve_path(job.result_path or "")),
                 )
                 for job in jobs

@@ -6,7 +6,7 @@
 2. `episode_segments.json` is a derived machine-readable segmentation export, enabled by default.
 3. `episode_transcript.txt` is a readable raw transcript, enabled by default. Neither this nor segments means human approval.
 
-These default files appear in the chosen transcription output folder. Optional configuration can disable derived outputs or add raw SRT/VTT. Re-exporting canonical JSON does not run ASR and does not create a manually verified revision. Matching completed source signatures are skipped unless an explicit force/new-version operation is used; force does not overwrite previous final files or bypass source safety checks.
+New GUI plans write these files to `asr/` in the chosen results folder. Optional configuration can disable derived outputs or add raw SRT/VTT. Re-exporting canonical JSON does not run ASR and does not create a manually verified revision. Matching completed source signatures are skipped unless an explicit force/new-version operation is used; force does not overwrite previous final files or bypass source safety checks.
 
 A `*_results.partial.json`, `*_results.running.json` or `*_results.failed.json` describes run state/failure, not a completed canonical transcript. USER_CANCELLED is a cancellation diagnostic. Keep failure details for diagnosis; deleting them does not fix a provider or runtime problem. Interrupted processing restarts from the beginning on explicit retry.
 
@@ -15,12 +15,12 @@ A `*_results.partial.json`, `*_results.running.json` or `*_results.failed.json` 
 In **Transcribe**, **Optional correction** or **Source review and export**, use the controls above
 the queue to select completed recordings. **Export ASR results** opens a confirmation, then the
 format picker. **Export LLM-corrected results** uses the saved correction draft for each selected
-recording. Each output goes into `batch-asr-exports` or `batch-llm-unreviewed-exports` under its
+recording. Each output goes into `exports/asr` or `exports/unverified` under its
 project output directory. The report lists each recording and the files written, skipped or failed.
 Check the source explicitly when both exports exist. To record human verification, apply a verified
 revision in **Source review and export** and export that revision.
 
-With normal GUI paths, source review creates `reviews`, `revisions` and `exports` below its project output root. Translation uses its own candidate/review/translation/audit paths and writes final downloads into `translation-exports`. Advanced path controls can change locations; read the displayed output path rather than assuming every file is beside the input recording.
+The GUI stores reviews, revisions, candidates and audits in `intermediate/` in the application state directory, even with a custom results folder. Verified source and translation exports share `exports/` in the results folder. Advanced paths and existing queues can still use their earlier locations.
 
 An editable draft is a checkpoint. Apply in the GUI saves and validates it. Save and prepare for export creates an immutable revision/translation after manual verification. These are separate from the final Export/Save and export action. Existing publication files remain unchanged; subsequent versions get distinct identities/filenames.
 
@@ -32,6 +32,6 @@ Editing section/block splits serve human correction. Subtitle generation uses ti
 
 ## Download, refresh and backup
 
-Existing export downloads retrieves the exact saved file, with identity/hash validation. Exports also remain in the selected destination folder. Refresh checks whether that folder already contains exports; it neither regenerates them nor calls ASR/LLM. Translation files are in `translation-exports`. Exporting a changed palette creates a new YTT without changing a downloaded older YTT.
+Existing export downloads retrieves the exact saved file, with identity/hash validation. Exports also remain in the selected destination folder. Refresh checks whether that folder already contains exports; it neither regenerates them nor calls ASR/LLM. Translation files are in `exports`. Exporting a changed palette creates a new YTT without changing a downloaded older YTT.
 
 Keep raw canonical results, verified revisions/translations, audits, dictionaries and exports together in backups, including hidden durable source directories and a separately stored workspace manifest. A profile or workspace alone is not a full project backup.

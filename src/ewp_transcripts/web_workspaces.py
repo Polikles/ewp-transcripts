@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ewp_transcripts.config import SpeechConfig
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import recording_identity, stream_choices
+from ewp_transcripts.project_paths import asr_directory, state_root
 from ewp_transcripts.storage import is_preserved_gui_result
 from ewp_transcripts.web_jobs import MAX_GUI_QUEUE_JOBS, GuiTranscriptionJob
 from ewp_transcripts.web_plan_state import GuiPlanSnapshot
@@ -295,11 +296,7 @@ def resolve_optional_workspace_file(raw: str, resolve_path: ResolvePath) -> Path
 
 
 def default_workspace_directory() -> Path:
-    if managed := os.environ.get("EWP_GUI_STATE_DIR", "").strip():
-        return Path(managed).expanduser() / "gui-workspaces"
-    state_home = os.environ.get("XDG_STATE_HOME", "").strip()
-    base = Path(state_home).expanduser() if state_home else Path.home() / ".local" / "state"
-    return base / "ewp-transcripts" / "gui-workspaces"
+    return state_root() / "gui-workspaces"
 
 
 class GuiWorkspaceController:
@@ -550,7 +547,8 @@ class GuiWorkspaceController:
                 or not required.issubset(item)
                 or set(item)
                 - required
-                - {"group_sources", "selected_streams", "recording_id", "speech"}
+                - {"group_sources", "selected_streams", "recording_id", "speech", "project_audio"}
+                or ("project_audio" in item and type(item["project_audio"]) is not bool)
             ):
                 raise ValueError("Workspace staged job is invalid")
             speaker_count = item["speaker_count"]
@@ -596,6 +594,7 @@ class GuiWorkspaceController:
             clean.append(
                 {
                     **{key: item[key] for key in required},
+                    **({"project_audio": item["project_audio"]} if "project_audio" in item else {}),
                     **(
                         {
                             "speech": SpeechConfig.model_validate(item["speech"]).model_dump(
@@ -668,7 +667,7 @@ class GuiWorkspaceController:
                 and job.input_path == job.result_path == job.planned_result_path
                 and is_preserved_gui_result(planned, output, job.source_sha256)
             )
-            if planned.parent != output and not imported:
+            if not imported and planned.parent != asr_directory(output, job.project_audio):
                 raise ValueError("Workspace completed job has an invalid result location")
             if job.status == "completed":
                 if not job.result_path or self._resolve_path(job.result_path) != planned:

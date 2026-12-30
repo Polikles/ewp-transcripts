@@ -3,7 +3,7 @@
 See [Back up and move your work](backups.md) for a complete backup and transfer procedure.
 
 
-The locally saved profile is `profiles/<profile name>.json` beside the installation's `outputs` folder. Dictionaries have their separate `dictionaries` folder; saved work normally uses the output folder or its selected catalog, with initial recovery in `work-state`. These files survive result cleanup and normal application maintenance. Protected installations use per-user data folders. Export profile still downloads a portable copy to the location selected in your window/browser; it does not move your recordings or results.
+The locally saved profile is `profiles/<profile name>.json` beside the installation's `outputs` folder. Dictionaries have their separate `dictionaries` folder; saved work uses `workstate/` or its selected catalog, with initial recovery in `work-state`. These files survive result cleanup and normal application maintenance. Protected installations use per-user data folders. Export profile still downloads a portable copy to the location selected in your window/browser; it does not move your recordings or results.
 
 
 ## Interface scale

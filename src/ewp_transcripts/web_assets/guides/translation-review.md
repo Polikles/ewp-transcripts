@@ -32,6 +32,6 @@ After checking every unit, tick manual semantic verification and use Save and pr
 
 ## 5. Save and export
 
-Choose formats and Save and export. The app audits source lineage before generating files. Exports go to `translation-exports` beneath the translation output root. Existing export downloads retrieves those actual files; Refresh checks for existing versions and does not run translation or regenerate files. Back up immutable translations and their audits/source revisions with the exports.
+Choose formats and Save and export. The app audits source lineage before generating files. Exports go to `exports` beneath the translation output root. Existing export downloads retrieves those actual files; Refresh checks for existing versions and does not run translation or regenerate files. Back up immutable translations and their audits/source revisions with the exports.
 
 Proceed with next output returns to the queue. Translation workflow status changes after candidate generation, verified save and export; exporting only SRT or only VTT is sufficient to record export. To continue later, [save work](saved-work.md), then reopen this recording's own review after restart.

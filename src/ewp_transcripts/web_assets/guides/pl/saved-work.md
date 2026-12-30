@@ -5,7 +5,7 @@ Pełną procedurę opisuje [Kopie zapasowe i przenoszenie pracy](backups.md).
 
 Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
-1. Wybierz katalog wyników i zapisu: Pozostaw opcjonalny katalog pusty, aby zapisywać nowe pliki stanu pracy w katalogu wyników, lub wybierz osobny katalog zapisów i kopii zapasowych.
+1. Wybierz katalog wyników i zapisu: Pozostaw pole puste, aby używać folderu workstate, lub wybierz osobny katalog zapisów i kopii zapasowych.
 2. Zapisz bieżący stan pracy: Zapisz bieżący stan pracy przed zatrzymaniem programu. Domyślna nazwa zadania zawiera datę i czas; własna nazwa jest opcjonalna. Zmienione szkice są najpierw zapisywane.
 3. Wczytaj zapisaną pracę: Ostatni stan wczytuje się automatycznie. Wybierz inny projekt nad kolejką lub wczytaj zapis z listy. OpenRouter może użyć klucza zapisanego w systemie. Osobno potwierdź zgodę na wysłanie danych do chmury.
 4. Sprawdź porządkowanie przed usunięciem: Odśwież spis zarządzanych źródeł i przeczytaj przyczyny zachowania plików przed jawnym porządkowaniem.
@@ -24,7 +24,7 @@ nie powiedzie, usuń przyczynę błędu przed zmianą projektu. Program wczyta k
 wybranego projektu bez uruchamiania zadań. Przed zmianą zakończ albo wstrzymaj
 przetwarzanie. Ustawienia aplikacji i zapisane pliki zostają zachowane.
 
-Wybierz katalog wyników przed pracą. Puste pole opcjonalnego katalogu zapisów umieszcza NOWE pliki stanu pracy w katalogu wyników. Możesz wybrać inny katalog zapisów i kopii zapasowych. Aktualizacja wybranego starszego zapisu zachowuje jego faktyczny katalog. Wiersz pliku zapisu pokazuje rzeczywistą ścieżkę manifestu. Serwer lokalnie pamięta dostępne ostatnie lokalizacje wyników i zapisów. Lista odświeża się przy otwarciu sekcji. Zapamiętanie katalogów nie uruchamia pracy i nie przywraca zgód.
+Wybierz katalog wyników przed pracą. Przy pustym polu nowe zapisy trafiają do `workstate/` w katalogu stanu aplikacji. Możesz wybrać inny katalog zapisów i kopii zapasowych. Aktualizacja wybranego starszego zapisu zachowuje jego faktyczny katalog. Wiersz pliku zapisu pokazuje rzeczywistą ścieżkę manifestu. Serwer lokalnie pamięta dostępne ostatnie lokalizacje wyników i zapisów. Lista odświeża się przy otwarciu sekcji. Zapamiętanie katalogów nie uruchamia pracy i nie przywraca zgód.
 
 Instalacja zarządzana domyślnie wypełnia katalog wyników folderem `outputs` obok programu. Przy chronionej instalacji używa zapisywalnego folderu użytkownika. Możesz pozostawić tę ścieżkę albo wskazać inną; poprzedni własny wybór ma pierwszeństwo. Dodanie plików uruchamia zapis od razu po wyborze, a inne zmiany zapisują się po krótkiej pauzie. Dodatkowa kontrola działa co15 sekund.
 

@@ -28,6 +28,7 @@ from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import stream_choices
 from ewp_transcripts.media_lock import protect_recording
 from ewp_transcripts.progress import ProgressHistory, RuntimeProgress, runtime_profile
+from ewp_transcripts.project_paths import asr_directory, intermediate
 from ewp_transcripts.telemetry import enforce_telemetry_policy
 
 WorkflowStageName = Literal[
@@ -78,6 +79,8 @@ class GuiTranscriptionJob(BaseModel):
     output_directory: str
     planned_job_id: str
     planned_result_path: str
+    # None denotes an earlier flat-output job. Both boolean values use project folders.
+    project_audio: bool | None = Field(default=None, strict=True, exclude_if=lambda v: v is None)
     source_sha256: str = ""
     group_sources: dict[str, str] = Field(default_factory=dict)
     selected_streams: dict[str, int] = Field(default_factory=dict)
@@ -168,6 +171,7 @@ class GuiTranscriptionQueue:
         *,
         planned_job_id: str,
         planned_result_path: str,
+        project_audio: bool | None = None,
         source_sha256: str = "",
         group_sources: dict[str, str] | None = None,
         selected_streams: dict[str, int] | None = None,
@@ -184,6 +188,7 @@ class GuiTranscriptionQueue:
             output_directory=str(output_directory),
             planned_job_id=planned_job_id,
             planned_result_path=planned_result_path,
+            project_audio=project_audio,
             source_sha256=source_sha256,
             group_sources=group_sources or {},
             selected_streams=selected_streams or {},
@@ -214,6 +219,7 @@ class GuiTranscriptionQueue:
         output_directory: Path,
         planned_job_id: str,
         language: LanguageMode,
+        project_audio: bool | None = None,
         source_sha256: str = "",
         asr_model_name: str = "",
     ) -> tuple[GuiTranscriptionJob, bool]:
@@ -237,6 +243,7 @@ class GuiTranscriptionQueue:
                 output_directory=str(output_directory),
                 planned_job_id=planned_job_id,
                 planned_result_path=normalized,
+                project_audio=project_audio,
                 language=language,
                 speaker_count="auto",
                 created_at=now,
@@ -802,7 +809,7 @@ class GuiTranscriptionQueue:
                 outcome = self._service(
                     input_path,
                     config=config,
-                    output_directory=Path(job.output_directory),
+                    output_directory=asr_directory(Path(job.output_directory), job.project_audio),
                     progress=tracker,
                     cancellation=token,
                     **group_options,
@@ -963,15 +970,24 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
     )
 
     def first(directory: str, pattern: str) -> str | None:
-        candidate_root = root / directory
-        if not candidate_root.is_dir():
-            return None
-        matches = sorted(
-            path
-            for path in candidate_root.glob(pattern)
-            if path.is_file() and not path.is_symlink()
-        )
-        return str(matches[-1]) if matches else None
+        locations = [root / directory]
+        if job.result_path and directory not in {"exports", "translation-exports"}:
+            locations.insert(0, intermediate(root, Path(job.result_path)) / directory)
+        for candidate_root in locations:
+            if (
+                not candidate_root.is_dir()
+                or candidate_root.is_symlink()
+                or candidate_root.is_junction()
+            ):
+                continue
+            matches = sorted(
+                path
+                for path in candidate_root.glob(pattern)
+                if path.is_file() and not path.is_symlink()
+            )
+            if matches:
+                return str(matches[-1])
+        return None
 
     if job.status == "cancelled":
         transcription = GuiWorkflowStage(state="skipped")
@@ -1009,7 +1025,7 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
     )
     translation_path = first("accepted-translations", f"{prefix}*_translation_*.json")
     translation_candidate_path = first("translation-candidates", f"{prefix}*_translation_*.json")
-    translated_export_path = first(
+    translated_export_path = first("exports", f"{prefix}*_translation_*.provenance.json") or first(
         "translation-exports", f"{prefix}*_translation_*.provenance.json"
     )
 

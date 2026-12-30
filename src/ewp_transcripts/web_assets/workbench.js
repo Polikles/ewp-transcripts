@@ -567,7 +567,7 @@ async function restoreGuiWorkspaceFields() {
       revision_path:get('gui-translation-revision-path'), parent_translation_path:get('gui-translation-parent-path'), target_language:get('gui-translation-target')};
     try {
       const loaded = await queuePost('/api/v1/translation-reviews/load', context);
-      translationCandidate = {...context, candidate_path:context.parent_translation_path, output_root:parentPath(parentPath(context.review_path))};
+      translationCandidate = {...context, candidate_path:context.parent_translation_path, output_root:get("translation-output-root") || get("output-path") || parentPath(parentPath(context.review_path))};
       renderEnhancedTranslationReview(loaded);
       appliedTranslation = get("gui-translation-applied-path");
       document.querySelector("#export-translation-review").disabled = !appliedTranslation;

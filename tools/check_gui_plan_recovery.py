@@ -81,6 +81,8 @@ def main():
             )
             assert page.evaluate("!!reviewDocument"), page.locator("#review-status").inner_text()
             source = page.locator("#review-editor textarea").first
+            intermediate = args.root / "state" / "intermediate"
+            assert Path(page.evaluate("reviewDocument.review_path")).is_relative_to(intermediate)
             assert source.evaluate("node=>!node.spellcheck")
             for locale, theme in (("pl", "dark"), ("pl", "light"), ("en", "dark"), ("en", "light")):
                 page.locator("#gui-locale").select_option(locale)
@@ -110,6 +112,10 @@ def main():
                 [str(result), str(args.root)],
             ), page.locator("#translation-review-status").inner_text()
             target = page.locator("#translation-review-editor textarea").first
+            assert Path(page.evaluate("translationReview.review_path")).is_relative_to(intermediate)
+            assert page.evaluate("currentTranslationReviewCandidate().output_root") == str(
+                args.root
+            )
             assert target.evaluate("node=>!node.spellcheck")
             speaker = page.locator(".translation-source-label [data-gui-content]").first
             assert speaker.text_content() == " (jan)", speaker.text_content()
@@ -259,6 +265,9 @@ def main():
             page.locator("#workflow button[value=transcriptions]").click()
             ready()
             assert page.evaluate("guiQueueJobs.map(j=>j.status)") == ["staged"]
+            planned = Path(page.evaluate("guiQueueJobs[0].planned_result_path"))
+            assert planned.parent == args.root / "Studio A" / "asr", planned
+            assert Path(page.evaluate("activeWorkspaceStorageDirectory")).name == "workstate"
             result = args.root / "sample_results.json"
             example = Path(__file__).resolve().parents[1] / "examples/results.example.json"
             result.write_bytes(example.read_bytes())

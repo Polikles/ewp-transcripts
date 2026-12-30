@@ -31,7 +31,7 @@ Aby przenieść jedną wersję, wybierz ją w Słownikach, użyj **Eksportuj sł
 
 ## Zapisana praca, nagrania i wyniki
 
-Plik zapisu ma nazwę np. `zadanie--<UUID>.workspace.json`. Wiersz **Plik zapisanej pracy** w Zapisana praca i porządkowanie pokazuje jego rzeczywistą lokalizację. Puste pole opcjonalnego katalogu oznacza zwykle zapis w wybranym folderze wyników; możesz wskazać osobny katalog. Początkowy stan odzyskiwania i lokalne katalogi mogą też znajdować się w `work-state/gui-workspaces`.
+Plik zapisu ma nazwę np. `zadanie--<UUID>.workspace.json`. Wiersz **Plik zapisanej pracy** w Zapisana praca i porządkowanie pokazuje jego rzeczywistą lokalizację. Skopiuj `workstate/` i `intermediate/` z folderu stanu aplikacji oraz własne katalogi zapisów. Początkowy stan odzyskiwania i lokalne katalogi mogą też znajdować się w `work-state/gui-workspaces`.
 
 Jeśli używasz opcji **Nowy projekt**, uwzględnij katalog `workstate/` w folderze stanu aplikacji (zwykle `work-state/workstate/` w zarządzanej instalacji Windows). Skopiuj też folder wyników i oryginalne nagrania. Po wybraniu plików w oknie Windows program zapisuje odwołania do oryginałów.
 

@@ -5,7 +5,7 @@ See [Back up and move your work](backups.md) for a complete backup and transfer 
 
 Use the numbered steps below with the matching GUI stage.
 
-1. Choose output root and catalog: Leave the optional catalog blank to store new saved-work JSON files in the output directory, or choose a separate catalog for saves and backups.
+1. Choose output root and catalog: Leave the catalog blank to use the managed workstate folder, or choose a separate catalog for saves and backups.
 2. Save current work state: Save current work state before stopping. A task name with a date and time is suggested; a custom name is optional. Dirty review drafts are checkpointed first.
 3. Load saved work: The last work state loads automatically. Choose another project above the queue or load a save from the list. OpenRouter can use the saved system key. Confirm cloud uploads separately.
 4. Inspect cleanup before deleting: Refresh the managed-source inventory and read retention reasons before any explicit cleanup.
@@ -24,7 +24,7 @@ resolve the error before switching. Opening another project replaces the inactiv
 queue without starting jobs. Finish or pause running work before switching. Switching
 keeps your application preferences and leaves saved files in place.
 
-Choose the output root before working. An empty optional work-storage directory saves NEW workspace JSON files in that output folder; choose another catalog for a separate save/backup location. Updating a selected older save keeps its actual owning catalog. Read Saved work file to see the manifest's real path. The server remembers accessible recent output/catalog locations locally; the list refreshes when this section opens. This recall does not start work or supply consent.
+Choose the output root before working. By default new saves go in `workstate/` in the application state directory. You can choose a separate catalog. Updating a selected older save keeps its actual owning catalog. Read Saved work file to see the manifest's real path. The server remembers accessible recent output/catalog locations locally; the list refreshes when this section opens. This recall does not start work or supply consent.
 
 Managed installations prefill the output folder with `outputs` beside the program. Protected installations use a writable per-user folder. You can keep the default or select another folder; an existing custom choice takes precedence. File additions trigger a save immediately after selection; other edits save after a short pause. A fallback check runs every15 seconds.
 

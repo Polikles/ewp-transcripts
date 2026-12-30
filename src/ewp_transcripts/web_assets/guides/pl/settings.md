@@ -3,7 +3,7 @@
 Pełną procedurę opisuje [Kopie zapasowe i przenoszenie pracy](backups.md).
 
 
-Lokalnie zapisany profil to `profiles/<nazwa profilu>.json` obok katalogu instalacji `outputs`. Słowniki mają osobny katalog `dictionaries`; zapisana praca korzysta zwykle z folderu wyników albo wybranego katalogu zapisów, a początkowe odzyskiwanie z `work-state`. Te pliki pozostają po usunięciu wyników i zwykłych operacjach utrzymania programu. Instalacje w chronionych folderach korzystają z danych bieżącego użytkownika. Eksport profilu nadal pobiera przenośną kopię do miejsca wybranego w oknie lub przeglądarce; nie przenosi nagrań ani wyników.
+Lokalnie zapisany profil to `profiles/<nazwa profilu>.json` obok katalogu instalacji `outputs`. Słowniki mają osobny katalog `dictionaries`; zapisana praca korzysta z `workstate/` albo wybranego katalogu zapisów, a początkowe odzyskiwanie z `work-state`. Te pliki pozostają po usunięciu wyników i zwykłych operacjach utrzymania programu. Instalacje w chronionych folderach korzystają z danych bieżącego użytkownika. Eksport profilu nadal pobiera przenośną kopię do miejsca wybranego w oknie lub przeglądarce; nie przenosi nagrań ani wyników.
 
 
 ## Powiększenie interfejsu

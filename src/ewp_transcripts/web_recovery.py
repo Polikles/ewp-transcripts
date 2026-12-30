@@ -97,6 +97,7 @@ class GuiStartupRecovery:
                             in {
                                 "input_path",
                                 "output_directory",
+                                "project_audio",
                                 "planned_job_id",
                                 "planned_result_path",
                                 "source_sha256",

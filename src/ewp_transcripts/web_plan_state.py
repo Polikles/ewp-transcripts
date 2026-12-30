@@ -18,6 +18,7 @@ class PlanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     path: str = Field(min_length=1, max_length=4096)
     output_directory: str = Field(min_length=1, max_length=4096)
+    project_audio: bool | None = Field(default=None, strict=True)
     language: Literal["pl", "en", "auto"] = "pl"
     speaker_count: Literal["auto"] | int = "auto"
     group_paths: list[str] = Field(default_factory=list, max_length=6)

@@ -43,6 +43,7 @@ from ewp_transcripts.native_picker import select_native_file, select_windows_med
 from ewp_transcripts.ollama_api import OllamaClient
 from ewp_transcripts.ollama_launcher import start_local_ollama
 from ewp_transcripts.platform_runtime import background_creation_flags
+from ewp_transcripts.project_paths import asr_directory, intermediate, route_artifacts, state_root
 from ewp_transcripts.provider_routing import available_text_models, available_text_routes
 from ewp_transcripts.storage import preserve_gui_selected_source
 from ewp_transcripts.telemetry import enforce_telemetry_policy
@@ -651,7 +652,8 @@ class LocalGuiServer(ThreadingHTTPServer):
         if selected.state_directory != self.gui_workspaces.state_directory:
             catalogs.append((storage_directory, "Custom", selected))
         seen = {controller.state_directory for _, _, controller in catalogs}
-        for directory in self.gui_workspace_locations.available().catalogs:
+        managed_catalog = str(self.gui_workspaces.state_directory.parent / "workstate")
+        for directory in (managed_catalog, *self.gui_workspace_locations.available().catalogs):
             controller = self.workspace_controller(directory)
             if controller.state_directory not in seen:
                 catalogs.append((directory, "Custom", controller))
@@ -1066,6 +1068,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     job, imported = self.server.gui_transcriptions.register_completed_result(
                         preserved_path,
                         output_directory=output_directory,
+                        project_audio=False,
                         planned_job_id=canonical.job_id,
                         language=LanguageMode(canonical.episode.language),
                         source_sha256=digest,
@@ -1541,6 +1544,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     from ewp_transcripts.local_asr import local_model_options
 
                     available_locations = locations_registry.available().model_dump(mode="json")
+                    available_locations["managed_catalog"] = str(state_root() / "workstate")
                     available_locations["local_asr_models"] = local_model_options(load_config())
                     available_locations["user_storage"] = self.server.gui_user_storage.locations(
                         self.server.gui_profiles
@@ -1637,6 +1641,11 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                             {
                                 "input_path": job.input_path,
                                 "output_directory": job.output_directory,
+                                **(
+                                    {"project_audio": job.project_audio}
+                                    if job.project_audio is not None
+                                    else {}
+                                ),
                                 "planned_job_id": job.planned_job_id,
                                 "planned_result_path": job.planned_result_path,
                                 "source_sha256": job.source_sha256,
@@ -1942,6 +1951,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 return
             try:
                 result = str(document.get("result_path", ""))
+                route_artifacts(document)
                 if path == "/api/v1/reviews/playback":
                     payload = self.server.gui_media.prepare(
                         result, str(document.get("source_id", ""))
@@ -1983,8 +1993,17 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         )
                     payload = compare_external_text(current_review, text)
                 elif path == "/api/v1/reviews/session/save":
+                    session_root = str(document.get("project_output_directory", ""))
+                    if document.get("project_folders") is True:
+                        session_root = str(
+                            intermediate(
+                                self.server.gui_workflows.resolve_allowed_path(
+                                    session_root, directory=True
+                                )
+                            )
+                        )
                     payload = self.server.gui_reviews.remember_session(
-                        project_output_directory=str(document.get("project_output_directory", "")),
+                        project_output_directory=session_root,
                         result=result,
                         review=str(document.get("review_path", "")),
                         review_output_directory=str(document.get("review_output_directory", "")),
@@ -1996,9 +2015,24 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         source_revision=str(document.get("source_revision_path", "")),
                     )
                 elif path == "/api/v1/reviews/session/restore":
-                    payload = self.server.gui_reviews.restore_session(
-                        str(document.get("project_output_directory", "")), result
-                    )
+                    session_root = str(document.get("project_output_directory", ""))
+                    if document.get("project_folders") is True:
+                        managed_root = intermediate(
+                            self.server.gui_workflows.resolve_allowed_path(
+                                session_root, directory=True
+                            )
+                        )
+                        pointer = (
+                            self.server.gui_reviews._result_session_path(
+                                managed_root,
+                                str(self.server.gui_workflows.resolve_allowed_path(result)),
+                            )
+                            if result
+                            else managed_root / ".ewp-gui-review-session.json"
+                        )
+                        if pointer.is_file():
+                            session_root = str(managed_root)
+                    payload = self.server.gui_reviews.restore_session(session_root, result)
                 elif path in {"/api/v1/reviews/save", "/api/v1/reviews/external-apply"}:
                     anchors = document.get("anchors")
                     if not isinstance(anchors, list):
@@ -2248,6 +2282,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         ),
                     )
                 else:
+                    route_artifacts(document)
                     payload = self.server.gui_corrections.generate(
                         result=str(document.get("result_path", "")),
                         output_directory=str(document.get("output_directory", "")),
@@ -2353,6 +2388,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         api_key=api_key,
                     )
                 else:
+                    route_artifacts(document)
                     payload = self.server.gui_translations.generate(
                         result=str(document.get("result_path", "")),
                         source_revision=str(document.get("source_revision_path", "")),
@@ -2421,6 +2457,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 "parent": str(document.get("parent_translation_path", "")),
             }
             try:
+                route_artifacts(document)
                 if path.endswith("/prepare"):
                     payload = self.server.gui_translation_reviews.prepare(
                         result=common["result"],
@@ -3237,9 +3274,12 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     return
                 speech = SpeechConfig.model_validate(document.get("speech", {}))
                 self.server.gui_workflows.validate_model(speech)
+                project_audio = document.get("project_audio")
+                if project_audio is not None and type(project_audio) is not bool:
+                    raise ValueError("Invalid project audio setting")
                 plan = self.server.gui_workflows.completed_plan(
                     input_path,
-                    output_path,
+                    asr_directory(output_path, project_audio),
                     language=language,
                     speaker_count=speaker_count,
                     group_paths=tuple(str(path) for path in group_paths),
@@ -3390,6 +3430,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     output_path,
                     planned_job_id=planned_job_id,
                     planned_result_path=planned_result_path,
+                    project_audio=project_audio,
                     source_sha256=source_sha256,
                     group_sources=group_sources,
                     recording_id=group_options.get("recording_id"),
@@ -3605,6 +3646,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     _, imported = self.server.gui_transcriptions.register_completed_result(
                         preserved,
                         output_directory=output,
+                        project_audio=False,
                         planned_job_id=canonical.job_id,
                         language=LanguageMode(canonical.episode.language),
                         source_sha256=digest,
@@ -3812,6 +3854,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 {
                     "path": str(input_path),
                     "output_directory": str(output_path),
+                    "project_audio": item.get("project_audio"),
                     "language": language.value,
                     "speaker_count": speaker_count,
                     "speech": item.get("speech", {}),
@@ -3861,6 +3904,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     output_directory=str(output_path),
                     planned_job_id=str(item["planned_job_id"]),
                     planned_result_path=str(item["planned_result_path"]),
+                    project_audio=item.get("project_audio"),
                     source_sha256=str(item["source_sha256"]),
                     group_sources=group_sources,
                     selected_streams=item.get("selected_streams", {}),
@@ -3902,6 +3946,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     result_path,
                     output_directory=output_path,
                     planned_job_id=str(item["planned_job_id"]),
+                    project_audio=item.get("project_audio"),
                     language=language,
                     source_sha256=sha256_file(result_path),
                     asr_model_name=next(
@@ -3916,6 +3961,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                 output_path,
                 planned_job_id=str(item["planned_job_id"]),
                 planned_result_path=str(outputs["results"]),
+                project_audio=item.get("project_audio"),
                 source_sha256=str(item["source_sha256"]),
                 group_sources=group_sources,
                 selected_streams=item.get("selected_streams", {}),

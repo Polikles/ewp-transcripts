@@ -323,8 +323,8 @@
           "pl": "Wybierz katalog wyników i zapisu"
         },
         "text": {
-          "en": "Leave the optional catalog blank to store new saved-work JSON files in the output directory, or choose a separate catalog for saves and backups.",
-          "pl": "Pozostaw opcjonalny katalog pusty, aby zapisywać nowe pliki stanu pracy w katalogu wyników, lub wybierz osobny katalog zapisów i kopii zapasowych."
+          "en": "Leave the catalog blank to use the managed workstate folder, or choose a separate catalog for saves and backups.",
+          "pl": "Pozostaw pole puste, aby używać folderu workstate, lub wybierz osobny katalog zapisów i kopii zapasowych."
         }
       },
       {

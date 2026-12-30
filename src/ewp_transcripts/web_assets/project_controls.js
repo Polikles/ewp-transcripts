@@ -271,6 +271,7 @@ async function restoreWorkspaceLocations() {
   const initialOutput=workflowOutput.value,initialStorage=workspaceDirectory.value;
   try {
     const payload=await queuePost("/api/v1/workspaces/locations",{},{feedback:false});
+    managedWorkspaceCatalog = payload.locations.managed_catalog || "";
     defaultWorkflowOutput = payload.locations.output_directory || "";
     if (payload.locations.user_storage) applyUserStorageLocations(payload.locations.user_storage);
     for(const model of payload.locations.local_asr_models || []) {

@@ -105,7 +105,7 @@ function currentTranslationReviewCandidate() {
     revision_path: translationReview.revision_path || "",
     candidate_path: translationReview.parent_translation_path || "",
     target_language: translationReview.direction.target_language,
-    output_root: parentPath(parentPath(translationReview.review_path)),
+    output_root: translationCandidate?.output_root || workflowOutput.value || parentPath(parentPath(translationReview.review_path)),
   };
 }
 
@@ -457,7 +457,7 @@ async function exportEnhancedTranslationReview() {
       ...translationReviewContext(),
       translation_path: appliedTranslation,
       audit_output_directory: `${root}/translation-audits`,
-      export_output_directory: `${root}/translation-exports`,
+      export_output_directory: `${root}/exports`,
       formats,
     });
     document.querySelector("#translation-review-result").textContent = JSON.stringify(payload, null, 2);

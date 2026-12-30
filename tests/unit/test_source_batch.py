@@ -43,11 +43,22 @@ def _recording(tmp_path, identifier):
     )
 
 
-def test_batch_export_selection_raw_corrected_and_missing_candidate(tmp_path):
+@pytest.mark.parametrize("project", [True, False])
+def test_batch_export_selection_raw_corrected_and_missing_candidate(tmp_path, monkeypatch, project):
+    from ewp_transcripts.project_paths import intermediate
+
+    monkeypatch.setenv("EWP_GUI_STATE_DIR", str(tmp_path / "state"))
     first, second = (_recording(tmp_path, name) for name in ("S01E01", "S01E02"))
-    review = prepare_review_file(Path(first.result_path), output_directory=tmp_path / "reviews")
+    root = tmp_path
+    if project:
+        first = first.model_copy(update={"project_audio": False})
+        root = intermediate(tmp_path, Path(first.result_path))
+    review = prepare_review_file(Path(first.result_path), output_directory=root / "reviews")
     candidate = apply_review_file(
-        review.path, output_directory=tmp_path / "correction-candidates", config=ApplicationConfig()
+        review.path,
+        results_directory=tmp_path,
+        output_directory=root / "correction-candidates",
+        config=ApplicationConfig(),
     )
     assert candidate.revision_path.is_file()
     opts = dict(
@@ -61,13 +72,13 @@ def test_batch_export_selection_raw_corrected_and_missing_candidate(tmp_path):
         selected_results([first.job_id, first.job_id], (first, second))
     raw = export_selected_results(selected, source="asr", **opts)
     assert len(raw["items"]) == 1
-    assert all("batch-asr-exports" in f["written"][0] for f in raw["items"][0]["formats"])
+    raw_folder = tmp_path / ("exports/asr" if project else "batch-asr-exports")
+    assert all(Path(f["written"][0]).parent == raw_folder for f in raw["items"][0]["formats"])
     repeated = export_selected_results(selected, source="asr", **opts)
     assert all(f["skipped"] and not f["written"] for f in repeated["items"][0]["formats"])
     corrected = export_selected_results((first, second), source="llm", **opts)
-    assert all(
-        "batch-llm-unreviewed-exports" in f["written"][0] for f in corrected["items"][0]["formats"]
-    )
+    folder = tmp_path / ("exports/unverified" if project else "batch-llm-unreviewed-exports")
+    assert all(Path(f["written"][0]).parent == folder for f in corrected["items"][0]["formats"])
     assert corrected["items"][1]["error"] == "GUI_BATCH_CANDIDATE_MISSING"
 
 
