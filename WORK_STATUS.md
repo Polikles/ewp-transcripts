@@ -1,6 +1,6 @@
 # Current work — Windows trial follow-up, 2026-12-30
 
-**Local implementation in progress.** The [first checks](docs/checkpoints/2026-12-30-windows-implementation.md)
+**[0.31.0 Windows update ready for manual testing](docs/checkpoints/2026-12-30-windows-update.md).** The [first checks](docs/checkpoints/2026-12-30-windows-implementation.md)
 cover selection and grouping, autosave, project switching, Windows media references and
 locks, the review editors, OpenRouter and layout. The WPF host was built only in WSL
 and tested with an isolated Windows profile. The installed 0.30.0 remains unchanged.
@@ -9,6 +9,7 @@ and tested with an isolated Windows profile. The installed 0.30.0 remains unchan
 | --- | --- |
 | [0.29.13](docs/checkpoints/2026-12-17-release-02913-published.md) | Latest public release and deployed EN/PL website. Baseline `v0.29.13` at `9595b41a7adc6060477e168f07b309b2d6e02667`. |
 | [0.30.0](docs/checkpoints/2026-12-27-release-0300-ready.md) | **Internal release only.** The maintainer ruled out publication on 29 December. Retain the original build from `1fd6995` and its evidence. The workstation handoff began at `3a01ede`. |
+| [0.31.0](docs/checkpoints/2026-12-30-windows-update.md) | Internal Windows update from `a3dfc53`. Built in WSL. Installer and packaged desktop self-tests passed on Windows. |
 
 ## Resume point
 
@@ -16,17 +17,13 @@ Track outcomes in the [task list](TODO.md#windows-trial-follow-up). Keep the
 [confirmed design](docs/checkpoints/2026-12-29-windows-work-plan.md#confirmed-design-decisions)
 and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 
-1. **WIN-05–06** Complete managed storage. Sidebar projects already save manifests in
-   `workstate/`. Separate `intermediate/` from the chosen results root, use `asr/`,
-   `exports/` and `audio/` there and preserve older paths. Test custom and default roots.
-2. **WIN-09 and WIN-22** Retain video audio by default with a project opt-out. Reopen
-   and play individual blocks. Track file ownership before implementing deletion.
-   Warn about exclusive files and remind users to back up both kinds of exports.
-   Keep shared files and name every retained file and the saves that still need it.
-3. **WIN-02, WIN-10–12 and WIN-21** The old plan rejection reproduced independently of
+1. **WIN-05–06, WIN-09 and WIN-22** Project storage, playback and protected deletion are
+   implemented. The [saved work guide](docs/gui/saved-work.md) explains the backup scope.
+   Keep copies of 0.30.0 saves before opening them with a newer version.
+2. **WIN-02, WIN-10–12 and WIN-21** The old plan rejection reproduced independently of
    the close failure. Verify the original workflow, actual picker sharpness, an Explorer
    drop, other blocking operations and the remaining native dialogs.
-4. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
+3. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
    keep the reference collection private and capture the running UI for the README and
    bilingual instructions once fixes are stable.
 
@@ -37,7 +34,7 @@ and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 - Use isolated synthetic data or working copies of published podcast material. Preserve the
   source dataset. Keep restricted course content and identifying data out of Git, CI, public
   materials and external services. Use provider doubles without paid API calls.
-- Keep small conventional commits local. No push, Actions run, publication, version bump or
+- Keep small conventional commits local. No push, Actions run, publication or
   website changes. A later handoff to the release VM should include the commit range, test
   outcomes and remaining checks. Any new identifiable build needs a new version.
 - DOC-WORKFLOW-01 shipped in 0.29.13. [SEC-02](docs/security/README.md) is published for
@@ -51,7 +48,7 @@ only against the previous unpublished build. Record the public baseline tag/sour
 its complete commit range plus intervening candidate sections. Preserve internal version history;
 prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
 changelog and an instruction link. The current public baseline is **0.29.13**. Include internal
-0.30.0. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
+0.30.0 and 0.31.0. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
 No publication is authorized by this rule.
 
 ## Historical entries

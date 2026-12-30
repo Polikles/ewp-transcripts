@@ -34,15 +34,16 @@ pause after the current recording, explicit resume and external TXT review.
 Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md) and
 [internal changelog](../CHANGELOG.md). The next identifiable build needs a distinct version.
 The next public changelog and English release description must include all changes since
-`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including internal 0.30.0.
+`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including internal 0.30.0 and 0.31.0.
 
 ## Proposed Windows work sequence
 
 The first local changes cover separate recording intake, opt-in track groups, recovery,
 projects, media references and locks, review editing, saved keys and responsive layout.
-The next dependency is managed storage and result routing, then retained audio and
-reference-aware deletion. Keep older saved work readable. Native follow-up still includes
-the original close failure, dialog DPI and a physical drop from Explorer.
+The [0.31.0 internal update](checkpoints/2026-12-30-windows-update.md) adds managed
+storage, export routing, retained audio and deletion with shared-file checks. The next step
+is manual validation of the original close failure, dialog DPI, a physical drop from
+Explorer and the local GPU workflow on the affected training videos.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
@@ -68,12 +69,12 @@ user to confirm the plan before adding jobs to the queue.
 
 ### Project storage and playback
 
-The left-column project selector should open existing work or create an empty project with
+The left-column project selector opens existing work or creates an empty project with
 a name and results destination. Reuse the saved-work and recent-project catalogs where possible.
 Resolve unsaved changes and active jobs before switching. Keep project names separate from
 recording identity. Keep profiles and dictionaries available across projects.
 
-| Location | Intended contents |
+| Location | Contents in new GUI projects |
 | --- | --- |
 | App-managed project area, `workstate/` | Named saves, autosave, queue order and recovery information. |
 | App-managed project area, `intermediate/` | Reviews, immutable revisions, candidates, translation artifacts, audits and other processing state. Keep durable records in backups. |

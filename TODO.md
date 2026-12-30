@@ -14,9 +14,10 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 ## Windows trial follow-up
 
-Next, complete storage and playback (WIN-05, WIN-06, WIN-09) before cleanup (WIN-22).
-New sidebar projects already use a managed `workstate/` catalog. The remaining layout,
-audio retention and shared-file deletion rules below are still planned.
+The [internal 0.31.0 Windows update](docs/checkpoints/2026-12-30-windows-update.md)
+is ready for the workstation trial. Recheck two long, similarly named videos before
+scaling up. The remaining Windows items below need manual confirmation on the affected
+display and media. The installed 0.30.0 was left in place for the update.
 
 ### 1. Unblock saving and editing
 
@@ -41,10 +42,10 @@ audio retention and shared-file deletion rules below are still planned.
   column. List saved projects and offer **New project** with name and results folder.
   Save or resolve current work before switching. Reopen the right queue and drafts without
   clearing settings, mixing projects or starting jobs automatically.
-- [ ] **WIN-05** Organize app-managed project files under `workstate/` and `intermediate/`.
+- [x] **WIN-05** Organize app-managed project files under `workstate/` and `intermediate/`.
   Group saves separately from reviews, revisions, candidates, audits and other processing
   files. Keep older paths readable and document recovery and backup of both layouts.
-- [ ] **WIN-06** Use sibling folders under the chosen project results directory. Store
+- [x] **WIN-06** Use sibling folders under the chosen project results directory. Store
   `*_results.json`, `*_segments.json` and `*_transcript.txt` in `asr/`, explicit transcript
   and translation exports in `exports/` and retained audio in `audio/`. Keep intermediates
   app-managed. Distinguish raw, unverified and verified exports, prevent name collisions
@@ -55,11 +56,11 @@ audio retention and shared-file deletion rules below are still planned.
 - [x] **WIN-08** Hold a read lock on each active source during processing. Release on
   completion, cancellation or error. Detect changed, moved, missing or locked files before
   use and offer safe recovery without silently substituting content.
-- [ ] **WIN-09** Retain audio extracted from video by default in the project's `audio/`
+- [x] **WIN-09** Retain audio extracted from video by default in the project's `audio/`
   folder. Allow opting out per project. Play the corresponding interval for any selected
   transcript block, including after reopening. Use original audio inputs directly where
   possible and keep temporary processing files separate.
-- [ ] **WIN-22** Before deleting saved work, name the selected save, warn that its exclusive
+- [x] **WIN-22** Before deleting saved work, name the selected save, warn that its exclusive
   intermediate files and extracted audio will also be deleted, and remind the user to
   back up exported transcripts and translations first. Offer cancel and explicit deletion.
   Keep shared files. After deletion, report each retained filename and the name of every
@@ -78,7 +79,8 @@ audio retention and shared-file deletion rules below are still planned.
   blocking operations, including selection and probing. Clear the status on success,
   cancellation or failure. Keep independent actions available during background processing.
   The media selection, probing, planning and staging path has progress feedback.
-  Check other blocking operations and cancellation during a large selection.
+  Project listing, saving, switching, restoring and deleting show activity as well.
+  Verify visibility during large native selections and cancellation.
 - [x] **WIN-13** Show one filename per line in the queue and **Selected** summary.
   Shorten long names in the middle with `...`, retain suffixes and extensions, and make the
   full name accessible. Display shortening must never change paths or IDs.
@@ -230,7 +232,7 @@ and [the per-release checklist](docs/RELEASE_CHECKLIST.md).
 - Review relevant component advisories/releases/whole-set compatibility during functional work
   and before delivery; include any future owned runtime. Pure planning edits do not rerun ML scans.
 - Keep cumulative public changelog and concise EN Release description for ALL changes since the
-  last PUBLIC release, now **0.29.13**, including internal 0.30.0 and subsequent candidates.
+  last PUBLIC release, now **0.29.13**, including internal 0.30.0, 0.31.0 and subsequent candidates.
   Keep package README EN then PL.
 - Reconcile actual package, instructions/offline mirrors, hardware, licenses/notices and privacy;
   record relevant automated/native checks and owner approval/exceptions.
