@@ -82,6 +82,22 @@ def main():
             assert page.evaluate("!!reviewDocument"), page.locator("#review-status").inner_text()
             source = page.locator("#review-editor textarea").first
             assert source.evaluate("node=>!node.spellcheck")
+            for locale, theme in (("pl", "dark"), ("pl", "light"), ("en", "dark"), ("en", "light")):
+                page.locator("#gui-locale").select_option(locale)
+                page.locator("#gui-theme").select_option(theme)
+                source.focus()
+                gap = source.evaluate("""async el=>{
+                  await document.fonts.ready;
+                  const range=document.createRange();
+                  range.selectNodeContents(el.closest('label'));
+                  range.setEndBefore(el);
+                  const label=range.getBoundingClientRect();
+                  const style=getComputedStyle(el);
+                  if(!label.width || !el.matches(':focus-visible')) return null;
+                  return el.getBoundingClientRect().top - label.bottom
+                    - parseFloat(style.outlineOffset) - parseFloat(style.outlineWidth);
+                }""")
+                assert gap is not None and gap > 0, (locale, theme, gap)
             source.focus()
             source.press("End")
             source.press("Space")
