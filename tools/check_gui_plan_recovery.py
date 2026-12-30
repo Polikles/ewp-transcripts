@@ -17,7 +17,17 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument(
         "--phase",
-        choices=["save", "restore", "variations", "race", "tracks", "editors", "rejection", "drop"],
+        choices=[
+            "save",
+            "restore",
+            "variations",
+            "race",
+            "tracks",
+            "editors",
+            "rejection",
+            "drop",
+            "projects",
+        ],
         required=True,
     )
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
@@ -196,6 +206,71 @@ def main():
             assert merge.count() == 2
             page.locator("#redo-review").click()
             assert merge.count() == 1
+        elif args.phase == "projects":
+            menu = page.locator("#gui-project-selector")
+            panel = page.locator("#gui-project-picker")
+
+            def switched(name):
+                page.wait_for_function("()=>!projectSwitchBusy")
+                assert not panel.is_visible(), panel.locator("[role=status]").inner_text()
+                assert menu.locator("strong").text_content() == name
+                assert page.evaluate("workflowOutput.value") == str(args.root / name)
+                ready()
+
+            def create(name):
+                menu.click()
+                page.locator("#new-project").click()
+                page.locator("#new-project-name").fill(name)
+                page.locator("#new-project-output").fill(str(args.root / name))
+                page.locator("#create-project button[type=submit]").click()
+                switched(name)
+
+            def switch(name):
+                menu.click()
+                page.locator("#saved-project-list button").filter(has_text=name).click()
+                switched(name)
+
+            create("Studio A")
+            path = args.root / "episode.wav"
+            with wave.open(str(path), "wb") as audio:
+                audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                audio.writeframes(b"\x01\x00" * 16000)
+            page.locator("#workflow input[type=file]").set_input_files(path)
+            ready()
+            page.locator("#workflow button[value=dry-run]").click()
+            ready()
+            page.locator("#workflow input[name=confirmed]").check()
+            page.locator("#workflow button[value=transcriptions]").click()
+            ready()
+            assert page.evaluate("guiQueueJobs.map(j=>j.status)") == ["staged"]
+            result = args.root / "sample_results.json"
+            example = Path(__file__).resolve().parents[1] / "examples/results.example.json"
+            result.write_bytes(example.read_bytes())
+            page.evaluate(
+                "([result,root])=>openManualReviewForResult(result,root)",
+                [str(result), str(args.root / "Studio A")],
+            )
+            edited = "Welcome to a studio episode."
+            page.locator("#review-editor textarea").first.fill(edited)
+            create("Studio B")
+            assert not page.evaluate("guiQueueJobs.length || selectedGuiAudio.length")
+            assert not page.evaluate("reviewDocument || translationReview")
+            page.locator("#workflow input[type=file]").set_input_files(path)
+            ready()
+            switch("Studio A")
+            assert page.evaluate("guiQueueJobs.map(j=>j.status)") == ["staged"]
+            assert not page.evaluate("collectPendingGuiMedia().length")
+            assert page.evaluate("reviewDocument?.anchors[0].blocks[0].text") == edited
+            switch("Studio B")
+            assert not page.evaluate("guiQueueJobs.length")
+            assert not page.evaluate("reviewDocument || translationReview")
+            assert page.evaluate("collectPendingGuiMedia().length") == 1
+            close_ready("project-recovery")
+            page.reload()
+            ready()
+            switched("Studio B")
+            assert page.evaluate("collectPendingGuiMedia().length") == 1
+            assert "/api/v1/transcriptions/start" not in operations
         elif args.phase == "drop":
             # The WebView2 host resolves file objects to filesystem paths. Use
             # synthetic responses here to check that no recording body is uploaded.

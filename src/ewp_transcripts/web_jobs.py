@@ -10,8 +10,8 @@ import secrets
 import threading
 import traceback
 from collections import deque
-from collections.abc import Callable
-from contextlib import ExitStack
+from collections.abc import Callable, Iterator
+from contextlib import ExitStack, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -149,7 +149,7 @@ class GuiTranscriptionQueue:
         self._pending: deque[str] = deque()
         self._jobs: dict[str, GuiTranscriptionJob] = {}
         self._order: deque[str] = deque()
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
         self._ready = threading.Condition(self._lock)
         self._paused = False
         self._closing = False
@@ -654,6 +654,25 @@ class GuiTranscriptionQueue:
             self._jobs = {job.job_id: job for job in (*active, *jobs)}
             self._order = deque(job.job_id for job in (*active, *jobs))
         return len(jobs)
+
+    @contextmanager
+    def replace_inactive_project(self) -> Iterator[None]:
+        """Publish the new queue only after every restored entry has passed validation."""
+        with self._lock:
+            if self._closing or any(
+                job.status in {"queued", "running", "cancel_requested"}
+                for job in self._jobs.values()
+            ):
+                raise ValueError("Finish or pause the running queue before switching projects.")
+            previous = self._jobs, self._order, self._pending, self._paused
+            self._jobs, self._order, self._pending = {}, deque(), deque()
+            self._paused = False
+            self._cloud_consent_grant = None
+            try:
+                yield
+            except BaseException:
+                self._jobs, self._order, self._pending, self._paused = previous
+                raise
 
     def clear_current_state(self) -> int:
         """Forget only inactive queue entries; never interrupt active GPU work."""

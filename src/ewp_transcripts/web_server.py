@@ -14,6 +14,7 @@ import tempfile
 import threading
 import webbrowser
 from collections.abc import Callable
+from contextlib import nullcontext
 from dataclasses import dataclass
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -1552,6 +1553,32 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                             )
                         )
                     payload = {"locations": available_locations}
+                elif path == "/api/v1/workspaces/new-project":
+                    output = document.get("output_directory")
+                    name = document.get("name")
+                    if not isinstance(output, str) or not output.strip():
+                        raise ValueError("Choose a results folder for this project.")
+                    if not isinstance(name, str) or not 1 <= len(name.strip()) <= 100:
+                        raise ValueError("Workspace name must contain 1 to 100 characters")
+                    destination = self.server.gui_workflows.resolve_allowed_path(
+                        output, directory=True
+                    )
+                    storage = str(self.server.gui_workspaces.state_directory.parent / "workstate")
+                    project_catalog = self.server.workspace_controller(storage)
+                    catalogs = tuple(
+                        controller for _, _, controller in self.server.workspace_catalogs(storage)
+                    )
+                    project_catalog.ensure_name_available(name, catalogs=catalogs)
+                    destination.mkdir(parents=True, exist_ok=True)
+                    with tempfile.TemporaryFile(dir=destination):
+                        pass
+                    project = project_catalog.save(
+                        name=name,
+                        current_step="workspace-heading",
+                        fields={"output-path": str(destination)},
+                        catalogs=catalogs,
+                    )
+                    payload = {"workspace_id": project.workspace_id, "storage_directory": storage}
                 elif path == "/api/v1/workspaces/list":
                     payload = {
                         "workspaces": [
@@ -1713,14 +1740,21 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                             str(document.get("workspace_id", "")),
                             on_read=self.server.gui_restore.total,
                         )
-                        restored_terminal = self._restore_workspace_terminal_jobs(
-                            loaded.terminal_jobs
-                        )
-                        self.server.gui_restore.advance(len(loaded.terminal_jobs))
-                        restored = self._restore_workspace_staged_jobs(
-                            loaded.staged_jobs, progress=self.server.gui_restore.advance
-                        )
-                        self.server.gui_transcriptions.restore_pause(loaded.queue_paused)
+                        switching = document.get("switch_project") is True
+                        if switching and self.server.gui_correction_batch.active():
+                            raise ValueError(
+                                "Finish or pause correction before switching projects."
+                            )
+                        queue = self.server.gui_transcriptions
+                        with queue.replace_inactive_project() if switching else nullcontext():
+                            restored_terminal = self._restore_workspace_terminal_jobs(
+                                loaded.terminal_jobs
+                            )
+                            self.server.gui_restore.advance(len(loaded.terminal_jobs))
+                            restored = self._restore_workspace_staged_jobs(
+                                loaded.staged_jobs, progress=self.server.gui_restore.advance
+                            )
+                            queue.restore_pause(loaded.queue_paused)
                         payload = {
                             "workspace": loaded.model_dump(mode="json"),
                             "workspace_file": str(workspaces.document_path(loaded.workspace_id)),

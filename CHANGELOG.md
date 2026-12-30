@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Switch saved projects above the recording queue and create a project with a name and results folder. Save current work before switching, restore the selected queue without starting it and retain the previous queue if restoration fails.
+
 - Merge adjacent transcript blocks across a section boundary. Confirm speaker changes and preserve the original word ranges for undo and redo across draft saves.
 
 - Use the saved OS key for OpenRouter checks and authorized operations when no session or environment key is available. Clearing the session stops automatic reuse until explicit activation or restart. Cloud consent remains separate.

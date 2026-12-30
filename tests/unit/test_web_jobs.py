@@ -66,6 +66,29 @@ def test_pause_finishes_one_of_77_and_requires_explicit_resume(tmp_path: Path) -
     assert seen == identifiers
 
 
+def test_switch_project_rolls_back_partial_restore_and_keeps_pause(tmp_path: Path) -> None:
+    queue = GuiTranscriptionQueue(config=ApplicationConfig())
+    try:
+        original = queue.stage(
+            tmp_path / "a.wav", tmp_path, planned_job_id="A", planned_result_path="a.json"
+        )
+        queue.restore_pause(True)
+        with pytest.raises(ValueError, match="missing track"), queue.replace_inactive_project():
+            assert queue.jobs() == ()
+            queue.stage(
+                tmp_path / "b.wav", tmp_path, planned_job_id="B", planned_result_path="b.json"
+            )
+            raise ValueError("missing track")
+        assert queue.jobs() == (original,)
+        assert queue.pause_state() == "paused"
+        with queue.replace_inactive_project():
+            assert not queue.jobs()
+            assert queue.pause_state() == "ready"
+        assert not queue.jobs()
+    finally:
+        queue.close()
+
+
 def test_queue_stages_then_runs_application_service_and_records_result(tmp_path: Path) -> None:
     source = tmp_path / "episode.wav"
     output = tmp_path / "output"

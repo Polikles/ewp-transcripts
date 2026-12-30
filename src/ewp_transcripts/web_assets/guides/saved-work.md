@@ -12,6 +12,18 @@ Use the numbered steps below with the matching GUI stage.
 
 ## 1. Choose output root and catalog
 
+Click **Project** above the recording queue to open a saved project. Choose **New project**,
+enter a name and select its results folder. Use a separate folder for each project
+to keep outputs apart. New projects created here store their save files in the managed
+`workstate/` catalog under the application state directory. Include this catalog,
+the original media and the results folder in your backups. Existing saves stay in
+their original catalogs.
+
+EwP saves the current selection and open drafts before switching. If saving fails,
+resolve the error before switching. Opening another project replaces the inactive
+queue without starting jobs. Finish or pause running work before switching. Switching
+keeps your application preferences and leaves saved files in place.
+
 Choose the output root before working. An empty optional work-storage directory saves NEW workspace JSON files in that output folder; choose another catalog for a separate save/backup location. Updating a selected older save keeps its actual owning catalog. Read Saved work file to see the manifest's real path. The server remembers accessible recent output/catalog locations locally; the list refreshes when this section opens. This recall does not start work or supply consent.
 
 Managed installations prefill the output folder with `outputs` beside the program. Protected installations use a writable per-user folder. You can keep the default or select another folder; an existing custom choice takes precedence. File additions trigger a save immediately after selection; other edits save after a short pause. A fallback check runs every15 seconds.

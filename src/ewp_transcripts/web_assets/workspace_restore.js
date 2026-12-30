@@ -9,9 +9,10 @@ workspaceRestoreDialog.addEventListener("cancel", event => event.preventDefault(
 document.body.append(workspaceRestoreDialog);
 let workspaceRestoreBusy = false;
 
-async function loadSelectedWorkspace() {
+async function loadSelectedWorkspace(project = null) {
   if (workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy) return;
-  const selected = selectedWorkspaceReference();
+  const switching = Boolean(project?.workspaceId);
+  const selected = switching ? project : selectedWorkspaceReference();
   if (!selected) { workspaceStatus.textContent = "GUI_WORKSPACE_SELECTION_REQUIRED: Select a saved workspace first."; return; }
   if(typeof resetGuiCloudConsent==="function")resetGuiCloudConsent();
   workspaceRestoreBusy = true;
@@ -37,10 +38,28 @@ async function loadSelectedWorkspace() {
     update(0, selected.queueCount);
     workspaceRestoreDialog.showModal(); button.disabled = true;
     timer = setInterval(poll, 400);
-    const payload = await workspacePost("/api/v1/workspaces/load", {workspace_id:selected.workspaceId, restore_id:restoreId}, {storageDirectory:selected.storageDirectory, feedback:false});
+    const payload = await workspacePost("/api/v1/workspaces/load", {workspace_id:selected.workspaceId, restore_id:restoreId, switch_project:switching}, {storageDirectory:selected.storageDirectory, feedback:false});
     const total = (payload.workspace.staged_jobs?.length || 0) + (payload.workspace.terminal_jobs?.length || 0);
     update(total, total);
     resetActiveReviewState(); clearActiveTranslationReview();
+    if (switching) {
+      // Bind subsequent writes to the selected save before restoring optional panels.
+      activateWorkspace(payload.workspace, selected.storageDirectory);
+      workspaceDirectory.value = selected.storageDirectory;
+      pendingGuiResultFiles = [];
+      correctionCandidate = null;
+      translationCandidate = null;
+      guiActiveResult = "";
+      guiActiveJobId = "";
+      jobsSignature = "";
+      resetReviewHistory();
+      for (const id of workspaceFieldIds) {
+        if (/(-path|-root|-directory)$/.test(id) || id === "gui-speaker-colors") {
+          const field = document.getElementById(id);
+          if (field && field.type !== "checkbox") field.value = "";
+        }
+      }
+    }
     selectedGuiAudio.length=0;activeGuiAudio=null;guiBatchPlan=null;renderGuiAudioChoices();
     await applyWorkspaceFields(payload.workspace.fields);
     if (!workflowOutput.value.trim() && typeof defaultWorkflowOutput !== "undefined" && defaultWorkflowOutput) {
@@ -56,6 +75,7 @@ async function loadSelectedWorkspace() {
     workspaceStatus.textContent = `Workspace loaded: ${payload.workspace.name}. Provider credentials and confirmations were not restored.`;
     const heading = document.getElementById(payload.workspace.current_step);
     guiScrollTo(heading, {behavior:"smooth"});
+    return true;
   } catch (error) { workspaceStatus.textContent = error.message; }
   finally {
     if (timer !== null) clearInterval(timer);

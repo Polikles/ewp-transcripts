@@ -81,7 +81,15 @@ sealed partial class DesktopWindow
         isolatedTest = true;
         await Until(async () => Flag(await Ui("status"), "ready"));
         testManagerPid = backend.Process!.Id;
-        var runtime = (await backend.Request())!.Value; testServerPid = runtime.GetProperty("pid").GetInt32();
+        // The first workspace can still be writing when the renderer becomes ready.
+        JsonElement runtime = default;
+        await Until(async () =>
+        {
+            if (await backend.Request() is not JsonElement reply || Flag(reply, "busy")) return false;
+            runtime = reply;
+            return true;
+        });
+        testServerPid = runtime.GetProperty("pid").GetInt32();
         Check(Flag(runtime, "desktop") && !Flag(runtime, "busy"), "authenticated owned desktop backend ready");
         Check(GetConsoleWindow() == IntPtr.Zero, "native application has no console");
         Check(browserPrivacy.IsCustomCrashReportingEnabled && !view.CoreWebView2.Settings.IsReputationCheckingRequired,
@@ -133,6 +141,18 @@ sealed partial class DesktopWindow
                 await ScriptFlag($"selectedGuiAudio[0].path.toLowerCase()==={JsonSerializer.Serialize(source)}.toLowerCase()"),
                 "native desktop referenced the original path and verified its bytes");
             Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "adding media does not plan or start transcription");
+            await Until(() => ScriptFlag("!!activeWorkspaceId && !workspaceAutosaveBusy"));
+            string anotherOutput = JsonSerializer.Serialize(Path.Combine(config.Root, "second-project"));
+            await view.ExecuteScriptAsync("window.testOriginalProject={workspaceId:activeWorkspaceId,storageDirectory:activeWorkspaceStorageDirectory,queueCount:0};" +
+                "document.querySelector('#new-project-name').value='Second project';" +
+                $"newProjectOutput.value={anotherOutput};void switchGuiProject(null);");
+            await Until(() => ScriptFlag("!projectSwitchBusy"));
+            Check(await ScriptFlag("activeWorkspaceName==='Second project' && !selectedGuiAudio.length && !guiQueueJobs.length"),
+                "new project has a separate blank queue");
+            await view.ExecuteScriptAsync("void switchGuiProject(window.testOriginalProject)");
+            await Until(() => ScriptFlag("!projectSwitchBusy"));
+            Check(await ScriptFlag($"activeWorkspaceId===window.testOriginalProject.workspaceId && selectedGuiAudio[0]?.source_sha256==='{digest}' && !guiQueueJobs.length"),
+                "switching back restores the original pending recording without starting work");
         }
         else Check(!await ScriptFlag("guiQueueJobs.some(j=>['queued','running'].includes(j.status))"), "recovery restores pending media without restarting processing");
         await CheckZoomScrollLayout();

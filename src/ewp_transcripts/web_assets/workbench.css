@@ -32,6 +32,18 @@
 .gui-recording { background: var(--gui-surface); color: inherit; border: 1px solid var(--gui-line); border-radius: .5rem; text-align: start; display: grid; gap: .35rem; font-size: .8rem; }
 .gui-recording span { font-weight: 400; font-size: .75rem; }
 #gui-add-audio.drop-ready { outline: 3px dashed var(--gui-accent); outline-offset: 3px; }
+#gui-project-selector { width: 100%; margin: 0; text-align: start; overflow-wrap: anywhere; }
+#gui-project-picker {
+  box-sizing: border-box; width: min(34rem, 95vw); max-height: 88vh;
+  background: var(--gui-surface); color: var(--gui-ink);
+  border: 1px solid var(--gui-line); border-radius: .75rem; padding: 1.25rem;
+}
+#gui-project-picker::backdrop { background: rgb(0 0 0 / 35%); }
+#gui-project-picker h2 { margin-top: 0; }
+#saved-project-list { display: grid; gap: .4rem; max-height: 30vh; overflow-y: auto; }
+#saved-project-list button { margin: 0; padding: .65rem; width: 100%; text-align: start; }
+#saved-project-list [aria-current] { opacity: 1; background: var(--gui-soft); color: var(--gui-ink); }
+#gui-project-picker [role=status] { overflow-wrap: anywhere; }
 #gui-active-context { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: .8rem 1rem; background: var(--gui-soft); border: 1px solid var(--gui-line); border-radius: .75rem; font-size: .8rem; min-width: 0; }
 #gui-active-context .gui-path { flex-basis: 100%; overflow-wrap: anywhere; }
 .gui-workbench main { grid-column: 2; width: auto; min-width: 0; margin: 0; }

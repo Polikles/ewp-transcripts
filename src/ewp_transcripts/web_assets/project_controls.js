@@ -1,5 +1,117 @@
 "use strict";
 
+const projectSelector = document.createElement("button");
+projectSelector.type = "button";
+projectSelector.id = "gui-project-selector";
+projectSelector.setAttribute("aria-haspopup", "dialog");
+projectSelector.innerHTML = '<span>Project</span>: <strong data-gui-content></strong>';
+document.querySelector("#gui-add-audio").previousElementSibling.before(projectSelector);
+function updateProjectSelector() {
+  const name = activeWorkspaceName || defaultWorkspaceName();
+  projectSelector.querySelector("strong").textContent = shortRecordingName(name, 34);
+  projectSelector.title = name;
+}
+queueMicrotask(updateProjectSelector);
+document.addEventListener("ewp-active-project", updateProjectSelector);
+const projectPicker = document.createElement("dialog");
+projectPicker.id = "gui-project-picker";
+projectPicker.setAttribute("aria-labelledby","project-picker-heading");
+projectPicker.innerHTML = `
+  <h2 id="project-picker-heading">Saved projects</h2>
+  <p>Current work is saved before switching. Opening a project does not start processing.</p>
+  <div id="saved-project-list"></div>
+  <button type="button" id="new-project">New project</button>
+  <form id="create-project" hidden>
+    <label>Project name<input id="new-project-name" maxlength="100" required autocomplete="off"></label>
+    <label>Results folder<input id="new-project-output" required autocomplete="off"></label>
+    <div class="actions">
+      <button id="new-project-browse" type="button">Choose folder</button>
+      <button class="primary" type="submit">Create project</button>
+    </div>
+  </form>
+  <p role="status"></p><button id="cancel-project" type="button">Cancel</button>`;
+document.body.append(projectPicker);
+const newProjectForm = projectPicker.querySelector("form");
+const projectPickerStatus = projectPicker.querySelector("[role=status]");
+const newProjectOutput = projectPicker.querySelector("#new-project-output");
+let projectSwitchBusy = false;
+projectPicker.addEventListener("cancel", event => { if (projectSwitchBusy) event.preventDefault(); });
+projectPicker.querySelector("#cancel-project").onclick = () => projectPicker.close();
+projectPicker.querySelector("#new-project").onclick = () => {
+  newProjectForm.hidden = false;
+  projectPicker.querySelector("#new-project-name").focus();
+};
+projectPicker.querySelector("#new-project-browse").onclick = async () => {
+  try {
+    const choice = await queuePost("/api/v1/select-path", {kind:"directory"}, {feedback:false});
+    if (choice.path) newProjectOutput.value = choice.path;
+  } catch (error) { projectPickerStatus.textContent = error.message; }
+};
+async function switchGuiProject(selected) {
+  if (projectSwitchBusy) return;
+  if (!automaticRecoveryReady || workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy ||
+      guiMediaImportBusy || guiResultImportBusy || guiBatchBusy || guiQueueStarting || pendingGuiResultFiles.length ||
+      guiQueueJobs.some(job=>["running","queued","cancel_requested"].includes(job.status)) ||
+      document.querySelector('[data-generation-busy="true"]')) {
+    projectPickerStatus.textContent = "Finish the current operation before switching projects.";
+    return;
+  }
+  projectSwitchBusy = true;
+  const controls = [...projectPicker.querySelectorAll("button:not(:disabled),input")];
+  controls.forEach(control=>control.disabled=true);
+  try {
+    projectPickerStatus.textContent = "Saving current work…";
+    await waitForWorkspaceAutosave();
+    await workspaceLocationWrites;
+    if (!await saveAutomaticWorkspace(true, true, true) || reviewDirty || translationReviewDirty ||
+        workspaceFingerprint() !== lastWorkspaceFingerprint)
+      throw new Error(workspaceAutosaveStatus.textContent || "Save the current work before switching.");
+    if (!selected) {
+      const created = await workspacePost("/api/v1/workspaces/new-project", {
+        name:projectPicker.querySelector("#new-project-name").value.trim(),
+        output_directory:newProjectOutput.value.trim(),
+      }, {feedback:false, storageDirectory:""});
+      selected = {workspaceId:created.workspace_id,storageDirectory:created.storage_directory,queueCount:0};
+    }
+    if (!await loadSelectedWorkspace(selected)) throw new Error(workspaceStatus.textContent);
+    await refreshWorkspaces(activeWorkspaceKey, {feedback:false});
+    showGuiStage("workspace");
+    projectPicker.close();
+  } catch (error) { projectPickerStatus.textContent = error.message; }
+  finally {
+    controls.forEach(control=>control.disabled=false);
+    projectSwitchBusy = false;
+  }
+}
+newProjectForm.addEventListener("submit", event=>{event.preventDefault(); void switchGuiProject(null);});
+projectSelector.addEventListener("click", async () => {
+  const list = projectPicker.querySelector("#saved-project-list");
+  list.replaceChildren();
+  newProjectForm.reset();
+  newProjectForm.hidden = true;
+  newProjectOutput.value = workflowOutput.value.trim();
+  projectPickerStatus.textContent = "Loading";
+  projectPicker.showModal();
+  try {
+    const payload = await workspacePost("/api/v1/workspaces/list", {}, {feedback:false});
+    for (const item of payload.workspaces.sort((a,b)=>b.saved_at.localeCompare(a.saved_at))) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.guiContent = "true";
+      button.textContent = item.name;
+      button.title = item.workspace_file;
+      const active = workspaceKey(item.workspace_id,item.storage_directory) === activeWorkspaceKey;
+      button.disabled = active || !item.available;
+      if (active) button.setAttribute("aria-current","true");
+      button.onclick = () => void switchGuiProject({
+        workspaceId:item.workspace_id,storageDirectory:item.storage_directory,queueCount:item.queue_count,
+      });
+      list.append(button);
+    }
+    projectPickerStatus.textContent = "";
+  } catch (error) { projectPickerStatus.textContent = error.message; }
+});
+
 const projectPanel = document.createElement("details");
 projectPanel.id = "gui-projects";
 projectPanel.innerHTML = `<summary>Projects and locations</summary>

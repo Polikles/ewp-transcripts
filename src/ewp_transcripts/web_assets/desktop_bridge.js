@@ -53,7 +53,7 @@ if (window.chrome?.webview) {
   const desktopStatus = () => ({
     ...appearance(),
     ready: automaticRecoveryReady && !workspaceRestoreBusy,
-    busy: guiBatchBusy || guiQueueStarting || workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy || guiMediaImportBusy || guiResultImportBusy ||
+    busy: projectSwitchBusy || guiBatchBusy || guiQueueStarting || workspaceRestoreBusy || workspaceExplicitSaveBusy || userProfileBusy || guiMediaImportBusy || guiResultImportBusy ||
       queuePauseSaving || correctionBatchRequest || ["running", "pausing"].includes(correctionBatchSnapshot?.status) ||
       guiQueueJobs.some(job => ["queued", "running", "cancel_requested"].includes(job.status)) ||
       Boolean(document.querySelector('[data-generation-busy="true"], button[aria-busy="true"]')),
@@ -77,9 +77,9 @@ if (window.chrome?.webview) {
     let ok = true;
     if (message.type === "prepare-close") {
       const deadline = Date.now() + 30000;
-      while ((!automaticRecoveryReady || workspaceRestoreBusy || workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || guiBatchBusy || guiQueueStarting || guiMediaImportBusy || guiResultImportBusy) && Date.now() < deadline)
+      while ((!automaticRecoveryReady || projectSwitchBusy || workspaceRestoreBusy || workspaceAutosaveBusy || workspaceExplicitSaveBusy || userProfileBusy || guiBatchBusy || guiQueueStarting || guiMediaImportBusy || guiResultImportBusy) && Date.now() < deadline)
         await new Promise(resolve => setTimeout(resolve, 100));
-      ok = automaticRecoveryReady && !workspaceRestoreBusy && !workspaceAutosaveBusy && !workspaceExplicitSaveBusy && !userProfileBusy && !guiBatchBusy && !guiQueueStarting && !guiMediaImportBusy && !guiResultImportBusy;
+      ok = automaticRecoveryReady && !projectSwitchBusy && !workspaceRestoreBusy && !workspaceAutosaveBusy && !workspaceExplicitSaveBusy && !userProfileBusy && !guiBatchBusy && !guiQueueStarting && !guiMediaImportBusy && !guiResultImportBusy;
       if (ok) {
         ok = false;
         for (let attempt = 0; attempt < 3; attempt += 1) {
