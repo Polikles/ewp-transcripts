@@ -7,7 +7,7 @@ Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 1. Wybierz katalog wyników i zapisu: Pozostaw opcjonalny katalog pusty, aby zapisywać nowe pliki stanu pracy w katalogu wyników, lub wybierz osobny katalog zapisów i kopii zapasowych.
 2. Zapisz bieżący stan pracy: Zapisz bieżący stan pracy przed zatrzymaniem programu. Domyślna nazwa zadania zawiera datę i czas; własna nazwa jest opcjonalna. Zmienione szkice są najpierw zapisywane.
-3. Wczytaj zapisaną pracę: Lista odświeża się przy otwarciu tej sekcji. Ostatni stan wczytuje się automatycznie; w razie potrzeby wybierz inny zapis i wczytaj go. Wprowadź lub jawnie wczytaj klucz dostawcy; zgoda na wysłanie pozostaje niezaznaczona.
+3. Wczytaj zapisaną pracę: Ostatni stan wczytuje się automatycznie. Wybierz inny projekt nad kolejką lub wczytaj zapis z listy. OpenRouter może użyć klucza zapisanego w systemie. Osobno potwierdź zgodę na wysłanie danych do chmury.
 4. Sprawdź porządkowanie przed usunięciem: Odśwież spis zarządzanych źródeł i przeczytaj przyczyny zachowania plików przed jawnym porządkowaniem.
 
 ## 1. Wybierz katalog wyników i zapisu
@@ -64,8 +64,10 @@ kolejki przywrócony plan jest lokalnie sprawdzany względem bieżących plików
 Jeśli się zmienił, trzeba ponownie go zaplanować i sprawdzić. Wszystkie dodawane odcinki
 muszą mieć aktualny plan; nowo dodane nagrania nie otrzymują go automatycznie.
 
-Zapisy zawierające takie plany używają formatu4. Wcześniejsze formaty nadal można wczytywać;
-przed powrotem do starszej wersji aplikacji zachowaj kopie zapisów, bo może nie rozumieć formatu4.
+Zapis planów wymaga co najmniej formatu 4, a wstrzymanej kolejki co najmniej formatu 5.
+Wybrane grupy ścieżek lub niedokończone ID nagrań wymagają formatu 6. EwP wczytuje też
+starsze zapisy. Przed powrotem do starszej wersji zachowaj osobne kopie zapisów,
+ponieważ może ona nie odczytać nowego formatu.
 
 Wyniki kolejki są zapisywane również po zamknięciu przeglądarki. Niedokończone zadania wracają
 do stanu oczekującego i wymagają jawnego uruchomienia. Zamknięcie karty nadal pozostawia serwer

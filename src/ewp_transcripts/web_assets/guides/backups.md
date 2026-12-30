@@ -33,6 +33,8 @@ For one edition, choose it in Dictionaries, use **Export dictionary**, then **Ad
 
 A saved-work file has a name such as `task--<UUID>.workspace.json`. **Saved work file** in Saved work & cleanup shows its actual location. An empty optional catalog normally saves it in the chosen output folder; you can select a separate catalog. Initial recovery state and local catalogs can also be under `work-state/gui-workspaces`.
 
+For projects created with **New project**, include the `workstate/` catalog inside the application state folder (normally `work-state/workstate/` on managed Windows). Also copy the results folder and the original recordings. Desktop selection stores references to the original files.
+
 The workspace records inputs, grouping/options, pre-queue plans, queued/completed-job references and review checkpoints. It is not a self-contained recording/result archive. To resume on another computer, copy:
 
 - The workspace JSON or its entire selected save catalog.

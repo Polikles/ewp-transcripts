@@ -7,7 +7,7 @@ Use the numbered steps below with the matching GUI stage.
 
 1. Choose output root and catalog: Leave the optional catalog blank to store new saved-work JSON files in the output directory, or choose a separate catalog for saves and backups.
 2. Save current work state: Save current work state before stopping. A task name with a date and time is suggested; a custom name is optional. Dirty review drafts are checkpointed first.
-3. Load saved work: The list refreshes when this stage opens. The last work state loads automatically; select and load a different workspace when needed. Re-enter or explicitly load provider credentials; upload consent stays unchecked.
+3. Load saved work: The last work state loads automatically. Choose another project above the queue or load a save from the list. OpenRouter can use the saved system key. Confirm cloud uploads separately.
 4. Inspect cleanup before deleting: Refresh the managed-source inventory and read retention reasons before any explicit cleanup.
 
 ## 1. Choose output root and catalog
@@ -63,8 +63,9 @@ remain unchecked. Explicitly adding restored work to the queue checks its plan l
 current sources and output decisions; a changed plan requires fresh planning and review.
 All episodes being added must have current plans; newly selected recordings are not planned automatically.
 
-Saved work containing these plans uses format4. Earlier formats remain readable. Keep separate
-backups before rolling back to older application versions that cannot read format4.
+Pending plans require at least format 4 and a paused queue requires at least format 5.
+Selected track groups or unfinished recording IDs use format 6. EwP can read older saves.
+Keep separate backups before returning to an older version that cannot read the new format.
 
 Queue outcomes continue to be checkpointed while the browser is closed. Unfinished work restores
 as staged jobs and requires a new explicit start. Closing a browser tab still leaves the local
