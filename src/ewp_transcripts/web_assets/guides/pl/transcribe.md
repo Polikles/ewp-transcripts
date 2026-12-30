@@ -12,6 +12,9 @@ Kliknij **Dodaj pliki** w lewej kolumnie albo upuść na tym przycisku jeden lub
 plików. W obu przypadkach program sprawdzi pliki i zapyta o połączenie pasujących
 ścieżek przed planowaniem.
 
+Obok zębatki widać numer pliku i liczbę plików w bieżącym kroku. Długie nazwy są
+skrócone w środku. Najedź na nazwę, żeby zobaczyć ją w całości.
+
 Aplikacja Windows odczytuje wybrane nagrania z ich pierwotnej lokalizacji. Pozostaw je
 na miejscu i wykonaj osobną kopię zapasową. Sprawdzenie dużych plików może potrwać.
 Przesyłanie plików przez przeglądarkę nadal tworzy lokalną kopię.

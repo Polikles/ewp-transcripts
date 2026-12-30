@@ -107,11 +107,14 @@ function showSummary(kind, result, operation = {}) {
     const body = document.createElement("tbody");
     for (const job of result.jobs) {
       const episode = result.inspection?.episodes?.find(item => item.job_id === job.job_id);
-      const files = episode?.sources?.map(source => source.fingerprint?.filename).filter(Boolean).join(", ") || "—";
+      const files = episode?.sources?.map(source => source.fingerprint?.filename).filter(Boolean) || [];
       const row = document.createElement("tr");
       const rowLanguage=job.gui_language ?? selected,rowSpeakers=job.gui_speaker_count ?? count;
       for (const value of [files, job.decision, job.warnings?.map(warning => warning.code).join(", ") || "None", `${rowLanguage==="auto" ? "Auto-detect" : rowLanguage} *`, `${rowSpeakers==="auto" ? "Automatically" : rowSpeakers} **`]) {
-        const cell = document.createElement("td"); cell.textContent = value; row.append(cell);
+        const cell = document.createElement("td");
+        if (value === files && files.length) appendRecordingNames(cell, files);
+        else cell.textContent = value === files ? "—" : value;
+        row.append(cell);
       }
       body.append(row);
     }
@@ -381,8 +384,8 @@ async function refreshJobs() {
       identity.append(hint);}
     identity.append(`${job.planned_job_id} · ${job.language} · speakers: ${job.speaker_count}`, renderWorkflowProgress(job));
     const input = document.createElement("td");
-    input.textContent = Object.keys(job.group_sources || {}).map(shortName).join(", ") || shortName(job.input_path);
-    input.title = job.input_path;
+    const sources = Object.keys(job.group_sources || {});
+    appendRecordingNames(input, (sources.length ? sources : [job.input_path]).map(shortName));
     const output = document.createElement("td");
     output.textContent = (job.error ? job.error.code : shortName(job.result_path || job.planned_result_path));
     output.title = job.result_path || job.planned_result_path;
@@ -865,6 +868,23 @@ function rememberGuiAudioLanguage() {
   if (activeGuiAudio && !selectedGuiAudio.length) activeGuiAudio.files.forEach(file => { file.language = document.querySelector("#workflow-language").value; file.speaker_count = document.querySelector("#workflow-speaker-auto").checked ? "auto" : Number(document.querySelector("#workflow-speaker-count").value); });
 }
 for (const id of ["workflow-language", "workflow-speaker-count", "workflow-speaker-auto"]) document.getElementById(id).addEventListener("change", rememberGuiAudioLanguage);
+function shortRecordingName(name, limit = 62) {
+  const chars = Array.from(name);
+  if (chars.length <= limit) return name;
+  const tail = Math.floor((limit - 3) / 2);
+  return chars.slice(0, limit - tail - 3).join("") + "..." + chars.slice(-tail).join("");
+}
+function appendRecordingNames(host, names) {
+  for (const name of names) {
+    const line = document.createElement("span");
+    line.className = "gui-filename";
+    line.dataset.guiContent = "true";
+    line.title = name;
+    line.setAttribute("aria-label", name);
+    line.textContent = shortRecordingName(name);
+    host.append(line);
+  }
+}
 function selectGuiAudio(episode, announce = true) {
   guiPlanPreviewVisible=true;
   rememberGuiAudioLanguage();
@@ -880,7 +900,12 @@ function selectGuiAudio(episode, announce = true) {
   document.querySelector("#workflow").elements.confirmed.checked = false;
   document.querySelector("#operation-summary").replaceChildren();
   document.querySelector("#operation-result").textContent = "";
-  if (announce) document.querySelector("#operation-status").textContent = `Selected: ${episode.files.map(file=>file.name).join(", ")}. Review the processing plan before adding these jobs to the queue.`;
+  if (announce) {
+    const status = document.querySelector("#operation-status");
+    status.replaceChildren("Selected:");
+    appendRecordingNames(status, selectedGuiAudio.filter(file=>!file.staged).map(file=>file.name));
+    status.append("Review the processing plan before adding these jobs to the queue.");
+  }
   renderGuiAudioChoices();
 }
 function renderGuiAudioChoices() {
@@ -891,7 +916,8 @@ function renderGuiAudioChoices() {
   for (const episode of guiAudioEpisodes()) {
     const row = document.createElement("li");
     const name = document.createElement("span");
-    name.textContent = episode.files.map(file => file.name).join(" + ") + (episode.files[0].recording_id ? ` · ${episode.files[0].recording_id}` : ""); name.title = episode.paths.join("\n"); name.dataset.guiContent="true";
+    appendRecordingNames(name, episode.files.map(file => file.name));
+    name.title = episode.paths.join("\n");
     const active = activeGuiAudio?.paths.join("|") === episode.paths.join("|");
     const staged = episode.files.some(file => file.staged);
     const settings=document.createElement("div");settings.className="gui-episode-settings";
@@ -929,14 +955,37 @@ workflowInput.after(audioChoices);
 let pendingGuiResultFiles=[];
 let guiResultImportBusy=false;
 let guiMediaImportBusy=false;
+function mediaProgress() {
+  const panel = document.createElement("dialog");
+  panel.className = "gui-media-progress";
+  panel.setAttribute("aria-labelledby", "media-progress-label");
+  const label = document.createElement("p");
+  label.id = "media-progress-label";
+  label.className = "gui-status-working";
+  label.setAttribute("role", "status");
+  const name = document.createElement("div");
+  panel.append(label, name);
+  panel.addEventListener("cancel", event => event.preventDefault());
+  return {
+    show(index, total, filename) {
+      label.textContent = `Processing ${index}/${total}, please wait…`;
+      name.replaceChildren();
+      if (filename) appendRecordingNames(name, [filename]);
+      if (!panel.open) { document.body.append(panel); panel.showModal(); }
+    },
+    close() { if (panel.open) panel.close(); panel.remove(); },
+  };
+}
 async function importPendingGuiResults() {
   const root=workflowOutput.value.trim();
   if(!pendingGuiResultFiles.length || !root || guiResultImportBusy) return;
   guiResultImportBusy=true;
   const status=document.querySelector("#operation-status");
+  const progress=mediaProgress(), total=pendingGuiResultFiles.length;
   try {
     while(pendingGuiResultFiles.length) {
       const file=pendingGuiResultFiles.shift();
+      progress.show(total-pendingGuiResultFiles.length,total,file.name);
       if (file.path) {
         await queuePost("/api/v1/import-canonical-path", {path: file.path, output_directory: root}, {trigger: nativeMediaButton});
       } else {
@@ -945,7 +994,7 @@ async function importPendingGuiResults() {
     }
     jobsSignature="";await refreshJobs();status.textContent="Saved results added to review queues.";
   } catch(error) {status.textContent=error.message;}
-  finally {guiResultImportBusy=false;}
+  finally {progress.close();guiResultImportBusy=false;}
 }
 workflowOutput.addEventListener("change",()=>{if(pendingGuiResultFiles.length)void importPendingGuiResults();});
 async function addSelectedGuiFiles(files) {
@@ -954,9 +1003,13 @@ async function addSelectedGuiFiles(files) {
   guiMediaImportBusy=true;
   const status=document.querySelector("#operation-status");nativeMediaButton.disabled=true;
   const errors=[];let mediaAdded=0;
+  const progress=mediaProgress();
   try {
+    const count=files.filter(file=>!file.name.toLowerCase().endsWith(".json")).length;
+    let index=0;
     for(const file of files) {
       if(file.name.toLowerCase().endsWith(".json")) {pendingGuiResultFiles.push(file);continue;}
+      progress.show(++index,count,file.name);
       status.textContent=file.path ? `Checking recording: ${file.name}` : `Copying ${file.name} into this local GUI session…`;
       try {
         const payload = file.path
@@ -966,10 +1019,11 @@ async function addSelectedGuiFiles(files) {
         selectedGuiAudio.push({name:file.name,path:payload.path,source_sha256:payload.source_sha256,language:document.querySelector("#workflow-language").value,speaker_count:document.querySelector("#workflow-speaker-auto").checked ? "auto" : Number(document.querySelector("#workflow-speaker-count").value)});mediaAdded+=1;
       } catch(error) {errors.push(error.message);}
     }
+    progress.close();
     if (mediaAdded) await confirmTrackGroups(previous);
     const episodes=guiAudioEpisodes(), available=episodes.find(item=>!item.files.some(file=>file.staged));
     if(available && mediaAdded)selectGuiAudio(available);
-    if(typeof readEpisodeMediaOptions==="function") for(const episode of episodes) await readEpisodeMediaOptions(episode);
+    await readEpisodeMediaOptions(episodes);
     renderGuiAudioChoices();
     await importPendingGuiResults();
     if(pendingGuiResultFiles.length) status.textContent="Choose a shared output directory to add the selected saved results.";
@@ -977,6 +1031,7 @@ async function addSelectedGuiFiles(files) {
     else if(!mediaAdded && !files.some(file=>file.name.toLowerCase().endsWith(".json")))status.textContent="These files are already in the list.";
   }catch(error){status.textContent=error.message;}
   finally{
+    progress.close();
     guiMediaImportBusy=false;
     nativeMediaButton.disabled=false;
     // Persist selected files as soon as their upload/settings are complete, without planning.

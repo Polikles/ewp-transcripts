@@ -771,6 +771,7 @@ function guiPolishDynamicText(text) {
     [/^Inspected (\d+) \/ (\d+) episodes\.\s*(.*)$/, 'Sprawdzono $1 z $2 plików. $3'],
     [/^Copying (.+) into this local GUI session…$/, 'Kopiowanie $1 do lokalnej sesji GUI…'],
     [/^Checking recording: (.+)$/, 'Sprawdzanie nagrania: $1'],
+    [/^Processing (\d+)\/(\d+), please wait…$/, 'Przetwarzanie $1/$2, proszę czekać…'],
     [/^Shared output folder selected: (.+)$/, 'Wybrano wspólny katalog wyników: $1'],
     [/^Generating correction (\d+) of (\d+): (.*)$/, 'Generowanie wstępnej korekty $1 z $2: $3'],
     [/^Generating translation (\d+) of (\d+): (.*)$/, 'Generowanie propozycji tłumaczenia $1 z $2: $3'],
@@ -2021,6 +2022,8 @@ guiPolishErrorDescriptions.set("MULTIPLE_AUDIO_STREAMS","Plik ma kilka strumieni
 // Native workflow acceptance follow-up; final EN–PL terminology approval stays separate.
 for(const [en,pl] of [
   ["Add files","Dodaj pliki"], ["process","przetwórz"],
+  ["Selected:", "Wybrano:"],
+  ["Review the processing plan before adding these jobs to the queue.","Sprawdź plan przetwarzania przed dodaniem zadań do kolejki."],
   ["Drop recordings or saved results here, or click to choose files.","Upuść tu nagrania lub zapisane wyniki albo kliknij, aby wybrać pliki."],
   ["Could not select the files. Try Add files again.","Nie udało się wybrać plików. Spróbuj ponownie użyć przycisku Dodaj pliki."],
   ["Automatically","automatycznie"], ["Automatically **","automatycznie **"],

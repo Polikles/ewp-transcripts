@@ -127,17 +127,22 @@ function drawMediaOptions() {
   mediaOptionsPanel.replaceChildren();mediaOptionsPanel.hidden=Boolean(selectedGuiAudio.length) || !directMediaStreams.streams || directMediaStreams.streams.length<2;
   if(!mediaOptionsPanel.hidden)appendStreamChoice(mediaOptionsPanel,directMediaStreams,guiBatchBusy);
 }
-async function readEpisodeMediaOptions(episode) {
-  for(const file of episode.files) {
-    if(file.streams || file.staged)continue;
-    const payload=await queuePost("/api/v1/media/probe",{path:file.path},{feedback:false});
-    file.streams=payload.streams;file.duration_ms=payload.duration_ms;
-  }
+async function readEpisodeMediaOptions(episodes) {
+  const files=episodes.flatMap(episode=>episode.files).filter(file=>!file.streams && !file.staged);
+  const progress=mediaProgress();
+  try {
+    for (const [index,file] of files.entries()) {
+      progress.show(index+1,files.length,file.name);
+      const payload=await queuePost("/api/v1/media/probe",{path:file.path},{feedback:false});
+      file.streams=payload.streams;file.duration_ms=payload.duration_ms;
+    }
+  } finally { progress.close(); }
 }
 async function prepareGuiMediaBatch() {
   let missing=false;
-  for(const episode of guiAudioEpisodes().filter(item=>!item.files.some(file=>file.staged))) {
-    await readEpisodeMediaOptions(episode);
+  const episodes=guiAudioEpisodes().filter(item=>!item.files.some(file=>file.staged));
+  await readEpisodeMediaOptions(episodes);
+  for(const episode of episodes) {
     if(episode.files.some(file=>file.streams.length>1 && file.stream_index===undefined))missing=true;
   }
   renderGuiAudioChoices();
@@ -145,8 +150,10 @@ async function prepareGuiMediaBatch() {
 }
 async function prepareDirectGuiMedia() {
   const path=workflowInput.value.trim();if(!path)return true;
+  const progress=mediaProgress();
   try {
     if(directMediaPath!==path) {
+      progress.show(1,1,shortName(path));
       const payload=await queuePost("/api/v1/media/probe",{path},{feedback:false});
       directMediaStreams={...payload};directMediaPath=path;
     }
@@ -154,6 +161,7 @@ async function prepareDirectGuiMedia() {
     if(directMediaStreams.streams.length>1 && directMediaStreams.stream_index===undefined)throw new Error("GUI_AUDIO_STREAM_REQUIRED: Choose an audio stream before planning this episode.");
     return true;
   }catch(error){document.querySelector("#operation-status").textContent=error.message;return false;}
+  finally { progress.close(); }
 }
 function decorateGuiMediaRequest(request,episode=null) {
   const files=episode?.files || activeGuiAudio?.files;

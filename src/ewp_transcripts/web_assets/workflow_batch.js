@@ -69,6 +69,7 @@ async function runGuiBatch(kind, trigger) {
   locked.forEach(([element])=>{ element.disabled = true; });
   renderGuiAudioChoices(); setGuiWorking(true, trigger);
   let succeeded = false;
+  const progress = mediaProgress();
   try {
     if (kind === "transcriptions") {
       rebuildGuiBatchPlan();
@@ -80,6 +81,7 @@ async function runGuiBatch(kind, trigger) {
       // stops staging; successful preceding items remain visible and are never duplicated.
       for (let index = 0; index < entries.length; index += 1) {
         const {episode, request} = entries[index];
+        progress.show(index+1, entries.length, episode.name);
         const saved=savedPlans[index];
         if(saved.needsValidation) {
           try { await queuePost("/api/v1/plans/revalidate",{snapshot:saved.snapshot,confirmed:true},{feedback:false}); }
@@ -103,6 +105,7 @@ async function runGuiBatch(kind, trigger) {
       guiBatchPlan = null; guiPlanPreviewVisible=kind==="dry-run"; form.elements.confirmed.checked = false;
       const results = [], snapshots = [];
       for (const {episode, request} of entries) {
+        progress.show(results.length+1, entries.length, episode.name);
         status.textContent = `${kind === "inspect" ? "Inspecting" : "Planning"} ${results.length + 1} / ${entries.length}: ${episode.name}`;
         const operation = await queuePost(`/api/v1/${kind}`, request, {feedback:false});
         if (operation.status !== "completed") throw new Error(`${operation.error?.code || "GUI_RESPONSE_INVALID"}: ${operation.error?.message || "The local service returned no result."}`);
@@ -131,6 +134,7 @@ async function runGuiBatch(kind, trigger) {
     if (error.message.startsWith("GUI_DRY_RUN_REQUIRED")) highlightDryRun();
     if (kind === "transcriptions") await refreshJobs();
   } finally {
+    progress.close();
     form.elements.confirmed.checked = false;
     locked.forEach(([element, disabled])=>{ element.disabled = disabled; });
     guiBatchBusy = false; guiPlanPreviewVisible=false; scheduleAutomaticWorkspaceSave(); status.classList.remove("gui-status-working"); renderGuiAudioChoices(); setGuiWorking(false, trigger, succeeded);

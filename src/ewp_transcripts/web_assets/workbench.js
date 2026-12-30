@@ -130,7 +130,9 @@ function updateGuiRecordings() {
     button.dataset.jobId = job.job_id; button.dataset.resultPath = job.result_path || "";
     button.setAttribute("aria-pressed", String(guiActiveResult ? job.result_path === guiActiveResult : job.job_id === guiActiveJobId));
     const identity = document.createElement("strong");
-    identity.textContent = job.planned_job_id;
+    identity.textContent = shortRecordingName(job.planned_job_id, 36);
+    identity.title = job.planned_job_id;
+    identity.dataset.guiContent = "true";
     const status = document.createElement("span");
     const state = document.createElement("span"); state.textContent = queueJobStatusLabel(job);
     const next = document.createElement("span"); next.textContent = nextWorkflowLabel(nextWorkflowStage(job));

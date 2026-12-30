@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Show a gear and file counter while selecting, probing, planning and staging media. List selected filenames on separate lines, shortening long names in the middle and keeping full names available on hover.
+
 - Open the Windows file chooser in the DPI-aware desktop window. Drop multiple recordings or saved results onto **Add files** to use the same import and grouping steps.
 
 - Preserve unfinished recording IDs in saved work after a rejected plan. Edit the ID after reopening, then plan again. Closing waits for media inspection and still requires a successful save.

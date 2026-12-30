@@ -198,6 +198,18 @@ def main():
             close_ready("recovered")
         elif args.phase == "tracks":
             picker = page.locator("#workflow input[type=file]")
+            page.evaluate("""()=>{
+                window.progressSteps=[];
+                const original=HTMLDialogElement.prototype.showModal;
+                HTMLDialogElement.prototype.showModal=function(){
+                  original.call(this);
+                  if (this.matches('.gui-media-progress')){
+                    const label=this.querySelector('[role=status]');
+                    progressSteps.push([label.textContent,
+                      getComputedStyle(label,'::before').backgroundImage.includes('gear.svg')]);
+                  }
+                };
+            }""")
             for prefix, selected in [("s3e01", 4), ("s3e02", 3), ("s3e03", 2)]:
                 tracks = [args.root / f"{prefix}-{label}.wav" for label in "ABCD"]
                 for i, track in enumerate(tracks):
@@ -218,6 +230,15 @@ def main():
             picker.set_input_files(titles)
             page.locator("#keep-tracks-separate").click()
             ready()
+            assert page.evaluate("progressSteps.some(([text,gear])=>gear&&text.includes('1/4'))")
+            assert not page.locator(".gui-media-progress").count()
+            for selector in ("#gui-audio-choices", "#operation-status"):
+                shown = page.locator(selector + " .gui-filename").evaluate_all("""nodes=>
+                    nodes.slice(-2).map(n=>[n.textContent,n.title,getComputedStyle(n).display])""")
+                assert len(shown) == 2, shown
+                for (line, title, display), path in zip(shown, titles, strict=True):
+                    assert line.endswith(".wav") and "..." in line and len(line) <= 62
+                    assert title == path.name and display == "block"
             sizes = "guiAudioEpisodes().map(e => e.files.length)"
             expected = [4, 3, 1, 2, 1, 1, 1, 1]
             assert page.evaluate(sizes) == expected
@@ -226,6 +247,8 @@ def main():
             assert page.evaluate("collectSavedGuiPlans().length") == len(expected), page.locator(
                 "#operation-status"
             ).inner_text()
+            assert page.locator(".plan-table .gui-filename").count() == 14
+            assert not page.locator(".gui-media-progress").count()
             close_ready("mixed-episodes")
             page.reload()
             ready()
