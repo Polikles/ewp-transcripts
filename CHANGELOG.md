@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.0 — 2026-12-30 (internal Windows test build)
+
 - Confirm removal of a save and its exclusive intermediate files and extracted audio. List files kept for other saved projects by name. Preserve originals, ASR results, exports and changed or unrecognized files.
 
 - Keep extracted video audio in the project's `audio/` folder for review after restart. Opt out before planning. Use compatible original WAV files directly and optionally stop playback at the last timed word of a block.
@@ -33,7 +35,7 @@ All notable changes to EWP-transcripts are documented here.
 
 - Keep the active text field, selection and undo history during draft autosave. Preserve edits typed while a translation save is in progress.
 
-- Keep recordings separate by default. Confirm matching speaker tracks before planning, select a subset of 2–6 tracks and keep the remaining files separate. Saved work and profiles retain pending groups in workspace format 6.
+- Keep recordings separate by default. Confirm matching speaker tracks before planning, select a subset of 2–6 tracks and keep the remaining files separate. Saved work and profiles retain pending groups in workspace format 6. Keep a backup before updating as older versions cannot open format 6 saves.
 
 ## 0.30.0 — 2026-12-27 (internal release)
 

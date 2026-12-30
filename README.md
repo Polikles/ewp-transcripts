@@ -13,7 +13,11 @@ use the same tools in my production pipeline.
 
 ## Current status
 
-The **0.30.0 test build** adds batch correction and export, pause after the current recording with
+The **0.31.0 internal Windows build** adds project switching, confirmation for grouped speaker
+tracks, drag and drop, and retained video audio for review. New workspaces can use format 6.
+Back up saved work and its files before updating. See the [saved work guide](docs/gui/saved-work.md).
+
+The **0.30.0 internal build** added batch correction and export, pause after the current recording with
 resume after a restart, and a fallback for importing text corrected outside EwP.
 
 The latest public release, **0.29.13**, fixes large recording selection on Windows and improves
