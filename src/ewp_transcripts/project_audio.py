@@ -14,6 +14,7 @@ from typing import Any
 from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.media.ffmpeg import mix_working_audio
+from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.project_paths import child, intermediate
 from ewp_transcripts.web_workspaces import _write_private_json
 
@@ -96,6 +97,7 @@ def retain_video_tracks(result: Path, base: CanonicalResult, work: Path) -> None
                 os.fsync(out.fileno())
             tracks[source.source_id] = {"name": target.name, "sha256": sha256_file(target)}
         _write_private_json(index, {"result": sha256_file(result), "tracks": tracks})
+        note_artifact(index)
     except BaseException:
         for path in created:
             path.unlink(missing_ok=True)

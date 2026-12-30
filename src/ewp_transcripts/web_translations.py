@@ -18,6 +18,7 @@ from ewp_transcripts.domain.automated_translation import AutomatedTranslationPro
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.translation import Language, TranslationStyle
 from ewp_transcripts.ollama_adapter import OllamaConfig, OllamaTranslationProvider
+from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.provider_http import open_provider, read_provider_response
 from ewp_transcripts.provider_routing import available_text_routes, selected_route
 from ewp_transcripts.translation_dictionary import load_project_translation_dictionary
@@ -186,6 +187,7 @@ class GuiTranslationController:
             )
         finally:
             self._lock.release()
+        note_artifact(outcome.translation_path)
         translation = outcome.translation
         if outcome.translation_path is None:
             raise GuiTranslationError(

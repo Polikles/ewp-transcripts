@@ -22,6 +22,7 @@ from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import TranscriptRevision, sha256_file
 from ewp_transcripts.domain.translation import Language, load_transcript_translation
+from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.translation_review_format import (
     load_translation_review,
     render_translation_review,
@@ -87,6 +88,7 @@ class GuiTranslationReviewController:
             output_directory=destination,
             style=candidate.style if candidate else None,
         )
+        note_artifact(outcome.path)
         return self.document(outcome.path, result_path, revision_path, parent_path)
 
     def document(
@@ -170,6 +172,7 @@ class GuiTranslationReviewController:
             }
         )
         self._atomic_replace(review_path, render_translation_review(updated).encode("utf-8"))
+        note_artifact(review_path)
         self._previewed.pop(str(review_path), None)
         return self.document(review_path, result, revision or None, parent)
 
@@ -228,6 +231,7 @@ class GuiTranslationReviewController:
             output_directory=self._resolve_path(output, directory=True),
             allow_empty_units=allow_empty_units,
         )
+        note_artifact(outcome.translation_path)
         return {
             "translation_path": str(outcome.translation_path),
             "translation_number": outcome.translation.translation_number,
@@ -254,6 +258,8 @@ class GuiTranslationReviewController:
             revisions_directory=revision_path.parent if revision_path else None,
             output_directory=self._resolve_path(audit_output, directory=True),
         )
+        if audit.written:
+            note_artifact(audit.audit_path)
         try:
             selected = tuple(TranslationExportFormat(item) for item in formats)
         except ValueError as error:

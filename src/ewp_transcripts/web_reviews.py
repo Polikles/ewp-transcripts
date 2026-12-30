@@ -27,6 +27,7 @@ from ewp_transcripts.domain.review import (
     validate_review_base,
 )
 from ewp_transcripts.domain.revision import load_transcript_revision, sha256_file
+from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.review_format import load_review, render_review
 from ewp_transcripts.review_service import bounded_review_document, review_sentence_warning
 from ewp_transcripts.revision_service import playback_block_mappings
@@ -67,6 +68,7 @@ class GuiReviewController:
             anchor_target_speaker_blocks=self._config.revision.anchor_target_speaker_blocks,
             lock_timeout_seconds=self._config.runtime.lock_timeout_seconds,
         )
+        note_artifact(outcome.path)
         return {
             **self.document(outcome.path, result_path),
             "source_revision_path": str(source_path) if source_path is not None else "",
@@ -386,6 +388,7 @@ class GuiReviewController:
         )
         validate_review_base(revised, base, base_sha256=parsed.header.base_result_sha256)
         self._atomic_replace(review_path, render_review(revised).encode("utf-8"))
+        note_artifact(review_path)
         self._previewed.pop(str(review_path), None)
         return self.document(review_path, result_path)
 
@@ -432,6 +435,7 @@ class GuiReviewController:
             parent_revision_path=source_path,
             output_directory=output_path,
         )
+        note_artifact(outcome.revision_path)
         return {
             "revision_path": str(outcome.revision_path),
             "revision_number": outcome.revision.revision_number,
@@ -542,6 +546,8 @@ class GuiReviewController:
         per_result = self._result_session_path(root, result_path)
         per_result.parent.mkdir(parents=True, exist_ok=True)
         self._atomic_replace(per_result, payload)
+        note_artifact(latest_path)
+        note_artifact(per_result)
         return {"session_path": str(latest_path), "result_session_path": str(per_result)}
 
     def restore_session(self, project_output_directory: str, result: str = "") -> dict[str, Any]:

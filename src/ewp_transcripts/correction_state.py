@@ -22,6 +22,7 @@ from ewp_transcripts.domain.correction import (
 )
 from ewp_transcripts.domain.errors import InvalidCorrectionResponseError
 from ewp_transcripts.platform_runtime import private_descriptor_mode
+from ewp_transcripts.project_ownership import note_artifact
 
 
 class CorrectionResumeEntry(BaseModel):
@@ -127,6 +128,7 @@ def call_correction_resumable(
     finally:
         if temporary_path is not None:
             temporary_path.unlink(missing_ok=True)
+    note_artifact(state_path)
     return CorrectionCallOutcome(response, False, state_path, execution.metrics)
 
 

@@ -22,6 +22,7 @@ from ewp_transcripts.correction_providers import create_correction_provider
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.ollama_adapter import OllamaCorrectionProvider
+from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.provider_http import open_provider, read_provider_response
 from ewp_transcripts.provider_routing import selected_route
 from ewp_transcripts.web_workflows import require_completed_canonical_result
@@ -275,6 +276,7 @@ class GuiCorrectionController:
             )
         finally:
             self._lock.release()
+        note_artifact(outcome.revision_path)
         revision = outcome.revision
         return {
             "candidate_path": str(outcome.revision_path),
@@ -347,6 +349,7 @@ def _ollama_resume_directory(
             target = runs / namespace
             target.mkdir(mode=0o700)
             _write_private_json(marker, {"schema": 1, "namespace": namespace})
+            note_artifact(marker)
             return target
         if not marker.is_file():
             raise ValueError("Invalid run marker")
