@@ -12,7 +12,17 @@ Najpierw wybierz jeden trwały wspólny katalog wyników. Główny przycisk wybo
 
 Domyślnie obsługiwane są WAV, MP3, FLAC, M4A, OGG, OPUS oraz MP4, MKV, MOV, WEBM, AVI, M4V. Faktyczne odczytanie zależy od FFmpeg i kodeka źródła. Zamiast wyboru pliku można wpisać ścieżkę widoczną dla serwera. Obsługiwane są ścieżki użytkownika Windows i WSL; katalogi systemowe, dowiązania symboliczne i cele junction są blokowane.
 
-Nazwy `s0e01-Szymon.wav` i `s0e01-Damian.wav` tworzą jeden odcinek `s0e01` z osobnymi ścieżkami mówców. Inne nazwy odcinków pozostają osobno. Ścieżki mają wspólny początek czasu: nie są sklejane jedna za drugą ani automatycznie synchronizowane. Muszą mieć jednakową częstotliwość próbkowania. Różnica długości powyżej 100 ms daje ostrzeżenie, a powyżej 500 ms blokuje przetwarzanie bez jawnego obsługiwanego wyjątku. Przy wielu strumieniach audio w jednym pliku przeczytaj ostrzeżenie i wybierz właściwy układ przed planowaniem.
+Każdy plik jest początkowo osobnym nagraniem. Przy wspólnym początku nazw, np. `s0e01-Szymon.wav`
+i `s0e01-Damian.wav`, EwP pyta, czy to ścieżki jednego odcinka. Dla różnych nagrań wybierz
+**Pozostaw oddzielnie**. Jeśli pasują więcej niż dwa pliki, zaznacz od 2 do 6 ścieżek tego
+samego odcinka i kliknij **Połącz w jeden odcinek**. Każdy niezaznaczony plik pozostanie osobnym
+nagraniem. Sprawdź podział w planie przed dodaniem nagrań do kolejki. Zapis pracy z grupą
+oczekującą na dodanie do kolejki używa formatu 6. Przed powrotem do starszej wersji zrób kopię.
+
+Łącz tylko zsynchronizowane ścieżki o wspólnym początku i jednakowej częstotliwości próbkowania.
+EwP korzysta ze wspólnej osi czasu bez automatycznej korekty dryfu. Różnica długości powyżej
+100 ms daje ostrzeżenie, a powyżej 500 ms blokuje przetwarzanie bez jawnego wyjątku. Przy wielu
+strumieniach audio w jednym pliku wybierz właściwy strumień przed planowaniem.
 
 Język i liczba mówców dotyczą konkretnego nagrania, a nie całej kolejki. Wybierz PL, EN lub automatyczne rozpoznanie języka oraz automatyczne wykrywanie lub znaną liczbę mówców. Gdy brak metadanych, wybrane wartości są opisane gwiazdkami `*`/`**`; to ustawienia użytkownika, nie wykryte fakty. Wybranie EN dla polskiej mowy czasem dawało sensowny tekst angielski, ale poprawność nie jest gwarantowana. Do sprawdzonego tłumaczenia użyj osobnego etapu tłumaczenia.
 

@@ -12,7 +12,17 @@ Choose one durable shared output folder before adding files. The main file picke
 
 Supported defaults: WAV, MP3, FLAC, M4A, OGG, OPUS; MP4, MKV, MOV, WEBM, AVI, M4V. Actual decoding depends on FFmpeg and the source codec. A server-side path is an alternative to the picker; it must be accessible to the server. User-space Windows/WSL paths are accepted; system directories, symlinks and junction targets are blocked.
 
-Names such as `s0e01-Szymon.wav` and `s0e01-Damian.wav` group as one episode, `s0e01`, with separate speaker streams. Different episode names stay separate. Tracks share time zero: they are not concatenated or drift-corrected. Matching sample rates are required. Duration differences above 100 ms warn; above 500 ms block unless an explicit supported mismatch override is used. If a file has multiple audio streams, read the warning and choose the intended stream arrangement before planning.
+Each file starts as a separate recording. If names share a prefix, such as `s0e01-Szymon.wav` and
+`s0e01-Damian.wav`, EwP asks whether they are tracks of one episode. Choose **Keep separate**
+for different recordings. For more than two matches, check the 2–6 tracks that belong together
+and choose **Combine into one episode**. Each unchecked file stays separate. Check the grouping
+again in the plan before adding jobs. Saving a pending group uses workspace format 6. Keep a
+backup before returning to an earlier version.
+
+Combine only synchronized tracks with the same starting point and sample rate. EwP plays them
+on a shared timeline without correcting drift. Duration differences above 100 ms give a warning.
+Above 500 ms, processing requires an explicit supported override. For multiple audio streams
+in a file, choose the intended stream before planning.
 
 Language and speaker count belong to each recording, not to the whole queue. Select PL, EN or automatic language, and automatic or a known speaker count. Selected fallback values have `*`/`**` explanations when metadata does not provide them; these are choices, not detected facts. EN selected for Polish speech has occasionally produced plausible English text, but correctness is not guaranteed; use the explicit translation workflow for reviewed translations.
 

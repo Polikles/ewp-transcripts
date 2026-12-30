@@ -833,20 +833,19 @@ function guiInputAlreadyStaged() {
 }
 function guiAudioEpisodes() {
   const groups = new Map();
+  const episodes = [];
   for (const file of selectedGuiAudio) {
-    const stem = file.name.replace(/\.[^.]+$/, "");
-    const index = stem.lastIndexOf("-");
-    const base = index > 0 && index < stem.length - 1 ? stem.slice(0, index) : stem;
-    if (!groups.has(base)) groups.set(base, []);
-    groups.get(base).push(file);
-  }
-  return [...groups].flatMap(([base, files]) => {
-    const names = files.map(file => file.name.replace(/\.[^.]+$/, "").normalize("NFC").toLowerCase());
-    if (files.length > 1 && new Set(names).size === files.length) {
-      return [{name:base, paths:files.map(file=>file.path), files}];
+    let episode = file.track_group && groups.get(file.track_group);
+    if (!episode) {
+      const name = file.track_group ? trackEpisodeId(file) : file.name;
+      episode = {name, files:[], paths:[]};
+      if (file.track_group) groups.set(file.track_group, episode);
+      episodes.push(episode);
     }
-    return files.map(file => ({name:file.name, paths:[file.path], files:[file]}));
-  });
+    episode.files.push(file);
+    episode.paths.push(file.path);
+  }
+  return episodes;
 }
 function rememberGuiAudioLanguage() {
   if (activeGuiAudio && !selectedGuiAudio.length) activeGuiAudio.files.forEach(file => { file.language = document.querySelector("#workflow-language").value; file.speaker_count = document.querySelector("#workflow-speaker-auto").checked ? "auto" : Number(document.querySelector("#workflow-speaker-count").value); });
@@ -936,7 +935,8 @@ async function importPendingGuiResults() {
 }
 workflowOutput.addEventListener("change",()=>{if(pendingGuiResultFiles.length)void importPendingGuiResults();});
 async function addSelectedGuiFiles(files) {
-  if(!files.length)return;
+  if(!files.length || guiMediaImportBusy || guiBatchBusy)return;
+  const previous = new Set(selectedGuiAudio);
   guiMediaImportBusy=true;
   const status=document.querySelector("#operation-status");nativeMediaButton.disabled=true;
   const errors=[];let mediaAdded=0;
@@ -952,6 +952,7 @@ async function addSelectedGuiFiles(files) {
         selectedGuiAudio.push({name:file.name,path:payload.path,source_sha256:payload.source_sha256,language:document.querySelector("#workflow-language").value,speaker_count:document.querySelector("#workflow-speaker-auto").checked ? "auto" : Number(document.querySelector("#workflow-speaker-count").value)});mediaAdded+=1;
       } catch(error) {errors.push(error.message);}
     }
+    if (mediaAdded) await confirmTrackGroups(previous);
     const episodes=guiAudioEpisodes(), available=episodes.find(item=>!item.files.some(file=>file.staged));
     if(available && mediaAdded)selectGuiAudio(available);
     if(typeof readEpisodeMediaOptions==="function") for(const episode of episodes) await readEpisodeMediaOptions(episode);
@@ -1106,7 +1107,16 @@ function showWorkspaceFile(path) {
   const value=document.createElement("span");value.dataset.guiContent="true";value.textContent=` ${path}`;workspaceFileLocation.append(label,value);
 }
 function clearWorkspaceNameError(){workspaceName.classList.remove("field-error");workspaceName.setAttribute("aria-invalid","false");workspaceName.removeAttribute("aria-describedby");}
-function collectPendingGuiMedia(){return selectedGuiAudio.filter(file=>!file.staged).map(file=>({path:file.path,name:file.name,language:file.language || "pl",speaker_count:file.speaker_count ?? "auto",...(file.source_sha256 ? {source_sha256:file.source_sha256} : {}),...(file.recording_id ? {recording_id:file.recording_id} : {}),...(file.stream_index!==undefined ? {stream_index:file.stream_index} : {})}));}
+function collectPendingGuiMedia() {
+  return selectedGuiAudio.filter(file => !file.staged).map(file => ({
+    path:file.path, name:file.name, language:file.language || "pl",
+    speaker_count:file.speaker_count ?? "auto",
+    ...(file.source_sha256 ? {source_sha256:file.source_sha256} : {}),
+    ...(file.track_group ? {track_group:file.track_group} : {}),
+    ...(file.recording_id ? {recording_id:file.recording_id} : {}),
+    ...(file.stream_index!==undefined ? {stream_index:file.stream_index} : {}),
+  }));
+}
 async function restorePendingGuiMedia(media,{keepStaged=false}={}) {
   guiSavedPlans=[];
   const staged=keepStaged ? selectedGuiAudio.filter(file=>file.staged) : [];

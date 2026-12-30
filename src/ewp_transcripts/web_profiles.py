@@ -156,6 +156,8 @@ def _portable_workspace(workspace: GuiWorkspaceDocument) -> None:
 
 def _without_runtime(workspace: GuiWorkspaceDocument) -> GuiWorkspaceDocument:
     version = 5 if workspace.queue_paused else 4 if workspace.pending_plans else 3
+    if any(item.track_group for item in workspace.pending_media):
+        version = 6
     return workspace.model_copy(
         update={
             "workspace_version": version,

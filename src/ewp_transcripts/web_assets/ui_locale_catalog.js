@@ -2,6 +2,11 @@
 const guiDiagnosticPattern = /^([A-Z][A-Z0-9]*_[A-Z0-9_]+):\s*([\s\S]*)$/;
 // Additional audited UI copy. Keys remain English; codes and user content are preserved.
 for (const [en, pl] of [
+  ["Are these tracks from one episode?", "Czy te ścieżki należą do jednego odcinka?"],
+  ["Combine only synchronized tracks that start together. Other files stay separate.", "Połącz tylko zsynchronizowane ścieżki o wspólnym początku. Pozostałe pliki pozostaną osobnymi nagraniami."],
+  ["Select 2 to 6 tracks. Unchecked files stay separate.", "Zaznacz od 2 do 6 ścieżek. Każdy niezaznaczony plik pozostanie osobnym nagraniem."],
+  ["Keep separate", "Pozostaw oddzielnie"],
+  ["Combine into one episode", "Połącz w jeden odcinek"],
   ["OpenRouter downstream provider", "Dostawca modelu przez OpenRouter"],
   ["Load providers for this model", "Wczytaj dostawców tego modelu"],
   ["Choose a downstream provider", "Wybierz dostawcę modelu"],

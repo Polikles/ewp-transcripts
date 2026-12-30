@@ -102,7 +102,7 @@ def main():
             planned_job_id=identity,
             planned_result_path=str(output / f"{identity}_results.json"),
         )
-    print(f"Synthetic progress fixture: http://127.0.0.1:{args.port}/", flush=True)
+    print(f"Synthetic progress fixture: http://127.0.0.1:{server.server_port}/", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

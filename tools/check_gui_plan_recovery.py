@@ -15,7 +15,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--phase", choices=["save", "restore", "variations", "race"], required=True)
+    parser.add_argument(
+        "--phase", choices=["save", "restore", "variations", "race", "tracks"], required=True
+    )
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
     args = parser.parse_args()
     assert urlsplit(args.url).hostname in {"127.0.0.1", "localhost"}
@@ -57,13 +59,50 @@ def main():
             assert reply["ok"] and not reply["dirty"], reply
 
         ready()
-        if args.phase == "race":
+        if args.phase == "tracks":
+            picker = page.locator("#workflow input[type=file]")
+            for prefix, selected in [("s3e01", 4), ("s3e02", 3), ("s3e03", 2)]:
+                tracks = [args.root / f"{prefix}-{label}.wav" for label in "ABCD"]
+                for i, track in enumerate(tracks):
+                    with wave.open(str(track), "wb") as audio:
+                        audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                        audio.writeframes(bytes([i + 1, 0]) * 16000)
+                picker.set_input_files(tracks)
+                checks = page.locator("#episode-tracks input")
+                checks.first.wait_for()
+                assert checks.count() == 4
+                for i in range(selected, 4):
+                    checks.nth(i).uncheck()
+                page.locator("#combine-tracks").click()
+                ready()
+            titles = [args.root / f"Lecture  - Długi tytuł {i} {'x' * 81}.wav" for i in range(2)]
+            for i, path in enumerate(titles):
+                path.write_bytes(tracks[i].read_bytes())
+            picker.set_input_files(titles)
+            page.locator("#keep-tracks-separate").click()
+            ready()
+            sizes = "guiAudioEpisodes().map(e => e.files.length)"
+            expected = [4, 3, 1, 2, 1, 1, 1, 1]
+            assert page.evaluate(sizes) == expected
+            page.locator("#workflow button[value=dry-run]").click()
+            ready()
+            assert page.evaluate("collectSavedGuiPlans().length") == len(expected), page.locator(
+                "#operation-status"
+            ).inner_text()
+            close_ready("mixed-episodes")
+            page.reload()
+            ready()
+            assert page.evaluate(sizes) == expected
+            assert page.evaluate("collectSavedGuiPlans().length") == len(expected)
+            assert not page.locator("#workflow input[name=confirmed]").is_checked()
+        elif args.phase == "race":
             sources = [args.root / name for name in ["s2e01-A.wav", "s2e01-B.wav"]]
             for i, source in enumerate(sources):
                 with wave.open(str(source), "wb") as audio:
                     audio.setparams((1, 2, 16000, 0, "NONE", ""))
                     audio.writeframes(bytes([i + 8, 0]) * 16000)
             page.locator("#workflow input[type=file]").set_input_files(sources)
+            page.locator("#combine-tracks").click()
             ready()
             page.evaluate("""()=>{window.planRaceOriginal=workspacePost;window.planRaceHeld=false;
               workspacePost=async (...args)=>{const response=await window.planRaceOriginal(...args);
@@ -101,6 +140,7 @@ def main():
                     audio.setparams((1, 2, 16000, 0, "NONE", ""))
                     audio.writeframes(bytes([i + 4, 0]) * 16000)
             page.locator("#workflow input[type=file]").set_input_files(sources[:3])
+            page.locator("#combine-tracks").click()
             ready()
             page.locator("#workflow button[value=dry-run]").click()
             page.wait_for_function("()=>!guiBatchBusy&&collectSavedGuiPlans().length===2")
@@ -111,6 +151,7 @@ def main():
             page.locator("#workflow button[value=dry-run]").click()
             page.wait_for_function("()=>!guiBatchBusy&&collectSavedGuiPlans().length===2")
             page.locator("#workflow input[type=file]").set_input_files(sources[3:])
+            page.locator("#combine-tracks").click()
             ready()
             assert page.evaluate("collectSavedGuiPlans().length") == 1
             assert "s1e02-A.wav" in page.locator(".plan-table").inner_text()
@@ -145,6 +186,7 @@ def main():
                     audio.setparams((1, 2, 16000, 0, "NONE", ""))
                     audio.writeframes(bytes([i, 0]) * 16000)
             page.locator("#workflow input[type=file]").set_input_files(sources[:2])
+            page.locator("#combine-tracks").click()
             ready()
             page.locator("#workflow button[value=dry-run]").click()
             page.wait_for_function("()=>!guiBatchBusy&&guiSavedPlans.length===1")

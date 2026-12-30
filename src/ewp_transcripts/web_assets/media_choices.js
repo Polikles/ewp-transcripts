@@ -1,5 +1,94 @@
 "use strict";
 
+// A filename prefix is only a suggestion. The group token records the exact approved subset.
+function trackPrefix(file) {
+  const stem = file.name.replace(/\.[^.]+$/, "").normalize("NFC");
+  const hyphen = stem.lastIndexOf("-");
+  return hyphen > 0 && hyphen < stem.length - 1 ? stem.slice(0, hyphen).trim() : "";
+}
+
+function trackEpisodeId(file) {
+  const prefix = trackPrefix(file).replace(/[\x00-\x1f<>:"/\\|?*]/g, "_").replace(/[. ]+$/, "");
+  if (!prefix || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(prefix))
+    return "episode-" + file.source_sha256.slice(0, 12);
+  const characters = Array.from(prefix);
+  return characters.length <= 100 ? prefix : characters.slice(0, 87).join("") + "-" + file.source_sha256.slice(0, 12);
+}
+
+function chooseEpisodeTracks(files) {
+  const dialog = document.createElement("dialog");
+  dialog.id = "episode-tracks";
+  dialog.className = "source-batch-dialog";
+  dialog.setAttribute("aria-labelledby", "episode-tracks-title");
+  dialog.innerHTML = `<h2 id="episode-tracks-title">Are these tracks from one episode?</h2>
+    <p>Combine only synchronized tracks that start together. Other files stay separate.</p>
+    <div class="track-options"></div>
+    <div class="stage-queue-controls">
+      <button type="button" id="keep-tracks-separate" autofocus>Keep separate</button>
+      <button type="button" id="combine-tracks" class="primary">Combine into one episode</button>
+    </div>`;
+  const options = dialog.querySelector(".track-options");
+  const combine = dialog.querySelector("#combine-tracks");
+  const inputs = files.map(file => {
+    const label = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = files.length <= 6 || Boolean(file.track_group);
+    check.hidden = files.length === 2;
+    check.disabled = check.hidden;
+    const name = document.createElement("span");
+    name.dataset.guiContent = "true";
+    name.textContent = file.name;
+    label.append(check, name);
+    options.append(label);
+    return check;
+  });
+  const selected = () => files.filter((_, i) => inputs[i].checked);
+  if (files.length > 2) {
+    const hint = document.createElement("p");
+    hint.textContent = "Select 2 to 6 tracks. Unchecked files stay separate.";
+    options.before(hint);
+    const update = () => {
+      const count = selected().length;
+      combine.disabled = count < 2 || count > 6;
+    };
+    options.addEventListener("change", update);
+    update();
+  }
+  document.body.append(dialog);
+  return new Promise(resolve => {
+    dialog.querySelector("#keep-tracks-separate").onclick = () => dialog.close("separate");
+    combine.onclick = () => dialog.close("combine");
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      resolve(dialog.returnValue === "combine" ? selected() : dialog.returnValue === "separate" ? [] : null);
+    }, {once:true});
+    dialog.showModal();
+  });
+}
+
+async function confirmTrackGroups(previous) {
+  const candidates = new Map();
+  for (const file of selectedGuiAudio) {
+    if (file.staged) continue;
+    const key = trackPrefix(file).toLowerCase();
+    if (!key) continue;
+    if (!candidates.has(key)) candidates.set(key, []);
+    candidates.get(key).push(file);
+  }
+  for (const files of candidates.values()) {
+    if (files.length < 2 || files.every(file => previous.has(file))) continue;
+    const selected = await chooseEpisodeTracks(files);
+    if (!selected || !files.every(file => selectedGuiAudio.includes(file) && !file.staged)) continue;
+    for (const file of files) delete file.track_group;
+    if (selected.length) {
+      const group = crypto.randomUUID();
+      const {language, speaker_count} = selected[0];
+      for (const file of selected) Object.assign(file, {track_group:group, language, speaker_count});
+    }
+  }
+}
+
 // Ordinary media needs no stream/identity panel. Reveal only choices that are necessary.
 const mediaOptionsPanel=document.createElement("div");mediaOptionsPanel.id="gui-media-options";mediaOptionsPanel.hidden=true;
 document.querySelector(".workflow-options").after(mediaOptionsPanel);

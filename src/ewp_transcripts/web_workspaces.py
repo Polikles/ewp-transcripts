@@ -145,6 +145,11 @@ class GuiWorkspaceMedia(BaseModel):
     language: Literal["pl", "en", "auto"] = "pl"
     speaker_count: Literal["auto"] | int = "auto"
     recording_id: str | None = None
+    track_group: str | None = Field(
+        default=None,
+        pattern=r"^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+        exclude_if=lambda value: value is None,
+    )
     stream_index: int | None = Field(default=None, ge=0)
 
     @field_validator("speaker_count", mode="before")
@@ -170,7 +175,7 @@ class GuiWorkspaceMedia(BaseModel):
 class GuiWorkspaceDocument(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    workspace_version: Literal[1, 2, 3, 4, 5] = 3
+    workspace_version: Literal[1, 2, 3, 4, 5, 6] = 3
     workspace_id: str
     name: str
     saved_at: datetime
@@ -187,6 +192,17 @@ class GuiWorkspaceDocument(BaseModel):
     @model_validator(mode="after")
     def plan_references(self) -> GuiWorkspaceDocument:
         pending = {item.path: item.source_sha256 for item in self.pending_media}
+        groups: dict[str, set[str]] = {}
+        for item in self.pending_media:
+            if item.track_group:
+                groups.setdefault(item.track_group, set()).add(item.path)
+        if groups and self.workspace_version < 6:
+            raise ValueError("Selected track groups require workspace version 6")
+        if groups and (
+            len(pending) != len(self.pending_media)
+            or any(not 2 <= len(paths) <= 6 for paths in groups.values())
+        ):
+            raise ValueError("Each episode requires two to six distinct tracks")
         if self.pending_plans and self.workspace_version < 4:
             raise ValueError("Saved plans require workspace version 4 or later")
         if self.queue_paused and self.workspace_version < 5:
@@ -333,8 +349,11 @@ class GuiWorkspaceController:
         identifier = (
             self._normalize_workspace_id(workspace_id) if workspace_id.strip() else str(uuid4())
         )
+        version: Literal[3, 4, 5, 6] = 5 if queue_paused else 4 if pending_plans else 3
+        if any(media.track_group for media in clean_media):
+            version = 6
         document = GuiWorkspaceDocument(
-            workspace_version=5 if queue_paused else 4 if pending_plans else 3,
+            workspace_version=version,
             workspace_id=identifier,
             name=clean_name,
             saved_at=datetime.now(UTC),

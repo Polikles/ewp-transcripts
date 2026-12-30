@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from ewp_transcripts.domain.enums import WarningCode
 from ewp_transcripts.web_plan_state import plan_snapshot, remap_plan
+from ewp_transcripts.web_profiles import _without_runtime
 from ewp_transcripts.web_server import LocalGuiRequestHandler
 from ewp_transcripts.web_workflows import GuiWorkflowController
 from ewp_transcripts.web_workspaces import GuiWorkspaceController
@@ -140,6 +141,34 @@ def test_plan_survives_workspace_restart_and_remaps_preserved_sources(tmp_path):
     assert len(controller.documents()) == 1
     legacy = controller.save(name="No plans", current_step="workspace-heading", fields={})
     assert legacy.workspace_version == 3 and "pending_plans" not in legacy.model_dump(mode="json")
+
+
+def test_selected_tracks_survive_save_restart_and_profile(tmp_path):
+    controller = GuiWorkspaceController(
+        state_directory=tmp_path / "state",
+        resolve_path=GuiWorkflowController().resolve_allowed_path,
+    )
+    group = "194af8bb-5eca-41fa-ada1-524fb1105016"
+    files = []
+    for label in "ABCD":
+        source = tmp_path / f"show-{label}.wav"
+        source.write_bytes(label.encode())
+        files.append(
+            {
+                "path": str(source),
+                "name": source.name,
+                "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                **({"track_group": group} if label != "B" else {}),
+            }
+        )
+    saved = controller.save(name="Tracks", current_step="", fields={}, pending_media=files)
+    restored = _without_runtime(controller.load(saved.workspace_id))
+    assert restored.workspace_version == 6
+    assert [item.track_group for item in restored.pending_media] == [group, None, group, group]
+    with pytest.raises(ValidationError, match="two to six"):
+        controller.save(name="Incomplete", current_step="", fields={}, pending_media=files[:2])
+    with pytest.raises(ValidationError, match="version 6"):
+        type(saved).model_validate({**saved.model_dump(), "workspace_version": 5})
 
 
 def call_revalidate(snapshot, result, *, token="expected", confirmed=True):
