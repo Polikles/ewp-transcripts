@@ -12,6 +12,10 @@ Aplikacja Windows odczytuje wybrane nagrania z ich pierwotnej lokalizacji. Pozos
 na miejscu i wykonaj osobną kopię zapasową. Sprawdzenie dużych plików może potrwać.
 Przesyłanie plików przez przeglądarkę nadal tworzy lokalną kopię.
 
+Podczas przetwarzania Windows pozwala innym programom czytać używane ścieżki i blokuje
+ich modyfikację. Jeśli pliku brakuje, przywróć oryginał w tym samym miejscu. Zamknij
+programy, które do niego zapisują. Zmienione nagranie wybierz i zaplanuj ponownie.
+
 Najpierw wybierz jeden trwały wspólny katalog wyników. Główny przycisk wyboru plików i Dodaj pliki w lewej kolumnie przyjmują obsługiwane audio, wideo oraz canonical `*_results.json`. Zsynchronizowane ścieżki mówców jednego odcinka dodaj razem. Program wyodrębnia audio z wideo; nie zmienia oryginalnego filmu. Canonical JSON jest importowany do sprawdzenia bez ponownego ASR. JSON błędu, plik częściowy i dowolny inny JSON nie są gotowym wynikiem.
 
 Domyślnie obsługiwane są WAV, MP3, FLAC, M4A, OGG, OPUS oraz MP4, MKV, MOV, WEBM, AVI, M4V. Faktyczne odczytanie zależy od FFmpeg i kodeka źródła. Zamiast wyboru pliku można wpisać ścieżkę widoczną dla serwera. Obsługiwane są ścieżki użytkownika Windows i WSL; katalogi systemowe, dowiązania symboliczne i cele junction są blokowane.

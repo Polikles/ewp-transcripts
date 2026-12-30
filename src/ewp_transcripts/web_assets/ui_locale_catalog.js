@@ -2603,6 +2603,8 @@ for (const [en, pl] of [
 ]) guiPolish.set(en, pl);
 
 guiPolishErrorDescriptions.set("GUI_LOCAL_ASR_MODEL_REQUIRED", "Wybrany model nie został zainstalowany. Doinstaluj model, zrestartuj program i spróbuj ponownie.");
+guiPolishErrorDescriptions.set("GUI_SOURCE_UNAVAILABLE", "Nagranie jest niedostępne lub zablokowane. Przywróć plik albo zamknij program, który go edytuje, i spróbuj ponownie.");
+guiPolishErrorDescriptions.set("GUI_SOURCE_FINGERPRINT_MISMATCH", "Nagranie zmieniło się po zaplanowaniu. Sprawdź bieżący plik i zaplanuj jego przetwarzanie ponownie.");
 guiPolish.set("Choose a non-empty recording.", "Wybierz nagranie, które nie jest pustym plikiem.");
 guiPolish.set("A pending source changed while it was being read", "Zawartość wybranego pliku zmieniła się podczas odczytu.");
 

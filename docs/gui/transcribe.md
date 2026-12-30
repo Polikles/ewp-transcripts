@@ -12,6 +12,10 @@ The Windows app reads selected recordings at their original paths. Keep them in 
 and back them up separately. Checking large files can take time. Browser uploads still
 create a local copy.
 
+During processing Windows allows other readers and blocks changes to all active tracks.
+If a file is missing, restore the original to the same location. Close any application
+writing to it. If you intended to use a changed recording, select it and plan it again.
+
 Choose one durable shared output folder before adding files. The main file picker and Add files in the left rail both accept supported audio/video and canonical `*_results.json`. Add all synchronized speaker tracks of one episode together. Video audio is extracted for processing; the original video is not changed. A canonical JSON result is imported for review, without ASR. Failure/partial JSON and arbitrary JSON are not completed results.
 
 Supported defaults: WAV, MP3, FLAC, M4A, OGG, OPUS; MP4, MKV, MOV, WEBM, AVI, M4V. Actual decoding depends on FFmpeg and the source codec. A server-side path is an alternative to the picker; it must be accessible to the server. User-space Windows/WSL paths are accepted; system directories, symlinks and junction targets are blocked.

@@ -11,6 +11,7 @@ import threading
 import traceback
 from collections import deque
 from collections.abc import Callable
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -25,6 +26,7 @@ from ewp_transcripts.domain.enums import LanguageMode
 from ewp_transcripts.domain.errors import ApplicationError
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import stream_choices
+from ewp_transcripts.media_lock import protect_recording
 from ewp_transcripts.progress import ProgressHistory, RuntimeProgress, runtime_profile
 from ewp_transcripts.telemetry import enforce_telemetry_policy
 
@@ -698,24 +700,44 @@ class GuiTranscriptionQueue:
                 )
             input_path = Path(job.input_path)
             fingerprints = job.group_sources or {job.input_path: job.source_sha256}
-            if any(
-                digest and not _matches_staged_source(Path(path), digest)
-                for path, digest in fingerprints.items()
-            ):
-                self._replace(
-                    job_id,
-                    status="failed",
-                    error={
-                        "code": "GUI_SOURCE_FINGERPRINT_MISMATCH",
-                        "message": (
-                            "The staged source changed after dry-run. Inspect and stage the "
-                            "current file again."
-                        ),
-                    },
-                )
-                continue
+            guards = ExitStack()
             tracker: RuntimeProgress | None = None
             try:
+                # Acquire all tracks before verifying their bytes. Release previously
+                # opened handles even if a later track is missing or already writable.
+                try:
+                    for path, digest in fingerprints.items():
+                        if digest:
+                            guards.enter_context(protect_recording(Path(path)))
+                except OSError:
+                    self._replace(
+                        job_id,
+                        status="failed",
+                        error={
+                            "code": "GUI_SOURCE_UNAVAILABLE",
+                            "message": (
+                                "A recording is missing or locked. Restore it or close the "
+                                "application editing it, then retry."
+                            ),
+                        },
+                    )
+                    continue
+                if any(
+                    digest and not _matches_staged_source(Path(path), digest)
+                    for path, digest in fingerprints.items()
+                ):
+                    self._replace(
+                        job_id,
+                        status="failed",
+                        error={
+                            "code": "GUI_SOURCE_FINGERPRINT_MISMATCH",
+                            "message": (
+                                "The staged source changed after dry-run. Inspect and stage the "
+                                "current file again."
+                            ),
+                        },
+                    )
+                    continue
                 config = self._config.model_copy(
                     update={
                         "speech": job.speech,
@@ -824,6 +846,8 @@ class GuiTranscriptionQueue:
                         ),
                     },
                 )
+            finally:
+                guards.close()
 
 
 def _unexpected_failure_detail(error: BaseException) -> dict[str, str]:

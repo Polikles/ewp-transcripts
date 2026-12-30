@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- On Windows, protect each active queue recording against changes during processing. Stop the job if a track is unavailable or has changed.
+
 - Reference original recordings selected in the Windows desktop app. Reuse unchanged file fingerprints during autosave and catalog refresh. Browser uploads and older managed copies remain supported.
 
 - Keep the active text field, selection and undo history during draft autosave. Preserve edits typed while a translation save is in progress.

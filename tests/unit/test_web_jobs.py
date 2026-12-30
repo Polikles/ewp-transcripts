@@ -1,5 +1,7 @@
+import sys
 import threading
 import time
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,6 +11,7 @@ import pytest
 from ewp_transcripts.config import ApplicationConfig
 from ewp_transcripts.domain.enums import LanguageMode
 from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.media_lock import protect_recording
 from ewp_transcripts.web_jobs import GuiTranscriptionJob, GuiTranscriptionQueue, workflow_progress
 
 
@@ -648,9 +651,26 @@ def test_restoring_terminal_history_preserves_active_staged_jobs(tmp_path: Path)
     assert [job.job_id for job in restored] == [active.job_id, terminal.job_id]
 
 
-@pytest.mark.parametrize("changed", [False, True])
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows share modes")
+def test_recording_allows_readers_and_blocks_writers_until_release(tmp_path: Path) -> None:
+    source = tmp_path / "nagranie.wav"
+    source.write_bytes(b"audio")
+    with pytest.raises(RuntimeError, match="cancel"), protect_recording(source):
+        assert source.read_bytes() == b"audio"
+        with pytest.raises(PermissionError):
+            source.write_bytes(b"overwrite")
+        with pytest.raises(PermissionError):
+            source.rename(tmp_path / "renamed.wav")
+        with pytest.raises(PermissionError):
+            source.unlink()
+        raise RuntimeError("cancel")
+    source.write_bytes(b"released")
+    assert source.read_bytes() == b"released"
+
+
+@pytest.mark.parametrize("changed", [False, True, "locked"])
 def test_group_queue_verifies_every_source_and_passes_explicit_group(
-    tmp_path: Path, changed
+    tmp_path: Path, changed, monkeypatch
 ) -> None:
     sources = [tmp_path / f"s0e00-{name}.wav" for name in ("Szymon", "Damian")]
     for source in sources:
@@ -658,8 +678,22 @@ def test_group_queue_verifies_every_source_and_passes_explicit_group(
     fingerprints = {str(source): sha256_file(source) for source in sources}
     output = tmp_path / "output"
     seen = []
+    locked = []
+
+    @contextmanager
+    def lock(source):
+        if changed == "locked" and source == sources[1]:
+            raise PermissionError
+        locked.append(source)
+        try:
+            yield
+        finally:
+            assert locked.pop() == source
+
+    monkeypatch.setattr("ewp_transcripts.web_jobs.protect_recording", lock)
 
     def transcribe(path, **kwargs):
+        assert locked == sources
         seen.append(kwargs)
         return SimpleNamespace(result_path=output / "s0e00_results.json")
 
@@ -674,13 +708,18 @@ def test_group_queue_verifies_every_source_and_passes_explicit_group(
             group_sources=fingerprints,
         )
         assert queue.contains_active_input(sources[1])
-        if changed:
+        if changed is True:
             sources[1].write_bytes(b"changed second source")
         queue.start()
         outcome = wait_for_terminal(queue)
     finally:
         queue.close()
-    if changed:
+    assert not locked
+    if changed == "locked":
+        assert outcome.status == "failed"
+        assert outcome.error["code"] == "GUI_SOURCE_UNAVAILABLE"
+        assert seen == []
+    elif changed:
         assert outcome.status == "failed"
         assert outcome.error["code"] == "GUI_SOURCE_FINGERPRINT_MISMATCH"
         assert seen == []
