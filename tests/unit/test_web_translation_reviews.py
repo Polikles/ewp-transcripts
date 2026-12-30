@@ -43,6 +43,12 @@ def test_gui_translation_review_prepare_save_preview_apply_and_export(tmp_path: 
     loaded = controller.document(review["review_path"], result, None, candidate.translation_path)
     assert loaded["review_sha256"] == review["review_sha256"]
     assert loaded["units"][0]["speaker_label"] == "jan"
+    unrelated = tmp_path / "unrelated.json"
+    unrelated.write_bytes(b"{}")
+    unmatched = controller.document(
+        review["review_path"], unrelated, None, candidate.translation_path
+    )
+    assert unmatched["units"][0]["speaker_label"] == "speaker_001"
     targets = [
         {"unit_id": unit["unit_id"], "target_text": unit["target_text"]} for unit in review["units"]
     ]

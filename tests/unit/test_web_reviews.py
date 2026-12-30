@@ -197,6 +197,8 @@ def test_browser_review_can_split_and_reassign_a_speaker_block(tmp_path: Path) -
 
 
 def test_browser_review_persists_revision_scoped_speaker_labels(tmp_path: Path) -> None:
+    from ewp_transcripts.web_translation_reviews import GuiTranslationReviewController
+
     result = tmp_path / EXAMPLE.name
     result.write_bytes(EXAMPLE.read_bytes())
     service = controller(tmp_path)
@@ -224,6 +226,18 @@ def test_browser_review_persists_revision_scoped_speaker_labels(tmp_path: Path) 
         str(result), str(tmp_path / "child-reviews"), str(applied["revision_path"])
     )
     assert child["speaker_labels"] == {"speaker_001": "Szymon", "speaker_002": "Damian"}
+    translations = GuiTranslationReviewController(
+        config=ApplicationConfig(runtime=RuntimeConfig(work_root=tmp_path / "work")),
+        resolve_path=GuiWorkflowController((tmp_path.resolve(),)).resolve_allowed_path,
+    )
+    review = translations.prepare(
+        result=str(result),
+        revision=applied["revision_path"],
+        parent="",
+        output=str(tmp_path / "translations"),
+        target_language="pl",
+    )
+    assert [unit["speaker_label"] for unit in review["units"]] == ["Szymon", "Damian"]
 
     exported = service.export(
         str(result), applied["revision_path"], str(tmp_path / "exports"), ["txt", "segments"]
