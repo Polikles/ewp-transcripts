@@ -2,6 +2,25 @@
 
 // This bridge exposes only save/readiness results; the native management secret never enters JS.
 if (window.chrome?.webview) {
+  const mediaRequests = new Map();
+  window.requestDesktopMedia = files => new Promise((resolve, reject) => {
+    const id = crypto.randomUUID();
+    const failure = () => {
+      mediaRequests.delete(id);
+      reject(new Error("Could not select the files. Try Add files again."));
+    };
+    const timeout = setTimeout(failure, files ? 10000 : 600000);
+    mediaRequests.set(id, response => {
+      clearTimeout(timeout);
+      mediaRequests.delete(id);
+      if (response.error || !Array.isArray(response.files)) failure();
+      else resolve(response.files);
+    });
+    try {
+      if (files) window.chrome.webview.postMessageWithAdditionalObjects({type:"drop-media", id}, files);
+      else window.chrome.webview.postMessage({type:"pick-media", id});
+    } catch { clearTimeout(timeout); failure(); }
+  });
   const privacyRequests = new Map();
   window.checkNativeRuntimePrivacy = () => new Promise((resolve, reject) => {
     const id = crypto.randomUUID();
@@ -43,6 +62,10 @@ if (window.chrome?.webview) {
   });
   window.chrome.webview.addEventListener("message", async event => {
     const message = event.data;
+    if (message?.type === "media-result") {
+      mediaRequests.get(message.id)?.(message);
+      return;
+    }
     if (message?.type === "zoom-state") {
       document.dispatchEvent(new CustomEvent("ewp-native-zoom", {detail:message})); return;
     }

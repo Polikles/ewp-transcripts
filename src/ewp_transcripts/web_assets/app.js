@@ -983,22 +983,25 @@ async function addSelectedGuiFiles(files) {
     document.dispatchEvent(new Event("ewp-workspace-changed"));
   }
 }
-nativeMediaButton.addEventListener("click", async () => {
+async function chooseGuiMedia(dropped = null) {
+  if (nativeMediaButton.disabled || guiMediaImportBusy || guiBatchBusy) return;
   if (!window.chrome?.webview) {
-    nativeMediaInput.click();
+    if (dropped) await addSelectedGuiFiles(dropped);
+    else nativeMediaInput.click();
     return;
   }
   nativeMediaButton.disabled = true;
   try {
     // Keep the large body out of WebView2's intercepted requests. The local server opens it.
-    const {files} = await queuePost("/api/v1/select-path", {kind: "media"}, {feedback: false});
+    const files = await window.requestDesktopMedia(dropped);
     await addSelectedGuiFiles(files);
   } catch (error) {
     document.querySelector("#operation-status").textContent = error.message;
   } finally {
     nativeMediaButton.disabled = false;
   }
-});
+}
+nativeMediaButton.addEventListener("click", () => void chooseGuiMedia());
 nativeMediaInput.addEventListener("change", () => {
   const files = [...(nativeMediaInput.files || [])];
   nativeMediaInput.value = "";

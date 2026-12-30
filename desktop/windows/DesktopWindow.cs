@@ -42,6 +42,7 @@ sealed partial class DesktopWindow : Window
     string? testDownloadPath;
     CoreWebView2DownloadOperation? testDownload;
     bool testBusy;
+    bool mediaPickerOpen;
     CloseAction testChoice = CloseAction.Stop;
     string T(string en, string polish) => pl ? polish : en;
     static Brush Color(string color) => (Brush)new BrushConverter().ConvertFromInvariantString(color)!;
@@ -137,6 +138,7 @@ sealed partial class DesktopWindow : Window
     void ConfigureWebView(CoreWebView2Environment environment)
     {
         var core = view.CoreWebView2;
+        view.AllowExternalDrop = true;
         view.ZoomFactorChanged += (_, _) => core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "zoom-state", factor = view.ZoomFactor }));
         core.Settings.AreHostObjectsAllowed = false; core.Settings.IsWebMessageEnabled = true;
         core.Settings.AreDevToolsEnabled = false; core.Settings.AreBrowserAcceleratorKeysEnabled = false;
@@ -159,6 +161,47 @@ sealed partial class DesktopWindow : Window
             {
                 using var data = JsonDocument.Parse(e.WebMessageAsJson);
                 var value = data.RootElement;
+                if (value.GetProperty("type").GetString() is "pick-media" or "drop-media")
+                {
+                    var requestId = value.GetProperty("id").GetString();
+                    if (!Guid.TryParseExact(requestId, "D", out Guid _) || closing || mediaPickerOpen) return;
+                    var drop = value.GetProperty("type").GetString() == "drop-media";
+                    mediaPickerOpen = true;
+                    try
+                    {
+                        string[] paths;
+                        if (drop)
+                        {
+                            // Only paths supplied by WebView2 for the actual dropped files.
+                            var objects = e.AdditionalObjects;
+                            if (objects == null || objects.Count is < 1 or > 300 ||
+                                objects.Any(item => item is not CoreWebView2File))
+                                throw new InvalidDataException();
+                            paths = objects.Cast<CoreWebView2File>().Select(file => file.Path).ToArray();
+                        }
+                        else
+                        {
+                            // Return from WebView2's callback before opening a modal dialog.
+                            await Dispatcher.Yield(DispatcherPriority.Background);
+                            if (closed || closing || !AppConfig.IsDocument(core.Source)) return;
+                            var picker = new OpenFileDialog { Multiselect = true, CheckFileExists = true,
+                                Title = T("Add files", "Dodaj pliki"), DereferenceLinks = false };
+                            paths = picker.ShowDialog(this) == true ? picker.FileNames : Array.Empty<string>();
+                        }
+                        if (paths.Length > 300 || paths.Any(path => !Path.IsPathFullyQualified(path)))
+                            throw new InvalidDataException();
+                        var files = paths.Select(path => new { name = Path.GetFileName(path), path });
+                        if (!closed && AppConfig.IsDocument(core.Source))
+                            core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "media-result", id = requestId, files }));
+                    }
+                    catch (Exception)
+                    {
+                        if (!closed && AppConfig.IsDocument(core.Source))
+                            core.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "media-result", id = requestId, error = true }));
+                    }
+                    finally { mediaPickerOpen = false; }
+                    return;
+                }
                 if (value.GetProperty("type").GetString() is "zoom" or "zoom-query")
                 {
                     if (value.GetProperty("type").GetString() == "zoom" && value.TryGetProperty("factor", out var requested)

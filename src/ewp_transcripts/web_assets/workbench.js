@@ -238,6 +238,23 @@ function installGuiShell() {
   const queueTitle = document.createElement("h2"); queueTitle.textContent = "Recording queue";
   const addAudio = document.createElement("button"); addAudio.type = "button";
   addAudio.id = "gui-add-audio"; addAudio.textContent = "Add files";
+  addAudio.title = "Drop recordings or saved results here, or click to choose files.";
+  addAudio.addEventListener("dragover", event => {
+    if (!event.dataTransfer?.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = addAudio.disabled || guiBatchBusy ? "none" : "copy";
+    addAudio.classList.toggle("drop-ready", event.dataTransfer.dropEffect === "copy");
+  });
+  addAudio.addEventListener("dragleave", () => addAudio.classList.remove("drop-ready"));
+  addAudio.addEventListener("drop", event => {
+    event.preventDefault();
+    addAudio.classList.remove("drop-ready");
+    const files = Array.from(event.dataTransfer?.files || []);
+    if (files.length && !addAudio.disabled && !guiBatchBusy) {
+      showGuiStage("workspace");
+      void chooseGuiMedia(files);
+    }
+  });
   addAudio.disabled = nativeMediaButton.disabled;
   new MutationObserver(() => { addAudio.disabled = nativeMediaButton.disabled; }).observe(nativeMediaButton, {attributes:true, attributeFilter:["disabled"]});
   addAudio.addEventListener("click", () => { if (nativeMediaButton.disabled) return; showGuiStage("workspace"); nativeMediaButton.click(); });

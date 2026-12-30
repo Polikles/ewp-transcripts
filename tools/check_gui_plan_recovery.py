@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument(
         "--phase",
-        choices=["save", "restore", "variations", "race", "tracks", "editors", "rejection"],
+        choices=["save", "restore", "variations", "race", "tracks", "editors", "rejection", "drop"],
         required=True,
     )
     parser.add_argument("--confirm-disposable-service", action="store_true", required=True)
@@ -111,6 +111,38 @@ def main():
                     translationReviewContext());
                 return saved.units[0].target_text==='Abc';
             }""")
+        elif args.phase == "drop":
+            # The WebView2 host resolves file objects to filesystem paths. Use
+            # synthetic responses here to check that no recording body is uploaded.
+            page.evaluate("""()=>{
+              window.received=[];
+              addSelectedGuiFiles=async files=>window.received.push(files);
+              const respond=(message,names)=>{
+                const files=names.map(name=>({name,path:'/fixtures/'+name}));
+                window.testReceive({data:{type:'media-result', id:message.id, files}});
+              };
+              window.chrome.webview.postMessageWithAdditionalObjects=(message,files)=>{
+                if(message.type==='drop-media')respond(message,files.map(file=>file.name));
+              };
+              window.chrome.webview.postMessage=message=>{
+                if(message.type==='pick-media')respond(message,['pick.wav']);
+              };
+              const target=document.getElementById('gui-add-audio');
+              const dataTransfer=new DataTransfer();
+              for (const name of ['episode-A.wav','episode-B.wav','odcinek ż.mp4'])
+                dataTransfer.items.add(new File(['fixture'],name));
+              for (const type of ['dragover','drop'])
+                target.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer}));
+            }""")
+            page.wait_for_function("()=>received.length===1")
+            page.locator("#gui-add-audio").click()
+            page.wait_for_function("()=>received.length===2")
+            assert page.evaluate("received.map(group=>group.map(f=>f.name))") == [
+                ["episode-A.wav", "episode-B.wav", "odcinek ż.mp4"],
+                ["pick.wav"],
+            ]
+            assert not page.locator("#gui-add-audio.drop-ready").count()
+            assert "/api/v1/selected-media/upload" not in operations
         elif args.phase == "rejection":
             paths = []
             for index in (1, 2):

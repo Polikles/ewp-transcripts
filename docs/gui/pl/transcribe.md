@@ -8,6 +8,10 @@ Używaj poniższych kroków razem z odpowiadającym im etapem GUI.
 
 ## 1. Wybierz katalog wyników i nagrania
 
+Kliknij **Dodaj pliki** w lewej kolumnie albo upuść na tym przycisku jeden lub kilka
+plików. W obu przypadkach program sprawdzi pliki i zapyta o połączenie pasujących
+ścieżek przed planowaniem.
+
 Aplikacja Windows odczytuje wybrane nagrania z ich pierwotnej lokalizacji. Pozostaw je
 na miejscu i wykonaj osobną kopię zapasową. Sprawdzenie dużych plików może potrwać.
 Przesyłanie plików przez przeglądarkę nadal tworzy lokalną kopię.

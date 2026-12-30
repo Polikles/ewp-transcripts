@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Open the Windows file chooser in the DPI-aware desktop window. Drop multiple recordings or saved results onto **Add files** to use the same import and grouping steps.
+
 - Preserve unfinished recording IDs in saved work after a rejected plan. Edit the ID after reopening, then plan again. Closing waits for media inspection and still requires a successful save.
 
 - On Windows, protect each active queue recording against changes during processing. Stop the job if a track is unavailable or has changed.

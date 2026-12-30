@@ -2021,6 +2021,8 @@ guiPolishErrorDescriptions.set("MULTIPLE_AUDIO_STREAMS","Plik ma kilka strumieni
 // Native workflow acceptance follow-up; final EN–PL terminology approval stays separate.
 for(const [en,pl] of [
   ["Add files","Dodaj pliki"], ["process","przetwórz"],
+  ["Drop recordings or saved results here, or click to choose files.","Upuść tu nagrania lub zapisane wyniki albo kliknij, aby wybrać pliki."],
+  ["Could not select the files. Try Add files again.","Nie udało się wybrać plików. Spróbuj ponownie użyć przycisku Dodaj pliki."],
   ["Automatically","automatycznie"], ["Automatically **","automatycznie **"],
   ["Close window","Zamknij okno"], ["Check API key","Sprawdź klucz API"],
   ["Refresh and estimate cost","Odśwież i oszacuj koszt"],

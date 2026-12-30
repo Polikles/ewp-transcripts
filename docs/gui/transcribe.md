@@ -8,6 +8,9 @@ Use the numbered steps below with the matching GUI stage.
 
 ## 1. Choose output and recordings
 
+Click **Add files** in the left column or drop one or more files on that button. Both
+methods use the same checks and ask how to group matching tracks before planning.
+
 The Windows app reads selected recordings at their original paths. Keep them in place
 and back them up separately. Checking large files can take time. Browser uploads still
 create a local copy.

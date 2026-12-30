@@ -73,8 +73,11 @@ sealed partial class DesktopWindow
             locale == "pl" ? "Stosowanie zmian, proszę czekać…" : "Applying changes, please wait…", locale == "pl"))
         {
             await Task.Delay(50);
-            Check(progress.IsVisible && !IsEnabled && Equals(progress.Background, Background)
-                && Equals(progress.Foreground, Foreground), "filter progress matches the current theme and blocks duplicate input");
+            // A status tick can recreate both brushes while the dialog is open.
+            Check(progress.IsVisible && !IsEnabled
+                && ((SolidColorBrush)progress.Background).Color == ((SolidColorBrush)Background).Color
+                && ((SolidColorBrush)progress.Foreground).Color == ((SolidColorBrush)Foreground).Color,
+                "filter progress matches the current theme and blocks duplicate input");
             progress.Close();
             Check(progress.IsVisible && !IsEnabled, "filter progress cannot be dismissed before the operation finishes");
         }
