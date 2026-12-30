@@ -12,17 +12,20 @@ No application changes, new build or release are part of this planning update.
 
 ## Resume point
 
-Review the [proposed order](docs/99-roadmap-v2.md#proposed-windows-work-sequence) and
-[open design questions](docs/checkpoints/2026-12-29-windows-work-plan.md#decisions-for-the-design-review)
-before implementation. Track outcomes in the [task list](TODO.md#windows-trial-follow-up).
+The maintainer confirmed the [design decisions](docs/checkpoints/2026-12-29-windows-work-plan.md#confirmed-design-decisions).
+See the [proposed order](docs/99-roadmap-v2.md#proposed-windows-work-sequence) and track
+outcomes in the [task list](TODO.md#windows-trial-follow-up).
 The [active checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) separates
 source observations from checks still needed in the native window.
 
-1. **WIN-01–03** Start with unintended grouping of similarly named files, invalid recording
-   IDs, failed save on close and autosave interrupting typing. Reproduce save failures
-   independently of the planning error.
-2. **WIN-04–09** Define project creation and switching, app-managed saves and intermediates,
-   shared final exports, references to original files, processing locks and retained audio.
+1. **WIN-01–03** Start with one recording per file. Ask before grouping tracks with a
+   common prefix, then confirm the resulting plan before queueing. Check invalid IDs,
+   failed save on close and autosave interrupting typing. Reproduce save failures independently.
+2. **WIN-04–09 and WIN-22** Plan project switching, managed saves and intermediates,
+   original file references and processing locks. Project results use `asr/`, `exports/`
+   and `audio/`. Retain video audio by default for block playback. Warn before deleting a
+   save and its intermediate files and extracted audio. Remind users to back up exported
+   transcripts and translations first.
 3. **WIN-10–13** Address picker DPI, drag and drop, blocking progress and filename lists.
 4. **WIN-14–18** Keep editing position after splitting, support cross-section merges,
    keep the text label visible and improve speaker context and spellchecking.

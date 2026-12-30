@@ -44,12 +44,24 @@ future tests. The two reports of a blurry file chooser describe the same symptom
   Capture DOC-SCREEN-01 after layout acceptance. Keep the work local in focused conventional
   commits. No push, publication, version change, website edit or release workflow is planned.
 
-## Decisions for the design review
+## Confirmed design decisions
 
-1. How should the picker distinguish intended multitrack groups from unrelated titles?
-   Preserve existing synchronized-track use and allow ambiguous matches to be separated.
-2. Where should canonical ASR JSON and its automatic TXT/segments files appear relative to
-   explicit exports? Confirm the proposed folder layout before changing path contracts.
-3. When should the application retain extracted audio for playback, and how should users
-   reclaim that space? Retained audio belongs in project results. Temporary processing files
-   follow the existing work-directory lifecycle.
+1. **WIN-01** Each file is a separate recording by default. Ask whether common-prefix
+   files are one episode before grouping. Test both outcomes with `s0e01-Szymon.wav` and
+   `s0e01-Damian.wav`. Declining produces two jobs. Confirming produces one synchronized
+   episode. Dismissing the prompt must never join tracks. Check the subsequent plan
+   confirmation separately and ensure restore cannot silently regroup files.
+2. **WIN-06** The chosen results root contains `asr/`, `exports/` and `audio/` side by side.
+   Check actual locations of canonical JSON, automatic segments and TXT, explicit source and
+   translation exports, and extracted audio with both default and custom roots.
+3. **WIN-09** Keep audio extracted from video by default for block-level review. Test
+   playback near the beginning, middle and end after restarting, including a split block.
+   Check the project opt-out and direct use of original audio inputs.
+4. **WIN-22** Deleting a saved state must warn about loss of intermediate files and extracted
+   audio and remind the user to back up exported transcripts and translations first.
+
+For WIN-22, test only with disposable data. Verify that cancelling changes nothing and
+confirming removes the selected save and its exclusive intermediates and extracted audio.
+Include a second save sharing files, an unrelated file in the results directory and a
+project switch. Check that the other save still plays its blocks and that original media,
+ASR results and exports survive. These are planned safeguards and checks.

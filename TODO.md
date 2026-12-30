@@ -5,18 +5,21 @@ Updated **2026-12-29** after the native Windows trial. **0.29.13** remains the
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 
-The tasks below are proposed work. No fixes have been verified yet.
+The maintainer confirmed the grouping, results layout and playback decisions below.
+Implementation and verification remain pending.
 See the [roadmap](docs/99-roadmap-v2.md) for dependencies and the
 [workstation checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) for evidence,
-test cases and open decisions. [Earlier planning history](archive/project-status/2026-12-07-plan-review/README.md).
+test cases and agreed behavior. [Earlier planning history](archive/project-status/2026-12-07-plan-review/README.md).
 
 ## Windows trial follow-up
 
 ### 1. Unblock saving and editing
 
-- [ ] **WIN-01** Keep separate recordings with long, similar, hyphenated filenames independent.
-  Resolve ambiguous grouping before planning. Preserve intentional synchronized tracks and
-  validate portable, collision-free IDs independently of display names. Cover `GUI_PATH_REJECTED`.
+- [ ] **WIN-01** Treat each file as a separate recording by default. When names share an
+  episode prefix, list the matching files and ask whether they are tracks of one episode.
+  Group only after explicit confirmation, before planning and adding to the queue. Keep
+  the usual plan confirmation separate. Cover long titles, portable IDs, collisions and
+  `GUI_PATH_REJECTED` for both separate recordings and synchronized tracks.
 - [ ] **WIN-02** Reproduce the save and close failure separately. Allow correction or removal
   of an invalid selection without losing other work. Check autosave, explicit save, native
   close and reopen, including a failed plan. A real write failure must still protect the draft.
@@ -33,19 +36,26 @@ test cases and open decisions. [Earlier planning history](archive/project-status
 - [ ] **WIN-05** Organize app-managed project files under `workstate/` and `intermediate/`.
   Group saves separately from reviews, revisions, candidates, audits and other processing
   files. Keep older paths readable and document recovery and backup of both layouts.
-- [ ] **WIN-06** Give transcript and translation exports one `exports/` destination. Respect
-  a custom results folder for deliverables while keeping intermediate files app-managed.
-  Distinguish raw ASR, unverified drafts and verified outputs and prevent filename collisions.
-  Explain the default and custom layouts in the guides.
+- [ ] **WIN-06** Use sibling folders under the chosen project results directory. Store
+  `*_results.json`, `*_segments.json` and `*_transcript.txt` in `asr/`, explicit transcript
+  and translation exports in `exports/` and retained audio in `audio/`. Keep intermediates
+  app-managed. Distinguish raw, unverified and verified exports, prevent name collisions
+  and document both default and custom destinations.
 - [ ] **WIN-07** Reference original Windows media by path. Eliminate full recording copies
   during selection, staging, autosave, processing and restore. Check disk use with two large
   videos and a 77-item queue. Keep existing saved copies readable.
 - [ ] **WIN-08** Hold a read lock on each active source during processing. Release on
   completion, cancellation or error. Detect changed, moved, missing or locked files before
   use and offer safe recovery without silently substituting content.
-- [ ] **WIN-09** Keep any extracted audio retained for later review in the chosen project
-  results folder. Keep disposable processing audio separate. Verify playback after reopening,
-  storage use and cleanup without modifying originals.
+- [ ] **WIN-09** Retain audio extracted from video by default in the project's `audio/`
+  folder. Allow opting out per project. Play the corresponding interval for any selected
+  transcript block, including after reopening. Use original audio inputs directly where
+  possible and keep temporary processing files separate.
+- [ ] **WIN-22** Before deleting saved work, name the selected save, warn that its
+  intermediate files and extracted audio will also be deleted, and remind the user to
+  back up exported transcripts and translations first. Offer cancel and explicit deletion.
+  Protect originals, ASR results, exports and files shared with other saves. Switching
+  projects, clearing the current view or removing a recent entry must never trigger cleanup.
 
 ### 3. File selection and feedback
 

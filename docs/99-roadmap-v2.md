@@ -43,14 +43,22 @@ independently testable. The sequence below is a proposal for review.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
-| 1. Protect work | WIN-01–03. Fix unintended grouping and invalid generated IDs, save and close failures, and lost focus while autosaving. | Two distinct long titles survive planning and restart as separate jobs. Intentional multitrack input still works. Pausing mid-edit leaves the caret and later edits intact. |
-| 2. Projects and media | WIN-04–09. Add the project switcher and new-project dialog, organize work and exports, and use locked path references for Windows recordings. | Switch between two projects, reopen old work and resume a paused queue. Verify custom destinations, retained playback audio and disk usage without duplicating videos. |
+| 1. Protect work | WIN-01–03. Require confirmation before grouping tracks, validate generated IDs, fix save and close failures and retain focus during autosave. | Check separate jobs and one confirmed multitrack episode through planning and restart. Pausing mid-edit leaves the caret and later edits intact. |
+| 2. Projects and media | WIN-04–09 and WIN-22. Add project creation and switching, organize results, use locked path references and warn before deleting saved work. | Reopen old work, resume a paused queue and play individual blocks. Check custom destinations, disk use, cancellation and deletion with shared files. |
 | 3. File intake | WIN-10–13. Fix picker DPI, add drag and drop from Explorer, show progress for blocking steps and list filenames on separate lines. Shorten long names in the middle. | Picker and drop follow the same path-based workflow. Check each outcome with large inputs, including cancellation, duplicates and partial failures. |
 | 4. Review | WIN-14–18. Preserve position after both split actions, merge across sections, fix label overlap, show read-only speaker labels in translation and default spellchecking off. | Long drafts remain editable across saves. Joined sentences retain speaker and timing information through playback, preview and export. |
 | 5. Providers and layout | WIN-19–21. Reuse saved credentials on demand, center connection indicators and audit alignment across the application. | Check first use after restart with local doubles. Review actual native screens in EN/PL, narrow and wide, through 200% zoom. |
 | 6. Training and guides | R11-MUSIC-01, REF-PRIVATE-01 and DOC-SCREEN-01. Investigate music-related ASR errors, retain the private reference option and capture the corrected interface. | Assess speech preservation before large-scale use. Collect publication-safe screenshots after UI acceptance. A private benchmark is optional. |
 
-### Project storage proposal
+### Recording selection
+
+Each selected file starts as one recording. For a common prefix such as `s0e01` in
+`s0e01-Szymon.wav` and `s0e01-Damian.wav`, show the matching filenames and ask whether they
+belong to one episode. Keep them separate unless the user confirms grouping. Apply the same
+rule to the picker and drag and drop. Build the processing plan from that choice, then ask
+the user to confirm the plan before adding jobs to the queue.
+
+### Project storage and playback
 
 The left-column project selector should open existing work or create an empty project with
 a name and results destination. Reuse the saved-work and recent-project catalogs where possible.
@@ -61,15 +69,26 @@ recording identity. Keep profiles and dictionaries available across projects.
 | --- | --- |
 | App-managed project area, `workstate/` | Named saves, autosave, queue order and recovery information. |
 | App-managed project area, `intermediate/` | Reviews, immutable revisions, candidates, translation artifacts, audits and other processing state. Keep durable records in backups. |
-| Shared `exports/` or the chosen results destination | Transcript and translation deliverables. Keep source, language and verification status distinguishable, including raw and unreviewed batch exports. |
-| Project results, proposed `audio/` subfolder | Extracted audio kept for later listening. Short-lived processing audio uses the existing temporary work directory. |
+| Project results, `asr/` | Canonical `*_results.json` and automatic `*_segments.json` and `*_transcript.txt` outputs when enabled. |
+| Project results, `exports/` | Explicit transcript and translation exports. Keep source, language and verification status distinguishable, including raw and unreviewed batch exports. |
+| Project results, `audio/` | Retain audio extracted from video by default for playback of any selected transcript block, including after reopening. Allow a per-project opt-out. Use original audio inputs directly where possible. |
 | Original recording location | Reference the file by path. Validate its identity and hold a read lock during processing. Release the lock on every exit path. |
 
-Confirm the location of canonical JSON and automatic ASR derivatives before finalizing the
-layout. Document what to back up when results are on another drive. Preserve legacy saved
+Use the same three results subfolders with default and custom destinations. Keep temporary
+processing audio in the work directory. Document backups across drives. Preserve legacy saved
 paths, existing revisions and old managed sources. Cover the missing-drive and moved-file
 cases. Browser uploads without a usable local path need a separate fallback. Preserve the
 CLI and imported canonical JSON workflows.
+
+### Deleting saved work
+
+WIN-22 adds a confirmation step for deleting a saved state. Identify the save and warn that
+the operation also removes its intermediate files and extracted audio. Remind users to back
+up exported transcripts and translations before proceeding. Allow cancellation without changes.
+
+The proposed safeguard is to remove only files generated for the selected save and no longer
+needed by another save. Preserve original media, ASR results, exports and unrelated files.
+Switching projects or removing a recent entry does not delete saved work.
 
 ### Training audio and screenshots
 
