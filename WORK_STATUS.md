@@ -1,6 +1,6 @@
-# Current work — Windows trial follow-up, 2026-12-29
+# Current work — Windows trial follow-up, 2026-12-30
 
-**Local implementation in progress.** The [first checks](docs/checkpoints/2026-12-29-windows-implementation.md)
+**Local implementation in progress.** The [first checks](docs/checkpoints/2026-12-30-windows-implementation.md)
 cover selection and grouping, autosave, project switching, Windows media references and
 locks, the review editors, OpenRouter and layout. The WPF host was built only in WSL
 and tested with an isolated Windows profile. The installed 0.30.0 remains unchanged.

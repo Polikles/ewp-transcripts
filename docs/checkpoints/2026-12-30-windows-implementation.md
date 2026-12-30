@@ -1,4 +1,4 @@
-# First Windows fixes and local verification — 2026-12-29
+# First Windows fixes and local verification — 2026-12-30
 
 The [agreed plan](2026-12-29-windows-work-plan.md) and [task list](../../TODO.md#windows-trial-follow-up)
 cover the complete request. This checkpoint covers local work from `ca1e29744a5e429d725e65ece2c5d610bc619c36`

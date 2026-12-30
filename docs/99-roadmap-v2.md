@@ -1,9 +1,9 @@
 # Roadmap and project work
 
-Updated **2026-12-29** after the native Windows trial of internal **0.30.0**.
+Updated **2026-12-30** after local implementation and Windows verification.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
 The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
-The [implementation checkpoint](checkpoints/2026-12-29-windows-implementation.md) records
+The [implementation checkpoint](checkpoints/2026-12-30-windows-implementation.md) records
 the actual tests and remaining gaps. [Earlier plans](../archive/project-status/2026-12-07-plan-review/README.md)
 retain their original scope.
 

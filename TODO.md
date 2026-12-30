@@ -1,11 +1,11 @@
 # Current tasks and backlog
 
-Updated **2026-12-29** after the native Windows trial. **0.29.13** remains the
+Updated **2026-12-30** after the native Windows trial. **0.29.13** remains the
 [public release](docs/checkpoints/2026-12-17-release-02913-published.md).
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 
-See the [local implementation and checks](docs/checkpoints/2026-12-29-windows-implementation.md).
+See the [local implementation and checks](docs/checkpoints/2026-12-30-windows-implementation.md).
 Checked items have targeted automated coverage. Unchecked items include partial fixes
 that still need testing on the affected display or with the original workflow.
 See the [roadmap](docs/99-roadmap-v2.md) for dependencies and the
