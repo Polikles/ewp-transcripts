@@ -432,8 +432,39 @@ class GuiTranscriptionQueue:
             self._jobs[job_id] = job
             return job
 
-    def retry(self, job_id: str) -> GuiTranscriptionJob:
-        """Stage a new attempt; the worker rechecks hashes and restarts the application pipeline."""
+    def update_options(
+        self,
+        expected: GuiTranscriptionJob,
+        *,
+        language: LanguageMode,
+        speaker_count: Literal["auto"] | int,
+    ) -> GuiTranscriptionJob:
+        """Apply a revalidated plan only if dispatch or another edit has not overtaken it."""
+        with self._lock:
+            job = self._jobs.get(expected.job_id)
+            if (
+                self._closing
+                or job is None
+                or job.updated_at != expected.updated_at
+                or job.status != expected.status
+                or job.status not in {"staged", "queued", "cancelled", "failed"}
+            ):
+                raise ValueError("This job has changed or already started. Refresh the queue.")
+            if job.status == "queued" and job.speech.provider == "openrouter":
+                raise ValueError("Cancel this cloud job before changing its settings.")
+            if job.group_sources and speaker_count != job.speaker_count:
+                raise ValueError("Grouped tracks use one speaker per file.")
+            if not isinstance(language, LanguageMode) or (
+                speaker_count != "auto"
+                and (type(speaker_count) is not int or not 1 <= speaker_count <= 6)
+            ):
+                raise ValueError("Invalid language or speaker count.")
+            self._cloud_consent_grant = None
+            self._replace(job.job_id, language=language, speaker_count=speaker_count)
+            return self._jobs[job.job_id]
+
+    def retry(self, job_id: str, *, resume_local: bool = False) -> GuiTranscriptionJob:
+        """Replace one attempt. Rejoin a running local queue only on explicit request."""
         with self._lock:
             previous = self._jobs.get(job_id)
             if previous is None or previous.status not in {"failed", "cancelled"}:
@@ -462,12 +493,37 @@ class GuiTranscriptionQueue:
                     "workflow_skips": set(),
                 }
             )
-            self._order.remove(previous.job_id)
+            resume = (
+                resume_local
+                and not self._closing
+                and not self._paused
+                and previous.speech.provider != "openrouter"
+                and any(other.status in {"running", "queued"} for other in self._jobs.values())
+            )
+            if resume:
+                if self.active_output_directory() != previous.output_directory:
+                    raise ValueError("All active queue jobs must use the same output directory.")
+                job = job.model_copy(update={"status": "queued"})
+                if previous.job_id in self._pending:
+                    self._pending[self._pending.index(previous.job_id)] = job.job_id
+                else:
+                    self._pending.append(job.job_id)
+            if resume or (
+                previous.status == "cancelled"
+                and previous.runtime_progress is None
+                and previous.job_id not in self._live_progress
+            ):
+                self._order[self._order.index(previous.job_id)] = job.job_id
+            else:
+                self._order.remove(previous.job_id)
+                self._order.appendleft(job.job_id)
             del self._jobs[previous.job_id]
             self._live_progress.pop(previous.job_id, None)
             self._cancellations.pop(previous.job_id, None)
             self._jobs[job.job_id] = job
-            self._order.appendleft(job.job_id)
+            self._cloud_consent_grant = None
+            if resume:
+                self._ready.notify()
             return job
 
     def remove(self, job_id: str) -> bool:

@@ -2821,14 +2821,22 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     )
                 )
                 return
-            if path in {"/api/v1/transcriptions/cancel", "/api/v1/transcriptions/retry"}:
+            if path in {
+                "/api/v1/transcriptions/cancel",
+                "/api/v1/transcriptions/retry",
+                "/api/v1/transcriptions/options",
+            }:
                 try:
-                    method = (
-                        self.server.gui_transcriptions.cancel
-                        if path.endswith("/cancel")
-                        else self.server.gui_transcriptions.retry
-                    )
-                    job = method(str(document.get("job_id", "")))
+                    queue = self.server.gui_transcriptions
+                    identifier = str(document.get("job_id", ""))
+                    if path.endswith("/options"):
+                        job = self._change_transcription_options(identifier, document)
+                    elif path.endswith("/cancel"):
+                        job = queue.cancel(identifier)
+                    else:
+                        job = queue.retry(
+                            identifier, resume_local=document.get("resume_local") is True
+                        )
                     self._write_response(
                         _json_response(HTTPStatus.OK, {"job": job.model_dump(mode="json")})
                     )
@@ -3997,6 +4005,58 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             if progress is not None:
                 progress(1)
         return len(staged_jobs)
+
+    def _change_transcription_options(
+        self, identifier: str, document: dict[str, Any]
+    ) -> GuiTranscriptionJob:
+        """Replan using only existing paths and verify the source and output before commit."""
+        queue = self.server.gui_transcriptions
+        previous = next((job for job in queue.jobs() if job.job_id == identifier), None)
+        if (
+            previous is None
+            or previous.status not in {"staged", "queued", "cancelled", "failed"}
+            or document.get("updated_at") != previous.model_dump(mode="json")["updated_at"]
+        ):
+            raise ValueError("This job has changed or already started. Refresh the queue.")
+        if (
+            document.get("confirmed") is not True
+            or not {"language", "speaker_count"} <= document.keys()
+        ):
+            raise ValueError("Confirm the new language and speaker count.")
+        workflows = self.server.gui_workflows
+        language, speakers = workflows.resolve_transcription_options(document)
+        request: dict[str, Any] = {
+            "path": previous.input_path,
+            "output_directory": previous.output_directory,
+            "project_audio": previous.project_audio,
+            "language": language.value,
+            "speaker_count": speakers,
+            "speech": previous.speech.model_dump(mode="json"),
+            "selected_streams": previous.selected_streams,
+        }
+        if previous.group_sources:
+            request.update(
+                group_paths=list(previous.group_sources), group_id=previous.planned_job_id
+            )
+        if previous.recording_id:
+            request["recording_id"] = previous.recording_id
+        operation = workflows.run("dry-run", request)
+        if operation.status != "completed" or not operation.result:
+            raise ValueError(
+                "Could not verify the new settings. Check the original files and plan again."
+            )
+        preview = plan_snapshot(request, operation.result)
+        sources = previous.group_sources or {previous.input_path: previous.source_sha256}
+        if (
+            preview.sources != sources
+            or len(preview.jobs) != 1
+            or preview.jobs[0].job_id != previous.planned_job_id
+            or preview.jobs[0].decision != "process"
+            or preview.jobs[0].outputs is None
+            or str(preview.jobs[0].outputs.results) != previous.planned_result_path
+        ):
+            raise ValueError("The sources or output changed. Remove this job and plan it again.")
+        return queue.update_options(previous, language=language, speaker_count=speakers)
 
     def _restore_workspace_terminal_jobs(
         self, terminal_jobs: tuple[GuiTranscriptionJob, ...]

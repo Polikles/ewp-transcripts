@@ -89,6 +89,50 @@ def test_switch_project_rolls_back_partial_restore_and_keeps_pause(tmp_path: Pat
         queue.close()
 
 
+def test_cancel_edit_retry_cloud_still_needs_explicit_consent_during_local_run(tmp_path: Path):
+    from ewp_transcripts.config import SpeechConfig
+
+    started, release = threading.Event(), threading.Event()
+    calls = []
+
+    def transcribe(path, **kwargs):
+        calls.append(path.stem)
+        started.set()
+        assert release.wait(5)
+        return SimpleNamespace(result_path=tmp_path / "local_results.json")
+
+    queue = GuiTranscriptionQueue(config=ApplicationConfig(), service=transcribe)
+    try:
+        queue.stage(
+            tmp_path / "local.wav",
+            tmp_path,
+            planned_job_id="local",
+            planned_result_path=str(tmp_path / "local_results.json"),
+        )
+        queue.start()
+        assert started.wait(1)
+        cloud = queue.stage(
+            tmp_path / "cloud.wav",
+            tmp_path,
+            planned_job_id="cloud",
+            planned_result_path=str(tmp_path / "cloud_results.json"),
+            speech=SpeechConfig(provider="openrouter"),
+        )
+        token = queue.authorize_cloud_start((cloud.job_id,))
+        queue.update_options(cloud, language=LanguageMode.POLISH, speaker_count=1)
+        with pytest.raises(ValueError):
+            queue.start(allow_cloud=True, cloud_consent_token=token)
+        queue.cancel(cloud.job_id)
+        retry = queue.retry(cloud.job_id, resume_local=True)
+        assert retry.status == "staged" and retry.speaker_count == 1
+        with pytest.raises(ValueError, match="Confirm"):
+            queue.start()
+        assert calls == ["local"]
+    finally:
+        release.set()
+        queue.close()
+
+
 def test_queue_stages_then_runs_application_service_and_records_result(tmp_path: Path) -> None:
     source = tmp_path / "episode.wav"
     output = tmp_path / "output"
@@ -1118,3 +1162,71 @@ def test_source_export_progress_does_not_require_txt_and_uses_exporter_version_o
     progress = workflow_progress(job)
     assert progress.original_export.state == "complete"
     assert progress.original_export.path == str(artifact)
+
+
+def test_waiting_options_and_cancel_edit_retry_preserve_active_local_order(tmp_path: Path):
+    started, release = threading.Event(), threading.Event()
+    calls = []
+
+    def transcribe(path, **kwargs):
+        config = kwargs["config"]
+        calls.append((path.stem, config.general.language.value, config.diarization.speaker_count))
+        started.set()
+        assert release.wait(5)
+        return SimpleNamespace(result_path=tmp_path / (path.stem + "_results.json"))
+
+    queue = GuiTranscriptionQueue(config=ApplicationConfig(), service=transcribe)
+    try:
+        first, second, third = [
+            queue.stage(
+                tmp_path / (name + ".wav"),
+                tmp_path,
+                planned_job_id=name,
+                planned_result_path=str(tmp_path / (name + "_results.json")),
+            )
+            for name in ("first", "second", "third")
+        ]
+        queue.start()
+        assert started.wait(1)
+        with pytest.raises(ValueError, match="already started"):
+            queue.update_options(first, language=LanguageMode.ENGLISH, speaker_count=1)
+        waiting = queue.jobs()[0]
+        assert waiting.job_id == third.job_id and waiting.status == "queued"
+        changed = queue.update_options(waiting, language=LanguageMode.ENGLISH, speaker_count=2)
+        assert changed.status == "queued"
+        with pytest.raises(ValueError, match="changed"):
+            queue.update_options(waiting, language=LanguageMode.AUTO, speaker_count="auto")
+        cancelled = queue.cancel(second.job_id)
+        edited = queue.update_options(cancelled, language=LanguageMode.POLISH, speaker_count=1)
+        assert edited.status == "cancelled"
+        retry = queue.retry(second.job_id, resume_local=True)
+        assert retry.status == "queued" and retry.job_id != second.job_id
+        assert [j.job_id for j in queue.jobs()] == [third.job_id, retry.job_id, first.job_id]
+        release.set()
+        assert wait_for_terminal(queue).status == "completed"
+        assert calls == [("first", "pl", "auto"), ("second", "pl", 1), ("third", "en", 2)]
+    finally:
+        release.set()
+        queue.close()
+
+
+def test_option_changes_do_not_bypass_pause_or_change_track_identity(tmp_path: Path):
+    queue = GuiTranscriptionQueue(config=ApplicationConfig())
+    try:
+        item = queue.stage(
+            tmp_path / "a.wav",
+            tmp_path,
+            planned_job_id="group",
+            planned_result_path=str(tmp_path / "group_results.json"),
+            group_sources={"a": "1", "b": "2"},
+        )
+        with pytest.raises(ValueError, match="one speaker"):
+            queue.update_options(item, language=LanguageMode.ENGLISH, speaker_count=1)
+        changed = queue.update_options(item, language=LanguageMode.ENGLISH, speaker_count="auto")
+        assert changed.group_sources == item.group_sources
+        queue.pause()
+        queue.cancel(item.job_id)
+        assert queue.retry(item.job_id, resume_local=True).status == "staged"
+        assert queue.pause_state() == "paused"
+    finally:
+        queue.close()
