@@ -82,3 +82,32 @@ def test_sentence_split_does_not_break_after_domain_suffix(address: str) -> None
 
 def _example_data() -> dict[str, Any]:
     return json.loads(EXAMPLE_PATH.read_text(encoding="utf-8"))
+
+
+def test_lecture_paragraphs_preserve_text_and_only_label_speaker_changes():
+    base = load_canonical_result(EXAMPLE_PATH)
+    segment = base.transcript.segments[0]
+    speech = " ".join([f"Zdanie {i}." for i in range(11)] + ["dalej"] * 251)
+    segment = segment.model_copy(update={"text": speech, "words": ()})
+    result = base.model_copy(
+        update={"transcript": base.transcript.model_copy(update={"segments": (segment,)})}
+    )
+    text = render_transcript(result)
+    assert text.split() == ["jan:", *speech.split()]
+    assert text.count("jan:") == 1
+    paragraphs = text.strip().split("\n\n")
+    assert len(paragraphs) == 6
+    assert paragraphs[1].startswith("Zdanie 5.")
+    assert all(len(paragraph.split()) <= 120 for paragraph in paragraphs)
+
+
+def test_long_pause_separates_paragraphs_even_inside_a_segment():
+    base = load_canonical_result(EXAMPLE_PATH)
+    segment = base.transcript.segments[0]
+    first = segment.words[0].model_copy(update={"text": "Raz", "start_ms": 0, "end_ms": 500})
+    second = first.model_copy(update={"text": "dwa", "start_ms": 3500, "end_ms": 4000})
+    segment = segment.model_copy(update={"text": "Raz dwa", "words": (first, second)})
+    result = base.model_copy(
+        update={"transcript": base.transcript.model_copy(update={"segments": (segment,)})}
+    )
+    assert render_transcript(result) == "jan:\nRaz\n\ndwa\n"

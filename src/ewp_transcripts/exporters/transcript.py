@@ -52,6 +52,22 @@ def split_sentences(text: str) -> tuple[str, ...]:
     return tuple(sentences)
 
 
+def _speech_spans(segment: CanonicalSegment) -> list[str]:
+    """Use pauses when word timing describes the displayed text exactly."""
+    words = segment.words
+    text = " ".join(segment.text.split())
+    if not words or text != " ".join(" ".join(w.text for w in words).split()):
+        return [text]
+    spans = []
+    start = 0
+    for i in range(1, len(words)):
+        if words[i].start_ms - words[i - 1].end_ms >= 2500:
+            spans.append(" ".join(w.text for w in words[start:i]))
+            start = i
+    spans.append(" ".join(w.text for w in words[start:]))
+    return spans
+
+
 def render_transcript(result: CanonicalResult) -> str:
     """Render UTF-8-ready TXT with one sentence per line and speaker blocks."""
 
@@ -60,24 +76,43 @@ def render_transcript(result: CanonicalResult) -> str:
     blocks: list[str] = []
     current_speaker: str | None | object = object()
     current_lines: list[str] = []
+    previous_end: int | None = None
+    word_count = sentence_count = 0
+
+    def flush() -> None:
+        nonlocal word_count, sentence_count
+        if current_lines:
+            blocks.append("\n".join(current_lines))
+            current_lines.clear()
+        word_count = sentence_count = 0
 
     for segment in result.transcript.segments:
         speaker_id = _effective_speaker(segment)
-        sentences = split_sentences(segment.text)
-        if not sentences:
+        if not segment.text.strip():
             continue
         if speaker_id != current_speaker:
-            if current_lines:
-                blocks.append("\n".join(current_lines))
-            current_lines = []
+            flush()
             current_speaker = speaker_id
             if show_labels:
                 label = labels[speaker_id] if speaker_id is not None else "Unknown"
                 current_lines.append(f"{label}:")
-        current_lines.extend(sentences)
-
-    if current_lines:
-        blocks.append("\n".join(current_lines))
+        elif previous_end is not None and segment.start_ms - previous_end >= 2500:
+            flush()
+        previous_end = segment.end_ms
+        for index, span in enumerate(_speech_spans(segment)):
+            if index:
+                flush()
+            for sentence in split_sentences(span):
+                words = sentence.split()
+                # Prefer sentence boundaries. Cap uninterrupted, unpunctuated speech too.
+                for start in range(0, len(words), 120):
+                    part = words[start : start + 120]
+                    if sentence_count >= 5 or (word_count and word_count + len(part) > 120):
+                        flush()
+                    current_lines.append(" ".join(part))
+                    word_count += len(part)
+                    sentence_count += 1
+    flush()
     return "\n\n".join(blocks) + ("\n" if blocks else "")
 
 
