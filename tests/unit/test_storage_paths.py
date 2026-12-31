@@ -92,3 +92,30 @@ def test_disabled_derived_outputs_are_not_planned(tmp_path: Path) -> None:
 def test_unsafe_job_ids_are_rejected(tmp_path: Path, job_id: str) -> None:
     with pytest.raises(UnsafeOutputNameError):
         plan_output_paths(tmp_path, job_id=job_id, version=1, config=OutputsConfig())
+
+
+def test_windows_stems_reserve_version_and_temp_space(tmp_path, monkeypatch):
+    from ewp_transcripts import output_names
+    from ewp_transcripts.export_service import ExportFormat, _export_path, _revision_export_path
+
+    monkeypatch.setattr(output_names, "WINDOWS", True)
+    directory = tmp_path / ("x" * (168 - len(str(tmp_path))))
+    title = "Sesja " + "🎙" * 50
+    paths = plan_output_paths(directory, job_id=title + "a", version=2, config=OutputsConfig())
+    other = plan_output_paths(directory, job_id=title + "b", version=2, config=OutputsConfig())
+    assert paths.results != other.results
+    assert paths.results.name.endswith("_results_v002.json")
+    assert paths.transcript == _export_path(directory, title + "a", ExportFormat.TXT, 2)
+    from types import SimpleNamespace
+
+    checked = _revision_export_path(
+        directory,
+        result=SimpleNamespace(job_id=title + "a", result_version=2),
+        revision_number=5,
+        format_=ExportFormat.YTT,
+        export_version=3,
+    )
+    for path in (paths.results, paths.partial_results, paths.transcript, checked):
+        assert len(str(path).encode("utf-16-le")) // 2 <= 259
+    with pytest.raises(UnsafeOutputNameError, match="shorter folder"):
+        plan_output_paths(directory / ("y" * 65), job_id=title, version=1, config=OutputsConfig())

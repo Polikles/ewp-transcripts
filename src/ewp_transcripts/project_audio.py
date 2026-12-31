@@ -14,6 +14,7 @@ from typing import Any
 from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.media.ffmpeg import mix_working_audio
+from ewp_transcripts.output_names import fit_stem
 from ewp_transcripts.project_ownership import note_artifact
 from ewp_transcripts.project_paths import child, intermediate
 from ewp_transcripts.web_workspaces import _write_private_json
@@ -88,6 +89,7 @@ def retain_video_tracks(result: Path, base: CanonicalResult, work: Path) -> None
             if wav.is_symlink() or not playable_wave(wav):
                 raise ValueError("Prepared video audio is missing")
             stem = re.sub(r"[^\w.-]", "_", result.stem)[:40]
+            stem = fit_stem(folder, stem, reserve=22)
             fd, name = tempfile.mkstemp(prefix=f"ewp-{stem}-{i}-", suffix=".wav", dir=folder)
             target = Path(name)
             created.append(target)

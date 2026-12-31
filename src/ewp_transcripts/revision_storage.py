@@ -62,7 +62,7 @@ def _write_all(descriptor: int, payload: bytes) -> None:
 
 
 def _publish_exclusive(path: Path, payload: bytes, *, revision_id: str) -> None:
-    temporary = path.parent / f".{path.name}.{revision_id}.tmp"
+    temporary = path.parent / f".ewp-{revision_id}.tmp"
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW

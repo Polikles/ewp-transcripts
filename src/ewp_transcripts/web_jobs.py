@@ -24,10 +24,11 @@ from ewp_transcripts.cancellation import CancellationToken, TranscriptionCancell
 from ewp_transcripts.config import ApplicationConfig, SpeechConfig
 from ewp_transcripts.domain.canonical import CanonicalResult
 from ewp_transcripts.domain.enums import LanguageMode
-from ewp_transcripts.domain.errors import ApplicationError
+from ewp_transcripts.domain.errors import ApplicationError, UnsafeOutputNameError
 from ewp_transcripts.domain.revision import sha256_file
 from ewp_transcripts.input_options import stream_choices
 from ewp_transcripts.media_lock import protect_recording
+from ewp_transcripts.output_names import fit_stem
 from ewp_transcripts.progress import ProgressHistory, RuntimeProgress, runtime_profile
 from ewp_transcripts.project_paths import asr_directory, intermediate
 from ewp_transcripts.telemetry import enforce_telemetry_policy
@@ -1047,10 +1048,21 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
 
     root = Path(job.output_directory)
     prefix = f"{job.planned_job_id}_"
-    result_name = Path(job.result_path or job.planned_result_path).name
+    result = Path(job.result_path or job.planned_result_path)
+
+    def stored_id(directory: Path) -> str:
+        try:
+            return fit_stem(directory, job.planned_job_id)
+        except UnsafeOutputNameError:
+            return job.planned_job_id
+
+    def stems(directory: Path) -> str:
+        # Keep files created by older releases discoverable after shortening names.
+        return f"(?:{re.escape(job.planned_job_id)}|{re.escape(stored_id(directory))})"
+
     version_match = re.fullmatch(
-        rf"{re.escape(job.planned_job_id)}_results(?P<suffix>_v[0-9]{{3}})?\.json",
-        result_name,
+        rf"{stems(result.parent)}_results(?P<suffix>_v[0-9]{{3,}})?\.json",
+        result.name,
     )
     revision_prefix = (
         f"{job.planned_job_id}{version_match.group('suffix') or ''}_" if version_match else prefix
@@ -1091,7 +1103,7 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
     # the canonical version after its role, unlike revision JSON filenames.
     suffix = (version_match.group("suffix") or "") if version_match else ""
     export_pattern = re.compile(
-        rf"{re.escape(job.planned_job_id)}_(?:transcript|subtitles|subtitles_srv3|segments)"
+        rf"{stems(root / 'exports')}_(?:transcript|subtitles|subtitles_srv3|segments)"
         rf"{re.escape(suffix)}_revision_[0-9]{{3,}}(?:_v[0-9]{{3,}})?"
         r"\.(?:txt|html|srt|vtt|ytt|json)"
     )
@@ -1112,9 +1124,14 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
     )
     translation_path = first("accepted-translations", f"{prefix}*_translation_*.json")
     translation_candidate_path = first("translation-candidates", f"{prefix}*_translation_*.json")
-    translated_export_path = first("exports", f"{prefix}*_translation_*.provenance.json") or first(
-        "translation-exports", f"{prefix}*_translation_*.provenance.json"
-    )
+    translated_export_path = None
+    for directory in ("exports", "translation-exports"):
+        for stem in dict.fromkeys((job.planned_job_id, stored_id(root / directory))):
+            translated_export_path = first(directory, f"{stem}_*_translation_*.provenance.json")
+            if translated_export_path:
+                break
+        if translated_export_path:
+            break
 
     def stage(
         name: WorkflowStageName, path: str | None, candidate_path: str | None = None

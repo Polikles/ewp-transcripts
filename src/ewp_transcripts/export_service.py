@@ -42,6 +42,7 @@ from ewp_transcripts.exporters import (
     render_ytt,
 )
 from ewp_transcripts.output_lock import output_directory_lock
+from ewp_transcripts.output_names import fit_stem
 from ewp_transcripts.platform_runtime import fsync_directory
 from ewp_transcripts.review_discovery import discover_review_results
 from ewp_transcripts.speaker_resolution import unassigned_id
@@ -487,7 +488,7 @@ def _export_path(directory: Path, job_id: str, format_: ExportFormat, version: i
         ExportFormat.YTT: ("subtitles_srv3", "ytt"),
         ExportFormat.HTML: ("transcript", "html"),
     }[format_]
-    return directory / f"{job_id}_{role}{suffix}.{extension}"
+    return directory / f"{fit_stem(directory, job_id)}_{role}{suffix}.{extension}"
 
 
 def _revision_export_path(
@@ -508,9 +509,9 @@ def _revision_export_path(
     }[format_]
     result_suffix = "" if result.result_version == 1 else f"_v{result.result_version:03d}"
     export_suffix = "" if export_version == 1 else f"_v{export_version:03d}"
+    stem = fit_stem(directory, result.job_id)
     return directory / (
-        f"{result.job_id}_{role}{result_suffix}_revision_{revision_number:03d}"
-        f"{export_suffix}.{extension}"
+        f"{stem}_{role}{result_suffix}_revision_{revision_number:03d}{export_suffix}.{extension}"
     )
 
 
@@ -597,7 +598,7 @@ def _render_exports(
 
 
 def _publish_exclusive(path: Path, content: str) -> None:
-    temporary = path.parent / f".{path.name}.{uuid4()}.tmp"
+    temporary = path.parent / f".ewp-{uuid4().hex}.tmp"
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW

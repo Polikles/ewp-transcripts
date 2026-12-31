@@ -21,6 +21,7 @@ from ewp_transcripts.exporters.subtitles import (
     wrap_subtitle_text,
 )
 from ewp_transcripts.output_lock import output_directory_lock
+from ewp_transcripts.output_names import fit_stem
 from ewp_transcripts.platform_runtime import fsync_directory
 
 
@@ -227,8 +228,9 @@ def render_translation_exports(
     normalized = Path(translation_path).expanduser().absolute()
     translation = load_transcript_translation(normalized)
     destination = output_directory or normalized.parent
+    job_id = fit_stem(destination, translation.job_id)
     stem = (
-        f"{translation.job_id}_{translation.direction.target_language}_translation_"
+        f"{job_id}_{translation.direction.target_language}_translation_"
         f"{translation.translation_number:03d}"
     )
     selected = tuple(dict.fromkeys(formats))

@@ -23,6 +23,7 @@ from ewp_transcripts.domain import (
 from ewp_transcripts.domain.enums import PlanDecision
 from ewp_transcripts.domain.errors import InvalidExistingResultError, UnsafeOutputNameError
 from ewp_transcripts.domain.revision import sha256_file
+from ewp_transcripts.output_names import fit_stem
 
 _FINAL_RESULT_NAME = re.compile(r"^.+_results(?:_v[0-9]{3,})?\.json$")
 _GUI_SOURCE_CATEGORIES = frozenset({"canonical", "media"})
@@ -137,7 +138,7 @@ def plan_output_paths(
 ) -> PlannedOutputPaths:
     """Plan one coordinated role-first output set without touching the filesystem."""
 
-    safe_job_id = _safe_job_id(job_id)
+    safe_job_id = fit_stem(output_directory, _safe_job_id(job_id))
     suffix = _version_suffix(version)
     results_stem = f"{safe_job_id}_results{suffix}"
 

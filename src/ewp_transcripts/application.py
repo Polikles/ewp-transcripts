@@ -90,6 +90,7 @@ from ewp_transcripts.export_service import (
 from ewp_transcripts.inspection import apply_explicit_speaker_labels, inspect_episode
 from ewp_transcripts.media import measure_file_channels, probe_media
 from ewp_transcripts.media.discovery_probe import DiscoveryProbeCache
+from ewp_transcripts.output_names import fit_stem
 from ewp_transcripts.pipeline import (
     run_diarization_pipeline,
     run_single_speaker_pipeline,
@@ -1680,6 +1681,16 @@ def inspect_input(
             discovery.files,
             separator=effective_config.grouping.speaker_suffix_separator,
             speaker_count=effective_config.diarization.speaker_count,
+        )
+    if explicit_group_paths is None and recording_id is None:
+        # Working WAVs are stored below <work root>/<run UUID>/<episode ID>.
+        # Only bound generated identities. Keep the original media path and name.
+        working = effective_config.runtime.work_root.expanduser() / ("0" * 36)
+        episodes = tuple(
+            item.model_copy(
+                update={"job_id": fit_stem(working, item.job_id, reserve=32, limit=100)}
+            )
+            for item in episodes
         )
     if recording_id is not None:
         from ewp_transcripts.input_options import recording_identity

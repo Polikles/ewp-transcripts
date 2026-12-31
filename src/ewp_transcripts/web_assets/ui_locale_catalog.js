@@ -2824,6 +2824,7 @@ guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotow
 
 for (const [en,pl] of [
   ["Stereo channels differ. Automatic speaker detection was used for this recording.", "Kanały stereo różnią się. W tym nagraniu zastosowano automatyczne wykrywanie mówców."],
+  ["The output path is too long. Choose a shorter folder before processing.", "Ścieżka wyniku jest zbyt długa. Przed przetwarzaniem wybierz krótszą ścieżkę do katalogu wyników."],
   ["Remove project", "Usuń projekt"],
   ["Some project files are unavailable.", "Część plików projektu jest niedostępna."],
   ["Pause task", "Wstrzymaj zadanie"],

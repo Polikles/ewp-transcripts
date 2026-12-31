@@ -53,7 +53,7 @@ def _read_state(path: Path, *, maximum_bytes: int = 1024 * 1024) -> JobStateReco
 
 
 def _publish_exclusive_json(path: Path, payload: str, *, run_id: UUID) -> None:
-    temporary = path.parent / f".{path.name}.{run_id}.tmp"
+    temporary = path.parent / f".ewp-{run_id.hex}.tmp"
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
