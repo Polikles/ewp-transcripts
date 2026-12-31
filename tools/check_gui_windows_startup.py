@@ -80,7 +80,10 @@ def main():
             )
             for stage, selector in [
                 ("workspace", "#cloud-asr-key"),
-                ("correction", "#openrouter-options button"),
+                (
+                    "correction",
+                    "#correction-workflow .actions:has(.provider-connection-check) button",
+                ),
                 ("translation", "#translation-set-openrouter-key"),
                 ("settings", "#gui-credentials button"),
             ]:
@@ -92,6 +95,7 @@ def main():
                     page.locator("#correction-workflow .provider-settings").evaluate(
                         "e=>e.open=true"
                     )
+                    page.locator("#correction-provider").select_option("openrouter")
                 if stage == "translation":
                     page.locator("#translation-workflow .provider-settings").evaluate(
                         "e=>e.open=true"
@@ -168,6 +172,8 @@ def main():
         page.locator("#gui-locale").select_option("en")
         row = page.locator("#transcription-jobs tbody tr").filter(has_text="fixture ·")
         expect(row).to_contain_text("ASR completed")
+        expect(row.locator("td").nth(0).locator("[data-source-batch-job]")).to_have_count(1)
+        expect(row.locator("td").nth(1).locator("[data-source-batch-job]")).to_have_count(0)
         expect(row.get_by_role("button", name="Cancel task", exact=True)).to_have_count(0)
         page.wait_for_function(
             "()=>guiQueueJobs.find(j=>j.planned_job_id==='cancel-active')?.status==='running'"
