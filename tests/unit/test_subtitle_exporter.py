@@ -19,6 +19,42 @@ ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE_PATH = ROOT / "examples/results.example.json"
 
 
+def test_long_turn_stops_at_first_unwrappable_extension(monkeypatch: pytest.MonkeyPatch) -> None:
+    template = load_canonical_result(EXAMPLE_PATH).transcript.segments[0].words[0]
+    words = tuple(
+        template.model_copy(update={"text": "test", "start_ms": i * 10, "end_ms": i * 10 + 10})
+        for i in range(500)
+    )
+    attempts = 0
+
+    def counted_wrap(text: str, *, max_lines: int, max_chars_per_line: int) -> tuple[str, ...]:
+        nonlocal attempts
+        attempts += 1
+        return wrap_subtitle_text(text, max_lines=max_lines, max_chars_per_line=max_chars_per_line)
+
+    monkeypatch.setattr(subtitle_exporter, "wrap_subtitle_text", counted_wrap)
+    partition = subtitle_exporter._optimal_word_partition(
+        words,
+        SubtitlesConfig(max_lines=1, max_chars_per_line=9),
+        first_prefix="",
+        repeated_prefix="",
+    )
+    assert partition == tuple(words[i : i + 2] for i in range(0, len(words), 2))
+    assert attempts <= 3 * len(words)
+
+
+def test_overlapping_word_ends_and_blank_words_do_not_stop_partition_search() -> None:
+    template = load_canonical_result(EXAMPLE_PATH).transcript.segments[0].words[0]
+    words = (
+        template.model_copy(update={"text": " ", "start_ms": 0, "end_ms": 5}),
+        template.model_copy(update={"text": "one", "start_ms": 5, "end_ms": 1010}),
+        template.model_copy(update={"text": "two", "start_ms": 900, "end_ms": 1000}),
+    )
+    assert subtitle_exporter._optimal_word_partition(
+        words, SubtitlesConfig(max_duration_ms=1000), first_prefix="", repeated_prefix=""
+    ) == (words,)
+
+
 def test_builds_bounded_cues_with_labels_on_speaker_changes() -> None:
     result = load_canonical_result(EXAMPLE_PATH)
 

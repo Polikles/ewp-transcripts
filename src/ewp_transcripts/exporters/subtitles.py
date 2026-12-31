@@ -237,38 +237,48 @@ def _optimal_word_partition(
 ) -> tuple[tuple[CanonicalWord, ...], ...] | None:
     """Find the best valid partition of a complete continuous word chain."""
 
-    solutions: list[tuple[tuple[int, ...], tuple[tuple[int, int], ...]] | None] = [None] * (
-        len(words) + 1
-    )
-    solutions[len(words)] = (0, 0, 0, 0, 0, 0, 0), ()
+    # Keep one next boundary per suffix. Copying all later boundaries into each
+    # candidate is quadratic in the length of a single speaker's uninterrupted turn.
+    scores: list[tuple[int, ...] | None] = [None] * (len(words) + 1)
+    scores[len(words)] = (0, 0, 0, 0, 0, 0, 0)
+    next_end = [0] * len(words)
     for start in range(len(words) - 1, -1, -1):
-        best: tuple[tuple[int, ...], tuple[tuple[int, int], ...]] | None = None
+        best_score: tuple[int, ...] | None = None
         prefix = first_prefix if start == 0 else repeated_prefix
         for end in range(start + 1, len(words) + 1):
             chunk = list(words[start:end])
-            if not _word_chunk_hard_fits(chunk, settings, prefix=prefix):
+            displayed = f"{prefix}{_word_text(chunk)}"
+            if not displayed.strip():
+                continue
+            try:
+                lines = wrap_subtitle_text(
+                    displayed,
+                    max_lines=settings.max_lines,
+                    max_chars_per_line=settings.max_chars_per_line,
+                )
+            except ValueError:
+                # Appending words cannot make nonempty text fit fewer lines.
+                # End timestamps, however, can go backwards for overlapping words.
+                break
+            duration_ms = chunk[-1].end_ms - chunk[0].start_ms
+            if duration_ms > settings.max_duration_ms:
                 continue
             # Cloud ASR may give neighboring words slightly overlapping time windows.
             # Keep those words in the same cue instead of clipping their canonical times
             # or publishing overlapping ordinary cues at this partition boundary.
             if end < len(words) and max(word.end_ms for word in chunk) > words[end].start_ms:
                 continue
-            remainder = solutions[end]
-            if remainder is None:
+            remainder_score = scores[end]
+            if remainder_score is None:
                 continue
-            remainder_score, boundaries = remainder
-            duration_ms = chunk[-1].end_ms - chunk[0].start_ms
             is_nonfinal = end < len(words)
             orphan = int(
                 len(chunk) < settings.min_words_per_cue or duration_ms < settings.min_duration_ms
             )
-            one_line = int(
-                _display_line_count(chunk, settings, prefix=prefix) == 1
-                and (is_nonfinal or start > 0)
-            )
+            one_line = int(len(lines) == 1 and (is_nonfinal or start > 0))
             linguistic = int(is_nonfinal and _ends_connective(chunk))
-            linguistic += _internal_line_connective_count(chunk, settings, prefix=prefix)
-            displayed_chars = len(f"{prefix}{_word_text(chunk)}")
+            linguistic += _count_line_connectives(lines)
+            displayed_chars = len(displayed)
             readable_duration_ms = (
                 displayed_chars * 1000 + settings.max_chars_per_second - 1
             ) // settings.max_chars_per_second
@@ -289,15 +299,20 @@ def _optimal_word_partition(
                 local + remaining
                 for local, remaining in zip(local_score, remainder_score, strict=True)
             )
-            candidate = score, ((start, end), *boundaries)
-            if best is None or candidate[0] < best[0]:
-                best = candidate
-        solutions[start] = best
+            if best_score is None or score < best_score:
+                best_score = score
+                next_end[start] = end
+        scores[start] = best_score
 
-    solution = solutions[0]
-    if solution is None:
+    if scores[0] is None:
         return None
-    return tuple(tuple(words[start:end]) for start, end in solution[1])
+    chunks = []
+    start = 0
+    while start < len(words):
+        end = next_end[start]
+        chunks.append(words[start:end])
+        start = end
+    return tuple(chunks)
 
 
 def _stabilize_drafts(
@@ -795,6 +810,10 @@ def _internal_line_connective_count(
         max_lines=settings.max_lines,
         max_chars_per_line=settings.max_chars_per_line,
     )
+    return _count_line_connectives(lines)
+
+
+def _count_line_connectives(lines: tuple[str, ...]) -> int:
     return sum(_normalized_word(line.split()[-1]) in _NONFINAL_CONNECTIVES for line in lines[:-1])
 
 
@@ -808,17 +827,6 @@ def _word_chunk_fits(words: list[CanonicalWord], settings: SubtitlesConfig, *, p
         duration_ms <= settings.max_duration_ms
         and chars_per_second <= settings.max_chars_per_second
         and _fits_line_limits(f"{prefix}{text}", settings)
-    )
-
-
-def _word_chunk_hard_fits(
-    words: list[CanonicalWord], settings: SubtitlesConfig, *, prefix: str
-) -> bool:
-    if not words:
-        return False
-    duration_ms = words[-1].end_ms - words[0].start_ms
-    return duration_ms <= settings.max_duration_ms and _fits_line_limits(
-        f"{prefix}{_word_text(words)}", settings
     )
 
 

@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Speed up SRT, WebVTT and styled subtitle exports for long, continuous turns. Preserve the existing scoring, speaker labels and timing rules.
+
 ## 0.31.1 — 2026-12-31 (internal Windows test build)
 
 - Edit language and speaker count for waiting recordings or after cancellation. Recheck the plan before accepting changes. Retry can rejoin a live local queue. Paused and cloud jobs still require an explicit start or resume.
