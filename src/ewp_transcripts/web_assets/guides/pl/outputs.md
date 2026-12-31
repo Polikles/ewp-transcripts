@@ -12,13 +12,16 @@ W nowych planach GUI te pliki trafiają do `asr/` w wybranym folderze wyników. 
 
 ## Katalogi weryfikacji i publikacji
 
-W etapach **Transkrypcja**, **Opcjonalna korekta** oraz **Weryfikacja i eksport źródła** zaznacz
-ukończone nagrania, korzystając z przycisków nad kolejką. **Eksport wyników ASR** najpierw prosi
-o potwierdzenie, a potem pokazuje formaty. **Eksport wyników po korekcie LLM** korzysta z zapisanej
-propozycji korekty każdego nagrania. Pliki trafiają odpowiednio do `exports/asr` lub
-`exports/unverified` w katalogu wyników projektu. Raport pokazuje dla każdego nagrania
-zapisane pliki, pominięcia i błędy. Wynik ręcznie sprawdzony zapisz i wyeksportuj jako zweryfikowaną
-rewizję w etapie **Weryfikacja i eksport źródła**.
+Zaznacz ukończone nagrania w kolumnie **Stan**. Zaznaczenie pozostaje po zmianie etapu.
+W **Opcjonalnej korekcie** i **Weryfikacji** możesz użyć przycisku **Zaznacz wszystko** lub **Odznacz wszystko**.
+
+- **Eksport wyników ASR** w etapie 1 i 2 wymaga potwierdzenia pominięcia korekty i wyboru formatów. Pliki trafiają do `exports/asr`.
+- **Eksport wyników po korekcie LLM** w etapie 2 jest dostępny, gdy przynajmniej jedno zaznaczone nagranie ma zapisaną propozycję LLM. Pliki trafiają do `exports/unverified`.
+- **Eksport bez ręcznej korekty** w etapie 3 korzysta z ostatniej korekty LLM dla każdego nagrania, które ją ma. W pozostałych przypadkach korzysta z ASR. Raport wskazuje źródło dla każdego nagrania.
+- **Eksport zbiorczy po korekcie** w etapie 3 korzysta z ostatniej zatwierdzonej wersji każdego nagrania. Potwierdź ręczną weryfikację i kliknij **Zapisz i przygotuj do eksportu**. Sam szkic lub podgląd nie odblokuje pierwszego eksportu. Pliki trafiają do `exports`.
+
+Gdy tylko część zaznaczonych nagrań ma wymaganą korektę, przed eksportem zobaczysz, ile z nich jest gotowych.
+Pozostałe nagrania zachowają zaznaczenie. W raporcie sprawdź zapisane pliki, pominięcia i błędy.
 
 Program umieszcza szkice, rewizje, propozycje i audyty w `intermediate/` w katalogu stanu aplikacji, także przy własnym folderze wyników. Zweryfikowane eksporty transkrypcji i tłumaczeń trafiają do wspólnego `exports/` w folderze wyników. Ścieżki zaawansowane i wcześniejsze kolejki mogą nadal korzystać z poprzednich lokalizacji.
 

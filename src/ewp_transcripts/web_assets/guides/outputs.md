@@ -12,13 +12,16 @@ A `*_results.partial.json`, `*_results.running.json` or `*_results.failed.json` 
 
 ## Review and publication directories
 
-In **Transcribe**, **Optional correction** or **Source review and export**, use the controls above
-the queue to select completed recordings. **Export ASR results** opens a confirmation, then the
-format picker. **Export LLM-corrected results** uses the saved correction draft for each selected
-recording. Each output goes into `exports/asr` or `exports/unverified` under its
-project output directory. The report lists each recording and the files written, skipped or failed.
-Check the source explicitly when both exports exist. To record human verification, apply a verified
-revision in **Source review and export** and export that revision.
+Select completed recordings in the **Status** column. The selection follows you between stages.
+Use **Select all** or **Deselect all** in **Optional correction** and **Source review and export**.
+
+- **Export ASR results** in steps 1 and 2 asks you to confirm skipping correction and choose formats. Files go to `exports/asr`.
+- **Export LLM-corrected results** in step 2 becomes available when a selected recording has a saved LLM correction. Draft exports go to `exports/unverified`.
+- **Export without manual review** in step 3 uses the latest LLM correction for each recording that has one and the ASR result for the others. The report identifies the source for each recording.
+- **Batch export after review** uses the latest verified revision of each selected recording. Confirm manual verification and choose **Save and prepare for export** to create a revision. A draft or a preview alone will leave the button disabled if no revision exists. Files go to `exports`.
+
+If only some selected recordings have the required correction, the dialog shows how many are ready
+before you export. The others stay selected. Check the report for files written, skipped or failed.
 
 The GUI stores reviews, revisions, candidates and audits in `intermediate/` in the application state directory, even with a custom results folder. Verified source and translation exports share `exports/` in the results folder. Advanced paths and existing queues can still use their earlier locations.
 

@@ -108,7 +108,9 @@ This also works for unavailable projects with missing recordings. **Remove proje
 includes unshared copies under `.ewp-gui-sources/media` when EwP can verify their location and
 content. Files selected directly in Explorer stay on disk.
 
-Back up exported transcripts and translations before removing a save. Check the project name in the confirmation dialog. Removal deletes the save, associated intermediate files (including drafts and revisions) and extracted video audio. Original media, ASR results and exports stay on disk. Removing the active project also closes its queue.
+Back up exported transcripts and translations before removing a save. Check the project name in the confirmation dialog. Removal deletes the save, associated intermediate files (including drafts and revisions) and extracted video audio. Original media, ASR results and exports stay on disk. The confirmation identifies the open project. Removing it closes its queue. Choose **Open empty project** to continue with a new one.
+
+The report confirms whether the save file was deleted from disk. If saved project folders are unavailable, EwP shows their count when known and retains the working files and recording copies to protect other projects.
 
 EwP checks known save catalogs and lists each shared file with the names of the other saves using it. If the check is incomplete, all working files stay on disk. Cleanup covers only recognized, unchanged files created by EwP. Legacy and custom files stay in place. Check copies of saves outside known catalogs separately.
 

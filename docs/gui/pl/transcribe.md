@@ -79,9 +79,10 @@ ponownie potwierdź wysyłkę oczekującego audio. Po awaryjnym przerwaniu spraw
 nagrania przed jego ponowieniem.
 
 Nad kolejką przycisk **Zaznacz ukończone nagrania** wybiera pozycje gotowe w danej chwili. Możesz
-też zaznaczyć pojedyncze pozycje, podczas gdy EwP przetwarza resztę. **Wyślij do korekty LLM**
-otwiera ustawienia korekty. **Eksport wyników ASR** wyświetla najpierw potwierdzenie pominięcia
-korekty dla tego eksportu, a potem wybór formatów. [Pliki i eksporty](outputs.md).
+też kliknąć pole po lewej stronie stanu pojedynczego nagrania, gdy EwP przetwarza pozostałe.
+**Eksport wyników ASR** wyświetla potwierdzenie pominięcia korekty i wybór formatów.
+Aby skorzystać z modelu, przejdź do **Opcjonalnej korekty** i kliknij **Wyślij do korekty LLM**,
+żeby otworzyć ustawienia. [Pliki i eksporty](outputs.md).
 
 Uruchom kolejkę przetwarza przygotowane zadania po kolei, pomijając ukończone ASR. Procent i etapy są orientacyjnymi wskaźnikami aktywności; czas, który upłynął, jest widoczny bez ETA. Obracająca się zębatka oznacza pracę w toku. Po zakończeniu ASR przejdź do korekty lub weryfikacji źródła. Nie oznacza to jeszcze zakończenia całego procesu pracy.
 
@@ -103,6 +104,13 @@ Dla wykładu jednej osoby wybierz **1**. Przy lokalnym ASR EwP porównuje kanał
 Dla mono i dwóch niemal identycznych kanałów (dual mono) przetwarza jeden kanał bez rozdzielania
 mówców. Dla różnych lub niejednoznacznych kanałów używa obu i przełącza to nagranie na tryb
 automatyczny. Informację o zmianie znajdziesz przy zadaniu. Pozostałe nagrania zachowują swoje ustawienia.
+
+### Dwóch mówców na jednej ścieżce mono
+
+Dla dwóch osób nagranych jednym mikrofonem wybierz liczbę mówców **2**. W trybie lokalnym EwP
+rozpoznaje, kiedy mówi każda z osób, i na tej podstawie przypisuje słowa do mówców. Odsłuchaj
+krótkie odpowiedzi i fragmenty, w których obie osoby mówią jednocześnie. W ręcznej korekcie
+możesz zmienić oznaczenia mówców.
 
 ### Nieustalony mówca
 

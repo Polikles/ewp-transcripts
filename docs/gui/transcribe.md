@@ -79,9 +79,10 @@ audio transfer again. After an unexpected interruption, check the interrupted re
 retrying it.
 
 Above the queue, **Select completed recordings** selects the recordings ready now. You can also
-select individual entries while the remaining recordings run. Choose **Send to LLM correction**
-to open the correction settings, or **Export ASR results** to confirm skipping correction for
-this export and then choose formats. [Files and exports](outputs.md).
+select individual entries by clicking the checkbox to the left of their status while the other recordings run.
+Choose **Export ASR results** to confirm skipping correction and choose formats. To use a model,
+go to **Optional correction** and choose **Send to LLM correction** to open the settings.
+[Files and exports](outputs.md).
 
 Start queue processes staged jobs sequentially, skipping completed ASR. Percentage and phases are approximate activity indicators; elapsed time is shown without needing ETA. The spinning gear means work is in progress. A completed ASR row continues to correction/source review; it does not mark the entire workflow finished.
 
@@ -103,6 +104,12 @@ Choose **1** for a single lecturer. Local ASR compares stereo channels. For mono
 identical channels (dual mono), it processes one channel and skips speaker diarization.
 If the channels differ or the comparison is inconclusive, EwP uses both and switches this
 recording to automatic speaker detection. The job shows the change. Other jobs keep their settings.
+
+### Two speakers on one mono track
+
+For two people sharing one microphone, set the speaker count to **2**. Local diarization uses
+the timing of each voice to assign the words to two speakers. Check overlapping speech and
+short replies by ear. You can change the speaker labels during manual review.
 
 ### Unassigned speaker
 

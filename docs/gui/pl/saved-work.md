@@ -110,7 +110,9 @@ usunąć również wpis niedostępny z powodu brakujących nagrań. **Usuń proj
 obejmuje też nieużywane przez inne zapisy kopie w katalogu `.ewp-gui-sources/media`, jeśli
 EwP potwierdzi ich położenie i zawartość. Pliki wskazane bezpośrednio w Eksploratorze pozostają na dysku.
 
-Przed usunięciem zapisu wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Sprawdź nazwę projektu w oknie potwierdzenia. Po zatwierdzeniu program usuwa zapis, powiązane z nim pliki pośrednie (także szkice i rewizje) oraz dźwięk wyodrębniony z wideo. Zachowuje źródła, wyniki ASR i eksporty. Potwierdzenie usunięcia aktywnego projektu zamyka jego kolejkę.
+Przed usunięciem zapisu wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Sprawdź nazwę projektu w oknie potwierdzenia. Po zatwierdzeniu program usuwa zapis, powiązane z nim pliki pośrednie (także szkice i rewizje) oraz dźwięk wyodrębniony z wideo. Zachowuje źródła, wyniki ASR i eksporty. Jeśli usuwasz otwarty projekt, zobaczysz tę informację przed potwierdzeniem. Usunięcie projektu zamyka jego kolejkę. Kliknij **Otwórz pusty projekt**, aby rozpocząć nową pracę.
+
+Raport potwierdza usunięcie pliku zapisu z dysku. Jeśli część katalogów zapisów jest niedostępna, EwP podaje ich liczbę, gdy można ją ustalić. Zachowuje wtedy pliki robocze i kopie nagrań, które mogą być potrzebne innym projektom.
 
 Program sprawdza powiązania w znanych katalogach zapisów. Przy współdzielonym pliku wyświetla jego nazwę i nazwę innego zapisu. Gdy nie może sprawdzić wszystkich zapisów, pozostawia pliki robocze na dysku. Usuwa tylko rozpoznane, niezmienione pliki programu. Pliki w starszych i własnych lokalizacjach pozostają na dysku. Kopie zapisów poza znanymi katalogami sprawdź samodzielnie.
 
