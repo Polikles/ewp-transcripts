@@ -1,6 +1,6 @@
 # Current tasks and backlog
 
-Updated **2026-12-30** after the native Windows trial. **0.29.13** remains the
+Updated **2026-12-31** after the 0.31.0 workstation trial. **0.29.13** remains the
 [public release](docs/checkpoints/2026-12-17-release-02913-published.md).
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
@@ -14,10 +14,19 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 ## Windows trial follow-up
 
-The [internal 0.31.0 Windows update](docs/checkpoints/2026-12-30-windows-update.md)
-is ready for the workstation trial. Recheck two long, similarly named videos before
-scaling up. The remaining Windows items below need manual confirmation on the affected
-display and media. The installed 0.30.0 was left in place for the update.
+The [0.31.2 test update](docs/checkpoints/2026-12-31-windows-followup.md) includes
+the intermediate 0.31.1 changes. The owner confirmed adding files while the queue runs,
+the grouping prompt and reopening two pending files on 0.31.0. Test the expanded drop
+area, long plan rows and actions on the affected display. Use a separate project and
+empty output folder to repeat local ASR without reusing a completed result.
+
+- [x] Preserve unassigned words in exports and review, warn in the queue and keep the
+  original ASR result unchanged. Check long subtitle exports and speaker assignments.
+- [x] Edit language and speaker count on waiting local jobs or after cancellation.
+  Recheck inputs and output, then retry in a live local queue. Keep explicit starts for
+  paused or cloud work. Verify settings after restart.
+- [ ] Confirm the fresh GPU run, default exports, speaker review, pending job changes
+  and subtitle export on the original workstation. Keep the existing project intact.
 
 ### 1. Unblock saving and editing
 
@@ -69,12 +78,11 @@ display and media. The installed 0.30.0 was left in place for the update.
 
 ### 3. File selection and feedback
 
-- [ ] **WIN-10** Fix blurred text in the native **Add files** picker. Check the dialog on
-  the affected Windows display and at different DPI settings, separately from application zoom.
-  The desktop now opens its own WPF picker. The visual check remains open.
-- [ ] **WIN-11** Accept multiple files dropped from Explorer onto the left **Add files**
-  area. Use the same validation, grouping, progress and path handling as the picker.
-  The WebView2 bridge is implemented. Verify a physical drop from Explorer.
+- [x] **WIN-10** Fix blurred text in the native **Add files** picker. The owner confirmed
+  the WPF picker is sharp on the affected display with 0.31.0.
+- [ ] **WIN-11** The owner confirmed dropping from Explorer onto **Add files** in 0.31.0.
+  Extend the target from the recording queue heading through the empty-state message.
+  The shared path passed browser checks. Confirm the enlarged target in Windows.
 - [ ] **WIN-12** Show the animated gear and **Processing i/n, please wait** throughout
   blocking operations, including selection and probing. Clear the status on success,
   cancellation or failure. Keep independent actions available during background processing.

@@ -1,6 +1,6 @@
 # Roadmap and project work
 
-Updated **2026-12-30** after local implementation and Windows verification.
+Updated **2026-12-31** after the first 0.31.0 workstation trial.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
 The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
 The [implementation checkpoint](checkpoints/2026-12-30-windows-implementation.md) records
@@ -34,16 +34,18 @@ pause after the current recording, explicit resume and external TXT review.
 Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md) and
 [internal changelog](../CHANGELOG.md). The next identifiable build needs a distinct version.
 The next public changelog and English release description must include all changes since
-`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including internal 0.30.0 and 0.31.0.
+`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including all internal builds from 0.30.0 through 0.31.2.
 
 ## Proposed Windows work sequence
 
 The first local changes cover separate recording intake, opt-in track groups, recovery,
 projects, media references and locks, review editing, saved keys and responsive layout.
 The [0.31.0 internal update](checkpoints/2026-12-30-windows-update.md) adds managed
-storage, export routing, retained audio and deletion with shared-file checks. The next step
-is manual validation of the original close failure, dialog DPI, a physical drop from
-Explorer and the local GPU workflow on the affected training videos.
+storage, export routing, retained audio and deletion with shared-file checks.
+The [0.31.2 follow-up](checkpoints/2026-12-31-windows-followup.md) covers missing speaker
+assignments, long subtitle exports, the full drop area, plan rows, job settings and layout.
+Confirm these changes on the affected display and run a fresh local GPU transcription
+in a separate, empty project destination.
 
 | Order | Work | How to check it |
 | --- | --- | --- |

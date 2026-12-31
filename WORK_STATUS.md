@@ -1,15 +1,18 @@
-# Current work — Windows trial follow-up, 2026-12-30
+# Current work — Windows trial follow-up, 2026-12-31
 
-**[0.31.0 Windows update ready for manual testing](docs/checkpoints/2026-12-30-windows-update.md).** The [first checks](docs/checkpoints/2026-12-30-windows-implementation.md)
-cover selection and grouping, autosave, project switching, Windows media references and
-locks, the review editors, OpenRouter and layout. The WPF host was built only in WSL
-and tested with an isolated Windows profile. The installed 0.30.0 remains unchanged.
+**[0.31.2 Windows update for the next local trial](docs/checkpoints/2026-12-31-windows-followup.md).**
+The 0.31.0 workstation trial confirmed the file picker, Explorer drop on the button,
+grouping prompt, pending files after restart and additions during processing. A completed
+ASR result exposed a missing speaker assignment during export. The new build preserves
+the words, flags them for review and includes the queue, layout and subtitle fixes.
 
 | Version | Status |
 | --- | --- |
 | [0.29.13](docs/checkpoints/2026-12-17-release-02913-published.md) | Latest public release and deployed EN/PL website. Baseline `v0.29.13` at `9595b41a7adc6060477e168f07b309b2d6e02667`. |
 | [0.30.0](docs/checkpoints/2026-12-27-release-0300-ready.md) | **Internal release only.** The maintainer ruled out publication on 29 December. Retain the original build from `1fd6995` and its evidence. The workstation handoff began at `3a01ede`. |
 | [0.31.0](docs/checkpoints/2026-12-30-windows-update.md) | Internal Windows update from `a3dfc53`. Built in WSL. Installer and packaged desktop self-tests passed on Windows. |
+| [0.31.1](docs/checkpoints/2026-12-31-windows-followup.md) | Intermediate local build from `ce9a57d`. Superseded before delivery. |
+| [0.31.2](docs/checkpoints/2026-12-31-windows-followup.md) | Internal update from `fc40b06`, including faster subtitle partitioning for long turns. |
 
 ## Resume point
 
@@ -20,9 +23,10 @@ and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 1. **WIN-05–06, WIN-09 and WIN-22** Project storage, playback and protected deletion are
    implemented. The [saved work guide](docs/gui/saved-work.md) explains the backup scope.
    Keep copies of 0.30.0 saves before opening them with a newer version.
-2. **WIN-02, WIN-10–12 and WIN-21** The old plan rejection reproduced independently of
-   the close failure. Verify the original workflow, actual picker sharpness, an Explorer
-   drop, other blocking operations and the remaining native dialogs.
+2. **WIN-02, WIN-11–12 and WIN-21** Check the expanded drop area, job settings,
+   plan rows, remaining dialogs and progress on the affected display. Use a new project
+   with an empty results directory to exercise fresh local ASR and automatic export.
+   An existing completed result can cause the planner to skip processing.
 3. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
    keep the reference collection private and capture the running UI for the README and
    bilingual instructions once fixes are stable.
@@ -30,7 +34,7 @@ and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 ## Workstation and delivery
 
 - Compile only in the workstation's WSL VM. Use Windows for native checks and keep the
-  installed 0.30.0 as a comparison. Record the tested code and environment for each result.
+  installed 0.31.0 as a comparison. Record the tested code and environment for each result.
 - Use isolated synthetic data or working copies of published podcast material. Preserve the
   source dataset. Keep restricted course content and identifying data out of Git, CI, public
   materials and external services. Use provider doubles without paid API calls.
