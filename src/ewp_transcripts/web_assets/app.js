@@ -1650,15 +1650,22 @@ function confirmWorkspaceRemoval(selectedWorkspace, name, onRemoved) {
   dialog.setAttribute("aria-labelledby","remove-workspace-title");
   const heading = document.createElement("h2"), warning = document.createElement("p"), report = document.createElement("div");
   heading.id = "remove-workspace-title";
+  const active = selectedWorkspace.key === activeWorkspaceKey;
   heading.textContent = onRemoved
     ? (pl ? `Usunąć projekt „${name}”?` : `Remove project “${name}”?`)
     : (pl ? `Usunąć zapis „${name}”?` : `Remove saved work “${name}”?`);
+  if (active) heading.textContent = pl
+    ? `Usunąć otwarty projekt „${name}”?`
+    : `Remove the open project “${name}”?`;
   warning.textContent = pl ?
     "Najpierw wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Usunięcie zapisu kasuje też jego pliki pośrednie, w tym szkice korekty i tłumaczenia, oraz dźwięk wyodrębniony z wideo. Pliki powiązane z innymi zapisami, oryginały, wyniki ASR i eksporty pozostaną na dysku." :
     "Back up exported transcripts and translations first. Removing this save also deletes its intermediate files, including review and translation drafts, and audio extracted from videos. Files shared with other saves, originals, ASR results and exports stay on disk.";
   if (onRemoved) warning.textContent += pl
     ? " Usunięte zostaną również niewspółdzielone kopie nagrań w katalogu media zarządzanym przez EwP."
     : " This also removes the project's unshared recording copies in the EwP managed media folder.";
+  if (active) warning.textContent += pl
+    ? " Po usunięciu tego projektu i zamknięciu okna otworzy się nowy, pusty projekt."
+    : " After removal, closing this dialog will open a new, empty project.";
   report.setAttribute("role","status");
   report.style.overflowWrap = "anywhere";
   const buttons = document.createElement("div"), cancel = document.createElement("button"), confirm = document.createElement("button");
@@ -1700,12 +1707,14 @@ function confirmWorkspaceRemoval(selectedWorkspace, name, onRemoved) {
           workspaceFingerprint() !== lastWorkspaceFingerprint)
         throw new Error(workspaceAutosaveStatus.textContent);
       workspaceExplicitSaveBusy = true;
-      const active = selectedWorkspace.key === activeWorkspaceKey;
+      if (active !== (selectedWorkspace.key === activeWorkspaceKey))
+        throw new Error(pl ? "Otwarty projekt się zmienił. Wybierz zapis ponownie." : "The open project changed. Select the save again.");
       const result = await workspacePost("/api/v1/workspaces/delete", {
         workspace_id:selectedWorkspace.workspaceId, expected_name:name, active, confirmed:true, remove_media_copies:Boolean(onRemoved)
       }, {storageDirectory:selectedWorkspace.storageDirectory, feedback:false});
       if (active) {
         reload = true;
+        clearTimeout(automaticRecoveryTimer);
         automaticRecoveryReady = workspaceAutosave.checked = false;
         activeWorkspaceId = activeWorkspaceKey = activeWorkspaceName = activeWorkspaceStorageDirectory = "";
         localStorage.removeItem(reviewStorageKey);
@@ -1715,9 +1724,20 @@ function confirmWorkspaceRemoval(selectedWorkspace, name, onRemoved) {
       cancel.textContent = pl ? "Zamknij" : "Close";
       warning.remove();
       heading.textContent = pl ? `Usunięto zapis „${name}”` : `Removed saved work “${name}”`;
-      report.textContent = pl ? `Liczba usuniętych plików roboczych: ${result.removed.length}.` : `Working files removed: ${result.removed.length}.`;
+      report.textContent = pl ? "Plik zapisu projektu usunięto z dysku. Projekt zniknął z listy zapisów." : "The project save file was deleted from disk and removed from the list.";
       const line = text => { const p = document.createElement("p"); p.textContent = text; report.append(p); };
-      if (result.incomplete) line(pl ? "Nie udało się sprawdzić wszystkich zapisów. Zachowano wszystkie pliki robocze." : "Some saved work could not be checked. All working files were kept.");
+      if (result.incomplete) {
+        if (result.unavailable_catalogs) line(pl
+          ? `Liczba niedostępnych katalogów zapisów: ${result.unavailable_catalogs}.`
+          : `Unavailable save folders: ${result.unavailable_catalogs}.`);
+        line(pl ? "Zachowano wszystkie pliki robocze i kopie nagrań. Nie można było sprawdzić, czy korzystają z nich inne projekty." : "All working files and recording copies were kept because other projects may use them.");
+      } else {
+        line(pl ? `Liczba usuniętych plików roboczych i kopii nagrań: ${result.removed.length}.` : `Working files and recording copies removed: ${result.removed.length}.`);
+      }
+      if (active) {
+        line(pl ? "Zamknięto otwarty projekt. Po zamknięciu tego okna otworzy się nowy, pusty projekt." : "The open project was closed. Close this dialog to open a new, empty project.");
+        cancel.textContent = pl ? "Otwórz pusty projekt" : "Open empty project";
+      }
       for (const {name:file, workspaces} of result.retained) {
         for (const other of workspaces) line(pl ? `Plik ${file} nie został usunięty, bo jest z nim powiązany zapis ${other}.` : `File ${file} was kept because it is linked to saved work ${other}.`);
       }
@@ -1730,7 +1750,7 @@ function confirmWorkspaceRemoval(selectedWorkspace, name, onRemoved) {
     } catch (error) { report.textContent = error.message; }
     finally {
       report.classList.remove("gui-status-working");
-      if (!reload) workspaceExplicitSaveBusy = false;
+      workspaceExplicitSaveBusy = false;
       cancel.disabled = confirm.disabled = false;
       cancel.focus();
     }

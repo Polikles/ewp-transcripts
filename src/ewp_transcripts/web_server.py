@@ -1811,6 +1811,9 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                         )
                         if matches != active:
                             raise ValueError("The active workspace has changed. Refresh the list.")
+                        missing_catalogs = (
+                            self.server.gui_workspace_locations.unavailable_catalog_count()
+                        )
                         payload = delete_project_save(
                             workspaces,
                             identifier,
@@ -1819,9 +1822,11 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                                 item
                                 for _, _, item in self.server.workspace_catalogs(storage_directory)
                             ),
-                            complete=self.server.gui_workspace_locations.complete_for_cleanup(),
+                            complete=missing_catalogs == 0,
                             remove_media_copies=document.get("remove_media_copies") is True,
                         )
+                        if missing_catalogs:
+                            payload["unavailable_catalogs"] = missing_catalogs
                         if active:
                             recovery.forget()
                 else:

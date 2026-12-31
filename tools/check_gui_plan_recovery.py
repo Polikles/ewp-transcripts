@@ -389,6 +389,11 @@ def main():
                     "()=>!document.querySelector('#remove-workspace-dialog button').disabled"
                 )
                 assert "Usunięto zapis" in dialog.inner_text(), dialog.inner_text()
+                if "Studio B" in dialog.inner_text():
+                    assert "Otwórz pusty projekt" in dialog.inner_text()
+                    assert "niedostępnych katalogów zapisów: 1" in dialog.inner_text()
+                    assert "Zachowano wszystkie pliki" in dialog.inner_text()
+                    assert "Liczba usuniętych" not in dialog.inner_text()
                 if shared:
                     assert f"Plik {review.name} nie został usunięty" in dialog.inner_text()
                     assert "powiązany zapis Studio C" in dialog.inner_text()
@@ -417,10 +422,23 @@ def main():
             dialog.wait_for(state="detached")
             assert result.exists() and path.exists() and not review.exists()
             assert page.evaluate("activeWorkspaceName") == "Studio B"
+            locations = args.root / "state" / "workspace-locations.json"
+            history = json.loads(locations.read_text(encoding="utf-8"))
+            history["catalogs"].append(str(args.root / "offline"))
+            locations.write_text(json.dumps(history), encoding="utf-8")
+            prompts = []
+
+            def record_prompt(prompt):
+                prompts.append(prompt.type)
+                prompt.accept()
+
+            page.on("dialog", record_prompt)
             select_for_removal("Studio B")
+            assert "Usunąć otwarty projekt" in dialog.inner_text()
             with page.expect_navigation():
                 remove_selected()
             ready()
+            assert not prompts, prompts
             assert page.evaluate("activeWorkspaceName") not in {"Studio A", "Studio B"}
             assert not page.evaluate("collectPendingGuiMedia().length")
             assert not list((args.root / "state" / "workstate").glob("Studio*.workspace.json"))
