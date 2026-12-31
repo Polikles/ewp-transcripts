@@ -81,6 +81,7 @@ class ExportOutcome:
     revision_number: int | None = None
     revision_path: Path | None = None
     unassigned_words: int = 0
+    omitted_caption_ms: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -142,7 +143,16 @@ def export_result(
         results_path=results_path,
         results_sha256=hashlib.sha256(payload).hexdigest(),
     )
-    effective, rendered_result = _resolve_export_content(result, selected_revision, results_path)
+    # Keep the canonical file and review source intact. Explicit revisions always
+    # win, including a reviewer who actually wants to publish the closing credit.
+    omit_tail = selected_revision is None and _isolated_caption_credit(result)
+    source = result
+    if omit_tail:
+        transcript = result.transcript.model_copy(
+            update={"segments": result.transcript.segments[:-1]}
+        )
+        source = result.model_copy(update={"transcript": transcript})
+    effective, rendered_result = _resolve_export_content(source, selected_revision, results_path)
 
     with output_directory_lock(destination):
         if selected_revision is None:
@@ -192,6 +202,9 @@ def export_result(
             _publish_exclusive(path, content)
         unknown = unassigned_id(result)
         return ExportOutcome(
+            omitted_caption_ms=result.transcript.segments[-1].start_ms
+            if omit_tail and rendered
+            else None,
             unassigned_words=sum(t.speaker_id == unknown for t in effective.tokens)
             if selected_revision is None
             else 0,
@@ -203,6 +216,31 @@ def export_result(
             ),
             revision_path=revision_path,
         )
+
+
+def _isolated_caption_credit(result: CanonicalResult) -> bool:
+    """Recognize only a complete, isolated, unattributed closing credit."""
+    segments = result.transcript.segments
+    if len(segments) < 2:
+        return False
+    last = segments[-1]
+    if (
+        last.speaker_id
+        or last.active_speaker_ids
+        or last.overlap
+        or last.kind != "speech"
+        or not last.words
+        or any(word.speaker_id for word in last.words)
+        or last.start_ms - max(s.end_ms for s in segments[:-1]) < 5000
+        or not any(s.words for s in segments[:-1])
+    ):
+        return False
+
+    def normalized(text: str) -> str:
+        return "".join(text.casefold().split()).rstrip(".!?")
+
+    credit = normalized("Napisy stworzone przez społeczność Amara.org")
+    return normalized(last.text) == normalized(" ".join(w.text for w in last.words)) == credit
 
 
 def _resolve_export_content(

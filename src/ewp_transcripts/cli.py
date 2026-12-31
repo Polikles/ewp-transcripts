@@ -2685,6 +2685,11 @@ def export_command(
         return
 
     typer.echo(f"Export version: {outcome.result_version}")
+    if outcome.omitted_caption_ms is not None:
+        typer.echo(
+            f"Possible ASR hallucination at {outcome.omitted_caption_ms} ms. "
+            "Isolated Amara.org credit omitted from raw exports. Check the original in review."
+        )
     if outcome.revision_number is not None:
         typer.echo(f"Revision number: {outcome.revision_number}")
     for path in outcome.written:

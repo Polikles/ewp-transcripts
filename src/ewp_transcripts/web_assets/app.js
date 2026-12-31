@@ -510,6 +510,15 @@ async function refreshJobs() {
       note.textContent = "Stereo channels differ. Automatic speaker detection was used for this recording.";
       identity.append(note);
     }
+    if (Number.isInteger(job.omitted_caption_ms)) {
+      const note = document.createElement("p");
+      note.className = "notice";
+      const seconds = Math.floor(job.omitted_caption_ms / 1000);
+      const time = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(n => String(n).padStart(2, "0")).join(":");
+      note.textContent = `Possible ASR hallucination at ${time}. Amara.org credit omitted from raw exports. Check the original in manual review.`;
+      output.append(note);
+    }
     if (job.unassigned_words) {
       const warning = document.createElement("p");
       warning.className = "notice";

@@ -783,6 +783,7 @@ function guiPolishDynamicText(text) {
     [/^Inspected (\d+) \/ (\d+) episodes\.\s*(.*)$/, 'Sprawdzono $1 z $2 plików. $3'],
     [/^Copying (.+) into this local GUI session…$/, 'Kopiowanie $1 do lokalnej sesji GUI…'],
     [/^Checking recording: (.+)$/, 'Sprawdzanie nagrania: $1'],
+    [/^Possible ASR hallucination at (\d+:\d\d:\d\d)\. Amara\.org credit omitted from raw exports\. Check the original in manual review\.$/, 'Możliwa halucynacja ASR o $1. W surowych eksportach pominięto dopisek o Amara.org. Odsłuchaj ten fragment w korekcie ręcznej.'],
     [/^Words without an identified speaker: (\d+)\. The text was kept\. Check the speaker in manual review\.$/, 'Liczba słów bez ustalonego mówcy: $1. Tekst zachowano. Sprawdź mówcę w korekcie ręcznej.'],
     [/^Processing (\d+)\/(\d+), please wait…$/, 'Przetwarzanie $1/$2, proszę czekać…'],
     [/^Shared output folder selected: (.+)$/, 'Wybrano wspólny katalog wyników: $1'],

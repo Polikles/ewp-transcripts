@@ -86,6 +86,7 @@ class GuiTranscriptionJob(BaseModel):
     audio_retention_failed: bool = Field(default=False, exclude_if=lambda v: not v)
     on_hold: bool = Field(default=False, exclude_if=lambda v: not v)
     stereo_auto: bool = Field(default=False, exclude_if=lambda v: not v)
+    omitted_caption_ms: int | None = Field(default=None, ge=0, exclude_if=lambda v: v is None)
     unassigned_words: int = Field(default=0, ge=0, exclude_if=lambda v: not v)
     source_sha256: str = ""
     group_sources: dict[str, str] = Field(default_factory=dict)
@@ -902,6 +903,9 @@ class GuiTranscriptionQueue:
                     result_path=str(outcome.result_path) if outcome.result_path else None,
                     audio_retention_failed=audio_failed,
                     stereo_auto=getattr(outcome, "stereo_auto", False),
+                    omitted_caption_ms=getattr(
+                        getattr(outcome, "exports", None), "omitted_caption_ms", None
+                    ),
                     unassigned_words=getattr(
                         getattr(outcome, "exports", None), "unassigned_words", 0
                     ),

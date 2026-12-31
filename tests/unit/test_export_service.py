@@ -257,3 +257,50 @@ def test_unassigned_last_segment_keeps_every_word_in_export_review_and_revision(
         encoding="utf-8"
     )
     assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "case", ["isolated", "speaker", "active", "adjacent", "quote", "different"]
+)
+def test_only_isolated_unattributed_credit_is_omitted_from_raw_derivatives(tmp_path, case):
+    path = tmp_path / "S01E01_results.json"
+    data = json.loads(EXAMPLE_PATH.read_bytes())
+    first, last = data["transcript"]["segments"]
+    caption = "Napisy stworzone przez społeczność Amara.org."
+    if case == "quote":
+        caption = "Powiedział " + caption
+    start = first["end_ms"] + (200 if case == "adjacent" else 6000)
+    words = [
+        dict(
+            last["words"][0],
+            word_id=f"word_{100 + i:06}",
+            start_ms=start + i * 200,
+            end_ms=start + i * 200 + 190,
+            speaker_id="speaker_002" if case == "speaker" else None,
+            text=word,
+        )
+        for i, word in enumerate(caption.split())
+    ]
+    last.update(
+        text=caption if case != "different" else "Other content.",
+        start_ms=start,
+        end_ms=words[-1]["end_ms"],
+        speaker_id=None,
+        active_speaker_ids=["speaker_002"] if case == "active" else [],
+        words=words,
+    )
+    before = json.dumps(data).encode()
+    path.write_bytes(before)
+    raw = export_result(path, formats=tuple(ExportFormat))
+    assert raw.omitted_caption_ms == (start if case == "isolated" else None)
+    txt = (tmp_path / "S01E01_transcript.txt").read_text(encoding="utf-8")
+    assert ("Amara.org" in txt) == (case != "isolated")
+    if case == "isolated":
+        assert raw.unassigned_words == 0
+        assert all(b"Amara.org" not in p.read_bytes() for p in raw.written)
+        review = prepare_review_file(path, output_directory=tmp_path / "reviews")
+        revision = apply_review_file(review.path, config=ApplicationConfig())
+        revised = export_result(path, formats=(ExportFormat.TXT,), revision=revision.revision_path)
+        assert revised.omitted_caption_ms is None
+        assert b"Amara.org" in revised.written[0].read_bytes()
+    assert path.read_bytes() == before
