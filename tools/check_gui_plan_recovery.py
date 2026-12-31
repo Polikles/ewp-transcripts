@@ -27,6 +27,8 @@ def main():
             "rejection",
             "drop",
             "projects",
+            "options",
+            "options_restore",
         ],
         required=True,
     )
@@ -228,6 +230,52 @@ def main():
             assert merge.count() == 2
             page.locator("#redo-review").click()
             assert merge.count() == 1
+        elif args.phase == "options":
+            path = args.root / "Lecture.wav"
+            with wave.open(str(path), "wb") as audio:
+                audio.setparams((1, 2, 16000, 0, "NONE", ""))
+                audio.writeframes(b"\x01\x00" * 16000)
+            page.locator("#gui-locale").select_option("pl")
+            page.locator("#workflow input[type=file]").set_input_files(path)
+            ready()
+            page.locator("[data-episode-speakers]").select_option("auto")
+            page.locator("#workflow button[value=dry-run]").click()
+            ready()
+            page.locator("#workflow input[name=confirmed]").check()
+            page.locator("#workflow button[value=transcriptions]").click()
+            ready()
+            row = page.locator("#transcription-jobs .queue-job-actions")
+            change = row.locator(".edit-queue-options")
+            assert change.inner_text() == "Ustawienia zadania"
+            row.locator("button").nth(1).click()
+            page.wait_for_function("()=>guiQueueJobs[0]?.status==='cancelled'")
+            change.click()
+            dialog = page.locator("#queue-job-options")
+            assert dialog.locator("select[name=speaker_count]").input_value() == "auto"
+            dialog.locator("select[name=speaker_count]").select_option("1")
+            dialog.locator("select[name=language]").select_option("en")
+            dialog.locator("button[type=submit]").click()
+            page.wait_for_function("""()=>!document.querySelector('#queue-job-options') ||
+                !document.querySelector('#queue-job-options button').disabled""")
+            assert not dialog.count(), dialog.inner_text()
+            assert page.evaluate("guiQueueJobs[0].status") == "cancelled"
+            assert page.evaluate("guiQueueJobs[0].speaker_count") == 1
+            assert page.evaluate("guiQueueJobs[0].language") == "en"
+            row.locator("button").nth(1).click()
+            page.wait_for_function("()=>guiQueueJobs[0]?.status==='staged'")
+            change.click()
+            assert dialog.locator("select[name=speaker_count]").input_value() == "1"
+            dialog.locator("select[name=language]").select_option("pl")
+            dialog.locator("button[type=submit]").click()
+            dialog.wait_for(state="detached")
+            assert page.evaluate("guiQueueJobs[0].language") == "pl"
+            assert "/api/v1/transcriptions/start" not in operations
+            close_ready("updated-options")
+        elif args.phase == "options_restore":
+            assert page.evaluate("guiQueueJobs.map(j=>[j.status,j.language,j.speaker_count])") == [
+                ["staged", "pl", 1]
+            ]
+            assert "/api/v1/transcriptions/start" not in operations
         elif args.phase == "projects":
             menu = page.locator("#gui-project-selector")
             panel = page.locator("#gui-project-picker")

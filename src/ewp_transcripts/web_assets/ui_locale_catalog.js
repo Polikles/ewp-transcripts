@@ -2821,3 +2821,18 @@ guiPolishErrorDescriptions.set("GUI_EXTERNAL_REVIEW_STRUCTURE", "Korekta zewnęt
 
 guiPolish.set("Check the ASR result and the export details before retrying.", "Przed ponowieniem sprawdź wynik ASR i szczegóły eksportu.");
 guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotować tekstu transkrypcji do eksportu.");
+
+for (const [en,pl] of [
+  ["Job settings", "Ustawienia zadania"],
+  ["Save settings", "Zapisz ustawienia"],
+  ["Grouped tracks use one speaker per file.", "W odcinku wielościeżkowym każdy plik odpowiada jednemu mówcy."],
+  ["Save the settings, then choose Retry for this job.", "Zapisz ustawienia, a następnie wybierz „Ponów” przy tym zadaniu."],
+  ["The queue is running. Changes apply only if this job is still waiting.", "Kolejka działa. Zmiany można zapisać tylko przed rozpoczęciem tego zadania."],
+  ["Saving these settings does not start the queue.", "Zapisanie ustawień nie uruchomi kolejki."],
+  ["Checking the sources and output…", "Sprawdzam źródła i plik wynikowy…"],
+  ["This job has changed or already started. Refresh the queue.", "Zadanie zostało zmienione lub już się rozpoczęło. Odśwież kolejkę."],
+  ["Cancel this cloud job before changing its settings.", "Anuluj zadanie chmurowe przed zmianą ustawień."],
+  ["Could not verify the new settings. Check the original files and plan again.", "Nie udało się potwierdzić nowych ustawień. Sprawdź pliki źródłowe i ponownie zaplanuj zadanie."],
+  ["The sources or output changed. Remove this job and plan it again.", "Zmieniły się źródła lub wynik. Usuń zadanie z kolejki i zaplanuj je ponownie."],
+  ["Retry with the saved settings. Local jobs rejoin an active queue. Otherwise start or resume the queue.", "Ponów z zapisanymi ustawieniami. Lokalne zadanie wróci do aktywnej kolejki. W pozostałych przypadkach uruchom lub wznów kolejkę."]
+]) guiPolish.set(en,pl);

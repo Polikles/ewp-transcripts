@@ -72,6 +72,11 @@
   .review-remove-speaker { grid-column: 1 / -1; margin-top: 0; }
 }
 
+#queue-job-options { width: min(94vw, 32rem); overflow-wrap: anywhere; background: var(--gui-surface); color: var(--gui-ink); border: 1px solid var(--gui-line); border-radius: .75rem; }
+#queue-job-options .actions { justify-content: flex-end; }
+#queue-job-options button { margin: 0; }
+#queue-job-options::backdrop { background: rgb(0 0 0 / 35%); }
+
 @container workbench (max-width: 68rem) { #gui-stage-nav img { display: none; } }
 @container workbench (max-width: 48rem) { #gui-stage-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container workbench (max-width: 30rem) { #gui-stage-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

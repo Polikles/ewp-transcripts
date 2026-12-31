@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Edit language and speaker count for waiting recordings or after cancellation. Recheck the plan before accepting changes. Retry can rejoin a live local queue. Paused and cloud jobs still require an explicit start or resume.
+
 - Drop recordings on the entire queue. Show the planned sources, output and choices for each job in its own row. Separate queue actions, wrap controls, justify descriptions and use normal weight for the project name.
 
 - Keep words without a resolved speaker in transcript exports, subtitles and review. Use a distinct editable label and show how many words need checking instead of failing after ASR.

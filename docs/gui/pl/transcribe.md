@@ -15,9 +15,9 @@ plików. Po transkrypcji wideo w folderze `audio/` obok `asr/` pozostaje plik WA
 Zarezerwuj około 115 MB na godzinę każdej ścieżki 16 kHz. Jeśli kolejka zgłasza problem
 z zachowaniem dźwięku, zachowaj oryginalne nagranie.
 
-Kliknij **Dodaj pliki** w lewej kolumnie albo upuść na tym przycisku jeden lub kilka
-plików. W obu przypadkach program sprawdzi pliki i zapyta o połączenie pasujących
-ścieżek przed planowaniem.
+Kliknij **Dodaj pliki** w lewej kolumnie albo przeciągnij pliki z Eksploratora na dowolne
+miejsce od nagłówka **Kolejka nagrań** do końca listy. Program sprawdzi pliki i przed
+planowaniem zapyta o połączenie pasujących ścieżek.
 
 Obok zębatki widać numer pliku i liczbę plików w bieżącym kroku. Długie nazwy są
 skrócone w środku. Najedź na nazwę, żeby zobaczyć ją w całości.
@@ -41,7 +41,13 @@ samego odcinka i kliknij **Połącz w jeden odcinek**. Każdy niezaznaczony plik
 nagraniem. Sprawdź podział w planie przed dodaniem nagrań do kolejki. Zapis pracy z grupą
 oczekującą na dodanie do kolejki używa formatu 6. Przed powrotem do starszej wersji zrób kopię.
 
-Łącz tylko zsynchronizowane ścieżki o wspólnym początku i jednakowej częstotliwości próbkowania.
+Przy nagrywaniu podkastu możesz zapisać każdego mówcę w oddzielnym pliku mono. W przykładzie
+powyżej wspólny początek `s0e01` oznacza jeden odcinek. Po połączeniu EwP użyje końcówek
+`Szymon` i `Damian` jako etykiet mówców w napisach. Etykiety możesz zmienić podczas korekty.
+Dwa wykłady o podobnych tytułach pozostaw oddzielnie, nawet jeśli program rozpozna wspólny początek.
+
+Przed połączeniem zmontuj wszystkie ścieżki na wspólnej osi czasu. Zachowaj ciszę, gdy dana
+osoba nie mówi. Łącz tylko ścieżki o wspólnym początku i jednakowej częstotliwości próbkowania.
 EwP korzysta ze wspólnej osi czasu bez automatycznej korekty dryfu. Różnica długości powyżej
 100 ms daje ostrzeżenie, a powyżej 500 ms blokuje przetwarzanie bez jawnego wyjątku. Przy wielu
 strumieniach audio w jednym pliku wybierz właściwy strumień przed planowaniem.
@@ -79,7 +85,20 @@ korekty dla tego eksportu, a potem wybór formatów. [Pliki i eksporty](outputs.
 
 Uruchom kolejkę przetwarza przygotowane zadania po kolei, pomijając ukończone ASR. Procent i etapy są orientacyjnymi wskaźnikami aktywności; czas, który upłynął, jest widoczny bez ETA. Obracająca się zębatka oznacza pracę w toku. Po zakończeniu ASR przejdź do korekty lub weryfikacji źródła. Nie oznacza to jeszcze zakończenia całego procesu pracy.
 
-Anuluj zadanie od razu anuluje oczekujące przetwarzanie, a dla rozpoczętego czeka na bezpieczny punkt. Poczekaj na stan końcowy. Ponów zastępuje wybrany nieudany lub anulowany wiersz nowym zadaniem przygotowanym do startu. Przetwarzanie zacznie się od początku po jawnym uruchomieniu kolejki; ukończone zadania nie ruszą ponownie. Usuń ukończone zadania z kolejki zachowuje pozostałe. Usunięcie wiersza nie kasuje opublikowanych plików.
+**Ustawienia zadania** pozwalają zmienić język i liczbę mówców przed rozpoczęciem zadania.
+Jeśli nagranie zawiera wyłącznie głos jednego wykładowcy, wybierz **1**. Lokalny ASR pominie
+wtedy etap rozróżniania mówców. Dla połączonych ścieżek liczba mówców wynika z liczby plików.
+Wybierz **Zapisz ustawienia**. EwP sprawdzi plan i pliki. Edytowane zadanie lokalne może
+w tym czasie wystartować z dotychczasowymi ustawieniami. Aby temu zapobiec, najpierw je anuluj.
+
+**Anuluj zadanie** zatrzymuje oczekującą pozycję od razu, a rozpoczętą w bezpiecznym punkcie.
+Po anulowaniu możesz zmienić ustawienia i wybrać **Ponów**. Zadanie lokalne wróci do aktywnej
+kolejki. Jeśli kolejka nie pracuje, uruchom ją lub wznów. Oczekujące zadanie chmurowe najpierw
+anuluj. Ponowny start wymaga potwierdzenia wysyłki i kosztów. Usunięcie wiersza z kolejki
+zachowuje opublikowane pliki.
+
+Jeżeli nie uda się przypisać słów do mówcy, EwP zachowa tekst i czas słów. Sprawdź w korekcie
+ręcznej fragmenty opisane jako **Nieustalony mówca** i wybierz właściwą osobę po odsłuchaniu.
 
 Udane ASR domyślnie zapisuje `*_results.json`, `*_segments.json` i `*_transcript.txt`. To surowe wyniki, a nie ręcznie zatwierdzone napisy. Zobacz [Pliki i eksporty](outputs.md). Przejdź do [Opcjonalnej korekty](optional-correction.md) albo od razu do [Weryfikacji i eksportu źródła](source-review.md). Przed zatrzymaniem zapisz stan; wznowienie opisuje [Zapisana praca](saved-work.md).
 

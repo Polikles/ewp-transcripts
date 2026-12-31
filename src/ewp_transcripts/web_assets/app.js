@@ -231,16 +231,100 @@ function queueJobStatusLabel(job) {
   if (job.status === "completed") return queueJobFinished(job) ? "Workflow completed" : "ASR completed";
   return job.status === "cancel_requested" ? "CANCELLATION REQUESTED" : job.status.toUpperCase();
 }
+function editQueueOptions(job) {
+  const panel = document.createElement("dialog");
+  panel.id = "queue-job-options";
+  panel.className = "source-batch-dialog";
+  panel.setAttribute("aria-labelledby","queue-options-heading");
+  panel.innerHTML = `<form>
+    <h2 id="queue-options-heading">Job settings</h2>
+    <p data-gui-content></p>
+    <label>Recording language<select name="language">
+      <option value="pl">Polish</option><option value="en">English</option>
+      <option value="auto">Auto-detect</option>
+    </select></label>
+    <label>Speakers<select name="speaker_count"><option value="auto">Auto-detect</option></select></label>
+    <p class="field-hint" hidden>Grouped tracks use one speaker per file.</p>
+    <p class="field-hint"></p><p role="status"></p>
+    <div class="actions"><button type="button">Cancel</button>
+    <button class="primary" type="submit">Save settings</button></div>
+  </form>`;
+  const form = panel.querySelector("form"), state = panel.querySelector("[role=status]");
+  const language = form.elements.namedItem("language"), speakers = form.elements.namedItem("speaker_count");
+  for (let count=1; count<=6; count++) speakers.add(new Option(String(count),String(count)));
+  language.value = job.language;
+  speakers.value = String(job.speaker_count);
+  const grouped = Object.keys(job.group_sources || {}).length > 1;
+  speakers.closest("label").hidden = grouped;
+  panel.querySelector(".field-hint").hidden = !grouped;
+  panel.querySelector("[data-gui-content]").textContent = job.planned_job_id;
+  panel.querySelectorAll(".field-hint")[1].textContent =
+    ["cancelled","failed"].includes(job.status) ? "Save the settings, then choose Retry for this job." :
+    job.status === "queued" ? "The queue is running. Changes apply only if this job is still waiting." :
+    "Saving these settings does not start the queue.";
+  const cancel = form.querySelector("button[type=button]"), submit = form.querySelector("button[type=submit]");
+  cancel.onclick = () => panel.close();
+  panel.oncancel = event => { if (submit.disabled) event.preventDefault(); };
+  panel.onclose = () => panel.remove();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    cancel.disabled = submit.disabled = true;
+    state.textContent = "Checking the sources and output…";
+    state.classList.add("gui-status-working");
+    try {
+      const result = await queuePost("/api/v1/transcriptions/options", {
+        job_id:job.job_id, updated_at:job.updated_at, confirmed:true, language:language.value,
+        speaker_count:grouped ? job.speaker_count : speakers.value === "auto" ? "auto" : Number(speakers.value),
+      }, {feedback:false});
+      if (typeof resetGuiCloudConsent === "function") resetGuiCloudConsent();
+      const paths = Object.keys(job.group_sources || {});
+      for (const file of selectedGuiAudio) {
+        if (file.staged && (file.path === job.input_path || paths.includes(file.path))) {
+          file.language = result.job.language;
+          file.speaker_count = result.job.speaker_count;
+        }
+      }
+      jobsSignature = "";
+      await refreshJobs();
+      renderGuiAudioChoices();
+      scheduleAutomaticWorkspaceSave();
+      panel.close();
+      const row = [...document.querySelectorAll("[data-queue-job-id]")].find(el=>el.dataset.queueJobId===job.job_id);
+      row?.querySelector(".edit-queue-options")?.focus({preventScroll:true});
+    } catch (error) {
+      state.textContent = error.message;
+    } finally {
+      state.classList.remove("gui-status-working");
+      cancel.disabled = submit.disabled = false;
+    }
+  };
+  document.body.append(panel);
+  panel.showModal();
+}
 function addJobActions(job, action) {
+  if (["staged","cancelled","failed"].includes(job.status) || (job.status === "queued" && job.speech?.provider !== "openrouter")) {
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "edit-queue-options";
+    edit.textContent = "Job settings";
+    edit.onclick = () => editQueueOptions(job);
+    action.append(edit);
+  }
   if (["staged", "queued", "running", "cancel_requested", "failed", "cancelled"].includes(job.status)) {
     const retry = ["failed", "cancelled"].includes(job.status);
     const button = document.createElement("button"); button.type = "button";
     button.textContent = retry ? "Retry" : job.status === "cancel_requested" ? "Cancellation requested…" : "Cancel task";
-    button.title = retry ? "Stage a fresh attempt with the same settings. Source hashes are checked again." : "Cancellation waits for the current processing stage to return. Final publication cannot be cancelled.";
+    button.title = retry ? "Retry with the saved settings. Local jobs rejoin an active queue. Otherwise start or resume the queue." : "Cancellation waits for the current processing stage to return. Final publication cannot be cancelled.";
     button.disabled = job.status === "cancel_requested";
     button.addEventListener("click", async () => { button.disabled = true; try {
-      await queuePost(`/api/v1/transcriptions/${retry ? "retry" : "cancel"}`, {job_id:job.job_id});
+      const resume = retry && job.speech?.provider !== "openrouter" && queuePauseState === "ready" &&
+        guiQueueJobs.some(other => ["queued","running"].includes(other.status));
+      const response = await queuePost(`/api/v1/transcriptions/${retry ? "retry" : "cancel"}`, {job_id:job.job_id, resume_local:resume});
+      if (retry && guiActiveJobId === job.job_id) guiActiveJobId = response.job.job_id;
+      if (typeof resetGuiCloudConsent === "function") resetGuiCloudConsent();
       jobsSignature = ""; await refreshJobs();
+      scheduleAutomaticWorkspaceSave();
     } catch (error) { document.querySelector("#operation-status").textContent = error.message; button.disabled = false; } });
     action.append(button);
   }

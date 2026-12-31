@@ -15,8 +15,9 @@ alone. A successful video transcription normally retains a mono WAV file in `aud
 beside `asr/` in the chosen results folder. Allow about 115 MB per hour per 16 kHz track.
 Keep the original if the queue reports an audio retention problem.
 
-Click **Add files** in the left column or drop one or more files on that button. Both
-methods use the same checks and ask how to group matching tracks before planning.
+Click **Add files** in the left column or drop files anywhere from the **Recording queue**
+heading through the end of the list. EwP checks the files and asks how to group matching
+tracks before planning.
 
 The gear shows the current file and total for each processing step. Long names are
 shortened in the middle for display. Hover over a name to see the full filename.
@@ -40,7 +41,13 @@ and choose **Combine into one episode**. Each unchecked file stays separate. Che
 again in the plan before adding jobs. Saving a pending group uses workspace format 6. Keep a
 backup before returning to an earlier version.
 
-Combine only synchronized tracks with the same starting point and sample rate. EwP plays them
+For a podcast, record each speaker in a separate mono file. In the example above,
+`s0e01` identifies the episode. When you combine the tracks, the suffixes `Szymon` and
+`Damian` become speaker labels in the subtitles. You can rename them during review.
+Keep separate lectures with similar titles apart, even if EwP suggests combining them.
+
+Edit all tracks on the same timeline before combining them. Keep the silences when
+a person is not speaking. Use the same starting point and sample rate. EwP plays them
 on a shared timeline without correcting drift. Duration differences above 100 ms give a warning.
 Above 500 ms, processing requires an explicit supported override. For multiple audio streams
 in a file, choose the intended stream before planning.
@@ -78,7 +85,18 @@ this export and then choose formats. [Files and exports](outputs.md).
 
 Start queue processes staged jobs sequentially, skipping completed ASR. Percentage and phases are approximate activity indicators; elapsed time is shown without needing ETA. The spinning gear means work is in progress. A completed ASR row continues to correction/source review; it does not mark the entire workflow finished.
 
-Cancel task immediately cancels waiting work; running work waits for a safe boundary. Wait for a terminal status. Retry replaces the failed/cancelled row with a fresh staged attempt and starts processing from the beginning only after Start queue; it does not rerun completed jobs. Remove completed tasks from queue keeps unfinished/failed ones. Removing a queue row does not delete published files.
+Use **Job settings** to change the language and speaker count before processing starts.
+Choose **1** for a single lecturer to skip local speaker diarization. Grouped tracks use one
+speaker per file. **Save settings** checks the plan and the files. A waiting job can start
+with its previous settings during this check. Cancel the job first to prevent this.
+
+**Cancel task** cancels a waiting job immediately. A running job stops at a safe boundary.
+After cancellation, edit the settings and choose **Retry**. A local job rejoins a running
+queue. Otherwise start or resume the queue. Cancel a waiting cloud job before editing.
+Confirm upload and costs again before starting it. Removing a queue entry keeps published files.
+
+If a word has no identifiable speaker, EwP keeps the text and timing. Listen to blocks
+marked **Unassigned speaker** during manual review and choose the correct speaker.
 
 By default successful ASR writes `*_results.json`, `*_segments.json` and `*_transcript.txt`. These are raw results, not manually approved subtitles. See [Files and exports](outputs.md). Continue with [Optional correction](optional-correction.md) or directly [Source review & export](source-review.md). Save a checkpoint before stopping; [Saved work](saved-work.md) explains restart behavior.
 
