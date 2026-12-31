@@ -31,7 +31,9 @@
 #gui-recordings { display: grid; gap: .5rem; margin-top: 1.5rem; }
 .gui-recording { background: var(--gui-surface); color: inherit; border: 1px solid var(--gui-line); border-radius: .5rem; text-align: start; display: grid; gap: .35rem; font-size: .8rem; }
 .gui-recording span { font-weight: 400; font-size: .75rem; }
-#gui-add-audio.drop-ready { outline: 3px dashed var(--gui-accent); outline-offset: 3px; }
+#gui-queue-drop { display: flow-root; overflow-wrap: anywhere; border-radius: .6rem; }
+#gui-queue-drop.drop-ready { outline: 3px dashed var(--gui-accent); outline-offset: -3px; background: var(--gui-soft); }
+#gui-project-selector strong { font-weight: 400; }
 #gui-project-selector { width: 100%; margin: 0; text-align: start; overflow-wrap: anywhere; }
 #gui-project-picker {
   box-sizing: border-box; width: min(34rem, 95vw); max-height: 88vh;

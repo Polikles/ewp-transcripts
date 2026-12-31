@@ -33,7 +33,11 @@ pauseQueue.hidden = true;
 const pauseQueueStatus = document.createElement("p");
 pauseQueueStatus.setAttribute("role", "status");
 pauseQueueStatus.id = "transcription-pause-status";
-document.querySelector("#start-queue").after(pauseQueue, pauseQueueStatus);
+const queueActions = document.createElement("div");
+queueActions.id = "transcription-queue-actions";
+const startQueue = document.querySelector("#start-queue");
+startQueue.before(queueActions, pauseQueueStatus);
+queueActions.append(startQueue, pauseQueue);
 
 async function savePausedQueue(state) {
   if (queuePauseSaving || !automaticRecoveryReady || workspaceRestoreBusy || workspaceAutosaveBusy) return;

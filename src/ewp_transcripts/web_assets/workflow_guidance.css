@@ -231,3 +231,21 @@
 .gui-preference { font-weight: 400; }
 .gui-preference input { width: auto; }
 @media (max-width: 36rem) { .gui-personalization-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Keep each planned result next to its inputs and processing choices. */
+#operation-summary .plan-total { grid-column: 1 / -1; margin-top: .5rem; }
+.plan-table td:first-child { width: 42%; min-width: 13rem; overflow-wrap: anywhere; }
+.plan-table td:first-child small { display: block; font-weight: 600; margin-top: .45rem; }
+.plan-table :is(.gui-filename,.plan-output) { font-size: .9em; }
+.plan-table td { vertical-align: middle; }
+#transcription-queue-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-block: .8rem; }
+#transcription-queue-actions button { min-block-size: 2.8rem; margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.gui-workbench :is(.actions, .stage-queue-controls, .workspace-primary-actions, .review-control-line) > :is(button,.feedback-anchor) {
+  box-sizing: border-box; max-inline-size: 100%; min-inline-size: 0;
+}
+.gui-workbench :is(.actions,.stage-queue-controls,.workspace-primary-actions,.feedback-anchor) button {
+  max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;
+}
+.gui-workbench main :is(p.field-hint, .help p, .help li, .notice, .stage-queue-summary, #gui-stage-instructions p) {
+  text-align: justify; text-align-last: start; hyphens: auto; overflow-wrap: anywhere;
+}

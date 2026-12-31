@@ -380,22 +380,30 @@ def main():
               window.chrome.webview.postMessage=message=>{
                 if(message.type==='pick-media')respond(message,['pick.wav']);
               };
-              const target=document.getElementById('gui-add-audio');
+              const zone=document.querySelector("#gui-queue-drop");
               const dataTransfer=new DataTransfer();
               for (const name of ['episode-A.wav','episode-B.wav','odcinek ż.mp4'])
                 dataTransfer.items.add(new File(['fixture'],name));
               const options={bubbles:true,cancelable:true,dataTransfer};
-              for (const type of ['dragover','drop'])
-                target.dispatchEvent(new DragEvent(type,options));
+              window.tryDrop=selector=>{
+                const target=zone.querySelector(selector);
+                target.dispatchEvent(new DragEvent('dragover',options));
+                if (!zone.classList.contains('drop-ready')) throw Error("No drop feedback");
+                target.dispatchEvent(new DragEvent('drop',options));
+              };
+              tryDrop("h2");
             }""")
-            page.wait_for_function("()=>received.length===1")
+            page.wait_for_function("()=>received.length===1 && !guiMediaImportBusy")
+            for n, selector in enumerate(("#gui-recordings", "#gui-add-audio"), start=2):
+                page.evaluate("s=>tryDrop(s)", selector)
+                page.wait_for_function("n=>received.length===n&&!guiMediaImportBusy", arg=n)
             page.locator("#gui-add-audio").click()
-            page.wait_for_function("()=>received.length===2")
+            page.wait_for_function("()=>received.length===4")
             assert page.evaluate("received.map(group=>group.map(f=>f.name))") == [
-                ["episode-A.wav", "episode-B.wav", "odcinek ż.mp4"],
+                *[["episode-A.wav", "episode-B.wav", "odcinek ż.mp4"]] * 3,
                 ["pick.wav"],
             ]
-            assert not page.locator("#gui-add-audio.drop-ready").count()
+            assert not page.locator("#gui-queue-drop.drop-ready").count()
             assert "/api/v1/selected-media/upload" not in operations
         elif args.phase == "rejection":
             paths = []
@@ -502,12 +510,25 @@ def main():
                 "#operation-status"
             ).inner_text()
             assert page.locator(".plan-table .gui-filename").count() == 14
+            rows = page.locator(".plan-table tbody tr")
+            assert rows.count() == len(expected)
+            assert not page.locator("#operation-summary .result-card").count()
+            for index, title in enumerate(titles, start=6):
+                row = rows.nth(index)
+                assert row.locator(".plan-job-name").get_attribute("title") == title.stem
+                assert (
+                    row.locator(".plan-output").get_attribute("title")
+                    == title.stem + "_results.json"
+                )
+                assert row.locator(".gui-filename").get_attribute("title") == title.name
+                assert len(row.locator(".plan-output").inner_text()) <= 54
             assert not page.locator(".gui-media-progress").count()
             close_ready("mixed-episodes")
             page.reload()
             ready()
             assert page.evaluate(sizes) == expected
             assert page.evaluate("collectSavedGuiPlans().length") == len(expected)
+            assert rows.count() == len(expected)
             assert not page.locator("#workflow input[name=confirmed]").is_checked()
         elif args.phase == "race":
             sources = [args.root / name for name in ["s2e01-A.wav", "s2e01-B.wav"]]

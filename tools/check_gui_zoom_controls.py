@@ -29,12 +29,32 @@ def check_stage_layout(page, reset):
                         issues = page.evaluate("""async()=>{
                             await document.fonts.ready;
                             const issues=[];
+                            const pause=document.querySelector('#pause-transcriptions');
+                            pause.hidden=false;
+                            const selector='main button, #gui-sidebar button';
+                            const visible=[...document.querySelectorAll(selector)]
+                              .filter(el=>el.checkVisibility({visibilityProperty:true}) &&
+                                  !el.closest('details:not([open])'))
+                              .map(el=>[el,el.getBoundingClientRect()])
+                              .filter(([,b])=>b.width && b.height);
+                            for (const [i,[btn,a]] of visible.entries()) {
+                              for(const [other,b] of visible.slice(i+1)){
+                                if(btn.closest("section")!==other.closest("section")) continue;
+                                if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 &&
+                                   Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)
+                                  issues.push(["overlap",btn.id||btn.innerText,other.id||other.innerText]);
+                              }
+                            }
+                            const project=document.querySelector('#gui-project-selector strong');
+                            if(getComputedStyle(project).fontWeight!=="400")
+                              issues.push("project weight");
                             if(document.documentElement.scrollWidth>innerWidth+1)
                               issues.push("page overflow");
                             for(const el of document.querySelectorAll('#gui-stage-nav button'))
                               if(el.scrollWidth>el.clientWidth+1) issues.push("nav overflow");
                             const rows='.actions,.stage-queue-controls,.review-control-line,'+
-                              '.credential-store-secondary,.provider-connection-check';
+                              '.credential-store-secondary,.provider-connection-check,'+
+                              '#transcription-queue-actions';
                             for(const row of document.querySelectorAll(rows)){
                               let prev=null;
                               for(let el of row.children){

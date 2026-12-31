@@ -88,32 +88,56 @@ function showSummary(kind, result, operation = {}) {
   const count = operation.speaker_count ?? (document.querySelector("#workflow-speaker-auto").checked ? "auto" : document.querySelector("#workflow-speaker-count").value);
   const speakers = count === "auto" ? "Automatically" : count;
   const language = selected === "auto" ? "Auto-detect" : selected;
-  let entries;
-  if (kind === "inspect") entries = [["Episodes", result.episodes?.length ?? 0], ["Files", result.discovery?.files?.length ?? 0], ["Skipped", result.discovery?.skipped?.length ?? 0]];
-  else {
-    const jobs = result.jobs || [], identities = jobs.map(job => job.job_id).join(", ");
-    const outputs = jobs.map(job => shortName(job.outputs?.results || job.existing_result?.path)).join(", ");
-    entries = [["Jobs", identities ? `${jobs.length} — ${identities}` : jobs.length], ["Output", outputs || "—"]];
-  }
-  entries.push(["Recording language", `${language} *`], ["Speakers", `${speakers} **`]);
-  for (const [label, value] of entries) {
-    const card = document.createElement("div"); card.className = "result-card";
-    const heading = document.createElement("strong"); heading.textContent = label;
-    card.append(heading, String(value)); summary.append(card);
+  if (kind === "inspect") {
+    const entries = [
+      ["Episodes", result.episodes?.length ?? 0], ["Files", result.discovery?.files?.length ?? 0],
+      ["Skipped", result.discovery?.skipped?.length ?? 0],
+      ["Recording language", `${language} *`], ["Speakers", `${speakers} **`]
+    ];
+    for (const [label, value] of entries) {
+      const card = document.createElement("div"); card.className = "result-card";
+      const heading = document.createElement("strong"); heading.textContent = label;
+      card.append(heading, String(value)); summary.append(card);
+    }
+  } else {
+    const total = document.createElement("div"), heading = document.createElement("strong");
+    total.className = "plan-total";
+    heading.textContent = "Jobs";
+    total.append(heading, ` · ${result.jobs?.length || 0}`);
+    summary.append(total);
   }
   if (kind === "dry-run" && result.jobs?.length) {
     const table = document.createElement("table"); table.className = "queue-table plan-table";
-    table.innerHTML = "<thead><tr><th>Source files</th><th>Decision</th><th>Warnings</th><th>Recording language</th><th>Speakers</th></tr></thead>";
+    table.innerHTML = "<thead><tr><th>Jobs</th><th>Decision</th><th>Warnings</th><th>Recording language</th><th>Speakers</th></tr></thead>";
     const body = document.createElement("tbody");
-    for (const job of result.jobs) {
-      const episode = result.inspection?.episodes?.find(item => item.job_id === job.job_id);
+    const episodes = new Map((result.inspection?.episodes || []).map(item => [item.job_id, item]));
+    for (const [index, job] of result.jobs.entries()) {
+      const episode = episodes.get(job.job_id);
       const files = episode?.sources?.map(source => source.fingerprint?.filename).filter(Boolean) || [];
       const row = document.createElement("tr");
       const rowLanguage=job.gui_language ?? selected,rowSpeakers=job.gui_speaker_count ?? count;
-      for (const value of [files, job.decision, job.warnings?.map(warning => warning.code).join(", ") || "None", `${rowLanguage==="auto" ? "Auto-detect" : rowLanguage} *`, `${rowSpeakers==="auto" ? "Automatically" : rowSpeakers} **`]) {
+      const task = document.createElement("td");
+      const name = document.createElement("strong");
+      name.className = "plan-job-name";
+      name.dataset.guiContent = "true";
+      name.title = job.job_id;
+      name.textContent = `${index+1}. ${shortRecordingName(job.job_id,48)}`;
+      task.append(name);
+      const sources = document.createElement("small");
+      sources.textContent = "Source files";
+      task.append(sources);
+      appendRecordingNames(task, files.length ? files : ["—"]);
+      const output = document.createElement("small"), filename = document.createElement("span");
+      output.textContent = "Output";
+      filename.className = "plan-output";
+      filename.dataset.guiContent = "true";
+      filename.title = shortName(job.outputs?.results || job.existing_result?.path);
+      filename.textContent = shortRecordingName(filename.title,54);
+      task.append(output, filename);
+      row.append(task);
+      for (const value of [job.decision, job.warnings?.map(warning => warning.code).join(", ") || "None", `${rowLanguage==="auto" ? "Auto-detect" : rowLanguage} *`, `${rowSpeakers==="auto" ? "Automatically" : rowSpeakers} **`]) {
         const cell = document.createElement("td");
-        if (value === files && files.length) appendRecordingNames(cell, files);
-        else cell.textContent = value === files ? "—" : value;
+        cell.textContent = value;
         row.append(cell);
       }
       body.append(row);

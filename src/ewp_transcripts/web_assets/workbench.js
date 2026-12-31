@@ -241,16 +241,21 @@ function installGuiShell() {
   const addAudio = document.createElement("button"); addAudio.type = "button";
   addAudio.id = "gui-add-audio"; addAudio.textContent = "Add files";
   addAudio.title = "Drop recordings or saved results here, or click to choose files.";
-  addAudio.addEventListener("dragover", event => {
+  const dropZone = document.createElement("div");
+  dropZone.id = "gui-queue-drop";
+  dropZone.addEventListener("dragover", event => {
     if (!event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
-    event.dataTransfer.dropEffect = addAudio.disabled || guiBatchBusy ? "none" : "copy";
-    addAudio.classList.toggle("drop-ready", event.dataTransfer.dropEffect === "copy");
+    const available = !addAudio.disabled && !guiBatchBusy && !guiMediaImportBusy;
+    event.dataTransfer.dropEffect = available ? "copy" : "none";
+    dropZone.classList.toggle("drop-ready", available);
   });
-  addAudio.addEventListener("dragleave", () => addAudio.classList.remove("drop-ready"));
-  addAudio.addEventListener("drop", event => {
+  dropZone.addEventListener("dragleave", event => {
+    if (!dropZone.contains(event.relatedTarget)) dropZone.classList.remove("drop-ready");
+  });
+  dropZone.addEventListener("drop", event => {
     event.preventDefault();
-    addAudio.classList.remove("drop-ready");
+    dropZone.classList.remove("drop-ready");
     const files = Array.from(event.dataTransfer?.files || []);
     if (files.length && !addAudio.disabled && !guiBatchBusy) {
       showGuiStage("workspace");
@@ -260,7 +265,8 @@ function installGuiShell() {
   addAudio.disabled = nativeMediaButton.disabled;
   new MutationObserver(() => { addAudio.disabled = nativeMediaButton.disabled; }).observe(nativeMediaButton, {attributes:true, attributeFilter:["disabled"]});
   addAudio.addEventListener("click", () => { if (nativeMediaButton.disabled) return; showGuiStage("workspace"); nativeMediaButton.click(); });
-  navigation.append(document.querySelector("#compatibility"), queueTitle, addAudio, recordings, tools);
+  dropZone.append(queueTitle, addAudio, recordings);
+  navigation.append(document.querySelector("#compatibility"), dropZone, tools);
   main.prepend(nav);
   main.before(navigation);
   const context = document.createElement("div");

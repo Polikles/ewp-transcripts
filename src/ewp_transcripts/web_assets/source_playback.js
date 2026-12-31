@@ -37,7 +37,7 @@ playbackAudio.addEventListener("timeupdate", () => {
 });
 stopAtBlock.addEventListener("change", () => { stopTime = null; });
 playbackAudio.addEventListener("emptied", () => { stopTime = null; });
-document.querySelector("#gui-recordings").after(sourcePlayback);
+document.querySelector("#gui-queue-drop").after(sourcePlayback);
 
 function rememberPlaybackPosition() {
   if (!sourcePlaybackKey || !playbackAudio.getAttribute("src")) return;

@@ -5,7 +5,7 @@ projectSelector.type = "button";
 projectSelector.id = "gui-project-selector";
 projectSelector.setAttribute("aria-haspopup", "dialog");
 projectSelector.innerHTML = '<span>Project</span>: <strong data-gui-content></strong>';
-document.querySelector("#gui-add-audio").previousElementSibling.before(projectSelector);
+document.querySelector("#gui-queue-drop").before(projectSelector);
 function updateProjectSelector() {
   const name = activeWorkspaceName || defaultWorkspaceName();
   projectSelector.querySelector("strong").textContent = shortRecordingName(name, 34);

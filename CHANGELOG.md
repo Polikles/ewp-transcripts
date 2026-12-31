@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Drop recordings on the entire queue. Show the planned sources, output and choices for each job in its own row. Separate queue actions, wrap controls, justify descriptions and use normal weight for the project name.
+
 - Keep words without a resolved speaker in transcript exports, subtitles and review. Use a distinct editable label and show how many words need checking instead of failing after ASR.
 
 ## 0.31.0 — 2026-12-30 (internal Windows test build)
