@@ -30,6 +30,47 @@ from ewp_transcripts.web_server import (
 from ewp_transcripts.web_workflows import GuiWorkflowController
 
 
+def test_queue_edits_do_not_decode_media_or_bypass_output_checks(tmp_path):
+    from ewp_transcripts.config import ApplicationConfig
+    from ewp_transcripts.web_jobs import GuiTranscriptionQueue
+
+    path = tmp_path / "lecture.mp4"
+    path.write_bytes(b"fixture")
+    result = tmp_path / "lecture_results.json"
+    queue = GuiTranscriptionQueue(config=ApplicationConfig())
+    plan = Mock(side_effect=AssertionError("Must not decode audio again"))
+    handler = SimpleNamespace(
+        server=SimpleNamespace(
+            gui_workflows=GuiWorkflowController(dry_run_service=plan),
+            gui_transcriptions=queue,
+        )
+    )
+    try:
+        job = queue.stage(
+            path,
+            tmp_path,
+            planned_job_id="lecture",
+            planned_result_path=str(result),
+            source_sha256=sha256_file(path),
+        )
+        opts = dict(confirmed=True, language="en", speaker_count=1)
+        opts["updated_at"] = job.model_dump(mode="json")["updated_at"]
+        change = LocalGuiRequestHandler._change_transcription_options
+        edited = change(handler, job.job_id, opts)
+        assert edited.source_sha256 == job.source_sha256 and edited.speaker_count == 1
+        opts["updated_at"] = edited.model_dump(mode="json")["updated_at"]
+        result.touch()
+        with pytest.raises(ValueError, match="output changed"):
+            change(handler, job.job_id, opts)
+        result.unlink()
+        path.unlink()
+        with pytest.raises(ValueError, match="recording path changed"):
+            change(handler, job.job_id, opts)
+        plan.assert_not_called()
+    finally:
+        queue.close()
+
+
 def test_theme_bootstrap_is_synchronous_before_styles_and_application() -> None:
     config = WebConfiguration.create(port=8765)
     page = dispatch_get(config, server_port=8765, host="127.0.0.1:8765", target="/")

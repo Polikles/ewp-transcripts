@@ -2824,6 +2824,10 @@ guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotow
 
 for (const [en,pl] of [
   ["Stereo channels differ. Automatic speaker detection was used for this recording.", "Kanały stereo różnią się. W tym nagraniu zastosowano automatyczne wykrywanie mówców."],
+  ["Pause task", "Wstrzymaj zadanie"],
+  ["ON HOLD", "WSTRZYMANO"],
+  ["Keep this recording on hold until you choose Retry.", "Zadanie pozostanie wstrzymane do wybrania opcji „Ponów”."],
+  ["The recording path changed. Check the original files.", "Ścieżka nagrania zmieniła się. Sprawdź pliki źródłowe."],
   ["Job settings", "Ustawienia zadania"],
   ["Save settings", "Zapisz ustawienia"],
   ["Grouped tracks use one speaker per file.", "W odcinku wielościeżkowym każdy plik odpowiada jednemu mówcy."],
@@ -2832,7 +2836,7 @@ for (const [en,pl] of [
   ["Saving these settings does not start the queue.", "Zapisanie ustawień nie uruchomi kolejki."],
   ["Checking the sources and output…", "Sprawdzam źródła i plik wynikowy…"],
   ["This job has changed or already started. Refresh the queue.", "Zadanie zostało zmienione lub już się rozpoczęło. Odśwież kolejkę."],
-  ["Cancel this cloud job before changing its settings.", "Anuluj zadanie chmurowe przed zmianą ustawień."],
+  ["Pause this cloud job before changing its settings.", "Wstrzymaj zadanie chmurowe przed zmianą ustawień."],
   ["Could not verify the new settings. Check the original files and plan again.", "Nie udało się potwierdzić nowych ustawień. Sprawdź pliki źródłowe i ponownie zaplanuj zadanie."],
   ["The sources or output changed. Remove this job and plan it again.", "Zmieniły się źródła lub wynik. Usuń zadanie z kolejki i zaplanuj je ponownie."],
   ["Retry with the saved settings. Local jobs rejoin an active queue. Otherwise start or resume the queue.", "Ponów z zapisanymi ustawieniami. Lokalne zadanie wróci do aktywnej kolejki. W pozostałych przypadkach uruchom lub wznów kolejkę."]

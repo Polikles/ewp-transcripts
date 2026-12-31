@@ -2832,7 +2832,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                     if path.endswith("/options"):
                         job = self._change_transcription_options(identifier, document)
                     elif path.endswith("/cancel"):
-                        job = queue.cancel(identifier)
+                        job = queue.cancel(identifier, waiting_only=document.get("hold") is True)
                     else:
                         job = queue.retry(
                             identifier, resume_local=document.get("resume_local") is True
@@ -4009,7 +4009,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
     def _change_transcription_options(
         self, identifier: str, document: dict[str, Any]
     ) -> GuiTranscriptionJob:
-        """Replan using only existing paths and verify the source and output before commit."""
+        """Edit only options. Dispatch verifies all original hashes under file locks."""
         queue = self.server.gui_transcriptions
         previous = next((job for job in queue.jobs() if job.job_id == identifier), None)
         if (
@@ -4025,37 +4025,25 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
             raise ValueError("Confirm the new language and speaker count.")
         workflows = self.server.gui_workflows
         language, speakers = workflows.resolve_transcription_options(document)
-        request: dict[str, Any] = {
-            "path": previous.input_path,
-            "output_directory": previous.output_directory,
-            "project_audio": previous.project_audio,
-            "language": language.value,
-            "speaker_count": speakers,
-            "speech": previous.speech.model_dump(mode="json"),
-            "selected_streams": previous.selected_streams,
-        }
-        if previous.group_sources:
-            request.update(
-                group_paths=list(previous.group_sources), group_id=previous.planned_job_id
-            )
-        if previous.recording_id:
-            request["recording_id"] = previous.recording_id
-        operation = workflows.run("dry-run", request)
-        if operation.status != "completed" or not operation.result:
-            raise ValueError(
-                "Could not verify the new settings. Check the original files and plan again."
-            )
-        preview = plan_snapshot(request, operation.result)
-        sources = previous.group_sources or {previous.input_path: previous.source_sha256}
-        if (
-            preview.sources != sources
-            or len(preview.jobs) != 1
-            or preview.jobs[0].job_id != previous.planned_job_id
-            or preview.jobs[0].decision != "process"
-            or preview.jobs[0].outputs is None
-            or str(preview.jobs[0].outputs.results) != previous.planned_result_path
-        ):
-            raise ValueError("The sources or output changed. Remove this job and plan it again.")
+        # Language and speaker count do not change the stored source selection or
+        # destination. Do not decode a long stereo recording again while editing.
+        try:
+            root = workflows.resolve_allowed_path(previous.output_directory, directory=True)
+            result = Path(previous.planned_result_path)
+            if (
+                result.parent != asr_directory(root, previous.project_audio)
+                or result.exists()
+                or result.is_symlink()
+            ):
+                raise ValueError(
+                    "The sources or output changed. Remove this job and plan it again."
+                )
+            for raw in previous.group_sources or {previous.input_path: previous.source_sha256}:
+                path = workflows.resolve_allowed_path(raw)
+                if path != Path(raw) or not path.is_file():
+                    raise ValueError("The recording path changed. Check the original files.")
+        except OSError as error:
+            raise ValueError("The recording path changed. Check the original files.") from error
         return queue.update_options(previous, language=language, speaker_count=speakers)
 
     def _restore_workspace_terminal_jobs(

@@ -83,6 +83,7 @@ class GuiTranscriptionJob(BaseModel):
     # None denotes an earlier flat-output job. Both boolean values use project folders.
     project_audio: bool | None = Field(default=None, strict=True, exclude_if=lambda v: v is None)
     audio_retention_failed: bool = Field(default=False, exclude_if=lambda v: not v)
+    on_hold: bool = Field(default=False, exclude_if=lambda v: not v)
     stereo_auto: bool = Field(default=False, exclude_if=lambda v: not v)
     unassigned_words: int = Field(default=0, ge=0, exclude_if=lambda v: not v)
     source_sha256: str = ""
@@ -413,12 +414,14 @@ class GuiTranscriptionQueue:
             self._ready.notify()
         return count
 
-    def cancel(self, job_id: str) -> GuiTranscriptionJob:
+    def cancel(self, job_id: str, *, waiting_only: bool = False) -> GuiTranscriptionJob:
         """Cancel waiting work immediately or request a safe checkpoint from its worker."""
         with self._lock:
             job = self._jobs.get(job_id)
             if job is None:
                 raise ValueError("Queue job does not exist")
+            if waiting_only and job.status not in {"staged", "queued"}:
+                raise ValueError("This job has changed or already started. Refresh the queue.")
             if job.status in {"staged", "queued"}:
                 status = "cancelled"
             elif job.status in {"running", "cancel_requested"}:
@@ -429,7 +432,9 @@ class GuiTranscriptionQueue:
                 status = "cancel_requested"
             else:
                 raise ValueError("Only waiting or running jobs can be cancelled")
-            job = job.model_copy(update={"status": status, "updated_at": datetime.now(UTC)})
+            job = job.model_copy(
+                update={"status": status, "on_hold": waiting_only, "updated_at": datetime.now(UTC)}
+            )
             self._jobs[job_id] = job
             return job
 
@@ -452,7 +457,7 @@ class GuiTranscriptionQueue:
             ):
                 raise ValueError("This job has changed or already started. Refresh the queue.")
             if job.status == "queued" and job.speech.provider == "openrouter":
-                raise ValueError("Cancel this cloud job before changing its settings.")
+                raise ValueError("Pause this cloud job before changing its settings.")
             if job.group_sources and speaker_count != job.speaker_count:
                 raise ValueError("Grouped tracks use one speaker per file.")
             if not isinstance(language, LanguageMode) or (
@@ -485,6 +490,7 @@ class GuiTranscriptionQueue:
                 update={
                     "job_id": str(uuid4()),
                     "status": "staged",
+                    "on_hold": False,
                     "created_at": now,
                     "updated_at": now,
                     "error": None,

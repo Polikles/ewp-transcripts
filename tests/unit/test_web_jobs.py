@@ -1196,11 +1196,14 @@ def test_waiting_options_and_cancel_edit_retry_preserve_active_local_order(tmp_p
         assert changed.status == "queued"
         with pytest.raises(ValueError, match="changed"):
             queue.update_options(waiting, language=LanguageMode.AUTO, speaker_count="auto")
-        cancelled = queue.cancel(second.job_id)
+        with pytest.raises(ValueError, match="already started"):
+            queue.cancel(first.job_id, waiting_only=True)
+        cancelled = queue.cancel(second.job_id, waiting_only=True)
+        assert cancelled.on_hold
         edited = queue.update_options(cancelled, language=LanguageMode.POLISH, speaker_count=1)
         assert edited.status == "cancelled"
         retry = queue.retry(second.job_id, resume_local=True)
-        assert retry.status == "queued" and retry.job_id != second.job_id
+        assert retry.status == "queued" and retry.job_id != second.job_id and not retry.on_hold
         assert [j.job_id for j in queue.jobs()] == [third.job_id, retry.job_id, first.job_id]
         release.set()
         assert wait_for_terminal(queue).status == "completed"

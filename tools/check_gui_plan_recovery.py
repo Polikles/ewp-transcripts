@@ -247,6 +247,7 @@ def main():
             row = page.locator("#transcription-jobs .queue-job-actions")
             change = row.locator(".edit-queue-options")
             assert change.inner_text() == "Ustawienia zadania"
+            assert row.locator("button").nth(1).inner_text() == "Wstrzymaj zadanie"
             row.locator("button").nth(1).click()
             page.wait_for_function("()=>guiQueueJobs[0]?.status==='cancelled'")
             change.click()
@@ -259,6 +260,7 @@ def main():
                 !document.querySelector('#queue-job-options button').disabled""")
             assert not dialog.count(), dialog.inner_text()
             assert page.evaluate("guiQueueJobs[0].status") == "cancelled"
+            assert page.locator(".gui-job-status").first.inner_text() == "WSTRZYMANO"
             assert page.evaluate("guiQueueJobs[0].speaker_count") == 1
             assert page.evaluate("guiQueueJobs[0].language") == "en"
             row.locator("button").nth(1).click()

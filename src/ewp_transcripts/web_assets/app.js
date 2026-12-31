@@ -228,6 +228,7 @@ function advanceQueueJob(job) {
   void openStageQueueItem(job,"semantic-review");
 }
 function queueJobStatusLabel(job) {
+  if (job.status === "cancelled" && job.on_hold) return "ON HOLD";
   if (job.status === "completed") return queueJobFinished(job) ? "Workflow completed" : "ASR completed";
   return job.status === "cancel_requested" ? "CANCELLATION REQUESTED" : job.status.toUpperCase();
 }
@@ -314,13 +315,14 @@ function addJobActions(job, action) {
   if (["staged", "queued", "running", "cancel_requested", "failed", "cancelled"].includes(job.status)) {
     const retry = ["failed", "cancelled"].includes(job.status);
     const button = document.createElement("button"); button.type = "button";
-    button.textContent = retry ? "Retry" : job.status === "cancel_requested" ? "Cancellation requested…" : "Cancel task";
-    button.title = retry ? "Retry with the saved settings. Local jobs rejoin an active queue. Otherwise start or resume the queue." : "Cancellation waits for the current processing stage to return. Final publication cannot be cancelled.";
+    const hold = ["staged","queued"].includes(job.status);
+    button.textContent = retry ? "Retry" : hold ? "Pause task" : job.status === "cancel_requested" ? "Cancellation requested…" : "Cancel task";
+    button.title = hold ? "Keep this recording on hold until you choose Retry." : retry ? "Retry with the saved settings. Local jobs rejoin an active queue. Otherwise start or resume the queue." : "Cancellation waits for the current processing stage to return. Final publication cannot be cancelled.";
     button.disabled = job.status === "cancel_requested";
     button.addEventListener("click", async () => { button.disabled = true; try {
       const resume = retry && job.speech?.provider !== "openrouter" && queuePauseState === "ready" &&
         guiQueueJobs.some(other => ["queued","running"].includes(other.status));
-      const response = await queuePost(`/api/v1/transcriptions/${retry ? "retry" : "cancel"}`, {job_id:job.job_id, resume_local:resume});
+      const response = await queuePost(`/api/v1/transcriptions/${retry ? "retry" : "cancel"}`, {job_id:job.job_id, resume_local:resume, hold});
       if (retry && guiActiveJobId === job.job_id) guiActiveJobId = response.job.job_id;
       if (typeof resetGuiCloudConsent === "function") resetGuiCloudConsent();
       jobsSignature = ""; await refreshJobs();
@@ -490,7 +492,7 @@ async function refreshJobs() {
     statusText.textContent = queueJobStatusLabel(job);
     status.append(statusText, renderRuntimeProgress(job));
     const identity = document.createElement("td");
-    if (job.status === "completed" && job.result_path) identity.append(sourceSelectionCheckbox(job), " ");
+    if (job.status === "completed" && job.result_path) status.append(sourceSelectionCheckbox(job));
     {const hint=document.createElement("small"); hint.className="queue-asr-model"; hint.dataset.guiContent="true";
       hint.textContent=job.speech?.provider === "openrouter" ? `OpenRouter · ${job.speech.model}`
         : `ASR · ${job.asr_model_name || (job.speech?.local_model !== "configured" && job.speech?.local_model) || guiUiText("Configured local model (default)")}`;

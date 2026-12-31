@@ -144,7 +144,7 @@ def main():
             "()=>guiQueueJobs.find(j=>j.planned_job_id==='fixture')?.status==='running'"
         )
         waiting = page.locator("#transcription-jobs tbody tr").filter(has_text="cancel-waiting ·")
-        waiting.get_by_role("button", name="Cancel task", exact=True).click()
+        waiting.get_by_role("button", name="Pause task", exact=True).click()
         page.wait_for_function(
             "()=>guiQueueJobs.find(j=>j.planned_job_id==='cancel-waiting')?.status==='cancelled'"
         )

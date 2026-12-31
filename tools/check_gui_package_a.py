@@ -83,8 +83,8 @@ def main() -> None:
             running = page.locator("#transcription-jobs tbody tr").filter(has_text="runme.wav")
             page.locator("#start-queue").click()
             expect(running.locator(".gui-job-status")).to_have_text("RUNNING")
-            waiting.get_by_role("button", name="Cancel task", exact=True).click()
-            expect(waiting.locator(".gui-job-status")).to_have_text("CANCELLED")
+            waiting.get_by_role("button", name="Pause task", exact=True).click()
+            expect(waiting.locator(".gui-job-status")).to_have_text("ON HOLD")
             running.get_by_role("button", name="Cancel task", exact=True).click()
             expect(running.locator(".gui-job-status")).to_have_text("CANCELLATION REQUESTED")
             for locale in ("en", "pl"):
