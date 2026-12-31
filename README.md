@@ -13,6 +13,10 @@ use the same tools in my production pipeline.
 
 ## Current status
 
+The **0.31.4 internal Windows update** clarifies active project removal and simplifies queue
+controls. The [export guide](docs/gui/outputs.md) explains how to export selected recordings
+before or after manual verification.
+
 The **0.31.3 internal Windows update** adds stereo fallback for local single-speaker jobs,
 faster queue edits, removal from the project list, long-path handling and TXT paragraphs.
 The [transcription guide](docs/gui/transcribe.md) covers speaker attribution and review.

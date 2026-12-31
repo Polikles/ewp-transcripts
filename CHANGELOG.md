@@ -4,6 +4,14 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.4 — 2026-12-31 (internal Windows test build)
+
+- Identify the open project before removal and open an empty project on dismissal without a spurious unsaved-changes prompt. Report deletion of the save separately from retained working files and unavailable save folders.
+- Put the checkbox to the left of the completed status. Click either the box or the status to select a recording.
+- Keep LLM actions in Optional correction. Add Select all and Deselect all in correction and review. Show how many selected recordings have the required saved correction before exporting a subset.
+- Export a mixed batch from available LLM corrections and remaining ASR results, or export only verified manual revisions. Validate revision type and base for every file and ignore audit files when finding saved revisions.
+- Update the English and Polish offline guides, including two speakers sharing one mono track.
+
 ## 0.31.3 — 2026-12-31 (internal Windows test build)
 
 - Compare stereo channels for a local single-speaker recording. Use one channel for dual mono and automatic speaker handling for distinct or ambiguous channels. Show the fallback on the completed job.
