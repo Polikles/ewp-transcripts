@@ -13,6 +13,10 @@ use the same tools in my production pipeline.
 
 ## Current status
 
+The **0.31.3 internal Windows update** adds stereo fallback for local single-speaker jobs,
+faster queue edits, removal from the project list, long-path handling and TXT paragraphs.
+The [transcription guide](docs/gui/transcribe.md) covers speaker attribution and review.
+
 The **0.31.2 internal Windows update** speeds up subtitle exports for long, continuous
 speaker turns. It includes the 0.31.1 fixes for missing speakers in exports and review,
 one row per planned job and changes to waiting jobs.

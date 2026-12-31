@@ -4,6 +4,15 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.3 — 2026-12-31 (internal Windows test build)
+
+- Compare stereo channels for a local single-speaker recording. Use one channel for dual mono and automatic speaker handling for distinct or ambiguous channels. Show the fallback on the completed job.
+- Pause waiting jobs and reserve cancellation for running work. Save language and speaker count without decoding the recording again. Keep the final source check under the file lock. Move raw export selection to the Status column.
+- Remove projects from the project list even when recordings are missing. Confirm cleanup and protect shared files, originals, ASR results and exports.
+- Allow for Windows path length, long Unicode names, output suffixes and temporary files.
+- Break long transcript TXT turns into paragraphs. Flag an isolated, unattributed Polish Amara.org closing credit after a long pause and omit it from raw derivatives. Preserve the canonical text, manual review and verified exports.
+- Update the English and Polish offline guides for speaker attribution, job settings, exports and project removal.
+
 ## 0.31.2 — 2026-12-31 (internal Windows test build)
 
 - Speed up SRT, WebVTT and styled subtitle exports for long, continuous turns. Preserve the existing scoring, speaker labels and timing rules.
