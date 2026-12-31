@@ -1,6 +1,6 @@
 # Current tasks and backlog
 
-Updated **2026-12-31** after the 0.31.0 workstation trial. **0.29.13** remains the
+Updated **2026-12-31** after the 0.31.2 workstation trial. **0.29.13** remains the
 [public release](docs/checkpoints/2026-12-17-release-02913-published.md).
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
@@ -14,19 +14,20 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 ## Windows trial follow-up
 
-The [0.31.2 test update](docs/checkpoints/2026-12-31-windows-followup.md) includes
-the intermediate 0.31.1 changes. The owner confirmed adding files while the queue runs,
-the grouping prompt and reopening two pending files on 0.31.0. Test the expanded drop
-area, long plan rows and actions on the affected display. Use a separate project and
-empty output folder to repeat local ASR without reusing a completed result.
+The [0.31.3 test update](docs/checkpoints/2026-12-31-stereo-queue.md) follows the
+[0.31.2 trial](docs/checkpoints/2026-12-31-windows-followup.md). The owner confirmed
+an ASR result with unassigned words now exports. The stereo error was a separate case.
 
-- [x] Preserve unassigned words in exports and review, warn in the queue and keep the
-  original ASR result unchanged. Check long subtitle exports and speaker assignments.
-- [x] Edit language and speaker count on waiting local jobs or after cancellation.
-  Recheck inputs and output, then retry in a live local queue. Keep explicit starts for
-  paused or cloud work. Verify settings after restart.
-- [ ] Confirm the fresh GPU run, default exports, speaker review, pending job changes
-  and subtitle export on the original workstation. Keep the existing project intact.
+- [x] Keep local dual mono on one channel and fall back per job for distinct stereo.
+- [x] Pause waiting jobs and change language and speakers without decoding media on save.
+  Verify original hashes when dispatching. Keep explicit starts for paused and cloud jobs.
+- [x] Move batch selection into Status and allow removal from the saved project list.
+  Check missing recordings, shared copies and retained originals.
+- [x] Account for long output paths, split long TXT turns and explain unresolved speakers.
+  Keep the narrow caption-credit rule separate from the broader music assessment.
+- [ ] Retry the stereo job on the workstation GPU. Check task settings and project removal
+  on disposable work. Verify long TXT, the closing credit, review, playback and subtitle
+  export with new results. Use an empty results directory to repeat a completed recording.
 
 ### 1. Unblock saving and editing
 

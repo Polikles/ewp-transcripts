@@ -1,6 +1,6 @@
 # Roadmap and project work
 
-Updated **2026-12-31** after the first 0.31.0 workstation trial.
+Updated **2026-12-31** after the 0.31.2 workstation trial.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
 The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
 The [implementation checkpoint](checkpoints/2026-12-30-windows-implementation.md) records
@@ -34,7 +34,7 @@ pause after the current recording, explicit resume and external TXT review.
 Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md) and
 [internal changelog](../CHANGELOG.md). The next identifiable build needs a distinct version.
 The next public changelog and English release description must include all changes since
-`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including all internal builds from 0.30.0 through 0.31.2.
+`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including all internal builds from 0.30.0 through 0.31.3.
 
 ## Proposed Windows work sequence
 
@@ -44,8 +44,10 @@ The [0.31.0 internal update](checkpoints/2026-12-30-windows-update.md) adds mana
 storage, export routing, retained audio and deletion with shared-file checks.
 The [0.31.2 follow-up](checkpoints/2026-12-31-windows-followup.md) covers missing speaker
 assignments, long subtitle exports, the full drop area, plan rows, job settings and layout.
-Confirm these changes on the affected display and run a fresh local GPU transcription
-in a separate, empty project destination.
+The [0.31.3 update](checkpoints/2026-12-31-stereo-queue.md) adds stereo fallback, faster
+queue edits, cleanup from the project list, long-path handling and paragraph breaks.
+Retry the affected stereo recording locally. Use an empty project destination when
+repeating a previously completed transcription.
 
 | Order | Work | How to check it |
 | --- | --- | --- |

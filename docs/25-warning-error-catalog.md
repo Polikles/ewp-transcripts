@@ -17,6 +17,7 @@ may still produce a traceback and are not assigned a misleading expected-error c
 | `INPUT_FILENAME_WHITESPACE` | An input filename contains whitespace. | Processing is unchanged, but shell quoting is easier to get wrong. | Quote paths and consider simpler names for automation. |
 | `INPUT_DURATION_MISMATCH` | Grouped sources differ in duration beyond the warning threshold. | Alignment or speaker merging may be incomplete. | Verify that the files belong to one episode. |
 | `CHANNEL_CLASSIFICATION_AMBIGUOUS` | Channel evidence cannot distinguish a safe topology. | Automatic channel selection may omit or duplicate speech. | Inspect the media and select `--channel-mode` explicitly. |
+| `STEREO_SPEAKERS_AUTO` | Local ASR found distinct or ambiguous stereo channels with one speaker selected. | Both channels are used. Automatic speaker handling applies to this recording only. | Check the speaker labels after processing. Confirmed dual mono still uses one channel. |
 | `CHANNEL_MODE_OVERRIDE_IMPLAUSIBLE` | The requested channel mode conflicts with measured audio. | The explicit override is honored but may produce poor output. | Recheck the channel topology before publication. |
 | `AUDIO_CLIPPING` | Samples repeatedly reach the digital ceiling. | Speech recognition may lose clipped phonemes. | Prefer an unclipped source when available. |
 | `AUDIO_LOW_LEVEL` | The analyzed signal is unusually quiet. | ASR and diarization quality may fall. | Verify the source or normalize it outside the immutable workflow. |
@@ -65,7 +66,7 @@ may still produce a traceback and are not assigned a misleading expected-error c
 | `TRANSCRIPT_NORMALIZATION_FAILED` | Engine output cannot form a valid ordered canonical timeline. | No malformed result is published. | Preserve work files and inspect backend output. |
 | `UNSUPPORTED_PIPELINE_SCOPE` | The requested media topology or operation is outside the implemented contract. | The application does not apply an unsafe fallback. | Use a supported workflow or follow the cited roadmap limitation. |
 | `SPEECH_ENGINE_ERROR` | ASR, alignment, or diarization failed or returned invalid data. | No successful canonical result is published. | Check models, GPU/runtime readiness, and retained work logs. |
-| `UNSAFE_OUTPUT_NAME` | A job identifier cannot safely become a filename. | Path traversal or ambiguous output is prevented. | Supply a safe explicit group/job identifier. |
+| `UNSAFE_OUTPUT_NAME` | An identifier is unsafe or the output folder leaves too little room for filenames. | Unsafe paths and overlong derived names are rejected. | Choose a shorter destination or supply a safe group or recording identifier. |
 | `INVALID_EXISTING_RESULT` | Existing output metadata is unreadable or inconsistent. | It is not overwritten or treated as valid. | Move the suspect artifact aside and audit it. |
 | `INVALID_CANONICAL_RESULT` | Canonical JSON is malformed, incompatible, or the selected path is not a file. | Review/export does not operate on an untrusted source. | Select the exact results JSON; never hand-edit it. |
 | `INVALID_REVISION` | A revision is malformed or incompatible with its base/parent. | Wrong-lineage text is not applied or exported. | Supply the exact base and compatible revision. |

@@ -1,10 +1,9 @@
 # Current work — Windows trial follow-up, 2026-12-31
 
-**[0.31.2 Windows update for the next local trial](docs/checkpoints/2026-12-31-windows-followup.md).**
-The 0.31.0 workstation trial confirmed the file picker, Explorer drop on the button,
-grouping prompt, pending files after restart and additions during processing. A completed
-ASR result exposed a missing speaker assignment during export. The new build preserves
-the words, flags them for review and includes the queue, layout and subtitle fixes.
+**[0.31.3 Windows update for the next local trial](docs/checkpoints/2026-12-31-stereo-queue.md).**
+On 0.31.2 the owner confirmed the previous unassigned-speaker export completed. A separate
+stereo input with a fixed speaker count failed. The follow-up changes channel handling,
+job controls, saved-project removal and long lecture exports.
 
 | Version | Status |
 | --- | --- |
@@ -13,6 +12,7 @@ the words, flags them for review and includes the queue, layout and subtitle fix
 | [0.31.0](docs/checkpoints/2026-12-30-windows-update.md) | Internal Windows update from `a3dfc53`. Built in WSL. Installer and packaged desktop self-tests passed on Windows. |
 | [0.31.1](docs/checkpoints/2026-12-31-windows-followup.md) | Intermediate local build from `ce9a57d`. Superseded before delivery. |
 | [0.31.2](docs/checkpoints/2026-12-31-windows-followup.md) | Internal update from `fc40b06`, including faster subtitle partitioning for long turns. |
+| [0.31.3](docs/checkpoints/2026-12-31-stereo-queue.md) | Local test update from `cc2c95c` for direct use from 0.31.2. |
 
 ## Resume point
 
@@ -34,7 +34,7 @@ and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 ## Workstation and delivery
 
 - Compile only in the workstation's WSL VM. Use Windows for native checks and keep the
-  installed 0.31.0 as a comparison. Record the tested code and environment for each result.
+  installed 0.31.2 as a comparison. Record the tested code and environment for each result.
 - Use isolated synthetic data or working copies of published podcast material. Preserve the
   source dataset. Keep restricted course content and identifying data out of Git, CI, public
   materials and external services. Use provider doubles without paid API calls.
