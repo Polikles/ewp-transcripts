@@ -26,6 +26,21 @@ An editable draft is a checkpoint. Apply in the GUI saves and validates it. Save
 
 ## Formats
 
+Transcript TXT starts a new paragraph after a pause of at least 2.5 seconds, five sentences
+or 120 words. It preserves the word order and labels speaker changes. EwP shortens long
+output names and adds a short identifier. If the folder itself is too deep, choose a shorter
+output path before starting the queue.
+
+### Closing caption credit
+
+ASR can invent the Polish credit “Napisy stworzone przez społeczność Amara.org”. Raw exports
+omit it only when it is the entire final segment, without speakers or overlap and separated
+from all earlier text by at least five seconds. The queue reports the time. The original
+`*_results.json` and manual review keep the text. Listen before removing the line in review.
+Exporting a verified revision respects your decision.
+
+### Choosing a format
+
 TXT is readable text. SRT and VTT are timed subtitles; choose those needed by the publishing platform. YTT is YouTube srv3 with speaker colors from the selected palette. HTML provides the available synchronized transcript export; platform rendering and optional media integration are separate from recognition. Select formats offered for the current source/revision/translation; the same options are not necessarily meaningful in every command.
 
 Editing section/block splits serve human correction. Subtitle generation uses timed words and subtitle layout rules, not one cue per editor block. Export cannot invent timing for an untimed cloud response. Check the publishing platform's actual rendering, especially color profiles, before publication.

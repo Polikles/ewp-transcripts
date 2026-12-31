@@ -85,18 +85,34 @@ this export and then choose formats. [Files and exports](outputs.md).
 
 Start queue processes staged jobs sequentially, skipping completed ASR. Percentage and phases are approximate activity indicators; elapsed time is shown without needing ETA. The spinning gear means work is in progress. A completed ASR row continues to correction/source review; it does not mark the entire workflow finished.
 
-Use **Job settings** to change the language and speaker count before processing starts.
-Choose **1** for a single lecturer to skip local speaker diarization. Grouped tracks use one
-speaker per file. **Save settings** checks the plan and the files. A waiting job can start
-with its previous settings during this check. Cancel the job first to prevent this.
+### Pausing and editing a job
 
-**Cancel task** cancels a waiting job immediately. A running job stops at a safe boundary.
-After cancellation, edit the settings and choose **Retry**. A local job rejoins a running
-queue. Otherwise start or resume the queue. Cancel a waiting cloud job before editing.
-Confirm upload and costs again before starting it. Removing a queue entry keeps published files.
+Choose **Pause task** to keep a waiting recording on hold until you choose **Retry**.
+Open **Job settings**, change the language or speaker count and choose **Save settings**.
+You can also edit a waiting local job directly until processing begins. Saving checks paths
+without repeating audio analysis. EwP verifies source content against the plan before starting.
+Grouped episodes use one speaker per file.
 
-If a word has no identifiable speaker, EwP keeps the text and timing. Listen to blocks
-marked **Unassigned speaker** during manual review and choose the correct speaker.
+**Retry** returns a local job to a running queue. Start or resume the queue if it is idle.
+Pause a waiting cloud job before editing and confirm the upload and costs again before starting.
+**Cancel task** stops a running job at a safe checkpoint.
+
+### One speaker and two channels
+
+Choose **1** for a single lecturer. Local ASR compares stereo channels. For mono or two nearly
+identical channels (dual mono), it processes one channel and skips speaker diarization.
+If the channels differ or the comparison is inconclusive, EwP uses both and switches this
+recording to automatic speaker detection. The job shows the change. Other jobs keep their settings.
+
+### Unassigned speaker
+
+When a word has no speaker, EwP checks the segment speaker and the list of active speakers.
+If it cannot identify one person, it keeps the words and timing under **Unassigned speaker**.
+The queue reports how many words need checking. Play the block in manual review and choose the
+speaker. A missing speaker label alone says nothing about the accuracy of the words.
+
+Use the checkbox in the **Status** column to select a completed recording for raw batch export.
+See the [trailing caption rule](outputs.md).
 
 By default successful ASR writes `*_results.json`, `*_segments.json` and `*_transcript.txt`. These are raw results, not manually approved subtitles. See [Files and exports](outputs.md). Continue with [Optional correction](optional-correction.md) or directly [Source review & export](source-review.md). Save a checkpoint before stopping; [Saved work](saved-work.md) explains restart behavior.
 

@@ -26,6 +26,22 @@ Edytowalny szkic jest punktem zapisu. Zatwierdź lub Zastosuj w GUI zapisuje i s
 
 ## Formaty
 
+W transkrypcji TXT pusta linia oddziela akapity po pauzie co najmniej 2,5 sekundy, po pięciu
+zdaniach lub przy granicy 120 słów. EwP zachowuje kolejność słów i oznacza zmianę mówcy.
+Przy długich nazwach skraca część nazwy pliku wynikowego i dodaje krótki identyfikator.
+Jeśli sam katalog jest zbyt głęboki, wybierz krótszą ścieżkę przed uruchomieniem kolejki.
+
+### Dopisek na końcu nagrania
+
+Model może dopisać zdanie „Napisy stworzone przez społeczność Amara.org”. EwP pomija je
+w surowych eksportach tylko wtedy, gdy jest to cały ostatni fragment bez mówcy i bez nakładania
+głosów, oddzielony co najmniej pięcioma sekundami od poprzedniego tekstu. Komunikat w kolejce
+wskazuje czas. Oryginalny plik `*_results.json` i tekst do korekty zachowują ten fragment.
+Odsłuchaj go i usuń dopisek z korekty, jeżeli go nie słychać. Eksport zatwierdzonej wersji
+zawsze uwzględnia Twoją decyzję.
+
+### Wybór pliku
+
 TXT zawiera czytelny tekst. SRT i VTT to napisy z czasami; wybierz format wymagany przez miejsce publikacji. YTT to YouTube srv3 z kolorami mówców z wybranej palety. HTML udostępnia dostępny zsynchronizowany eksport transkrypcji; prezentacja na platformie i opcjonalne podłączenie mediów są osobne od rozpoznania. Wybieraj formaty oferowane dla obecnego źródła, rewizji lub tłumaczenia. Nie każdy format ma zastosowanie do każdego polecenia.
 
 Podział sekcji i bloków edytora służy ręcznej korekcie. Generator napisów korzysta z czasów słów i reguł układu, a nie z zasady jeden blok edytora = jeden napis. Eksport nie wymyśli czasów dla odpowiedzi chmurowej bez znaczników słów. Przed publikacją sprawdź rzeczywiste wyświetlanie, zwłaszcza palety, na docelowej platformie.

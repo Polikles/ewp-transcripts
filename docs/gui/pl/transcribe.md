@@ -85,20 +85,34 @@ korekty dla tego eksportu, a potem wybór formatów. [Pliki i eksporty](outputs.
 
 Uruchom kolejkę przetwarza przygotowane zadania po kolei, pomijając ukończone ASR. Procent i etapy są orientacyjnymi wskaźnikami aktywności; czas, który upłynął, jest widoczny bez ETA. Obracająca się zębatka oznacza pracę w toku. Po zakończeniu ASR przejdź do korekty lub weryfikacji źródła. Nie oznacza to jeszcze zakończenia całego procesu pracy.
 
-**Ustawienia zadania** pozwalają zmienić język i liczbę mówców przed rozpoczęciem zadania.
-Jeśli nagranie zawiera wyłącznie głos jednego wykładowcy, wybierz **1**. Lokalny ASR pominie
-wtedy etap rozróżniania mówców. Dla połączonych ścieżek liczba mówców wynika z liczby plików.
-Wybierz **Zapisz ustawienia**. EwP sprawdzi plan i pliki. Edytowane zadanie lokalne może
-w tym czasie wystartować z dotychczasowymi ustawieniami. Aby temu zapobiec, najpierw je anuluj.
+### Wstrzymywanie i zmiana ustawień
 
-**Anuluj zadanie** zatrzymuje oczekującą pozycję od razu, a rozpoczętą w bezpiecznym punkcie.
-Po anulowaniu możesz zmienić ustawienia i wybrać **Ponów**. Zadanie lokalne wróci do aktywnej
-kolejki. Jeśli kolejka nie pracuje, uruchom ją lub wznów. Oczekujące zadanie chmurowe najpierw
-anuluj. Ponowny start wymaga potwierdzenia wysyłki i kosztów. Usunięcie wiersza z kolejki
-zachowuje opublikowane pliki.
+Wybierz **Wstrzymaj zadanie**, aby nagranie zaczekało na swoją kolej do czasu wybrania **Ponów**.
+Otwórz **Ustawienia zadania**, zmień język lub liczbę mówców i wybierz **Zapisz ustawienia**.
+Zadanie lokalne możesz też edytować bez wstrzymywania, dopóki jeszcze się nie rozpoczęło.
+Zapis sprawdza ścieżki bez ponownego analizowania dźwięku. Przy starcie EwP jeszcze raz sprawdzi
+zgodność plików z planem. W połączonym odcinku każda ścieżka odpowiada jednemu mówcy.
 
-Jeżeli nie uda się przypisać słów do mówcy, EwP zachowa tekst i czas słów. Sprawdź w korekcie
-ręcznej fragmenty opisane jako **Nieustalony mówca** i wybierz właściwą osobę po odsłuchaniu.
+**Ponów** przywraca zadanie lokalne do działającej kolejki. Jeżeli kolejka stoi, uruchom ją lub
+wznów. Zadanie chmurowe wstrzymaj przed edycją. Przed startem ponownie potwierdź wysyłkę i koszty.
+**Anuluj zadanie** dotyczy trwającego przetwarzania. Zatrzymanie nastąpi w bezpiecznym punkcie.
+
+### Jeden mówca i dwa kanały
+
+Dla wykładu jednej osoby wybierz **1**. Przy lokalnym ASR EwP porównuje kanały stereo.
+Dla mono i dwóch niemal identycznych kanałów (dual mono) przetwarza jeden kanał bez rozdzielania
+mówców. Dla różnych lub niejednoznacznych kanałów używa obu i przełącza to nagranie na tryb
+automatyczny. Informację o zmianie znajdziesz przy zadaniu. Pozostałe nagrania zachowują swoje ustawienia.
+
+### Nieustalony mówca
+
+Gdy słowo nie ma przypisanej osoby, EwP sprawdza oznaczenie fragmentu i listę aktywnych mówców.
+Jeśli nie da się ustalić jednej osoby, zachowuje tekst i czas pod etykietą **Nieustalony mówca**.
+To sygnał do sprawdzenia fragmentu. Liczbę takich słów znajdziesz przy wyniku w kolejce.
+W korekcie ręcznej odtwórz blok i wybierz właściwą osobę. Sam brak etykiety nie świadczy o błędzie rozpoznania słów.
+
+Pole wyboru do zbiorczego eksportu surowych wyników znajdziesz w kolumnie **Stan**.
+Zobacz też [regułę dla końcowego dopisku o napisach](outputs.md).
 
 Udane ASR domyślnie zapisuje `*_results.json`, `*_segments.json` i `*_transcript.txt`. To surowe wyniki, a nie ręcznie zatwierdzone napisy. Zobacz [Pliki i eksporty](outputs.md). Przejdź do [Opcjonalnej korekty](optional-correction.md) albo od razu do [Weryfikacji i eksportu źródła](source-review.md). Przed zatrzymaniem zapisz stan; wznowienie opisuje [Zapisana praca](saved-work.md).
 

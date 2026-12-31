@@ -105,6 +105,11 @@ JSON obszaru zawiera odwołania, hashe, opcje i tożsamość etapów, a nie bajt
 
 ## 4. Sprawdź porządkowanie przed usunięciem
 
+Kliknij nazwę projektu nad kolejką i wybierz **Usuń projekt** przy właściwym wpisie. Możesz
+usunąć również wpis niedostępny z powodu brakujących nagrań. **Usuń projekt i jego pliki**
+obejmuje też nieużywane przez inne zapisy kopie w katalogu `.ewp-gui-sources/media`, jeśli
+EwP potwierdzi ich położenie i zawartość. Pliki wskazane bezpośrednio w Eksploratorze pozostają na dysku.
+
 Przed usunięciem zapisu wykonaj kopie wyeksportowanych transkrypcji i tłumaczeń. Sprawdź nazwę projektu w oknie potwierdzenia. Po zatwierdzeniu program usuwa zapis, powiązane z nim pliki pośrednie (także szkice i rewizje) oraz dźwięk wyodrębniony z wideo. Zachowuje źródła, wyniki ASR i eksporty. Potwierdzenie usunięcia aktywnego projektu zamyka jego kolejkę.
 
 Program sprawdza powiązania w znanych katalogach zapisów. Przy współdzielonym pliku wyświetla jego nazwę i nazwę innego zapisu. Gdy nie może sprawdzić wszystkich zapisów, pozostawia pliki robocze na dysku. Usuwa tylko rozpoznane, niezmienione pliki programu. Pliki w starszych i własnych lokalizacjach pozostają na dysku. Kopie zapisów poza znanymi katalogami sprawdź samodzielnie.
