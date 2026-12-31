@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.2 — 2026-12-31 (internal Windows test build)
+
 - Speed up SRT, WebVTT and styled subtitle exports for long, continuous turns. Preserve the existing scoring, speaker labels and timing rules.
 
 ## 0.31.1 — 2026-12-31 (internal Windows test build)

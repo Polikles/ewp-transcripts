@@ -13,8 +13,9 @@ use the same tools in my production pipeline.
 
 ## Current status
 
-The **0.31.1 internal Windows update** keeps words without an identified speaker in
-exports and review, separates planned jobs and allows changes to waiting jobs.
+The **0.31.2 internal Windows update** speeds up subtitle exports for long, continuous
+speaker turns. It includes the 0.31.1 fixes for missing speakers in exports and review,
+one row per planned job and changes to waiting jobs.
 
 The **0.31.0 internal Windows build** adds project switching, confirmation for grouped speaker
 tracks, drag and drop, and retained video audio for review. New workspaces can use format 6.
