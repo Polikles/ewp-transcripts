@@ -254,9 +254,14 @@
 .gui-workbench main :is(p.field-hint, .help p, .help li, .notice, .stage-queue-summary, #gui-stage-instructions p) {
   text-align: justify; text-align-last: start; hyphens: auto; overflow-wrap: anywhere;
 }
-#transcription-jobs .queue-table td > input[data-source-batch-job] {
-  display: block; margin: .55rem 0 0; width: 1.15rem; height: 1.15rem;
+#transcription-jobs .completed-recording-selection {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: start; gap: .45rem; cursor: pointer; margin: 0; font-weight: inherit;
 }
+#transcription-jobs .completed-recording-selection input {
+  margin: .1rem 0 0; width: 1.05rem; height: 1.05rem; cursor: pointer;
+}
+#transcription-jobs .completed-recording-selection .gui-job-status { white-space: normal; }
 #transcription-jobs .queue-table :is(.notice, .field-hint) {
   text-align: start; padding: .5rem; font-size: .9em;
 }

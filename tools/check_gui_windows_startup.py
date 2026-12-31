@@ -183,6 +183,17 @@ def main():
         page.wait_for_function(
             "()=>guiQueueJobs.find(j=>j.planned_job_id==='cancel-active')?.status==='cancelled'"
         )
+        for language in ("pl", "en"):
+            page.locator("#gui-locale").select_option(language)
+            checkbox = row.locator("[data-source-batch-job]")
+            status = row.locator(".gui-job-status")
+            expect(checkbox).to_be_visible()
+            box, text = checkbox.bounding_box(), status.bounding_box()
+            assert box["x"] + box["width"] < text["x"]
+            assert box["y"] < text["y"] + text["height"]
+            assert text["y"] < box["y"] + box["height"]
+            status.click()
+            assert checkbox.is_checked() == (language == "pl")
         assert len(polls) >= 7, len(polls)
         assert not errors and not external, (errors, external)
         page.screenshot(path=str(args.output / "completed-queue.png"), full_page=True)

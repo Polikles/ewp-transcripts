@@ -490,9 +490,16 @@ async function refreshJobs() {
     status.className = `status-${job.status}`;
     const statusText = document.createElement("span"); statusText.className = "gui-job-status";
     statusText.textContent = queueJobStatusLabel(job);
-    status.append(statusText, renderRuntimeProgress(job));
+    const progress = renderRuntimeProgress(job);
+    if (job.status === "completed" && job.result_path) {
+      const label = document.createElement("label"), details = document.createElement("span");
+      label.className = "completed-recording-selection";
+      label.title = guiUiText("Select completed recording");
+      details.append(statusText, progress);
+      label.append(sourceSelectionCheckbox(job), details);
+      status.append(label);
+    } else status.append(statusText, progress);
     const identity = document.createElement("td");
-    if (job.status === "completed" && job.result_path) status.append(sourceSelectionCheckbox(job));
     {const hint=document.createElement("small"); hint.className="queue-asr-model"; hint.dataset.guiContent="true";
       hint.textContent=job.speech?.provider === "openrouter" ? `OpenRouter · ${job.speech.model}`
         : `ASR · ${job.asr_model_name || (job.speech?.local_model !== "configured" && job.speech?.local_model) || guiUiText("Configured local model (default)")}`;
