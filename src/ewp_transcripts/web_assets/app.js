@@ -502,6 +502,12 @@ async function refreshJobs() {
     const output = document.createElement("td");
     output.textContent = (job.error ? job.error.code : shortName(job.result_path || job.planned_result_path));
     output.title = job.result_path || job.planned_result_path;
+    if (job.stereo_auto) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = "Stereo channels differ. Automatic speaker detection was used for this recording.";
+      identity.append(note);
+    }
     if (job.unassigned_words) {
       const warning = document.createElement("p");
       warning.className = "notice";

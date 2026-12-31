@@ -2823,6 +2823,7 @@ guiPolish.set("Check the ASR result and the export details before retrying.", "P
 guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotować tekstu transkrypcji do eksportu.");
 
 for (const [en,pl] of [
+  ["Stereo channels differ. Automatic speaker detection was used for this recording.", "Kanały stereo różnią się. W tym nagraniu zastosowano automatyczne wykrywanie mówców."],
   ["Job settings", "Ustawienia zadania"],
   ["Save settings", "Zapisz ustawienia"],
   ["Grouped tracks use one speaker per file.", "W odcinku wielościeżkowym każdy plik odpowiada jednemu mówcy."],

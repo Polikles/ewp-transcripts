@@ -288,6 +288,67 @@ def test_transcribe_routes_automatic_count_to_diarization_pipeline(
     assert called == ["diarized"]
 
 
+@pytest.mark.parametrize(
+    ("mode", "expected"),
+    [
+        (ChannelMode.DUAL_MONO, "single"),
+        (ChannelMode.MIXED_STEREO, "auto"),
+        (ChannelMode.AMBIGUOUS, "auto"),
+        (ChannelMode.SPLIT_SPEAKERS, "split"),
+    ],
+)
+def test_one_speaker_stereo_routing_is_per_recording(tmp_path, monkeypatch, mode, expected):
+    base = _inspection(tmp_path)
+    episode = base.episodes[0]
+    original = episode.sources[0]
+    processing = ChannelMode.DUAL_MONO if mode is ChannelMode.AMBIGUOUS else mode
+    stereo = original.model_copy(
+        update={
+            "stream": original.stream.model_copy(update={"channels": 2}),
+            "channel_mode": processing,
+            "channel_classification": ChannelClassification(
+                original_channels=2,
+                detected_mode=mode,
+                processing_mode=processing,
+                selected_channel_index=0 if processing is ChannelMode.DUAL_MONO else None,
+            ),
+        }
+    )
+    monkeypatch.setattr(
+        application,
+        "inspect_episode",
+        lambda *args, **kwargs: episode.model_copy(update={"sources": (stereo,)}),
+    )
+    config = _config(tmp_path)
+
+    def pipeline(item, reservation, workspace, **kwargs):
+        src = item.sources[0]
+        if expected == "single":
+            assert kwargs["config"].diarization.speaker_count == 1
+            assert src.channel_classification.selected_channel_index == 0
+        else:
+            assert kwargs["config"].diarization.speaker_count == "auto"
+            assert src.channel_classification.selected_channel_index is None
+            assert item.warnings[-1].code == "STEREO_SPEAKERS_AUTO"
+            if expected == "auto":
+                assert src.channel_mode is ChannelMode.MIXED_STEREO
+        return _matching_result(reservation)
+
+    for name, kind in (
+        ("run_diarization_pipeline", "auto"),
+        ("run_single_speaker_pipeline", "single"),
+        ("run_source_speaker_pipeline", "split"),
+    ):
+        monkeypatch.setattr(
+            application, name, pipeline if expected == kind else lambda *a, **k: pytest.fail()
+        )
+    outcome = transcribe_one(
+        base.discovery.input_path, config=config, output_directory=tmp_path / "output"
+    )
+    assert outcome.stereo_auto == (expected != "single")
+    assert config.diarization.speaker_count == 1
+
+
 def _config(tmp_path: Path) -> ApplicationConfig:
     return ApplicationConfig(
         diarization=DiarizationConfig(speaker_count=1),

@@ -44,6 +44,7 @@ from ewp_transcripts.discovery import (
 )
 from ewp_transcripts.doctor import run_doctor
 from ewp_transcripts.domain import (
+    ApplicationWarning,
     DiscoveryResult,
     DoctorResult,
     DryRunResult,
@@ -63,7 +64,7 @@ from ewp_transcripts.domain.canonical import (
     load_canonical_result,
 )
 from ewp_transcripts.domain.correction import CorrectionProvider
-from ewp_transcripts.domain.enums import ChannelMode, JobStateStatus, PlanDecision
+from ewp_transcripts.domain.enums import ChannelMode, JobStateStatus, PlanDecision, WarningCode
 from ewp_transcripts.domain.errors import (
     AmbiguousJobIdError,
     ApplicationError,
@@ -207,6 +208,7 @@ class TranscriptionOutcome:
     exports: ExportOutcome | None = None
     run_id: UUID | None = None
     elapsed_ms: int | None = None
+    stereo_auto: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -1596,6 +1598,54 @@ def discover(
     )
 
 
+def _stereo_policy(episode: EpisodeInspection, config: ApplicationConfig) -> EpisodeInspection:
+    """Keep true dual mono on one channel. Never drop unconfirmed stereo content."""
+    if (
+        config.speech.provider != "local"
+        or config.diarization.speaker_count != 1
+        or len(episode.sources) != 1
+    ):
+        return episode
+    source = episode.sources[0]
+    channels = source.channel_classification
+    if source.stream.channels != 2 or channels.detected_mode not in {
+        ChannelMode.AMBIGUOUS,
+        ChannelMode.MIXED_STEREO,
+        ChannelMode.SPLIT_SPEAKERS,
+    }:
+        return episode
+    warnings = list(episode.warnings)
+    if channels.detected_mode is ChannelMode.AMBIGUOUS:
+        # The default ambiguous fallback discards the right channel. Include both.
+        warnings = [w for w in warnings if w.code != WarningCode.CHANNEL_CLASSIFICATION_AMBIGUOUS]
+        channels = channels.model_copy(
+            update={
+                "processing_mode": ChannelMode.MIXED_STEREO,
+                "selected_channel_index": None,
+                "warnings": (),
+            }
+        )
+        source = source.model_copy(
+            update={"channel_mode": channels.processing_mode, "channel_classification": channels}
+        )
+    warnings.append(
+        ApplicationWarning(
+            code=WarningCode.STEREO_SPEAKERS_AUTO,
+            message="Stereo channels differ. Using automatic speaker detection for this recording.",
+            context={"requested_speakers": 1, "detected_mode": channels.detected_mode.value},
+        )
+    )
+    return episode.model_copy(update={"sources": (source,), "warnings": tuple(warnings)})
+
+
+def _episode_config(config: ApplicationConfig, episode: EpisodeInspection) -> ApplicationConfig:
+    if any(w.code == WarningCode.STEREO_SPEAKERS_AUTO for w in episode.warnings):
+        return config.model_copy(
+            update={"diarization": config.diarization.model_copy(update={"speaker_count": "auto"})}
+        )
+    return config
+
+
 def inspect_input(
     input_path: str | Path,
     *,
@@ -1664,7 +1714,10 @@ def inspect_input(
         )
         for episode in episodes
     )
-    return InspectionResult(discovery=discovery, episodes=inspections)
+    return InspectionResult(
+        discovery=discovery,
+        episodes=tuple(_stereo_policy(item, effective_config) for item in inspections),
+    )
 
 
 def dry_run(
@@ -1778,6 +1831,7 @@ def transcribe_one(
     if len(inspected.episodes) != 1:
         raise UnsupportedPipelineScopeError("Single-file transcribe requires exactly one episode")
     episode = inspected.episodes[0]
+    config = _episode_config(config, episode)
     emit_progress(
         progress,
         "inspect",
@@ -1899,7 +1953,7 @@ def transcribe_batch(
             outcome = _transcribe_episode(
                 episode,
                 destination=destination,
-                config=config,
+                config=_episode_config(config, episode),
                 force=force,
                 run_id=job_run_id,
                 asr_factory=asr_factory or _whisperx_asr,
@@ -2147,6 +2201,7 @@ def _process_reservation(
             result_path=result_path,
             exports=exports,
             run_id=state.run_id,
+            stereo_auto=any(w.code == WarningCode.STEREO_SPEAKERS_AUTO for w in episode.warnings),
         )
         succeeded = True
         return outcome

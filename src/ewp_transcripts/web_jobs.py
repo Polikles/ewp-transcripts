@@ -83,6 +83,7 @@ class GuiTranscriptionJob(BaseModel):
     # None denotes an earlier flat-output job. Both boolean values use project folders.
     project_audio: bool | None = Field(default=None, strict=True, exclude_if=lambda v: v is None)
     audio_retention_failed: bool = Field(default=False, exclude_if=lambda v: not v)
+    stereo_auto: bool = Field(default=False, exclude_if=lambda v: not v)
     unassigned_words: int = Field(default=0, ge=0, exclude_if=lambda v: not v)
     source_sha256: str = ""
     group_sources: dict[str, str] = Field(default_factory=dict)
@@ -893,6 +894,7 @@ class GuiTranscriptionQueue:
                     status="completed",
                     result_path=str(outcome.result_path) if outcome.result_path else None,
                     audio_retention_failed=audio_failed,
+                    stereo_auto=getattr(outcome, "stereo_auto", False),
                     unassigned_words=getattr(
                         getattr(outcome, "exports", None), "unassigned_words", 0
                     ),
