@@ -1687,10 +1687,7 @@ def inspect_input(
         # Only bound generated identities. Keep the original media path and name.
         working = effective_config.runtime.work_root.expanduser() / ("0" * 36)
         episodes = tuple(
-            item.model_copy(
-                update={"job_id": fit_stem(working, item.job_id, reserve=32, limit=100)}
-            )
-            for item in episodes
+            item.model_copy(update={"job_id": fit_stem(working, item.job_id)}) for item in episodes
         )
     if recording_id is not None:
         from ewp_transcripts.input_options import recording_identity

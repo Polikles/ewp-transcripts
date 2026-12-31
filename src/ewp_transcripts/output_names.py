@@ -15,7 +15,7 @@ def _units(value: str) -> int:
     return len(value.encode("utf-8"))
 
 
-def fit_stem(directory: Path, stem: str, *, reserve: int = 52, limit: int = 255) -> str:
+def fit_stem(directory: Path, stem: str, *, reserve: int = 52) -> str:
     """Budget for role, version/revision suffixes and the longest publication names."""
     if not stem or stem in {".", ".."} or Path(stem).name != stem or "\x00" in stem:
         raise UnsafeOutputNameError("Invalid output filename")
@@ -23,7 +23,7 @@ def fit_stem(directory: Path, stem: str, *, reserve: int = 52, limit: int = 255)
     if WINDOWS:
         # Count the actual absolute prefix including its separator. MAX_PATH includes NUL.
         available = min(available, 259 - (_units(str(directory.absolute() / "x")) - 1))
-    budget = min(limit, available - reserve)
+    budget = available - reserve
     if _units(stem) <= budget:
         return stem
     suffix = "-" + hashlib.sha256(stem.encode("utf-8")).hexdigest()[:12]
