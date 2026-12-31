@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.1 — 2026-12-31 (internal Windows test build)
+
 - Edit language and speaker count for waiting recordings or after cancellation. Recheck the plan before accepting changes. Retry can rejoin a live local queue. Paused and cloud jobs still require an explicit start or resume.
 
 - Drop recordings on the entire queue. Show the planned sources, output and choices for each job in its own row. Separate queue actions, wrap controls, justify descriptions and use normal weight for the project name.

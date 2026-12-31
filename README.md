@@ -13,6 +13,9 @@ use the same tools in my production pipeline.
 
 ## Current status
 
+The **0.31.1 internal Windows update** keeps words without an identified speaker in
+exports and review, separates planned jobs and allows changes to waiting jobs.
+
 The **0.31.0 internal Windows build** adds project switching, confirmation for grouped speaker
 tracks, drag and drop, and retained video audio for review. New workspaces can use format 6.
 Back up saved work and its files before updating. See the [saved work guide](docs/gui/saved-work.md).
