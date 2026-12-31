@@ -44,11 +44,12 @@ def project(tmp_path, monkeypatch):
         for name in ("default", "custom")
     )
 
-    def save(name, catalog=0, fields=None):
+    def save(name, catalog=0, fields=None, pending=()):
         entry = GuiWorkspaceDocument(
             workspace_id=str(uuid4()),
             name=name,
             current_step="review",
+            pending_media=pending,
             saved_at=datetime.now(UTC),
             fields=fields or {"review-result-path": str(result), "review-project-path": str(root)},
         )
@@ -57,9 +58,14 @@ def project(tmp_path, monkeypatch):
         )
         return entry.workspace_id
 
-    def delete(identifier, name, catalog=0, complete=True):
+    def delete(identifier, name, catalog=0, complete=True, media=False):
         return delete_project_save(
-            controllers[catalog], identifier, name, controllers, complete=complete
+            controllers[catalog],
+            identifier,
+            name,
+            controllers,
+            complete=complete,
+            remove_media_copies=media,
         )
 
     return save, delete, result, audio, index, review
@@ -117,3 +123,32 @@ def test_keep_direct_references_across_catalogs_and_skip_incomplete_checks(proje
     (result.parents[2] / "custom" / "broken.workspace.json").write_text("!")
     assert delete(invalid, "invalid")["incomplete"]
     assert all(item.exists() for item in [audio, index, review, result])
+
+
+def test_project_removal_handles_missing_and_shared_media_without_deleting_originals(project):
+    from ewp_transcripts.storage import preserve_gui_selected_source
+    from ewp_transcripts.web_workspaces import GuiWorkspaceMedia
+
+    save, delete, result, *_ = project
+    root = result.parents[1]
+    fields = {"output-path": str(root)}
+    original = root / "lecture.wav"
+    original.write_bytes(b"synthetic audio")
+    copy, digest = preserve_gui_selected_source(original, output_directory=root, category="media")
+
+    def selection(path):
+        return GuiWorkspaceMedia(path=str(path), source_sha256=digest, name=path.name)
+
+    first = save("one", fields=fields, pending=(selection(copy),))
+    second = save("two", 1, fields, (selection(copy), selection(original)))
+    kept = delete(first, "one", media=True)
+    assert kept["retained"] == [{"name": original.name, "workspaces": ["two"]}]
+    assert copy.exists() and original.exists()
+    assert delete(second, "two", 1, media=True)["removed"] == [original.name]
+    assert original.exists() and not copy.exists()
+    missing = save("offline", fields=fields, pending=(selection(copy),))
+    assert delete(missing, "offline", media=True)["deleted"]
+    copy.write_bytes(b"manually replaced")
+    changed = save("changed", fields=fields, pending=(selection(copy),))
+    assert delete(changed, "changed", media=True)["failed"] == [original.name]
+    assert copy.read_bytes() == b"manually replaced"

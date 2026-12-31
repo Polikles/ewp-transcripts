@@ -109,10 +109,25 @@ projectSelector.addEventListener("click", async () => {
       const active = workspaceKey(item.workspace_id,item.storage_directory) === activeWorkspaceKey;
       button.disabled = active || !item.available;
       if (active) button.setAttribute("aria-current","true");
-      button.onclick = () => void switchGuiProject({
-        workspaceId:item.workspace_id,storageDirectory:item.storage_directory,queueCount:item.queue_count,
-      });
-      list.append(button);
+      const reference = {
+        workspaceId:item.workspace_id, storageDirectory:item.storage_directory, queueCount:item.queue_count,
+        key:workspaceKey(item.workspace_id,item.storage_directory),
+      };
+      button.onclick = () => void switchGuiProject(reference);
+      const row = document.createElement("div"), remove = document.createElement("button");
+      row.className = "saved-project-row";
+      remove.type = "button";
+      remove.textContent = "Remove project";
+      remove.className = "remove-project";
+      remove.setAttribute("aria-label", guiUiText("Remove project") + " · " + item.name);
+      remove.onclick = () => confirmWorkspaceRemoval(reference, item.name, () => row.remove());
+      row.append(button, remove);
+      if (!item.available) {
+        const note = document.createElement("small");
+        note.textContent = "Some project files are unavailable.";
+        row.append(note);
+      }
+      list.append(row);
     }
     projectPickerStatus.textContent = "";
   } catch (error) {

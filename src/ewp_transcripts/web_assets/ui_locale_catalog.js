@@ -2824,6 +2824,8 @@ guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotow
 
 for (const [en,pl] of [
   ["Stereo channels differ. Automatic speaker detection was used for this recording.", "Kanały stereo różnią się. W tym nagraniu zastosowano automatyczne wykrywanie mówców."],
+  ["Remove project", "Usuń projekt"],
+  ["Some project files are unavailable.", "Część plików projektu jest niedostępna."],
   ["Pause task", "Wstrzymaj zadanie"],
   ["ON HOLD", "WSTRZYMANO"],
   ["Keep this recording on hold until you choose Retry.", "Zadanie pozostanie wstrzymane do wybrania opcji „Ponów”."],

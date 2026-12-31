@@ -1820,6 +1820,7 @@ class LocalGuiRequestHandler(BaseHTTPRequestHandler):
                                 for _, _, item in self.server.workspace_catalogs(storage_directory)
                             ),
                             complete=self.server.gui_workspace_locations.complete_for_cleanup(),
+                            remove_media_copies=document.get("remove_media_copies") is True,
                         )
                         if active:
                             recovery.forget()

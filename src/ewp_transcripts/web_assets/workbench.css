@@ -43,7 +43,11 @@
 #gui-project-picker::backdrop { background: rgb(0 0 0 / 35%); }
 #gui-project-picker h2 { margin-top: 0; }
 #saved-project-list { display: grid; gap: .4rem; max-height: 30vh; overflow-y: auto; }
-#saved-project-list button { margin: 0; padding: .65rem; width: 100%; text-align: start; }
+#saved-project-list button { margin: 0; padding: .65rem; width: 100%; text-align: start; min-width: 0; overflow-wrap: anywhere; }
+.saved-project-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: .35rem .65rem; }
+.saved-project-row small { grid-column: 1 / -1; }
+#saved-project-list .remove-project { font-size: .9em; text-align: center; }
+@media (max-width: 36rem) { .saved-project-row { grid-template-columns: 1fr; } }
 #saved-project-list [aria-current] { opacity: 1; background: var(--gui-soft); color: var(--gui-ink); }
 #gui-project-picker [role=status] { overflow-wrap: anywhere; }
 #gui-active-context { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: .8rem 1rem; background: var(--gui-soft); border: 1px solid var(--gui-line); border-radius: .75rem; font-size: .8rem; min-width: 0; }

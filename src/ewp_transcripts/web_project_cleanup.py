@@ -39,6 +39,34 @@ def _results(save: GuiWorkspaceDocument) -> set[tuple[Path, Path]]:
     return pairs
 
 
+def _media_copies(save: GuiWorkspaceDocument) -> dict[Path, str]:
+    """Restrict candidates to recorded, content-addressed GUI imports under the project."""
+    copies: dict[Path, str] = {}
+
+    def add(root: Path, raw: str, digest: str) -> None:
+        path = Path(raw)
+        if (
+            root.is_absolute()
+            and re.fullmatch("[a-f0-9]{64}", digest)
+            and path.parent == root / ".ewp-gui-sources" / "media" / digest
+            and path.name not in {"", ".", ".."}
+        ):
+            copies[path] = digest
+
+    root = Path(str(save.fields.get("output-path", "")))
+    for media in save.pending_media:
+        add(root, media.path, media.source_sha256)
+    jobs = [*save.staged_jobs, *(job.model_dump(mode="json") for job in save.terminal_jobs)]
+    for job in jobs:
+        output = Path(str(job.get("output_directory", "")))
+        add(output, str(job.get("input_path", "")), str(job.get("source_sha256", "")))
+        group = job.get("group_sources")
+        if isinstance(group, dict):
+            for raw, digest in group.items():
+                add(output, str(raw), str(digest))
+    return copies
+
+
 def _paths(data: Any) -> set[Path]:
     if isinstance(data, str) and Path(data).is_absolute():
         return {Path(data).resolve()}
@@ -117,6 +145,7 @@ def delete_project_save(
     catalogs: tuple[GuiWorkspaceController, ...],
     *,
     complete: bool,
+    remove_media_copies: bool = False,
 ) -> dict[str, Any]:
     """Fail closed for unavailable catalogs, changed bytes, links and unknown files."""
     with GuiWorkspaceController._publication_lock:
@@ -131,6 +160,7 @@ def delete_project_save(
         try:
             references = _references(catalogs, target)
             results = sorted(_results(save))
+            copies = _media_copies(save) if remove_media_copies else {}
         except _ERRORS:
             complete = False
         controller.delete(workspace_id)
@@ -150,6 +180,13 @@ def delete_project_save(
             if not audio:
                 receipt(path).unlink(missing_ok=True)
             return True
+
+        for path, digest in copies.items():
+            try:
+                if path.exists() or path.is_symlink():
+                    remove(path, digest, set(), audio=True)
+            except _ERRORS:
+                failed.append(path.name)
 
         for root, result in results:
             try:
