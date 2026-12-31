@@ -217,3 +217,43 @@ def test_latest_revision_selection_does_not_change_raw_export(tmp_path: Path) ->
     assert revised.revision_number == 1
     assert raw.revision_number is None
     assert (tmp_path / "S01E01_transcript.txt").is_file()
+
+
+@pytest.mark.parametrize("active", [[], ["speaker_001", "speaker_002"], ["speaker_002"]])
+def test_unassigned_last_segment_keeps_every_word_in_export_review_and_revision(
+    tmp_path: Path, active: list[str]
+) -> None:
+    from ewp_transcripts.domain.canonical import load_canonical_result
+    from ewp_transcripts.effective_transcript import resolve_effective_transcript
+
+    path = tmp_path / "S01E01_results.json"
+    data = json.loads(EXAMPLE_PATH.read_bytes())
+    first, last = data["transcript"]["segments"]
+    first["words"][0]["speaker_id"] = None
+    last.update(speaker_id=None, active_speaker_ids=active, overlap=len(active) > 1)
+    for word in last["words"]:
+        word["speaker_id"] = None
+    before = json.dumps(data).encode()
+    path.write_bytes(before)
+    base = load_canonical_result(path)
+    timed = resolve_effective_transcript(base)
+    assert [(t.text, t.start_ms, t.end_ms) for t in timed.tokens] == [
+        (w.text, w.start_ms, w.end_ms) for seg in base.transcript.segments for w in seg.words
+    ]
+    assert timed.tokens[0].speaker_id == "speaker_001"
+    assert timed.tokens[-1].speaker_id == ("speaker_002" if len(active) == 1 else "speaker_000")
+    assert set(timed.tokens[-1].active_speaker_ids) == set(active)
+    raw = export_result(path, formats=tuple(ExportFormat))
+    assert raw.unassigned_words == (0 if len(active) == 1 else len(last["words"]))
+    assert len(raw.written) == 6
+    text = (tmp_path / "S01E01_transcript.txt").read_text(encoding="utf-8")
+    assert last["text"] in text
+    assert ("Unassigned speaker" in text) == (len(active) != 1)
+    review = prepare_review_file(path, output_directory=tmp_path / "reviews")
+    revision = apply_review_file(review.path, config=ApplicationConfig())
+    revised = export_result(path, formats=tuple(ExportFormat), revision=revision.revision_path)
+    assert len(revised.written) == 6
+    assert last["text"] in next(p for p in revised.written if p.suffix == ".txt").read_text(
+        encoding="utf-8"
+    )
+    assert path.read_bytes() == before

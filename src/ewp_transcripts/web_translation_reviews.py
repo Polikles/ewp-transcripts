@@ -46,8 +46,17 @@ def _speaker_labels(path: Path, expected_digest: str, *, revision: bool) -> dict
         return {}
     if revision:
         return TranscriptRevision.model_validate_json(data).transcript.speaker_labels
+    from ewp_transcripts.speaker_resolution import resolved_speaker, unassigned_id, unassigned_label
+
     result = CanonicalResult.model_validate_json(data)
-    return {speaker.speaker_id: speaker.speaker_label for speaker in result.speakers}
+    labels = {speaker.speaker_id: speaker.speaker_label for speaker in result.speakers}
+    if any(
+        resolved_speaker(word, segment) is None
+        for segment in result.transcript.segments
+        for word in segment.words
+    ):
+        labels[unassigned_id(result)] = unassigned_label(result)
+    return labels
 
 
 class GuiTranslationReviewController:

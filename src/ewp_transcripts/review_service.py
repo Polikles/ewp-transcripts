@@ -25,38 +25,16 @@ from ewp_transcripts.domain.revision import (
     sha256_file,
     validate_revision_base,
 )
-
-
-def _speaker_id(
-    word: CanonicalWord,
-    *,
-    segment_speaker_id: str | None,
-    fallback_speaker_id: str | None,
-) -> str:
-    speaker_id = word.speaker_id or segment_speaker_id or fallback_speaker_id
-    if speaker_id is None:
-        raise InvalidReviewError(
-            "REVISION_SPEAKER_INVALID",
-            "Canonical word has no unambiguous speaker for review preparation",
-        )
-    return speaker_id
+from ewp_transcripts.speaker_resolution import resolved_speaker, unassigned_id, unassigned_label
 
 
 def _canonical_units(base: CanonicalResult) -> tuple[tuple[CanonicalWord, str], ...]:
-    fallback = base.speakers[0].speaker_id if len(base.speakers) == 1 else None
-    units: list[tuple[CanonicalWord, str]] = []
-    for segment in base.transcript.segments:
-        for word in segment.words:
-            units.append(
-                (
-                    word,
-                    _speaker_id(
-                        word,
-                        segment_speaker_id=segment.speaker_id,
-                        fallback_speaker_id=fallback,
-                    ),
-                )
-            )
+    unknown = unassigned_id(base)
+    units = [
+        (word, resolved_speaker(word, segment) or unknown)
+        for segment in base.transcript.segments
+        for word in segment.words
+    ]
     if not units:
         raise InvalidReviewError(
             "REVISION_ANCHOR_INVALID",
@@ -312,6 +290,10 @@ def prepare_review(
         )
         for start, end in ranges
     )
+    labels = dict(source_revision.transcript.speaker_labels) if source_revision else {}
+    unknown = unassigned_id(base)
+    if source_revision is None and any(speaker == unknown for _, speaker in units):
+        labels[unknown] = unassigned_label(base)
     return TranscriptReview(
         format_version=1,
         header=ReviewHeader(
@@ -328,7 +310,7 @@ def prepare_review(
                 sha256_file(source_revision_path) if source_revision_path else None
             ),
             source_revision_number=(source_revision.revision_number if source_revision else None),
-            speaker_labels=(source_revision.transcript.speaker_labels if source_revision else {}),
+            speaker_labels=labels,
             extensions=(
                 (
                     ReviewExtensionHeader(

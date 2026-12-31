@@ -8,6 +8,7 @@ from pathlib import Path
 from ewp_transcripts.domain.canonical import (
     CanonicalResult,
     CanonicalSegment,
+    CanonicalSpeaker,
     CanonicalTranscript,
     CanonicalWord,
     TimedEventKind,
@@ -17,6 +18,7 @@ from ewp_transcripts.domain.revision import (
     sha256_file,
     validate_revision_base,
 )
+from ewp_transcripts.speaker_resolution import resolved_speaker, unassigned_id, unassigned_label
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,35 +54,36 @@ def resolve_effective_transcript(
 ) -> EffectiveTranscript:
     """Resolve raw words or one compatible full revision into timed runtime tokens."""
 
-    canonical_words = tuple(word for segment in base.transcript.segments for word in segment.words)
-    context_by_word_id = {
-        word.word_id: (segment.overlap, segment.active_speaker_ids, segment.kind)
-        for segment in base.transcript.segments
-        for word in segment.words
-    }
     if revision is None:
+        unknown = unassigned_id(base)
         return EffectiveTranscript(
             language=base.transcript.language,
             tokens=tuple(
                 EffectiveToken(
                     token_id=word.word_id,
                     text=word.text,
-                    speaker_id=word.speaker_id or _segment_speaker(base, word.word_id),
+                    speaker_id=resolved_speaker(word, segment) or unknown,
                     source_word_ids=(word.word_id,),
                     start_ms=word.start_ms,
                     end_ms=word.end_ms,
                     timing_source=word.timestamp_source,
-                    overlap=context_by_word_id[word.word_id][0],
-                    active_speaker_ids=tuple(sorted(context_by_word_id[word.word_id][1])),
-                    kind=context_by_word_id[word.word_id][2],
+                    overlap=segment.overlap,
+                    active_speaker_ids=tuple(sorted(segment.active_speaker_ids)),
+                    kind=segment.kind,
                 )
-                for word in canonical_words
+                for segment in base.transcript.segments
+                for word in segment.words
             ),
         )
     if base_path is None:
         raise ValueError("base_path is required when resolving a revision")
     validate_revision_base(revision, base, base_sha256=sha256_file(base_path))
-    by_id = {word.word_id: word for word in canonical_words}
+    by_id = {word.word_id: word for segment in base.transcript.segments for word in segment.words}
+    context_by_word_id = {
+        word.word_id: (segment.overlap, segment.active_speaker_ids, segment.kind)
+        for segment in base.transcript.segments
+        for word in segment.words
+    }
     insertion_timings = _resolve_insertion_timings(revision, by_id)
     tokens: list[EffectiveToken] = []
     for token_index, token in enumerate(revision.transcript.tokens):
@@ -171,7 +174,21 @@ def effective_canonical_result(
         for index, (_, group) in enumerate(ordered_groups, start=1)
     )
     transcript = CanonicalTranscript(language=effective.language, segments=segments)
-    return base.model_copy(update={"transcript": transcript})
+    speakers = base.speakers
+    if effective.revision_number is None:
+        unknown = unassigned_id(base)
+        first = next((token for token in effective.tokens if token.speaker_id == unknown), None)
+        if first is not None:
+            speakers = (
+                *speakers,
+                CanonicalSpeaker(
+                    speaker_id=unknown,
+                    speaker_label=unassigned_label(base),
+                    first_seen_ms=first.start_ms,
+                    speaker_source="default",
+                ),
+            )
+    return base.model_copy(update={"transcript": transcript, "speakers": speakers})
 
 
 def _projected_words(group: list[EffectiveToken]) -> tuple[CanonicalWord, ...]:
@@ -202,17 +219,6 @@ def _projected_words(group: list[EffectiveToken]) -> tuple[CanonicalWord, ...]:
         )
         for items in timing_groups
     )
-
-
-def _segment_speaker(base: CanonicalResult, word_id: str) -> str:
-    for segment in base.transcript.segments:
-        if any(word.word_id == word_id for word in segment.words):
-            speaker = segment.speaker_id
-            if speaker is None and len(segment.active_speaker_ids) == 1:
-                speaker = segment.active_speaker_ids[0]
-            if speaker is not None:
-                return speaker
-    raise ValueError(f"Canonical word has no effective speaker: {word_id}")
 
 
 def _effective_group_key(

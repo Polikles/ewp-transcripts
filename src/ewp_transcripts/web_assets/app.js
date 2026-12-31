@@ -394,6 +394,12 @@ async function refreshJobs() {
     const output = document.createElement("td");
     output.textContent = (job.error ? job.error.code : shortName(job.result_path || job.planned_result_path));
     output.title = job.result_path || job.planned_result_path;
+    if (job.unassigned_words) {
+      const warning = document.createElement("p");
+      warning.className = "notice";
+      warning.textContent = `Words without an identified speaker: ${job.unassigned_words}. The text was kept. Check the speaker in manual review.`;
+      output.append(warning);
+    }
     if (job.audio_retention_failed) {
       const warning = document.createElement("p");
       warning.className = "notice";

@@ -44,6 +44,7 @@ from ewp_transcripts.exporters import (
 from ewp_transcripts.output_lock import output_directory_lock
 from ewp_transcripts.platform_runtime import fsync_directory
 from ewp_transcripts.review_discovery import discover_review_results
+from ewp_transcripts.speaker_resolution import unassigned_id
 
 
 class ExportFormat(StrEnum):
@@ -78,6 +79,7 @@ class ExportOutcome:
     skipped: tuple[Path, ...]
     revision_number: int | None = None
     revision_path: Path | None = None
+    unassigned_words: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -187,7 +189,11 @@ def export_result(
         )
         for path, content in rendered:
             _publish_exclusive(path, content)
+        unknown = unassigned_id(result)
         return ExportOutcome(
+            unassigned_words=sum(t.speaker_id == unknown for t in effective.tokens)
+            if selected_revision is None
+            else 0,
             result_version=version,
             written=tuple(path for path, _ in rendered),
             skipped=skipped,

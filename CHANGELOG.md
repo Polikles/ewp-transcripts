@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+- Keep words without a resolved speaker in transcript exports, subtitles and review. Use a distinct editable label and show how many words need checking instead of failing after ASR.
+
 ## 0.31.0 — 2026-12-30 (internal Windows test build)
 
 - Confirm removal of a save and its exclusive intermediate files and extracted audio. List files kept for other saved projects by name. Preserve originals, ASR results, exports and changed or unrecognized files.

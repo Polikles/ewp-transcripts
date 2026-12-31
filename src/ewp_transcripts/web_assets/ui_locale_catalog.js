@@ -783,6 +783,7 @@ function guiPolishDynamicText(text) {
     [/^Inspected (\d+) \/ (\d+) episodes\.\s*(.*)$/, 'Sprawdzono $1 z $2 plików. $3'],
     [/^Copying (.+) into this local GUI session…$/, 'Kopiowanie $1 do lokalnej sesji GUI…'],
     [/^Checking recording: (.+)$/, 'Sprawdzanie nagrania: $1'],
+    [/^Words without an identified speaker: (\d+)\. The text was kept\. Check the speaker in manual review\.$/, 'Liczba słów bez ustalonego mówcy: $1. Tekst zachowano. Sprawdź mówcę w korekcie ręcznej.'],
     [/^Processing (\d+)\/(\d+), please wait…$/, 'Przetwarzanie $1/$2, proszę czekać…'],
     [/^Shared output folder selected: (.+)$/, 'Wybrano wspólny katalog wyników: $1'],
     [/^Generating correction (\d+) of (\d+): (.*)$/, 'Generowanie wstępnej korekty $1 z $2: $3'],
@@ -2817,3 +2818,6 @@ for (const [en, pl] of [
 ]) guiPolish.set(en, pl);
 guiPolishErrorDescriptions.set("GUI_SOURCE_BATCH_INVALID", "Sprawdź zaznaczenie, dostępność wyników i stan partii.");
 guiPolishErrorDescriptions.set("GUI_EXTERNAL_REVIEW_STRUCTURE", "Korekta zewnętrzna zachowuje kolejność i mówców w blokach EwP.");
+
+guiPolish.set("Check the ASR result and the export details before retrying.", "Przed ponowieniem sprawdź wynik ASR i szczegóły eksportu.");
+guiPolish.set("Cannot resolve transcript for export", "Nie udało się przygotować tekstu transkrypcji do eksportu.");

@@ -83,6 +83,7 @@ class GuiTranscriptionJob(BaseModel):
     # None denotes an earlier flat-output job. Both boolean values use project folders.
     project_audio: bool | None = Field(default=None, strict=True, exclude_if=lambda v: v is None)
     audio_retention_failed: bool = Field(default=False, exclude_if=lambda v: not v)
+    unassigned_words: int = Field(default=0, ge=0, exclude_if=lambda v: not v)
     source_sha256: str = ""
     group_sources: dict[str, str] = Field(default_factory=dict)
     selected_streams: dict[str, int] = Field(default_factory=dict)
@@ -836,6 +837,9 @@ class GuiTranscriptionQueue:
                     status="completed",
                     result_path=str(outcome.result_path) if outcome.result_path else None,
                     audio_retention_failed=audio_failed,
+                    unassigned_words=getattr(
+                        getattr(outcome, "exports", None), "unassigned_words", 0
+                    ),
                 )
             except TranscriptionCancelled:
                 if tracker is not None:
@@ -860,7 +864,9 @@ class GuiTranscriptionQueue:
                         "exception_type": type(error).__name__,
                         "cause_type": type(error.__cause__).__name__ if error.__cause__ else "",
                         "action": (
-                            ""
+                            "Check the ASR result and the export details before retrying."
+                            if error.code == "INVALID_CANONICAL_RESULT"
+                            else ""
                             if error.code == "GUI_LOCAL_ASR_MODEL_REQUIRED"
                             or "OpenRouter API key is missing;" in str(error)
                             else "Cloud ASR failed. Check the shared key, credits, selected model, "
