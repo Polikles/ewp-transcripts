@@ -60,7 +60,13 @@ def test_batch_export_selection_raw_corrected_and_missing_candidate(tmp_path, mo
         output_directory=root / "correction-candidates",
         config=ApplicationConfig(),
     )
-    assert candidate.revision_path.is_file()
+    manual_bytes = candidate.revision_path.read_bytes()
+    proposal = json.loads(manual_bytes)
+    proposal["provenance"].update(
+        method="llm",
+        llm=dict(provider="test", model="test", endpoint_kind="mock", prompt_sha256="a" * 64),
+    )
+    candidate.revision_path.write_text(json.dumps(proposal))
     opts = dict(
         formats=["txt", "srt"],
         confirmed=True,
@@ -80,6 +86,29 @@ def test_batch_export_selection_raw_corrected_and_missing_candidate(tmp_path, mo
     folder = tmp_path / ("exports/unverified" if project else "batch-llm-unreviewed-exports")
     assert all(Path(f["written"][0]).parent == folder for f in corrected["items"][0]["formats"])
     assert corrected["items"][1]["error"] == "GUI_BATCH_CANDIDATE_MISSING"
+
+    verified_path = root / "revisions" / candidate.revision_path.name
+    verified_path.parent.mkdir()
+    verified_path.write_bytes(manual_bytes)
+    # An audit file must not displace a saved revision, even with a later name.
+    (verified_path.parent / "S01E01_revision_001_audit.json").write_text("{}")
+    manual = export_selected_results((first, second), source="manual", **opts)
+    assert manual["items"][1]["error"] == "GUI_BATCH_REVIEW_MISSING"
+    assert not manual["items"][1]["formats"]
+    for entry in manual["items"][0]["formats"]:
+        assert Path(entry["written"][0]).parent == tmp_path / "exports"
+    mixed = export_selected_results((first, second), source="unreviewed", **opts)
+    assert [item["source"] for item in mixed["items"]] == ["llm", "asr"]
+    assert all(f["skipped"] for f in mixed["items"][0]["formats"])
+    assert all(f["written"] for f in mixed["items"][1]["formats"])
+
+    # Moving a proposal to the verified folder must not publish it as a manual review.
+    verified_path.write_bytes(candidate.revision_path.read_bytes())
+    wrong = export_selected_results(selected, source="manual", **opts)
+    assert all("error" in f for f in wrong["items"][0]["formats"])
+    candidate.revision_path.write_bytes(manual_bytes)
+    wrong = export_selected_results(selected, source="unreviewed", **opts)
+    assert all("error" in f for f in wrong["items"][0]["formats"])
 
 
 def test_correction_batch_pauses_then_resumes_after_controller_restart(tmp_path):

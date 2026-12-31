@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from pydantic import ValidationError
@@ -124,6 +125,7 @@ def export_result(
     subtitles_config: SubtitlesConfig | None = None,
     generated_at: datetime | None = None,
     revision: Path | str | None = None,
+    required_revision_method: Literal["manual", "llm"] | None = None,
 ) -> ExportOutcome:
     """Generate requested exports atomically from one completed canonical result."""
 
@@ -143,6 +145,10 @@ def export_result(
         results_path=results_path,
         results_sha256=hashlib.sha256(payload).hexdigest(),
     )
+    if required_revision_method and (
+        selected_revision is None or selected_revision.provenance.method != required_revision_method
+    ):
+        raise InvalidRevisionError("Revision does not match the selected export stage")
     # Keep the canonical file and review source intact. Explicit revisions always
     # win, including a reviewer who actually wants to publish the closing credit.
     omit_tail = selected_revision is None and _isolated_caption_credit(result)

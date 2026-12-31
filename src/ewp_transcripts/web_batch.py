@@ -36,6 +36,26 @@ def selected_results(
     return tuple(indexed[job_id] for job_id in supplied)
 
 
+def _batch_source(job: GuiTranscriptionJob, source: str) -> tuple[str, str | None]:
+    if source == "asr":
+        return "asr", None
+    progress = workflow_progress(job)
+    if source == "manual":
+        return "manual", progress.review.path
+    if source == "unreviewed" and not progress.correction.path:
+        return "asr", None
+    return "llm", progress.correction.path
+
+
+def _batch_directory(job: GuiTranscriptionJob, kind: str) -> Path:
+    root = Path(job.output_directory)
+    if kind == "manual":
+        return child(root, "exports")
+    if job.project_audio is not None:
+        return child(child(root, "exports"), "asr" if kind == "asr" else "unverified")
+    return child(root, "batch-asr-exports" if kind == "asr" else "batch-llm-unreviewed-exports")
+
+
 def export_selected_results(
     jobs: tuple[GuiTranscriptionJob, ...],
     *,
@@ -45,35 +65,34 @@ def export_selected_results(
     subtitles: SubtitlesConfig,
     resolve_path: ResolvePath,
 ) -> dict[str, Any]:
-    if source not in ("asr", "llm") or not confirmed:
+    if (
+        not confirmed
+        or not isinstance(source, str)
+        or source not in ("asr", "llm", "unreviewed", "manual")
+    ):
         raise ValueError("Confirm the selected export source.")
     if not isinstance(formats, list) or not 1 <= len(formats) <= len(ExportFormat):
         raise ValueError("Select one or more supported export formats.")
     selected_formats = tuple(dict.fromkeys(ExportFormat(item) for item in formats))
-    folder = "batch-asr-exports" if source == "asr" else "batch-llm-unreviewed-exports"
     # Freeze the candidate paths before writing any files. Each exporter validates base lineage.
-    sources = tuple(
-        (job, workflow_progress(job).correction.path if source == "llm" else None) for job in jobs
-    )
+    sources = tuple((job, *_batch_source(job, source)) for job in jobs)
     items: list[dict[str, Any]] = []
-    for job, candidate in sources:
+    for job, kind, candidate in sources:
         item: dict[str, Any] = {
             "job_id": job.job_id,
             "recording": job.planned_job_id,
+            "source": kind,
             "formats": [],
         }
         items.append(item)
-        if source == "llm" and candidate is None:
-            item["error"] = "GUI_BATCH_CANDIDATE_MISSING"
+        if kind != "asr" and not candidate:
+            item["error"] = (
+                "GUI_BATCH_REVIEW_MISSING" if kind == "manual" else "GUI_BATCH_CANDIDATE_MISSING"
+            )
             continue
         try:
             result_path = resolve_path(job.result_path or "")
-            root = Path(job.output_directory)
-            directory = (
-                child(child(root, "exports"), "asr" if source == "asr" else "unverified")
-                if job.project_audio is not None
-                else root / folder
-            )
+            directory = _batch_directory(job, kind)
             output_path = resolve_path(str(directory), directory=True)
             revision = resolve_path(candidate) if candidate else "none"
         except (OSError, ValueError, ApplicationError):
@@ -87,6 +106,9 @@ def export_selected_results(
                     output_directory=output_path,
                     subtitles_config=subtitles,
                     revision=revision,
+                    required_revision_method=(
+                        "manual" if kind == "manual" else "llm" if kind == "llm" else None
+                    ),
                 )
                 item["formats"].append(
                     {

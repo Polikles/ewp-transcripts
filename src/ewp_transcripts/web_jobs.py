@@ -1072,6 +1072,8 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
         f"{job.planned_job_id}{version_match.group('suffix') or ''}_" if version_match else prefix
     )
 
+    revision_name = re.compile(rf"{re.escape(revision_prefix)}revision_([0-9]{{3,}})\.json")
+
     def first(directory: str, pattern: str) -> str | None:
         locations = [root / directory]
         if job.result_path and directory not in {"exports", "translation-exports"}:
@@ -1082,6 +1084,17 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
                 or candidate_root.is_symlink()
                 or candidate_root.is_junction()
             ):
+                continue
+            if directory in {"revisions", "correction-candidates"}:
+                revisions = [
+                    (int(match[1]), path)
+                    for path in candidate_root.glob(pattern)
+                    if (match := revision_name.fullmatch(path.name))
+                    and path.is_file()
+                    and not path.is_symlink()
+                ]
+                if revisions:
+                    return str(max(revisions)[1])
                 continue
             matches = sorted(
                 path
@@ -1101,8 +1114,8 @@ def workflow_progress(job: GuiTranscriptionJob) -> GuiWorkflowProgress:
     else:
         transcription = GuiWorkflowStage(state="pending")
 
-    correction_path = first("correction-candidates", f"{revision_prefix}revision_*.json")
-    review_path = first("revisions", f"{revision_prefix}revision_*.json")
+    correction_path = first("correction-candidates", "*.json")
+    review_path = first("revisions", "*.json")
     # A verified source export can contain only subtitles (no TXT). Exporter places
     # the canonical version after its role, unlike revision JSON filenames.
     suffix = (version_match.group("suffix") or "") if version_match else ""
