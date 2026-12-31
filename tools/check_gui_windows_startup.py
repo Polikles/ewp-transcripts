@@ -14,6 +14,69 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_source_exports(page, root):
+    def action(stage, name):
+        return page.locator(f'[data-source-stage="{stage}"] [data-source-batch-action="{name}"]')
+
+    def export(kind, label):
+        action("review", kind).click()
+        dialog = page.locator("#source-batch-export-dialog")
+        expect(dialog).to_be_visible()
+        with page.expect_response("**/api/v1/exports/batch") as response:
+            dialog.get_by_role("button", name="Eksportuj zaznaczone nagrania").click()
+        item = response.value.json()["items"][0]
+        assert item["source"] == label
+        assert {entry["format"] for entry in item["formats"]} == {"txt", "srt"}
+        for entry in item["formats"]:
+            assert Path(entry["written"][0]).exists(), item
+        dialog.get_by_role("button", name="Zamknij", exact=True).click()
+
+    page.locator("#gui-locale").select_option("pl")
+    expect(action("workspace", "asr")).to_be_visible()
+    for name in ("llm", "correct"):
+        expect(action("workspace", name)).to_have_count(0)
+    page.locator('[data-gui-stage="correction"]').click()
+    expect(action("correction", "select")).to_have_text("Zaznacz wszystko")
+    action("correction", "select").click()
+    expect(action("correction", "correct")).to_be_enabled()
+    expect(action("correction", "llm")).to_be_disabled()
+    action("correction", "select").click()
+    page.locator('[data-gui-stage="review"]').click()
+    for name in ("llm", "asr"):
+        expect(action("review", name)).to_have_count(0)
+    expect(action("review", "select")).to_have_text("Zaznacz wszystko")
+    action("review", "select").click()
+    expect(action("review", "unreviewed")).to_have_text("Eksport bez ręcznej korekty")
+    expect(action("review", "manual")).to_have_text("Eksport zbiorczy po korekcie")
+    expect(action("review", "manual")).to_be_disabled()
+    export("unreviewed", "asr")
+    page.locator("#stage-queue-review .stage-queue-item button").click()
+    page.locator("#preview-review").click()
+    expect(page.locator("#apply-review")).to_be_enabled()
+    expect(action("review", "manual")).to_be_disabled()
+    page.locator("form:has(#apply-review) input[name=verified]").check()
+    page.locator("#apply-review").click()
+    expect(action("review", "manual")).to_be_enabled()
+    export("manual", "manual")
+    # Seed a synthetic LLM draft without opening a connection to a provider.
+    revision = Path(page.evaluate("appliedRevisionPath"))
+    assert revision.resolve().is_relative_to(root.resolve())
+    data = json.loads(revision.read_text())
+    data["provenance"].update(
+        method="llm",
+        llm=dict(provider="test", model="test", endpoint_kind="mock", prompt_sha256="b" * 64),
+    )
+    candidate = revision.parent.parent / "correction-candidates" / revision.name
+    candidate.parent.mkdir(exist_ok=True)
+    candidate.write_text(json.dumps(data))
+    page.evaluate("()=>refreshJobs()")
+    export("unreviewed", "llm")
+    page.locator('[data-gui-stage="correction"]').click()
+    expect(action("correction", "llm")).to_be_enabled()
+    action("correction", "select").click()
+    expect(action("correction", "llm")).to_be_disabled()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
@@ -197,7 +260,10 @@ def main():
         assert len(polls) >= 7, len(polls)
         assert not errors and not external, (errors, external)
         page.screenshot(path=str(args.output / "completed-queue.png"), full_page=True)
+        check_source_exports(page, args.fixture_root)
+        assert not errors and not external, (errors, external)
         result = {
+            "stage_exports": ["asr", "manual", "llm"],
             "windows_session_startup": True,
             "metadata_loaded": True,
             "optional_restore_failure_polling_survives": True,

@@ -108,23 +108,39 @@ function sourceSelectionCheckbox(job) {
   return input;
 }
 
-function makeSourceBatchToolbar(showCorrection = false) {
+function eligibleSourceJobs(selected, kind) {
+  if (kind === "llm") return selected.filter(job => job.workflow?.correction?.path);
+  if (kind === "manual") return selected.filter(job => job.workflow?.review?.path);
+  return selected;
+}
+
+function makeSourceBatchToolbar(stage) {
   const toolbar = document.createElement("div");
   toolbar.className = "source-batch-toolbar stage-queue-controls";
-  const select = sourceButton("Select completed recordings", toggleSourceSelection);
+  toolbar.dataset.sourceStage = stage;
+  const select = sourceButton(stage === "workspace" ? "Select completed recordings" : "Select all", toggleSourceSelection);
   select.dataset.sourceBatchAction = "select";
-  const asr = sourceButton("Export ASR results", event => openSourceExport("asr", event.currentTarget));
-  asr.dataset.sourceBatchAction = "asr";
-  const corrected = sourceButton("Export LLM-corrected results", event => openSourceExport("llm", event.currentTarget));
-  corrected.dataset.sourceBatchAction = "llm";
+  toolbar.append(select);
+  function addExport(kind, label) {
+    const button = sourceButton(label, event => openSourceExport(kind, event.currentTarget));
+    button.dataset.sourceBatchAction = kind;
+    button.dataset.exportSource = kind;
+    toolbar.append(button);
+  }
+  if (stage === "review") {
+    addExport("unreviewed", "Export without manual review");
+    addExport("manual", "Batch export after review");
+  } else {
+    addExport("asr", "Export ASR results");
+    if (stage === "correction") addExport("llm", "Export LLM-corrected results");
+  }
   const count = document.createElement("span");
   count.setAttribute("role", "status");
   const countValue = document.createElement("span");
   countValue.dataset.sourceBatchCount = "";
   countValue.dataset.guiContent = "true";
   count.append("Selected recordings", " ", countValue);
-  toolbar.append(select, asr, corrected);
-  if (showCorrection) {
+  if (stage === "correction") {
     const correction = sourceButton("Send to LLM correction", () => {
       showGuiStage("correction", true);
       guiScrollTo(correctionForm, {behavior: "smooth", block: "start"});
@@ -144,9 +160,13 @@ function updateBatchQueueControls() {
   for (const toolbar of document.querySelectorAll(".source-batch-toolbar")) {
     const select = toolbar.querySelector('[data-source-batch-action="select"]');
     select.disabled = all.length === 0;
-    select.textContent = all.length && selected.length === all.length ? "Clear completed selection" : "Select completed recordings";
-    toolbar.querySelector('[data-source-batch-action="asr"]').disabled = !selected.length;
-    toolbar.querySelector('[data-source-batch-action="llm"]').disabled = !selected.some(job => job.workflow?.correction?.path);
+    const workspace = toolbar.dataset.sourceStage === "workspace";
+    select.textContent = all.length && selected.length === all.length
+      ? (workspace ? "Clear completed selection" : "Deselect all")
+      : (workspace ? "Select completed recordings" : "Select all");
+    for (const button of toolbar.querySelectorAll("[data-export-source]")) {
+      button.disabled = !eligibleSourceJobs(selected, button.dataset.exportSource).length;
+    }
     const correct = toolbar.querySelector('[data-source-batch-action="correct"]');
     if (correct) correct.disabled = !selected.some(job => stageQueueItemIsActionable(job, "correction"));
     toolbar.querySelector("[data-source-batch-count]").textContent = `${selected.length} / ${all.length}`;
@@ -154,11 +174,11 @@ function updateBatchQueueControls() {
   document.dispatchEvent(new CustomEvent("ewp-source-selection"));
 }
 
-const workspaceBatchToolbar = makeSourceBatchToolbar(true);
+const workspaceBatchToolbar = makeSourceBatchToolbar("workspace");
 document.querySelector("#transcription-jobs").before(workspaceBatchToolbar);
 for (const stage of ["correction", "review"]) {
   const queue = document.getElementById(`stage-queue-${stage}`);
-  queue.querySelector(".stage-queue-items").before(makeSourceBatchToolbar());
+  queue.querySelector(".stage-queue-items").before(makeSourceBatchToolbar(stage));
 }
 
 const sourceExportDialog = document.createElement("dialog");
@@ -196,7 +216,8 @@ document.body.append(sourceExportDialog);
 let sourceExportJobs = [], sourceExportKind = "asr", sourceExportInvoker = null;
 
 function openSourceExport(kind, invoker) {
-  sourceExportJobs = selectedSourceJobs().map(job => job.job_id);
+  const selected = selectedSourceJobs();
+  sourceExportJobs = eligibleSourceJobs(selected, kind).map(job => job.job_id);
   if (!sourceExportJobs.length) return;
   sourceExportKind = kind;
   sourceExportInvoker = invoker;
@@ -206,9 +227,18 @@ function openSourceExport(kind, invoker) {
   exportRun.hidden = kind === "asr";
   exportStatus.textContent = "";
   exportResults.replaceChildren();
-  exportNote.textContent = kind === "asr"
-    ? "Export the selected ASR results without correction. You can still correct these recordings later."
-    : "Export the selected LLM correction drafts to the unreviewed correction folder.";
+  exportNote.textContent = {
+    asr: "Export the selected ASR results without correction. You can still correct these recordings later.",
+    llm: "Export the selected LLM correction drafts to the unreviewed correction folder.",
+    unreviewed: "Use the latest LLM correction for each recording if available, otherwise use ASR. Manual edits are excluded.",
+    manual: "Export the latest saved, verified revision of each recording. Drafts are excluded.",
+  }[kind];
+  if (sourceExportJobs.length < selected.length) {
+    const subset = document.createElement("strong");
+    subset.dataset.guiContent = "true";
+    subset.textContent = ` ${guiUiText("Ready for this export")} ${sourceExportJobs.length} / ${selected.length}. ${guiUiText("Other selected recordings will be skipped.")}`;
+    exportNote.append(subset);
+  }
   sourceExportDialog.showModal();
   (kind === "asr" ? exportConfirm : exportFormatForm.querySelector("input")).focus();
 }
@@ -232,6 +262,7 @@ async function runSourceExport() {
       const title = document.createElement("strong");
       title.dataset.guiContent = "true";
       title.textContent = item.recording;
+      if (item.source === "asr" || item.source === "llm") title.textContent += " · " + item.source.toUpperCase();
       line.append(title);
       if (item.error) line.append(` — ${guiUiText(item.error)}`);
       for (const format of item.formats) {
@@ -243,6 +274,7 @@ async function runSourceExport() {
       }
       exportResults.append(line);
     }
+    if (sourceExportKind === "manual") await refreshJobs();
   } catch (error) {
     exportStatus.textContent = error.message;
   } finally {
