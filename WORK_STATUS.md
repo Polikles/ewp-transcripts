@@ -1,9 +1,9 @@
 # Current work — Windows trial follow-up, 2026-12-31
 
-**[0.31.3 Windows update for the next local trial](docs/checkpoints/2026-12-31-stereo-queue.md).**
-On 0.31.2 the owner confirmed the previous unassigned-speaker export completed. A separate
-stereo input with a fixed speaker count failed. The follow-up changes channel handling,
-job controls, saved-project removal and long lecture exports.
+**[0.31.4 Windows update for the next local trial](docs/checkpoints/2026-12-31-stage-exports.md).**
+The 0.31.3 follow-up covers removal of the open project, status selection and batch
+exports before and after manual review. Local speech detection was assessed only.
+The existing ASR behavior is unchanged.
 
 | Version | Status |
 | --- | --- |
@@ -13,6 +13,7 @@ job controls, saved-project removal and long lecture exports.
 | [0.31.1](docs/checkpoints/2026-12-31-windows-followup.md) | Intermediate local build from `ce9a57d`. Superseded before delivery. |
 | [0.31.2](docs/checkpoints/2026-12-31-windows-followup.md) | Internal update from `fc40b06`, including faster subtitle partitioning for long turns. |
 | [0.31.3](docs/checkpoints/2026-12-31-stereo-queue.md) | Local test update from `cc2c95c` for direct use from 0.31.2. |
+| [0.31.4](docs/checkpoints/2026-12-31-stage-exports.md) | Local test update from `8be9165` for direct use from 0.31.3. |
 
 ## Resume point
 
@@ -34,7 +35,7 @@ and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
 ## Workstation and delivery
 
 - Compile only in the workstation's WSL VM. Use Windows for native checks and keep the
-  installed 0.31.2 as a comparison. Record the tested code and environment for each result.
+  installed 0.31.3 as a comparison. Record the tested code and environment for each result.
 - Use isolated synthetic data or working copies of published podcast material. Preserve the
   source dataset. Keep restricted course content and identifying data out of Git, CI, public
   materials and external services. Use provider doubles without paid API calls.

@@ -1,6 +1,6 @@
 # Current tasks and backlog
 
-Updated **2026-12-31** after the 0.31.2 workstation trial. **0.29.13** remains the
+Updated **2026-12-31** after the 0.31.3 workstation trial. **0.29.13** remains the
 [public release](docs/checkpoints/2026-12-17-release-02913-published.md).
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
@@ -14,10 +14,16 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 ## Windows trial follow-up
 
+The [0.31.4 test update](docs/checkpoints/2026-12-31-stage-exports.md) follows the 0.31.3 trial.
+Check active project removal on a disposable project and export a mixed selection before
+and after manual verification. The local speech presence check is a feasibility assessment only.
+
 The [0.31.3 test update](docs/checkpoints/2026-12-31-stereo-queue.md) follows the
 [0.31.2 trial](docs/checkpoints/2026-12-31-windows-followup.md). The owner confirmed
 an ASR result with unassigned words now exports. The stereo error was a separate case.
 
+- [x] Identify the open project before deleting it and distinguish retained files from the deleted save.
+- [x] Arrange selection and batch export actions by stage. Verify mixed and partially approved batches.
 - [x] Keep local dual mono on one channel and fall back per job for distinct stereo.
 - [x] Pause waiting jobs and change language and speakers without decoding media on save.
   Verify original hashes when dispatching. Keep explicit starts for paused and cloud jobs.
