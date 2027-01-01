@@ -46,6 +46,8 @@ W miarę możliwości zachowaj oryginalne ścieżki bezwzględne, włącznie z l
 
 ## Pełna kopia zapasowa
 
+Zachowaj osobną kopię sprzed aktualizacji na wypadek powrotu do poprzedniej wersji. Starsze wersje bez obsługi formatu 6 nie otworzą zapisu w tym formacie, używanym dla wybranych grup ścieżek i niedokończonych identyfikatorów nagrań.
+
 1. Zakończ lub zatrzymaj kolejkę, zapisz bieżącą pracę i edycję, zamknij EwP normalnie i poczekaj na zakończenie programu.
 2. Skopiuj `profiles`, `dictionaries`, `work-state` i kompletne `outputs` do folderu kopii z datą. Uwzględnij pliki ukryte. Dodaj wybrane zewnętrzne katalogi zapisów, danych i bibliotek oraz nagrania i wyniki wskazywane spoza tych folderów.
 3. Trzymaj te kopie razem. Przy odtwarzaniu na tej samej maszynie i pod tymi samymi ścieżkami najpierw zamknij EwP, potem skopiuj dane z powrotem. Na innej maszynie zainstaluj EwP osobno, zachowaj ścieżki i wykonaj opisane wyżej kroki importu i wczytania.

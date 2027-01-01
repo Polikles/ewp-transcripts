@@ -13,24 +13,10 @@ use the same tools in my production pipeline.
 
 ## Current status
 
-The **0.31.4 internal Windows update** clarifies active project removal and simplifies queue
-controls. The [export guide](docs/gui/outputs.md) explains how to export selected recordings
-before or after manual verification.
-
-The **0.31.3 internal Windows update** adds stereo fallback for local single-speaker jobs,
-faster queue edits, removal from the project list, long-path handling and TXT paragraphs.
-The [transcription guide](docs/gui/transcribe.md) covers speaker attribution and review.
-
-The **0.31.2 internal Windows update** speeds up subtitle exports for long, continuous
-speaker turns. It includes the 0.31.1 fixes for missing speakers in exports and review,
-one row per planned job and changes to waiting jobs.
-
-The **0.31.0 internal Windows build** adds project switching, confirmation for grouped speaker
-tracks, drag and drop, and retained video audio for review. New workspaces can use format 6.
-Back up saved work and its files before updating. See the [saved work guide](docs/gui/saved-work.md).
-
-The **0.30.0 internal build** added batch correction and export, pause after the current recording with
-resume after a restart, and a fallback for importing text corrected outside EwP.
+The **0.31.5 release candidate** adds named projects, drag and drop of original recordings on
+Windows, and batch correction and export. You can edit waiting jobs, pause after the current
+recording, resume after a restart and replay timed transcript blocks in saved projects.
+The [export guide](docs/gui/outputs.md) explains automatic TXT and the available batch formats.
 
 The latest public release, **0.29.13**, fixes large recording selection on Windows and improves
 OpenRouter model selection, routing checks and key handling. It also adds workflow diagrams to the
@@ -107,7 +93,9 @@ with `git pull --ff-only` and `uv sync --locked`. [Versioning and delivery polic
 
 Always keep separate backups of recordings, results and saved work, especially before updating.
 Profile exports exclude recordings, results and API keys. The saved-work format introduced in
-0.27.2 is incompatible with versions earlier than 0.27.2. [Backup and transfer instructions](docs/gui/backups.md).
+0.27.2 is incompatible with versions earlier than 0.27.2. Older versions without workspace format 6
+support cannot open saves that use that format. Keep your pre-update copy for rollback.
+[Backup and transfer instructions](docs/gui/backups.md).
 
 ## Normal workflow
 

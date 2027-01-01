@@ -46,6 +46,8 @@ Keep the original absolute paths, including the drive letter, where possible. Af
 
 ## A complete backup
 
+Keep a separate pre-update copy for rollback. Older versions without workspace format 6 support cannot open saves with selected track groups or unfinished recording IDs saved in that format.
+
 1. Finish or stop the queue, save current work and review edits, then close EwP normally and wait for it to exit.
 2. Copy `profiles`, `dictionaries`, `work-state` and the complete `outputs` into a dated backup folder. Include hidden files. Also copy all selected external save/data/library folders and externally referenced recordings/results.
 3. Keep the copies together. To restore on the same machine/path, close EwP first and copy the data folders back. On another machine, install EwP separately, preserve paths and follow the import/load steps above.

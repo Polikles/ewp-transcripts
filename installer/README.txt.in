@@ -49,6 +49,8 @@ LOCAL TEXT MODELS AND BACKUPS
 Optional local correction and translation can use a separately installed Ollama server.
 Keep profiles, dictionaries, saved work, source recordings and results in your backups;
 profile export alone does not include every file needed to continue work on another computer.
+Keep a separate pre-update copy for rollback. Older versions without workspace format 6 support
+cannot open saves that use that format.
 
 Ollama installation and use:
 https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/ollama.md
@@ -124,6 +126,8 @@ LOKALNE MODELE TEKSTOWE I KOPIE ZAPASOWE
 Opcjonalna korekta i tłumaczenie lokalne mogą korzystać z osobno zainstalowanego serwera Ollama.
 W kopiach zapasowych zachowuj profile, słowniki, zapisaną pracę, nagrania źródłowe i wyniki.
 Sam eksport profilu nie zawiera wszystkich plików potrzebnych do kontynuacji na innym komputerze.
+Zachowaj osobną kopię sprzed aktualizacji na wypadek powrotu do poprzedniej wersji.
+Starsze wersje bez obsługi formatu 6 nie otworzą zapisów w tym formacie.
 
 Instalacja i użycie Ollama:
 https://github.com/Polikles/ewp-transcripts/blob/v@VERSION@/docs/gui/pl/ollama.md

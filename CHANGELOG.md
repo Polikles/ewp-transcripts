@@ -4,6 +4,8 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+## 0.31.5 — 2027-01-01
+
 ### Changes since public 0.29.13
 
 This summary includes all internal builds from 0.30.0 through 0.31.4 and subsequent fixes.
@@ -23,9 +25,10 @@ This summary includes all internal builds from 0.30.0 through 0.31.4 and subsequ
 - Select completed recordings beside their status while ASR continues. Run batch LLM correction, pause after a recording and resume saved work. Reuse an intentionally stored OpenRouter key for connection checks and authorized operations. Keep separate cloud consent and clear-session controls.
 - Compare an externally corrected UTF-8 TXT file up to 750 kB with the transcript. Resolve ambiguous edits side by side while preserving speakers and timing. Keep editing focus, undo history and newer edits through autosave. Split text in place and merge adjacent blocks across sections. Show speaker names during translation and turn off browser spellchecking in both editors.
 - Listen to the selected block after reopening a project and optionally stop at its last timed word. Keep extracted video audio by default with a per-project opt-out. Improve spacing in the sidebar player, retain its speed menu and align controls and status indicators across window sizes and zoom levels.
-- Export selected recordings as raw ASR, LLM drafts or verified revisions. Before manual review, use each available LLM correction and ASR for the rest. Show eligible counts, check revision type and source, and report files written, skipped or failed per recording.
+- Export selected recordings as raw ASR, LLM drafts or verified revisions. Confirm skipping correction before choosing raw export formats. Before manual review, use each available LLM correction and ASR for the rest. Show eligible counts, check revision type and source, and report files written, skipped or failed per recording.
 - Add paragraphs to long TXT turns and speed up subtitle exports for continuous speech. Flag an isolated, unattributed Polish Amara.org closing credit after a long pause in the GUI and CLI. Omit it from raw derivatives while preserving the original text for review.
 - Update the English and Polish guides and offline help, including backups, speaker tracks and the difference between automatic TXT and optional queue exports. Expand the README with the podcast workflow, a stage screenshot, terminal download commands and Windows policy guidance.
+- Update the locked urllib3 dependency to 2.8.1 for the upstream streaming security fix.
 
 ## 0.31.4 — 2026-12-31 (internal Windows test build)
 
