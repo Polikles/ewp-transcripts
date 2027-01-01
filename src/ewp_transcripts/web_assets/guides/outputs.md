@@ -6,7 +6,13 @@
 2. `episode_segments.json` is a derived machine-readable segmentation export, enabled by default.
 3. `episode_transcript.txt` is a readable raw transcript, enabled by default. Neither this nor segments means human approval.
 
-New GUI plans write these files to `asr/` in the chosen results folder. Optional configuration can disable derived outputs or add raw SRT/VTT. Re-exporting canonical JSON does not run ASR and does not create a manually verified revision. Matching completed source signatures are skipped unless an explicit force/new-version operation is used; force does not overwrite previous final files or bypass source safety checks.
+By default, EwP saves these three files in `asr/` under the project results folder when transcription finishes. If you only need the raw text, open `asr/episode_transcript.txt`. It is ready without an extra export.
+
+### Why do I have two TXT files?
+
+**Export ASR results** in the queue writes your chosen formats to a separate folder, `exports/asr/`. EwP uses the saved JSON result without running speech recognition again. **TXT** and **SRT** are both selected by default, so you may find a second, identical TXT file in `exports/asr/`. If you only need subtitles, clear **TXT** and choose a subtitle format. The file in `asr/` stays unchanged.
+
+Optional configuration can disable automatic derived outputs or add raw SRT/VTT. EwP skips matching completed source signatures unless you explicitly request a new version. Forcing a new version preserves earlier final files and all source safety checks.
 
 A `*_results.partial.json`, `*_results.running.json` or `*_results.failed.json` describes run state/failure, not a completed canonical transcript. USER_CANCELLED is a cancellation diagnostic. Keep failure details for diagnosis; deleting them does not fix a provider or runtime problem. Interrupted processing restarts from the beginning on explicit retry.
 

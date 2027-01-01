@@ -122,7 +122,9 @@ W korekcie ręcznej odtwórz blok i wybierz właściwą osobę. Sam brak etykiet
 Pole wyboru do zbiorczego eksportu surowych wyników znajdziesz w kolumnie **Stan**.
 Zobacz też [regułę dla końcowego dopisku o napisach](outputs.md).
 
-Udane ASR domyślnie zapisuje `*_results.json`, `*_segments.json` i `*_transcript.txt`. To surowe wyniki, a nie ręcznie zatwierdzone napisy. Zobacz [Pliki i eksporty](outputs.md). Przejdź do [Opcjonalnej korekty](optional-correction.md) albo od razu do [Weryfikacji i eksportu źródła](source-review.md). Przed zatrzymaniem zapisz stan; wznowienie opisuje [Zapisana praca](saved-work.md).
+**Surowy tekst jest gotowy od razu po zakończeniu ASR.** Domyślnie w folderze `asr/` znajdziesz `*_transcript.txt`, `*_results.json` i `*_segments.json`. Jeśli wybierzesz **TXT** także w oknie **Eksport wyników ASR**, drugi plik tekstowy trafi do `exports/asr/`. Zobacz [Pliki i eksporty](outputs.md).
+
+Przejdź do [Opcjonalnej korekty](optional-correction.md) albo od razu do [Weryfikacji i eksportu źródła](source-review.md). Przed zatrzymaniem zapisz stan. Wznowienie opisuje [Zapisana praca](saved-work.md).
 
 ## Opcjonalne lokalne modele ASR
 

@@ -121,7 +121,9 @@ speaker. A missing speaker label alone says nothing about the accuracy of the wo
 Use the checkbox in the **Status** column to select a completed recording for raw batch export.
 See the [trailing caption rule](outputs.md).
 
-By default successful ASR writes `*_results.json`, `*_segments.json` and `*_transcript.txt`. These are raw results, not manually approved subtitles. See [Files and exports](outputs.md). Continue with [Optional correction](optional-correction.md) or directly [Source review & export](source-review.md). Save a checkpoint before stopping; [Saved work](saved-work.md) explains restart behavior.
+**The raw text is ready as soon as ASR finishes.** By default, the `asr/` folder contains `*_transcript.txt`, `*_results.json` and `*_segments.json`. If you also select **TXT** in **Export ASR results**, a second text file goes to `exports/asr/`. See [Files and exports](outputs.md).
+
+Continue with [Optional correction](optional-correction.md) or go directly to [Source review & export](source-review.md). Save a checkpoint before stopping. [Saved work](saved-work.md) explains restart behavior.
 
 ## Optional local ASR models
 

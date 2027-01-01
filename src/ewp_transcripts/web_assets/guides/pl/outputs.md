@@ -6,7 +6,13 @@
 2. `episode_segments.json` to pochodny eksport segmentów do dalszego przetwarzania, domyślnie włączony.
 3. `episode_transcript.txt` to czytelny surowy tekst, domyślnie włączony. Ani on, ani segmenty nie oznaczają ręcznego zatwierdzenia.
 
-W nowych planach GUI te pliki trafiają do `asr/` w wybranym folderze wyników. Konfiguracja może wyłączyć pochodne pliki albo dodać surowe SRT/VTT. Ponowny eksport canonical JSON nie uruchamia ASR i nie tworzy ręcznie zweryfikowanej rewizji. Ukończony wynik z pasującą sygnaturą źródeł jest pomijany, chyba że jawnie wymusisz nową wersję. Wymuszenie nie nadpisuje poprzednich wyników i nie omija sprawdzeń źródeł.
+Po zakończeniu transkrypcji EwP domyślnie zapisuje te trzy pliki w folderze `asr/` w katalogu wyników projektu. Jeśli potrzebujesz tylko surowego tekstu, otwórz `asr/episode_transcript.txt`. Jest gotowy bez dodatkowego eksportu.
+
+### Dlaczego mam dwa pliki TXT?
+
+**Eksport wyników ASR** w kolejce tworzy pliki w wybranych formatach w osobnym folderze `exports/asr/`. EwP korzysta z zapisanego wyniku JSON bez ponownego rozpoznawania mowy. Domyślnie zaznaczone są **TXT** i **SRT**, więc w `exports/asr/` może powstać drugi, identyczny TXT. Jeśli potrzebujesz tylko napisów, odznacz **TXT** i wybierz format napisów. Plik w `asr/` pozostanie bez zmian.
+
+Konfiguracja może wyłączyć automatyczny zapis plików pochodnych albo dodać surowe SRT/VTT. Ukończony wynik z pasującą sygnaturą źródeł jest pomijany, chyba że jawnie wymusisz nową wersję. Wymuszenie nie nadpisuje poprzednich wyników i nie omija sprawdzeń źródeł.
 
 `*_results.partial.json`, `*_results.running.json` i `*_results.failed.json` opisują stan przetwarzania lub błąd, a nie gotową transkrypcję. USER_CANCELLED oznacza anulowanie. Zachowaj szczegóły awarii do diagnostyki; usunięcie tych plików nie naprawia dostawcy ani bibliotek. Jawne ponowienie zaczyna przerwane przetwarzanie od początku.
 
