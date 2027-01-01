@@ -4,6 +4,29 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
+### Changes since public 0.29.13
+
+This summary includes all internal builds from 0.30.0 through 0.31.4 and subsequent fixes.
+**Back up saved work before updating.** Older versions cannot open workspace format 6.
+
+#### Projects and recordings
+
+- Create named projects with their own results folders. Switch saved queues and drafts without starting jobs. Remove unavailable or open projects with confirmation. After removing the open project, continue in a blank project without an extra browser prompt.
+- Store saves and intermediate files in application state. Use `asr/` for automatic results including TXT, `exports/` for selected output formats and `audio/` for retained video audio. Existing queues keep their paths. Cleanup removes verified exclusive working files and managed copies, protects originals, ASR results and exports, and explains shared files or unavailable folders.
+- Select original Windows files in a DPI-aware picker or drop them anywhere on the recording queue. Avoid duplicate media copies, reuse unchanged fingerprints and lock active sources against changes. Retain support for browser uploads and older copies.
+- Start with separate recordings. Confirm which matching tracks belong to one episode, leaving unchecked files separate. Restore pending groups and editable recording IDs even after a plan is rejected. Show one plan row per job, progress and filenames that fit. Allow for Windows path limits, output suffixes and temporary files.
+- Queue up to 300 recordings. Pause after the current recording, save the order and resume explicitly after a restart. Hold individual waiting jobs, edit language and speaker count without decoding media again and retry local jobs in a running queue. Cloud work requires renewed consent on resume.
+
+#### Recognition, review and export
+
+- For local single-speaker stereo, use one channel for dual mono and automatic speaker handling for distinct or ambiguous channels. Keep words without a resolved speaker under an editable label and show how many need review.
+- Select completed recordings beside their status while ASR continues. Run batch LLM correction, pause after a recording and resume saved work. Reuse an intentionally stored OpenRouter key for connection checks and authorized operations. Keep separate cloud consent and clear-session controls.
+- Compare an externally corrected UTF-8 TXT file up to 750 kB with the transcript. Resolve ambiguous edits side by side while preserving speakers and timing. Keep editing focus, undo history and newer edits through autosave. Split text in place and merge adjacent blocks across sections. Show speaker names during translation and turn off browser spellchecking in both editors.
+- Listen to the selected block after reopening a project and optionally stop at its last timed word. Keep extracted video audio by default with a per-project opt-out. Improve spacing in the sidebar player, retain its speed menu and align controls and status indicators across window sizes and zoom levels.
+- Export selected recordings as raw ASR, LLM drafts or verified revisions. Before manual review, use each available LLM correction and ASR for the rest. Show eligible counts, check revision type and source, and report files written, skipped or failed per recording.
+- Add paragraphs to long TXT turns and speed up subtitle exports for continuous speech. Flag an isolated, unattributed Polish Amara.org closing credit after a long pause in the GUI and CLI. Omit it from raw derivatives while preserving the original text for review.
+- Update the English and Polish guides and offline help, including backups, speaker tracks and the difference between automatic TXT and optional queue exports. Expand the README with the podcast workflow, a stage screenshot, terminal download commands and Windows policy guidance.
+
 ## 0.31.4 — 2026-12-31 (internal Windows test build)
 
 - Identify the open project before removal and open an empty project on dismissal without a spurious unsaved-changes prompt. Report deletion of the save separately from retained working files and unavailable save folders.
