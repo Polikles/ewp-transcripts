@@ -1,6 +1,6 @@
 # Roadmap and project work
 
-Updated **2026-12-31** after the 0.31.3 workstation trial.
+Updated **2027-01-01** after the 0.31.4 workstation trial.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
 The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
 The [implementation checkpoint](checkpoints/2026-12-30-windows-implementation.md) records
@@ -36,7 +36,42 @@ Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md)
 The next public changelog and English release description must include all changes since
 `v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including all internal builds from 0.30.0 through 0.31.4.
 
+## Agreed work order
+
+Prepare the next version on the release VM using the [Windows trial handoff](checkpoints/2027-01-01-windows-acceptance.md).
+After release preparation, use the following order. The remaining items have no assigned date or priority.
+
+| Order | Work | Scope |
+| --- | --- | --- |
+| 1 | PRIV-LOC-01 | Reconcile the EN/PL privacy policy drafts with current storage, deletion, backups and local processing. Review before publishing. |
+| 2 | GUI-ADV-PROMPT-01 | Add advanced local correction and translation prompts with reset and profile transfer. Preserve source, speaker and number checks. |
+| 3 | R11-MUSIC-01 + R11 | Investigate unsupported ASR text and sound event detection together. Separate music without speech from speech over music. Test quiet and overlapping voices before making any filtering decision. |
+| 4 | DOC-SCREEN-01 | Capture the stable interface with safe examples for README, bilingual guides and offline help. |
+| 5 | R07 + R09-A + R09-B | Develop channel handling, crosstalk control and [local audio rescue](#local-audio-rescue) together. |
+| 6 | R10 | Add subtitle formats, styling and preview. Choose target formats and players first. |
+| 7 | REL-AUTO-01 | Assess gaps and automate suitable remaining release checks. Keep owner approval explicit. |
+
+### Local audio rescue
+
+- Start with local processing. Compare tools by speech intelligibility and transcription accuracy.
+  A less natural listening sound can be acceptable when it makes the words easier to recognize.
+  Check weak voices, overlapping speakers, leakage between microphones, echoes and long recordings.
+  The owner recovered two recordings with heavy crosstalk using NVIDIA Broadcast. Evaluate it as
+  a possible aid. Compatibility, licensing and automation remain to be checked.
+- Put **Audio rescue** directly below **Dictionaries** in the left column. Offer an automatic
+  mode and adjustable settings for loudness normalization, dereverberation, crosstalk and
+  other supported processing. Expose the same operations through the CLI where practical.
+- Preserve the original and the timing of the recording. Compare the original with processed
+  audio and keep the provenance of each transcript. Store processed audio locally alongside
+  retained video audio in the project's `audio/` folder, under a distinct filename. Offer a
+  retention choice and cover playback after reopening, shared-file protection and cleanup.
+- Assess optional cloud tools only if they work without a subscription. Document any per-use
+  charges and data transfer before considering an integration. Keep the local path independent.
+
 ## Proposed Windows work sequence
+
+The following table records the completed Windows work and the related follow-ups.
+The [agreed work order](#agreed-work-order) above sets the current priorities.
 
 The first local changes cover separate recording intake, opt-in track groups, recovery,
 projects, media references and locks, review editing, saved keys and responsive layout.
@@ -48,8 +83,8 @@ The [0.31.3 update](checkpoints/2026-12-31-stereo-queue.md) adds stereo fallback
 queue edits, cleanup from the project list, long-path handling and paragraph breaks.
 The [0.31.4 update](checkpoints/2026-12-31-stage-exports.md) clarifies active project
 removal and provides separate batch exports for unreviewed and verified recordings.
-Retry the affected stereo recording locally. Use an empty project destination when
-repeating a previously completed transcription.
+The [0.31.4 trial](checkpoints/2027-01-01-windows-acceptance.md) closed the remaining
+Windows checks. The sidebar player spacing fix follows the test build.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
@@ -140,16 +175,16 @@ hardware. EXE remains an independent channel. The existing shared hardware class
 be reused, but the Store-specific package, wizard and update/migration path are **not implemented**.
 DEB is only a possible unselected future format.
 
-## Larger optional product changes
+## Product changes requiring design
 
 | Item | Retained scope | Dependencies / verification |
 | --- | --- | --- |
 | E11: alignment/timing | Focused improvements to alignment/timestamps; no manual timing editor. | Define a specific symptom and representative material; targeted owner audio review. |
 | R07: advanced channels | Crosstalk/deduplication, explicit channel/speaker topology, surround; preserve legitimate repetitions and sources. | Design identities/channel mapping and suitable material; targeted regression/owner review. |
-| R09-A: bounded audio preparation | Diagnose likely problems, normalize loudness, investigate useful feasible dereverberation. Keep it simple, outside a general audio-restoration project. | Feasibility/design and suitable owner audio; no promise of repair quality. |
-| R09-B: poor-audio attempt mode | Separate button/mode for original/prepared comparison, optional controlled readable-fragment composite and ONE repaired/composite audio export. Retain both canonical results/provenance. | Depends on useful preparation; design timeline/edit mapping and manual review before merging. |
+| R09-A: local audio preparation | Diagnose audio problems and evaluate loudness normalization, dereverberation and other tools for speech recognition. | Test intelligibility and ASR on suitable material in the joint R07/R09 phase. |
+| R09-B: audio rescue | Compare original and processed audio, offer local retention, preserve both transcripts and their provenance. | Coordinate with R07 and R09-A. A possible composite export requires timing and edit mapping plus manual review. |
 | R10: subtitle extensions | Additional formats, styling/authoring, platform presets and preview beyond delivered TXT/SRT/VTT/YTT/HTML. | Choose actual target formats first; export/compatibility tests. Bilingual HTML is removed. |
-| R11: non-speech authoring and optional detection | Start with the focused R11-MUSIC-01 assessment above. Retain the separate options for timed-event authoring, styling and experimental detection of other sounds. | Check false positives and missed speech. Broader detection still needs separate scope and representative material. |
+| R11: non-speech authoring and optional detection | Assess sound event recognition together with R11-MUSIC-01. Timed-event authoring and styling remain separate unscheduled options. | Measure false positives and missed speech on representative material. |
 
 ## Conditional work and unperformed validation
 

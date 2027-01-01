@@ -1,9 +1,8 @@
-# Current work — Windows trial follow-up, 2026-12-31
+# Current work — release VM handoff, 2027-01-01
 
-**[0.31.4 Windows update for the next local trial](docs/checkpoints/2026-12-31-stage-exports.md).**
-The 0.31.3 follow-up covers removal of the open project, status selection and batch
-exports before and after manual review. Local speech detection was assessed only.
-The existing ASR behavior is unchanged.
+**[0.31.4 workstation trial accepted](docs/checkpoints/2027-01-01-windows-acceptance.md).**
+All 22 Windows items are closed. The playback panel spacing and the EN/PL explanation
+of automatic and exported TXT files follow 0.31.4. Use a new version on the release VM.
 
 | Version | Status |
 | --- | --- |
@@ -17,31 +16,26 @@ The existing ASR behavior is unchanged.
 
 ## Resume point
 
-Track outcomes in the [task list](TODO.md#windows-trial-follow-up). Keep the
-[confirmed design](docs/checkpoints/2026-12-29-windows-work-plan.md#confirmed-design-decisions)
-and [roadmap](docs/99-roadmap-v2.md#proposed-windows-work-sequence) together.
-
-1. **WIN-05–06, WIN-09 and WIN-22** Project storage, playback and protected deletion are
-   implemented. The [saved work guide](docs/gui/saved-work.md) explains the backup scope.
-   Keep copies of 0.30.0 saves before opening them with a newer version.
-2. **WIN-02, WIN-11–12 and WIN-21** Check the expanded drop area, job settings,
-   plan rows, remaining dialogs and progress on the affected display. Use a new project
-   with an empty results directory to exercise fresh local ASR and automatic export.
-   An existing completed result can cause the planner to skip processing.
-3. **R11-MUSIC-01 / REF-PRIVATE-01 / DOC-SCREEN-01** Assess music-related false speech,
-   keep the reference collection private and capture the running UI for the README and
-   bilingual instructions once fixes are stable.
+1. **Release VM** Use the [handoff](docs/checkpoints/2027-01-01-windows-acceptance.md)
+   and the cumulative [Unreleased changelog](CHANGELOG.md#unreleased). Check all commits
+   since the public baseline through the final release source, including the handoff.
+   Preserve internal history. Keep a backup before updating to workspace format 6.
+2. **Next work** Follow the [assigned order](TODO.md#agreed-work-order-after-release-preparation)
+   and [scope](docs/99-roadmap-v2.md#agreed-work-order). Start with PRIV-LOC-01 and then
+   GUI-ADV-PROMPT-01. The remaining unranked items have no scheduled dates.
+3. **Evidence** See the [Windows checklist](TODO.md#windows-trial-follow-up) for accepted
+   behavior and the [trial record](docs/checkpoints/2027-01-01-windows-acceptance.md)
+   for the distinction between workstation observations and synthetic tests.
 
 ## Workstation and delivery
 
 - Compile only in the workstation's WSL VM. Use Windows for native checks and keep the
-  installed 0.31.3 as a comparison. Record the tested code and environment for each result.
+  installed 0.31.4 as a comparison. The separate Ubuntu VM handles release preparation.
 - Use isolated synthetic data or working copies of published podcast material. Preserve the
   source dataset. Keep restricted course content and identifying data out of Git, CI, public
   materials and external services. Use provider doubles without paid API calls.
-- Keep small conventional commits local. No push, Actions run, publication or
-  website changes. A later handoff to the release VM should include the commit range, test
-  outcomes and remaining checks. Any new identifiable build needs a new version.
+- The owner requested a source push to GitHub after the player spacing fix. No public
+  release, tag, publication workflow or website change is part of this handoff.
 - DOC-WORKFLOW-01 shipped in 0.29.13. [SEC-02](docs/security/README.md) is published for
   0.29.9. PRIV-LOC-01 v3 drafts await separate approval. Public privacy policy v2 remains in effect.
 
@@ -53,12 +47,12 @@ only against the previous unpublished build. Record the public baseline tag/sour
 its complete commit range plus intervening candidate sections. Preserve internal version history;
 prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
 changelog and an instruction link. The current public baseline is **0.29.13**. Include internal
-0.30.0 and 0.31.0. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
+0.30.0 and 0.31.0 through 0.31.4. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
 No publication is authorized by this rule.
 
 ## Historical entries
 
-The dated entries below preserve prior decisions and results. The 29 December resume point
+The dated entries below preserve prior decisions and results. The 1 January resume point
 supersedes their pending steps and release baselines.
 
 # Current — next sequence selected; fresh-session handoff, 2026-12-07

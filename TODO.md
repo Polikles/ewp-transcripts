@@ -1,22 +1,34 @@
 # Current tasks and backlog
 
-Updated **2026-12-31** after the 0.31.3 workstation trial. **0.29.13** remains the
+Updated **2027-01-01** after the 0.31.4 workstation trial. **0.29.13** remains the
 [public release](docs/checkpoints/2026-12-17-release-02913-published.md).
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 
 See the [local implementation and checks](docs/checkpoints/2026-12-30-windows-implementation.md).
-Checked items have targeted automated coverage. Unchecked items include partial fixes
-that still need testing on the affected display or with the original workflow.
+All 22 Windows items are closed. The [trial record](docs/checkpoints/2027-01-01-windows-acceptance.md)
+distinguishes owner tests, automated checks and untested cases.
 See the [roadmap](docs/99-roadmap-v2.md) for dependencies and the
 [workstation checkpoint](docs/checkpoints/2026-12-29-windows-work-plan.md) for evidence,
 test cases and agreed behavior. [Earlier planning history](archive/project-status/2026-12-07-plan-review/README.md).
 
+## Agreed work order after release preparation
+
+1. **PRIV-LOC-01** Update the EN/PL privacy policy drafts for current project storage and retention.
+2. **GUI-ADV-PROMPT-01** Add editable local prompts, defaults and profile support.
+3. **R11-MUSIC-01 + R11** Investigate ASR hallucinations together with sound event detection.
+4. **DOC-SCREEN-01** Add application screenshots to the README, EN/PL manuals and offline help.
+5. **R07 + R09-A + R09-B** Combine channel handling, crosstalk control and local audio preparation and rescue. See the [audio plan](docs/99-roadmap-v2.md#local-audio-rescue).
+6. **R10** Extend subtitle formats, styling and preview.
+7. **REL-AUTO-01** Identify and automate remaining release checks.
+
+All other work remains unscheduled and unranked. Detailed sections below group tasks by topic.
+See the [roadmap](docs/99-roadmap-v2.md#agreed-work-order) for scope and dependencies.
+
 ## Windows trial follow-up
 
-The [0.31.4 test update](docs/checkpoints/2026-12-31-stage-exports.md) follows the 0.31.3 trial.
-Check active project removal on a disposable project and export a mixed selection before
-and after manual verification. The local speech presence check is a feasibility assessment only.
+The owner accepted [0.31.4](docs/checkpoints/2026-12-31-stage-exports.md) on the workstation.
+The playback panel spacing change follows that build. The release VM will prepare a new version.
 
 The [0.31.3 test update](docs/checkpoints/2026-12-31-stereo-queue.md) follows the
 [0.31.2 trial](docs/checkpoints/2026-12-31-windows-followup.md). The owner confirmed
@@ -31,9 +43,9 @@ an ASR result with unassigned words now exports. The stereo error was a separate
   Check missing recordings, shared copies and retained originals.
 - [x] Account for long output paths, split long TXT turns and explain unresolved speakers.
   Keep the narrow caption-credit rule separate from the broader music assessment.
-- [ ] Retry the stereo job on the workstation GPU. Check task settings and project removal
-  on disposable work. Verify long TXT, the closing credit, review, playback and subtitle
-  export with new results. Use an empty results directory to repeat a completed recording.
+- [x] Owner confirmed single-speaker stereo fallback, waiting job edits, active project removal,
+  shared-file protection, block playback across restart and TXT paragraphs on three 30–60 minute
+  recordings. Multi-hour playback and paragraph quality were not assessed in that trial.
 
 ### 1. Unblock saving and editing
 
@@ -43,11 +55,9 @@ an ASR result with unassigned words now exports. The stereo error was a separate
   tracks after explicit confirmation. Keep each unchecked file as its own queue entry.
   Confirm the processing plan separately. Test four speakers on four tracks and three of
   four tracks selected. Cover long titles, portable IDs, collisions and `GUI_PATH_REJECTED`.
-- [ ] **WIN-02** Reproduce the save and close failure separately. Allow correction or removal
-  of an invalid selection without losing other work. Check autosave, explicit save, native
-  close and reopen, including a failed plan. A real write failure must still protect the draft.
-  The new draft and close checks pass. The original close failure did not recur with
-  the isolated plan rejection on 0.30.0. Keep its exact cause open.
+- [x] **WIN-02** The owner traced the blocked save to a falsely rejected filename pattern.
+  Rejected paths and unfinished identifiers remain editable across save and restart.
+  Native close and draft protection checks passed. The owner confirmed resolution in 0.31.4.
 - [x] **WIN-03** Keep the active field, caret, selection, scroll and pending edits through
   autosave in source and translation review. Test a one-character edit, a pause of about one
   second, continued typing during a slow save and recovery after restart.
@@ -87,15 +97,10 @@ an ASR result with unassigned words now exports. The stereo error was a separate
 
 - [x] **WIN-10** Fix blurred text in the native **Add files** picker. The owner confirmed
   the WPF picker is sharp on the affected display with 0.31.0.
-- [ ] **WIN-11** The owner confirmed dropping from Explorer onto **Add files** in 0.31.0.
-  Extend the target from the recording queue heading through the empty-state message.
-  The shared path passed browser checks. Confirm the enlarged target in Windows.
-- [ ] **WIN-12** Show the animated gear and **Processing i/n, please wait** throughout
-  blocking operations, including selection and probing. Clear the status on success,
-  cancellation or failure. Keep independent actions available during background processing.
-  The media selection, probing, planning and staging path has progress feedback.
-  Project listing, saving, switching, restoring and deleting show activity as well.
-  Verify visibility during large native selections and cancellation.
+- [x] **WIN-11** Accept Explorer drops across the recording queue from the heading through
+  the empty-state message. Owner confirmed the enlarged target in 0.31.4.
+- [x] **WIN-12** Show progress during file selection, probing, planning, staging and project
+  operations. Owner confirmed the feedback works in 0.31.4.
 - [x] **WIN-13** Show one filename per line in the queue and **Selected** summary.
   Shorten long names in the middle with `...`, retain suffixes and extensions, and make the
   full name accessible. Display shortening must never change paths or IDs.
@@ -121,11 +126,9 @@ an ASR result with unassigned words now exports. The stereo error was a separate
   store and provider, including absent and inaccessible keys.
 - [x] **WIN-20** Vertically center the colored status indicator beside **Check connection**
   in every connection state.
-- [ ] **WIN-21** Review and fix alignment across the five stages, sidebar, settings and
-  dialogs. Center small inline controls against adjacent controls. Check wrapping, focus,
-  both languages, light/dark themes, narrow windows and zoom up to 200%.
-  Automated measurements cover 128 stage layouts and focused editor checks. Review the
-  remaining native dialogs and the affected display.
+- [x] **WIN-21** Owner accepted the layout after testing two further recordings.
+  Automated measurements cover 128 stage layouts and focused editor checks. The subsequent
+  sidebar change adds space around the recording player and between its controls.
 
 ### 6. Training recordings and documentation
 
@@ -190,24 +193,26 @@ an ASR result with unassigned words now exports. The stereo error was a separate
   Actions integration. No paid-certificate commitment or current release blocker. Credentials,
   private procedures and owner instructions stay outside Git; service/account actions need owner.
 
-## Larger optional product changes — scope/design first
+## Product changes requiring design
 
 - [ ] **E11 — Alignment/timing:** Focused alignment/timestamp refinements; no manual timing editor
   and no scheduled comparative accuracy program. Define a concrete symptom/material before work.
-- [ ] **R07 — Advanced channels:** Crosstalk/deduplication, explicit channel/speaker topology and
-  surround, preserving sources, speaker ownership and legitimate repetitions.
-- [ ] **R09-A — Bounded audio preparation:** Diagnose probable audio problems, normalize loudness
-  and research useful feasible dereverberation. Keep it simple, outside a general audio-rescue project.
-- [ ] **R09-B — Poor-audio attempt mode:** Separate mode/button for an automated original/prepared
-  comparison, optional controlled readable-fragment composite and ONE repaired/composite audio
-  export. Retain both canonical results/provenance; design the timeline/edit map and review before
-  merging fragments. Depends on suitable audio-preparation support.
+- [ ] **R07 + R09-A + R09-B** Deliver [channel handling and audio rescue](docs/99-roadmap-v2.md#local-audio-rescue) together.
+  - **R07** Reduce microphone crosstalk while preserving genuine repetitions, speaker
+    identity and synchronization. Assess channel mapping, deduplication and surround.
+  - **R09-A** Evaluate local tools for speech intelligibility and ASR, including NVIDIA
+    Broadcast as a possible aid. Cover loudness, dereverberation and automatic and manual
+    settings. Consider cloud tools only if they work without a subscription.
+  - **R09-B** Add an entry below Dictionaries, with CLI equivalents where practical.
+    Compare original and prepared audio. Store the processed file locally in `audio/`
+    and let the user keep it. Preserve both transcripts and their provenance. A possible
+    composite of readable fragments requires a time map and review before merging.
 - [ ] **R10 — Subtitle extensions:** Additional formats, styling/authoring, platform presets and
   preview beyond the existing TXT/SRT/VTT/YTT/HTML exports. Select actual requested targets first;
   bilingual HTML remains removed.
-- [ ] **R11 — Non-speech authoring / optional detection:** Extend timed-event authoring/styling;
-  separately research an opt-in experimental sound detector (throat clearing, animal sounds, etc.).
-  Document uncertain accuracy/false positives; do not promise a high-accuracy Whisper switch.
+- [ ] **R11 — Sound event detection** Assess optional recognition of sounds such as throat
+  clearing or animal calls alongside R11-MUSIC-01. Document false positives and missed speech.
+  Further event styling and authoring are unscheduled.
 
 ## Conditional work and explicitly unperformed validation
 
