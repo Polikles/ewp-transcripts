@@ -1,4 +1,11 @@
-# Current work — release VM handoff, 2027-01-01
+# Current work — 0.31.6 candidate ready, 2027-01-01
+
+[0.31.6](docs/checkpoints/2027-01-01-release-0316-ready.md) is built and independently verified.
+The updated sidebar player's exact packaged behavior awaits the maintainer's WebView2 trial.
+Public 0.29.13 remains the cumulative baseline. The PRIV-LOC-01 v3 draft review is separate
+from the application publication decision.
+
+## Windows acceptance and internal releases
 
 **[0.31.4 workstation trial accepted](docs/checkpoints/2027-01-01-windows-acceptance.md).**
 All 22 Windows items are closed. The playback panel spacing and the EN/PL explanation
