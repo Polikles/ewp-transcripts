@@ -13,7 +13,7 @@ use the same tools in my production pipeline.
 
 ## Current status
 
-The **0.31.5 release candidate** adds named projects, drag and drop of original recordings on
+The **0.31.6 release candidate** adds named projects, drag and drop of original recordings on
 Windows, and batch correction and export. You can edit waiting jobs, pause after the current
 recording, resume after a restart and replay timed transcript blocks in saved projects.
 The [export guide](docs/gui/outputs.md) explains automatic TXT and the available batch formats.

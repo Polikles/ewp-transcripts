@@ -1,4 +1,4 @@
-# Component review for 0.31.5 — 2027-01-01
+# Component review for 0.31.6 — 2027-01-01
 
 Compared all 154 registry entries in the inherited lock with OSV and the retained 0.30.0
 review. The matched advisory IDs for Pillow 13.0.0, Torch 2.8.0+cu128 and Transformers 4.57.6

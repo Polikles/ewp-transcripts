@@ -10,4 +10,4 @@
 
 **Back up saved work before updating.** Older versions without workspace format 6 support cannot open saves that use it. The Windows installer is unsigned.
 
-[English user guide](https://github.com/Polikles/ewp-transcripts/blob/v0.31.5/docs/gui/README.md) · [Polish user guide](https://github.com/Polikles/ewp-transcripts/blob/v0.31.5/docs/gui/pl/README.md) · [Full changelog](https://github.com/Polikles/ewp-transcripts/blob/v0.31.5/CHANGELOG.md)
+[English user guide](https://github.com/Polikles/ewp-transcripts/blob/v0.31.6/docs/gui/README.md) · [Polish user guide](https://github.com/Polikles/ewp-transcripts/blob/v0.31.6/docs/gui/pl/README.md) · [Full changelog](https://github.com/Polikles/ewp-transcripts/blob/v0.31.6/CHANGELOG.md)

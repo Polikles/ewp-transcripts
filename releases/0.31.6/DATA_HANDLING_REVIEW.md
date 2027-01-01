@@ -1,4 +1,4 @@
-# Data handling review for 0.31.5
+# Data handling review for 0.31.6
 
 The public [English privacy policy v2](../../docs/security/privacy-policy-EN-v2.txt)
 and [Polish privacy policy v2](../../docs/security/privacy-policy-PL-v2.txt) took effect
@@ -16,5 +16,5 @@ on 2026-12-03. Compared the changes since public 0.29.13 with both policies and 
 
 These are material documentation changes for the v3 draft, particularly local project layout,
 video-audio retention, selective cleanup and saved-key reuse. They remain within v2's local
-processing/storage and consent model. Release 0.31.5 does not change the published policy or its
+processing/storage and consent model. Release 0.31.6 does not change the published policy or its
 effective date. PRIV-LOC-01 updates the separate draft for maintainer review.

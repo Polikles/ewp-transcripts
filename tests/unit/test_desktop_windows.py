@@ -208,13 +208,22 @@ if os.environ.get("EWP_DESKTOP_MODE")=="1" and "gui" in sys.argv:
                     lambda descendants=descendants: not any(alive(pid) for pid in descendants)
                 )
                 assert (root / "work-state").is_dir()
-                workspaces = list((root / "outputs").glob("*.workspace.json"))
-                assert workspaces
-                for workspace in workspaces:
-                    for media in json.loads(workspace.read_text(encoding="utf-8"))["pending_media"]:
-                        source = Path(media["path"])
-                        assert source == state_directory / "native-test-s00e01.wav"
-                        assert source.is_file()
+                catalog = root / "work-state" / "workstate"
+                workspaces = [
+                    json.loads(path.read_text(encoding="utf-8"))
+                    for path in catalog.glob("*.workspace.json")
+                ]
+                assert any(
+                    saved["name"] == "Second project" and not saved["pending_media"]
+                    for saved in workspaces
+                )
+                sources = [
+                    Path(media["path"]) for saved in workspaces for media in saved["pending_media"]
+                ]
+                original = state_directory / "native-test-s00e01.wav"
+                assert sources and set(sources) == {original}
+                assert original.is_file()
+                assert not list((root / "outputs").glob("*.workspace.json"))
                 assert not (root / "outputs/.ewp-gui-sources/media").exists()
             finally:
                 if process.poll() is None:

@@ -4,11 +4,11 @@ All notable changes to EWP-transcripts are documented here.
 
 ## Unreleased
 
-## 0.31.5 — 2027-01-01
+## 0.31.6 — 2027-01-01
 
 ### Changes since public 0.29.13
 
-This summary includes all internal builds from 0.30.0 through 0.31.4 and subsequent fixes.
+This summary includes all internal builds from 0.30.0 through 0.31.5 and subsequent fixes.
 **Back up saved work before updating.** Older versions cannot open workspace format 6.
 
 #### Projects and recordings
@@ -29,6 +29,12 @@ This summary includes all internal builds from 0.30.0 through 0.31.4 and subsequ
 - Add paragraphs to long TXT turns and speed up subtitle exports for continuous speech. Flag an isolated, unattributed Polish Amara.org closing credit after a long pause in the GUI and CLI. Omit it from raw derivatives while preserving the original text for review.
 - Update the English and Polish guides and offline help, including backups, speaker tracks and the difference between automatic TXT and optional queue exports. Expand the README with the podcast workflow, a stage screenshot, terminal download commands and Windows policy guidance.
 - Update the locked urllib3 dependency to 2.8.1 for the upstream streaming security fix.
+
+## 0.31.5 — 2027-01-01 (internal CI build)
+
+- Consolidate changes since 0.29.13, document backups before opening workspace format 6 and
+  update urllib3 to 2.8.1. The native test still checked the former workspace directory.
+  The following candidate updates that test to check the actual managed catalog.
 
 ## 0.31.4 — 2026-12-31 (internal Windows test build)
 
