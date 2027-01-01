@@ -1,0 +1,29 @@
+{
+  "anonymous_public_downloads": "pending separate post-publication check",
+  "approved_by": "Polikles",
+  "assets": {
+    "EwP-0.31.6-ubuntu-x64.tar.gz": "3ca13fbdee12a4cb60a9987f9d1216b558ab5af2fe69955ac3503d0936eaed25",
+    "EwP-0.31.6-ubuntu-x64.zip": "dfa0af30f1a786a6395f901398c955f251ebc5f0665b6e32b43c557c8d91faf6",
+    "EwP-0.31.6-windows-x64.zip": "9e733421a3651bcc7ac5d64cbe02cb64acd8cc86448bcfd1b8454c85d66e968c",
+    "EwP-Setup-0.31.6.exe": "5c6cd7516ab807c9cbf87f6a61eb89161c232617e15363cc377d95c6a19ff78a",
+    "Install-EwP-0.31.6.ps1": "7bfaf455bcbfafb8f0b8a9ae81ac6c2d64a4be1b051324a85521aa0ef0bfb714",
+    "Install-EwP-0.31.6.sh": "63ce9e5712f16aeba607fccb83c71a75b0ed95b52d29c137d34552b0c7dce549",
+    "README.txt": "88b182fd2ccec38c8e3ed089b17f26631190e8588cefc054b04d67b93744398e",
+    "RELEASE_SHA256SUMS.txt": "942cfe81acb13fa66f88e98432123f8e2a1d52534f2225982ee655c90f826c64",
+    "SHA256SUMS.txt": "5db2e318e7cf11e888317e22e4743a56405f6f2d4f7211e3899c8962c9127c1f",
+    "attestation.sigstore.json": "ceed110de7f9af20e6e46e52bc59c34098617b29c3ede8cd141986fc18b70231",
+    "release-manifest.json": "a1165a937d6ae7d090a28980005e636fabfdddbb41ca6fb9e08871eb05dba29a"
+  },
+  "candidate_run_id": "53150160126",
+  "draft_readback_verified": true,
+  "publication_run_id": "53153386844",
+  "publication_source_commit": "63cd8c2e33cc04a8a325801daea1a3dbaedb535f",
+  "publication_workflow": ".github/workflows/release.yml",
+  "published_at": "2027-01-01T14:42:43Z",
+  "release_id": 506566999,
+  "schema": "ewp-release-publication-v1",
+  "signing": "unsigned",
+  "source_commit": "9bf577113373e1bebdcd71604481764025d9351b",
+  "url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.31.6",
+  "version": "0.31.6"
+}

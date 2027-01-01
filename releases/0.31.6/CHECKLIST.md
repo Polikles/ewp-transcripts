@@ -25,6 +25,7 @@
   result for the exact packaged sidebar player on the owner's WebView2 installation.
   Profile/storage tests covered fixtures, local views and code paths. Physical cross-machine
   Windows/WSL transfer, real GPU inference and a multi-hour owner trial are outside that result.
-- [ ] Owner publication workflow, anonymous download verification and Pages.
-  Candidate bootstrap files use reviewed versioned URLs and payload hashes. Public URLs only
-  become usable after publication. Website editorial changes follow the separate approval rule.
+- [x] The owner publication workflow finished successfully. All eleven anonymous downloads,
+  exact release copy, nine attestations and both versioned bootstrap payloads passed independent
+  verification. [Public verification](post-publication-verification.json).
+- [ ] Deploy the separately approved EN/PL Pages output and verify the live bytes and installer URL.

@@ -1,7 +1,7 @@
 # Current tasks and backlog
 
-Updated **2027-01-01** after the 0.31.4 workstation trial. **0.29.13** remains the
-[public release](docs/checkpoints/2026-12-17-release-02913-published.md).
+Updated **2027-01-01** after [publication of 0.31.6](docs/checkpoints/2027-01-01-release-0316-published.md).
+All eleven public downloads and nine attestations are verified. EN/PL Pages deployment is pending.
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 
@@ -14,7 +14,7 @@ test cases and agreed behavior. [Earlier planning history](archive/project-statu
 
 ## Agreed work order after release preparation
 
-1. **PRIV-LOC-01** Update the EN/PL privacy policy drafts for current project storage and retention.
+1. **PRIV-LOC-01** Review the updated EN/PL v3 drafts for project storage and retention before separate publication.
 2. **GUI-ADV-PROMPT-01** Add editable local prompts, defaults and profile support.
 3. **R11-MUSIC-01 + R11** Investigate ASR hallucinations together with sound event detection.
 4. **DOC-SCREEN-01** Add application screenshots to the README, EN/PL manuals and offline help.
@@ -28,7 +28,7 @@ See the [roadmap](docs/99-roadmap-v2.md#agreed-work-order) for scope and depende
 ## Windows trial follow-up
 
 The owner accepted [0.31.4](docs/checkpoints/2026-12-31-stage-exports.md) on the workstation.
-The playback panel spacing change follows that build. The release VM will prepare a new version.
+The playback panel spacing change is included in public 0.31.6.
 
 The [0.31.3 test update](docs/checkpoints/2026-12-31-stereo-queue.md) follows the
 [0.31.2 trial](docs/checkpoints/2026-12-31-windows-followup.md). The owner confirmed
@@ -252,7 +252,7 @@ and [the per-release checklist](docs/RELEASE_CHECKLIST.md).
 - Review relevant component advisories/releases/whole-set compatibility during functional work
   and before delivery; include any future owned runtime. Pure planning edits do not rerun ML scans.
 - Keep cumulative public changelog and concise EN Release description for ALL changes since the
-  last PUBLIC release, now **0.29.13**, including internal 0.30.0, 0.31.0 and subsequent candidates.
+  last PUBLIC release, now **0.31.6**, including changes in any subsequent internal candidates.
   Keep package README EN then PL.
 - Reconcile actual package, instructions/offline mirrors, hardware, licenses/notices and privacy;
   record relevant automated/native checks and owner approval/exceptions.

@@ -1,6 +1,6 @@
 # Roadmap and project work
 
-Updated **2027-01-01** after the 0.31.4 workstation trial.
+Updated **2027-01-01** after the public 0.31.6 release.
 The [task list](../TODO.md#windows-trial-follow-up) tracks individual outcomes.
 The [workstation plan](checkpoints/2026-12-29-windows-work-plan.md) records the agreed behavior.
 The [implementation checkpoint](checkpoints/2026-12-30-windows-implementation.md) records
@@ -23,6 +23,7 @@ implemented; physical AMD inference remains unqualified.
 | 0.28.2 | Zoom indicator/reset and constant-size controls, accepted 200% use, scrolling from 175%, concise hardware checks, Quick update, shared hardware classification, content-aware CLI discovery and installed CLI/help. |
 | 0.29.9 | Ollama correction/translation and explicit installed-server start, local-model discovery, long-response/numeric validation and bounded retry, durable/readable profiles/dictionaries, stable repeated imports and EN/PL Ollama/backup/transfer help. |
 | 0.29.13 | Large-file selection by Windows path, OpenRouter model selection and routing for translation, checked-key retention, layout changes and DOC-WORKFLOW-01 in the EN/PL guides and offline help. |
+| 0.31.6 | Named projects, original recording paths and Explorer drop, durable batch pause and export, text-only external corrections, timed block playback, revised storage and EN/PL backup guidance. |
 
 [Public release and Pages verification](checkpoints/2026-12-17-release-02913-published.md)
 covers 0.29.13, 11 anonymous downloads, nine attestations and 17 website resources.
@@ -33,13 +34,13 @@ The public privacy policy remains v2.
 pause after the current recording, explicit resume and external TXT review.
 Keep the [original build evidence](checkpoints/2026-12-27-release-0300-ready.md) and
 [internal changelog](../CHANGELOG.md). The next identifiable build needs a distinct version.
-The next public changelog and English release description must include all changes since
-`v0.29.13` (`9595b41a7adc6060477e168f07b309b2d6e02667`), including all internal builds from 0.30.0 through 0.31.4.
+The 0.31.6 changelog and English release description include all changes since public 0.29.13.
+The next public comparison starts at `v0.31.6` (`9bf577113373e1bebdcd71604481764025d9351b`).
+[Publication verification](checkpoints/2027-01-01-release-0316-published.md).
 
 ## Agreed work order
 
-Prepare the next version on the release VM using the [Windows trial handoff](checkpoints/2027-01-01-windows-acceptance.md).
-After release preparation, use the following order. The remaining items have no assigned date or priority.
+After the 0.31.6 release, use the following order. The remaining items have no assigned date or priority.
 
 | Order | Work | Scope |
 | --- | --- | --- |

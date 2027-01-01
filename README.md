@@ -13,14 +13,12 @@ use the same tools in my production pipeline.
 
 ## Current status
 
-The **0.31.6 release candidate** adds named projects, drag and drop of original recordings on
+The latest public release, **0.31.6**, adds named projects, drag and drop of original recordings on
 Windows, and batch correction and export. You can edit waiting jobs, pause after the current
 recording, resume after a restart and replay timed transcript blocks in saved projects.
 The [export guide](docs/gui/outputs.md) explains automatic TXT and the available batch formats.
 
-The latest public release, **0.29.13**, fixes large recording selection on Windows and improves
-OpenRouter model selection, routing checks and key handling. It also adds workflow diagrams to the
-English and Polish manuals and offline help. [Public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13) · [Changelog](CHANGELOG.md).
+[Public release](https://github.com/Polikles/ewp-transcripts/releases/tag/v0.31.6) · [Changelog](CHANGELOG.md).
 
 Later roadmap items include editable correction and translation prompts and additional tools for
 difficult recordings. [Roadmap](docs/99-roadmap-v2.md).
@@ -40,7 +38,7 @@ Windows is experimental. GPU/driver compatibility is separate from memory capaci
 ## Install and launch
 
 EwP runs on Windows 11 and Ubuntu 24.04/26.04, including WSL2. On Windows you can use the
-unsigned `EwP-Setup-0.29.13.exe` wizard. [Download the Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-Setup-0.29.13.exe) · [Verify downloads](docs/VERIFY_DOWNLOADS.md).
+unsigned `EwP-Setup-0.31.6.exe` wizard. [Download the Windows installer](https://github.com/Polikles/ewp-transcripts/releases/download/v0.31.6/EwP-Setup-0.31.6.exe) · [Verify downloads](docs/VERIFY_DOWNLOADS.md).
 
 The terminal commands below download and install the public version. For local transcription,
 read and accept the [pyannote model terms](https://huggingface.co/pyannote/speaker-diarization-community-1)
@@ -55,7 +53,7 @@ reduce later downloads. Fully offline operation cannot be guaranteed; see
 ### Windows PowerShell
 
 ```powershell
-$version = '0.29.13'
+$version = '0.31.6'
 $base = "https://github.com/Polikles/ewp-transcripts/releases/download/v$version"
 $bundle = "EwP-$version-windows-x64.zip"
 Invoke-WebRequest -UseBasicParsing -Uri "$base/$bundle" -OutFile $bundle
@@ -66,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\EwPSetup\control\Install-EwP.ps1 -Bun
 ### Ubuntu Bash
 
 ```bash
-version=0.29.13
+version=0.31.6
 base="https://github.com/Polikles/ewp-transcripts/releases/download/v$version"
 bundle="EwP-$version-ubuntu-x64.tar.gz"
 curl --fail --location --output "$bundle" "$base/$bundle"

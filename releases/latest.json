@@ -1,10 +1,10 @@
 {
   "schema": "ewp-latest-public-release-v1",
-  "version": "0.29.13",
-  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.29.13",
-  "published_at": "2026-12-17T11:14:50Z",
+  "version": "0.31.6",
+  "release_url": "https://github.com/Polikles/ewp-transcripts/releases/tag/v0.31.6",
+  "published_at": "2027-01-01T14:42:43Z",
   "public_downloads_verified": true,
-  "installer_url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.29.13/EwP-Setup-0.29.13.exe",
-  "installer_sha256": "f5db49135dc8c39451072a9011f04e87140a31efd2c79b64b592653277fc6beb",
-  "release_index": "0.29.13/release.json"
+  "installer_url": "https://github.com/Polikles/ewp-transcripts/releases/download/v0.31.6/EwP-Setup-0.31.6.exe",
+  "installer_sha256": "5c6cd7516ab807c9cbf87f6a61eb89161c232617e15363cc377d95c6a19ff78a",
+  "release_index": "0.31.6/release.json"
 }

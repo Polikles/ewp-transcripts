@@ -15,3 +15,11 @@ The repository owner starts
 on `main` with version `0.31.6` and `approve_publication` checked. The candidate retains its
 staging index through publication. Verify anonymous downloads and provenance before changing
 the public index or building the new Pages output.
+
+## Publication outcome
+
+Owner workflow [53153386844](https://github.com/Polikles/ewp-transcripts/actions/runs/53153386844)
+published Release 506566999 at 14:42:43 UTC on 2027-01-01. All eleven anonymous downloads
+and nine attestations passed independent verification. The maintainer approved replacing the
+existing installer SHA-256 field on both language pages with the digest above. The version and
+download links come from the same verified release metadata. [Verification record](post-publication-verification.json).

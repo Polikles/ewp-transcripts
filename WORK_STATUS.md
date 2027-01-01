@@ -1,9 +1,9 @@
-# Current work — 0.31.6 candidate ready, 2027-01-01
+# Current work — 0.31.6 published, 2027-01-01
 
-[0.31.6](docs/checkpoints/2027-01-01-release-0316-ready.md) is built and independently verified.
-The updated sidebar player's exact packaged behavior awaits the maintainer's WebView2 trial.
-Public 0.29.13 remains the cumulative baseline. The PRIV-LOC-01 v3 draft review is separate
-from the application publication decision.
+[0.31.6](docs/checkpoints/2027-01-01-release-0316-published.md) is public and all eleven downloads
+and nine attestations are independently verified. The EN/PL Pages preview passed. Live Pages
+deployment and verification are pending. The next public release compares against `v0.31.6`
+at `9bf577113373e1bebdcd71604481764025d9351b`. The updated PRIV-LOC-01 v3 drafts await separate approval.
 
 ## Windows acceptance and internal releases
 
@@ -13,7 +13,7 @@ of automatic and exported TXT files follow 0.31.4. Use a new version on the rele
 
 | Version | Status |
 | --- | --- |
-| [0.29.13](docs/checkpoints/2026-12-17-release-02913-published.md) | Latest public release and deployed EN/PL website. Baseline `v0.29.13` at `9595b41a7adc6060477e168f07b309b2d6e02667`. |
+| [0.29.13](docs/checkpoints/2026-12-17-release-02913-published.md) | Previous public release and cumulative baseline for 0.31.6. |
 | [0.30.0](docs/checkpoints/2026-12-27-release-0300-ready.md) | **Internal release only.** The maintainer ruled out publication on 29 December. Retain the original build from `1fd6995` and its evidence. The workstation handoff began at `3a01ede`. |
 | [0.31.0](docs/checkpoints/2026-12-30-windows-update.md) | Internal Windows update from `a3dfc53`. Built in WSL. Installer and packaged desktop self-tests passed on Windows. |
 | [0.31.1](docs/checkpoints/2026-12-31-windows-followup.md) | Intermediate local build from `ce9a57d`. Superseded before delivery. |
@@ -23,10 +23,8 @@ of automatic and exported TXT files follow 0.31.4. Use a new version on the rele
 
 ## Resume point
 
-1. **Release VM** Use the [handoff](docs/checkpoints/2027-01-01-windows-acceptance.md)
-   and the cumulative [Unreleased changelog](CHANGELOG.md#unreleased). Check all commits
-   since the public baseline through the final release source, including the handoff.
-   Preserve internal history. Keep a backup before updating to workspace format 6.
+1. **Release VM** Finish the approved Pages deployment and compare the live site with the
+   verified preview. Keep a backup before updating to workspace format 6.
 2. **Next work** Follow the [assigned order](TODO.md#agreed-work-order-after-release-preparation)
    and [scope](docs/99-roadmap-v2.md#agreed-work-order). Start with PRIV-LOC-01 and then
    GUI-ADV-PROMPT-01. The remaining unranked items have no scheduled dates.
@@ -53,8 +51,8 @@ the last PUBLIC release, including work accumulated in unpublished test candidat
 only against the previous unpublished build. Record the public baseline tag/source and review
 its complete commit range plus intervening candidate sections. Preserve internal version history;
 prepare a cumulative public summary. Keep the Release page concise, EN-only, chiefly the cumulative
-changelog and an instruction link. The current public baseline is **0.29.13**. Include internal
-0.30.0 and 0.31.0 through 0.31.4. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
+changelog and an instruction link. The current public baseline is **0.31.6**. Each new summary
+includes any subsequent internal candidates. See [policy](docs/RELEASE_POLICY.md) and [checklist](docs/RELEASE_CHECKLIST.md).
 No publication is authorized by this rule.
 
 ## Historical entries
