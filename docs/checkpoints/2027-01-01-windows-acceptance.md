@@ -36,6 +36,13 @@ This closes the 22-item [Windows checklist](../../TODO.md#windows-trial-follow-u
   opened at all six widths and changing playback speed worked. The separate layout
   run passed 128 stage combinations and zoom control checks. Test audio was synthetic.
   The updated panel has not been installed or retested in the owner's WebView2.
+- A separate end-to-end playback test opened two synthetic results in review and
+  checked seeking to a timed block, native speed changes, range requests, pausing
+  when leaving review and restoring position after switching recordings.
+- The WSL archive of `6d5f226` passed 1,694 offline tests with 53 skips and two known
+  fork warnings in the concurrent revision test. Ruff and formatting passed on 349
+  files and mypy on 144 source files. Documentation links and all 22 Windows entries
+  were checked. The final evidence update changes this record only.
 
 ## Release preparation
 
@@ -51,7 +58,7 @@ The remaining handoff commits update planning, acceptance evidence and release c
    Pin the guide links in the draft to the new tag when preparing the release.
 3. Apply the [release checklist](../RELEASE_CHECKLIST.md) and [policy](../RELEASE_POLICY.md)
    to the new candidate. Recheck storage, workspace format 6 backup guidance and
-   the packaged sidebar player. The workstation run covers the changed layout only.
+   the packaged sidebar player. No new installer was built during the handoff.
 4. This handoff covers source delivery. Public release approval and any website work
    remain separate. Keep the published privacy policy v2 unchanged pending review.
 
