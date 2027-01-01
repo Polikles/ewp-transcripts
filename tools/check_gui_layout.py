@@ -699,6 +699,32 @@ def check_motion_feedback(page: Page, output: Path) -> None:
     svg.close()
 
 
+def check_player_spacing(page: Page) -> None:
+    """Measure the visible panel and controls, including narrow sidebar layouts."""
+    issues = page.locator("#gui-source-playback").evaluate("""panel => {
+        const bounds = panel.getBoundingClientRect();
+        const scale = bounds.width / panel.offsetWidth;
+        const controls = [...panel.children].filter(el => el.getClientRects().length);
+        const issues = [];
+        let bottom = bounds.top;
+        for (const el of controls) {
+            const box = el.getBoundingClientRect();
+            if (box.left - bounds.left < 8 * scale || bounds.right - box.right < 8 * scale ||
+                box.top - bottom < 6 * scale || el.scrollWidth > el.clientWidth + 1)
+                issues.push([el.tagName, box.left - bounds.left, bounds.right - box.right,
+                    box.top - bottom, el.scrollWidth, el.clientWidth]);
+            bottom = box.bottom;
+        }
+        if (bounds.bottom - bottom < 8 * scale) issues.push("bottom padding");
+        const audio = panel.querySelector("audio").getBoundingClientRect();
+        if (audio.width < bounds.width - 32 * scale || audio.height < 40 * scale)
+            issues.push("player size");
+        if (panel.closest("#gui-sidebar") === null) issues.push("outside sidebar");
+        return issues;
+    }""")
+    assert not issues, (page.viewport_size, issues)
+
+
 def check_native_player_controls(page: Page, output: Path) -> None:
     """Use real mouse clicks on Chromium's native overflow and speed controls."""
     page.wait_for_function("() => playbackAudio.readyState >= 1")
@@ -760,14 +786,12 @@ def check_native_player_controls(page: Page, output: Path) -> None:
         finally:
             client.send("Runtime.releaseObject", {"objectId": remote})
 
-    for width in (1440, 960, 900, 390):
+    for width in (1920, 1440, 1280, 960, 900, 390):
         page.set_viewport_size({"width": width, "height": 1000})
         page.locator("#gui-playback-audio").evaluate(
             "e=>e.scrollIntoView({behavior:'instant',block:'center'})"
         )
-        assert page.locator("#gui-playback-audio").evaluate(
-            "e=>e.getBoundingClientRect().width >= 300"
-        )
+        check_player_spacing(page)
         overflow = find(
             lambda item: (
                 item.get("role", {}).get("value") == "button"
@@ -806,7 +830,7 @@ def check_source_playback(page: Page, output: Path) -> None:
         assert page.evaluate("playbackAudio.playbackRate") == float(speed)
         page.wait_for_function("rate => guiPreferences.playbackSpeed === Number(rate)", arg=speed)
     expect(page.locator("#gui-playback-speed")).to_have_count(0)
-    assert page.locator("#gui-playback-audio").evaluate("e=>e.getBoundingClientRect().width >= 300")
+    check_player_spacing(page)
     expect(page.locator(".review-source-files").first).to_contain_text("playback-")
     seek = page.locator(".review-seek").nth(1)
     assert seek.evaluate(
