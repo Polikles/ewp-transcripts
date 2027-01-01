@@ -21,9 +21,10 @@
 - [x] Executed bundled startup and recovery controls, native Chromium playback, 72 sidebar
   layouts, 128 stage layouts, actual 200% zoom and offline EN/PL help. External browser requests
   and script errors were zero. [Evidence summary](../../docs/checkpoints/2027-01-01-release-0316-ready.md).
-- [ ] Maintainer tests the exact packaged sidebar player in WebView2 and decides publication.
+- [x] Maintainer [approved publication](APPROVAL.md). The approval does not include a separate
+  result for the exact packaged sidebar player on the owner's WebView2 installation.
   Profile/storage tests covered fixtures, local views and code paths. Physical cross-machine
   Windows/WSL transfer, real GPU inference and a multi-hour owner trial are outside that result.
-- [ ] Exact source tag, owner publication workflow, anonymous download verification and Pages.
+- [ ] Owner publication workflow, anonymous download verification and Pages.
   Candidate bootstrap files use reviewed versioned URLs and payload hashes. Public URLs only
   become usable after publication. Website editorial changes follow the separate approval rule.
