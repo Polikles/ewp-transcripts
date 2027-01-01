@@ -1,8 +1,8 @@
 # Current work — 0.31.6 published, 2027-01-01
 
 [0.31.6](docs/checkpoints/2027-01-01-release-0316-published.md) is public and all eleven downloads
-and nine attestations are independently verified. The EN/PL Pages preview passed. Live Pages
-deployment and verification are pending. The next public release compares against `v0.31.6`
+and nine attestations are independently verified. Pages run 53154113301 deployed both languages
+and all 17 live resources matched the preview. The next public release compares against `v0.31.6`
 at `9bf577113373e1bebdcd71604481764025d9351b`. The updated PRIV-LOC-01 v3 drafts await separate approval.
 
 ## Windows acceptance and internal releases
@@ -23,8 +23,8 @@ of automatic and exported TXT files follow 0.31.4. Use a new version on the rele
 
 ## Resume point
 
-1. **Release VM** Finish the approved Pages deployment and compare the live site with the
-   verified preview. Keep a backup before updating to workspace format 6.
+1. **Release VM** Release and Pages verification are complete. Keep a backup before updating
+   to workspace format 6.
 2. **Next work** Follow the [assigned order](TODO.md#agreed-work-order-after-release-preparation)
    and [scope](docs/99-roadmap-v2.md#agreed-work-order). Start with PRIV-LOC-01 and then
    GUI-ADV-PROMPT-01. The remaining unranked items have no scheduled dates.

@@ -28,4 +28,6 @@
 - [x] The owner publication workflow finished successfully. All eleven anonymous downloads,
   exact release copy, nine attestations and both versioned bootstrap payloads passed independent
   verification. [Public verification](post-publication-verification.json).
-- [ ] Deploy the separately approved EN/PL Pages output and verify the live bytes and installer URL.
+- [x] Pages build and deployment passed. Both language pages and all 17 live resources matched
+  the reviewed output. The anonymous installer link returned HTTP 200 and the verified size.
+  [Pages verification](../../docs/checkpoints/2027-01-01-release-0316-pages-live.evidence.json).

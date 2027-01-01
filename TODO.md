@@ -1,7 +1,7 @@
 # Current tasks and backlog
 
 Updated **2027-01-01** after [publication of 0.31.6](docs/checkpoints/2027-01-01-release-0316-published.md).
-All eleven public downloads and nine attestations are verified. EN/PL Pages deployment is pending.
+All eleven public downloads, nine attestations and 17 live EN/PL Pages resources are verified.
 **0.30.0 is an internal release only** and will not be published. Keep its artifacts and
 [test record](docs/checkpoints/2026-12-27-release-0300-ready.md) for comparison.
 

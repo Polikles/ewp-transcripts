@@ -17,4 +17,10 @@ the HTML reviewed in twelve Chromium layout/theme combinations. The generated st
 also match the preview, and `release.json` contains the verified publication metadata.
 The existing installer digest update was approved. The source templates include the previously
 approved paragraphs explaining the podcast workflow. Public privacy policy v2 remains in effect.
-Pages deployment and live resource verification are separate.
+
+Owner Pages run [53154113301](https://github.com/Polikles/ewp-transcripts/actions/runs/53154113301)
+deployed the approved output built from source `4dc9e275530d9da6dea80483cff6ead518d2adce`.
+All 17 live resources matched the verified preview by byte count and SHA-256. The EN/PL pages
+show 0.31.6, the matching release and installer links, and the approved installer digest.
+An anonymous installer HEAD request returned HTTP 200 and 142,601,838 bytes.
+[Live verification record](2027-01-01-release-0316-pages-live.evidence.json).
